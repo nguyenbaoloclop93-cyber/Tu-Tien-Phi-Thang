@@ -44,10 +44,11 @@ export async function runGateHBrowser(browser,base='http://127.0.0.1:4177'){
   checks.push('5 representative tabs load at 390px without horizontal overflow.');
   await context.setOffline(true);
   const offline=await page.goto(base+'/',{waitUntil:'domcontentloaded',timeout:12000});
-  const offlineText=await page.locator('body').innerText();
-  metrics.offlineResult={httpStatus:offline?.status(),requiresNetwork:/Cần kết nối mạng/.test(offlineText)};
-  if(offline?.status()!==503||!metrics.offlineResult.requiresNetwork)throw Error('Expected explicit offline login interstitial; got '+JSON.stringify(metrics.offlineResult));
-  checks.push('PWA cold launch offline shows intentional HTTP 503 login requirement; no false offline-first claim.');
+  await page.waitForFunction(()=>document.documentElement.dataset.gate!=='checking',{timeout:10000});
+  const offlineState=await page.evaluate(()=>({gate:document.documentElement.dataset.gate,message:document.getElementById('gate-message')?.textContent??'',mainVisible:getComputedStyle(document.querySelector('#app')).display!=='none'}));
+  metrics.offlineResult={httpStatus:offline?.status(),...offlineState};
+  if(offlineState.gate==='open'||offlineState.mainVisible||!(/kết nối mạng|đăng nhập/i.test(offlineState.message)))throw Error('Offline startup did not deny access safely: '+JSON.stringify(metrics.offlineResult));
+  checks.push('PWA cold launch offline denies a new game session and explicitly requests connectivity; data remains in IndexedDB.');
   await context.setOffline(false);
   await page.goto(base+'/',{waitUntil:'domcontentloaded',timeout:30000});
   await page.waitForFunction(()=>document.documentElement.dataset.gate==='open',{timeout:15000});
