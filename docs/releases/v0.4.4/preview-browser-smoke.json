@@ -1,0 +1,75 @@
+{
+  "source_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+  "preview_id": "dpl_Csd8313jaftgGAofupULBNczE39M",
+  "url": "https://tu-tien-phi-thang-beta-dafyxd7yn-tu-tien-phi-thang.vercel.app/",
+  "status": "PASS",
+  "browser": "Cloud Chromium; UI interactions on unique Preview origin",
+  "physical_device": false,
+  "synthetic_only": true,
+  "checks": [
+    {
+      "name": "bootstrap/version",
+      "status": "PASS",
+      "observed": "V0.4.4-alpha.1 Vạn Pháp Đồng Tu; empty origin before test"
+    },
+    {
+      "name": "create character",
+      "status": "PASS",
+      "observed": "QA R2 Preview 1210; seed r2-release-preview-20261210; normal difficulty"
+    },
+    {
+      "name": "breakthrough",
+      "status": "PASS",
+      "observed": "First breakthrough reached Luyện Thể cấp 1; Qi28 retained; herb1→0; no stone cost"
+    },
+    {
+      "name": "gear slots",
+      "status": "PASS",
+      "observed": "20 distinct slots,9 open; current caps+10,0refinement,1socket"
+    },
+    {
+      "name": "codex claim and source",
+      "status": "PASS",
+      "observed": "20 categories,1375 entries; herb discovery reward2 stones; button disabled after claim; source navigated to Thanh Lang with battle idle"
+    },
+    {
+      "name": "quest cadence",
+      "status": "PASS",
+      "observed": "Daily next2026-12-11 00:00+07; weekly next2026-12-14 00:00+07; four category tabs visible"
+    },
+    {
+      "name": "companion/artifact/formation unlocks",
+      "status": "PASS",
+      "observed": "40 beasts/20 puppets;1+1 deployment limit; beastLuyenThe,puppetTrucCo; separate4artifactroles and formation realm/cost gates"
+    },
+    {
+      "name": "free calm",
+      "status": "PASS",
+      "observed": "Completion log; +2resolve,+2mind,-10demons; stones12+2codex=14; Qi28 paused"
+    },
+    {
+      "name": "reload persistence",
+      "status": "PASS",
+      "observed": "Same name,level1,Qi28,stones14,paused; offline receipt+0Qi,+0stones"
+    },
+    {
+      "name": "PWA",
+      "status": "PASS",
+      "observed": "Đã tải đủ tài nguyên; continue opened sessionoffline; freshstartrequiresnetwork"
+    }
+  ],
+  "console": {
+    "observed_error_records": 118,
+    "extension_errors_excluded": 118,
+    "non_extension_errors": 0,
+    "limit": 2000
+  },
+  "access": {
+    "share_link_request": "auto-review rejected public sharing; not retried",
+    "safer_alternative": "Normal browser session opened Preview successfully; protection settings unchanged"
+  },
+  "limits": [
+    "No physical Android/iOS QA",
+    "No claim every browser client is error-free"
+  ]
+}

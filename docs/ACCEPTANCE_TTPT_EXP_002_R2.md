@@ -1,5 +1,7 @@
 # Nghiệm thu TTPT-EXP-002-R2 — V0.4.4 Vạn Pháp Đồng Tu
 
+> Cập nhật sau phát hành 10/12/2026: Chủ dự án đã cho phép Preview và Beta; Gate H–I đã PASS tại runtime e8d5584. Các dòng giữ deploy trong tài liệu này ghi trạng thái lịch sử trước quyền mới. Xem [báo cáo phát hành](RELEASE_TTPT_EXP_002_R2.md) và [checkpoint hiện hành](../CHECKPOINT.json).
+
 **Phạm vi:** Phàm Giới Thiên. **Ngày:** 10/12/2026, Asia/Ho_Chi_Minh.
 
 **Kết quả kỹ thuật:** A–G PASS tại source `c9375589179c48ddd91b2ad1264652018a3be13b`, tree `ccaabbff05dba98040ffca8a8d5b952037a58760`. [GitHub Actions 48369263795](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795) đã completed/success. H–I **BLOCKED** bởi lệnh không deploy còn hiệu lực. Đây chưa phải bản Beta mới đã phát hành.

@@ -1,0 +1,196 @@
+{
+  "source_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+  "base": "https://tu-tien-phi-thang-beta-dafyxd7yn-tu-tien-phi-thang.vercel.app",
+  "http_pass": 13,
+  "exact_bytes": 12,
+  "total": 13,
+  "rows": [
+    {
+      "path": "/",
+      "status": 200,
+      "sha256": "82ca983ed9e872ae0eb1b3cad83da7ea709e04e84665ef685d7fda1b1827db23",
+      "expected_sha256": "8b54065d1d2ec5ae25c7ce2caf0e14ddd3ae51cc3c143778e8e99fe4ba6b28a2",
+      "match": false,
+      "size": 1850,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/html; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:24:44 GMT",
+        "x-vercel-id": "iad1:iad1:iad1::7vx6l-1796840684198-a983a1605f28"
+      }
+    },
+    {
+      "path": "/app.js",
+      "status": 200,
+      "sha256": "21139c1a6a742cef100d47f1f397c1601929b337d9c0906153b009db39c0f9f2",
+      "expected_sha256": "21139c1a6a742cef100d47f1f397c1601929b337d9c0906153b009db39c0f9f2",
+      "match": true,
+      "size": 26133,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/javascript; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:24:38 GMT",
+        "x-vercel-id": "iad1::wchfx-1796840678459-6a1f7d9d81b9"
+      }
+    },
+    {
+      "path": "/session.js",
+      "status": 200,
+      "sha256": "484688601d68383c44070b3ca783c6f6891d3bdc02bf50c32a1e923c66c2d145",
+      "expected_sha256": "484688601d68383c44070b3ca783c6f6891d3bdc02bf50c32a1e923c66c2d145",
+      "match": true,
+      "size": 1004,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/javascript; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:24:00 GMT",
+        "x-vercel-id": "iad1::r6vmn-1796840640151-02c1f1d46763"
+      }
+    },
+    {
+      "path": "/sw.js",
+      "status": 200,
+      "sha256": "1249479ea6f9e58a167e116b7cc6f5a0c0f7f769d6c0fef13ff1c662861b94ee",
+      "expected_sha256": "1249479ea6f9e58a167e116b7cc6f5a0c0f7f769d6c0fef13ff1c662861b94ee",
+      "match": true,
+      "size": 4592,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/javascript; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:24:50 GMT",
+        "x-vercel-id": "iad1::lgpkm-1796840690669-def335a12d52"
+      }
+    },
+    {
+      "path": "/manifest.webmanifest",
+      "status": 200,
+      "sha256": "f138dfb2e48f3126e4731a17922345a89f41d06355a43c339d7e5db9543b005f",
+      "expected_sha256": "f138dfb2e48f3126e4731a17922345a89f41d06355a43c339d7e5db9543b005f",
+      "match": true,
+      "size": 603,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-length": "603",
+        "content-type": "application/manifest+json; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:24:07 GMT",
+        "x-vercel-id": "iad1::nswmc-1796840647718-6fece863ea08"
+      }
+    },
+    {
+      "path": "/access-check.json",
+      "status": 200,
+      "sha256": "165a0e0a9e3dd400f86bbe16d6d6059b6e9ae9b3bfaf73c00647a5872c1c40f7",
+      "expected_sha256": "165a0e0a9e3dd400f86bbe16d6d6059b6e9ae9b3bfaf73c00647a5872c1c40f7",
+      "match": true,
+      "size": 118,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-length": "118",
+        "content-type": "application/json; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:25:02 GMT",
+        "x-vercel-id": "iad1::brbxb-1796840702623-e87b8eae0baa"
+      }
+    },
+    {
+      "path": "/game/storage.js",
+      "status": 200,
+      "sha256": "dd8da37035179e0ee13bffaf2695f589bf7d2c5178f1dd1c81f968ae62f1039b",
+      "expected_sha256": "dd8da37035179e0ee13bffaf2695f589bf7d2c5178f1dd1c81f968ae62f1039b",
+      "match": true,
+      "size": 12183,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/javascript; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:24:14 GMT",
+        "x-vercel-id": "iad1::955t7-1796840654563-e6b4fcf7452d"
+      }
+    },
+    {
+      "path": "/game/engine.js",
+      "status": 200,
+      "sha256": "4d05bef3a544b1874577b2cbea6fb1b30a7216da4eff943a1732694c1ccad349",
+      "expected_sha256": "4d05bef3a544b1874577b2cbea6fb1b30a7216da4eff943a1732694c1ccad349",
+      "match": true,
+      "size": 22449,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/javascript; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:25:09 GMT",
+        "x-vercel-id": "iad1::2nfmx-1796840708997-9f3aa00eb9d3"
+      }
+    },
+    {
+      "path": "/game/expansion/gear.js",
+      "status": 200,
+      "sha256": "97dcd0584373fa0c9292d55bfbd4330238183d070159795e959738f1c3385204",
+      "expected_sha256": "97dcd0584373fa0c9292d55bfbd4330238183d070159795e959738f1c3385204",
+      "match": true,
+      "size": 8404,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/javascript; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:25:14 GMT",
+        "x-vercel-id": "iad1::9wcvv-1796840714836-28c0d1f15be8"
+      }
+    },
+    {
+      "path": "/game/expansion/companions.js",
+      "status": 200,
+      "sha256": "023ec6b4c7d6e160d322988677e8d2fad36f8e871c43b583cd41f680006133ee",
+      "expected_sha256": "023ec6b4c7d6e160d322988677e8d2fad36f8e871c43b583cd41f680006133ee",
+      "match": true,
+      "size": 20726,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/javascript; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:24:33 GMT",
+        "x-vercel-id": "iad1::hdhrr-1796840673171-3db8701523f6"
+      }
+    },
+    {
+      "path": "/game/expansion/artifacts.js",
+      "status": 200,
+      "sha256": "01a104d78bcc03b4712ce6f699cd4a77108e8e26d376ab306929b0a8df12d5a8",
+      "expected_sha256": "01a104d78bcc03b4712ce6f699cd4a77108e8e26d376ab306929b0a8df12d5a8",
+      "match": true,
+      "size": 4893,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/javascript; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:24:21 GMT",
+        "x-vercel-id": "iad1::wxrtx-1796840661103-3ed2946a24a7"
+      }
+    },
+    {
+      "path": "/game/expansion/synergy.js",
+      "status": 200,
+      "sha256": "47119e8d17137d4dc216dd1e85996cb58650c13d536424e3f7d7be9ee4d18c8d",
+      "expected_sha256": "47119e8d17137d4dc216dd1e85996cb58650c13d536424e3f7d7be9ee4d18c8d",
+      "match": true,
+      "size": 11588,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "application/javascript; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:24:57 GMT",
+        "x-vercel-id": "iad1::wnp4q-1796840696998-503b5f4ba8c5"
+      }
+    },
+    {
+      "path": "/expansion.css",
+      "status": 200,
+      "sha256": "9f5ffcd2ffaa174f9767b8068ce8b20b6ca3b87779901b18198016c00535b5b6",
+      "expected_sha256": "9f5ffcd2ffaa174f9767b8068ce8b20b6ca3b87779901b18198016c00535b5b6",
+      "match": true,
+      "size": 3586,
+      "headers": {
+        "cache-control": "public, max-age=0, must-revalidate",
+        "content-type": "text/css; charset=utf-8",
+        "date": "Wed, 09 Dec 2026 18:24:27 GMT",
+        "x-vercel-id": "iad1::hdb6t-1796840667244-9cc9dfc93433"
+      }
+    }
+  ],
+  "index_source_prefix_match": true,
+  "index_addition": "Vercel Preview feedback toolbar only",
+  "status": "PASS"
+}

@@ -1,5 +1,7 @@
 # Triển khai TTPT-EXP-002-R2
 
+> Cập nhật sau phát hành 10/12/2026: Chủ dự án đã cho phép Preview và Beta; Gate H–I đã PASS tại runtime e8d5584. Các dòng giữ deploy trong tài liệu này ghi trạng thái lịch sử trước quyền mới. Xem [báo cáo phát hành](RELEASE_TTPT_EXP_002_R2.md) và [checkpoint hiện hành](../CHECKPOINT.json).
+
 Ngày hồ sơ: 10/12/2026, Asia/Ho_Chi_Minh. Ứng viên V0.4.4-alpha.1, save8. Hồ sơ này ghi implementation và kết quả cục bộ trước CI; kết quả CI và release được chốt bằng đúng SHA tại checkpoint tiếp theo, không suy diễn từ tài liệu.
 
 ## Nguồn, giới hạn và phương án lưu trữ

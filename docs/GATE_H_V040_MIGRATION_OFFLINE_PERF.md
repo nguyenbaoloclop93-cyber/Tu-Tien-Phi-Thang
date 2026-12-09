@@ -1,5 +1,7 @@
 # GATE H – V0.4.0 STABLE migration, PWA offline and browser performance
 
+> Cập nhật sau phát hành 10/12/2026: Chủ dự án đã cho phép Preview và Beta; Gate H–I đã PASS tại runtime e8d5584. Các dòng giữ deploy trong tài liệu này ghi trạng thái lịch sử trước quyền mới. Xem [báo cáo phát hành](RELEASE_TTPT_EXP_002_R2.md) và [checkpoint hiện hành](../CHECKPOINT.json).
+
 ## Consolidation update — 2026-12-10 (Asia/Ho_Chi_Minh)
 
 The historical report below describes the original V5/V6 QA branch. The consolidated suite targets the current `SAVE_VERSION`, preserves EXP001 V2 and UX002, and explicitly verifies the V6→V7 carry conversion (`oldCarry * 100`) exactly once. Future schemas are rejected without fallback or replacement of existing slots.

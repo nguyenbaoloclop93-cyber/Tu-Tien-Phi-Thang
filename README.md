@@ -4,7 +4,7 @@
 
 Nhánh phát triển hiện hành: **development/consolidated-source**. Bản này triển khai đề xuất **TTPT-EXP-002-R2**, kế thừa EXP-001 V2, UX-002 và bộ kiểm thử Gate H từ nguồn đã xác minh. Không sử dụng V0.4.3 làm nền. Phạm vi chỉ Phàm Giới; phiên bản bản lưu là **8**.
 
-**Trạng thái phát hành:** A–G đã PASS tại mã c937558, H–I đang BLOCKED bởi lệnh không deploy; [báo cáo nghiệm thu](docs/ACCEPTANCE_TTPT_EXP_002_R2.md) ghi phạm vi và bằng chứng. Beta công khai vẫn là V0.4.2-beta.1 tại runtime `705001944bda91bcf81da02585a3b5bf220b6f30`. STABLE và dữ liệu người chơi được giữ nguyên. Kết quả nghiệm thu cập nhật được lưu cùng checkpoint tại [hồ sơ nghiệm thu](https://drive.google.com/drive/folders/1vErDAu419vT_tYtGgMtwiN5EyxjGDzpY); CI của nhánh là bằng chứng cho đúng mã đang kiểm tra.
+**Trạng thái phát hành:** Gate **A–I PASS trong phạm vi QA**; V0.4.4 đã hoạt động trên [Beta](https://tu-tien-phi-thang-beta.vercel.app/) từ 01:29:06 ngày 10/12/2026 (UTC+7). Runtime bất biến `e8d55847901d47d1b8a22caa79dd65c05a338165`, build `0.4.4-alpha.1` trên kênh Beta, save8. [Báo cáo phát hành](docs/RELEASE_TTPT_EXP_002_R2.md) và [CHECKPOINT](CHECKPOINT.json) là trạng thái hiện hành; hồ sơ A–G trước quyền deploy mới được giữ làm lịch sử. [CI đúng runtime](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391) đã PASS; Preview và13 URL Beta công khai được xác minh riêng. STABLE, main, scope lưu và dữ liệu người chơi giữ nguyên; dùng project Hobby hiện có. Các thay đổi hồ sơ sau release không thay mã đã triển khai.
 
 ### Nội dung mới
 
@@ -48,6 +48,9 @@ PWA có bước xác minh truy cập online ban đầu, sau đó cache tài nguy
 
 ### Tài liệu hiện hành
 
+- [Báo cáo phát hành A–I](docs/RELEASE_TTPT_EXP_002_R2.md)
+- [Gói bằng chứng A–I và source](https://drive.google.com/file/d/1gRIi7uBrQCbEuznTkX3yEXANuigd1Px6/view)
+- [Checkpoint phát hành đã lưu](https://drive.google.com/file/d/1ZyY3K4V8-eGAN5UhkEfJWH_wNeRJPlBV/view)
 - [Phạm vi được duyệt](docs/APPROVED_SPEC_TTPT_EXP_002_R2.md)
 - [Triển khai và ma trận nghiệm thu](docs/IMPLEMENTATION_TTPT_EXP_002_R2.md)
 - [Checkpoint](CHECKPOINT.json)

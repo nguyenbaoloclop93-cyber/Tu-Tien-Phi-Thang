@@ -1,0 +1,50 @@
+{
+  "source_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+  "source_tree": "ea9af03dfbe30be7637a23394344c64fae5670d3",
+  "authorization": "User explicitly authorized Preview and Beta for Gates H–I in this turn; keep STABLE/main/player data/cost limits.",
+  "beta": {
+    "id": "dpl_wgYwiU1x4SZ5tRCpnzsALxMpy3ut",
+    "name": "tu-tien-phi-thang-beta",
+    "url": "tu-tien-phi-thang-beta-q5pkutds8-tu-tien-phi-thang.vercel.app",
+    "type": "LAMBDAS",
+    "state": "READY",
+    "createdAt": 1796840941370,
+    "project": {
+      "id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+      "name": "tu-tien-phi-thang-beta",
+      "framework": null
+    },
+    "meta": {
+      "githubCommitRef": "development/consolidated-source",
+      "githubCommitSha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+      "githubCommitMessage": "docs(EXP002): record verified A-G acceptance and 25 recoverable cleanup receipts; hold deployment",
+      "githubRepo": "Tu-Tien-Phi-Thang",
+      "githubOrg": "nguyenbaoloclop93-cyber"
+    },
+    "alias": [
+      "tu-tien-phi-thang-beta.vercel.app",
+      "tu-tien-phi-thang-beta-tu-tien-phi-thang.vercel.app",
+      "tu-tien-phi-thang-beta-git-development-047cf6-tu-tien-phi-thang.vercel.app"
+    ],
+    "target": "production",
+    "regions": [
+      "iad1"
+    ],
+    "buildingAt": 1796840942461,
+    "ready": 1796840946413,
+    "readyState": "READY",
+    "source": "redeploy",
+    "aliasError": null
+  },
+  "cost": {
+    "plan": "hobby",
+    "existing_project": true,
+    "new_services": false
+  },
+  "rollback": {
+    "deployment_id": "dpl_HytgNojn1EmcbedpWoRKigUx7sxs",
+    "source_sha": "705001944bda91bcf81da02585a3b5bf220b6f30",
+    "save_version": 7,
+    "warning": "Reader7 cannot read save8; retain save8/preserved data. No destructive downgrade."
+  }
+}
