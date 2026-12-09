@@ -43,7 +43,7 @@ export function autoPermitted(c,info) {
   const rules = {...autoDefaults,...c.breakPlan};
   const rank = c.stage ? (STAGES[c.stage].realm-1)*60+c.realmLevel : 0;
   if (rank >= rules.stopRank || !info.ready || info.chance < c.threshold) return false;
-  if (info.minor) return rules.autoMinor;
+  if (info.minor) return rules.autoMinor && BigInt(c.stones)-BigInt(info.cost)>=BigInt(rules.stoneReserve);
   if (!(c.realmLevel===60 || !c.stage ? rules.autoMajor : rules.autoPhase)) return false;
   return c.failures < rules.maxRetries && BigInt(c.stones)-BigInt(info.cost)>=BigInt(rules.stoneReserve)
     && (!info.grade || (info.grade>=rules.minGrade && info.usable>rules.pillReserve));
