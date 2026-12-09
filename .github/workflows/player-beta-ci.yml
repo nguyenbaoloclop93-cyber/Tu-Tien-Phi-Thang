@@ -21,6 +21,8 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Guided natural economy (20 scenarios x 365 days)
+        run: node qa/g8-natural-economy.mjs
       - name: Exclude developer tools
         run: |
           test ! -f dist/game/sandbox.js
