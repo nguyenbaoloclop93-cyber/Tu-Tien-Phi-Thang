@@ -245,8 +245,9 @@ async function doAct(command) {
   const [a, ...rest] = command.split(':'), id = rest.join(':');
   if(!sessionOpen())return;
   if(a==='sandbox-panel'&&sandboxMode()){
-    show(dialogHead('Developer Panel','Tạo nhân vật thử nghiệm mới; không ghi đè nhân vật cũ.')+'<form id="sandboxform"><label>Cảnh giới (0–10)<input name="realm" type="number" min="0" max="10" value="10" required></label><label>Cấp độ (1–60)<input name="level" type="number" min="1" max="60" value="60" required></label><button type="submit">Tạo nhân vật Full Access</button></form>','sandbox');return;
+    show(dialogHead('Developer Panel','Tạo nhân vật mới hoặc bổ sung linh thạch cho nhân vật Sandbox hiện tại.')+'<form id="sandboxform"><label>Cảnh giới (0–10)<input name="realm" type="number" min="0" max="10" value="10" required></label><label>Cấp độ (1–60)<input name="level" type="number" min="1" max="60" value="60" required></label><button type="submit">Tạo nhân vật Full Access</button></form><form id="sandboxresources"><label>Linh thạch cần cộng<input name="stones" type="text" inputmode="numeric" pattern="[0-9]{1,30}" required value="1000000"></label><button type="submit">Cộng linh thạch</button></form>','sandbox');return;
   }
+  if(command==='signout'&&sandboxMode()){if(character)await mutate();location.href='./';return;}
   if(command==='signout'){
     if(character)await mutate();
     if(!navigator.onLine){notify('Tiến trình đã lưu. Cần kết nối mạng để đăng xuất ChatGPT.');return}
@@ -382,7 +383,13 @@ document.addEventListener('submit', e => {
   const form = e.target;
   if(daoUI.submit(form))return;
   if(expansion.formIds.includes(form.id)){const run=expansion.submit(form);const button=form.querySelector('[type=submit]');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
-  if(form.id==='sandboxform'&&sandboxMode()){
+  if(form.id==='sandboxresources'&&sandboxMode()&&sessionOpen()){
+    const amount=String(form.elements.stones.value);
+    if(!/^[0-9]{1,30}$/.test(amount))return;
+    const submit=form.querySelector('[type=submit]');submit.disabled=true;
+    enqueue(async()=>{try{await mutate(c=>{const next=BigInt(c.stones)+BigInt(amount);if(next.toString().length>500)throw Error('Vượt giới hạn linh thạch.');c.stones=next.toString();});close();render();notify('Đã cộng linh thạch Sandbox.');}finally{submit.disabled=false;}});return;
+  }
+  if(form.id==='sandboxform'&&sandboxMode()&&sessionOpen()){
     const realm=Number(form.elements.realm.value),level=Number(form.elements.level.value);
     enqueue(async()=>{if(character)await mutate();const c=await addSlot(sandboxCharacter(realm,level));await selectSlot(c.id);close();goAfterSelection();});return;
   }
