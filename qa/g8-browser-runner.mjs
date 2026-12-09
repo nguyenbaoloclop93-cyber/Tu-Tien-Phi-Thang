@@ -5,6 +5,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
 import {runV3BrowserChecks} from './v3-browser-checks.mjs';
 import {runQiBrowserChecks} from './qi-browser-checks.mjs';
+import {runGateHBrowser} from './gateh-browser.mjs';
 const DIR='qa/results';
 await mkdir(DIR,{recursive:true});
 const server=spawn(process.execPath,['scripts/preview.mjs','--port','4177'],{stdio:'pipe'});
@@ -36,6 +37,7 @@ try{
  if(summary.result?.includes('Đạt ')){
    summary.checks.push(...await runV3BrowserChecks(browser));
    summary.checks.push(...await runQiBrowserChecks(browser));
+   summary.checks.push(...await runGateHBrowser(browser));
  }
  if(!summary.result)summary.result=await page.locator('#result').textContent();
  summary.status=summary.result?.includes('Đạt ')&&summary.errors.length===0?'PASS':'FAIL';

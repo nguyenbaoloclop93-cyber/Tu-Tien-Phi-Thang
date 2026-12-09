@@ -1,0 +1,3622 @@
+[
+  {
+    "saveVersion": 4,
+    "gameVersion": "0.4.0-rc.1",
+    "id": "00000000-0000-4000-8000-000000000000",
+    "name": "QA Legacy 0",
+    "avatar": "son",
+    "gender": "Không xác định",
+    "origin": "pham",
+    "root": "moc",
+    "body": "pham",
+    "talent": "minh",
+    "difficulty": "normal",
+    "seed": "gateh-stable-0",
+    "custom": {
+      "name": "Tùy Chỉnh",
+      "rate": 1,
+      "chance": 0,
+      "enemy": 1,
+      "reward": 1,
+      "hours": 8,
+      "loss": 0.14
+    },
+    "rng": 2767422266,
+    "createdAt": 1733650000000,
+    "lastAt": 1733650000000,
+    "worldMs": 0,
+    "stage": 0,
+    "qi": "0",
+    "carry": 0,
+    "stones": "147",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "quality": "trung",
+    "hp": 1,
+    "training": true,
+    "autoBreak": false,
+    "threshold": 90,
+    "failures": 0,
+    "wins": 0,
+    "battle": null,
+    "logs": [
+      {
+        "at": 1733650000000,
+        "type": "system",
+        "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+      }
+    ],
+    "clockWarn": false,
+    "healCarry": 0,
+    "journey": {
+      "area": "village",
+      "gear": [],
+      "equipped": {},
+      "serial": 0,
+      "locked": {},
+      "received": {},
+      "visits": {
+        "village": 0
+      },
+      "bosses": {},
+      "hidden": {},
+      "claimed": [],
+      "bestRarity": -1,
+      "bestPlus": 0,
+      "latestRare": "",
+      "earned": "0",
+      "rewardQi": "0",
+      "fights": 0,
+      "lastFight": null,
+      "mp": 0,
+      "mpCarry": 0,
+      "pillReady": {},
+      "buffs": {},
+      "tactic": "balanced",
+      "strategy": {
+        "priority": [
+          "slash",
+          "venom",
+          "shield",
+          "mend"
+        ],
+        "hp": 42,
+        "mp": 22,
+        "retreat": 0,
+        "maxPills": 2,
+        "guard": 55
+      },
+      "farm": {
+        "active": false,
+        "wait": 0,
+        "max": 10,
+        "losses": 2,
+        "rest": true,
+        "needPills": false,
+        "salvage": -1,
+        "sell": -1,
+        "session": {
+          "elapsed": 0,
+          "battles": 0,
+          "wins": 0,
+          "losses": 0,
+          "retreats": 0,
+          "streak": 0,
+          "stones": "0",
+          "qi": "0",
+          "drops": 0,
+          "pills": 0,
+          "spent": "0",
+          "reason": ""
+        }
+      }
+    },
+    "dao": {
+      "primary": null,
+      "secondary": null,
+      "paths": {},
+      "library": {
+        "sword1": {
+          "copies": 1,
+          "learned": false,
+          "level": 0,
+          "xp": 0,
+          "favorite": false,
+          "locked": false
+        }
+      },
+      "slots": {},
+      "arts": [],
+      "rules": {},
+      "artLevels": {},
+      "focus": null,
+      "roots": [
+        "moc"
+      ],
+      "purity": 0,
+      "awake": 0,
+      "physique": "pham",
+      "evolutions": 0,
+      "gifts": {},
+      "nodes": {},
+      "points": 0,
+      "realmCredit": 0,
+      "channels": {},
+      "foundation": 1,
+      "foundationMode": "quick",
+      "mind": 0,
+      "resolve": 0,
+      "wisdom": 0,
+      "demons": 0,
+      "karma": 0,
+      "merit": 0,
+      "insight": 0,
+      "study": null,
+      "taskTarget": null,
+      "practiceCarry": 0,
+      "autoCarry": 0,
+      "inspiration": 0,
+      "preparation": {},
+      "legacies": {},
+      "fused": {},
+      "claimed": [],
+      "auto": {
+        "practice": false,
+        "mastery": false,
+        "insight": false,
+        "pages": false,
+        "meridian": false,
+        "foundation": false,
+        "calm": false,
+        "arts": false
+      },
+      "reserve": 20,
+      "budget": 100,
+      "spent": 0,
+      "limit": 3,
+      "uses": 0,
+      "builds": [
+        {
+          "id": "build1",
+          "name": "Tu luyện",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build2",
+          "name": "Săn quái",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "attack",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build3",
+          "name": "Khiêu chiến Boss",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "custom",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 60,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 65
+          }
+        },
+        {
+          "id": "build4",
+          "name": "Phòng thủ",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "defense",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 65,
+            "mp": 22,
+            "retreat": 15,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build5",
+          "name": "Tùy chỉnh",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        }
+      ],
+      "buildSerial": 5,
+      "practiceTotal": 0,
+      "seen": {},
+      "receipts": []
+    },
+    "trades": {
+      "serial": 0,
+      "revision": 0,
+      "clock": 0,
+      "primary": null,
+      "secondary": null,
+      "jobs": {},
+      "plans": {},
+      "learned": {},
+      "queue": [],
+      "counts": {},
+      "claimed": {},
+      "field": [
+        null
+      ],
+      "mine": null,
+      "nodes": {},
+      "egg": null,
+      "pet": null,
+      "relic": null,
+      "spirit": null,
+      "sigils": {},
+      "array": null,
+      "charm": null,
+      "forecast": null,
+      "divineReady": 0,
+      "sealed": null,
+      "furnace": "clayFurnace",
+      "fire": "hearthFire",
+      "furnaces": {
+        "clayFurnace": 1
+      },
+      "fires": {
+        "hearthFire": 1
+      },
+      "poison": 0,
+      "boosts": {},
+      "merit": {},
+      "qualities": {},
+      "marks": {},
+      "favorite": {},
+      "market": {
+        "stock": {},
+        "auctions": [],
+        "orders": {},
+        "rep": 0,
+        "income": "0",
+        "expense": "0",
+        "history": []
+      },
+      "auto": {
+        "enabled": false,
+        "actions": [],
+        "recipe": null,
+        "budget": 0,
+        "reserve": 0,
+        "target": 1,
+        "spent": 0
+      },
+      "receipts": []
+    }
+  },
+  {
+    "saveVersion": 4,
+    "gameVersion": "0.4.0-rc.1",
+    "id": "00000000-0000-4000-8000-000000000001",
+    "name": "QA Legacy 1",
+    "avatar": "son",
+    "gender": "Không xác định",
+    "origin": "pham",
+    "root": "moc",
+    "body": "pham",
+    "talent": "minh",
+    "difficulty": "normal",
+    "seed": "gateh-stable-1",
+    "custom": {
+      "name": "Tùy Chỉnh",
+      "rate": 1,
+      "chance": 0,
+      "enemy": 1,
+      "reward": 1,
+      "hours": 8,
+      "loss": 0.14
+    },
+    "rng": 1878514883,
+    "createdAt": 1733650010000,
+    "lastAt": 1733650010000,
+    "worldMs": 0,
+    "stage": 1,
+    "qi": "0",
+    "carry": 0,
+    "stones": "158",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "quality": "trung",
+    "hp": 1,
+    "training": true,
+    "autoBreak": false,
+    "threshold": 90,
+    "failures": 0,
+    "wins": 0,
+    "battle": null,
+    "logs": [
+      {
+        "at": 1733650010000,
+        "type": "system",
+        "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+      }
+    ],
+    "clockWarn": false,
+    "healCarry": 0,
+    "journey": {
+      "area": "village",
+      "gear": [],
+      "equipped": {},
+      "serial": 0,
+      "locked": {},
+      "received": {},
+      "visits": {
+        "village": 0
+      },
+      "bosses": {},
+      "hidden": {},
+      "claimed": [],
+      "bestRarity": -1,
+      "bestPlus": 0,
+      "latestRare": "",
+      "earned": "0",
+      "rewardQi": "0",
+      "fights": 0,
+      "lastFight": null,
+      "mp": 0,
+      "mpCarry": 0,
+      "pillReady": {},
+      "buffs": {},
+      "tactic": "balanced",
+      "strategy": {
+        "priority": [
+          "slash",
+          "venom",
+          "shield",
+          "mend"
+        ],
+        "hp": 42,
+        "mp": 22,
+        "retreat": 0,
+        "maxPills": 2,
+        "guard": 55
+      },
+      "farm": {
+        "active": false,
+        "wait": 0,
+        "max": 10,
+        "losses": 2,
+        "rest": true,
+        "needPills": false,
+        "salvage": -1,
+        "sell": -1,
+        "session": {
+          "elapsed": 0,
+          "battles": 0,
+          "wins": 0,
+          "losses": 0,
+          "retreats": 0,
+          "streak": 0,
+          "stones": "0",
+          "qi": "0",
+          "drops": 0,
+          "pills": 0,
+          "spent": "0",
+          "reason": ""
+        }
+      }
+    },
+    "dao": {
+      "primary": null,
+      "secondary": null,
+      "paths": {},
+      "library": {
+        "sword1": {
+          "copies": 1,
+          "learned": false,
+          "level": 0,
+          "xp": 0,
+          "favorite": false,
+          "locked": false
+        }
+      },
+      "slots": {},
+      "arts": [],
+      "rules": {},
+      "artLevels": {},
+      "focus": null,
+      "roots": [
+        "moc"
+      ],
+      "purity": 0,
+      "awake": 0,
+      "physique": "pham",
+      "evolutions": 0,
+      "gifts": {},
+      "nodes": {},
+      "points": 0,
+      "realmCredit": 0,
+      "channels": {},
+      "foundation": 1,
+      "foundationMode": "quick",
+      "mind": 0,
+      "resolve": 0,
+      "wisdom": 0,
+      "demons": 0,
+      "karma": 0,
+      "merit": 0,
+      "insight": 0,
+      "study": null,
+      "taskTarget": null,
+      "practiceCarry": 0,
+      "autoCarry": 0,
+      "inspiration": 0,
+      "preparation": {},
+      "legacies": {},
+      "fused": {},
+      "claimed": [],
+      "auto": {
+        "practice": false,
+        "mastery": false,
+        "insight": false,
+        "pages": false,
+        "meridian": false,
+        "foundation": false,
+        "calm": false,
+        "arts": false
+      },
+      "reserve": 20,
+      "budget": 100,
+      "spent": 0,
+      "limit": 3,
+      "uses": 0,
+      "builds": [
+        {
+          "id": "build1",
+          "name": "Tu luyện",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build2",
+          "name": "Săn quái",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "attack",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build3",
+          "name": "Khiêu chiến Boss",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "custom",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 60,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 65
+          }
+        },
+        {
+          "id": "build4",
+          "name": "Phòng thủ",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "defense",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 65,
+            "mp": 22,
+            "retreat": 15,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build5",
+          "name": "Tùy chỉnh",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        }
+      ],
+      "buildSerial": 5,
+      "practiceTotal": 0,
+      "seen": {},
+      "receipts": []
+    },
+    "trades": {
+      "serial": 0,
+      "revision": 0,
+      "clock": 0,
+      "primary": null,
+      "secondary": null,
+      "jobs": {},
+      "plans": {},
+      "learned": {},
+      "queue": [],
+      "counts": {},
+      "claimed": {},
+      "field": [
+        null
+      ],
+      "mine": null,
+      "nodes": {},
+      "egg": null,
+      "pet": null,
+      "relic": null,
+      "spirit": null,
+      "sigils": {},
+      "array": null,
+      "charm": null,
+      "forecast": null,
+      "divineReady": 0,
+      "sealed": null,
+      "furnace": "clayFurnace",
+      "fire": "hearthFire",
+      "furnaces": {
+        "clayFurnace": 1
+      },
+      "fires": {
+        "hearthFire": 1
+      },
+      "poison": 0,
+      "boosts": {},
+      "merit": {},
+      "qualities": {},
+      "marks": {},
+      "favorite": {},
+      "market": {
+        "stock": {},
+        "auctions": [],
+        "orders": {},
+        "rep": 0,
+        "income": "0",
+        "expense": "0",
+        "history": []
+      },
+      "auto": {
+        "enabled": false,
+        "actions": [],
+        "recipe": null,
+        "budget": 0,
+        "reserve": 0,
+        "target": 1,
+        "spent": 0
+      },
+      "receipts": []
+    }
+  },
+  {
+    "saveVersion": 4,
+    "gameVersion": "0.4.0-rc.1",
+    "id": "00000000-0000-4000-8000-000000000003",
+    "name": "QA Legacy 3",
+    "avatar": "son",
+    "gender": "Không xác định",
+    "origin": "pham",
+    "root": "moc",
+    "body": "pham",
+    "talent": "minh",
+    "difficulty": "normal",
+    "seed": "gateh-stable-3",
+    "custom": {
+      "name": "Tùy Chỉnh",
+      "rate": 1,
+      "chance": 0,
+      "enemy": 1,
+      "reward": 1,
+      "hours": 8,
+      "loss": 0.14
+    },
+    "rng": 3656329649,
+    "createdAt": 1733650030000,
+    "lastAt": 1733650030000,
+    "worldMs": 0,
+    "stage": 3,
+    "qi": "0",
+    "carry": 0,
+    "stones": "180",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "quality": "ha",
+    "hp": 1,
+    "training": true,
+    "autoBreak": false,
+    "threshold": 90,
+    "failures": 0,
+    "wins": 0,
+    "battle": null,
+    "logs": [
+      {
+        "at": 1733650030000,
+        "type": "system",
+        "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+      }
+    ],
+    "clockWarn": false,
+    "healCarry": 0,
+    "journey": {
+      "area": "village",
+      "gear": [],
+      "equipped": {},
+      "serial": 0,
+      "locked": {},
+      "received": {},
+      "visits": {
+        "village": 0
+      },
+      "bosses": {},
+      "hidden": {},
+      "claimed": [],
+      "bestRarity": -1,
+      "bestPlus": 0,
+      "latestRare": "",
+      "earned": "0",
+      "rewardQi": "0",
+      "fights": 0,
+      "lastFight": null,
+      "mp": 0,
+      "mpCarry": 0,
+      "pillReady": {},
+      "buffs": {},
+      "tactic": "balanced",
+      "strategy": {
+        "priority": [
+          "slash",
+          "venom",
+          "shield",
+          "mend"
+        ],
+        "hp": 42,
+        "mp": 22,
+        "retreat": 0,
+        "maxPills": 2,
+        "guard": 55
+      },
+      "farm": {
+        "active": false,
+        "wait": 0,
+        "max": 10,
+        "losses": 2,
+        "rest": true,
+        "needPills": false,
+        "salvage": -1,
+        "sell": -1,
+        "session": {
+          "elapsed": 0,
+          "battles": 0,
+          "wins": 0,
+          "losses": 0,
+          "retreats": 0,
+          "streak": 0,
+          "stones": "0",
+          "qi": "0",
+          "drops": 0,
+          "pills": 0,
+          "spent": "0",
+          "reason": ""
+        }
+      }
+    },
+    "dao": {
+      "primary": null,
+      "secondary": null,
+      "paths": {},
+      "library": {
+        "sword1": {
+          "copies": 1,
+          "learned": false,
+          "level": 0,
+          "xp": 0,
+          "favorite": false,
+          "locked": false
+        }
+      },
+      "slots": {},
+      "arts": [],
+      "rules": {},
+      "artLevels": {},
+      "focus": null,
+      "roots": [
+        "moc"
+      ],
+      "purity": 0,
+      "awake": 0,
+      "physique": "pham",
+      "evolutions": 0,
+      "gifts": {},
+      "nodes": {},
+      "points": 0,
+      "realmCredit": 0,
+      "channels": {},
+      "foundation": 1,
+      "foundationMode": "quick",
+      "mind": 0,
+      "resolve": 0,
+      "wisdom": 0,
+      "demons": 0,
+      "karma": 0,
+      "merit": 0,
+      "insight": 0,
+      "study": null,
+      "taskTarget": null,
+      "practiceCarry": 0,
+      "autoCarry": 0,
+      "inspiration": 0,
+      "preparation": {},
+      "legacies": {},
+      "fused": {},
+      "claimed": [],
+      "auto": {
+        "practice": false,
+        "mastery": false,
+        "insight": false,
+        "pages": false,
+        "meridian": false,
+        "foundation": false,
+        "calm": false,
+        "arts": false
+      },
+      "reserve": 20,
+      "budget": 100,
+      "spent": 0,
+      "limit": 3,
+      "uses": 0,
+      "builds": [
+        {
+          "id": "build1",
+          "name": "Tu luyện",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build2",
+          "name": "Săn quái",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "attack",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build3",
+          "name": "Khiêu chiến Boss",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "custom",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 60,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 65
+          }
+        },
+        {
+          "id": "build4",
+          "name": "Phòng thủ",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "defense",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 65,
+            "mp": 22,
+            "retreat": 15,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build5",
+          "name": "Tùy chỉnh",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        }
+      ],
+      "buildSerial": 5,
+      "practiceTotal": 0,
+      "seen": {},
+      "receipts": []
+    },
+    "trades": {
+      "serial": 0,
+      "revision": 0,
+      "clock": 0,
+      "primary": null,
+      "secondary": null,
+      "jobs": {},
+      "plans": {},
+      "learned": {},
+      "queue": [],
+      "counts": {},
+      "claimed": {},
+      "field": [
+        null
+      ],
+      "mine": null,
+      "nodes": {},
+      "egg": null,
+      "pet": null,
+      "relic": null,
+      "spirit": null,
+      "sigils": {},
+      "array": null,
+      "charm": null,
+      "forecast": null,
+      "divineReady": 0,
+      "sealed": null,
+      "furnace": "clayFurnace",
+      "fire": "hearthFire",
+      "furnaces": {
+        "clayFurnace": 1
+      },
+      "fires": {
+        "hearthFire": 1
+      },
+      "poison": 0,
+      "boosts": {},
+      "merit": {},
+      "qualities": {},
+      "marks": {},
+      "favorite": {},
+      "market": {
+        "stock": {},
+        "auctions": [],
+        "orders": {},
+        "rep": 0,
+        "income": "0",
+        "expense": "0",
+        "history": []
+      },
+      "auto": {
+        "enabled": false,
+        "actions": [],
+        "recipe": null,
+        "budget": 0,
+        "reserve": 0,
+        "target": 1,
+        "spent": 0
+      },
+      "receipts": []
+    }
+  },
+  {
+    "saveVersion": 4,
+    "gameVersion": "0.4.0-rc.1",
+    "id": "00000000-0000-4000-8000-000000000004",
+    "name": "QA Legacy 4",
+    "avatar": "son",
+    "gender": "Không xác định",
+    "origin": "pham",
+    "root": "moc",
+    "body": "pham",
+    "talent": "minh",
+    "difficulty": "normal",
+    "seed": "gateh-stable-4",
+    "custom": {
+      "name": "Tùy Chỉnh",
+      "rate": 1,
+      "chance": 0,
+      "enemy": 1,
+      "reward": 1,
+      "hours": 8,
+      "loss": 0.14
+    },
+    "rng": 3506760030,
+    "createdAt": 1733650040000,
+    "lastAt": 1733650040000,
+    "worldMs": 0,
+    "stage": 4,
+    "qi": "0",
+    "carry": 0,
+    "stones": "191",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "quality": "ha",
+    "hp": 1,
+    "training": true,
+    "autoBreak": false,
+    "threshold": 90,
+    "failures": 0,
+    "wins": 0,
+    "battle": null,
+    "logs": [
+      {
+        "at": 1733650040000,
+        "type": "system",
+        "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+      }
+    ],
+    "clockWarn": false,
+    "healCarry": 0,
+    "journey": {
+      "area": "village",
+      "gear": [],
+      "equipped": {},
+      "serial": 0,
+      "locked": {},
+      "received": {},
+      "visits": {
+        "village": 0
+      },
+      "bosses": {},
+      "hidden": {},
+      "claimed": [],
+      "bestRarity": -1,
+      "bestPlus": 0,
+      "latestRare": "",
+      "earned": "0",
+      "rewardQi": "0",
+      "fights": 0,
+      "lastFight": null,
+      "mp": 0,
+      "mpCarry": 0,
+      "pillReady": {},
+      "buffs": {},
+      "tactic": "balanced",
+      "strategy": {
+        "priority": [
+          "slash",
+          "venom",
+          "shield",
+          "mend"
+        ],
+        "hp": 42,
+        "mp": 22,
+        "retreat": 0,
+        "maxPills": 2,
+        "guard": 55
+      },
+      "farm": {
+        "active": false,
+        "wait": 0,
+        "max": 10,
+        "losses": 2,
+        "rest": true,
+        "needPills": false,
+        "salvage": -1,
+        "sell": -1,
+        "session": {
+          "elapsed": 0,
+          "battles": 0,
+          "wins": 0,
+          "losses": 0,
+          "retreats": 0,
+          "streak": 0,
+          "stones": "0",
+          "qi": "0",
+          "drops": 0,
+          "pills": 0,
+          "spent": "0",
+          "reason": ""
+        }
+      }
+    },
+    "dao": {
+      "primary": null,
+      "secondary": null,
+      "paths": {},
+      "library": {
+        "sword1": {
+          "copies": 1,
+          "learned": false,
+          "level": 0,
+          "xp": 0,
+          "favorite": false,
+          "locked": false
+        }
+      },
+      "slots": {},
+      "arts": [],
+      "rules": {},
+      "artLevels": {},
+      "focus": null,
+      "roots": [
+        "moc"
+      ],
+      "purity": 0,
+      "awake": 0,
+      "physique": "pham",
+      "evolutions": 0,
+      "gifts": {},
+      "nodes": {},
+      "points": 0,
+      "realmCredit": 0,
+      "channels": {},
+      "foundation": 1,
+      "foundationMode": "quick",
+      "mind": 0,
+      "resolve": 0,
+      "wisdom": 0,
+      "demons": 0,
+      "karma": 0,
+      "merit": 0,
+      "insight": 0,
+      "study": null,
+      "taskTarget": null,
+      "practiceCarry": 0,
+      "autoCarry": 0,
+      "inspiration": 0,
+      "preparation": {},
+      "legacies": {},
+      "fused": {},
+      "claimed": [],
+      "auto": {
+        "practice": false,
+        "mastery": false,
+        "insight": false,
+        "pages": false,
+        "meridian": false,
+        "foundation": false,
+        "calm": false,
+        "arts": false
+      },
+      "reserve": 20,
+      "budget": 100,
+      "spent": 0,
+      "limit": 3,
+      "uses": 0,
+      "builds": [
+        {
+          "id": "build1",
+          "name": "Tu luyện",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build2",
+          "name": "Săn quái",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "attack",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build3",
+          "name": "Khiêu chiến Boss",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "custom",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 60,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 65
+          }
+        },
+        {
+          "id": "build4",
+          "name": "Phòng thủ",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "defense",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 65,
+            "mp": 22,
+            "retreat": 15,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build5",
+          "name": "Tùy chỉnh",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        }
+      ],
+      "buildSerial": 5,
+      "practiceTotal": 0,
+      "seen": {},
+      "receipts": []
+    },
+    "trades": {
+      "serial": 0,
+      "revision": 0,
+      "clock": 0,
+      "primary": null,
+      "secondary": null,
+      "jobs": {},
+      "plans": {},
+      "learned": {},
+      "queue": [],
+      "counts": {},
+      "claimed": {},
+      "field": [
+        null
+      ],
+      "mine": null,
+      "nodes": {},
+      "egg": null,
+      "pet": null,
+      "relic": null,
+      "spirit": null,
+      "sigils": {},
+      "array": null,
+      "charm": null,
+      "forecast": null,
+      "divineReady": 0,
+      "sealed": null,
+      "furnace": "clayFurnace",
+      "fire": "hearthFire",
+      "furnaces": {
+        "clayFurnace": 1
+      },
+      "fires": {
+        "hearthFire": 1
+      },
+      "poison": 0,
+      "boosts": {},
+      "merit": {},
+      "qualities": {},
+      "marks": {},
+      "favorite": {},
+      "market": {
+        "stock": {},
+        "auctions": [],
+        "orders": {},
+        "rep": 0,
+        "income": "0",
+        "expense": "0",
+        "history": []
+      },
+      "auto": {
+        "enabled": false,
+        "actions": [],
+        "recipe": null,
+        "budget": 0,
+        "reserve": 0,
+        "target": 1,
+        "spent": 0
+      },
+      "receipts": []
+    }
+  },
+  {
+    "saveVersion": 4,
+    "gameVersion": "0.4.0-rc.1",
+    "id": "00000000-0000-4000-8000-000000000005",
+    "name": "QA Legacy 5",
+    "avatar": "son",
+    "gender": "Không xác định",
+    "origin": "pham",
+    "root": "moc",
+    "body": "pham",
+    "talent": "minh",
+    "difficulty": "normal",
+    "seed": "gateh-stable-5",
+    "custom": {
+      "name": "Tùy Chỉnh",
+      "rate": 1,
+      "chance": 0,
+      "enemy": 1,
+      "reward": 1,
+      "hours": 8,
+      "loss": 0.14
+    },
+    "rng": 2617852647,
+    "createdAt": 1733650050000,
+    "lastAt": 1733650050000,
+    "worldMs": 0,
+    "stage": 5,
+    "qi": "0",
+    "carry": 0,
+    "stones": "202",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "quality": "trung",
+    "hp": 1,
+    "training": true,
+    "autoBreak": false,
+    "threshold": 90,
+    "failures": 0,
+    "wins": 0,
+    "battle": null,
+    "logs": [
+      {
+        "at": 1733650050000,
+        "type": "system",
+        "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+      }
+    ],
+    "clockWarn": false,
+    "healCarry": 0,
+    "journey": {
+      "area": "village",
+      "gear": [],
+      "equipped": {},
+      "serial": 0,
+      "locked": {},
+      "received": {},
+      "visits": {
+        "village": 0
+      },
+      "bosses": {},
+      "hidden": {},
+      "claimed": [],
+      "bestRarity": -1,
+      "bestPlus": 0,
+      "latestRare": "",
+      "earned": "0",
+      "rewardQi": "0",
+      "fights": 0,
+      "lastFight": null,
+      "mp": 0,
+      "mpCarry": 0,
+      "pillReady": {},
+      "buffs": {},
+      "tactic": "balanced",
+      "strategy": {
+        "priority": [
+          "slash",
+          "venom",
+          "shield",
+          "mend"
+        ],
+        "hp": 42,
+        "mp": 22,
+        "retreat": 0,
+        "maxPills": 2,
+        "guard": 55
+      },
+      "farm": {
+        "active": false,
+        "wait": 0,
+        "max": 10,
+        "losses": 2,
+        "rest": true,
+        "needPills": false,
+        "salvage": -1,
+        "sell": -1,
+        "session": {
+          "elapsed": 0,
+          "battles": 0,
+          "wins": 0,
+          "losses": 0,
+          "retreats": 0,
+          "streak": 0,
+          "stones": "0",
+          "qi": "0",
+          "drops": 0,
+          "pills": 0,
+          "spent": "0",
+          "reason": ""
+        }
+      }
+    },
+    "dao": {
+      "primary": null,
+      "secondary": null,
+      "paths": {},
+      "library": {
+        "sword1": {
+          "copies": 1,
+          "learned": false,
+          "level": 0,
+          "xp": 0,
+          "favorite": false,
+          "locked": false
+        }
+      },
+      "slots": {},
+      "arts": [],
+      "rules": {},
+      "artLevels": {},
+      "focus": null,
+      "roots": [
+        "moc"
+      ],
+      "purity": 0,
+      "awake": 0,
+      "physique": "pham",
+      "evolutions": 0,
+      "gifts": {},
+      "nodes": {},
+      "points": 0,
+      "realmCredit": 0,
+      "channels": {},
+      "foundation": 1,
+      "foundationMode": "quick",
+      "mind": 0,
+      "resolve": 0,
+      "wisdom": 0,
+      "demons": 0,
+      "karma": 0,
+      "merit": 0,
+      "insight": 0,
+      "study": null,
+      "taskTarget": null,
+      "practiceCarry": 0,
+      "autoCarry": 0,
+      "inspiration": 0,
+      "preparation": {},
+      "legacies": {},
+      "fused": {},
+      "claimed": [],
+      "auto": {
+        "practice": false,
+        "mastery": false,
+        "insight": false,
+        "pages": false,
+        "meridian": false,
+        "foundation": false,
+        "calm": false,
+        "arts": false
+      },
+      "reserve": 20,
+      "budget": 100,
+      "spent": 0,
+      "limit": 3,
+      "uses": 0,
+      "builds": [
+        {
+          "id": "build1",
+          "name": "Tu luyện",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build2",
+          "name": "Săn quái",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "attack",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build3",
+          "name": "Khiêu chiến Boss",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "custom",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 60,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 65
+          }
+        },
+        {
+          "id": "build4",
+          "name": "Phòng thủ",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "defense",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 65,
+            "mp": 22,
+            "retreat": 15,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build5",
+          "name": "Tùy chỉnh",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        }
+      ],
+      "buildSerial": 5,
+      "practiceTotal": 0,
+      "seen": {},
+      "receipts": []
+    },
+    "trades": {
+      "serial": 0,
+      "revision": 0,
+      "clock": 0,
+      "primary": null,
+      "secondary": null,
+      "jobs": {},
+      "plans": {},
+      "learned": {},
+      "queue": [],
+      "counts": {},
+      "claimed": {},
+      "field": [
+        null
+      ],
+      "mine": null,
+      "nodes": {},
+      "egg": null,
+      "pet": null,
+      "relic": null,
+      "spirit": null,
+      "sigils": {},
+      "array": null,
+      "charm": null,
+      "forecast": null,
+      "divineReady": 0,
+      "sealed": null,
+      "furnace": "clayFurnace",
+      "fire": "hearthFire",
+      "furnaces": {
+        "clayFurnace": 1
+      },
+      "fires": {
+        "hearthFire": 1
+      },
+      "poison": 0,
+      "boosts": {},
+      "merit": {},
+      "qualities": {},
+      "marks": {},
+      "favorite": {},
+      "market": {
+        "stock": {},
+        "auctions": [],
+        "orders": {},
+        "rep": 0,
+        "income": "0",
+        "expense": "0",
+        "history": []
+      },
+      "auto": {
+        "enabled": false,
+        "actions": [],
+        "recipe": null,
+        "budget": 0,
+        "reserve": 0,
+        "target": 1,
+        "spent": 0
+      },
+      "receipts": []
+    }
+  },
+  {
+    "saveVersion": 4,
+    "gameVersion": "0.4.0-rc.1",
+    "id": "00000000-0000-4000-8000-000000000009",
+    "name": "QA Legacy 9",
+    "avatar": "son",
+    "gender": "Không xác định",
+    "origin": "pham",
+    "root": "moc",
+    "body": "pham",
+    "talent": "minh",
+    "difficulty": "normal",
+    "seed": "gateh-stable-9",
+    "custom": {
+      "name": "Tùy Chỉnh",
+      "rate": 1,
+      "chance": 0,
+      "enemy": 1,
+      "reward": 1,
+      "hours": 8,
+      "loss": 0.14
+    },
+    "rng": 3357190411,
+    "createdAt": 1733650090000,
+    "lastAt": 1733650090000,
+    "worldMs": 0,
+    "stage": 9,
+    "qi": "0",
+    "carry": 0,
+    "stones": "246",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "quality": "ha",
+    "hp": 1,
+    "training": true,
+    "autoBreak": false,
+    "threshold": 90,
+    "failures": 0,
+    "wins": 0,
+    "battle": null,
+    "logs": [
+      {
+        "at": 1733650090000,
+        "type": "system",
+        "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+      }
+    ],
+    "clockWarn": false,
+    "healCarry": 0,
+    "journey": {
+      "area": "village",
+      "gear": [],
+      "equipped": {},
+      "serial": 0,
+      "locked": {},
+      "received": {},
+      "visits": {
+        "village": 0
+      },
+      "bosses": {},
+      "hidden": {},
+      "claimed": [],
+      "bestRarity": -1,
+      "bestPlus": 0,
+      "latestRare": "",
+      "earned": "0",
+      "rewardQi": "0",
+      "fights": 0,
+      "lastFight": null,
+      "mp": 0,
+      "mpCarry": 0,
+      "pillReady": {},
+      "buffs": {},
+      "tactic": "balanced",
+      "strategy": {
+        "priority": [
+          "slash",
+          "venom",
+          "shield",
+          "mend"
+        ],
+        "hp": 42,
+        "mp": 22,
+        "retreat": 0,
+        "maxPills": 2,
+        "guard": 55
+      },
+      "farm": {
+        "active": false,
+        "wait": 0,
+        "max": 10,
+        "losses": 2,
+        "rest": true,
+        "needPills": false,
+        "salvage": -1,
+        "sell": -1,
+        "session": {
+          "elapsed": 0,
+          "battles": 0,
+          "wins": 0,
+          "losses": 0,
+          "retreats": 0,
+          "streak": 0,
+          "stones": "0",
+          "qi": "0",
+          "drops": 0,
+          "pills": 0,
+          "spent": "0",
+          "reason": ""
+        }
+      }
+    },
+    "dao": {
+      "primary": null,
+      "secondary": null,
+      "paths": {},
+      "library": {
+        "sword1": {
+          "copies": 1,
+          "learned": false,
+          "level": 0,
+          "xp": 0,
+          "favorite": false,
+          "locked": false
+        }
+      },
+      "slots": {},
+      "arts": [],
+      "rules": {},
+      "artLevels": {},
+      "focus": null,
+      "roots": [
+        "moc"
+      ],
+      "purity": 0,
+      "awake": 0,
+      "physique": "pham",
+      "evolutions": 0,
+      "gifts": {},
+      "nodes": {},
+      "points": 0,
+      "realmCredit": 0,
+      "channels": {},
+      "foundation": 1,
+      "foundationMode": "quick",
+      "mind": 0,
+      "resolve": 0,
+      "wisdom": 0,
+      "demons": 0,
+      "karma": 0,
+      "merit": 0,
+      "insight": 0,
+      "study": null,
+      "taskTarget": null,
+      "practiceCarry": 0,
+      "autoCarry": 0,
+      "inspiration": 0,
+      "preparation": {},
+      "legacies": {},
+      "fused": {},
+      "claimed": [],
+      "auto": {
+        "practice": false,
+        "mastery": false,
+        "insight": false,
+        "pages": false,
+        "meridian": false,
+        "foundation": false,
+        "calm": false,
+        "arts": false
+      },
+      "reserve": 20,
+      "budget": 100,
+      "spent": 0,
+      "limit": 3,
+      "uses": 0,
+      "builds": [
+        {
+          "id": "build1",
+          "name": "Tu luyện",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build2",
+          "name": "Săn quái",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "attack",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build3",
+          "name": "Khiêu chiến Boss",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "custom",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 60,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 65
+          }
+        },
+        {
+          "id": "build4",
+          "name": "Phòng thủ",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "defense",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 65,
+            "mp": 22,
+            "retreat": 15,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build5",
+          "name": "Tùy chỉnh",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        }
+      ],
+      "buildSerial": 5,
+      "practiceTotal": 0,
+      "seen": {},
+      "receipts": []
+    },
+    "trades": {
+      "serial": 0,
+      "revision": 0,
+      "clock": 0,
+      "primary": null,
+      "secondary": null,
+      "jobs": {},
+      "plans": {},
+      "learned": {},
+      "queue": [],
+      "counts": {},
+      "claimed": {},
+      "field": [
+        null
+      ],
+      "mine": null,
+      "nodes": {},
+      "egg": null,
+      "pet": null,
+      "relic": null,
+      "spirit": null,
+      "sigils": {},
+      "array": null,
+      "charm": null,
+      "forecast": null,
+      "divineReady": 0,
+      "sealed": null,
+      "furnace": "clayFurnace",
+      "fire": "hearthFire",
+      "furnaces": {
+        "clayFurnace": 1
+      },
+      "fires": {
+        "hearthFire": 1
+      },
+      "poison": 0,
+      "boosts": {},
+      "merit": {},
+      "qualities": {},
+      "marks": {},
+      "favorite": {},
+      "market": {
+        "stock": {},
+        "auctions": [],
+        "orders": {},
+        "rep": 0,
+        "income": "0",
+        "expense": "0",
+        "history": []
+      },
+      "auto": {
+        "enabled": false,
+        "actions": [],
+        "recipe": null,
+        "budget": 0,
+        "reserve": 0,
+        "target": 1,
+        "spent": 0
+      },
+      "receipts": []
+    }
+  },
+  {
+    "saveVersion": 4,
+    "gameVersion": "0.4.0-rc.1",
+    "id": "00000000-0000-4000-8000-000000000013",
+    "name": "QA Legacy 13",
+    "avatar": "son",
+    "gender": "Không xác định",
+    "origin": "pham",
+    "root": "moc",
+    "body": "pham",
+    "talent": "minh",
+    "difficulty": "normal",
+    "seed": "gateh-stable-13",
+    "custom": {
+      "name": "Tùy Chỉnh",
+      "rate": 1,
+      "chance": 0,
+      "enemy": 1,
+      "reward": 1,
+      "hours": 8,
+      "loss": 0.14
+    },
+    "rng": 1891244256,
+    "createdAt": 1733650130000,
+    "lastAt": 1733650130000,
+    "worldMs": 0,
+    "stage": 13,
+    "qi": "0",
+    "carry": 0,
+    "stones": "290",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "quality": "trung",
+    "hp": 1,
+    "training": true,
+    "autoBreak": false,
+    "threshold": 90,
+    "failures": 0,
+    "wins": 0,
+    "battle": null,
+    "logs": [
+      {
+        "at": 1733650130000,
+        "type": "system",
+        "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+      }
+    ],
+    "clockWarn": false,
+    "healCarry": 0,
+    "journey": {
+      "area": "village",
+      "gear": [],
+      "equipped": {},
+      "serial": 0,
+      "locked": {},
+      "received": {},
+      "visits": {
+        "village": 0
+      },
+      "bosses": {},
+      "hidden": {},
+      "claimed": [],
+      "bestRarity": -1,
+      "bestPlus": 0,
+      "latestRare": "",
+      "earned": "0",
+      "rewardQi": "0",
+      "fights": 0,
+      "lastFight": null,
+      "mp": 0,
+      "mpCarry": 0,
+      "pillReady": {},
+      "buffs": {},
+      "tactic": "balanced",
+      "strategy": {
+        "priority": [
+          "slash",
+          "venom",
+          "shield",
+          "mend"
+        ],
+        "hp": 42,
+        "mp": 22,
+        "retreat": 0,
+        "maxPills": 2,
+        "guard": 55
+      },
+      "farm": {
+        "active": false,
+        "wait": 0,
+        "max": 10,
+        "losses": 2,
+        "rest": true,
+        "needPills": false,
+        "salvage": -1,
+        "sell": -1,
+        "session": {
+          "elapsed": 0,
+          "battles": 0,
+          "wins": 0,
+          "losses": 0,
+          "retreats": 0,
+          "streak": 0,
+          "stones": "0",
+          "qi": "0",
+          "drops": 0,
+          "pills": 0,
+          "spent": "0",
+          "reason": ""
+        }
+      }
+    },
+    "dao": {
+      "primary": null,
+      "secondary": null,
+      "paths": {},
+      "library": {
+        "sword1": {
+          "copies": 1,
+          "learned": false,
+          "level": 0,
+          "xp": 0,
+          "favorite": false,
+          "locked": false
+        }
+      },
+      "slots": {},
+      "arts": [],
+      "rules": {},
+      "artLevels": {},
+      "focus": null,
+      "roots": [
+        "moc"
+      ],
+      "purity": 0,
+      "awake": 0,
+      "physique": "pham",
+      "evolutions": 0,
+      "gifts": {},
+      "nodes": {},
+      "points": 0,
+      "realmCredit": 0,
+      "channels": {},
+      "foundation": 1,
+      "foundationMode": "quick",
+      "mind": 0,
+      "resolve": 0,
+      "wisdom": 0,
+      "demons": 0,
+      "karma": 0,
+      "merit": 0,
+      "insight": 0,
+      "study": null,
+      "taskTarget": null,
+      "practiceCarry": 0,
+      "autoCarry": 0,
+      "inspiration": 0,
+      "preparation": {},
+      "legacies": {},
+      "fused": {},
+      "claimed": [],
+      "auto": {
+        "practice": false,
+        "mastery": false,
+        "insight": false,
+        "pages": false,
+        "meridian": false,
+        "foundation": false,
+        "calm": false,
+        "arts": false
+      },
+      "reserve": 20,
+      "budget": 100,
+      "spent": 0,
+      "limit": 3,
+      "uses": 0,
+      "builds": [
+        {
+          "id": "build1",
+          "name": "Tu luyện",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build2",
+          "name": "Săn quái",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "attack",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build3",
+          "name": "Khiêu chiến Boss",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "custom",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 60,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 65
+          }
+        },
+        {
+          "id": "build4",
+          "name": "Phòng thủ",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "defense",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 65,
+            "mp": 22,
+            "retreat": 15,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build5",
+          "name": "Tùy chỉnh",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        }
+      ],
+      "buildSerial": 5,
+      "practiceTotal": 0,
+      "seen": {},
+      "receipts": []
+    },
+    "trades": {
+      "serial": 0,
+      "revision": 0,
+      "clock": 0,
+      "primary": null,
+      "secondary": null,
+      "jobs": {},
+      "plans": {},
+      "learned": {},
+      "queue": [],
+      "counts": {},
+      "claimed": {},
+      "field": [
+        null
+      ],
+      "mine": null,
+      "nodes": {},
+      "egg": null,
+      "pet": null,
+      "relic": null,
+      "spirit": null,
+      "sigils": {},
+      "array": null,
+      "charm": null,
+      "forecast": null,
+      "divineReady": 0,
+      "sealed": null,
+      "furnace": "clayFurnace",
+      "fire": "hearthFire",
+      "furnaces": {
+        "clayFurnace": 1
+      },
+      "fires": {
+        "hearthFire": 1
+      },
+      "poison": 0,
+      "boosts": {},
+      "merit": {},
+      "qualities": {},
+      "marks": {},
+      "favorite": {},
+      "market": {
+        "stock": {},
+        "auctions": [],
+        "orders": {},
+        "rep": 0,
+        "income": "0",
+        "expense": "0",
+        "history": []
+      },
+      "auto": {
+        "enabled": false,
+        "actions": [],
+        "recipe": null,
+        "budget": 0,
+        "reserve": 0,
+        "target": 1,
+        "spent": 0
+      },
+      "receipts": []
+    }
+  },
+  {
+    "saveVersion": 4,
+    "gameVersion": "0.4.0-rc.1",
+    "id": "00000000-0000-4000-8000-000000000020",
+    "name": "QA Legacy 20",
+    "avatar": "son",
+    "gender": "Không xác định",
+    "origin": "pham",
+    "root": "moc",
+    "body": "pham",
+    "talent": "minh",
+    "difficulty": "normal",
+    "seed": "gateh-stable-20",
+    "custom": {
+      "name": "Tùy Chỉnh",
+      "rate": 1,
+      "chance": 0,
+      "enemy": 1,
+      "reward": 1,
+      "hours": 8,
+      "loss": 0.14
+    },
+    "rng": 246488154,
+    "createdAt": 1733650200000,
+    "lastAt": 1733650200000,
+    "worldMs": 0,
+    "stage": 20,
+    "qi": "0",
+    "carry": 0,
+    "stones": "367",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "quality": "thuong",
+    "hp": 1,
+    "training": true,
+    "autoBreak": false,
+    "threshold": 90,
+    "failures": 0,
+    "wins": 0,
+    "battle": null,
+    "logs": [
+      {
+        "at": 1733650200000,
+        "type": "system",
+        "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+      }
+    ],
+    "clockWarn": false,
+    "healCarry": 0,
+    "journey": {
+      "area": "village",
+      "gear": [],
+      "equipped": {},
+      "serial": 0,
+      "locked": {},
+      "received": {},
+      "visits": {
+        "village": 0
+      },
+      "bosses": {},
+      "hidden": {},
+      "claimed": [],
+      "bestRarity": -1,
+      "bestPlus": 0,
+      "latestRare": "",
+      "earned": "0",
+      "rewardQi": "0",
+      "fights": 0,
+      "lastFight": null,
+      "mp": 0,
+      "mpCarry": 0,
+      "pillReady": {},
+      "buffs": {},
+      "tactic": "balanced",
+      "strategy": {
+        "priority": [
+          "slash",
+          "venom",
+          "shield",
+          "mend"
+        ],
+        "hp": 42,
+        "mp": 22,
+        "retreat": 0,
+        "maxPills": 2,
+        "guard": 55
+      },
+      "farm": {
+        "active": false,
+        "wait": 0,
+        "max": 10,
+        "losses": 2,
+        "rest": true,
+        "needPills": false,
+        "salvage": -1,
+        "sell": -1,
+        "session": {
+          "elapsed": 0,
+          "battles": 0,
+          "wins": 0,
+          "losses": 0,
+          "retreats": 0,
+          "streak": 0,
+          "stones": "0",
+          "qi": "0",
+          "drops": 0,
+          "pills": 0,
+          "spent": "0",
+          "reason": ""
+        }
+      }
+    },
+    "dao": {
+      "primary": null,
+      "secondary": null,
+      "paths": {},
+      "library": {
+        "sword1": {
+          "copies": 1,
+          "learned": false,
+          "level": 0,
+          "xp": 0,
+          "favorite": false,
+          "locked": false
+        }
+      },
+      "slots": {},
+      "arts": [],
+      "rules": {},
+      "artLevels": {},
+      "focus": null,
+      "roots": [
+        "moc"
+      ],
+      "purity": 0,
+      "awake": 0,
+      "physique": "pham",
+      "evolutions": 0,
+      "gifts": {},
+      "nodes": {},
+      "points": 0,
+      "realmCredit": 0,
+      "channels": {},
+      "foundation": 1,
+      "foundationMode": "quick",
+      "mind": 0,
+      "resolve": 0,
+      "wisdom": 0,
+      "demons": 0,
+      "karma": 0,
+      "merit": 0,
+      "insight": 0,
+      "study": null,
+      "taskTarget": null,
+      "practiceCarry": 0,
+      "autoCarry": 0,
+      "inspiration": 0,
+      "preparation": {},
+      "legacies": {},
+      "fused": {},
+      "claimed": [],
+      "auto": {
+        "practice": false,
+        "mastery": false,
+        "insight": false,
+        "pages": false,
+        "meridian": false,
+        "foundation": false,
+        "calm": false,
+        "arts": false
+      },
+      "reserve": 20,
+      "budget": 100,
+      "spent": 0,
+      "limit": 3,
+      "uses": 0,
+      "builds": [
+        {
+          "id": "build1",
+          "name": "Tu luyện",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build2",
+          "name": "Săn quái",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "attack",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build3",
+          "name": "Khiêu chiến Boss",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "custom",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 60,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 65
+          }
+        },
+        {
+          "id": "build4",
+          "name": "Phòng thủ",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "defense",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 65,
+            "mp": 22,
+            "retreat": 15,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build5",
+          "name": "Tùy chỉnh",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        }
+      ],
+      "buildSerial": 5,
+      "practiceTotal": 0,
+      "seen": {},
+      "receipts": []
+    },
+    "trades": {
+      "serial": 0,
+      "revision": 0,
+      "clock": 0,
+      "primary": null,
+      "secondary": null,
+      "jobs": {},
+      "plans": {},
+      "learned": {},
+      "queue": [],
+      "counts": {},
+      "claimed": {},
+      "field": [
+        null
+      ],
+      "mine": null,
+      "nodes": {},
+      "egg": null,
+      "pet": null,
+      "relic": null,
+      "spirit": null,
+      "sigils": {},
+      "array": null,
+      "charm": null,
+      "forecast": null,
+      "divineReady": 0,
+      "sealed": null,
+      "furnace": "clayFurnace",
+      "fire": "hearthFire",
+      "furnaces": {
+        "clayFurnace": 1
+      },
+      "fires": {
+        "hearthFire": 1
+      },
+      "poison": 0,
+      "boosts": {},
+      "merit": {},
+      "qualities": {},
+      "marks": {},
+      "favorite": {},
+      "market": {
+        "stock": {},
+        "auctions": [],
+        "orders": {},
+        "rep": 0,
+        "income": "0",
+        "expense": "0",
+        "history": []
+      },
+      "auto": {
+        "enabled": false,
+        "actions": [],
+        "recipe": null,
+        "budget": 0,
+        "reserve": 0,
+        "target": 1,
+        "spent": 0
+      },
+      "receipts": []
+    }
+  },
+  {
+    "saveVersion": 4,
+    "gameVersion": "0.4.0-rc.1",
+    "id": "00000000-0000-4000-8000-000000000037",
+    "name": "QA Legacy 37",
+    "avatar": "son",
+    "gender": "Không xác định",
+    "origin": "pham",
+    "root": "moc",
+    "body": "pham",
+    "talent": "minh",
+    "difficulty": "normal",
+    "seed": "gateh-stable-37",
+    "custom": {
+      "name": "Tùy Chỉnh",
+      "rate": 1,
+      "chance": 0,
+      "enemy": 1,
+      "reward": 1,
+      "hours": 8,
+      "loss": 0.14
+    },
+    "rng": 1844564298,
+    "createdAt": 1733650370000,
+    "lastAt": 1733650370000,
+    "worldMs": 0,
+    "stage": 37,
+    "qi": "0",
+    "carry": 0,
+    "stones": "554",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "quality": "trung",
+    "hp": 1,
+    "training": true,
+    "autoBreak": false,
+    "threshold": 90,
+    "failures": 0,
+    "wins": 0,
+    "battle": null,
+    "logs": [
+      {
+        "at": 1733650370000,
+        "type": "system",
+        "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+      }
+    ],
+    "clockWarn": false,
+    "healCarry": 0,
+    "journey": {
+      "area": "village",
+      "gear": [],
+      "equipped": {},
+      "serial": 0,
+      "locked": {},
+      "received": {},
+      "visits": {
+        "village": 0
+      },
+      "bosses": {},
+      "hidden": {},
+      "claimed": [],
+      "bestRarity": -1,
+      "bestPlus": 0,
+      "latestRare": "",
+      "earned": "0",
+      "rewardQi": "0",
+      "fights": 0,
+      "lastFight": null,
+      "mp": 0,
+      "mpCarry": 0,
+      "pillReady": {},
+      "buffs": {},
+      "tactic": "balanced",
+      "strategy": {
+        "priority": [
+          "slash",
+          "venom",
+          "shield",
+          "mend"
+        ],
+        "hp": 42,
+        "mp": 22,
+        "retreat": 0,
+        "maxPills": 2,
+        "guard": 55
+      },
+      "farm": {
+        "active": false,
+        "wait": 0,
+        "max": 10,
+        "losses": 2,
+        "rest": true,
+        "needPills": false,
+        "salvage": -1,
+        "sell": -1,
+        "session": {
+          "elapsed": 0,
+          "battles": 0,
+          "wins": 0,
+          "losses": 0,
+          "retreats": 0,
+          "streak": 0,
+          "stones": "0",
+          "qi": "0",
+          "drops": 0,
+          "pills": 0,
+          "spent": "0",
+          "reason": ""
+        }
+      }
+    },
+    "dao": {
+      "primary": null,
+      "secondary": null,
+      "paths": {},
+      "library": {
+        "sword1": {
+          "copies": 1,
+          "learned": false,
+          "level": 0,
+          "xp": 0,
+          "favorite": false,
+          "locked": false
+        }
+      },
+      "slots": {},
+      "arts": [],
+      "rules": {},
+      "artLevels": {},
+      "focus": null,
+      "roots": [
+        "moc"
+      ],
+      "purity": 0,
+      "awake": 0,
+      "physique": "pham",
+      "evolutions": 0,
+      "gifts": {},
+      "nodes": {},
+      "points": 0,
+      "realmCredit": 0,
+      "channels": {},
+      "foundation": 1,
+      "foundationMode": "quick",
+      "mind": 0,
+      "resolve": 0,
+      "wisdom": 0,
+      "demons": 0,
+      "karma": 0,
+      "merit": 0,
+      "insight": 0,
+      "study": null,
+      "taskTarget": null,
+      "practiceCarry": 0,
+      "autoCarry": 0,
+      "inspiration": 0,
+      "preparation": {},
+      "legacies": {},
+      "fused": {},
+      "claimed": [],
+      "auto": {
+        "practice": false,
+        "mastery": false,
+        "insight": false,
+        "pages": false,
+        "meridian": false,
+        "foundation": false,
+        "calm": false,
+        "arts": false
+      },
+      "reserve": 20,
+      "budget": 100,
+      "spent": 0,
+      "limit": 3,
+      "uses": 0,
+      "builds": [
+        {
+          "id": "build1",
+          "name": "Tu luyện",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build2",
+          "name": "Săn quái",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "attack",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build3",
+          "name": "Khiêu chiến Boss",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "custom",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 60,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 65
+          }
+        },
+        {
+          "id": "build4",
+          "name": "Phòng thủ",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "defense",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 65,
+            "mp": 22,
+            "retreat": 15,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build5",
+          "name": "Tùy chỉnh",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        }
+      ],
+      "buildSerial": 5,
+      "practiceTotal": 0,
+      "seen": {},
+      "receipts": []
+    },
+    "trades": {
+      "serial": 0,
+      "revision": 0,
+      "clock": 0,
+      "primary": null,
+      "secondary": null,
+      "jobs": {},
+      "plans": {},
+      "learned": {},
+      "queue": [],
+      "counts": {},
+      "claimed": {},
+      "field": [
+        null
+      ],
+      "mine": null,
+      "nodes": {},
+      "egg": null,
+      "pet": null,
+      "relic": null,
+      "spirit": null,
+      "sigils": {},
+      "array": null,
+      "charm": null,
+      "forecast": null,
+      "divineReady": 0,
+      "sealed": null,
+      "furnace": "clayFurnace",
+      "fire": "hearthFire",
+      "furnaces": {
+        "clayFurnace": 1
+      },
+      "fires": {
+        "hearthFire": 1
+      },
+      "poison": 0,
+      "boosts": {},
+      "merit": {},
+      "qualities": {},
+      "marks": {},
+      "favorite": {},
+      "market": {
+        "stock": {},
+        "auctions": [],
+        "orders": {},
+        "rep": 0,
+        "income": "0",
+        "expense": "0",
+        "history": []
+      },
+      "auto": {
+        "enabled": false,
+        "actions": [],
+        "recipe": null,
+        "budget": 0,
+        "reserve": 0,
+        "target": 1,
+        "spent": 0
+      },
+      "receipts": []
+    }
+  },
+  {
+    "saveVersion": 4,
+    "gameVersion": "0.4.0-rc.1",
+    "id": "00000000-0000-4000-8000-000000000040",
+    "name": "QA Legacy 40",
+    "avatar": "son",
+    "gender": "Không xác định",
+    "origin": "pham",
+    "root": "moc",
+    "body": "pham",
+    "talent": "minh",
+    "difficulty": "normal",
+    "seed": "gateh-stable-40",
+    "custom": {
+      "name": "Tùy Chỉnh",
+      "rate": 1,
+      "chance": 0,
+      "enemy": 1,
+      "reward": 1,
+      "hours": 8,
+      "loss": 0.14
+    },
+    "rng": 877788540,
+    "createdAt": 1733650400000,
+    "lastAt": 1733650400000,
+    "worldMs": 0,
+    "stage": 40,
+    "qi": "0",
+    "carry": 0,
+    "stones": "587",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "quality": "trung",
+    "hp": 1,
+    "training": true,
+    "autoBreak": false,
+    "threshold": 90,
+    "failures": 0,
+    "wins": 0,
+    "battle": null,
+    "logs": [
+      {
+        "at": 1733650400000,
+        "type": "system",
+        "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+      }
+    ],
+    "clockWarn": false,
+    "healCarry": 0,
+    "journey": {
+      "area": "village",
+      "gear": [],
+      "equipped": {},
+      "serial": 0,
+      "locked": {},
+      "received": {},
+      "visits": {
+        "village": 0
+      },
+      "bosses": {},
+      "hidden": {},
+      "claimed": [],
+      "bestRarity": -1,
+      "bestPlus": 0,
+      "latestRare": "",
+      "earned": "0",
+      "rewardQi": "0",
+      "fights": 0,
+      "lastFight": null,
+      "mp": 0,
+      "mpCarry": 0,
+      "pillReady": {},
+      "buffs": {},
+      "tactic": "balanced",
+      "strategy": {
+        "priority": [
+          "slash",
+          "venom",
+          "shield",
+          "mend"
+        ],
+        "hp": 42,
+        "mp": 22,
+        "retreat": 0,
+        "maxPills": 2,
+        "guard": 55
+      },
+      "farm": {
+        "active": false,
+        "wait": 0,
+        "max": 10,
+        "losses": 2,
+        "rest": true,
+        "needPills": false,
+        "salvage": -1,
+        "sell": -1,
+        "session": {
+          "elapsed": 0,
+          "battles": 0,
+          "wins": 0,
+          "losses": 0,
+          "retreats": 0,
+          "streak": 0,
+          "stones": "0",
+          "qi": "0",
+          "drops": 0,
+          "pills": 0,
+          "spent": "0",
+          "reason": ""
+        }
+      }
+    },
+    "dao": {
+      "primary": null,
+      "secondary": null,
+      "paths": {},
+      "library": {
+        "sword1": {
+          "copies": 1,
+          "learned": false,
+          "level": 0,
+          "xp": 0,
+          "favorite": false,
+          "locked": false
+        }
+      },
+      "slots": {},
+      "arts": [],
+      "rules": {},
+      "artLevels": {},
+      "focus": null,
+      "roots": [
+        "moc"
+      ],
+      "purity": 0,
+      "awake": 0,
+      "physique": "pham",
+      "evolutions": 0,
+      "gifts": {},
+      "nodes": {},
+      "points": 0,
+      "realmCredit": 0,
+      "channels": {},
+      "foundation": 1,
+      "foundationMode": "quick",
+      "mind": 0,
+      "resolve": 0,
+      "wisdom": 0,
+      "demons": 0,
+      "karma": 0,
+      "merit": 0,
+      "insight": 0,
+      "study": null,
+      "taskTarget": null,
+      "practiceCarry": 0,
+      "autoCarry": 0,
+      "inspiration": 0,
+      "preparation": {},
+      "legacies": {},
+      "fused": {},
+      "claimed": [],
+      "auto": {
+        "practice": false,
+        "mastery": false,
+        "insight": false,
+        "pages": false,
+        "meridian": false,
+        "foundation": false,
+        "calm": false,
+        "arts": false
+      },
+      "reserve": 20,
+      "budget": 100,
+      "spent": 0,
+      "limit": 3,
+      "uses": 0,
+      "builds": [
+        {
+          "id": "build1",
+          "name": "Tu luyện",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build2",
+          "name": "Săn quái",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "attack",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build3",
+          "name": "Khiêu chiến Boss",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "custom",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 60,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 65
+          }
+        },
+        {
+          "id": "build4",
+          "name": "Phòng thủ",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "defense",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 65,
+            "mp": 22,
+            "retreat": 15,
+            "maxPills": 2,
+            "guard": 55
+          }
+        },
+        {
+          "id": "build5",
+          "name": "Tùy chỉnh",
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "gear": {},
+          "focus": null,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          }
+        }
+      ],
+      "buildSerial": 5,
+      "practiceTotal": 0,
+      "seen": {},
+      "receipts": []
+    },
+    "trades": {
+      "serial": 0,
+      "revision": 0,
+      "clock": 0,
+      "primary": null,
+      "secondary": null,
+      "jobs": {},
+      "plans": {},
+      "learned": {},
+      "queue": [],
+      "counts": {},
+      "claimed": {},
+      "field": [
+        null
+      ],
+      "mine": null,
+      "nodes": {},
+      "egg": null,
+      "pet": null,
+      "relic": null,
+      "spirit": null,
+      "sigils": {},
+      "array": null,
+      "charm": null,
+      "forecast": null,
+      "divineReady": 0,
+      "sealed": null,
+      "furnace": "clayFurnace",
+      "fire": "hearthFire",
+      "furnaces": {
+        "clayFurnace": 1
+      },
+      "fires": {
+        "hearthFire": 1
+      },
+      "poison": 0,
+      "boosts": {},
+      "merit": {},
+      "qualities": {},
+      "marks": {},
+      "favorite": {},
+      "market": {
+        "stock": {},
+        "auctions": [],
+        "orders": {},
+        "rep": 0,
+        "income": "0",
+        "expense": "0",
+        "history": []
+      },
+      "auto": {
+        "enabled": false,
+        "actions": [],
+        "recipe": null,
+        "budget": 0,
+        "reserve": 0,
+        "target": 1,
+        "spent": 0
+      },
+      "receipts": []
+    }
+  }
+]
