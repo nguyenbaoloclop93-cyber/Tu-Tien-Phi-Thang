@@ -26,3 +26,18 @@ jobs:
         run: npm run build
       - name: Check build output
         run: test -s dist/server/index.js
+      - name: Archive verified source and compiled Worker (no deployment)
+        if: startsWith(github.ref, 'refs/heads/development/')
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p release
+          git archive --format=zip --output=release/TTPT_V0.4.1-rc.3_DEVELOPMENT.zip HEAD
+          zip -q -u release/TTPT_V0.4.1-rc.3_DEVELOPMENT.zip dist/server/index.js dist/.openai/hosting.json
+          (cd release && sha256sum TTPT_V0.4.1-rc.3_DEVELOPMENT.zip > SHA256.txt)
+      - uses: actions/upload-artifact@v4
+        if: startsWith(github.ref, 'refs/heads/development/')
+        with:
+          name: TTPT-V0.4.1-rc.3-source-and-build
+          path: release/
+          retention-days: 30
