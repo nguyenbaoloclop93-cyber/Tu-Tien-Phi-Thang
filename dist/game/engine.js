@@ -78,7 +78,7 @@ export function advanceInfo(c, minGrade = 1) {
   const premium=mode==='perfect'?12:mode==='steady'?5:0;
   const minor = c.stage > 0 && c.realmLevel % 10 !== 0;
   const next = nextLevel(c);
-  const cost=minor ? 0 : s.cost+(premium||d?.primary==='chaos'?chargeCost(c,premium+(d.primary==='chaos'?5:0)):0);
+  const cost=minor ? Math.max(1,Math.ceil(s.cost*(.12+.015*((c.realmLevel-1)%10)))) : s.cost+(premium||d?.primary==='chaos'?chargeCost(c,premium+(d.primary==='chaos'?5:0)):0);
   const rules = breakthroughRules(c,premium,minGrade);
   return {
     ...rules,
@@ -97,6 +97,7 @@ export function breakthrough(c, now = Date.now(), minGrade = 1) {
   if (!a.prepared)throw Error('Hoàn tất một phiên ngộ đạo ở cảnh giới này để chuẩn bị đột phá hoàn mỹ.');
   if (!a.ready)throw Error('Chưa đủ điều kiện đột phá.');
   if (a.minor) {
+    c.stones = String(BigInt(c.stones) - BigInt(a.cost));
     const before = stats(c);
     Object.assign(c, a.next);
     const after = stats(c);
