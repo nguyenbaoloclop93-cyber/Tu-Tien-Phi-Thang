@@ -73,6 +73,8 @@ export function consume(c,id,t=c.lastAt,auto=false){const j=c.journey,m=GOODS[id
  else{const keys=(kind==='antidote'?['poison']:debuffs).filter(k=>p?.fx[k]);if(!keys.length)throw Error('Chưa có hiệu ứng cần thanh tẩy.');for(const k of keys)delete p.fx[k]}
  if(c.trades&&catalog[id]?.category==='pill')dose(c,catalog[id],grade);c.inventory[id]--;if(c.trades)syncGrades(c);j.pillReady[id]=t+m.cooldown;if(b){b.pills++;if(b.farming){const s=j.farm.session;s.pills++;s.pillValue=(s.pillValue||0)+GOODS[id].price;}record(b,'Dùng '+m.name+'.')}if(!auto)log(c,'item','Dùng '+m.name+'.',t)
 }
+// Action safety guard scales with number of combatants, not UI display speed.
+export function actionLimit(b){return b.squad?Math.min(1200,300+100*Math.max(0,b.squad.length-1)):300}
 function decide(b,side,c,t,enemyId=b.id){b.actionCount=(b.actionCount||0)+1;const hero=side==='p',a=b[side],d=b[hero?'e':'p'],e=ENEMIES[enemyId],j=c.journey,s=b.strategy;
  if(a.fx.stun||a.fx.freeze){record(b,(hero?c.name:e.name)+' bị khống chế.');return}
  if(hero&&a.hp/a.s.hp*100<=s.retreat){finish(c,'retreat',t);return}
@@ -120,7 +122,7 @@ function squadSlice(c,b,t){
  for(const u of group){
   if(u.dormant||!u.actor.hp||!b.p.hp)continue;b.e=u.actor;b.phase=u.phase;phase(b,c,u.id);u.phase=b.phase;
   if(u.ready<=b.elapsed){decide(b,'e',c,t,u.id);u.ready+=actionDelay(u.actor.s.speed);
-   if(['healer','support'].includes(u.role)&&b.elapsed>=(u.aidAt||0)&&u.actor.mp>=4){
+   if(['healer','support'].includes(u.role)&&!u.actor.fx.stun&&!u.actor.fx.freeze&&b.elapsed>=(u.aidAt||0)&&u.actor.mp>=4){
     const ally=chooseTarget(group,'weak',u.actor.element);if(ally&&ally.actor.hp<ally.actor.s.hp){ally.actor.hp=Math.min(ally.actor.s.hp,ally.actor.hp+Math.ceil(ally.actor.s.hp*.045));u.actor.mp-=4;u.aidAt=b.elapsed+7500;record(b,ENEMIES[u.id].name+' hồi phục đồng đội.')}
    }
   }
@@ -129,7 +131,7 @@ function squadSlice(c,b,t){
  if(reserve&&(group[0].actor.hp<=group[0].actor.s.hp*.55||b.elapsed>=12000)){reserve.dormant=false;reserve.ready=b.elapsed+800;record(b,'Triệu hồi '+ENEMIES[reserve.id].name+'.')}
  const live=group.filter(u=>!u.dormant&&u.actor.hp);
  c.hp=b.p.hp;c.journey.mp=b.p.mp;b.phase=group[0].phase;
- if(!b.p.hp||!live.length||b.elapsed>=BALANCE.timeout||b.actionCount>=300){finish(c,!b.p.hp?'loss':!live.length?'win':'retreat',t);return}
+ if(!b.p.hp||!live.length||b.elapsed>=BALANCE.timeout||b.actionCount>=actionLimit(b)){finish(c,!b.p.hp?'loss':!live.length?'win':'retreat',t);return}
  const next=chooseTarget(group,b.priority,b.p.element);b.focus=next.slot;b.e=next.actor;b.nextE=Math.min(...live.map(u=>u.ready));
 }
 export function nextBattleEvent(b){return Math.min(b.nextP,b.nextE,b.nextPulse,BALANCE.timeout)}
@@ -139,7 +141,7 @@ export function battleSlice(c,ms,t){const b=c.battle;const next=nextBattleEvent(
  if(b.p.hp&&b.e.hp&&b.nextP<=b.elapsed){decide(b,'p',c,t+part);if(!c.battle)return part;b.nextP+=actionDelay(b.p.s.speed)}
  if(b.e.hp&&b.p.hp&&b.nextE<=b.elapsed){decide(b,'e',c,t+part);b.nextE+=actionDelay(b.e.s.speed)}
  phase(b,c);c.hp=b.p.hp;c.journey.mp=b.p.mp;if(!b.low&&c.hp<=b.p.s.hp*.25){b.low=true;log(c,'combat','Sinh mệnh dưới 25%.',t+part)}
- if(!b.p.hp||!b.e.hp||(b.elapsed>=BALANCE.timeout||b.turnRules&&b.actionCount>=300))finish(c,!b.p.hp?'loss':!b.e.hp?'win':'retreat',t+part);return part
+ if(!b.p.hp||!b.e.hp||(b.elapsed>=BALANCE.timeout||b.turnRules&&b.actionCount>=actionLimit(b)))finish(c,!b.p.hp?'loss':!b.e.hp?'win':'retreat',t+part);return part
 }
 function chooseQuality(b,e){const n=rng(b),boost=boss(e)?1:e.rank==='elite'?0.3:0;return n<.003*(1+boost)?5:n<.02*(1+boost)?4:n<.07*(1+boost)?3:n<.21*(1+boost)?2:n<.5?1:0}
 function grant(c,b,t){const j=c.journey,e=ENEMIES[b.id],out={stones:0,qi:'0',items:[],count:0};for(const row of e.loot){
