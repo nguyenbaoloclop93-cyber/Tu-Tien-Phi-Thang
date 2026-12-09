@@ -31,7 +31,7 @@ export function daoControls({ctx,get,show,close,mutate,refresh,go,notify,enqueue
  };
  async function handle(cmd){
   const [name,id,key,arg='']=cmd.split(':');
-  if(!name.startsWith('dao'))return false;
+  if(!name.startsWith('dao')&&!name.startsWith('heart'))return false;
   const x=ctx.dao,c=get();
   if(name==='heartPath'&&c){await apply(ticket(),(c,t)=>chooseHeartPath(c,id,t));refresh();notify('Đã cập nhật con đường đạo tâm.');return true}
   if(name==='heartTrial'&&c){await apply(ticket(),c=>startInnerTrial(c,id));refresh();return true}
