@@ -63,7 +63,11 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
    c.stage=17;c.realmLevel=1;c.hp=stats(c).hp;c.journey.mp=stats(c).mana;c.journey.area='glacier';c.journey.visits.glacier=3;c.journey.packSize=3;c.training=false;c.stones='9999';
    const inserted=await addSlot(c);setPref('active',inserted.id);
   });
-  await page.goto(base+'/#combat',{waitUntil:'domcontentloaded'});await ready();await selection();
+  // A same-origin hash change alone keeps the previous character in memory.
+  // Reload so the UI loads the newly selected synthetic Nguyên Anh slot.
+  await page.goto(base+'/#combat',{waitUntil:'domcontentloaded'});
+  await page.reload({waitUntil:'domcontentloaded'});await ready();await selection();
+  await page.waitForFunction(()=>document.querySelector('.profile strong')?.textContent==='Nguyên Anh QA',{timeout:15000});
   const monsters=page.locator('main .enemy-card');
   if(await monsters.count()<10)throw Error('Ranked enemy roster not visible');
   if(!await page.locator('main .enemy-card.elite').count())throw Error('Elite enemy color legend missing');
