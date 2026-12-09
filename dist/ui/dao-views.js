@@ -14,7 +14,8 @@ import {allBonuses} from '../game/equipment.js';
 import {learned,hasArt,bookForArt,trainedSkill,scrollDifficulty,slotFits,sources,milestoneValue,maxArts,studyFactors} from '../game/dao-rules.js';
 import {offer,canPay,fusionPair} from '../game/dao-play.js';
 import {manualRank} from '../game/dao-state.js';
-export const TABS={library:'Tàng Kinh Các',books:'Công pháp',arts:'Thần thông',paths:'Trường phái',roots:'Căn cơ',gifts:'Thiên phú',channels:'Kinh mạch',study:'Ngộ đạo',legacy:'Truyền thừa',builds:'Cấu hình'};
+import {HEART_PATHS,DEMON_TYPES,daoHeartView} from '../game/heart-trials.js';
+export const TABS={library:'Tàng Kinh Các',books:'Công pháp',arts:'Thần thông',paths:'Trường phái',roots:'Căn cơ',gifts:'Thiên phú',channels:'Kinh mạch',study:'Ngộ đạo',heart:'Đạo Tâm & Tâm Ma',legacy:'Truyền thừa',builds:'Cấu hình'};
 const artKinds={attack:'Công kích',defense:'Phòng ngự',heal:'Hồi phục',control:'Khống chế',move:'Di chuyển',support:'Phụ trợ',counter:'Phản kích',passive:'Bị động',ultimate:'Tuyệt kỹ'};
 const names={...STAT_NAMES,insight:'Lĩnh ngộ',luck:'Cơ duyên',pillPower:'Dược lực'};
 export const titleOf=id=>SCROLLS[id]?.name||ARTS[id]?.name||PATHS[id]?.name||ELEMENTS[id]||id;
@@ -95,6 +96,16 @@ function roots(c,x){const d=c.dao,root=x.root||c.root,body=x.body||d.physique,qu
  card('Căn cơ',txt(FOUNDATION[d.foundation]+' · Củng cố để tăng chỉ số và cơ hội đột phá.')+select('mode',FOUNDATION_MODES,d.foundationMode,'Cách đột phá')+(d.foundationMode==='perfect'?txt(d.perfectStage===c.stage?'Đã chuẩn bị đột phá hoàn mỹ.':'Hoàn tất một phiên ngộ đạo trước mỗi lần đột phá hoàn mỹ.'):'')+row(btn('base','','Củng cố căn cơ')),'mountain')+
  card('Đạo tâm',details([['Tâm cảnh / đạo tâm',d.mind+' / '+d.resolve],['Ngộ tính / điểm ngộ đạo',d.wisdom+' / '+d.insight],['Tâm ma / nghiệp lực',d.demons+' / '+d.karma],['Công đức',d.merit]])+row(btn('calm','','Tĩnh tâm 30 giây')),'lotus'))+statSources(c);
 }
+function heart(c){
+ const d=daoHeartView(c),trial=d.trial;
+ const path=grid(Object.entries(HEART_PATHS).map(([id,x])=>card(x.name,txt(x.desc)+row(d.path===id?pill('Đang tu luyện','check'):button('heartPath:'+id,'Chọn con đường','lotus')),'lotus')).join(''));
+ const demon=trial?card('Đang đối diện '+DEMON_TYPES[trial.type].name,txt(DEMON_TYPES[trial.type].desc)+details([['Tiến độ',trial.step+' / 3'],['Sai lầm',trial.mistakes+' / 3']])+row(Object.entries({steady:'Giữ vững ý chí',release:'Buông chấp niệm',guard:'Tiết chế chiến ý',insight:'Minh tâm phá huyễn'}).map(([k,v])=>button('heartTrialChoice:'+k,v,'sparkle')).join('')),'flame'):
+  grid(Object.entries(DEMON_TYPES).map(([id,x])=>card(x.name,txt(x.desc)+row(button('heartTrial:'+id,'Đối diện tâm ma','swords')),'flame')).join(''));
+ return section('Đạo tâm và khuynh hướng','Chọn một trong bốn con đường. Đổi đường có thời gian hồi và chi phí; quyết định không tăng chỉ số tức thì.',
+  details([['Khuynh hướng',HEART_PATHS[d.path]?.name||'Chưa chọn'],['Kiên định / Minh tâm',d.resolve+' / '+d.mind],['Căn cơ',d.foundation],['Tâm ma',d.demons+'/100'],['Số loại tâm ma đã hàng phục',Object.keys(d.completed).length+'/4']])+path)+
+ section('Đối diện tâm ma','Khi tâm ma ít nhất 10, có thể trực diện một trong bốn khảo nghiệm. Mỗi khảo nghiệm cần ba lựa chọn đúng; phần thưởng chỉ cấp một lần mỗi loại.',demon)+
+ row(tabBtn('roots','Tĩnh tâm và củng cố căn cơ'));
+}
 export function statSources(c){const s=stats(c),parts=sources(c),base=innate(c),gear=allBonuses(c);
  const numeric=v=>Number(v||0).toLocaleString('vi-VN',{maximumFractionDigits:2});
  return fold('Phân tích nguồn chỉ số',details([['Nền tảng',levelTitle(c)+' · '+ELEMENTS[c.root]+' · thiên phú bẩm sinh'],['Sinh mệnh / linh lực cơ bản',base.hp+' / '+base.mana],['Công / thủ cơ bản',base.atk+' / '+base.def],['Cộng từ trang bị và pháp bảo',Object.entries(gear).map(([k,n])=>(names[k]||k)+' +'+numeric(['hp','atk','def','mana','speed','regen'].includes(k)?n:n*100)+(['hp','atk','def','mana','speed','regen'].includes(k)?'':'%')).join(' · ')||'Chưa trang bị'],['Giới hạn bổ trợ','Sinh mệnh, linh lực, công, thủ, tốc độ và tu luyện tăng tối đa 165% từ nhóm tu đạo. Bạo kích cuối tối đa 65%, né tránh 50%.'],...parts.map(v=>[esc(v.label),effects(v.bonus)]),['Công kích / phòng ngự',s.atk+' / '+s.def],['Sinh mệnh / linh lực',s.hp+' / '+s.mana],['Tốc độ tu luyện',s.rate.toFixed(2)+' / giây']]));
@@ -135,6 +146,7 @@ const GUIDES={
  gifts:'Chọn một trong tám nhánh rồi đầu tư từ nút đầu tiên. Mỗi đại cảnh giới mang lại ba điểm.',
  channels:'Khai từng tầng mạch bằng tinh hoa và đan dược. Tám mạch đạt tầng ba sẽ kích hoạt Chu Thiên.',
  study:'Ngộ đạo là một phiên riêng kéo dài một phút. Chọn đối tượng và giữ đủ Ngộ Đạo Thạch.',
+ heart:'Chọn đạo tâm, rèn luyện ý chí và trực diện thử thách tâm ma.',
  legacy:'Chọn truyền thừa để xem vùng đất, số trận thắng và phần thưởng. Mở công thức để xem hai nguồn dung hợp.',
  builds:'Lưu bộ đang sử dụng để chuyển chiến thuật lúc nghỉ. Mỗi bộ chỉ ghi nhớ những vật phẩm nhân vật thực sự sở hữu.'
 };
@@ -144,7 +156,7 @@ export function daoView(c,ctx){
  const hero='<div class="dao-banner"><div><span class="eyebrow">PHÀM GIỚI · VẠN PHÁP QUY TÔNG</span><h2>'+esc(tab==='library'?'Tàng Kinh Các':TABS[tab])+'</h2><p>'+esc(tab==='library'?'Tâm kinh, bí thuật và truyền thừa của mười trường phái.':(c?levelTitle(c)+' · '+(PATHS[c.dao.primary]?.name||'Chưa chọn chủ tu'):'Vạn pháp đồng nguyên – Dĩ thân chứng đạo'))+'</p></div></div>';
  if(!c&&tab!=='library')return hero+tabs+message('Chọn hoặc tạo nhân vật để tu tập.')+row(button('slots','Chọn nhân vật','user')+button('create','Khởi tạo nhân vật','plus',true));
  const guide=c&&!c.dao.seen?.[tab]?'<aside class="dao-guide"><span>'+esc(GUIDES[tab])+'</span>'+button('daoSeen:'+tab,'Đã hiểu','check')+'</aside>':'';
- return hero+tabs+guide+({library,books,arts,paths,roots,gifts,channels,study,legacy,builds}[tab]||library)(c,x);
+ return hero+tabs+guide+({library,books,arts,paths,roots,gifts,channels,study,heart,legacy,builds}[tab]||library)(c,x);
 }
 export function preview(c,op,id,arg){
  const o=offer(c,op,id,arg);

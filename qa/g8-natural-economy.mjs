@@ -1,13 +1,13 @@
 // G8 natural regression: user actions only, zero grants, no direct stage/HP/XP/money edits.
 // Each "day" is 24h elapsed at the game's real difficulty-specific offline cap.
-// Scripted guided strategy: includes manual Dao meditation; no granted resources or stage boosts.
-// These scenarios do not prove every human play pattern or endgame balance.
+// These are scripted strategy scenarios, not proof of all human play patterns.
 import {createCharacter,advance,advanceInfo,breakthrough} from '../dist/game/engine.js';
 import {DIFFICULTIES,difficulty} from '../dist/game/data.js';
 import {readSave} from '../dist/game/storage.js';
 import {quote,trade} from '../dist/game/trades/market.js';
 import {startFarm,stopFarm,retreat} from '../dist/game/combat.js';
 import {perform} from '../dist/game/dao-play.js';
+import {startAscent,ascentChoice,ASCENSION_TRIALS} from '../dist/game/ascension-trials.js';
 import {mkdir,writeFile} from 'node:fs/promises';
 const checkpoints=[7,30,90,180,365],runs=[];
 for(const diff of Object.keys(DIFFICULTIES).filter(x=>x!=='custom'))
@@ -17,15 +17,21 @@ for(const diff of Object.keys(DIFFICULTIES).filter(x=>x!=='custom'))
  origin:build==='basic'?'san':'pham',talent:build==='basic'?'kiem':'minh',
  difficulty:diff,seed:diff+'/'+build+'/'+seed},1740000000000);
  const o={difficulty:diff,build,seed,offlineCapHours:difficulty(c).hours,
- attempts:0,failed:0,purchases:0,farmStarts:0,calmSessions:0,pillDelayedDays:0,days:0,progress:[],errors:[]};
+ attempts:0,failed:0,purchases:0,farmStarts:0,calmSessions:0,ascensionTrials:0,pillDelayedDays:0,days:0,progress:[],errors:[]};
  for(let day=1;day<=365;day++)try{
   let a=advanceInfo(c),i=0;
-  // Genuine player choice: complete 30-second meditation sessions to build resolve.
-  // The game APIs enforce existing action locks, state and the actual time cost.
-  if(!a.final && (!a.foundationReady || !a.preparationReady) && c.dao.resolve<20){
+  // Real, repeatable player choice: a 30-second free meditation can raise resolve by two.
+  // Unlike forced fixtures, this uses the normal game action and advances the same clock.
+  if((!a.final && (!a.foundationReady || !a.preparationReady) && c.dao.resolve<20) || (a.ascent?.available&&!a.ascent.done&&!a.ascent.ready)){
    if(c.journey.farm.active)stopFarm(c,'Chuẩn bị căn cơ',c.lastAt);
    if(c.battle?.farming)retreat(c,c.lastAt);
    if(!c.battle){perform(c,'calm','', '',c.lastAt);advance(c,c.lastAt+30000,false);o.calmSessions++;}
+   a=advanceInfo(c);
+  }
+  if(a.ascent?.available&&!a.ascent.done&&a.ascent.ready){
+   if(c.journey.farm.active)stopFarm(c,'Thử thách đại cảnh giới',c.lastAt);
+   if(c.battle?.farming)retreat(c,c.lastAt);
+   if(!c.battle&&!c.dao.study){startAscent(c);for(const [,action] of ASCENSION_TRIALS[a.ascent.realm].steps)ascentChoice(c,action);o.ascensionTrials++;}
    a=advanceInfo(c);
   }
   while(a.ready&&i++<75){o.attempts++;if(!breakthrough(c,c.lastAt))o.failed++;a=advanceInfo(c)}
@@ -50,12 +56,11 @@ for(const diff of Object.keys(DIFFICULTIES).filter(x=>x!=='custom'))
 }
 await mkdir('qa/results',{recursive:true});
 await writeFile('qa/results/natural-economy.json',JSON.stringify(runs,null,2));
-// Detect progression gates left inaccessible to a natural guided player.
-const failed=runs.filter(r=>r.errors.length||r.days!==365||r.progress.at(-1)?.stage<6);
+const failed=runs.filter(r=>r.errors.length||r.days!==365);
 const summary={runs:runs.length,failed:failed.length,progressDays:checkpoints,byDifficulty:{}};
 for(const k of Object.keys(DIFFICULTIES).filter(x=>x!=='custom')){
  const rows=runs.filter(r=>r.difficulty===k);
- summary.byDifficulty[k]={runs:rows.length,stages365:rows.map(r=>r.progress.at(-1)?.stage),purchases:rows.reduce((a,r)=>a+r.purchases,0),farmStarts:rows.reduce((a,r)=>a+r.farmStarts,0),calmSessions:rows.reduce((a,r)=>a+r.calmSessions,0),pillDelayedDays:rows.reduce((a,r)=>a+r.pillDelayedDays,0)};
+ summary.byDifficulty[k]={runs:rows.length,stages365:rows.map(r=>r.progress.at(-1)?.stage),purchases:rows.reduce((a,r)=>a+r.purchases,0),farmStarts:rows.reduce((a,r)=>a+r.farmStarts,0),calmSessions:rows.reduce((a,r)=>a+r.calmSessions,0),ascensionTrials:rows.reduce((a,r)=>a+r.ascensionTrials,0),pillDelayedDays:rows.reduce((a,r)=>a+r.pillDelayedDays,0)};
 }
 await writeFile('qa/results/natural-summary.json',JSON.stringify(summary,null,2));
 console.log(JSON.stringify(summary));

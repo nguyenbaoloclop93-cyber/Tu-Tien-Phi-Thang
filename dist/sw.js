@@ -1,4 +1,4 @@
-const CACHE = 'tu-tien-shell-0.4.1-rc.3-development';
+const CACHE = 'tu-tien-shell-0.4.1-rc.3-development-v3';
 const ASSETS = [
   './game/settle.js',
   './game/hunt.js',
@@ -26,6 +26,7 @@ const ASSETS = [
   './game/trades/time.js',
   './game/trades/validate.js',
 
+  './game/ascension-trials.js', './game/heart-trials.js',
   './game/breakthrough-rules.js', './game/realm-level.js', './scope.js','./start.js', './session.js',
   './adventure.css', './dao.css', './assets/dao-library.webp', './ui/dao-actions.js', './ui/dao-views.js',
   './game/validate-dao.js',

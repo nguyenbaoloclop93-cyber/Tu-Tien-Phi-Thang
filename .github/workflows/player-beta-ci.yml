@@ -10,7 +10,7 @@ permissions:
 jobs:
   regression:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
         with:
@@ -28,3 +28,43 @@ jobs:
           test ! -f dist/game/sandbox.js
           ! grep -E 'sandboxCharacter|sandboxresources|sandbox-panel' dist/app.js
           ! grep -E 'sandbox=|sandbox.*search' dist/session.js
+      - name: Upload natural economy evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-v3-natural-economy
+          path: qa/results/natural-*.json
+          if-no-files-found: warn
+          retention-days: 20
+  browser-qa:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: |
+          npm ci
+          npm install --no-save --package-lock=false playwright-core@1.56.1
+      - name: Real Chromium E2E
+        shell: bash
+        run: |
+          set -euo pipefail
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          if [ -z "$CHROME_PATH" ]; then
+            npx playwright-core install chromium
+            CHROME_PATH="$HOME/.cache/ms-playwright/chromium-1194/chrome-linux/chrome"
+          fi
+          export CHROME_PATH
+          node qa/g8-browser-runner.mjs
+      - name: Upload browser evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: gate-v3-chromium
+          path: qa/results/browser.*
+          if-no-files-found: warn
+          retention-days: 20

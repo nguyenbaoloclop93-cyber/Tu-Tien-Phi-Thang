@@ -1,4 +1,5 @@
 import {breakthroughRules,spendGatePill,autoPermitted} from './breakthrough-rules.js';
+import {ascentInfo} from './ascension-trials.js';
 import {cultivationTarget} from './realm-level.js';
 import {tradeBonus} from './trades/effects.js';
 import {boundary,tickTrades} from './trades/time.js';
@@ -84,15 +85,17 @@ export function advanceInfo(c, minGrade = 1) {
   const foundationReady = localLevel < 4 || d.foundation >= 2 || d.resolve >= 10;
   const preparationReady = localLevel < 7 || d.foundation >= 3 || d.resolve >= 20 || d.mind >= 20;
   const coreReady = foundationReady && preparationReady;
+  const ascent=ascentInfo(c);
+  const trialReady=!ascent.available || ascent.done;
   return {
     ...rules,
     chance: minor ? 100 : rules.chance,
-    minor, next, foundationReady, preparationReady,
+    minor, next, foundationReady, preparationReady, trialReady, ascent,
     cost,
     need: cultivationTarget(c),
     final: !next,
     prepared:minor||mode!=='perfect'||d.perfectStage===c.stage,
-    ready: coreReady && (minor||mode!=='perfect'||d.perfectStage===c.stage)&&!!next && (!rules.required || rules.grade>0) && BigInt(c.qi) >= cultivationTarget(c) && BigInt(c.stones) >= BigInt(cost)
+    ready: trialReady && coreReady && (minor||mode!=='perfect'||d.perfectStage===c.stage)&&!!next && (!rules.required || rules.grade>0) && BigInt(c.qi) >= cultivationTarget(c) && BigInt(c.stones) >= BigInt(cost)
   }
 }
 export function breakthrough(c, now = Date.now(), minGrade = 1) {

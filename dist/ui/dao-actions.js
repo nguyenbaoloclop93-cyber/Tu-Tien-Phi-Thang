@@ -1,5 +1,6 @@
 import {TABS,bookDialog,preview} from './dao-views.js';
 import {offer,perform,manageBuild} from '../game/dao-play.js';
+import {chooseHeartPath,startInnerTrial,innerTrialChoice} from '../game/heart-trials.js';
 import {normalizeVitals} from '../game/stats.js';
 import {esc,action,dialogHead} from './views.js';
 
@@ -32,6 +33,9 @@ export function daoControls({ctx,get,show,close,mutate,refresh,go,notify,enqueue
   const [name,id,key,arg='']=cmd.split(':');
   if(!name.startsWith('dao'))return false;
   const x=ctx.dao,c=get();
+  if(name==='heartPath'&&c){await apply(ticket(),(c,t)=>chooseHeartPath(c,id,t));refresh();notify('Đã cập nhật con đường đạo tâm.');return true}
+  if(name==='heartTrial'&&c){await apply(ticket(),c=>startInnerTrial(c,id));refresh();return true}
+  if(name==='heartTrialChoice'&&c){const result=await apply(ticket(),c=>innerTrialChoice(c,id));refresh();notify(result?.finished?(result.success?'Đã hàng phục tâm ma.':'Khảo nghiệm thất bại, có thể thử lại.'):'Đã ghi nhận lựa chọn.');return true}
   if(name==='daoTab'&&TABS[id]){pending=null;x.tab=id;go('dao')}
   else if(name==='daoSeen'&&Object.hasOwn(TABS,id)&&c){await apply(ticket(),c=>{c.dao.seen[id]=true});refresh()}
   else if(name==='daoSchool'){x.filters={path:id};x.page=0;x.tab='library';go('dao')}

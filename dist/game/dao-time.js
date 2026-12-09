@@ -2,6 +2,7 @@ import {LIMITS,RESOURCE_ROWS,ELEMENTS} from './dao-config.js';
 import {combined,studyFactors,bookForArt} from './dao-rules.js';
 import {MERIDIANS} from './traits.js';
 import {SCROLLS} from './scrolls.js';
+import {heartMeditationBonus} from './heart-trials.js';
 import {rng,log} from './adventure.js';
 import {offer,perform,canPay,addXp,grantBook,give} from './dao-play.js';
 const choices=['pages','meridian','foundation','calm','insight'];
@@ -31,7 +32,7 @@ export function tickIdleDao(c,ms,t){
   if(d.study.left>0)return;
   const task=d.study;d.study=null;
   if(task.type==='calm'){
-   d.demons=Math.max(0,d.demons-10);d.resolve=Math.min(100,d.resolve+2);d.mind=Math.min(100,d.mind+2);
+   const heart=heartMeditationBonus(c);d.demons=Math.max(0,d.demons-10-heart.demons);d.resolve=Math.min(100,d.resolve+2+heart.resolve);d.mind=Math.min(100,d.mind+2+heart.mind);
    log(c,'cultivation','Tĩnh tâm viên mãn · giảm tâm ma, tăng đạo tâm.',t);return;
   }
   const bonus=combined(c),mult=(1+(bonus.insight||0))*studyFactors(c).insight*(d.inspiration>0?1.5:1)*(d.preparation.insight?1.3:1);
@@ -69,6 +70,7 @@ export function battleDiscovery(c,b,e,t){
  if(d.secondary)d.paths[d.secondary]=(d.paths[d.secondary]||0)+1;
  if(d.primary==='buddha')d.merit=Math.min(1000,d.merit+1);
  if(boss||e.stage>c.stage){d.mind=Math.min(100,d.mind+1);d.resolve=Math.min(100,d.resolve+1)}
+ if(boss&&d.heartPath==='battle')d.resolve=Math.min(100,d.resolve+1);
  if(c.stage<1)return;
  if(boss||rng(b)<.25+(bonus.luck||0)*.2){
   const range=Math.min(RESOURCE_ROWS.length,4+Math.ceil((e.stage+3)/2));

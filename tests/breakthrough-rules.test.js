@@ -9,7 +9,8 @@ import {GUILDS} from '../dist/game/trades/catalog.js';
 function atGate() {
   const c=createCharacter({name:'QA',root:'moc',avatar:'son',body:'pham',origin:'pham',gender:'Không xác định',talent:'minh',seed:'gate',difficulty:'normal'},1000);
   Object.assign(c,{stage:8,realmLevel:60,stones:'3000',threshold:20});
-  c.dao.resolve=20; // Prepare a valid major-gate fixture; isolate pill grade and reserve.
+  c.dao.resolve=20; // Prepare a valid major-gate fixture; the test isolates pill grade and reserve.
+  c.dao.ascension={completed:[2],active:null,finalComplete:false};
   c.qi=String(advanceInfo(c).need);
   return c;
 }

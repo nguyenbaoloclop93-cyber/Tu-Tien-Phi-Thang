@@ -1,3 +1,5 @@
+import {validAscentExtension} from './ascension-trials.js';
+import {validHeartExtensions} from './heart-trials.js';
 import {PATHS,ELEMENTS,CONDITIONS,DAO_SLOTS,FOUNDATION_MODES,AUTO,DAO_MILESTONES,LIMITS} from './dao-config.js';
 import {SCROLLS} from './scrolls.js';
 import {ARTS} from './arts.js';
@@ -25,7 +27,7 @@ function validBuild(c,b){
  return map(b.gear,(k,v)=>key(SLOTS,k)&&typeof v==='string'&&/^g[1-9]\d{0,14}$/.test(v),9)&&dict(s)&&['hp','mp','retreat','guard'].every(k=>int(s[k],0,100))&&int(s.maxPills,0,20)&&list(s.priority,k=>skillList(c).includes(k),4)&&s.priority.length===4;
 }
 export function validDao(c){
- const d=c.dao;if(!dict(d)||!idOrNull(PATHS,d.primary)||!idOrNull(PATHS,d.secondary)||(d.secondary!==null&&(!d.primary||d.secondary===d.primary)))return false;
+ const d=c.dao;if(!dict(d)||!validHeartExtensions(d)||!validAscentExtension(d)||!idOrNull(PATHS,d.primary)||!idOrNull(PATHS,d.secondary)||(d.secondary!==null&&(!d.primary||d.secondary===d.primary)))return false;
  if(!map(d.library,(k,b)=>key(SCROLLS,k)&&dict(b)&&int(b.copies,0,999999)&&bool(b.learned)&&int(b.level,b.learned?1:0,b.learned?LIMITS.maxLevel:0)&&int(b.xp,0,LIMITS.masteryCap)&&bool(b.favorite)&&bool(b.locked),100)||!loadout(d,d)||!map(d.artLevels,(k,v)=>key(ARTS,k)&&hasLearned(d,bookForArt[k])&&int(v,1,6),60))return false;
  if(!list(d.roots,k=>key(ELEMENTS,k),5)||!d.roots.includes(c.root)||!int(d.awake,0,10)||!int(d.purity,0,100)||!key(PHYSIQUES,d.physique)||!int(d.evolutions)||!map(d.gifts,(k,v)=>key(GIFTS,k)&&int(v,1,GIFTS[k].max))||!map(d.nodes,(k,v)=>key(NODES,k)&&int(v,1,NODES[k].max))||!map(d.channels,(k,v)=>key(MERIDIANS,k)&&int(v,1,MERIDIANS[k].max)))return false;
  if(!int(d.foundation,0,5)||!key(FOUNDATION_MODES,d.foundationMode)||!int(d.realmCredit,0,10)||!map(d.paths,(k,v)=>key(PATHS,k)&&int(v,1)))return false;
