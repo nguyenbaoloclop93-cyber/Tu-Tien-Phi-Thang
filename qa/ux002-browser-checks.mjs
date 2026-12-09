@@ -55,7 +55,7 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   const stored=await page.evaluate(async id=>{const {rawSlot}=await import('./game/storage.js');return (await rawSlot(id)).current},id);
   if(stored.realmLevel!==1||stored.inventory.herb!==0)throw Error('Novice material gate not persisted');
   checks.push('UX002: real novice breakthrough consumes herb, persists level and displays success popup.');
-  await page.locator('#modal [data-act="close"]').click();
+  await page.locator('#modal [data-act="close"]').first().click();
   await page.evaluate(async()=>{
    const {createCharacter,stats}=await import('./game/engine.js');
    const {addSlot,setPref}=await import('./game/storage.js');
@@ -79,7 +79,7 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   });
   if(!receipt?.receipt||!receipt?.loot||receipt.kills<1)throw Error('Missing receipt after skip');
   checks.push('UX002: skip combat executes actual fight and shows itemised victory receipt.');
-  await page.locator('#modal [data-act="close"]').click();
+  await page.locator('#modal [data-act="close"]').first().click();
   for(const width of [320,390,768,1366]){
    await page.setViewportSize({width,height:820});
    for(const route of ['cultivate','combat']){
