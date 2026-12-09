@@ -1,0 +1,42 @@
+{
+  "schema": "ttpt-checkpoint-v1",
+  "project": "Tu Tien Phi Thang",
+  "spec_id": "TTP-V043-001/002/003",
+  "approved_scope": "beta_after_qa",
+  "source_branch": "development/v0.4.3",
+  "source_sha": "caddce14d41f2504c23c9812c8611a7399cf057c",
+  "gate": "A",
+  "gate_status": "IN_PROGRESS",
+  "tests": [
+    {
+      "name": "v043 regression",
+      "status": "NOT_VERIFIED",
+      "passed": 0,
+      "failed": 0,
+      "ci_url": null
+    }
+  ],
+  "deployment": {
+    "target": "preview",
+    "url": null,
+    "sha": null,
+    "status": "NOT_VERIFIED"
+  },
+  "risks": [
+    "V7 compatibility mandatory",
+    "Actual realm mapping and full module audit pending",
+    "No new CI yet",
+    "Shared Drive folder unsafe per previous receipt"
+  ],
+  "artifacts": [
+    "docs/APPROVED_SPEC_V043.md"
+  ],
+  "next_actions": [
+    "Read remaining equipment/trades/storage modules and resolve contracts",
+    "Implement and test breakthrough and stat changes",
+    "Mirror checkpoint to verified private Drive"
+  ],
+  "updated_at": "2026-12-09T00:00:00+07:00",
+  "baseline_release_sha": "705001944bda91bcf81da02585a3b5bf220b6f30",
+  "spec_commit": "d0069919cb168d78f678b51767de96cf3c5ebac5"
+}
