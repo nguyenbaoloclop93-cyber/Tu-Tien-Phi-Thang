@@ -14,6 +14,22 @@ const int = (x, min, max = Number.MAX_SAFE_INTEGER) => Number.isSafeInteger(x) &
 const str = (x, min, max) => typeof x === 'string' && x.length >= min && x.length <= max;
 const number = (x, l, h) => Number.isFinite(x) && x >= l && x <= h;
 const has = (m, k) => typeof k === 'string' && Object.hasOwn(m, k);
+// G8-R01: validate durable receipts before they can be replayed after a crash.
+// Invalid primary data must trigger normal backup recovery, not brick settlement.
+const offlineKeys=['elapsed','ms','wins','battles','pills','drops'];
+const offlineDao=['insight','uses','points','base','xp','channels'];
+const signedAmount=x=>typeof x==='string'&&/^-?(0|[1-9]\d{0,499})$/.test(x);
+function validOfflineRun(value){
+ if(value===undefined)return true;
+ if(!obj(value)||value.version!==1||!obj(value.report))return false;
+ const r=value.report;
+ return offlineKeys.every(k=>int(r[k],0))&&r.ms<=r.elapsed
+  &&['gain','earned','spent'].every(k=>amount(r[k]))&&signedAmount(r.stones)
+  &&obj(r.dao)&&offlineDao.every(k=>Number.isSafeInteger(r.dao[k]))
+  &&Object.keys(r.dao).every(k=>offlineDao.includes(k))
+  &&Array.isArray(r.loot)&&r.loot.length<=2000&&r.loot.every(x=>str(x,1,1000))
+  &&str(r.reason,0,500);
+}
 const amount = x => typeof x === 'string' && /^(0|[1-9]\d{0,499})$/.test(x);
 import {migratedLevel,stageForLevel} from './realm-level.js';
 const migrations = new Map([[0, c => ({...c, saveVersion: 1, gameVersion: VERSION, clockWarn: c.clockWarn ?? false, healCarry: c.healCarry ?? 0})]]);
@@ -44,7 +60,7 @@ export function readSave(raw) {
   const limits={minGrade:[1,5],stoneReserve:[0,999999999],pillReserve:[0,999999999],maxRetries:[1,100],stopRank:[0,600]};
   const validPlan=c.breakPlan===undefined || (obj(c.breakPlan) && Object.entries(c.breakPlan).every(([k,v])=>
     ['autoMinor','autoPhase','autoMajor','optionalPill'].includes(k) ? typeof v==='boolean' : Object.hasOwn(limits,k) && int(v,...limits[k])));
-  if (!validPlan || !ok || !validAdventure(c) || !validDao(c) || !validTrades(c) || c.hp > stats(c).hp || c.journey.mp>stats(c).mana)throw Error('Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.');
+  if (!validOfflineRun(c.offlineRun) || !validPlan || !ok || !validAdventure(c) || !validDao(c) || !validTrades(c) || c.hp > stats(c).hp || c.journey.mp>stats(c).mana)throw Error('Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.');
   if (c.battle !== null) {
     const b = c.battle;
     if(b?.model===2){if(!validBattle(b,c)||!validDaoFight(b))throw Error('Trạng thái chiến đấu không hợp lệ.');return c}
