@@ -159,6 +159,10 @@ try{
  await go('settings');await until(()=>doc().querySelector('main').textContent.includes('Đã tải đủ tài nguyên.'));
  check(true,'Service worker đã sẵn sàng và tải đủ tài nguyên của V0.3.0.');
  await editSlot(copy.id,c=>{c.stage=13;c.realmLevel=migratedLevel(c.stage);c.stones='1200';c.lastAt=Date.now();c.training=false;c.inventory.insightStone=3});
+ // The fixture mutation must be read on a fresh app instance; otherwise the
+ // next normal transaction can wrongly appear as a player-initiated breakthrough.
+ const syncDaoDoc=doc();frame.contentWindow.location.reload();
+ await until(()=>doc()!==syncDaoDoc && q('.profile strong')?.textContent===copy.name && doc().documentElement.dataset.gate==='open');
  await go('dao');await click('[data-act="daoTab:library"]');await click('[data-act="daoSeen:library"]');await until(async()=>(await slot()).dao.seen.library===true);check(!q('[data-act="daoSeen:library"]'),'Đọc hướng dẫn lần đầu được ghi theo nhân vật.');
  await click('[data-act="daoBook:sword1"]');
  const confirm=async(op,id,arg='')=>{await click('[data-act="daoOp:'+op+':'+id+':'+arg+'"]');await click('[data-act="daoConfirm"]');await until(()=>!q('dialog[open]'))};
