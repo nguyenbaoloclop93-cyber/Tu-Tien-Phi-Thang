@@ -20,7 +20,7 @@ export async function runV3BrowserChecks(browser,base='http://127.0.0.1:4177'){
    const {createCharacter,advanceInfo,stats}=await import('./game/engine.js');
    const {addSlot,setPref}=await import('./game/storage.js');
    const c=createCharacter({name:'Khảo nghiệm V3',avatar:'son',gender:'Không xác định',root:'moc',body:'pham',origin:'pham',talent:'minh',difficulty:'normal',seed:'browser-v3'},Date.now());
-   c.stage=4;c.realmLevel=60;c.training=false;c.stones='100000';c.dao.resolve=100;c.dao.mind=100;c.dao.demons=20;
+   c.stage=4;c.realmLevel=60;c.training=false;c.stones='100000';c.dao.resolve=100;c.dao.mind=100;c.dao.demons=20;c.failures=10; // Controlled QA fixture: guaranteed legal eleventh attempt, not natural economy.
    c.hp=stats(c).hp;c.journey.mp=stats(c).mana;c.qi=String(advanceInfo(c).need);
    const inserted=await addSlot(c);setPref('active',inserted.id);return inserted.id;
   });
