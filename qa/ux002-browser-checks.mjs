@@ -68,6 +68,9 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   await page.goto(base+'/#combat',{waitUntil:'domcontentloaded'});
   await page.reload({waitUntil:'domcontentloaded'});await ready();await selection();
   await page.waitForFunction(()=>document.querySelector('.profile strong')?.textContent==='Nguyên Anh QA',{timeout:15000});
+  // Character restoration may schedule an offline harvest report after the
+  // profile becomes visible. Close that real modal before combat controls.
+  await page.waitForTimeout(450);await selection();
   const monsters=page.locator('main .enemy-card');
   if(await monsters.count()<10)throw Error('Ranked enemy roster not visible');
   if(!await page.locator('main .enemy-card.elite').count())throw Error('Elite enemy color legend missing');
