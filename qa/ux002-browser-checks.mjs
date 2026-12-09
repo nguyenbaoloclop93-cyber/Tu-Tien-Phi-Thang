@@ -61,7 +61,7 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   await page.goto(base+'/#combat',{waitUntil:'domcontentloaded'});await ready();await selection();
   await page.locator('main [data-act="farmStart"]').click();
   await page.locator('.hunt-running').waitFor({state:'visible',timeout:15000});
-  await page.locator('[data-nav="bag"]').first().click();
+  await page.locator('[data-nav="bag"]:visible').first().click();
   await page.waitForFunction(()=>location.hash==='#bag');
   await page.locator('.hunt-running').waitFor({state:'hidden',timeout:45000});
   const stoppedFarm=await page.evaluate(async id=>{
