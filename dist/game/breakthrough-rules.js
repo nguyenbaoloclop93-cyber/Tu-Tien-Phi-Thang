@@ -32,7 +32,7 @@ export function breakthroughRules(c, premium, minGrade = 1) {
   const components = {base,build,pill,difficulty:difficulty(c).chance,penalty,pity};
   return {id,name:PILLS.find(x=>x.id===id)?.name,grade,loose,usable,required,components,
     loss:losses[c.difficulty] ?? difficulty(c).loss,
-    chance:!realm ? 100 : required && !grade ? 0 : Math.max(5,Math.min(95,base+build+pill+difficulty(c).chance-penalty+pity))};
+    chance:!realm ? 100 : required && !grade ? 0 : c.failures>=10 ? 100 : Math.max(5,Math.min(95,base+build+pill+difficulty(c).chance-penalty+pity))};
 }
 export function spendGatePill(c,rules){
   if (rules.grade) take(c,rules.id,1,rules.grade===1 && rules.loose>0 ? 0 : rules.grade);
