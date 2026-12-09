@@ -5,6 +5,14 @@ export async function runV3BrowserChecks(browser,base='http://127.0.0.1:4177'){
  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
  const page=await context.newPage(),checks=[],errors=[];
  page.on('pageerror',e=>errors.push(e.message));
+ async function completeSelection(){
+  const modal=page.locator('#modal[open]');
+  if(!(await modal.count()))return;
+  const choose=page.locator('#modal[open] [data-act^=\"choose:\"]');
+  if(await choose.count())await choose.first().click();
+  else {const close=page.locator('#modal[open] [data-act=\"close\"]');if(await close.count())await close.first().click();}
+  await page.waitForTimeout(150);
+ }
  try{
   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.documentElement.dataset.gate==='open',{timeout:15000});
@@ -19,6 +27,8 @@ export async function runV3BrowserChecks(browser,base='http://127.0.0.1:4177'){
   await page.reload({waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.documentElement.dataset.gate==='open'&&document.querySelector('[data-nav="dao"]'),{timeout:15000});
   await page.goto(base+'/#dao',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.documentElement.dataset.gate==='open');
+  await completeSelection();
   await page.locator('[data-act="daoTab:heart"]').click();
   await page.locator('[data-act="heartPath:resolve"]').click();
   await page.waitForFunction(()=>document.querySelector('[data-act="heartPath:insight"]')?.textContent.includes('Chọn'));
@@ -30,6 +40,8 @@ export async function runV3BrowserChecks(browser,base='http://127.0.0.1:4177'){
   await page.waitForFunction(()=>document.querySelector('[data-act="heartTrial:fear"]'));
   checks.push('V3: confront and complete three-step inner-demon trial without repeated reward.');
   await page.goto(base+'/#cultivate',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.documentElement.dataset.gate==='open');
+  await completeSelection();
   await page.locator('[data-act="ascStart"]').click();
   for(const key of ['purify','endure','stabilize'])await page.locator('[data-act="ascChoice:'+key+'"]').click();
   await page.waitForFunction(()=>document.querySelector('main')?.textContent.includes('Đã hoàn thành'));
@@ -46,6 +58,8 @@ export async function runV3BrowserChecks(browser,base='http://127.0.0.1:4177'){
   checks.push('V3: breakthrough, trial certificate and Dao-heart path persist after reload.');
   await page.setViewportSize({width:320,height:760});
   await page.goto(base+'/#dao',{waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.documentElement.dataset.gate==='open');
+  await completeSelection();
   await page.locator('[data-act="daoTab:heart"]').click();
   const w=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,viewport:innerWidth}));
   if(w.scroll>w.viewport+4)throw Error('V3 Dao-heart page overflows mobile viewport: '+JSON.stringify(w));
