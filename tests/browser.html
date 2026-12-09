@@ -204,7 +204,7 @@ try{
  const recoveredSlot=async()=>(await rawSlot(restoredId)).current;
  const imported=await recoveredSlot(),source=await slot();
  check(restoredId!==copy.id && source.name===copy.name && source.stones===backup.stones && imported.stones===backup.stones && imported.training===false && JSON.stringify(imported.dao.builds)===JSON.stringify(backup.dao.builds),'Nhập tệp JSON có bản chính null mở một ô mới từ dự phòng, giữ ô gốc, cấu hình, tiền và lựa chọn tạm dừng.');
- await go('cultivate');await until(()=>q('main').textContent.includes('10% mỗi giây · ×2'));
+ await go('cultivate');await until(()=>q('main').textContent.includes('Bạo kích tu vi') && q('main').textContent.includes('% khi bạo kích'));
  await click('[data-act="train"]');await until(async()=>BigInt((await recoveredSlot()).qi)>0n);
  const savedTraining=await recoveredSlot(),preTrainingDoc=doc();w.location.reload();
  await until(()=>doc()!==preTrainingDoc && q('.profile strong')?.textContent===backup.name);
