@@ -118,7 +118,7 @@ try{
   if(doc.querySelector('dialog[open]'))doc.querySelector('[data-act="close"]')?.click();
   for(const [key,title] of Object.entries({overview:'Tổng quan',character:'Nhân vật',cultivate:'Tu luyện',combat:'Chiến đấu',bag:'Túi đồ',realms:'Cảnh giới',log:'Nhật ký',settings:'Cài đặt',dao:'Tu đạo',world:'Bản đồ',equipment:'Trang bị',professions:'Bách Nghệ',market:'Thương hội',shop:'Thương nhân',achievements:'Thành tựu'})){
    w.location.hash=key;await until(()=>doc.querySelector('main h1')?.textContent===title);await wait(20);
-   if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1)throw Error('Tràn ngang tại '+width+' px, '+title+': '+doc.documentElement.scrollWidth+' > '+doc.documentElement.clientWidth)
+   if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1)throw Error('Tràn ngang tại '+width+' px, '+title+': '+doc.documentElement.scrollWidth+' > '+doc.documentElement.clientWidth+' · '+Array.from(doc.querySelectorAll('*')).filter(el=>el.getBoundingClientRect().right>doc.documentElement.clientWidth+1).slice(0,8).map(el=>el.tagName+'.'+String(el.className).slice(0,45)+'@'+el.getBoundingClientRect().right.toFixed(1)).join('; '))
   }
   w.location.hash='dao';await until(()=>doc.querySelector('.dao-tabs'));
   for(const tab of ['library','books','arts','paths','roots','gifts','channels','study','legacy','builds']){
