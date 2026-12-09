@@ -2,94 +2,238 @@
   "schema": "ttpt-checkpoint-v1",
   "project": "Tu Tien Phi Thang",
   "spec_id": "TTPT-UX-002",
+  "release_name": "Tiên Lộ Tân Sinh",
+  "version": "0.4.2-beta.1",
   "approved_scope": "beta_after_qa",
   "source_branch": "feature/ttpt-ux-002-xianlu",
   "source_sha": "88398bc135b3f3297f56778510d7c965d8a29f37",
-  "gate": "G",
-  "gate_status": "IN_PROGRESS",
+  "release_source_sha": "705001944bda91bcf81da02585a3b5bf220b6f30",
+  "status": "BETA_RELEASED",
+  "quality_status": "QA_PASS_WITH_LIMITATIONS",
+  "gate": "I",
+  "gate_status": "PASS",
   "tests": [
     {
-      "name": "local-node-regression-after-preview-fixes",
+      "name": "node-regression",
       "status": "PASS",
       "passed": 168,
       "failed": 0,
-      "ci_url": null
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48348277010",
+      "sha": "705001944bda91bcf81da02585a3b5bf220b6f30"
     },
     {
-      "name": "new-commit-independent-ci",
-      "status": "NOT_VERIFIED",
-      "passed": 0,
+      "name": "chromium-acceptance",
+      "status": "PASS",
+      "passed": 71,
       "failed": 0,
-      "ci_url": null
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48348277010",
+      "sha": "705001944bda91bcf81da02585a3b5bf220b6f30"
+    },
+    {
+      "name": "guided-natural-365day",
+      "status": "PASS",
+      "passed": 20,
+      "failed": 0,
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48348277010",
+      "sha": "705001944bda91bcf81da02585a3b5bf220b6f30"
+    },
+    {
+      "name": "full-progression-1095day",
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0,
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48348277010",
+      "sha": "705001944bda91bcf81da02585a3b5bf220b6f30"
     }
   ],
-  "deployment": {
-    "target": "preview",
-    "url": null,
-    "sha": null,
-    "status": "NOT_VERIFIED"
+  "ci": {
+    "id": 48348277010,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48348277010",
+    "completed_at": "2026-12-09T23:24:10+07:00",
+    "build": "PASS",
+    "developer_tools_exclusion": "PASS"
   },
-  "current_beta": {
-    "url": "https://tu-tien-phi-thang-beta.vercel.app/",
-    "sha": "88398bc135b3f3297f56778510d7c965d8a29f37",
-    "id": "dpl_E2xkWqTK1GugLeKkFfv5h5TxTJJw"
-  },
-  "risks": [
-    "Physical Android V0.4.2 acceptance remains NOT_VERIFIED.",
-    "Rollback to RC4 V6 cannot read V7 saves: preserve V7 data; never silently downgrade or delete.",
-    "Vercel server/function logs do not establish absence of client-side browser errors.",
-    "New candidate after Preview fixes requires fresh exact-SHA CI and deployment verification."
+  "gates": [
+    {
+      "gate": "A",
+      "status": "PASS",
+      "evidence": "Approved TTPT-UX-002 spec; isolated feature branch; main preserved."
+    },
+    {
+      "gate": "B",
+      "status": "PASS",
+      "evidence": "Implemented eight approved feature groups and corrected release-blocking skip timing defects."
+    },
+    {
+      "gate": "C",
+      "status": "PASS",
+      "evidence": "Integration/transaction and browser tests; truthful material navigation, hunt/loot simulation."
+    },
+    {
+      "gate": "D",
+      "status": "PASS",
+      "evidence": "V6 to V7 carry precision migration once, saved state/resources preserved in synthetic fixtures."
+    },
+    {
+      "gate": "E",
+      "status": "PASS",
+      "evidence": "20 guided self-funded 365-day scenarios; two 1095-day runs at normal difficulty completing all 600 levels."
+    },
+    {
+      "gate": "F",
+      "status": "PASS",
+      "evidence": "Chromium at 320/390/768/1366 px; 7-step guide; source buttons; skip/loot; online-first PWA; no new heavy assets."
+    },
+    {
+      "gate": "G",
+      "status": "PASS",
+      "evidence": "Exact commit 7050019: CI 168 Node tests and 71 browser checks; all jobs PASS."
+    },
+    {
+      "gate": "H",
+      "status": "PASS",
+      "evidence": "Authenticated Preview smoke test at the exact SHA; production created from that Preview ID; beta alias and source SHA verified."
+    },
+    {
+      "gate": "I",
+      "status": "PASS",
+      "evidence": "13 HTTPS assets returned HTTP 200 and matched source bytes; public beta UI opened; scoped server logs checked; release checkpoint recorded."
+    }
   ],
+  "preview": {
+    "id": "dpl_5pY1U1grmppw9tvwTNoTR8o258NM",
+    "url": "https://tu-tien-phi-thang-beta-nwqgeik5e-tu-tien-phi-thang.vercel.app/",
+    "sha": "705001944bda91bcf81da02585a3b5bf220b6f30",
+    "status": "READY",
+    "authenticated_browser_smoke": "PASS",
+    "synthetic_only": true,
+    "confirmed_farm_sample": {
+      "battles": 2,
+      "wins": 2,
+      "kills": 2,
+      "actions": 23,
+      "damage": 128,
+      "best_streak": 2,
+      "qi": 26,
+      "stones": 22,
+      "indicator_hidden_after_stop": true
+    }
+  },
+  "deployment": {
+    "target": "production",
+    "project_id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+    "project_name": "tu-tien-phi-thang-beta",
+    "team_id": "team_WJHUbpCITz1QXnV9yj41J2Bx",
+    "id": "dpl_HytgNojn1EmcbedpWoRKigUx7sxs",
+    "url": "https://tu-tien-phi-thang-beta.vercel.app/",
+    "deployment_url": "https://tu-tien-phi-thang-beta-16zci5uuu-tu-tien-phi-thang.vercel.app/",
+    "sha": "705001944bda91bcf81da02585a3b5bf220b6f30",
+    "status": "READY",
+    "ready_at": "2026-12-09T23:25:52+07:00",
+    "source": "redeploy from verified Preview; withLatestCommit=false",
+    "alias_verified": true
+  },
+  "post_release": {
+    "https_assets": {
+      "status": "PASS",
+      "passed": 13,
+      "total": 13,
+      "checked_at": "2026-12-09T23:27:28+07:00",
+      "sha256_manifest": "3149cab59287ff6868e36a19ac0f1f382cf43faf7f82a98e64bfca6df4efa706",
+      "file": "TTPT_UX002_PUBLIC_ASSET_VERIFICATION_20261209.json"
+    },
+    "public_browser": {
+      "status": "PASS",
+      "version": "0.4.2-beta.1 Tiên Lộ Tân Sinh",
+      "game_origin_errors_observed": 0,
+      "unknown_source_errors_observed": 0,
+      "browser_extension_errors_excluded": 1,
+      "real_player_save_modified_by_qa": false
+    },
+    "runtime_logs": {
+      "deployment_id": "dpl_HytgNojn1EmcbedpWoRKigUx7sxs",
+      "levels": [
+        "error",
+        "fatal"
+      ],
+      "from": "2026-12-09T16:11:37.775Z",
+      "to": "2026-12-09T16:26:37.775Z",
+      "result": "No matching logs found"
+    },
+    "runtime_error_clusters": {
+      "scope": "project",
+      "lookback": "1h",
+      "result": "No runtime errors found"
+    }
+  },
   "artifacts": [
     {
-      "name": "gate-v3-natural-economy",
-      "id": 16304682509,
-      "sha256": "35f7bec6bffab1d409048b0a5fb69695ecda75c72e731c10dfda1af81201a91f"
+      "name": "gate-v3-chromium",
+      "id": 16308185603,
+      "size": 1105523,
+      "sha256": "c0bce9ed51d2010ae296c0caabbfe3ae49f2f42299addd35ae83563d1b538368",
+      "expires_at": "2026-12-29T16:24:04Z"
     },
     {
-      "name": "gate-v3-chromium",
-      "id": 16303154846,
-      "sha256": "c79ecbbd1c97cfbfd701bf0ffb1079b195b5437f2eabda8713c33b295ea78f18"
+      "name": "gate-v3-natural-economy",
+      "id": 16306274674,
+      "size": 3481,
+      "sha256": "942d6ff342a053afb41c94eacd25ce5d390538a2ed157017989432b574fc2142",
+      "expires_at": "2026-12-29T16:23:37Z"
     }
   ],
+  "fixes": [
+    "Advance remaining pill cooldown during skip while preserving real reward/Boss timestamps and external clocks.",
+    "Count skipped combat toward auto-hunt duration and honor the duration stop during battle.",
+    "Correct unlock realm labels for 3–9 enemies and neutral styling for normal-rank enemies.",
+    "Aggregate kills, Boss kills, actions, damage and streaks for default hunts as well as hunts with advanced policies.",
+    "Refresh the hunt indicator on all pages and correct the release caption; PWA cache xianlu-r3."
+  ],
+  "data": {
+    "save_version": 7,
+    "from_version": 6,
+    "migration": "carry * 100 exactly once; retain IDs, Qi, stones, inventory, DAO, trades and in-flight battles",
+    "old_reader": "reject newer V7",
+    "qa": "Synthetic fixtures and isolated Preview origins; no real player data touched",
+    "pwa_cache": "tu-tien-shell-0.4.2-beta.1-xianlu-r3",
+    "session_policy": "online-first"
+  },
+  "rollback": {
+    "id": "dpl_E2xkWqTK1GugLeKkFfv5h5TxTJJw",
+    "sha": "88398bc135b3f3297f56778510d7c965d8a29f37",
+    "version": "V0.4.1 RC4 / EXP001 V2",
+    "constraint": "The V6 reader cannot open V7 saves. Preserve/export V7 saves before any authorized rollback. Never delete or downgrade player data."
+  },
+  "preserved": {
+    "main_sha": "f755eec6d586f13d57df3da1265fd49afa946d04",
+    "main_changed": false,
+    "chatgpt_sites_stable_changed": false,
+    "force_push": false
+  },
+  "risks": [
+    "Physical Android device acceptance for V0.4.2 remains NOT_VERIFIED; Chromium viewport QA is not physical device QA.",
+    "Long-run physical device FPS, RAM and battery use are NOT_VERIFIED.",
+    "The absence of server/function logs does not prove that all clients are error-free.",
+    "Rollback to RC4 V6 is incompatible with V7 saves; preserve player data."
+  ],
+  "checkpoint_policy": {
+    "git": "The documentation-only receipt commit follows the release source; keep the tested release SHA immutable.",
+    "drive": "New private files in the owner’s My Drive root, with permissions verified; do not use the old 00_CONTROL folder with anyone-writer access.",
+    "original_drive_upload": "Auto-review rejected the upload of non-public metadata into a broadly shared folder; a safer private upload was used."
+  },
   "next_actions": [
-    "Commit Preview fixes with optimistic concurrency.",
-    "Verify new exact-SHA CI and Preview.",
-    "Promote verified candidate to beta, verify HTTPS/alias/assets/runtime and save final private checkpoint."
+    "No pending authorized release actions after receipt persistence.",
+    "Optional later physical Android acceptance, separately recorded as NOT_VERIFIED until actual device evidence is available."
   ],
-  "updated_at": "2026-12-09T23:20:42+07:00",
-  "drive_mirror": {
-    "status": "PASS",
-    "private_preflight_file": "https://drive.google.com/file/d/1yVKV2buV8VQxWs5h-_c9NK3-CA6E251w/view?usp=drivesdk",
-    "visibility": "owner_only_verified",
-    "original_folder_upload": "REJECTED_BY_AUTO_REVIEW_ANYONE_WRITER"
-  },
-  "candidate_parent_sha": "a4655d9990b4301775f5c83546c39f054bdd1118",
-  "previous_exact_sha_ci": {
-    "sha": "a4655d9990b4301775f5c83546c39f054bdd1118",
-    "run_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48344881693",
-    "node": 167,
-    "chromium": 70,
-    "natural_365day": 20,
-    "full_1095day": 2,
-    "status": "PASS"
-  },
-  "preview_findings_fixed": [
-    "Default no-policy farm omitted kills/actions/damage/streak statistics; aggregate for every fight.",
-    "Hunt indicator did not refresh after start/stop while staying on a page; update hidden state on every refresh.",
-    "Version badge retained prior release name; label now Tiên Lộ Tân Sinh."
-  ],
-  "previous_preview_smoke": {
-    "sha": "a4655d9990b4301775f5c83546c39f054bdd1118",
-    "id": "dpl_7j8yyJPH9A2wzCbUjE5xKCssutD4",
-    "auth": "PASS",
-    "guide_7steps": "PASS",
-    "character_create": "PASS",
-    "breakthrough_material_gate": "PASS",
-    "material_source_navigation": "PASS",
-    "manual_itemized_rewards": "PASS",
-    "farm_navigation": "PASS",
-    "farm_summary_display": "NEEDS_REWORK",
-    "game_origin_console_errors": 0
+  "updated_at": "2026-12-09T23:29:23+07:00",
+  "archive_files": {
+    "report": "TTPT_UX002_RELEASE_20261209.md",
+    "checkpoint": "TTPT_UX002_RELEASE_CHECKPOINT_20261209.json",
+    "evidence_bundle": "TTPT_UX002_RELEASE_EVIDENCE_20261209.zip",
+    "raw_chromium": "TTPT_UX002_CHROMIUM_7050019.zip",
+    "raw_economy": "TTPT_UX002_ECONOMY_7050019.zip",
+    "private_drive_policy": "Owner-only files; search by these exact names in the connected owner Drive."
   }
 }
