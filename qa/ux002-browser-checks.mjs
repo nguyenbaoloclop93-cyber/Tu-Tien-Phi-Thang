@@ -43,7 +43,7 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   await page.locator('#modal [data-act="sourceEnemy:wolf"]').waitFor();
   await page.locator('#modal [data-act="sourceEnemy:wolf"]').click();
   await page.waitForFunction(()=>location.hash==='#combat');
-  await page.locator('main [data-act="pickEnemy:frostwyrm"]').waitFor({state:'attached',timeout:15000});
+  await page.locator('main [data-act="pickEnemy:wolf"]').waitFor({state:'attached',timeout:15000});
   checks.push('UX002: missing herb opens truthful drop map and navigates to Thanh Lang.');
   await page.evaluate(async id=>{
    const {editSlot}=await import('./game/storage.js');
@@ -70,7 +70,7 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   checks.push('UX002: classified/sorted enemy roster and unlock-labeled pack select visible.');
   const enemyIndex=page.locator('main .enemy-index');
   if(!(await enemyIndex.evaluate(el=>el.open)))await enemyIndex.locator('summary').click();
-  await page.locator('main [data-act="pickEnemy:wolf"]').click();
+  await page.locator('main [data-act="pickEnemy:frostwyrm"]').click();
   await page.locator('main [data-act="fight:frostwyrm"]').click();
   await page.locator('main [data-act="skipBattle"]').click({timeout:15000});
   await page.locator('#modal[open]').getByText('Chiến lợi phẩm').waitFor({timeout:15000});
