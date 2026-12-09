@@ -1,9 +1,9 @@
 name: Player Beta CI
 on:
   push:
-    branches: [beta/player-release]
+    branches: [beta/player-release, feature/ascension-gates]
   pull_request:
-    branches: [beta/player-release]
+    branches: [beta/player-release, feature/ascension-gates]
   workflow_dispatch:
 permissions:
   contents: read
