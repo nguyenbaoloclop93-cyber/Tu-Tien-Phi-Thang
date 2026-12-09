@@ -4,7 +4,7 @@
 
 Nhánh phát triển hiện hành: **development/consolidated-source**. Bản này triển khai đề xuất **TTPT-EXP-002-R2**, kế thừa EXP-001 V2, UX-002 và bộ kiểm thử Gate H từ nguồn đã xác minh. Không sử dụng V0.4.3 làm nền. Phạm vi chỉ Phàm Giới; phiên bản bản lưu là **8**.
 
-**Trạng thái phát hành:** ứng viên đang nghiệm thu; không deploy. Beta công khai vẫn là V0.4.2-beta.1 tại runtime `705001944bda91bcf81da02585a3b5bf220b6f30`. STABLE và dữ liệu người chơi được giữ nguyên. Kết quả nghiệm thu cập nhật được lưu cùng checkpoint tại [hồ sơ nghiệm thu](https://drive.google.com/drive/folders/1vErDAu419vT_tYtGgMtwiN5EyxjGDzpY); CI của nhánh là bằng chứng cho đúng mã đang kiểm tra.
+**Trạng thái phát hành:** A–G đã PASS tại mã c937558, H–I đang BLOCKED bởi lệnh không deploy; [báo cáo nghiệm thu](docs/ACCEPTANCE_TTPT_EXP_002_R2.md) ghi phạm vi và bằng chứng. Beta công khai vẫn là V0.4.2-beta.1 tại runtime `705001944bda91bcf81da02585a3b5bf220b6f30`. STABLE và dữ liệu người chơi được giữ nguyên. Kết quả nghiệm thu cập nhật được lưu cùng checkpoint tại [hồ sơ nghiệm thu](https://drive.google.com/drive/folders/1vErDAu419vT_tYtGgMtwiN5EyxjGDzpY); CI của nhánh là bằng chứng cho đúng mã đang kiểm tra.
 
 ### Nội dung mới
 

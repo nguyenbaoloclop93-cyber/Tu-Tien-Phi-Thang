@@ -6,45 +6,74 @@
   "save_version": 8,
   "approved_scope": "manual_release_only",
   "source_branch": "development/consolidated-source",
-  "source_sha": "caddce14d41f2504c23c9812c8611a7399cf057c",
-  "source_state": "Base SHA; implementation worktree awaits remote commit and exact-SHA CI",
-  "gate": "G",
-  "gate_status": "IN_PROGRESS",
+  "source_sha": "c9375589179c48ddd91b2ad1264652018a3be13b",
+  "source_state": "Remote committed and exact-SHA independent CI PASS",
+  "gate": "H",
+  "gate_status": "BLOCKED",
   "tests": [
     {
-      "name": "node-local",
+      "name": "node",
       "status": "PASS",
       "passed": 264,
       "failed": 0,
-      "ci_url": null
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795",
+      "sha": "c9375589179c48ddd91b2ad1264652018a3be13b"
     },
     {
-      "name": "build-local",
+      "name": "build",
       "status": "PASS",
       "passed": 1,
       "failed": 0,
-      "ci_url": null
-    },
-    {
-      "name": "natural-365d",
-      "status": "PASS",
-      "passed": 20,
-      "failed": 0,
-      "ci_url": null
-    },
-    {
-      "name": "natural-1095d",
-      "status": "PASS",
-      "passed": 2,
-      "failed": 0,
-      "ci_url": null
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795",
+      "sha": "c9375589179c48ddd91b2ad1264652018a3be13b"
     },
     {
       "name": "chromium",
-      "status": "NOT_VERIFIED",
-      "passed": 0,
+      "status": "PASS",
+      "passed": 92,
       "failed": 0,
-      "ci_url": null
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795",
+      "sha": "c9375589179c48ddd91b2ad1264652018a3be13b"
+    },
+    {
+      "name": "natural-365-days",
+      "status": "PASS",
+      "passed": 20,
+      "failed": 0,
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795",
+      "sha": "c9375589179c48ddd91b2ad1264652018a3be13b"
+    },
+    {
+      "name": "natural-1095-days",
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0,
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795",
+      "sha": "c9375589179c48ddd91b2ad1264652018a3be13b"
+    },
+    {
+      "name": "R2-natural-365-days",
+      "status": "PASS",
+      "passed": 6,
+      "failed": 0,
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795",
+      "sha": "c9375589179c48ddd91b2ad1264652018a3be13b"
+    },
+    {
+      "name": "injected-companion-pairs",
+      "status": "PASS",
+      "passed": 2400,
+      "failed": 0,
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795",
+      "sha": "c9375589179c48ddd91b2ad1264652018a3be13b"
+    },
+    {
+      "name": "injected-boss-battles",
+      "status": "PASS",
+      "passed": 30,
+      "failed": 0,
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795",
+      "sha": "c9375589179c48ddd91b2ad1264652018a3be13b"
     }
   ],
   "deployment": {
@@ -57,56 +86,92 @@
   "gates": [
     {
       "gate": "A",
-      "status": "PASS"
+      "status": "PASS",
+      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795"
     },
     {
       "gate": "B",
-      "status": "PASS"
+      "status": "PASS",
+      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795"
     },
     {
       "gate": "C",
-      "status": "IN_PROGRESS"
+      "status": "PASS",
+      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795"
     },
     {
       "gate": "D",
-      "status": "IN_PROGRESS"
+      "status": "PASS",
+      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795"
     },
     {
       "gate": "E",
-      "status": "IN_PROGRESS"
+      "status": "PASS",
+      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795"
     },
     {
       "gate": "F",
-      "status": "NOT_VERIFIED"
+      "status": "PASS",
+      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795"
     },
     {
       "gate": "G",
-      "status": "IN_PROGRESS"
+      "status": "PASS",
+      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795"
     },
     {
       "gate": "H",
-      "status": "BLOCKED"
+      "status": "BLOCKED",
+      "evidence": "User no-deploy constraint; existing Beta unchanged"
     },
     {
       "gate": "I",
-      "status": "BLOCKED"
+      "status": "BLOCKED",
+      "evidence": "User no-deploy constraint; existing Beta unchanged"
     }
   ],
   "risks": [
-    "No physical Android/iOS acceptance",
+    "Chromium responsive emulation only; no physical Android/iOS claim",
+    "Client-side saves; no server-authoritative anti-cheat guarantee",
     "Do not downgrade save8 into save6/7",
-    "No release before exact-SHA CI and change to no-deploy constraint"
+    "No deployment for this candidate under current no-deploy instruction"
   ],
   "artifacts": [
     {
-      "name": "Drive verified private checkpoint folder",
+      "name": "Consolidated private checkpoints",
       "url": "https://drive.google.com/drive/folders/1vErDAu419vT_tYtGgMtwiN5EyxjGDzpY"
+    },
+    {
+      "name": "Verified source before cleanup",
+      "id": "1SHWNw0J-KYxSnDIr81m2hLwS0RC9SrwQ",
+      "sha256": "62e766950c7b85bfa8f55e1a383a210aaecb2b5174c0831d2524db5675dc49b2"
+    },
+    {
+      "name": "Exact-SHA CI evidence",
+      "id": "1lCBfQEn9URDM7aWiHOG5rXXkYiOHNP9A",
+      "sha256": "11f83176c2015170948d2d510508f013c1be0cea795573e337ad506e6ead6b56"
     }
   ],
   "next_actions": [
-    "Commit consolidated implementation without deployment",
-    "Run independent exact-SHA CI, fix any failures",
-    "Persist evidence before verified obsolete Drive trash"
+    "Validate documentation/cleanup HEAD in CI and record its exact SHA in final Drive checkpoint",
+    "Hold Preview/release/post-release until the no-deploy constraint is changed"
   ],
-  "updated_at": "2026-12-10T00:50:00+07:00"
+  "updated_at": "2026-12-10T01:12:22+07:00",
+  "source_tree": "ccaabbff05dba98040ffca8a8d5b952037a58760",
+  "base_sha": "caddce14d41f2504c23c9812c8611a7399cf057c",
+  "status": "QA_PASS_WITH_LIMITATIONS",
+  "ci": {
+    "id": 48369263795,
+    "status": "completed",
+    "conclusion": "success",
+    "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48369263795",
+    "sha": "c9375589179c48ddd91b2ad1264652018a3be13b"
+  },
+  "cleanup": {
+    "trashed": 25,
+    "pending": 0,
+    "permanent_delete": false,
+    "receipts": "docs/CLEANUP_RECEIPTS_20261210.json",
+    "audit": "docs/CLEANUP_MANIFEST_20261210.json"
+  }
 }
