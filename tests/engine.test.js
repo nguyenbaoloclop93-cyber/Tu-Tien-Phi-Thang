@@ -77,6 +77,7 @@ test('backwards clocks do not award resources or erase progress', () => {
 test('breakthrough requires experience and stones, advances all 41 stages and stays at the mortal ceiling', () => {
   const c = make();
   assert.throws(() => breakthrough(c, T));
+  c.dao.resolve=20; // Prepared fixture exercises all 600 transitions independently of Dao training.
   for (let i = 0;i < 600;i++) {
     c.qi = String(advanceInfo(c).need);
     c.stones = '999999';
@@ -95,7 +96,7 @@ test('breakthrough requires experience and stones, advances all 41 stages and st
 });
 test('failed breakthrough is recoverable and charges no extra resources', () => {
   const c = make();
-  c.stage=20;c.realmLevel=40;
+  c.stage=20;c.realmLevel=40;c.dao.resolve=20;
   c.qi=String(advanceInfo(c).need);
   c.inventory.nascentSoulPill=10;
   c.rng = 1234;

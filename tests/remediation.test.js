@@ -9,6 +9,7 @@ import {autoPermitted} from '../dist/game/breakthrough-rules.js';
 const make=()=>createCharacter({name:'QA',root:'moc',avatar:'son',body:'pham',origin:'pham',gender:'Không xác định',talent:'minh',seed:'rc2',difficulty:'easy'},1000);
 function at(realm,level){
   const c=make();Object.assign(c,{stage:stageForLevel(realm,level),realmLevel:level,stones:'20000',threshold:20});
+  c.dao.resolve=20; // High-level fixture for unrelated anti-replay and pill tests.
   c.qi=String(advanceInfo(c).need);return c;
 }
 test('GAP-01: 600 levels increase rate and preserve all 41 legacy stat anchors',()=>{

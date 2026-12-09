@@ -20,6 +20,7 @@ const fixture=name=>JSON.parse(readFileSync('tests/fixtures/'+name+'.json'));
 function character(){
  const c=readSave(fixture('v0.2.0'));c.battle=null;c.stage=17;c.realmLevel=migratedLevel(c.stage);c.stones='100000';c.training=false;
  for(const id of Object.keys(GOODS))c.inventory[id]=1000;
+ c.dao.resolve=20; // Fixture tests profession/study mechanics independently of preparation gates.
  c.hp=stats(c).hp;c.journey.mp=stats(c).mana;return c;
 }
 test('an in-flight V0.2 encounter settles to the rewards and RNG produced by the original V0.2 executable',()=>{
