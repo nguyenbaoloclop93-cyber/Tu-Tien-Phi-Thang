@@ -47,14 +47,14 @@ export async function runV3BrowserChecks(browser,base='http://127.0.0.1:4177'){
   await page.waitForFunction(()=>document.querySelector('main')?.textContent.includes('Đã hoàn thành'));
   checks.push('V3: complete all three phases of realm ascension using actual controls.');
   await page.locator('[data-act="break"]').click();
-  await page.waitForFunction(()=>document.querySelector('main')?.textContent.includes('Luyện Khí'));
+  await page.waitForFunction(async id=>{const {rawSlot}=await import('./game/storage.js');const row=await rawSlot(id);return row?.current?.stage>=5;},id,{timeout:20000});
   checks.push('V3: finished trial unlocks actual advancement without skipping resource checks.');
   await page.reload({waitUntil:'domcontentloaded'});
   const persisted=await page.evaluate(async(id)=>{
    const {rawSlot}=await import('./game/storage.js');const row=await rawSlot(id);
    return {stage:row.current.stage,completed:row.current.dao.ascension?.completed,heart:row.current.dao.heartPath};
   },id);
-  if(persisted.stage<5||!persisted.completed?.includes(1)||persisted.heart!=='resolve')throw Error('V3 state not preserved after reload');
+  if(persisted.stage<5||!persisted.completed?.includes(1)||persisted.heart!=='resolve')throw Error('V3 state not preserved after reload: '+JSON.stringify(persisted));
   checks.push('V3: breakthrough, trial certificate and Dao-heart path persist after reload.');
   await page.setViewportSize({width:320,height:760});
   await page.goto(base+'/#dao',{waitUntil:'domcontentloaded'});
