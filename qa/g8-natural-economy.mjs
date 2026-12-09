@@ -7,6 +7,7 @@ import {readSave} from '../dist/game/storage.js';
 import {quote,trade} from '../dist/game/trades/market.js';
 import {startFarm,stopFarm,retreat} from '../dist/game/combat.js';
 import {perform} from '../dist/game/dao-play.js';
+import {availableGear,cleanGear,dispose} from '../dist/game/equipment.js';
 import {startAscent,ascentChoice,ASCENSION_TRIALS} from '../dist/game/ascension-trials.js';
 import {mkdir,writeFile} from 'node:fs/promises';
 const checkpoints=[7,30,90,180,365],runs=[];
@@ -17,7 +18,7 @@ for(const diff of Object.keys(DIFFICULTIES).filter(x=>x!=='custom'))
  origin:build==='basic'?'san':'pham',talent:build==='basic'?'kiem':'minh',
  difficulty:diff,seed:diff+'/'+build+'/'+seed},1740000000000);
  const o={difficulty:diff,build,seed,offlineCapHours:difficulty(c).hours,
- attempts:0,failed:0,purchases:0,farmStarts:0,calmSessions:0,ascensionTrials:0,pillDelayedDays:0,days:0,progress:[],errors:[]};
+ attempts:0,failed:0,purchases:0,farmStarts:0,calmSessions:0,ascensionTrials:0,gearSold:0,pillDelayedDays:0,days:0,progress:[],errors:[]};
  for(let day=1;day<=365;day++)try{
   let a=advanceInfo(c),i=0;
   // Real, repeatable player choice: a 30-second free meditation can raise resolve by two.
@@ -42,6 +43,13 @@ for(const diff of Object.keys(DIFFICULTIES).filter(x=>x!=='custom'))
    else o.pillDelayedDays++;
   }
   const next=advanceInfo(c);
+  // Full gear bag is a normal gameplay stop. Sell unprotected spare equipment
+  // through the real inventory API before restarting an ordinary farm session.
+  if(availableGear(c)<=0){
+   const spare=c.journey.gear.filter(g=>cleanGear(c,g)).slice(0,Math.max(1,Math.floor(c.journey.gear.length/3)));
+   if(!spare.length)throw Error('All gear protected; manual inventory management required');
+   dispose(c,spare.map(g=>g.uid),'sell',c.lastAt);o.gearSold+=spare.length;
+  }
   if((BigInt(c.stones)<BigInt(next.cost+35)||(next.required&&next.grade===0))&&!c.journey.farm.active){
    startFarm(c,c.lastAt);o.farmStarts++;
   }
@@ -60,7 +68,7 @@ const failed=runs.filter(r=>r.errors.length||r.days!==365);
 const summary={runs:runs.length,failed:failed.length,progressDays:checkpoints,byDifficulty:{}};
 for(const k of Object.keys(DIFFICULTIES).filter(x=>x!=='custom')){
  const rows=runs.filter(r=>r.difficulty===k);
- summary.byDifficulty[k]={runs:rows.length,stages365:rows.map(r=>r.progress.at(-1)?.stage),purchases:rows.reduce((a,r)=>a+r.purchases,0),farmStarts:rows.reduce((a,r)=>a+r.farmStarts,0),calmSessions:rows.reduce((a,r)=>a+r.calmSessions,0),ascensionTrials:rows.reduce((a,r)=>a+r.ascensionTrials,0),pillDelayedDays:rows.reduce((a,r)=>a+r.pillDelayedDays,0)};
+ summary.byDifficulty[k]={runs:rows.length,stages365:rows.map(r=>r.progress.at(-1)?.stage),purchases:rows.reduce((a,r)=>a+r.purchases,0),farmStarts:rows.reduce((a,r)=>a+r.farmStarts,0),calmSessions:rows.reduce((a,r)=>a+r.calmSessions,0),ascensionTrials:rows.reduce((a,r)=>a+r.ascensionTrials,0),gearSold:rows.reduce((a,r)=>a+r.gearSold,0),pillDelayedDays:rows.reduce((a,r)=>a+r.pillDelayedDays,0)};
 }
 await writeFile('qa/results/natural-summary.json',JSON.stringify(summary,null,2));
 console.log(JSON.stringify(summary));

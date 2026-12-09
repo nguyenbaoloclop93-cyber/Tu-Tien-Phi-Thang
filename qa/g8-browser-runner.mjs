@@ -3,6 +3,7 @@
 import {spawn} from 'node:child_process';
 import {mkdir,writeFile} from 'node:fs/promises';
 import {chromium} from 'playwright-core';
+import {runV3BrowserChecks} from './v3-browser-checks.mjs';
 const DIR='qa/results';
 await mkdir(DIR,{recursive:true});
 const server=spawn(process.execPath,['scripts/preview.mjs','--port','4177'],{stdio:'pipe'});
@@ -31,6 +32,7 @@ try{
   await page.waitForTimeout(600);
  }
  summary.checks=await page.locator('#checks li').allTextContents();
+ if(summary.result?.includes('Đạt '))summary.checks.push(...await runV3BrowserChecks(browser));
  if(!summary.result)summary.result=await page.locator('#result').textContent();
  summary.status=summary.result?.includes('Đạt ')&&summary.errors.length===0?'PASS':'FAIL';
  await page.screenshot({path:DIR+'/browser.png',fullPage:true}).catch(()=>{});

@@ -23,6 +23,8 @@ jobs:
       - run: npm run build
       - name: Guided natural economy (20 scenarios x 365 days)
         run: node qa/g8-natural-economy.mjs
+      - name: Full 600-level guided natural path (two builds, 1095 days)
+        run: node qa/g8-natural-long.mjs
       - name: Exclude developer tools
         run: |
           test ! -f dist/game/sandbox.js
@@ -65,6 +67,8 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gate-v3-chromium
-          path: qa/results/browser.*
+          path: |
+            qa/results/browser.*
+            qa/results/v3-playable.png
           if-no-files-found: warn
           retention-days: 20
