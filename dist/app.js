@@ -1,3 +1,4 @@
+import {sandboxCharacter} from './game/sandbox.js';
 import {settleSlot} from './game/settle.js';
 import {playbackRate} from './game/turns.js';
 import {bagDefaults} from './game/bag.js';
@@ -541,6 +542,7 @@ async function init() {
   offlineSetup();
   try {
     slots = await listSlots();
+    if(new URLSearchParams(location.search).get('sandbox')==='1' && !slots.length){const c=await addSlot(sandboxCharacter());slots=await listSlots();setPref('active',c.id);}
     const last = pref('active');
     if (last && slots.some(s => s.id === last && !s.error))await selectSlot(last);else if (slots.length)await slotDialog()
   } catch (e) {
