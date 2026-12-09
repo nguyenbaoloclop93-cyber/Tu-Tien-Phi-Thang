@@ -1,6 +1,7 @@
 import {accountId} from './scope.js';
 import {verifyAccess,showGate} from './session.js';
 let generation=0;
+const standalone=()=>accountId()==='b'.repeat(64);
 window.addEventListener('pagehide',()=>{
   generation++;
   if(document.documentElement.dataset.gate==='open')showGate('leaving','Đang đóng phiên chơi…');
@@ -9,6 +10,7 @@ window.addEventListener('pageshow',event=>{
   if(event.persisted)location.reload();
 });
 window.addEventListener('storage',event=>{
+  if(standalone())return;
   if((event.key==='ttpt.signed-out'&&event.newValue)||(event.key==='ttpt.session-account'&&accountId()&&event.newValue!==accountId())){
     generation++;
     showGate('signin','Bạn đã đăng xuất ở một thẻ khác.');
@@ -22,7 +24,7 @@ async function start(){
     showGate(result,result==='signin'?'Đăng nhập bằng tài khoản ChatGPT có quyền truy cập game.':'Cần kết nối mạng để xác minh đăng nhập. Nhân vật đã lưu vẫn nằm trên thiết bị này.');
     return;
   }
-  try{localStorage.setItem('ttpt.session-account',accountId())}catch{}
+  if(!standalone())try{localStorage.setItem('ttpt.session-account',accountId())}catch{}
   showGate('open','');
   await import('./app.js');
 }
