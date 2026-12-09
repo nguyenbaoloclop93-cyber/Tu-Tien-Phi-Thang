@@ -2,7 +2,7 @@
 // No credentials, real player saves, published host, or physical-device claims.
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 
-export async function runGateHBrowser(browser,base='http://127.0.0.1:4177'){
+export async function runGateHBrowser(browser,base='http://127.0.0.1:4177',previewControl=null){
  const raw=JSON.parse(await readFile(new URL('../tests/fixtures/v0.4.0-from-stable-build.json',import.meta.url),'utf8'));
  const context=await browser.newContext({viewport:{width:390,height:844},isMobile:true,hasTouch:true,deviceScaleFactor:2,serviceWorkers:'allow'});
  const page=await context.newPage(),jsErrors=[],checks=[];
@@ -10,7 +10,7 @@ export async function runGateHBrowser(browser,base='http://127.0.0.1:4177'){
    stableSourceZipSha256:'fc6b51cd2fd76083ffdba1941a1c096d70936515962d2a9a05a0bc2778748fd0',
    navigation:[],tabs:[],offlinePolicy:'network required for fresh launch'};
  page.on('pageerror',e=>jsErrors.push(e.message));
- const ready=()=>page.waitForFunction(()=>document.documentElement.dataset.gate==='open'&&document.querySelector('#main'),{timeout:20000});
+ const ready=()=>page.waitForFunction(()=>document.documentElement.dataset.gate==='open'&&document.querySelector('#main'),null,{timeout:20000});
  async function closeModal(){
   for(let i=0;i<5;i++){
    const modal=page.locator('#modal[open]');if(!await modal.count())return;
@@ -94,18 +94,40 @@ export async function runGateHBrowser(browser,base='http://127.0.0.1:4177'){
    }
   }
   checks.push('Gate H: selected legacy character renders five real routes at 320/390/768/1366px without overflow.');
-  await context.setOffline(true);
-  const offline=await page.goto(base+'/',{waitUntil:'domcontentloaded',timeout:15000});
-  const offlineState=await page.evaluate(()=>{
+  const closedState=()=>page.evaluate(()=>{
    const app=document.querySelector('#app');
    return {gate:document.documentElement.dataset.gate??null,message:document.getElementById('gate-message')?.textContent??document.body.textContent,
-     mainVisible:!!app&&getComputedStyle(app).display!=='none'};
+    mainVisible:!!app&&getComputedStyle(app).display!=='none'};
   });
-  metrics.offlineResult={httpStatus:offline?.status(),...offlineState};
-  if(offline?.status()!==503||offlineState.gate==='open'||offlineState.mainVisible||!(/kết nối mạng|đăng nhập/i.test(offlineState.message)))
-   throw Error('Offline cold launch did not present the documented network requirement');
-  checks.push('Gate H: offline fresh launch returns 503 with a connectivity explanation and no playable UI.');
+  const isClosed=s=>s.gate!=='open'&&!s.mainVisible&&/kết nối mạng|đăng nhập/i.test(s.message);
+  // Chromium network emulation is context-scoped: the Service Worker's fetch
+  // can still obtain the shell from localhost. The client access probe must
+  // nevertheless fail closed, including when that shell has HTTP status 200.
+  await context.setOffline(true);
+  const offline=await page.goto(base+'/',{waitUntil:'domcontentloaded',timeout:15000});
+  if(offline?.status()===200)await page.waitForFunction(()=>document.documentElement.dataset.gate==='unavailable',null,{timeout:15000});
+  const offlineState=await closedState();
+  metrics.offlineResult={mode:'client network emulation',httpStatus:offline?.status(),fromServiceWorker:offline?.fromServiceWorker(),...offlineState};
+  if(![200,503].includes(offline?.status())||!isClosed(offlineState)||offline?.status()===200&&offlineState.gate!=='unavailable')
+   throw Error('Client offline fresh launch did not fail closed with the documented network requirement');
+  checks.push('Gate H: client offline fresh launch blocks authentication and playable UI, including a network-delivered shell.');
   await context.setOffline(false);await page.goto(base+'/',{waitUntil:'domcontentloaded',timeout:30000});await ready();
+  await page.waitForFunction(()=>!!navigator.serviceWorker.controller,null,{timeout:20000});await closeModal();
+  // Establish a real transport outage for the separate 503 contract. Killing
+  // only this runner's localhost preview process avoids browser/SW emulation
+  // differences; the runner verifies that an independent Node fetch fails.
+  if(previewControl?.base!==base||typeof previewControl.stop!=='function'||typeof previewControl.start!=='function')
+   throw Error('Gate H requires control of its isolated localhost preview to verify the real Service Worker 503 fallback');
+  try{
+   metrics.previewOutage=await previewControl.stop();
+   const fallback=await page.goto(base+'/',{waitUntil:'domcontentloaded',timeout:15000});
+   const unavailable=await closedState();
+   metrics.serviceWorkerFallback={mode:'preview transport unavailable; client online',httpStatus:fallback?.status(),fromServiceWorker:fallback?.fromServiceWorker(),...unavailable};
+   if(fallback?.status()!==503||!fallback.fromServiceWorker()||!isClosed(unavailable))
+    throw Error('Real network outage did not return the Service Worker 503 fallback without playable UI');
+   checks.push('Gate H: stopping the actual preview transport returns a Service Worker 503, connectivity explanation and no playable UI.');
+  }finally{metrics.previewRestart=await previewControl.start();}
+  await page.goto(base+'/',{waitUntil:'domcontentloaded',timeout:30000});await ready();
   const after=await page.evaluate(async id=>{
    const {rawSlot}=await import('./game/storage.js');const r=await rawSlot(id);
    return {id:r.current.id,stones:r.current.stones,qi:r.current.qi,carry:r.current.carry,stage:r.current.stage};

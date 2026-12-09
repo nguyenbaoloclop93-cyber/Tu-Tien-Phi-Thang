@@ -10,15 +10,44 @@ import {runGateHBrowser} from './gateh-browser.mjs';
 import {runExp002BrowserChecks} from './exp002-browser-checks.mjs';
 const DIR='qa/results';
 await mkdir(DIR,{recursive:true});
-const server=spawn(process.execPath,['scripts/preview.mjs','--port','4177'],{stdio:'pipe'});
+const BASE='http://127.0.0.1:4177';
+let server=null;
+async function startPreview(){
+ if(!server||server.exitCode!==null||server.signalCode!==null){
+  server=spawn(process.execPath,['scripts/preview.mjs','--port','4177'],{stdio:'ignore'});
+ }
+ const child=server;let startError=null;const onError=e=>{startError=e};child.on('error',onError);
+ try{
+  for(let i=0;i<80;i++){
+   if(startError)throw startError;
+   if(child.exitCode!==null||child.signalCode!==null)throw Error('Local QA preview exited before becoming ready');
+   try{const r=await fetch(BASE+'/access-check.json',{cache:'no-store',signal:AbortSignal.timeout(1000)});if(r.ok)return {running:true};}catch{}
+   await new Promise(resolve=>setTimeout(resolve,250));
+  }
+  throw Error('Local QA preview did not start');
+ }finally{child.off('error',onError)}
+}
+async function stopPreview(){
+ const child=server;
+ if(child&&child.exitCode===null&&child.signalCode===null){
+  await new Promise((resolve,reject)=>{
+   const force=setTimeout(()=>child.kill('SIGKILL'),8000);
+   const timeout=setTimeout(()=>finish(Error('Local QA preview did not stop')),10000);
+   const exited=()=>finish(),errored=e=>finish(e);
+   function finish(error){clearTimeout(force);clearTimeout(timeout);child.off('exit',exited);child.off('error',errored);error?reject(error):resolve();}
+   child.once('exit',exited);child.once('error',errored);child.kill('SIGTERM');
+  });
+ }
+ server=null;
+ // Probe with Node, outside Chromium and Service Worker caches. A response
+ // means the transport outage was not established and must fail the gate.
+ let response;try{response=await fetch(BASE+'/access-check.json',{cache:'no-store',signal:AbortSignal.timeout(1000)});}catch(error){return {stopped:true,networkError:error.cause?.code||error.name};}
+ throw Error('Preview remains reachable after stop: HTTP '+response.status);
+}
+const previewControl={base:BASE,start:startPreview,stop:stopPreview};
 let browser,summary={status:'BLOCKED',reason:'UNVERIFIED',checks:[],errors:[]};
 try{
- let serverReady=false;
- for(let i=0;i<80;i++){
-  try{const r=await fetch('http://127.0.0.1:4177/access-check.json');serverReady=r.ok;if(serverReady)break}catch{}
-  await new Promise(r=>setTimeout(r,250));
- }
- if(!serverReady)throw Error('Local QA preview did not start');
+ await startPreview();
  const binary=process.env.CHROME_PATH;
  if(!binary)throw Error('Set CHROME_PATH to installed Chrome/Chromium');
  browser=await chromium.launch({headless:true,executablePath:binary,args:['--no-sandbox','--disable-dev-shm-usage']});
@@ -40,7 +69,7 @@ try{
    summary.checks.push(...await runV3BrowserChecks(browser));
    summary.checks.push(...await runQiBrowserChecks(browser));
    summary.checks.push(...await runUx002BrowserChecks(browser));
-   summary.checks.push(...await runGateHBrowser(browser));
+   summary.checks.push(...await runGateHBrowser(browser,BASE,previewControl));
    summary.checks.push(...await runExp002BrowserChecks(browser));
  }
  if(!summary.result)summary.result=await page.locator('#result').textContent();
@@ -51,7 +80,7 @@ try{
 finally{
  await writeFile(DIR+'/browser.json',JSON.stringify(summary,null,2));
  if(browser)await browser.close().catch(()=>{});
- server.kill('SIGTERM');
+ await stopPreview().catch(e=>{console.error('Local preview cleanup failed:',String(e));process.exitCode=1});
 }
 if(summary.status!=='PASS'){console.error(summary);process.exitCode=1}
 else console.log('Browser QA PASS',summary.result,summary.checks.length,'checks');
