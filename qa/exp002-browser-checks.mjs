@@ -254,6 +254,21 @@ export async function runExp002BrowserChecks(browser,base='http://127.0.0.1:4177
   evidence.status='PASS';await writeFile('qa/results/exp002-browser.json',JSON.stringify(evidence,null,2));return checks;
  }catch(e){
   evidence.status='FAIL';evidence.error=String(e.stack||e);await mkdir('qa/results',{recursive:true});
+  evidence.failureLayout=await page.evaluate(()=>{
+   const identify=el=>el.tagName.toLowerCase()+(el.id?'#'+el.id:'')+[...el.classList].slice(0,5).map(x=>'.'+x).join('');
+   const rect=r=>Object.fromEntries(['left','right','top','bottom','width','height'].map(k=>[k,Math.round(r[k]*100)/100]));
+   const offenders=[...document.querySelectorAll('body *')].flatMap(el=>{
+    const r=el.getBoundingClientRect();if(!r.width||!r.height||r.right<=innerWidth+4&&r.left>=-4)return [];
+    const s=getComputedStyle(el);if(s.display==='none'||s.visibility==='hidden')return [];
+    return [{selector:identify(el),parent:el.parentElement?identify(el.parentElement):null,
+     text:(el.textContent||'').trim().replace(/\s+/g,' ').slice(0,160),rect:rect(r),
+     clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,parentClientWidth:el.parentElement?.clientWidth,
+     style:{display:s.display,position:s.position,width:s.width,minWidth:s.minWidth,maxWidth:s.maxWidth,
+      gridTemplateColumns:s.gridTemplateColumns,flexShrink:s.flexShrink,whiteSpace:s.whiteSpace,overflowX:s.overflowX}}];
+   }).sort((a,b)=>b.rect.right-a.rect.right||a.rect.width-b.rect.width).slice(0,50);
+   return {url:location.href,viewport:{width:innerWidth,height:innerHeight,scrollX,scrollY},
+    documentWidth:document.documentElement.scrollWidth,fonts:document.fonts.status,offenders};
+  }).catch(error=>({diagnosticError:String(error)}));
   await page.screenshot({path:'qa/results/exp002-failure.png',fullPage:true}).catch(()=>{});
   await writeFile('qa/results/exp002-browser.json',JSON.stringify(evidence,null,2));throw e;
  }finally{await context.close()}
