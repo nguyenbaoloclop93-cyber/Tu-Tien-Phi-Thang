@@ -1,4 +1,4 @@
-export const VERSION = '0.4.1-rc.2';
+export const VERSION = '0.4.1-rc.3';
 export const SAVE_VERSION = 5;
 export const RULES = Object.freeze({
   offlineEfficiency: 0.8,

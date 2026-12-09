@@ -1,5 +1,15 @@
 # Tu Tiên Phi Thăng · Điểm tiếp tục
 
+## V0.4.1-rc.3 · DEVELOPMENT CANDIDATE, NOT RELEASED (09/12/2026)
+G4: validated recipe availability and merchant purchases; required pill formula source standardized to Thương hội; actual profession/tool/crafting/claim-once and save-load tests. Natural full-life economy simulation remains unverified.
+G5: per-slice offline progress and receipt in the same storage transaction, crash recovery, one user-facing report, 8h equivalence and same-timestamp checks.
+G6: Healer/Support do not act while stunned or frozen, action guard now 300–1200 for multi-enemy teams while retaining 90s timeout.
+G7: RC3 labeling, version consistency, PWA cache key, six display-only speed options. No schema change (saveVersion 5).
+G4–G7 are DEVELOPER-VERIFIED by Node tests/CI only; browser, multi-real-account, physical PWA, full natural economy and independent QA are NOT VERIFIED.
+No deploy, no stable promotion and no merge into main. GitHub development branch: development/v0.4.1-g4. Production remains V0.4.0 STABLE.
+
+
+
 ## V0.4.1-dev.2 · 09/12/2026 · M01
 Tiếp tục từ dev.1 (5ee66c7). Chi phí tu vi theo cảnh giới, kỳ và cấp; bảo hiểm +2 điểm mỗi lần trượt, tối đa 20; giá trị đan theo phẩm. Có kiểm tra đan khóa/phế, dự trữ, số lần thất bại, mốc dừng. Giữ lược đồ 5 và giao dịch IndexedDB. Có nguồn mua đan trước mốc bắt buộc. Build 66 tài nguyên; 95/95 Node. Đã chạy 96 ca vắng mặt qua advance (8 thời hạn, 6 độ khó, 2 build), và 144 lượt mô phỏng theo sự kiện tới đỉnh (12 seed). Sau hiệu chỉnh ×1,171, trung vị Bình Thường: 2.905,35 giờ build thường; 2.199,32 giờ build tối ưu thử nghiệm. Mô phỏng theo sự kiện cấp đủ đan và phí, dùng kỳ vọng bạo kích, không đo thời gian kiếm nguyên liệu.
 

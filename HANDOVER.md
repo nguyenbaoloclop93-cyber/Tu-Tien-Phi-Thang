@@ -1,5 +1,15 @@
 # Bàn giao Tu Tiên Phi Thăng
 
+## V0.4.1-rc.3 · DEVELOPMENT CANDIDATE, NOT RELEASED (09/12/2026)
+G4: validated recipe availability and merchant purchases; required pill formula source standardized to Thương hội; actual profession/tool/crafting/claim-once and save-load tests. Natural full-life economy simulation remains unverified.
+G5: per-slice offline progress and receipt in the same storage transaction, crash recovery, one user-facing report, 8h equivalence and same-timestamp checks.
+G6: Healer/Support do not act while stunned or frozen, action guard now 300–1200 for multi-enemy teams while retaining 90s timeout.
+G7: RC3 labeling, version consistency, PWA cache key, six display-only speed options. No schema change (saveVersion 5).
+G4–G7 are DEVELOPER-VERIFIED by Node tests/CI only; browser, multi-real-account, physical PWA, full natural economy and independent QA are NOT VERIFIED.
+No deploy, no stable promotion and no merge into main. GitHub development branch: development/v0.4.1-g4. Production remains V0.4.0 STABLE.
+
+
+
 ## V0.4.1-rc.1 · READY_FOR_QA
 
 Tích hợp M01–M03 trên nền V0.4.0. Đạt 106/106 Node, 53 kiểm tra Chrome, 80.000 trận áp lực, 66 phiên farm theo vùng, 35 ca vắng mặt và 5 chuỗi 90 phiên. Giữ bản chính và dự phòng khi migration. Báo cáo chi tiết trong docs/QA_V0.4.1_RC1.md.

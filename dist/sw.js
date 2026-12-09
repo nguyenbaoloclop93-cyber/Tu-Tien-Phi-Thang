@@ -1,4 +1,4 @@
-const CACHE = 'tu-tien-shell-0.4.1-rc.1-final';
+const CACHE = 'tu-tien-shell-0.4.1-rc.3-development';
 const ASSETS = [
   './game/settle.js',
   './game/hunt.js',
