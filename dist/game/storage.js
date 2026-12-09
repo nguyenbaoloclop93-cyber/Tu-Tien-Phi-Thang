@@ -1,4 +1,5 @@
 import {cultivationTarget} from './realm-level.js';
+import {MAX_QI} from './qi-ledger.js';
 import {accountStore,accountPref,accountId} from '../scope.js';
 import {validTrades} from './trades/validate.js';
 import {syncGrades} from './trades/effects.js';
@@ -55,9 +56,9 @@ export function readSave(raw) {
     (c.autoRetryAt === undefined || int(c.autoRetryAt, 0)) && obj(c) && str(c.gameVersion, 1, 30) && str(c.id, 1, 100) && str(c.name, 1, 26) && c.name.trim().length > 0 && str(c.seed, 1, 80) && GENDERS.includes(c.gender) && has(AVATARS, c.avatar) && has(ORIGINS, c.origin) && has(ROOTS, c.root) && has(BODIES, c.body) && has(TALENTS, c.talent) && has(DIFFICULTIES, c.difficulty) && has(QUALITIES, c.quality)
   && obj(c.custom) && Object.entries(CUSTOM).every(([k, [, lo, hi]]) => number(c.custom[k], lo, hi)) && int(c.rng, 0, 4294967295) && int(c.createdAt, 0) && int(c.lastAt, 0) && int(c.worldMs, 0) && int(c.stage, 0, STAGES.length - 1)
   && (c.stage === 0 ? c.realmLevel === 0 : int(c.realmLevel,1,60) && stageForLevel(STAGES[c.stage].realm,c.realmLevel) === c.stage)
-  && amount(c.qi) && BigInt(c.qi) <= cultivationTarget(c) && amount(c.stones) && int(c.carry, 0, 999) && int(c.hp, 0, Math.max(1000000, 200 * 2 ** c.stage)) && int(c.wins, 0) && int(c.failures, 0) && int(c.threshold, 20, 100) && typeof c.training === 'boolean' && typeof c.autoBreak === 'boolean' && typeof c.clockWarn === 'boolean' && int(c.healCarry, 0, RULES.healMs)
+  && amount(c.qi) && BigInt(c.qi) <= MAX_QI && amount(c.stones) && int(c.carry, 0, 999) && int(c.hp, 0, Math.max(1000000, 200 * 2 ** c.stage)) && int(c.wins, 0) && int(c.failures, 0) && int(c.threshold, 20, 100) && typeof c.training === 'boolean' && typeof c.autoBreak === 'boolean' && typeof c.clockWarn === 'boolean' && int(c.healCarry, 0, RULES.healMs)
   && obj(c.inventory) && Object.keys(ITEMS).every(k => int(c.inventory[k], 0, 999999999)) && Array.isArray(c.logs) && c.logs.length <= RULES.maxLogs && c.logs.every(l => obj(l) && int(l.at, 0) && has(LOGS, l.type) && str(l.text, 1, 1000));
-  const limits={minGrade:[1,5],stoneReserve:[0,999999999],pillReserve:[0,999999999],maxRetries:[1,100],stopRank:[0,600]};
+  const limits={minGrade:[1,5],stoneReserve:[0,999999999],pillReserve:[0,999999999],qiReserve:[0,Number.MAX_SAFE_INTEGER],maxRetries:[1,100],stopRank:[0,600]};
   const validPlan=c.breakPlan===undefined || (obj(c.breakPlan) && Object.entries(c.breakPlan).every(([k,v])=>
     ['autoMinor','autoPhase','autoMajor','optionalPill'].includes(k) ? typeof v==='boolean' : Object.hasOwn(limits,k) && int(v,...limits[k])));
   if (!validOfflineRun(c.offlineRun) || !validPlan || !ok || !validAdventure(c) || !validDao(c) || !validTrades(c) || c.hp > stats(c).hp || c.journey.mp>stats(c).mana)throw Error('Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.');

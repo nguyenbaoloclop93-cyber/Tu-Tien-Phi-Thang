@@ -39,5 +39,5 @@ test('grade selection, reserves and deterministic failure survive a reload',()=>
   assert.deepEqual(copy,c);assert.equal(c.inventory[id],3);
   assert.deepEqual(c.trades.qualities[id],{0:1,5:1});
   assert.equal(advanceInfo(c).components.pity,2);
-  assert.equal(BigInt(c.qi),gate.need*95n/100n);
+  assert.equal(BigInt(c.qi),gate.need-(gate.need*500n/10000n));
 });

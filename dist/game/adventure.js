@@ -1,4 +1,5 @@
 import {RULES} from './data.js';
+import {gainQi,MAX_QI} from './qi-ledger.js';
 export const BALANCE = {timeout:90000, gearLimit:120, delay:2200, bossCooldown:15*60000, maxHunts:10000, lowHP:.25, upgradeRates:[1,.85,.65,.45,.25], qualityScale:[1,1.16,1.37,1.67,2,2.4], pulse:1000};
 export const STRATEGIES={attack:'Công kích',balanced:'Cân bằng',defense:'Phòng thủ',custom:'Tùy chỉnh'};
 export const EFFECTS={burn:'Thiêu đốt',poison:'Trúng độc',freeze:'Đóng băng',stun:'Choáng',weak:'Suy yếu',break:'Phá giáp',regen:'Hồi phục',shield:'Hộ thuẫn',power:'Cường công',guard:'Hộ thể'};
@@ -15,7 +16,7 @@ export const STAT_NAMES={atk:'Công kích',def:'Phòng ngự',hp:'Sinh mệnh',m
 export function rng(state){state.rng=(Math.imul(1664525,state.rng)+1013904223)>>>0;return state.rng/4294967296}
 export function log(c,type,text,at=Date.now()){c.logs.unshift({at,type,text});if(c.logs.length>RULES.maxLogs)c.logs.length=RULES.maxLogs}
 export const clip=(n,l,h)=>Math.max(l,Math.min(n,h));
-export function addQi(c,n,cap){const old=BigInt(c.qi),sum=old+BigInt(n);c.qi=String(sum>cap?cap:sum);return BigInt(c.qi)-old}
+export function addQi(c,n,cap=MAX_QI){const before=BigInt(c.qi);const available=BigInt(cap)-before;return gainQi(c,available>0n && BigInt(n)>available ? available : n)}
 export function session(){return {elapsed:0,battles:0,wins:0,losses:0,retreats:0,streak:0,stones:'0',qi:'0',drops:0,pills:0,spent:'0',reason:''}}
 export function newJourney(c){
  return {area:'village',gear:[],equipped:{},serial:0,locked:{},received:{},visits:{village:0},bosses:{},hidden:{},claimed:[],bestRarity:-1,bestPlus:0,latestRare:'',earned:'0',rewardQi:'0',fights:(c.wins||0)+(c.battle?1:0),

@@ -66,7 +66,7 @@ export function consume(c,id,t=c.lastAt,auto=false){const j=c.journey,m=GOODS[id
  else if(kind==='daoPill'){if(id==='purePill'&&c.trades?.poison>0&&!c.battle&&!c.dao.demons&&!c.dao.karma){}else useRitualPill(c,id,m)}
  else if(kind==='herb'||kind==='hp'){if((kind==='herb'&&b)||c.hp>=s.hp)throw Error('Chưa thể hồi sinh mệnh.');c.hp=Math.min(s.hp,c.hp+Math.ceil(s.hp*m.magnitude*strength*(1+(b?.daoCombat?.pillPower??combined(c).pillPower??0))));if(p)p.hp=c.hp}
  else if(kind==='mp'){if(j.mp>=s.mana)throw Error('Linh lực đã đầy.');j.mp=Math.min(s.mana,j.mp+Math.ceil(s.mana*m.magnitude*strength*(1+(b?.daoCombat?.pillPower??combined(c).pillPower??0))));if(p)p.mp=j.mp}
- else if(kind==='qi'){if(b||BigInt(c.qi)>=cultivationTarget(c))throw Error('Chỉ dùng khi ngoài trận và tu vi chưa đầy.');addQi(c,cultivationTarget(c)*BigInt(Math.round(m.magnitude*strength*100))/100n,cultivationTarget(c))}
+ else if(kind==='qi'){if(b)throw Error('Chỉ dùng khi ngoài trận.');addQi(c,cultivationTarget(c)*BigInt(Math.round(m.magnitude*strength*100))/100n)}
  else if(kind==='rage'||kind==='guard'){const k=kind==='rage'?'power':'guard';if(p)applyFx(p,k,m.name,m.magnitude,m.duration,b.elapsed);else j.buffs[k]={until:t+m.duration,value:m.magnitude}}
  else if((id==='clearPill'||id==='antidote')&&!b&&c.trades?.poison>0){c.dao.demons=Math.max(0,c.dao.demons-2)}
  else if(id==='clearPill'&&!b&&c.dao.demons>0){c.dao.demons=Math.max(0,c.dao.demons-10)}
@@ -150,7 +150,7 @@ function grant(c,b,t){const j=c.journey,e=ENEMIES[b.id],out={stones:0,qi:'0',ite
  let n=row.min+Math.floor(rng(b)*(row.max-row.min+1));if(b.squad&&['stones','qi',AREAS[e.area].resource].includes(row.id)){const groupFactor=boss(e)?1+.07*Math.min(5,b.squad.length-1):b.squad.length**.65;n=Math.round(n*groupFactor)}
  if(n<=0)continue;
  if(row.id==='stones'){out.stones+=Math.max(1,Math.round(n*b.factor.reward*(b.talent==='duyen'?1.25:1)));continue}
- if(row.id==='qi'){out.qi=String(BigInt(out.qi)+addQi(c,BigInt(n)*1000n,cultivationTarget(c)));continue}
+ if(row.id==='qi'){out.qi=String(BigInt(out.qi)+addQi(c,BigInt(n)*1000n));continue}
  if(row.id==='gear'||row.id==='relic'){const pool=Object.values(GEAR).filter(g=>g.stage<=Math.min(40,e.stage+2)&&(g.slot==='relic')===(row.id==='relic'));
   if(pool.length)for(let i=0;i<n;i++){const g=makeGear(c,pick(pool,b).id,Math.max(row.rarity||0,chooseQuality(b,e)),e.name,t,b);out.items.push(GEAR[g.base].name);out.count++;
    if(b.farming&&g.rarity<=j.farm.salvage)dispose(c,[g.uid],'salvage',t);else if(b.farming&&g.rarity<=j.farm.sell)dispose(c,[g.uid],'sell',t)}

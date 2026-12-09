@@ -60,3 +60,19 @@ const costs = REALM_HOURS.map((hours, realm) => Array.from({length:60}, (_, inde
 export function cultivationTarget(c) {
   return c.stage ? costs[STAGES[c.stage].realm][c.realmLevel-1] : STAGES[0].target;
 }
+
+// Information only: ignores pills, trials, odds and other required materials.
+export function potentialLevelsByQi(c) {
+  let budget=BigInt(c.qi),steps=0;
+  const state={stage:c.stage,realmLevel:c.realmLevel};
+  while (steps<600) {
+    const next=nextLevel(state);
+    if(!next)break;
+    const need=cultivationTarget(state);
+    if (budget<need)break;
+    budget-=need;
+    Object.assign(state,next);
+    steps++;
+  }
+  return steps;
+}

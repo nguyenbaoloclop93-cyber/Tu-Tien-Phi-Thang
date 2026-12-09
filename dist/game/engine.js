@@ -1,6 +1,7 @@
 import {breakthroughRules,spendGatePill,autoPermitted} from './breakthrough-rules.js';
 import {ascentInfo} from './ascension-trials.js';
 import {cultivationTarget} from './realm-level.js';
+import {gainQi,spendQi,loseGateQi,MAX_QI} from './qi-ledger.js';
 import {tradeBonus} from './trades/effects.js';
 import {boundary,tickTrades} from './trades/time.js';
 import {currentJob} from './trades/production.js';
@@ -110,8 +111,7 @@ export function breakthrough(c, now = Date.now(), minGrade = 1) {
     const after = stats(c);
     c.hp = Math.min(after.hp, c.hp + after.hp - before.hp);
     c.journey.mp = Math.min(after.mana, c.journey.mp + after.mana - before.mana);
-    c.qi = '0';
-    c.carry = 0;
+    spendQi(c,a.need);
     c.failures = 0;
     log(c, 'cultivation', levelTitle(c), now);
     return true;
@@ -128,14 +128,13 @@ export function breakthrough(c, now = Date.now(), minGrade = 1) {
     const area=Object.values(AREAS).find(a=>a.stage===c.stage);
     if(area && previousStage !== c.stage)log(c,'system','Đã mở khu vực '+area.name+'.',now);
     c.journey.mp=stats(c).mana;
-    c.qi = '0';
-    c.carry = 0;
+    spendQi(c,a.need);
     c.failures = 0;
     c.hp = stats(c).hp;
     log(c, 'breakthrough', 'Đột phá thành công · ' + levelTitle(c), now);
     return true
   }
-  c.qi = String(a.need * BigInt(Math.round((1 - a.loss) * 100)) / 100n);
+  loseGateQi(c,a.need,a.loss);
   c.failures++;
   if(c.stage>=5)c.dao.demons=Math.min(100,c.dao.demons+2);
   log(c, 'breakthrough', 'Đột phá thất bại. Bảo hiểm tăng 2 điểm %, tối đa 20. ', now);
@@ -145,46 +144,87 @@ export function setTraining(c, now) {
   c.training = !c.training;
   log(c, 'cultivation', c.training?'Đã bật tu luyện.': 'Tạm dừng tu luyện.', now)
 }
+let lastCultivationSeed, lastCultivationSecond, lastCultivationRoll;
 function cultivationMultiplier(seed, second) {
-  const hash = seedNumber(seed + '/' + second);
-  const mixed = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
-  return ((mixed ^ (mixed >>> 13)) >>> 0) < 0.1 * 4294967296 ? 2 : 1;
+  // Battle and Dao actions can split one second into dozens of slices.
+  if(seed===lastCultivationSeed && second===lastCultivationSecond)return lastCultivationRoll;
+  const hash=seedNumber(seed+'/'+second);
+  const mixed=Math.imul(hash^(hash>>>16),0x85ebca6b);
+  lastCultivationSeed=seed;lastCultivationSecond=second;
+  return lastCultivationRoll=((mixed^(mixed>>>13))>>>0)<0.1*4294967296?2:1;
+}
+// Exact bulk path: sum the original seeded per-second roll, but defer
+// expensive BigInt transactions until the end. No approximation or new RNG.
+function bulkCultivation(c,ms,offline,now) {
+  const rate=BigInt(Math.max(1,Math.round(stats(c).rate * (offline ? RULES.offlineEfficiency : 1)*1000)));
+  const start=now-ms,end=now;
+  let t=start,bonusMs=0;
+  if(t%1000){const part=Math.min(end-t,1000-t%1000);if(cultivationMultiplier(c.seed,Math.floor(t/1000))===2)bonusMs+=part;t+=part;}
+  const seconds=Math.floor((end-t)/1000);
+  for(let i=0;i<seconds;i++)if(cultivationMultiplier(c.seed,Math.floor(t/1000)+i)===2)bonusMs+=1000;
+  t+=seconds*1000;
+  if(t<end && cultivationMultiplier(c.seed,Math.floor(t/1000))===2)bonusMs+=end-t;
+  const raw=rate*(BigInt(ms)+BigInt(bonusMs))+BigInt(c.carry);
+  const added=gainQi(c,raw/1000n);
+  c.carry=BigInt(c.qi)===MAX_QI?0:Number(raw%1000n);
+  return added;
+}
+function automaticGateCanBecomeReady(c) {
+  if(!c.autoBreak || !nextLevel(c))return false;
+  const target=cultivationTarget(c)+BigInt(c.breakPlan?.qiReserve??0);
+  if(target>MAX_QI)return false;
+  const candidate=BigInt(c.qi)>=target?c:{...c,qi:String(target)};
+  return autoPermitted(candidate,advanceInfo(candidate,c.breakPlan?.minGrade??1));
 }
 function cultivate(c, ms, offline, now, allowBreak = true) {
   if (!c.training || !ms)return 0n;
-  let gain = 0n, baseRate = 0;
-  // The seed and wall-clock second also reproduce a partial second after reload.
+  if (!allowBreak || !automaticGateCanBecomeReady(c) || c.autoRetryAt >= now)return bulkCultivation(c,ms,offline,now);
+  let gain = 0n, baseRate = 0n;
+  // Work on deterministic wall-clock boundaries. If the Qi threshold is crossed
+  // mid-second, stop precisely at that millisecond before trying any auto gate.
+  // This keeps one 20-second advance equivalent to 200 advances of 100 ms.
   while (ms > 0) {
-    const target = cultivationTarget(c);
-    const left = target - BigInt(c.qi);
-    if (left > 0n) {
-      if (!baseRate)baseRate = Math.max(1, Math.round(stats(c).rate * (offline ? RULES.offlineEfficiency : 1) * 1000));
-      const start = now - ms;
-      const scale = BigInt(baseRate * cultivationMultiplier(c.seed, Math.floor(start / 1000)));
-      const carry = BigInt(c.carry);
-      const untilCap = Number((left * 1000n - carry + scale - 1n) / scale);
-      const part = Math.min(ms, 1000 - start % 1000, Math.max(1, untilCap));
-      const raw = BigInt(part) * scale + carry;
-      const got = minBig(left, raw / 1000n);
-      c.carry = got === left ? 0 : Number(raw % 1000n);
-      c.qi = String(target - left + got);
-      gain += got;
-      ms -= part;
-      if (got < left)continue;
+    const start = now - ms;
+    const canAttempt = allowBreak && c.autoBreak && (!c.autoRetryAt || start >= c.autoRetryAt);
+    if (canAttempt) {
+      for (let count=0;count<601;count++) {
+        const minGrade=c.breakPlan?.minGrade??1;
+        const info=advanceInfo(c,minGrade);
+        if (!autoPermitted(c,info))break;
+        if (breakthrough(c,start,minGrade)){delete c.autoRetryAt;baseRate=0n;}
+        else {c.autoRetryAt=start+1000;break;}
+      }
     }
-    if (!allowBreak || !c.autoBreak)break;
-    const minGrade = c.breakPlan?.minGrade ?? 1;
-    const info = advanceInfo(c,minGrade);
-    if (!autoPermitted(c,info))break;
-    const attempt = now - ms;
-    if (c.autoRetryAt > attempt) {
-      const wait = c.autoRetryAt - attempt;
-      if (wait > ms) break;
-      ms -= wait;
+    if (!baseRate)baseRate=BigInt(Math.max(1,Math.round(stats(c).rate * (offline ? RULES.offlineEfficiency : 1) * 1000)));
+    const scale=baseRate*BigInt(cultivationMultiplier(c.seed,Math.floor(start/1000)));
+    let part=Math.min(ms,1000-start%1000);
+    if (allowBreak && c.autoBreak) {
+      if (c.autoRetryAt>start)part=Math.min(part,c.autoRetryAt-start);
+      // Threshold includes the owner's automatic reserve. No advanced state
+      // fields change until the actual breakthrough transaction succeeds.
+      const threshold=cultivationTarget(c)+BigInt(c.breakPlan?.qiReserve??0);
+      const needed=threshold-BigInt(c.qi);
+      if (needed>0n && BigInt(c.qi)<MAX_QI) {
+        const delta=needed*1000n-BigInt(c.carry);
+        const until=Math.max(1,Number((delta+scale-1n)/scale));
+        part=Math.min(part,until);
+      }
     }
-    if (breakthrough(c, now - ms,minGrade)) delete c.autoRetryAt;
-    else c.autoRetryAt = now - ms + 1000;
-    baseRate = 0;
+    const raw=BigInt(part)*scale+BigInt(c.carry);
+    const added=gainQi(c,raw/1000n);
+    c.carry=BigInt(c.qi)===MAX_QI?0:Number(raw%1000n);
+    gain+=added;
+    ms-=part;
+  }
+  // Preserve an immediate attempt when accumulation completed exactly at the
+  // end of the clock slice; do not defer it until the next external tick.
+  if (allowBreak && c.autoBreak && (!c.autoRetryAt || now>=c.autoRetryAt)) {
+    for(let count=0;count<601;count++){
+      const minGrade=c.breakPlan?.minGrade??1,info=advanceInfo(c,minGrade);
+      if(!autoPermitted(c,info))break;
+      if(breakthrough(c,now,minGrade))delete c.autoRetryAt;
+      else {c.autoRetryAt=now+1000;break;}
+    }
   }
   return gain;
 }

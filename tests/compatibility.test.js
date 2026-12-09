@@ -29,5 +29,5 @@ test('combat blocks breakthroughs until the fight finishes in both active and bu
   assert.equal(bulk.wins, live.wins);
   assert.equal(bulk.stones, live.stones);
   assert.equal(bulk.rng, live.rng);
-  assert.equal(bulk.qi, live.qi);
+  assert.equal(bulk.qi, live.qi); // Partition invariance under accumulated Qi
 });

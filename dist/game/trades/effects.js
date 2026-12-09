@@ -1,3 +1,4 @@
+import {gainQi,MAX_QI} from '../qi-ledger.js';
 import {cultivationTarget} from '../realm-level.js';
 import {catalog,one,PETS,FORMATIONS,TALISMANS} from './catalog.js';
 import {STAGES,difficulty} from '../data.js';
@@ -38,7 +39,7 @@ export function useProduct(c,id,s,grade=1){
  const power=Math.max(1,Math.round(x.power*scale));
  if(x.kind==='heal'){need(c.hp<s.hp,'Sinh mệnh đã đầy.');c.hp=Math.min(s.hp,c.hp+Math.ceil(s.hp*power/100))}
  else if(x.kind==='mana'){need(c.journey.mp<s.mana,'Linh lực đã đầy.');c.journey.mp=Math.min(s.mana,c.journey.mp+Math.ceil(s.mana*power/100))}
- else if(x.kind==='qi'){const cap=cultivationTarget(c);need(BigInt(c.qi)<cap,'Tu vi đã đầy.');const next=BigInt(c.qi)+cap*BigInt(power)/100n;c.qi=String(next<cap?next:cap)}
+ else if(x.kind==='qi'){need(BigInt(c.qi)<MAX_QI,'Kho tu vi đã đạt giới hạn kỹ thuật.');const amount=cultivationTarget(c)*BigInt(power)/100n;gainQi(c,amount)}
  else if(x.kind==='break'){activateBoost(c,'break',Math.min(18,power),180000)}
  else if(['attack','guard'].includes(x.kind)){activateBoost(c,x.kind==='attack'?'atk':'def',Math.min(30,power),120000)}
  else if(x.kind==='calm'){c.dao.demons=Math.max(0,c.dao.demons-power)}

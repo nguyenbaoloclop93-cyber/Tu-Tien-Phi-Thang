@@ -1,4 +1,6 @@
 import {STAGES,difficulty} from './data.js';
+import {remainingQi} from './qi-ledger.js';
+import {cultivationTarget} from './realm-level.js';
 import {PILLS} from './trades/remedies.js';
 import {studyFactors} from './dao-rules.js';
 import {take} from './trades/state.js';
@@ -38,11 +40,11 @@ export function spendGatePill(c,rules){
   if (rules.grade) take(c,rules.id,1,rules.grade===1 && rules.loose>0 ? 0 : rules.grade);
 }
 
-export const autoDefaults = {optionalPill:false,autoMinor:true,autoPhase:true,autoMajor:true,minGrade:1,stoneReserve:0,pillReserve:0,maxRetries:10,stopRank:600};
+export const autoDefaults = {optionalPill:false,autoMinor:true,autoPhase:true,autoMajor:true,minGrade:1,stoneReserve:0,pillReserve:0,qiReserve:0,maxRetries:10,stopRank:600};
 export function autoPermitted(c,info) {
   const rules = {...autoDefaults,...c.breakPlan};
   const rank = c.stage ? (STAGES[c.stage].realm-1)*60+c.realmLevel : 0;
-  if (rank >= rules.stopRank || !info.ready || info.chance < c.threshold) return false;
+  if (rank >= rules.stopRank || !info.ready || info.chance < c.threshold || remainingQi(c,cultivationTarget(c)) < BigInt(rules.qiReserve)) return false;
   if (info.minor) return rules.autoMinor && BigInt(c.stones)-BigInt(info.cost)>=BigInt(rules.stoneReserve);
   if (!(c.realmLevel===60 || !c.stage ? rules.autoMajor : rules.autoPhase)) return false;
   return c.failures <= rules.maxRetries && BigInt(c.stones)-BigInt(info.cost)>=BigInt(rules.stoneReserve)
