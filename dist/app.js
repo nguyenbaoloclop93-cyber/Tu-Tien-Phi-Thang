@@ -1,3 +1,4 @@
+import {accountId} from './scope.js';
 import {sandboxCharacter} from './game/sandbox.js';
 import {settleSlot} from './game/settle.js';
 import {playbackRate} from './game/turns.js';
@@ -13,6 +14,7 @@ import {createCharacter, advance, breakthrough, startBattle, setTraining, useIte
 import {readSave, listSlots, addSlot, editSlot, rawSlot, pref, setPref, importCopy} from './game/storage.js';
 import {ico} from './ui/icons.js';
 import {navs, esc, sidebar, topbar, mobileNav, content, creator, originHint, traitHint, customFields, dialogHead, action, slotView, details, duration} from './ui/views.js';
+const sandboxMode=()=>accountId()==='cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc';
 const app = document.querySelector('#app'), modal = document.querySelector('#modal'), toast = document.querySelector('#toast'), fileInput = document.querySelector('#import-file');
 function loadBagPrefs(){try{const value=JSON.parse(pref('bag041','{}'));return Object.fromEntries(Object.keys(bagDefaults).filter(k=>typeof value?.[k]==='string').map(k=>[k,value[k]]))}catch{return {}}}
 const ctx = {
@@ -83,7 +85,7 @@ function enqueue(fn) {
 }
 function render() {
   stylePrefs();
-  app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + (issue?'<div role="alert" class="storageissue">' + esc(issue) + '</div>': '') + '<main id="main" tabindex="-1">' + content(page, character, ctx) + '</main></div>' + mobileNav(page);
+  app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + (sandboxMode()?'<div class="storageissue">SANDBOX · Dữ liệu thử nghiệm riêng. <button data-act="sandbox-panel">Developer Panel</button> <a href="./">Chế độ thường</a></div>':'') + (issue?'<div role="alert" class="storageissue">' + esc(issue) + '</div>': '') + '<main id="main" tabindex="-1">' + content(page, character, ctx) + '</main></div>' + mobileNav(page);
   document.title = navs[page][0] + ' · Tu Tiên Phi Thăng'
 }
 function patch(el, newEl) {
@@ -242,6 +244,9 @@ function download(data, name) {
 async function doAct(command) {
   const [a, ...rest] = command.split(':'), id = rest.join(':');
   if(!sessionOpen())return;
+  if(a==='sandbox-panel'&&sandboxMode()){
+    show(dialogHead('Developer Panel','Tạo nhân vật thử nghiệm mới; không ghi đè nhân vật cũ.')+'<form id="sandboxform"><label>Cảnh giới (0–10)<input name="realm" type="number" min="0" max="10" value="10" required></label><label>Cấp độ (1–60)<input name="level" type="number" min="1" max="60" value="60" required></label><button type="submit">Tạo nhân vật Full Access</button></form>','sandbox');return;
+  }
   if(command==='signout'){
     if(character)await mutate();
     if(!navigator.onLine){notify('Tiến trình đã lưu. Cần kết nối mạng để đăng xuất ChatGPT.');return}
@@ -377,6 +382,10 @@ document.addEventListener('submit', e => {
   const form = e.target;
   if(daoUI.submit(form))return;
   if(expansion.formIds.includes(form.id)){const run=expansion.submit(form);const button=form.querySelector('[type=submit]');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
+  if(form.id==='sandboxform'&&sandboxMode()){
+    const realm=Number(form.elements.realm.value),level=Number(form.elements.level.value);
+    enqueue(async()=>{if(character)await mutate();const c=await addSlot(sandboxCharacter(realm,level));await selectSlot(c.id);close();goAfterSelection();});return;
+  }
   if (form.id === 'createform') {
     collect(form, draft);
     if (!draft.name.trim()) {
@@ -542,7 +551,7 @@ async function init() {
   offlineSetup();
   try {
     slots = await listSlots();
-    if(new URLSearchParams(location.search).get('sandbox')==='1' && !slots.length){const c=await addSlot(sandboxCharacter());slots=await listSlots();setPref('active',c.id);}
+    if(sandboxMode() && !slots.length){const c=await addSlot(sandboxCharacter());slots=await listSlots();setPref('active',c.id);}
     const last = pref('active');
     if (last && slots.some(s => s.id === last && !s.error))await selectSlot(last);else if (slots.length)await slotDialog()
   } catch (e) {
