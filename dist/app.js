@@ -7,7 +7,9 @@ import {tradeControls} from './ui/trade-actions.js';
 import {sessionOpen,showGate} from './session.js';
 import {daoControls,newDaoScreen} from './ui/dao-actions.js';
 import {adventureControls} from './ui/adventure-actions.js';
-import {retreat} from './game/combat.js';
+import {retreat,skipBattle} from './game/combat.js';
+import {guideHtml,GUIDE} from './ui/guide.js';
+import {combatResultView} from './ui/adventure-views.js';
 import {VERSION, STAGES, AVATARS, ORIGINS, DIFFICULTIES, CUSTOM, MONSTERS, qiN, formatN} from './game/data.js';
 import {createCharacter, advance, breakthrough, startBattle, setTraining, useItem, log} from './game/engine.js';
 import {readSave, listSlots, addSlot, editSlot, rawSlot, pref, setPref, importCopy} from './game/storage.js';
@@ -27,6 +29,7 @@ const ctx = {
 };
 let character = null, slots = [], page = route(), issue = '', draft = null, step = 1, busy = Promise.resolve(), toastTimer = 0, report = null, screen = '';
 let liveKey = '', displayed = '', nextLineAt = 0;
+let guideIndex=0, pendingBreakthrough=null, pendingBattleReceipt=null;
 function paintBattleLine() {
   const pane = page === 'combat' && document.querySelector('[data-battle-line]');
   const fight = character?.battle;
@@ -150,8 +153,17 @@ function close() {
 }
 modal.addEventListener('close', () => {
   expansion.stopReplay();screen = '';
-  if (report)showReport()
+  if (report)showReport();else showPendingMilestone()
 });
+function showPendingMilestone(){
+ if(modal.open || report || document.hidden)return;
+ if(pendingBreakthrough){
+  const x=pendingBreakthrough;pendingBreakthrough=null;
+  show(dialogHead('Đột phá thành công!','Linh khí hội tụ · Hành trình thêm một bước tiến.') + '<div class="breakthrough-celebration"><div class="tutorial-art">'+ico('sparkle',32)+'</div><h3>'+esc(x.to)+'</h3><p>Đã vượt '+x.steps+' cấp kể từ '+esc(x.from)+'.</p>'+details([['Tu vi vẫn giữ',qiN(x.qi)],['Cảnh giới mới',esc(x.to)]])+'</div>'+action('close','Tiếp tục tu tiên','check','btn primary wide'),'breakthrough-success');
+  return;
+ }
+ if(pendingBattleReceipt){const x=pendingBattleReceipt;pendingBattleReceipt=null;show(combatResultView(x),'battle-result')}
+}
 modal.addEventListener('click', e => {
   if (e.target === modal) {
     const r = modal.getBoundingClientRect();
@@ -191,8 +203,14 @@ async function mutate(fn, offline = false) {
   if (!character)throw Error('Hãy chọn nhân vật trước.');
   const id = character.id;
   const r = await settleSlot(editSlot,id,Date.now(),offline,fn);
-  const oldStage = character.stage;
+  const oldStage = character.stage, oldLevel=character.realmLevel, oldTitle=character.stage?STAGES[character.stage].name+' · cấp '+oldLevel:'Phàm Nhân';
+  const oldBattle=character.battle,oldReceipt=character.journey.lastFight?.receipt;
   remember(r);
+  if((oldStage!==character.stage||oldLevel!==character.realmLevel)&&!r.value.harvest){
+   const steps=(character.stage?((STAGES[character.stage].realm-1)*60+character.realmLevel):0)-(oldStage?((STAGES[oldStage].realm-1)*60+oldLevel):0);
+   if(steps>0)pendingBreakthrough={from:oldTitle,to:STAGES[character.stage].name+' · cấp '+character.realmLevel,steps,qi:character.qi};
+  }
+  if(oldBattle&&!character.battle&&!character.journey.farm.active&&page==='combat'&&character.journey.lastFight?.receipt!==oldReceipt)pendingBattleReceipt=structuredClone(character.journey.lastFight);
   if (oldStage !== character.stage) {
     const profile = app.querySelector('.profile small');
     if (profile)profile.textContent = STAGES[character.stage].name
@@ -207,7 +225,8 @@ async function selectSlot(id) {
   issue = '';
   report = r.value.harvest;
   render();
-  showReport()
+  showReport();
+  showPendingMilestone()
 }
 async function slotDialog() {
   slots = await listSlots();
@@ -253,6 +272,10 @@ async function doAct(command) {
   }
   if(await daoUI.handle(command))return;
   if(await expansion.handle(a,id))return;
+  if(a==='guideOpen'){guideIndex=0;show(guideHtml(guideIndex),'guide');return}
+  if(a==='guideNext'||a==='guidePrev'){guideIndex=Math.max(0,Math.min(GUIDE.length-1,guideIndex+(a==='guideNext'?1:-1)));show(guideHtml(guideIndex),'guide');return}
+  if(a==='guideGo'){close();go(id);return}
+  if(a==='guideClose'||a==='guideFinish'){if(character)setPref('guide:'+character.id,'done');close();return}
   if (a === 'close') {
     close();
     return
@@ -350,13 +373,15 @@ async function doAct(command) {
   if (a === 'fight') {
     await mutate((c, t) => startBattle(c, id, t))
   }
+  if(a==='skipBattle')await mutate((c,t)=>skipBattle(c,t));
   if(a==='retreat')await mutate(retreat);
   if (a === 'sell' || a === 'use') {
     await mutate((c, t) => useItem(c, id, a === 'sell', t));
     notify(a === 'sell'?'Đã bán vật phẩm.': 'Đã sử dụng vật phẩm.')
   }
   refresh();
-  showReport()
+  showReport();
+  showPendingMilestone()
 }
 function goAfterSelection() {
   if (page !== 'overview') {
@@ -410,7 +435,8 @@ document.addEventListener('submit', e => {
         report = null;
         close();
         goAfterSelection();
-        notify('Đã nhập đạo và bắt đầu tu luyện tại Thanh Vân Sơn.')
+        notify('Đã nhập đạo và bắt đầu tu luyện tại Thanh Vân Sơn.');
+        if(!pref('guide:'+c.id)){guideIndex=0;show(guideHtml(guideIndex),'guide')}
       } finally {
         submit.disabled = false
       }
@@ -493,7 +519,8 @@ function tick(offline = false) {
         issue = '';
         render()
       } else refresh();
-      showReport()
+      showReport();
+      showPendingMilestone()
     } catch (e) {
       issue = 'Tự lưu đang gián đoạn. ' + e.message;
       render();

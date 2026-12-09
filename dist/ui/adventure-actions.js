@@ -5,12 +5,12 @@ import {bagDefaults,bagRows,sellLots,markItem,favorite,protectedStack} from '../
 import {GOODS,GEAR,SLOTS,RARITIES} from '../game/items.js';
 import {AREAS,ENEMIES} from '../game/world.js';
 import {BALANCE,STRATEGIES,skillList,claim,log} from '../game/adventure.js';
-import {visit,startFarm,stopFarm,consume} from '../game/combat.js';
+import {visit,startFarm,stopFarm,consume,areaOpen} from '../game/combat.js';
 import {findGear,cleanGear,salvageYield,saleValue,shopPrice,buy,dispose,sellStack,quickEquip,equip,enhance} from '../game/equipment.js';
 import {normalizeVitals} from '../game/stats.js';
 import {preservedSlots,setPref} from '../game/storage.js';
 import {esc,action,details,dialogHead} from './views.js';
-import {changesView,itemDialog,upgradeDialog,tacticDialog,farmDialog,bagRecords} from './adventure-views.js';
+import {changesView,itemDialog,upgradeDialog,tacticDialog,farmDialog,bagRecords,materialGuide} from './adventure-views.js';
 const btn=(name)=>'<button type="submit" class="btn primary">'+name+'</button>';
 const num=(d,k,lo,hi)=>{const n=Number(d.get(k));if(!Number.isInteger(n)||n<lo||n>hi)throw Error('Giá trị '+k+' nằm ngoài giới hạn.');return n};
 export function adventureControls(api){
@@ -33,6 +33,9 @@ export function adventureControls(api){
  async function handle(a,id){const c=get();if(a==='changes'){show(dialogHead('Nhật ký cập nhật')+changesView(),'changes');return true}
  if(a==='open-field'){go('combat');return true}
  if(!c)return false;
+ if(a==='pickEnemy'){const e=ENEMIES[id];if(!e||e.area!==c.journey.area||e.rank==='hidden'&&!c.journey.hidden[e.area])throw Error('Đối thủ không khả dụng.');ctx.enemy=id;refresh();return true}
+ if(a==='locateMaterial'){if(!Object.hasOwn(GOODS,id))throw Error('Nguyên liệu không hợp lệ.');show(materialGuide(c,id),'material-source');return true}
+ if(a==='sourceEnemy'){const e=ENEMIES[id],a=e&&AREAS[e.area];if(!e||!a||!areaOpen(c,a)||c.stage<e.stage||(e.rank==='hidden'&&!c.journey.hidden[a.id]))throw Error('Nguồn vật phẩm chưa thể truy cập.');if(c.battle||c.journey.farm.active&&c.journey.area!==a.id)throw Error('Hãy dừng săn và chờ trận kết thúc trước khi đổi khu vực.');if(a.id!==c.journey.area)await mutate((v,t)=>visit(v,a.id,t));ctx.enemy=e.id;close();go('combat');return true}
  if(a==='visit'){await mutate((v,t)=>visit(v,id,t));ctx.enemy=null;go('combat');return true}
  if(a==='replay'){replay=structuredClone(c.journey.lastFight);if(!replay)throw Error('Chưa có trận đã kết thúc.');show(dialogHead('Xem lại trận đấu',ENEMIES[replay.id].name)+'<div id="replayframe" class="replayframe"></div><p class="btrack" id="replaytime"></p><div class="replaytools"><label>Tốc độ hiển thị <select id="replayrate">'+playbackOptions(c,ctx.speed)+'</select></label>'+action('playReplay','Phát lại','play')+'</div>','replay');runReplay();return true}
  if(a==='pauseFeed'){ctx.paused=!ctx.paused;refresh();return true}
@@ -72,7 +75,7 @@ export function adventureControls(api){
  });close();render();notify(message)}
  function remember(){setPref('bag041',JSON.stringify(Object.fromEntries(Object.entries(bagDefaults).map(([k,v])=>[k,ctx[k]??v]))))}
  return {handle,formIds,submit:(form)=>{const id=form.id,p=pending,d=new FormData(form);return ()=>submit(id,d,p)},change(input){
-  if(['packSize','targetPriority'].includes(input.dataset.choice)){const k=input.dataset.choice,value=input.value;api.enqueue(async()=>{await mutate(c=>{if(c.battle)throw Error('Hãy đợi trận kết thúc.');if(k==='packSize')c.journey[k]=Math.min(packCap(AREAS[c.journey.area].realm),Math.max(1,Math.trunc(Number(value))||1));else if(Object.hasOwn(priorities,value))c.journey[k]=value});refresh()});return true}
+  if(['packSize','targetPriority'].includes(input.dataset.choice)){const k=input.dataset.choice,value=input.value;api.enqueue(async()=>{await mutate(c=>{if(c.battle)throw Error('Hãy đợi trận kết thúc.');if(k==='packSize')c.journey[k]=Math.min(packCap(c.stage?Math.floor((c.stage-1)/4)+1:0),Math.max(1,Math.trunc(Number(value))||1));else if(Object.hasOwn(priorities,value))c.journey[k]=value});refresh()});return true}
   if(input.dataset.bag||input.dataset.flag){if(input.dataset.bag)ctx[input.dataset.bag]=input.value;else{const flags=new Set((ctx.flags||'').split(',').filter(Boolean));if(input.checked)flags.add(input.dataset.flag);else flags.delete(input.dataset.flag);ctx.flags=[...flags].join(',')}ctx.bagPage=1;remember();refresh();return true}
   if(input.id==='replayrate'){ctx.speed=playbackRate(get(),input.value);setPref('speed',ctx.speed);runReplay(false);return true}
   if(input.dataset.pick){input.checked?ctx.selected.add(input.dataset.pick):ctx.selected.delete(input.dataset.pick);return true}

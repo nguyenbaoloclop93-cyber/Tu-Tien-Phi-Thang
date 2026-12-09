@@ -1,0 +1,62 @@
+{
+  "schema": "ttpt-checkpoint-v1",
+  "project": "Tu Tien Phi Thang",
+  "spec_id": "TTPT-UX-002",
+  "approved_scope": "beta_after_qa",
+  "source_branch": "feature/ttpt-ux-002-xianlu",
+  "source_sha": "88398bc135b3f3297f56778510d7c965d8a29f37",
+  "gate": "G",
+  "gate_status": "IN_PROGRESS",
+  "tests": [
+    {
+      "name": "node-local-non-sandbox",
+      "status": "PASS",
+      "passed": 178,
+      "failed": 0,
+      "ci_url": null
+    },
+    {
+      "name": "synthetic-30-day-natural",
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "ci_url": null
+    },
+    {
+      "name": "full-365day-economy",
+      "status": "NOT_VERIFIED",
+      "passed": 0,
+      "failed": 0,
+      "ci_url": null
+    },
+    {
+      "name": "chromium-independent",
+      "status": "NOT_VERIFIED",
+      "passed": 0,
+      "failed": 0,
+      "ci_url": null
+    }
+  ],
+  "deployment": {
+    "target": "preview",
+    "url": null,
+    "sha": null,
+    "status": "NOT_VERIFIED"
+  },
+  "risks": [
+    "Existing local sandbox-only tests deliberately not used for CI; compare exact GitHub branch source and independent CI.",
+    "Real Android physical-device test for V0.4.2 not yet run.",
+    "Some browser unlocks and migration from old saves require independent Chromium validation."
+  ],
+  "artifacts": [
+    "docs/APPROVED_SPEC_TTPT_UX_002.md",
+    "tests/ux002-xianlu.test.js",
+    "qa/ux002-browser-checks.mjs"
+  ],
+  "next_actions": [
+    "Push atomic tree to feature branch with compare-and-swap",
+    "Run GitHub Actions and fix any failures",
+    "Verify Preview and only release beta if all QA PASS"
+  ],
+  "updated_at": "2026-12-09T22:03:00+07:00"
+}

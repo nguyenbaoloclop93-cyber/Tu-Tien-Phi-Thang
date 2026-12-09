@@ -25,6 +25,6 @@ test('an exported slot respects a newer current save and can import a valid curr
   const current = JSON.parse(readFileSync('tests/fixtures/v0.2.0.json'));
 
   assert.throws(() => importCopy({current: {...current, saveVersion: 999}, backup: current}), NewerSave);
-  assert.equal(importCopy({current, backup: null}).saveVersion, 6);
+  assert.equal(importCopy({current, backup: null}).saveVersion, 7);
   assert.throws(() => importCopy({current: null, backup: null}));
 });

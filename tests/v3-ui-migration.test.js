@@ -29,7 +29,7 @@ test('Gate F: cultivation explains real major trial prerequisites and displays s
 test('Gate G: legacy V0.4.0 save remains valid and can opt into new optional fields',()=>{
  const raw=JSON.parse(readFileSync('tests/fixtures/v0.4.0.json','utf8'));
  const c=readSave(raw),snapshot=structuredClone(c);
- assert.equal(c.saveVersion,6);
+ assert.equal(c.saveVersion,7);
  assert.equal(c.dao.heartPath,undefined);
  assert.equal(c.dao.ascension,undefined);
  assert.deepEqual(readSave(c),snapshot);

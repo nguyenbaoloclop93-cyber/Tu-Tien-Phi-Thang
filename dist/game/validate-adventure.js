@@ -1,5 +1,5 @@
 import {huntModes} from './hunt.js';
-import {packCap,roles,priorities} from './encounters.js';
+import {packCap,legacyPackCap,roles,priorities} from './encounters.js';
 import {ARTS} from './arts.js';
 import {GEAR,GOODS,SLOTS} from './items.js';
 import {AREAS,ENEMIES} from './world.js';
@@ -31,12 +31,12 @@ export function validAdventure(c){
  if(j.lastFight){const l=j.lastFight;if(!obj(l)||!key(ENEMIES,l.id)||!['win','loss','retreat'].includes(l.result)||!int(l.elapsed,0,BALANCE.timeout)||!int(l.at)||!lines(l.lines)||!obj(l.loot)||!int(l.loot.stones)||(l.lost!==undefined&&!dec(l.lost))||!dec(l.loot.qi)||!Array.isArray(l.loot.items)||!l.loot.items.every(k=>text(k)))return false}
  return (!j.receipts||(Array.isArray(j.receipts)&&j.receipts.length<=32&&j.receipts.every(x=>text(x,80))))&&entries(c.inventory,(k,v)=>int(v))
 }
-function validSquad(b){
+function validSquad(b,c){
  if(b.squad===undefined)return true;
- if(!Array.isArray(b.squad)||!key(ENEMIES,b.id)||b.squad.length<2||b.squad.length>packCap(AREAS[ENEMIES[b.id].area].realm)||!int(b.focus,0,b.squad.length-1)||!key(priorities,b.priority))return false;
+ if(!Array.isArray(b.squad)||!key(ENEMIES,b.id)||b.squad.length<2||b.squad.length>Math.max(packCap(c.stage?Math.floor((c.stage-1)/4)+1:0),legacyPackCap(AREAS[ENEMIES[b.id].area].realm))||!int(b.focus,0,b.squad.length-1)||!key(priorities,b.priority))return false;
  return b.squad.every((u,i)=>obj(u)&&u.slot===i&&key(ENEMIES,u.id)&&ENEMIES[u.id].area===ENEMIES[b.id].area&&key(roles,u.role)&&actor(u.actor)&&int(u.ready,0,BALANCE.timeout+20000)&&bool(u.dormant)&&bool(u.boss)&&int(u.phase,1,2)&&(!u.actor.hp||u.dormant||u.ready>b.elapsed))&&b.squad[0].id===b.id&&b.squad.some(u=>!u.dormant&&u.actor.hp>0)&&b.nextE===Math.min(...b.squad.filter(u=>!u.dormant&&u.actor.hp).map(u=>u.ready))&&b.squad[b.focus].actor.hp===b.e?.hp;
 }
 export function validBattle(b,c){
- return !!(obj(b)&&validSquad(b)&&b.model===2&&key(ENEMIES,b.id)&&actor(b.p)&&actor(b.e)&&b.p.hp===c.hp&&b.p.mp===c.journey.mp&&b.p.hp>0&&b.e.hp>0&&int(b.elapsed,0,BALANCE.timeout-1)&&['nextP','nextE','nextPulse'].every(k=>int(b[k],b.elapsed+1,BALANCE.timeout+20000))&&int(b.rng,0,4294967295)&&int(b.started)&&int(b.pills,0,1000)&&int(b.phase,1,2)&&int(b.turns,0,300)&&int(b.relicAt,0,110000)&&text(b.last)&&lines(b.lines)&&key(STRATEGIES,b.tactic)&&strategy(b.strategy,c)&&bool(b.farming)&&bool(b.low)&&obj(b.factor)&&num(b.factor.enemy,.5,2)&&num(b.factor.reward,.5,2)&&num(b.factor.loss,.05,.4)&&['minh','kiem','duyen'].includes(b.talent)&&[null,'growth','shield','blade','fortify','stun','ember','frost','mend'].includes(b.relic))
+ return !!(obj(b)&&validSquad(b,c)&&b.model===2&&key(ENEMIES,b.id)&&actor(b.p)&&actor(b.e)&&b.p.hp===c.hp&&b.p.mp===c.journey.mp&&b.p.hp>0&&b.e.hp>0&&int(b.elapsed,0,BALANCE.timeout-1)&&['nextP','nextE','nextPulse'].every(k=>int(b[k],b.elapsed+1,BALANCE.timeout+20000))&&int(b.rng,0,4294967295)&&int(b.started)&&int(b.pills,0,1000)&&int(b.phase,1,2)&&int(b.turns,0,300)&&int(b.relicAt,0,110000)&&text(b.last)&&lines(b.lines)&&key(STRATEGIES,b.tactic)&&strategy(b.strategy,c)&&bool(b.farming)&&bool(b.low)&&obj(b.factor)&&num(b.factor.enemy,.5,2)&&num(b.factor.reward,.5,2)&&num(b.factor.loss,.05,.4)&&['minh','kiem','duyen'].includes(b.talent)&&[null,'growth','shield','blade','fortify','stun','ember','frost','mend'].includes(b.relic))
 }
 

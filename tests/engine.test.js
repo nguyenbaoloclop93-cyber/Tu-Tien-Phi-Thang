@@ -76,10 +76,11 @@ test('backwards clocks do not award resources or erase progress', () => {
 });
 test('breakthrough requires experience and stones, advances all 41 stages and stays at the mortal ceiling', () => {
   const c = make();
-  assert.throws(() => breakthrough(c, T));
+  c.inventory.herb=0;assert.throws(() => breakthrough(c, T));
   c.dao.resolve=20; // Prepared fixture exercises all 600 transitions without testing Dao training.
   for (let i = 0;i < 600;i++) {
     c.qi = String(advanceInfo(c).need);
+    for(const {id,count} of advanceInfo(c).materials||[])c.inventory[id]=Math.max(c.inventory[id]||0,count);
     if(c.stage && c.realmLevel===60){c.dao.ascension??={completed:[],active:null,finalComplete:false};c.dao.ascension.completed.push(STAGES[c.stage].realm)}
     c.stones = '999999';
     c.failures = 20;
@@ -297,7 +298,7 @@ test('PWA caches game assets, forwards authenticated navigation and locks cold s
   assert.equal(VERSION, JSON.parse(readFileSync('package.json')).version)
 });
 
-test('each second of cultivation pays base or double and survives save/reload mid-second',()=>{
+test('realm-specific cultivation critical survives save/reload mid-second',()=>{
   const c=make();
   const rate=Math.round(stats(c).rate*1000);
   const payouts=new Set();
@@ -312,7 +313,8 @@ test('each second of cultivation pays base or double and survives save/reload mi
     assert.equal(c.qi,resumed.qi);
     payouts.add(Number(c.qi));
   }
-  assert.deepEqual(payouts,new Set([rate,rate*2]));
+  assert([...payouts].every(x=>x>=rate-1&&x<=rate*1.5+1));
+  assert([...payouts].some(x=>x>rate*1.2),'Cultivation occasionally produces a realm-specific critical');
 });
 
 test('an RC2 character retains either training preference and settles a saved interval once', () => {

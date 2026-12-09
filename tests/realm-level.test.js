@@ -33,12 +33,12 @@ test('all 41 legacy stages keep their assets, progress and stage; migration repe
 });
 test('minor step is certain, charges stones once, preserves RNG and round trips through storage',()=>{
   const c=readSave(JSON.parse(readFileSync('tests/fixtures/v0.3.0.json')));
-  Object.assign(c,{stage:1,realmLevel:1,battle:null,qi:String(STAGES[1].target),hp:1});
+  Object.assign(c,{stage:1,realmLevel:11,battle:null,qi:String(STAGES[1].target),hp:1});
   c.journey.mp=0;c.journey.farm.active=false;c.dao.study=null;
   c.qi=String(advanceInfo(c).need);
   const {rng,stones}=c;const cost=advanceInfo(c).cost;
   assert.equal(advanceInfo(c).chance,100);
   assert(breakthrough(c));
-  assert.equal(readSave(c).realmLevel,2);
+  assert.equal(readSave(c).realmLevel,12);
   assert.equal(c.rng,rng);assert.equal(BigInt(stones)-BigInt(c.stones),BigInt(cost));
 });

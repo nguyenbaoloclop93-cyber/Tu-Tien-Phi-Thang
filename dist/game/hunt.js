@@ -15,7 +15,8 @@ export function estimatedWin(c,hero,e,n){
  return Math.round(100*race*race/(1+race*race));
 }
 export function pickHunt(c,hero,area,pool,policy,foe,roll){
- const n=Math.max(1,Math.min(10,2+area.realm,policy.size));
+ const realm=c.stage?Math.floor((c.stage-1)/4)+1:0;
+ const n=Math.max(1,Math.min(10,Math.max(2,1+realm),policy.size));
  const ranked=pool.map(e=>({e,chance:estimatedWin(c,hero,foe(e.id),n)})).filter(({chance})=>chance>=policy.minWin);
  const eligible=ranked.filter(({e})=>{
   if(policy.mode==='boss')return ['boss','hidden'].includes(e.rank);

@@ -146,8 +146,11 @@ export function battleSlice(c,ms,t){const b=c.battle;const next=nextBattleEvent(
 function chooseQuality(b,e){const n=rng(b),boost=boss(e)?1:e.rank==='elite'?0.3:0;return n<.003*(1+boost)?5:n<.02*(1+boost)?4:n<.07*(1+boost)?3:n<.21*(1+boost)?2:n<.5?1:0}
 function grant(c,b,t){const j=c.journey,e=ENEMIES[b.id],out={stones:0,qi:'0',items:[],count:0};for(const row of e.loot){
  if(row.condition&&row.condition!=='win'&&row.condition!==e.rank)continue;
- if(row.chance<1&&rng(b)>clip(row.chance*Math.sqrt(b.factor.reward)*(b.talent==='duyen'?1.12:1),0,.95))continue;
- let n=row.min+Math.floor(rng(b)*(row.max-row.min+1));if(b.squad&&['stones','qi',AREAS[e.area].resource].includes(row.id)){const groupFactor=boss(e)?1+.07*Math.min(5,b.squad.length-1):b.squad.length**.65;n=Math.round(n*groupFactor)}
+ const defeated=b.squad?.filter(u=>!u.actor.hp).length||1;
+ const packBoost=1+Math.min(.42,Math.max(0,defeated-1)*.075);
+ if(row.chance<1&&rng(b)>clip(row.chance*Math.sqrt(b.factor.reward)*(b.talent==='duyen'?1.12:1)*packBoost,0,.95))continue;
+ let n=row.min+Math.floor(rng(b)*(row.max-row.min+1));if(b.squad&&['stones','qi',AREAS[e.area].resource].includes(row.id)){const defeated=b.squad.filter(u=>!u.actor.hp).length;const groupFactor=boss(e)?1+.07*Math.min(5,defeated-1):Math.max(1,defeated)**.65;n=Math.round(n*groupFactor)}
+ if(!['stones','qi','gear','relic'].includes(row.id)&&defeated>1)n=Math.max(1,Math.round(n*(1+Math.min(.6,(defeated-1)*.09))));
  if(n<=0)continue;
  if(row.id==='stones'){out.stones+=Math.max(1,Math.round(n*b.factor.reward*(b.talent==='duyen'?1.25:1)));continue}
  if(row.id==='qi'){out.qi=String(BigInt(out.qi)+addQi(c,BigInt(n)*1000n));continue}
@@ -201,3 +204,19 @@ export function farmEncounter(c,t){const j=c.journey,f=j.farm;if(availableGear(c
  const eligible=group.filter(e=>special?e.rank!=='normal':e.rank==='normal');const pool=eligible.length?eligible:group;if(!pool.length){stopFarm(c,'Chưa có mục tiêu phù hợp',t);return}startBattle(c,pick(pool,c).id,t,true)
 }
 
+
+// Skip the *visual replay* for unlocked characters without faking a win.
+// Simulate the actual battle state, drops, damage, consumables and final receipt
+// in a single IndexedDB transaction. No other game clocks are fast-forwarded.
+export function skipBattle(c,now=c.lastAt){
+ if(c.stage<17)throw Error('Bỏ qua diễn biến được mở từ Nguyên Anh.');
+ if(c.battle?.model!==2)throw Error('Chỉ bỏ qua được trận chiến thế hệ mới đang diễn ra.');
+ for(let i=0;i<5000 && c.battle;i++){
+  const b=c.battle,delta=Math.max(0,nextBattleEvent(b)-b.elapsed);
+  const old=b.elapsed;
+  battleSlice(c,delta,now);
+  if(c.battle&&c.battle.elapsed<=old)throw Error('Không thể mô phỏng tiếp trận chiến.');
+ }
+ if(c.battle)throw Error('Trận chiến vượt giới hạn xử lý.');
+ return c.journey.lastFight;
+}

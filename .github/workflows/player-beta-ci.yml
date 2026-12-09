@@ -1,9 +1,9 @@
 name: Player Beta CI
 on:
   push:
-    branches: [beta/player-release, feature/ascension-gates, qa/qi-*]
+    branches: [beta/player-release, feature/ascension-gates, qa/qi-*, feature/ttpt-ux-*]
   pull_request:
-    branches: [beta/player-release, feature/ascension-gates, qa/qi-*]
+    branches: [beta/player-release, feature/ascension-gates, qa/qi-*, feature/ttpt-ux-*]
   workflow_dispatch:
 permissions:
   contents: read
@@ -71,6 +71,8 @@ jobs:
             qa/results/browser.*
             qa/results/v3-playable.png
             qa/results/qi-browser.json
+            qa/results/ux002-browser.json
+            qa/results/ux002-mobile.png
             qa/results/gateh-browser.json
           if-no-files-found: warn
           retention-days: 20

@@ -11,8 +11,8 @@ import {offerList,quote,trade,listAuction} from '../dist/game/trades/market.js';
 import {migratedLevel} from '../dist/game/realm-level.js';
 const raw=()=>JSON.parse(fs.readFileSync(new URL('./fixtures/v0.4.0.json',import.meta.url)));
 test('authentic V0.4.0 executable fixture retains every prior save field and marked lot; in-flight battle settles once',()=>{
- const old=raw(),c=readSave(old);assert.equal(c.realmLevel,migratedLevel(old.stage));for(const k of Object.keys(old).filter(x=>!['saveVersion','gameVersion'].includes(x)))assert.deepEqual(c[k],old[k],k);
- assert.deepEqual(readSave(c),c);assert.equal(old.saveVersion,4);assert.ok(bagRows(c).some(x=>x.id==='hpPill'&&x.mark===5&&x.n===3));
+ const old=raw(),c=readSave(old);assert.equal(c.realmLevel,migratedLevel(old.stage));for(const k of Object.keys(old).filter(x=>!['saveVersion','gameVersion','carry'].includes(x)))assert.deepEqual(c[k],old[k],k);
+ assert.equal(c.carry,old.carry*100);assert.deepEqual(readSave(c),c);assert.equal(old.saveVersion,4);assert.ok(bagRows(c).some(x=>x.id==='hpPill'&&x.mark===5&&x.n===3));
  advance(c,c.lastAt+120000);assert.ok(c.journey.lastFight);const wallet=c.stones;advance(c,c.lastAt);assert.equal(c.stones,wallet);
 });
 test('every mandatory transition has repeatable merchant stock and real buy price before the gate',()=>{

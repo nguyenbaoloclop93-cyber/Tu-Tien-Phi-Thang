@@ -2,6 +2,7 @@ import {breakthroughRules,spendGatePill,autoPermitted} from './breakthrough-rule
 import {ascentInfo} from './ascension-trials.js';
 import {cultivationTarget} from './realm-level.js';
 import {gainQi,spendQi,loseGateQi,MAX_QI} from './qi-ledger.js';
+import {isNoviceGate,noviceRequirements,noviceCanPay,spendNoviceMaterials} from './novice-progression.js';
 import {tradeBonus} from './trades/effects.js';
 import {boundary,tickTrades} from './trades/time.js';
 import {currentJob} from './trades/production.js';
@@ -82,6 +83,7 @@ export function advanceInfo(c, minGrade = 1) {
   const next = nextLevel(c);
   const cost=minor ? Math.max(1,Math.ceil(s.cost*(.12+.015*((c.realmLevel-1)%10)))) : s.cost+(premium||d?.primary==='chaos'?chargeCost(c,premium+(d.primary==='chaos'?5:0)):0);
   const rules = breakthroughRules(c,premium,minGrade);
+  const novice=isNoviceGate(c), materials=novice?noviceRequirements(c):[];
   const localLevel = c.stage ? 1+(c.realmLevel-1)%10 : 0;
   const foundationReady = localLevel < 4 || d.foundation >= 2 || d.resolve >= 10;
   const preparationReady = localLevel < 7 || d.foundation >= 3 || d.resolve >= 20 || d.mind >= 20;
@@ -90,20 +92,32 @@ export function advanceInfo(c, minGrade = 1) {
   const trialReady=!ascent.available || ascent.done;
   return {
     ...rules,
-    chance: minor ? 100 : rules.chance,
+    chance: novice||minor ? 100 : rules.chance,
+    novice, materials,
     minor, next, foundationReady, preparationReady, trialReady, ascent,
     cost,
     need: cultivationTarget(c),
     final: !next,
     prepared:minor||mode!=='perfect'||d.perfectStage===c.stage,
-    ready: trialReady && coreReady && (minor||mode!=='perfect'||d.perfectStage===c.stage)&&!!next && (!rules.required || rules.grade>0) && BigInt(c.qi) >= cultivationTarget(c) && BigInt(c.stones) >= BigInt(cost)
+    ready: !!next && (novice ? noviceCanPay(c) : trialReady && coreReady && (minor||mode!=='perfect'||d.perfectStage===c.stage) && (!rules.required || rules.grade>0) && BigInt(c.qi) >= cultivationTarget(c) && BigInt(c.stones) >= BigInt(cost))
   }
 }
 export function breakthrough(c, now = Date.now(), minGrade = 1) {
   const a = advanceInfo(c,minGrade);
   if (c.trades?.mine||currentJob(c)?.mode==='active'||c.battle||c.journey.farm.active||c.dao.study)throw Error('Hãy kết thúc chiến đấu, săn quái hoặc bế quan trước khi đột phá.');
-  if (!a.prepared)throw Error('Hoàn tất một phiên ngộ đạo ở cảnh giới này để chuẩn bị đột phá hoàn mỹ.');
+  if (!a.novice && !a.prepared)throw Error('Hoàn tất một phiên ngộ đạo ở cảnh giới này để chuẩn bị đột phá hoàn mỹ.');
   if (!a.ready)throw Error('Chưa đủ điều kiện đột phá.');
+  if (a.novice) {
+    spendNoviceMaterials(c);
+    const before=stats(c);
+    Object.assign(c,a.next);
+    const after=stats(c);
+    c.hp=Math.min(after.hp,c.hp+after.hp-before.hp);
+    c.journey.mp=Math.min(after.mana,c.journey.mp+after.mana-before.mana);
+    c.failures=0;
+    log(c,'breakthrough','Đột phá thành công · '+levelTitle(c)+' · đã dùng nguyên liệu khởi đầu.',now);
+    return true;
+  }
   if (a.minor) {
     c.stones = String(BigInt(c.stones) - BigInt(a.cost));
     const before = stats(c);
@@ -144,33 +158,47 @@ export function setTraining(c, now) {
   c.training = !c.training;
   log(c, 'cultivation', c.training?'Đã bật tu luyện.': 'Tạm dừng tu luyện.', now)
 }
-let lastCultivationSeed, lastCultivationSecond, lastCultivationRoll;
-function cultivationMultiplier(seed, second) {
-  // Battle and Dao actions can split one second into dozens of slices.
-  if(seed===lastCultivationSeed && second===lastCultivationSecond)return lastCultivationRoll;
-  const hash=seedNumber(seed+'/'+second);
-  const mixed=Math.imul(hash^(hash>>>16),0x85ebca6b);
-  lastCultivationSeed=seed;lastCultivationSecond=second;
-  return lastCultivationRoll=((mixed^(mixed>>>13))>>>0)<0.1*4294967296?2:1;
+// Realm-specific critical cultivation, deterministic per wall-clock second.
+// 5..15% chance, +50..100% bonus; no reroll from reloading or slicing ticks.
+const critChances=[5,6,7,8,9,10,11,12,13,15];
+const critBonuses=[50,55,60,65,70,75,80,85,90,100];
+export function cultivationCriticalInfo(c){
+ const realm=Math.max(1,Math.min(10,STAGES[c.stage].realm));
+ return {chance:critChances[realm-1],bonus:critBonuses[realm-1],realm};
+}
+let lastCultivationSeed,lastCultivationSecond,lastCultivationRealm,lastCultivationRoll,seedHash=0;
+function cultivationMultiplier(c,second){
+ const {chance,bonus,realm}=cultivationCriticalInfo(c);
+ if(c.seed===lastCultivationSeed&&second===lastCultivationSecond&&realm===lastCultivationRealm)return lastCultivationRoll;
+ if(c.seed!==lastCultivationSeed)seedHash=seedNumber(c.seed);
+ // O(1) seeded roll per full second: no variable-length strings or cross-frame RNG.
+ const lo=second|0,hi=Math.floor(second/4294967296);
+ let hash=(seedHash^Math.imul(lo,0x9e3779b1)^Math.imul(hi,0x85ebca6b))>>>0;
+ hash=Math.imul(hash^(hash>>>16),0x7feb352d);
+ hash=Math.imul(hash^(hash>>>15),0x846ca68b);
+ hash=(hash^(hash>>>16))>>>0;
+ lastCultivationSeed=c.seed;lastCultivationSecond=second;lastCultivationRealm=realm;
+ return lastCultivationRoll=hash<chance/100*4294967296?100+bonus:100;
 }
 // Exact bulk path: sum the original seeded per-second roll, but defer
 // expensive BigInt transactions until the end. No approximation or new RNG.
 function bulkCultivation(c,ms,offline,now) {
   const rate=BigInt(Math.max(1,Math.round(stats(c).rate * (offline ? RULES.offlineEfficiency : 1)*1000)));
   const start=now-ms,end=now;
-  let t=start,bonusMs=0;
-  if(t%1000){const part=Math.min(end-t,1000-t%1000);if(cultivationMultiplier(c.seed,Math.floor(t/1000))===2)bonusMs+=part;t+=part;}
+  let t=start,weighted=0n;
+  if(t%1000){const part=Math.min(end-t,1000-t%1000);weighted+=BigInt(part*cultivationMultiplier(c,Math.floor(t/1000)));t+=part;}
   const seconds=Math.floor((end-t)/1000);
-  for(let i=0;i<seconds;i++)if(cultivationMultiplier(c.seed,Math.floor(t/1000)+i)===2)bonusMs+=1000;
+  for(let i=0;i<seconds;i++)weighted+=BigInt(1000*cultivationMultiplier(c,Math.floor(t/1000)+i));
   t+=seconds*1000;
-  if(t<end && cultivationMultiplier(c.seed,Math.floor(t/1000))===2)bonusMs+=end-t;
-  const raw=rate*(BigInt(ms)+BigInt(bonusMs))+BigInt(c.carry);
-  const added=gainQi(c,raw/1000n);
-  c.carry=BigInt(c.qi)===MAX_QI?0:Number(raw%1000n);
+  if(t<end)weighted+=BigInt((end-t)*cultivationMultiplier(c,Math.floor(t/1000)));
+  const raw=rate*weighted+BigInt(c.carry);
+  const added=gainQi(c,raw/100000n);
+  c.carry=BigInt(c.qi)===MAX_QI?0:Number(raw%100000n);
   return added;
 }
 function automaticGateCanBecomeReady(c) {
   if(!c.autoBreak || !nextLevel(c))return false;
+  if(isNoviceGate(c))return autoPermitted(c,advanceInfo(c,c.breakPlan?.minGrade??1));
   const target=cultivationTarget(c)+BigInt(c.breakPlan?.qiReserve??0);
   if(target>MAX_QI)return false;
   const candidate=BigInt(c.qi)>=target?c:{...c,qi:String(target)};
@@ -196,23 +224,23 @@ function cultivate(c, ms, offline, now, allowBreak = true) {
       }
     }
     if (!baseRate)baseRate=BigInt(Math.max(1,Math.round(stats(c).rate * (offline ? RULES.offlineEfficiency : 1) * 1000)));
-    const scale=baseRate*BigInt(cultivationMultiplier(c.seed,Math.floor(start/1000)));
+    const scale=baseRate*BigInt(cultivationMultiplier(c,Math.floor(start/1000)));
     let part=Math.min(ms,1000-start%1000);
     if (allowBreak && c.autoBreak) {
       if (c.autoRetryAt>start)part=Math.min(part,c.autoRetryAt-start);
       // Threshold includes the owner's automatic reserve. No advanced state
       // fields change until the actual breakthrough transaction succeeds.
-      const threshold=cultivationTarget(c)+BigInt(c.breakPlan?.qiReserve??0);
+      const threshold=isNoviceGate(c)?0n:cultivationTarget(c)+BigInt(c.breakPlan?.qiReserve??0);
       const needed=threshold-BigInt(c.qi);
       if (needed>0n && BigInt(c.qi)<MAX_QI) {
-        const delta=needed*1000n-BigInt(c.carry);
+        const delta=needed*100000n-BigInt(c.carry);
         const until=Math.max(1,Number((delta+scale-1n)/scale));
         part=Math.min(part,until);
       }
     }
     const raw=BigInt(part)*scale+BigInt(c.carry);
-    const added=gainQi(c,raw/1000n);
-    c.carry=BigInt(c.qi)===MAX_QI?0:Number(raw%1000n);
+    const added=gainQi(c,raw/100000n);
+    c.carry=BigInt(c.qi)===MAX_QI?0:Number(raw%100000n);
     gain+=added;
     ms-=part;
   }

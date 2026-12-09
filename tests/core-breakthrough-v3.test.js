@@ -13,7 +13,7 @@ import {give} from '../dist/game/trades/state.js';
 import {readSave} from '../dist/game/storage.js';
 function make(){return createCharacter({name:'Gate QA',root:'moc',avatar:'son',body:'pham',origin:'pham',gender:'Không xác định',talent:'minh',seed:'gate-b',difficulty:'normal'},1000)}
 test('the first preparation gate is reachable by peaceful Dao training at the current realm',()=>{
- const c=make();c.stage=1;c.realmLevel=3;c.stones='500';c.training=false;c.qi=String(advanceInfo(c).need);
+ const c=make();c.stage=5;c.realmLevel=3;c.stones='500';c.training=false;c.qi=String(advanceInfo(c).need);
  assert.equal(advanceInfo(c).foundationReady,true);
  assert.equal(breakthrough(c,1000),true); // level 3 -> 4 is a normal entry step
  c.qi=String(advanceInfo(c).need);

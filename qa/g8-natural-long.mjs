@@ -50,7 +50,7 @@ for(const diff of ['normal'])
    if(!spare.length)throw Error('All gear protected; manual inventory management required');
    dispose(c,spare.map(g=>g.uid),'sell',c.lastAt);o.gearSold+=spare.length;
   }
-  if((BigInt(c.stones)<BigInt(next.cost+35)||(next.required&&next.grade===0))&&!c.journey.farm.active){
+  if((BigInt(c.stones)<BigInt(next.cost+35)||(next.required&&next.grade===0)||(next.novice&&!next.ready))&&!c.journey.farm.active){
    startFarm(c,c.lastAt);o.farmStarts++;
   }
   advance(c,c.lastAt+86400000,true);

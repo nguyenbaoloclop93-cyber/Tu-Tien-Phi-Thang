@@ -7,7 +7,7 @@ import {learnJob} from '../dist/game/trades/state.js';
 const raw=JSON.parse(fs.readFileSync('tests/fixtures/v0.3.0.json'));
 test('schema 3 upgrades once without changing inventory, preferences or original bytes',()=>{
  const before=structuredClone(raw),c=readSave(raw);
- assert.equal(c.saveVersion,6);
+ assert.equal(c.saveVersion,7);
  for(const k of Object.keys(raw))if(!['gameVersion','saveVersion'].includes(k))assert.deepEqual(c[k],raw[k]);
  assert.deepEqual(raw,before);assert.deepEqual(readSave(c),c);assert.equal(c.trades.poison,0);
  assert.deepEqual(selectCopy({current:null,backup:raw}).c,c);

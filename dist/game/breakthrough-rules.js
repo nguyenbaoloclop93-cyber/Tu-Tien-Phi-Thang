@@ -44,7 +44,9 @@ export const autoDefaults = {optionalPill:false,autoMinor:true,autoPhase:true,au
 export function autoPermitted(c,info) {
   const rules = {...autoDefaults,...c.breakPlan};
   const rank = c.stage ? (STAGES[c.stage].realm-1)*60+c.realmLevel : 0;
-  if (rank >= rules.stopRank || !info.ready || info.chance < c.threshold || remainingQi(c,cultivationTarget(c)) < BigInt(rules.qiReserve)) return false;
+  if (rank >= rules.stopRank || !info.ready || info.chance < c.threshold) return false;
+  if(info.novice)return c.stage ? rules.autoMinor : rules.autoMajor;
+  if(remainingQi(c,cultivationTarget(c)) < BigInt(rules.qiReserve)) return false;
   if (info.minor) return rules.autoMinor && BigInt(c.stones)-BigInt(info.cost)>=BigInt(rules.stoneReserve);
   if (!(c.realmLevel===60 || !c.stage ? rules.autoMajor : rules.autoPhase)) return false;
   return c.failures <= rules.maxRetries && BigInt(c.stones)-BigInt(info.cost)>=BigInt(rules.stoneReserve)

@@ -6,7 +6,9 @@ export const roles={
 const species=['Lang','Sơn Trư','Ưng','Linh Miêu','Thiết Giáp Trùng','Hồ','Cự Mãng','Huyết Bức','Sơn Viên','Linh Báo','Yêu Thiềm','Hạt','Thạch Khôi','Ma Điệp','Linh Lộc','Giao','Lôi Điểu','Thiết Ngạc'];
 const epithets=['Thanh Diệp','Hắc Phong','Vân Hải','Vạn Thú','Xích Viêm','Hàn Sương','U Minh','Triều Âm','Chiến Hồn','Thiên Uyên','Kiếp Lôi'];
 const bossNames=['Sơn Trư Vương','Hắc Hùng Bá Chủ','Thanh Vân Yêu Hoàng','Vạn Thú Chi Vương','Xích Viêm Ma Hoàng','Cửu U Băng Long','U Minh Quỷ Đế','Thôn Thiên Hải Thú','Bất Diệt Chiến Đế','Thiên Uyên Chi Chủ','Thiên Kiếp Hóa Thân'];
-export const packCap=realm=>Math.min(10,2+realm);
+// Number of enemies unlocked is tied to the hero's major realm, not the region.
+export const packCap=realm=>Math.min(10,Math.max(2,1+realm));
+export const legacyPackCap=realm=>Math.min(10,2+realm);
 export const priorities={weak:'Ít sinh mệnh',danger:'Nguy hiểm',boss:'Boss',support:'Hỗ trợ / hồi phục',element:'Khắc hệ',defense:'Phá phòng thủ'};
 const counters={kim:'moc',moc:'tho',tho:'thuy',thuy:'hoa',hoa:'kim'};
 export function expandRoster(areas,enemies){
@@ -32,7 +34,7 @@ export function chooseTarget(group,priority,element){
  return alive.sort((a,b)=>score(b)-score(a)||a.slot-b.slot)[0];
 }
 export function formation(c,b,e,count,area,enemies,make,roll){
- const n=Math.max(1,Math.min(packCap(area.realm),Math.trunc(Number(count))||1));if(n===1)return;
+ const n=Math.max(1,Math.min(packCap(c.stage?Math.floor((c.stage-1)/4)+1:0),Math.trunc(Number(count))||1));if(n===1)return;
  const isBoss=['boss','hidden'].includes(e.rank),members=[e],special=new Set(['healer','control','summon','support'].includes(e.role)?[e.role]:[]);
  for(let i=1;i<n;i++){
   const pool=area.enemies.map(id=>enemies[id]).filter(x=>x.rank==='normal'&&(!['fox','golem'].includes(x.id)||c.stage>=x.stage)&&(!['healer','control','summon','support'].includes(x.role)||(!special.has(x.role)&&special.size<2)));
