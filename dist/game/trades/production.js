@@ -10,7 +10,10 @@ const recipes=[];
 function add(id,job,x,ingredients,type='stack'){
  const stage=Math.max(JOBS[job][1],x.stage,...Object.keys(ingredients).map(k=>catalog[k]?.stage||0));
  const tier=Math.min(6,Math.floor(stage/6));
- recipes.push({id,job,name:x.name,stage,rank:Math.max(0,tier-1),tool:Math.max(1,tier-2),input:ingredients,type,output:x.id,fee:2+tier*2,mp:1+tier,ms:4500+stage*450,chance:96-tier*3,xp:6+tier*5,source:stage<6?'Sư phụ':['Bí tịch','Thương hội','Săn quái','Boss','Truyền thừa','Thành tựu','Cơ duyên'][Math.floor(sample(id)*7)]});
+ // Required breakthrough recipes must never be locked behind random lore
+ // prerequisites; players still need alchemy rank, tools, materials and fees.
+ const source=x.kind==='break'&&x.stage>=8?'Thương hội':stage<6?'Sư phụ':['Bí tịch','Thương hội','Săn quái','Boss','Truyền thừa','Thành tựu','Cơ duyên'][Math.floor(sample(id)*7)];
+ recipes.push({id,job,name:x.name,stage,rank:Math.max(0,tier-1),tool:Math.max(1,tier-2),input:ingredients,type,output:x.id,fee:2+tier*2,mp:1+tier,ms:4500+stage*450,chance:96-tier*3,xp:6+tier*5,source});
 }
 const select=(list,stage,i)=>{const eligible=list.filter(x=>x.stage<=stage);return eligible[i%eligible.length]||list[0]};
 for(const [i,x] of REFINED.entries())add('refine_'+x.id,'smith',x,{[select(ORES,x.stage,i).id]:2,[select(HERBS,x.stage,i).id]:1});
