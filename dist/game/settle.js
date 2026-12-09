@@ -11,23 +11,42 @@ function merge(a,b){
 }
 // Every slice and its credited timestamp are committed in the existing per-slot
 // transaction. A second tab starts at the saved timestamp, including after a crash.
+// Persist each slice's aggregate with the timestamp in a per-slot transaction.
+// Interrupted sessions resume from lastAt without replaying already credited time.
 export async function settleSlot(edit,id,now,forceOffline,action){
- let report=null,done=false,last,skipped=0;
+ let done=false,last;
  while(!done){
   last=await edit(id,c=>{
-   const elapsed=now-c.lastAt,offline=forceOffline||report!==null||elapsed>15000;
+   const prior=c.offlineRun?.version===1?c.offlineRun:null;
+   const elapsed=now-c.lastAt,offline=forceOffline||!!prior||elapsed>15000;
    if(elapsed<0){advance(c,now,offline);done=true;return {harvest:null,result:action?.(c,c.lastAt)}}
-   let end=now;
+   let end=now,skipped=0;
    if(offline&&c.journey.farm.active&&elapsed>sliceMs){
-    const credit=Math.min(elapsed,difficulty(c).hours*3600000);skipped+=elapsed-credit;
+    const credit=Math.min(elapsed,difficulty(c).hours*3600000);
+    skipped=elapsed-credit;
     c.lastAt=now-credit;end=Math.min(now,c.lastAt+sliceMs);
    }
-   const harvest=advance(c,end,offline,report!==null);done=end>=now;
-   return {harvest,result:done?action?.(c,end):undefined};
+   const harvest=advance(c,end,offline,offline);
+   if(harvest){
+    const aggregate=merge(prior?.report||null,harvest);
+    aggregate.elapsed+=skipped;
+    c.offlineRun={version:1,report:aggregate};
+   }
+   done=end>=now;
+   if(done){
+    const aggregate=c.offlineRun?.version===1?c.offlineRun.report:null;
+    if(aggregate){
+     const elapsedText=aggregate.elapsed<60000?Math.floor(aggregate.elapsed/1000)+' giây':Math.floor(aggregate.elapsed/60000)+' phút';
+     const qi=String(BigInt(aggregate.gain)/1000n);
+     c.logs.push({at:end,type:'offline',text:'Trở về sau '+elapsedText+' · +'+qi+' tu vi.'});
+     if(c.logs.length>180)c.logs.splice(0,c.logs.length-180);
+     delete c.offlineRun;
+    }
+    return {harvest:aggregate,result:action?.(c,end)};
+   }
+   return {harvest:null,result:undefined};
   });
-  report=merge(report,last.value.harvest);
   if(!done)await new Promise(resolve=>setTimeout(resolve,0));
  }
- if(report)report.elapsed+=skipped;
- last.value.harvest=report;return last;
+ return last;
 }
