@@ -1,3 +1,4 @@
+import {gearLimits} from '../game/expansion/catalog.js';
 import {huntModes} from '../game/hunt.js';
 import {packCap,priorities} from '../game/encounters.js';
 import {playbackRate,playbackOptions} from '../game/turns.js';
@@ -51,7 +52,7 @@ export function adventureControls(api){
  if(a==='use'){await mutate((v,t)=>consume(v,id,t));close();refresh();notify('Đã sử dụng '+GOODS[id].name+'.');return true}
  if(a==='equip'||a==='unequip'){await mutate(v=>{equip(v,id,a==='unequip');normalizeVitals(v)});close();refresh();return true}
  if(a==='lock'){await mutate(v=>{const g=findGear(v,id);if(g)g.locked=!g.locked;else if(Object.hasOwn(GOODS,id))v.journey.locked[id]=!v.journey.locked[id]});refresh();show(itemDialog(get(),id),'item');return true}
- if(a==='enhance'){const g=findGear(c,id);if(!g||g.plus>=15)throw Error('Trang bị đã đạt giới hạn.');prepare('enhance',upgradeDialog(c,g)+'<form id="enhanceform">'+btn('Xác nhận cường hóa')+'</form>',{item:id,plus:g.plus});return true}
+ if(a==='enhance'){const g=findGear(c,id);if(!g||g.plus>=gearLimits(c).enhance)throw Error('Trang bị đã đạt giới hạn.');prepare('enhance',upgradeDialog(c,g)+'<form id="enhanceform">'+btn('Xác nhận cường hóa')+'</form>',{item:id,plus:g.plus});return true}
  if(a==='selectVisible'){const items=bagRecords(c,ctx);const all=items.length&&items.every(x=>ctx.selected.has(x.key));for(const x of items)all?ctx.selected.delete(x.key):ctx.selected.add(x.key);render();return true}
  if(a==='batchSell'||a==='batchSalvage'||a==='salvageOne'){bulk(c,a==='salvageOne'?[id]:[...ctx.selected],a==='batchSell'?'sell':'salvage');return true}
  if(a==='sellOne'||a==='purchase'){if(a==='sellOne'&&findGear(c,id))bulk(c,[id],'sell');else quantities(c,id,a==='purchase'?'buy':'sell');return true}
@@ -71,7 +72,7 @@ export function adventureControls(api){
   if(id==='quantityform'){const n=num(d,'count',1,p.max);if(p.mode==='buy')buy(c,p.item,n,t);else sellStack(c,p.item,n,t);message='Đã hoàn tất giao dịch.'}
   if(id==='enhanceform')message=enhance(c,p.item,p.plus,t)?'Cường hóa thành công!':'Cường hóa thất bại. Trang bị giữ nguyên cấp.';
   if(id==='bulkform'){const gs=p.entries.filter(x=>x.gear);if(gs.some(x=>{const g=findGear(c,x.id);return !cleanGear(c,g)||(p.mode==='sell'?saleValue(g):salvageYield(g))!==x.amount}))throw Error('Danh sách trang bị đã thay đổi. Hãy kiểm tra lại.');if(gs.length)dispose(c,gs.map(x=>x.id),p.mode,t);const lots=p.entries.filter(x=>!x.gear);if(lots.length){const received=sellLots(c,lots);log(c,'trade','Bán '+lots.length+' lô vật phẩm · +'+received+' linh thạch.',t)}ctx.selected.clear();message='Đã xử lý danh sách đã xác nhận.'}
-  if(id==='quickform'){const slot=d.get('slot');if(slot!=='all'&&!Object.hasOwn(SLOTS,slot))throw Error('Ô không hợp lệ.');quickEquip(c,num(d,'minQuality',0,5),slot);message='Đã cập nhật bộ trang bị.'}
+  if(id==='quickform'){const slot=d.get('slot');if(slot!=='all'&&!Object.hasOwn(SLOTS,slot))throw Error('Ô không hợp lệ.');quickEquip(c,num(d,'minQuality',0,9),slot);message='Đã cập nhật bộ trang bị.'}
  });close();render();notify(message)}
  function remember(){setPref('bag041',JSON.stringify(Object.fromEntries(Object.entries(bagDefaults).map(([k,v])=>[k,ctx[k]??v]))))}
  return {handle,formIds,submit:(form)=>{const id=form.id,p=pending,d=new FormData(form);return ()=>submit(id,d,p)},change(input){

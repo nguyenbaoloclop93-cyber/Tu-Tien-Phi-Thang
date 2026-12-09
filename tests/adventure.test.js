@@ -1,3 +1,4 @@
+import {SAVE_VERSION} from '../dist/game/data.js';
 import {migratedLevel} from '../dist/game/realm-level.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -17,13 +18,13 @@ function resolve(c,ms=120000){advance(c,c.lastAt+ms,true);readSave(c);return c.j
 function funded(){const c=make();c.stones='9999999';for(const k of Object.keys(GOODS))c.inventory[k]=1000;return c}
 test('linked content catalog contains distinct enemies, rolls, equipment profiles and all target counts',()=>{
  assert.equal(Object.keys(AREAS).length,11);assert.equal(Object.keys(ENEMIES).length,241);assert.equal(new Set(Object.values(ENEMIES).map(e=>e.kind)).size,10);
- assert.equal(Object.keys(GEAR).length,70);assert.equal(Object.keys(SLOTS).length,9);assert.equal(Object.values(GEAR).filter(g=>g.slot==='relic').length,8);assert.equal(new Set(Object.values(GEAR).filter(g=>g.slot==='weapon').map(g=>g.kind)).size,9);
+ assert.equal(Object.keys(GEAR).length,125);assert.equal(Object.keys(SLOTS).length,20);assert.equal(Object.values(GEAR).filter(g=>g.slot==='relic').length,8);assert.equal(new Set(Object.values(GEAR).filter(g=>g.slot==='weapon').map(g=>g.kind)).size,9);
  assert.equal(Object.keys(EFFECTS).length,10);assert.equal(Object.keys(STRATEGIES).length,4);assert.equal(Object.values(GOODS).filter(g=>g.category==='pill'&&!g.rite).length,7);assert.equal(Object.keys(GOODS).filter(k=>/^mat\d+$/.test(k)).length,20);assert.equal(achievements.length,11);assert.equal(RARITIES.length,10);
  for(const a of Object.values(AREAS)){assert.ok(a.enemies.length>=18);assert.equal(ENEMIES[a.boss].rank,'boss');assert.equal(ENEMIES[a.hidden].rank,'hidden')}
  for(const e of Object.values(ENEMIES)){assert(AREAS[e.area]);assert(e.skills.every(id=>SKILLS[id]));for(const r of e.loot){assert(GOODS[r.id]||['qi','stones','gear','relic'].includes(r.id));assert(r.max>=r.min&&r.chance>0&&r.chance<=1)}}
 });
 test('migrated in-flight release fixture remains intact and can finish without duplicate credit',()=>{
- const raw=JSON.parse(readFileSync('tests/fixtures/v0.1.0.json','utf8')),c=readSave(raw);assert.equal(c.saveVersion,7);for(const k of ['stage','qi','hp','difficulty','stones','inventory','battle','training','rng','logs','lastAt'])assert.deepEqual(c[k],raw[k]);assert.equal(raw.saveVersion,1);assert.equal(raw.journey,undefined);resolve(c);const mark=JSON.stringify(c);advance(c,c.lastAt,true);assert.equal(JSON.stringify(c),mark);assert.equal(c.wins,1);assert.equal(importCopy(c).journey.earned,'6')
+ const raw=JSON.parse(readFileSync('tests/fixtures/v0.1.0.json','utf8')),c=readSave(raw);assert.equal(c.saveVersion,SAVE_VERSION);for(const k of ['stage','qi','hp','difficulty','stones','inventory','battle','training','rng','logs','lastAt'])assert.deepEqual(c[k],raw[k]);assert.equal(raw.saveVersion,1);assert.equal(raw.journey,undefined);resolve(c);const mark=JSON.stringify(c);advance(c,c.lastAt,true);assert.equal(JSON.stringify(c),mark);assert.equal(c.wins,1);assert.equal(importCopy(c).journey.earned,'6')
 });
 test('fight resume, seeded randomness and advance partitioning reproduce exact battle and loot',()=>{
  const a=make();startBattle(a,'wolf',T);advance(a,T+1400);const b=copy(a);
@@ -47,7 +48,7 @@ test('purchase and sale charge exact integer balances, refusal and resale elimin
  for(const [k,m] of Object.entries(GOODS)){if(m.buy===null)assert.throws(()=>buy(c,k,1,T));else assert(shopPrice(k)>m.price)}for(const v of Object.values(GEAR))assert(shopPrice(v.id)>v.price)
 });
 test('enhancement levels 0–15, success and failure, cost preview and no item destruction',()=>{
- const c=funded(),g=makeGear(c,'kiemTruc',1,'Thử',T);for(let i=0;i<15;i++){const a=upgradeInfo(c,g);assert.equal(a.chance,[1,.85,.65,.45,.25][Math.floor(i/3)]);c.rng=1;assert(enhance(c,g.uid,i,T));assert.equal(g.plus,i+1);assert.throws(()=>enhance(c,g.uid,i,T))}
+ const c=funded();c.stage=5;c.realmLevel=1;const g=makeGear(c,'kiemTruc',1,'Thử',T);for(let i=0;i<15;i++){const a=upgradeInfo(c,g);assert.equal(a.chance,[1,.85,.65,.45,.25][Math.floor(i/3)]);c.rng=1;assert(enhance(c,g.uid,i,T));assert.equal(g.plus,i+1);assert.throws(()=>enhance(c,g.uid,i,T))}
  assert.throws(()=>enhance(c,g.uid,15,T));const h=makeGear(c,'aoVai',0,'Thử',T);h.plus=12;const initial=BigInt(c.stones),a=upgradeInfo(c,h);c.rng=1000;assert.equal(enhance(c,h.uid,12,T),false);assert.equal(h.plus,12);assert.equal(BigInt(c.stones),initial-BigInt(a.stones));assert(findGear(c,h.uid))
 });
 test('equipment and relics have real stat and combat effects; quick equip honors slot/quality filters',()=>{

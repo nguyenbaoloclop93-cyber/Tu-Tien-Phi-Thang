@@ -75,14 +75,14 @@ test('UX002: offline one chunk and many slices have identical Qi and carry acros
  assert.equal(readSave(split).qi,bulk.qi);
 });
 
-test('UX002: V6 save migrates carry precision without changing resources; newer V8 is blocked',()=>{
+test('UX002: V6 save migrates carry precision without changing resources; future schema is blocked',()=>{
  const before=character('migrate-v6');const v6={...structuredClone(before),saveVersion:6,gameVersion:'0.4.1-rc.4',carry:527};
  const out=readSave(v6);
- assert.equal(out.saveVersion,7);assert.equal(out.carry,52700);
+ assert.equal(out.saveVersion,SAVE_VERSION);assert.equal(out.carry,52700);
  assert.equal(out.qi,v6.qi);assert.equal(out.stones,v6.stones);assert.deepEqual(out.inventory,v6.inventory);
  assert.equal(v6.saveVersion,6);assert.equal(v6.carry,527);
  assert.deepEqual(readSave(out),out);
- assert.throws(()=>readSave({...out,saveVersion:8}),NewerSave);
+ assert.throws(()=>readSave({...out,saveVersion:SAVE_VERSION+1}),NewerSave);
 });
 
 test('UX002: enemy pack unlocks from Luyen The to Dai Thua, capped at ten',()=>{
@@ -231,9 +231,9 @@ test('UX002: guide offers seven meaningful steps and quick navigation with close
 
 test('UX002: PWA and build keep lightweight deployment contract',()=>{
  const sw=fs.readFileSync('dist/sw.js','utf8');
- assert.match(sw,/0[.]4[.]2-beta[.]1-xianlu/);
+ assert(sw.includes('tu-tien-shell-'+VERSION));
  for(const asset of ['game/novice-progression.js','ui/guide.js','game/engine.js','game/storage.js'])assert(sw.includes(asset),asset);
- assert.equal(VERSION,'0.4.2-beta.1');assert.equal(SAVE_VERSION,7);
+ assert.equal(VERSION,'0.4.4-alpha.1');assert.equal(SAVE_VERSION,8);
  const css=fs.statSync('dist/style.css').size+fs.statSync('dist/adventure.css').size;
  assert(css<100000,'CSS should remain lightweight');
 });

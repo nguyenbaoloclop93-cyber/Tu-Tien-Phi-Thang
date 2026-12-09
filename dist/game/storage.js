@@ -1,3 +1,7 @@
+import {newExpansion} from './expansion/state.js';
+import {validExpansion} from './expansion/validate.js';
+import {adoptLegacyCompanion} from './expansion/companions.js';
+import {syncCollections} from './expansion/codex.js';
 import {cultivationTarget} from './realm-level.js';
 import {MAX_QI} from './qi-ledger.js';
 import {accountStore,accountPref,accountId} from '../scope.js';
@@ -43,10 +47,13 @@ migrations.set(4,c=>({...c,saveVersion:5,gameVersion:VERSION,realmLevel:migrated
 migrations.set(5,c=>({...c,saveVersion:6}));
 // V7 uses exact basis-point cultivation carry for realm-specific critical bonuses.
 migrations.set(6,c=>({...c,saveVersion:7,carry:c.carry*100}));
+// V8 adds independent loadouts; legacy readers must refuse rather than discard them.
+migrations.set(7,c=>{const next={...c,saveVersion:8,expansion:newExpansion(c)};adoptLegacyCompanion(next);return next});
 export class NewerSave extends Error {}
 export function readSave(raw) {
   if (!obj(raw) || !int(raw.saveVersion, 0))throw Error('Bản lưu thiếu phiên bản dữ liệu.');
   if (raw.saveVersion > SAVE_VERSION)throw new NewerSave('Bản lưu thuộc phiên bản mới hơn. Hãy mở bằng phiên bản game tương thích.');
+  if(raw.saveVersion<7&&!int(raw.carry,0,999))throw Error('Phần lẻ tu vi của bản lưu cũ không hợp lệ.');
   let c = structuredClone(raw);
   while (c.saveVersion < SAVE_VERSION) {
     const convert = migrations.get(c.saveVersion);
@@ -67,7 +74,7 @@ export function readSave(raw) {
   const limits={minGrade:[1,5],stoneReserve:[0,999999999],pillReserve:[0,999999999],qiReserve:[0,Number.MAX_SAFE_INTEGER],maxRetries:[1,100],stopRank:[0,600]};
   const validPlan=c.breakPlan===undefined || (obj(c.breakPlan) && Object.entries(c.breakPlan).every(([k,v])=>
     ['autoMinor','autoPhase','autoMajor','optionalPill'].includes(k) ? typeof v==='boolean' : Object.hasOwn(limits,k) && int(v,...limits[k])));
-  if (!validOfflineRun(c.offlineRun) || !validPlan || !ok || !validAdventure(c) || !validDao(c) || !validTrades(c) || c.hp > stats(c).hp || c.journey.mp>stats(c).mana)throw Error('Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.');
+  if (!validOfflineRun(c.offlineRun) || !validPlan || !ok || !validAdventure(c) || !validDao(c) || !validTrades(c) || !validExpansion(c) || c.hp > stats(c).hp || c.journey.mp>stats(c).mana)throw Error('Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.');
   if (c.battle !== null) {
     const b = c.battle;
     if(b?.model===2){if(!validBattle(b,c)||!validDaoFight(b))throw Error('Trạng thái chiến đấu không hợp lệ.');return c}
@@ -170,7 +177,9 @@ export async function editSlot(id, change) {
       if (!req.result)throw Error('Không tìm thấy ô nhân vật.');
       const row = req.result, {c, recovered} = selectCopy(row), before = structuredClone(c);
       if (recovered || row.current.saveVersion !== SAVE_VERSION)tx.objectStore('preserved').put({id: crypto.randomUUID(), slot: id, at: Date.now(), record: row});
+      syncCollections(c,c.lastAt);
       const value = change(c);
+      syncCollections(c,c.lastAt);
       if (c.id !== id)throw Error('Sai mã ô lưu.');
       c.gameVersion = VERSION;
       syncGrades(c);

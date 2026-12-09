@@ -1,10 +1,11 @@
+import {EXTRA_SLOTS,EXPANSION_GOODS,SETS} from './expansion/catalog.js';
 import {tradeGoods} from './trades/catalog.js';
 import {DAO_GOODS} from './dao-config.js';
 // IDs are part of the save format. Display names can be translated independently.
 export const SLOTS = Object.freeze({
-  weapon: 'Vũ khí', relic: 'Pháp bảo', head: 'Mũ', armor: 'Áo giáp',
+  weapon: 'Vũ khí', relic: 'Pháp ấn', head: 'Mũ', armor: 'Áo giáp',
   boots: 'Giày', neck: 'Dây chuyền', ring: 'Nhẫn', jade: 'Ngọc bội',
-  charm: 'Hộ thân phù'
+  charm: 'Linh phù', ...EXTRA_SLOTS
 });
 
 export const RARITIES = Object.freeze([
@@ -109,6 +110,12 @@ const patterns = [
   ['thanhMocHoLo','Thanh Mộc Hồ Lô',9,'relic',{hp:4},'Hồ lô tỏa sương linh, dần bồi lại sinh mệnh.','mend']
 ];
 
+const extraStats={shoulder:{def:1,hp:6},wrist:{def:1,mana:3},gloves:{atk:1,accuracy:.008},belt:{hp:8},legs:{hp:5,def:1},cloak:{dodge:.006,hp:4},mirror:{def:1,resist:.006},token:{atk:1,mana:3},gourd:{mana:6,regen:1},orb:{mana:5,elemental:.008},tassel:{speed:1,crit:.006}};
+const extraUnlock={shoulder:5,wrist:5,gloves:9,belt:9,legs:13,cloak:13,mirror:17,token:17,gourd:21,orb:25,tassel:25};
+for(const [slot,name] of Object.entries(EXTRA_SLOTS)){
+ designs[slot]={kind:name,icon:'shield',base:extraStats[slot]};
+ for(let i=0;i<5;i++){const set=Object.keys(SETS)[i];patterns.push(['exp_'+slot+'_'+set,SETS[set].name+' '+name,Math.max(extraUnlock[slot],1+i*8),slot,{},'Trang bị thuộc bộ '+SETS[set].name+'. Kết hợp2/4/6/8 món để cộng hưởng.']);}
+}
 const flatPower = new Set(['atk', 'def', 'hp', 'mana', 'regen']);
 function createTemplate([id, name, stage, design, extra, desc, effect = null]) {
   const pattern = designs[design];
@@ -122,7 +129,7 @@ function createTemplate([id, name, stage, design, extra, desc, effect = null]) {
     base[key] = flatPower.has(key) ? Math.round(value * power) : Math.round(value * 10000) / 10000;
   }
   const price = Math.ceil((slot === 'relic' ? 12 : slot === 'weapon' ? 5 : 3) * (1 + stage * .25));
-  return {id, name, slot, kind: pattern.kind, stage, base, effect, price, icon: pattern.icon, desc};
+  return {id, name, slot, kind: pattern.kind, stage, base, effect, price, icon: pattern.icon, desc, ...(id.startsWith('exp_')?{set:id.split('_').at(-1)}:{})};
 }
 export const GEAR = Object.freeze(Object.fromEntries(patterns.map(row => [row[0], createTemplate(row)])));
 
@@ -172,4 +179,4 @@ for (const [i, [name, category, desc, rarity, price, buy]] of materials.entries(
   const id = 'mat' + String(i + 1).padStart(2, '0');
   stacks.push(createGood([id, name, category, desc, rarity, price, buy, category === 'ore' ? 'gem' : 'layers', rarity >= 3 ? 'purple' : 'gold', 0, 0, null, 0]));
 }
-export const GOODS = Object.freeze({...tradeGoods,...Object.fromEntries(stacks.map(item => [item.id, item])),...DAO_GOODS});
+export const GOODS = Object.freeze({...tradeGoods,...Object.fromEntries(stacks.map(item => [item.id, item])),...DAO_GOODS,...EXPANSION_GOODS});

@@ -1,5 +1,39 @@
 // Optional V3 Dao-heart progression. Existing saveVersion 5 slots remain readable.
 // All mutations happen inside the caller's editSlot/settleSlot transaction.
+import {STAGES} from './data.js';
+
+// EXP002-R2: cultivation quality is earned through practice, independently of
+// the innate elemental root. Existing higher foundation is never reduced.
+const PRACTICE_FOUNDATION=Object.freeze([
+ {level:1,realm:0,resolve:0,mind:0},
+ {level:2,realm:1,resolve:8,mind:4},
+ {level:3,realm:3,resolve:20,mind:12},
+ {level:4,realm:5,resolve:40,mind:24},
+ {level:5,realm:8,resolve:60,mind:40}
+]);
+export function foundationTrainingInfo(c){
+ const target=PRACTICE_FOUNDATION.find(x=>x.level>c.dao.foundation);
+ if(!target)return {complete:true,current:c.dao.foundation,target:5,ready:false,sessions:0,seconds:0};
+ const realm=STAGES[c.stage].realm,bonus=heartMeditationBonus(c);
+ const sessions=Math.max(0,Math.ceil((target.resolve-c.dao.resolve)/(2+bonus.resolve)),Math.ceil((target.mind-c.dao.mind)/(2+bonus.mind)));
+ return {complete:false,current:c.dao.foundation,target:target.level,realm:target.realm,realmReady:realm>=target.realm,
+  resolve:target.resolve,mind:target.mind,ready:realm>=target.realm&&sessions===0,
+  sessions:Math.max(1,sessions),seconds:Math.max(1,sessions)*30,
+  source:{tab:'dao',section:'channels',action:'calm',label:'Tĩnh tâm 30 giây — miễn phí'}};
+}
+export function settleFoundationPractice(c){
+ const before=c.dao.foundation;
+ for(const target of PRACTICE_FOUNDATION){
+  if(target.level>c.dao.foundation&&STAGES[c.stage].realm>=target.realm&&c.dao.resolve>=target.resolve&&c.dao.mind>=target.mind)c.dao.foundation=target.level;
+ }
+ return c.dao.foundation-before;
+}
+export function cultivationPracticeGuide(c){
+ const bonus=heartMeditationBonus(c);
+ return {durationMs:30000,free:true,resolveGain:2+bonus.resolve,mindGain:2+bonus.mind,demonReduction:10+bonus.demons,
+  foundation:foundationTrainingInfo(c),perfectPrepared:c.dao.perfectStage===c.stage,
+  description:'Tĩnh tâm miễn phí tăng kiên định, minh tâm và giảm tâm ma. Đạt mốc thực hành sẽ tự củng cố căn cơ; linh căn bẩm sinh được giữ nguyên.'};
+}
 export const HEART_PATHS=Object.freeze({
  resolve:{name:'Kiên Nghị Chi Đạo',desc:'Bền bỉ vượt thất bại, giữ vững căn cơ.'},
  insight:{name:'Minh Ngộ Chi Đạo',desc:'Minh tâm, lĩnh ngộ và hóa giải mê chướng.'},

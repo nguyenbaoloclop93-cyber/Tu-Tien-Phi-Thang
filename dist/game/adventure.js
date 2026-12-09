@@ -1,6 +1,6 @@
 import {RULES} from './data.js';
 import {gainQi,MAX_QI} from './qi-ledger.js';
-export const BALANCE = {timeout:90000, gearLimit:120, delay:2200, bossCooldown:15*60000, maxHunts:10000, lowHP:.25, upgradeRates:[1,.85,.65,.45,.25], qualityScale:[1,1.16,1.37,1.67,2,2.4], pulse:1000};
+export const BALANCE = {timeout:90000, gearLimit:120, delay:2200, bossCooldown:15*60000, maxHunts:10000, lowHP:.25, upgradeRates:[1,.85,.65,.45,.25], qualityScale:[1,1.16,1.37,1.67,2,2.4,2.8,3.2,3.7,4.2], pulse:1000};
 export const STRATEGIES={attack:'Công kích',balanced:'Cân bằng',defense:'Phòng thủ',custom:'Tùy chỉnh'};
 export const EFFECTS={burn:'Thiêu đốt',poison:'Trúng độc',freeze:'Đóng băng',stun:'Choáng',weak:'Suy yếu',break:'Phá giáp',regen:'Hồi phục',shield:'Hộ thuẫn',power:'Cường công',guard:'Hộ thể'};
 export const SKILLS={
@@ -11,7 +11,7 @@ export const SKILLS={
  focus:{name:'Tụ Lực',mp:5,cd:5500,mul:0,fx:'power',self:true},fortify:{name:'Thiết Bích',mp:5,cd:5600,mul:0,fx:'guard',self:true}};
 export const elementalSkill={kim:'sunder',moc:'venom',thuy:'frost',hoa:'ember',tho:'stun'};
 export const skillList=c=>['slash',elementalSkill[c.root],'shield','mend'];
-export const CAT={craftedPill:'Đan chế tạo',treasure:'Kỳ vật',array:'Trận đồ',talisman:'Phù lục',all:'Tất cả',gear:'Trang bị',relic:'Pháp bảo',pill:'Đan dược',herb:'Linh dược',core:'Yêu đan',ore:'Khoáng thạch',material:'Nguyên liệu',quest:'Vật phẩm nhiệm vụ',special:'Vật phẩm đặc biệt'};
+export const CAT={gem:'Linh ngọc',craftedPill:'Đan chế tạo',treasure:'Kỳ vật',array:'Trận đồ',talisman:'Phù lục',all:'Tất cả',gear:'Trang bị',relic:'Pháp bảo',pill:'Đan dược',herb:'Linh dược',core:'Yêu đan',ore:'Khoáng thạch',material:'Nguyên liệu',quest:'Vật phẩm nhiệm vụ',special:'Vật phẩm đặc biệt'};
 export const STAT_NAMES={atk:'Công kích',def:'Phòng ngự',hp:'Sinh mệnh',mana:'Linh lực',speed:'Tốc độ',crit:'Bạo kích',pierce:'Xuyên giáp',rate:'Tu luyện',accuracy:'Chính xác',dodge:'Né tránh',resist:'Kháng sát thương',leech:'Hút máu',regen:'Hồi phục',statusResist:'Kháng hiệu ứng',elemental:'Sát thương nguyên tố',critDamage:'Sát thương bạo kích'};
 export function rng(state){state.rng=(Math.imul(1664525,state.rng)+1013904223)>>>0;return state.rng/4294967296}
 export function log(c,type,text,at=Date.now()){c.logs.unshift({at,type,text});if(c.logs.length>RULES.maxLogs)c.logs.length=RULES.maxLogs}

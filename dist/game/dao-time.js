@@ -2,7 +2,7 @@ import {LIMITS,RESOURCE_ROWS,ELEMENTS} from './dao-config.js';
 import {combined,studyFactors,bookForArt} from './dao-rules.js';
 import {MERIDIANS} from './traits.js';
 import {SCROLLS} from './scrolls.js';
-import {heartMeditationBonus} from './heart-trials.js';
+import {heartMeditationBonus,settleFoundationPractice} from './heart-trials.js';
 import {rng,log} from './adventure.js';
 import {offer,perform,canPay,addXp,grantBook,give} from './dao-play.js';
 const choices=['pages','meridian','foundation','calm','insight'];
@@ -33,7 +33,9 @@ export function tickIdleDao(c,ms,t){
   const task=d.study;d.study=null;
   if(task.type==='calm'){
    const heart=heartMeditationBonus(c);d.demons=Math.max(0,d.demons-10-heart.demons);d.resolve=Math.min(100,d.resolve+2+heart.resolve);d.mind=Math.min(100,d.mind+2+heart.mind);
-   log(c,'cultivation','Tĩnh tâm viên mãn · giảm tâm ma, tăng đạo tâm.',t);return;
+   const foundation=settleFoundationPractice(c);
+   if(d.foundationMode==='perfect')d.perfectStage=c.stage;
+   log(c,'cultivation','Tĩnh tâm viên mãn · giảm tâm ma, tăng đạo tâm.'+(foundation?' Căn cơ tự nhiên tăng '+foundation+' bậc.':''),t);return;
   }
   const bonus=combined(c),mult=(1+(bonus.insight||0))*studyFactors(c).insight*(d.inspiration>0?1.5:1)*(d.preparation.insight?1.3:1);
   delete d.preparation.insight;const amount=Math.max(1,Math.round(16*mult));

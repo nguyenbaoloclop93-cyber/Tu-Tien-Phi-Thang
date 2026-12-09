@@ -1,5 +1,6 @@
 import {GEAR} from '../items.js';
 import {findGear,worn,cleanGear} from '../equipment.js';
+import {assignedCompanion,gearRealm} from '../expansion/gear.js';
 import {catalog,FURNACES,FLAMES,ORES,REFINED,one} from './catalog.js';
 import {spend,give,take,profession,count,awardXP,sample,requireGame as need} from './state.js';
 const gemStats={kim:'atk',moc:'regen',thuy:'mana',hoa:'crit',tho:'def'};
@@ -15,7 +16,7 @@ export function outfit(c,op,id,arg){
   if(arg==='select'){need(bank[id],'Chưa sở hữu.');p[op]=id;return}
   need((bank[id]||0)<(op==='fire'?5:1),'Đã sở hữu tối đa.');spend(c,x.price*(1+(bank[id]||0)));bank[id]=(bank[id]||0)+1;return;
  }
- const g=findGear(c,id);need(g&&!c.battle&&!g.locked,'Kết thúc giao chiến và mở khóa trang bị trước.');
+ const g=findGear(c,id);need(g&&!c.battle&&!g.locked&&!g.rerollCandidate&&!assignedCompanion(c,id),'Kết thúc giao chiến, tháo trang bị đồng hành, mở khóa và giải quyết thuộc tính tẩy luyện trước.');
  if(op==='bond'){
   need(c.stage>=13&&GEAR[g.base].slot==='relic'&&p.relic?.uid!==id,'Cần pháp bảo khác ở cảnh giới Kim Đan.');
   spend(c,p.relic?120:40);p.relic={uid:id,xp:0,level:1,element:c.root};p.spirit=null;count(c,'bond');return;
@@ -29,6 +30,10 @@ export function outfit(c,op,id,arg){
   return;
  }
  profession(c,'smith');need(!worn(c,g)&&!g.protected&&p.relic?.uid!==id,'Hãy chọn trang bị rời, chưa liên kết.');
+ if(op==='inherit'){
+  const donor=findGear(c,arg);need(donor&&donor!==g&&cleanGear(c,donor)&&donor.plus>g.plus&&GEAR[donor.base].slot===GEAR[g.base].slot&&gearRealm(g)>=gearRealm(donor),'Chọn vật hiến cùng loại, cường hóa cao hơn, không được bảo vệ và không vượt đại cảnh giới của trang bị nhận.');
+  spend(c,20);g.plus=donor.plus;donor.plus=0;awardXP(c,'smith',3);return;
+ }
  const a=g.artisan??={gem:null,gemLevel:0,seal:0};
  if(op==='repair'){need(g.condition&&g.condition.left<g.condition.max,'Trang bị chưa cần sửa.');take(c,ORES[0].id,1);spend(c,5);g.condition.left=g.condition.max}
  else if(op==='socket'){const gem=catalog[arg];need(gem?.category==='refined'&&gem.stage<=c.stage,'Chọn tinh thạch thuộc tính phù hợp.');take(c,arg,1);spend(c,4);if(a.gem)give(c,a.gem,1);a.gem=arg;a.gemLevel=1}
@@ -37,7 +42,6 @@ export function outfit(c,op,id,arg){
  else if(op==='seal'){need(a.seal<5,'Ấn đạt cấp tối đa.');take(c,ORES[0].id,2);spend(c,8*(a.seal+1));a.seal++}
  else if(op==='reroll'){take(c,REFINED[0].id,1);spend(c,20);const k=['pierce','crit','accuracy','statusResist','leech'][Math.floor(sample(c.seed+(++p.serial))*5)];g.affix={[k]:.01+.005*g.rarity}}
  else if(op==='raise'){need(g.rarity<5,'Đã đạt phẩm tối đa.');take(c,REFINED[0].id,2+g.rarity);spend(c,30*(1+g.rarity));g.rarity++;c.journey.bestRarity=Math.max(c.journey.bestRarity,g.rarity)}
- else if(op==='inherit'){const donor=findGear(c,arg);need(donor&&donor!==g&&cleanGear(c,donor)&&donor.plus>g.plus&&GEAR[donor.base].slot===GEAR[g.base].slot,'Chọn vật hiến cùng loại, cường hóa cao hơn và không được bảo vệ.');spend(c,20);g.plus=donor.plus;donor.plus=0}
  else throw Error('Thao tác khí đạo không hợp lệ.');
  awardXP(c,'smith',3);
 }

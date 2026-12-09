@@ -5,12 +5,12 @@ import {VERSION,SAVE_VERSION} from '../dist/game/data.js';
 import {playbackRates,playbackOptions,playbackRate} from '../dist/game/turns.js';
 import {stageForLevel} from '../dist/game/realm-level.js';
 import {changesView} from '../dist/ui/adventure-views.js';
-test('UX002: version, cache and PWA manifest coherent with V7 schema',()=>{
- assert.equal(VERSION,'0.4.2-beta.1');assert.equal(SAVE_VERSION,7);
+test('UX002: version, cache and PWA manifest coherent with V8 schema',()=>{
+ assert.equal(VERSION,'0.4.4-alpha.1');assert.equal(SAVE_VERSION,8);
  assert.equal(JSON.parse(fs.readFileSync('package.json')).version,VERSION);
- assert.match(fs.readFileSync('dist/index.html','utf8'),/app-version" content="0[.]4[.]2-beta[.]1/);
- assert.match(fs.readFileSync('dist/sw.js','utf8'),/0[.]4[.]2-beta[.]1-xianlu/);
- assert.match(changesView(),/V0[.]4[.]2/);
+ assert(fs.readFileSync('dist/index.html','utf8').includes('app-version\" content=\"'+VERSION));
+ assert(fs.readFileSync('dist/sw.js','utf8').includes(VERSION+'-vanphap'));
+ assert.match(changesView(),/V0[.]4[.]4/);
  const manifest=JSON.parse(fs.readFileSync('dist/manifest.webmanifest','utf8'));
  assert(manifest.icons.length>=2);assert.equal(manifest.display,'standalone');
 });

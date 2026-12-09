@@ -20,7 +20,7 @@ test('every mandatory transition has repeatable merchant stock and real buy pric
  for(let realm=1;realm<=10;realm++)for(const level of [10,20,30,40,50,60]){
   c.stage=stageForLevel(realm,level);c.realmLevel=level;const a=advanceInfo(c);if(!a.required)continue;
   ++required;for(const clock of [0,600000,86400000]){c.trades.clock=clock;assert.ok(offerList(c,'thanhVan').some(x=>x.id===a.id),realm+'/'+level+' '+a.id);const q=quote(c,'thanhVan',a.id);assert.ok(q.cost>0&&q.stock>0)}
- }assert.ok(required>=15);
+ }assert.equal(required,8);
 });
 test('merchant sale and auction reject favorite before reserving any assets',()=>{
  const c=readSave(raw());c.trades.favorite.hpPill=true;const before=structuredClone(c);

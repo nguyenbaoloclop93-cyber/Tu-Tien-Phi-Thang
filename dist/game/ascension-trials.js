@@ -5,15 +5,15 @@ const ACTIONS={endure:'Chịu đựng',purify:'Tẩy luyện',stabilize:'Ổn đ
 const def=(name,kind,minResolve,minMind,steps)=>({name,kind,minResolve,minMind,steps});
 export const ASCENSION_TRIALS=Object.freeze({
  1:def('Tẩy Kinh Phạt Tủy','survival',8,0,[['Tẩy rửa kinh mạch','purify'],['Chịu đựng đau đớn','endure'],['Ổn định khí huyết','stabilize']]),
- 2:def('Trúc Lập Đạo Cơ','foundation',20,0,[['Chuẩn bị đạo cơ','pill'],['Cố định nền tảng','stabilize'],['Tĩnh tọa củng cố','meditate']]),
- 3:def('Ngưng Tụ Kim Đan','alchemy',20,12,[['Tích tụ chân nguyên','focus'],['Ngưng tụ linh lực','merge'],['Ổn định kim đan','stabilize']]),
- 4:def('Phá Đan Thành Anh','rebirth',20,16,[['Quan sát vết nứt','observe'],['Phá đan tái sinh','endure'],['Ngưng thần định anh','focus']]),
- 5:def('Khảo Nghiệm Thần Thức','mental',20,20,[['Phá huyễn chướng','observe'],['Buông sợ hãi','release'],['Giữ tâm sáng suốt','meditate']]),
- 6:def('Lĩnh Ngộ Hư Không','void',20,24,[['Cảm nhận hư không','observe'],['Lĩnh ngộ vô thường','focus'],['Dung hợp đạo ý','merge']]),
- 7:def('Dung Hợp Nguyên Thần','fusion',25,28,[['Tập trung nguyên thần','focus'],['Hợp nhất chân linh','merge'],['Ổn định tâm cảnh','stabilize']]),
- 8:def('Hoàn Thiện Đạo Tâm','heart',60,30,[['Nhận ra chấp niệm','observe'],['Buông bỏ vọng tưởng','release'],['Kiên định đạo tâm','meditate']]),
- 9:def('Thiên Lôi Khảo Nghiệm','thunder',40,35,[['Dẫn thiên lôi','thunder'],['Hộ thể vượt kiếp','guard'],['Ổn định sau lôi kiếp','stabilize']]),
- 10:def('Đại Thiên Kiếp','final',75,40,[['Dẫn lôi khai kiếp','thunder'],['Chịu đựng đại kiếp','endure'],['Giữ vững đạo tâm','meditate']])
+ 2:def('Trúc Lập Đạo Cơ','foundation',16,0,[['Chuẩn bị đạo cơ','pill'],['Cố định nền tảng','stabilize'],['Tĩnh tọa củng cố','meditate']]),
+ 3:def('Ngưng Tụ Kim Đan','alchemy',22,8,[['Tích tụ chân nguyên','focus'],['Ngưng tụ linh lực','merge'],['Ổn định kim đan','stabilize']]),
+ 4:def('Phá Đan Thành Anh','rebirth',28,12,[['Quan sát vết nứt','observe'],['Phá đan tái sinh','endure'],['Ngưng thần định anh','focus']]),
+ 5:def('Khảo Nghiệm Thần Thức','mental',34,16,[['Phá huyễn chướng','observe'],['Buông sợ hãi','release'],['Giữ tâm sáng suốt','meditate']]),
+ 6:def('Lĩnh Ngộ Hư Không','void',40,20,[['Cảm nhận hư không','observe'],['Lĩnh ngộ vô thường','focus'],['Dung hợp đạo ý','merge']]),
+ 7:def('Dung Hợp Nguyên Thần','fusion',46,24,[['Tập trung nguyên thần','focus'],['Hợp nhất chân linh','merge'],['Ổn định tâm cảnh','stabilize']]),
+ 8:def('Hoàn Thiện Đạo Tâm','heart',52,28,[['Nhận ra chấp niệm','observe'],['Buông bỏ vọng tưởng','release'],['Kiên định đạo tâm','meditate']]),
+ 9:def('Thiên Lôi Khảo Nghiệm','thunder',60,32,[['Dẫn thiên lôi','thunder'],['Hộ thể vượt kiếp','guard'],['Ổn định sau lôi kiếp','stabilize']]),
+ 10:def('Đại Thiên Kiếp','final',70,36,[['Dẫn lôi khai kiếp','thunder'],['Chịu đựng đại kiếp','endure'],['Giữ vững đạo tâm','meditate']])
 });
 export const TRIAL_ACTIONS=ACTIONS;
 const integer=(x,l,h)=>Number.isSafeInteger(x)&&x>=l&&x<=h;
@@ -25,8 +25,9 @@ export function ascentInfo(c){
  const d=c.dao;
  const ready=d.resolve>=cfg.minResolve&&d.mind>=cfg.minMind&&d.demons<=60;
  const phase=state.active?.realm===realm?state.active.step:0;
- const reason=ready?'':`Cần kiên định ${cfg.minResolve}, minh tâm ${cfg.minMind}, tâm ma không quá 60.`;
+ const reason=ready?'':`Cần kiên định ${cfg.minResolve}, minh tâm ${cfg.minMind}, tâm ma không quá 60. Tĩnh tâm miễn phí tại Tu đạo tăng mỗi chỉ số ít nhất 2 và giảm 10 tâm ma sau 30 giây.`;
  return {available:true,realm,name:cfg.name,kind:cfg.kind,ready,reason,done,final,
+  minResolve:cfg.minResolve,minMind:cfg.minMind,maxDemons:60,
   phase,step:cfg.steps[phase]??null,steps:cfg.steps.length};
 }
 function peaceful(c){return !c.battle&&!c.journey.farm.active&&!c.dao.study&&!c.trades?.mine}

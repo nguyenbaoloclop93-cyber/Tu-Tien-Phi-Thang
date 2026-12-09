@@ -4,9 +4,10 @@ import {createCharacter,advance,advanceInfo,breakthrough} from '../dist/game/eng
 import {readSave,NewerSave} from '../dist/game/storage.js';
 import {addQi} from '../dist/game/adventure.js';
 import {MAX_QI,gainQi,loseGateQi,qiProgress} from '../dist/game/qi-ledger.js';
-import {cultivationTarget,potentialLevelsByQi} from '../dist/game/realm-level.js';
+import {cultivationTarget,potentialLevelsByQi,stageForLevel} from '../dist/game/realm-level.js';
 import {autoPermitted} from '../dist/game/breakthrough-rules.js';
 import {content} from '../dist/ui/views.js';
+import {SAVE_VERSION,VERSION} from '../dist/game/data.js';
 function character(seed='exp001'){
  const c=createCharacter({name:'Tích Lũy',root:'moc',avatar:'son',body:'pham',origin:'pham',gender:'Không xác định',talent:'minh',seed,difficulty:'normal'},1733000000000);
  c.stones='1000000000';c.dao.resolve=30;
@@ -30,7 +31,7 @@ test('EXP001: natural gain beyond a full gate is persistent across reload, with 
  assert.equal(readSave(saved).qi,old);
 });
 test('EXP001: a minor step debits exactly the gate requirement and retains all surplus',()=>{
- const c=character();c.stage=1;c.realmLevel=11;
+ const c=character();c.realmLevel=11;c.stage=stageForLevel(1,c.realmLevel);
  const need=advanceInfo(c).need;c.qi=String(need+1234567n);c.carry=750;
  assert.equal(breakthrough(c,c.lastAt),true);
  assert.equal(c.qi,'1234567');assert.equal(c.carry,750);
@@ -58,7 +59,7 @@ test('EXP001: failed gate charges only the current threshold fraction, not the b
  assert(failed,'must exercise actual failure path');
 });
 test('EXP001: automatic reserve stops when remaining bank would fall below owner minimum',()=>{
- const c=character();c.stage=1;c.realmLevel=11;c.threshold=20;
+ const c=character();c.realmLevel=11;c.stage=stageForLevel(1,c.realmLevel);c.threshold=20;
  const n=advanceInfo(c).need;c.qi=String(n+5000n);
  c.breakPlan={qiReserve:5001};assert.equal(autoPermitted(c,advanceInfo(c)),false);
  c.breakPlan.qiReserve=5000;assert.equal(autoPermitted(c,advanceInfo(c)),true);
@@ -66,7 +67,7 @@ test('EXP001: automatic reserve stops when remaining bank would fall below owner
  assert.equal(c.realmLevel,stage+1,'manual breakthrough may ignore automatic reserve');
 });
 test('EXP001: automatic breakthroughs chain across levels with exact charges and stop gate',()=>{
- const c=character('chain');c.stage=1;c.realmLevel=11;c.threshold=20;c.autoBreak=true;
+ const c=character('chain');c.realmLevel=11;c.stage=stageForLevel(1,c.realmLevel);c.threshold=20;c.autoBreak=true;
  const first=cultivationTarget(c);const next={...c,realmLevel:12};const second=cultivationTarget(next);
  c.qi=String(first+second+789n);
  c.breakPlan={stopRank:13};
@@ -101,15 +102,15 @@ test('EXP001: UI explains surplus, reserve, rate and expected level count withou
  assert(!html.includes('Infinity%')&&!html.includes('NaN%'));
 });
 
-test('EXP001: old V5 save upgrades to V7 without losing its exact Qi, and V8 is rejected',()=>{
+test('EXP001: old V5 save preserves exact Qi and rejects a future schema',()=>{
  const c=character('migrate');const original=structuredClone(c);
  const old={...structuredClone(c),saveVersion:5,gameVersion:'0.4.1-rc.3'};
  old.qi='987654321';
  const newer=readSave(old);
- assert.equal(newer.saveVersion,7);
+ assert.equal(newer.saveVersion,SAVE_VERSION);
  assert.equal(newer.qi,old.qi);
- assert.equal(newer.gameVersion,'0.4.2-beta.1');
+ assert.equal(newer.gameVersion,VERSION);
  assert.equal(original.qi,c.qi);
  assert.equal(old.saveVersion,5,'migration must not mutate input');
- assert.throws(()=>readSave({...newer,saveVersion:8}),NewerSave);
+ assert.throws(()=>readSave({...newer,saveVersion:SAVE_VERSION+1}),NewerSave);
 });

@@ -8,6 +8,8 @@ import {manualRank,realmOf} from './dao-state.js';
 import {chargeCost,scrollDifficulty,hasArt,slotFits,maxArts,milestoneValue,studyFactors,clamp} from './dao-rules.js';
 import {rng,log,STRATEGIES} from './adventure.js';
 import {GEAR,SLOTS} from './items.js';
+import {slotOpen} from './expansion/catalog.js';
+import {assignedCompanion} from './expansion/gear.js';
 
 const requireThat=(value,reason)=>{if(!value)throw Error(reason)};
 const own=(obj,key)=>typeof key==='string'&&Object.hasOwn(obj,key);
@@ -67,8 +69,8 @@ export function offer(c,op,id='',arg=''){
  case 'reset':requireThat(Object.keys(d.nodes).length,'Chưa đầu tư điểm.');cost(15);o.outcome='Hoàn lại toàn bộ điểm đã đầu tư vào cây.';break;
  case 'channel':requireThat(channel&&(d.channels[id]||0)<channel.max,'Kinh mạch đã viên mãn.');room(c,Math.max(1,channel.stage));cost(5+4*(d.channels[id]||0),{channelEssence:1,...(d.preparation.channel?{}:{channelPill:1})});o.outcome='Mở tầng '+((d.channels[id]||0)+1)+' '+channel.name+'.';break;
  case 'base':room(c,9);requireThat(d.foundation<5,'Căn cơ đã vô khuyết.');cost(15*d.foundation,{mindStone:1,...(d.preparation.base?{}:{basePill:1})});o.outcome='Căn cơ tăng một bậc.';break;
- case 'mode':requireThat(own(FOUNDATION_MODES,id),'Lựa chọn không hợp lệ.');if(id!=='quick')room(c,9);break;
- case 'calm':requireThat(d.demons>0||d.resolve<100,'Đạo tâm đã viên mãn.');o.outcome='Tĩnh tâm 30 giây, giảm 10 tâm ma và tăng đạo tâm.';requireThat(!d.study,'Đang bế quan.');break;
+ case 'mode':requireThat(own(FOUNDATION_MODES,id),'Lựa chọn không hợp lệ.');if(id!=='quick')room(c,1);break;
+ case 'calm':requireThat(d.demons>0||d.resolve<100||d.mind<100||d.foundation<5||(d.foundationMode==='perfect'&&d.perfectStage!==c.stage),'Đạo tâm đã viên mãn.');o.outcome='Tĩnh tâm miễn phí 30 giây: +2 kiên định, +2 minh tâm, giảm 10 tâm ma; đạt mốc sẽ tự tăng căn cơ. Cũng chuẩn bị được đột phá hoàn mỹ.';requireThat(!d.study,'Đang bế quan.');break;
  case 'study':room(c,9);requireThat(!d.study,'Đã có một phiên lĩnh ngộ.');requireThat(d.library[id]?.learned||own(ELEMENTS,id)||own(PATHS,id)||hasArt(c,id),'Chọn đối tượng đã mở.');cost(4,{insightStone:1});o.outcome='Ngộ đạo trong 60 giây. Tu luyện đang bật sẽ tiếp tục tích lũy tu vi.';break;
  case 'stopStudy':requireThat(d.study,'Chưa có phiên bế quan.');o.outcome='Dừng phiên đang thực hiện. Chi phí đã dùng được giữ nguyên.';break;
  case 'fusion':{
@@ -153,7 +155,7 @@ export function manageBuild(c,op,id,name=''){
    d.slots=copy(b.slots);d.arts=[...b.arts];d.auto.arts=b.autoArts??(d.arts.length>0);d.rules=copy(b.rules);d.focus=b.focus;c.journey.tactic=b.tactic;c.journey.strategy=copy(b.strategy);
    const gear={},missing=[];for(const [slot,uid] of Object.entries(b.gear)){
     const g=c.journey.gear.find(v=>v.uid===uid);
-    if(g&&GEAR[g.base].slot===slot&&GEAR[g.base].stage<=c.stage)gear[slot]=uid;else missing.push(SLOTS[slot]||slot);
+    if(g&&GEAR[g.base].slot===slot&&GEAR[g.base].stage<=c.stage&&slotOpen(c,slot)&&!assignedCompanion(c,uid))gear[slot]=uid;else missing.push(SLOTS[slot]||slot);
    }c.journey.equipped=gear;return missing;
   }else throw Error('Thao tác cấu hình không hợp lệ.');
  }

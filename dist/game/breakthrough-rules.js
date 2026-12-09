@@ -13,8 +13,9 @@ const losses = {easy:0,normal:.05,hard:.10,inverse:.15,destiny:.20};
 export function breakthroughRules(c, premium, minGrade = 1) {
   const realm = STAGES[c.stage].realm;
   const major = c.realmLevel === 60;
-  const required = major ? realm >= 2 && realm < 10 : realm >= 5 && [40,50].includes(c.realmLevel);
-  const optional = (major && realm===1) && c.breakPlan?.optionalPill;
+  const required = major && realm >= 2 && realm < 10;
+  // Phase pills are a choice, never a rare-resource wall between small levels.
+  const optional = ((major && realm===1) || (!major && realm>=5 && [40,50].includes(c.realmLevel))) && c.breakPlan?.optionalPill;
   const id = required || optional ? gates[major || !realm ? realm + 1 : realm] : null;
   const grades = c.trades.qualities[id] || {};
   const loose = (c.inventory[id] || 0) - Object.values(grades).reduce((a,b)=>a+b,0);
@@ -33,7 +34,7 @@ export function breakthroughRules(c, premium, minGrade = 1) {
   const pity = Math.min(20,c.failures*2);
   const components = {base,build,pill,difficulty:difficulty(c).chance,penalty,pity};
   return {id,name:PILLS.find(x=>x.id===id)?.name,grade,loose,usable,required,components,
-    loss:losses[c.difficulty] ?? difficulty(c).loss,
+    loss:(losses[c.difficulty] ?? difficulty(c).loss)*(c.dao.foundationMode==='steady'?.5:1),
     chance:!realm ? 100 : required && !grade ? 0 : c.failures>=10 ? 100 : Math.max(5,Math.min(95,base+build+pill+difficulty(c).chance-penalty+pity))};
 }
 export function spendGatePill(c,rules){

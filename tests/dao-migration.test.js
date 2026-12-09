@@ -1,3 +1,4 @@
+import {SAVE_VERSION} from '../dist/game/data.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -25,6 +26,6 @@ test('an exported slot respects a newer current save and can import a valid curr
   const current = JSON.parse(readFileSync('tests/fixtures/v0.2.0.json'));
 
   assert.throws(() => importCopy({current: {...current, saveVersion: 999}, backup: current}), NewerSave);
-  assert.equal(importCopy({current, backup: null}).saveVersion, 7);
+  assert.equal(importCopy({current, backup: null}).saveVersion, SAVE_VERSION);
   assert.throws(() => importCopy({current: null, backup: null}));
 });

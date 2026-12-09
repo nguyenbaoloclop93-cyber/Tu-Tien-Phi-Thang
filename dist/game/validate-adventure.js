@@ -1,3 +1,7 @@
+import {validCombatExpansion} from './expansion/synergy.js';
+import {validBattleAllies} from './expansion/companions.js';
+import {slotOpen} from './expansion/catalog.js';
+import {validGearExtras} from './expansion/gear.js';
 import {huntModes} from './hunt.js';
 import {packCap,legacyPackCap,roles,priorities} from './encounters.js';
 import {ARTS} from './arts.js';
@@ -16,14 +20,14 @@ const actor=a=>obj(a)&&obj(a.s)&&['hp','mana','atk','def','speed','crit','critDa
 const lines=v=>Array.isArray(v)&&v.length<=90&&v.every(l=>obj(l)&&int(l.ms,0,BALANCE.timeout)&&text(l.text));
 function strategy(s,c){const skills=skillList(c);return obj(s)&&['hp','mp','retreat','guard'].every(k=>int(s[k],0,100))&&int(s.maxPills,0,20)&&Array.isArray(s.priority)&&s.priority.length===skills.length&&new Set(s.priority).size===skills.length&&s.priority.every(k=>skills.includes(k))}
 export function validAdventure(c){
- const j=c.journey;if(!obj(j)||!key(AREAS,j.area)||!Array.isArray(j.gear)||j.gear.length>BALANCE.gearLimit+30||!int(j.serial)||!int(j.mp)||!int(j.mpCarry,0,1249)||!int(j.fights)||!dec(j.earned)||!dec(j.rewardQi)||!int(j.bestRarity,-1,5)||!int(j.bestPlus,0,15)||!text(j.latestRare)||!Array.isArray(j.claimed)||!j.claimed.every(k=>achievements.some(a=>a.id===k))||new Set(j.claimed).size!==j.claimed.length)return false;
+ const j=c.journey;if(!obj(j)||!key(AREAS,j.area)||!Array.isArray(j.gear)||j.gear.length>BALANCE.gearLimit+30||!int(j.serial)||!int(j.mp)||!int(j.mpCarry,0,1249)||!int(j.fights)||!dec(j.earned)||!dec(j.rewardQi)||!int(j.bestRarity,-1,9)||!int(j.bestPlus,0,50)||!text(j.latestRare)||!Array.isArray(j.claimed)||!j.claimed.every(k=>achievements.some(a=>a.id===k))||new Set(j.claimed).size!==j.claimed.length)return false;
  const ids=new Set();for(const g of j.gear){
-  if(!obj(g)||typeof g.uid!=='string'||!/^g[1-9]\d{0,14}$/.test(g.uid)||Number(g.uid.slice(1))>j.serial||ids.has(g.uid)||!key(GEAR,g.base)||!int(g.rarity,0,5)||!int(g.level,1,41)||!int(g.plus,0,15)||!bool(g.locked)||!bool(g.protected)||!int(g.at)||!text(g.source)||!entries(g.affix,(k,v)=>['crit','pierce','accuracy','statusResist','leech'].includes(k)&&num(v,0,.25)))return false;
+  if(!obj(g)||!validGearExtras(g)||typeof g.uid!=='string'||!/^g[1-9]\d{0,14}$/.test(g.uid)||Number(g.uid.slice(1))>j.serial||ids.has(g.uid)||!key(GEAR,g.base)||!int(g.rarity,0,9)||!int(g.level,1,41)||!int(g.plus,0,50)||!bool(g.locked)||!bool(g.protected)||!int(g.at)||!text(g.source)||!entries(g.affix,(k,v)=>['crit','pierce','accuracy','statusResist','leech'].includes(k)&&num(v,0,.25)))return false;
   ids.add(g.uid)
  }
  for(const flags of [j.bagStars,j.bagPins])if(flags!==undefined&&!entries(flags,(id,v)=>(key(GOODS,id)||/^g[1-9]\d{0,14}$/.test(id))&&bool(v)))return false;
  if(j.packSize!==undefined&&!int(j.packSize,1,10)||j.targetPriority!==undefined&&!key(priorities,j.targetPriority))return false;
- if(!entries(j.equipped,(s,id)=>key(SLOTS,s)&&ids.has(id)&&GEAR[j.gear.find(g=>g.uid===id).base].slot===s)||!entries(j.locked,(k,v)=>key(GOODS,k)&&bool(v))||!entries(j.received,(k,v)=>key(GOODS,k)&&obj(v)&&int(v.at)&&text(v.source))||!entries(j.visits,(k,v)=>key(AREAS,k)&&int(v))||!entries(j.hidden,(k,v)=>key(AREAS,k)&&bool(v))||!entries(j.bosses,(k,v)=>key(ENEMIES,k)&&obj(v)&&int(v.wins,1)&&int(v.next))||!entries(j.pillReady,(k,v)=>key(GOODS,k)&&int(v))||!entries(j.buffs,(k,v)=>['power','guard'].includes(k)&&obj(v)&&int(v.until)&&num(v.value,0,1)))return false;
+ if(!entries(j.equipped,(s,id)=>key(SLOTS,s)&&slotOpen(c,s)&&ids.has(id)&&GEAR[j.gear.find(g=>g.uid===id).base].slot===s)||!entries(j.locked,(k,v)=>key(GOODS,k)&&bool(v))||!entries(j.received,(k,v)=>key(GOODS,k)&&obj(v)&&int(v.at)&&text(v.source))||!entries(j.visits,(k,v)=>key(AREAS,k)&&int(v))||!entries(j.hidden,(k,v)=>key(AREAS,k)&&bool(v))||!entries(j.bosses,(k,v)=>key(ENEMIES,k)&&obj(v)&&int(v.wins,1)&&int(v.next))||!entries(j.pillReady,(k,v)=>key(GOODS,k)&&int(v))||!entries(j.buffs,(k,v)=>['power','guard'].includes(k)&&obj(v)&&int(v.until)&&num(v.value,0,1)))return false;
  if(!key(STRATEGIES,j.tactic)||!strategy(j.strategy,c))return false;
  const f=j.farm;if(!obj(f)||!bool(f.active)||!bool(f.needPills)||!bool(f.rest)||!int(f.max,1,BALANCE.maxHunts)||!int(f.losses,1,10)||!int(f.wait,0,100000000)||!int(f.sell,-1,2)||!int(f.salvage,-1,2))return false;
  const p=f.policy;if(p!==undefined&&(!obj(p)||!key(huntModes,p.mode)||!(p.item===''||key(GOODS,p.item))||!int(p.size,1,10)||!int(p.minHp,0,100)||!int(p.minMp,0,100)||!int(p.minWin,0,100)||!int(p.reserve,0,9999)||!int(p.minutes,0,525600)||!int(p.killGoal,0,100000)||!int(p.stoneGoal,0,999999999)||!int(p.itemGoal,0,99999999)))return false;
@@ -37,6 +41,6 @@ function validSquad(b,c){
  return b.squad.every((u,i)=>obj(u)&&u.slot===i&&key(ENEMIES,u.id)&&ENEMIES[u.id].area===ENEMIES[b.id].area&&key(roles,u.role)&&actor(u.actor)&&int(u.ready,0,BALANCE.timeout+20000)&&bool(u.dormant)&&bool(u.boss)&&int(u.phase,1,2)&&(!u.actor.hp||u.dormant||u.ready>b.elapsed))&&b.squad[0].id===b.id&&b.squad.some(u=>!u.dormant&&u.actor.hp>0)&&b.nextE===Math.min(...b.squad.filter(u=>!u.dormant&&u.actor.hp).map(u=>u.ready))&&b.squad[b.focus].actor.hp===b.e?.hp;
 }
 export function validBattle(b,c){
- return !!(obj(b)&&validSquad(b,c)&&b.model===2&&key(ENEMIES,b.id)&&actor(b.p)&&actor(b.e)&&b.p.hp===c.hp&&b.p.mp===c.journey.mp&&b.p.hp>0&&b.e.hp>0&&int(b.elapsed,0,BALANCE.timeout-1)&&['nextP','nextE','nextPulse'].every(k=>int(b[k],b.elapsed+1,BALANCE.timeout+20000))&&int(b.rng,0,4294967295)&&int(b.started)&&int(b.pills,0,1000)&&int(b.phase,1,2)&&int(b.turns,0,300)&&int(b.relicAt,0,110000)&&text(b.last)&&lines(b.lines)&&key(STRATEGIES,b.tactic)&&strategy(b.strategy,c)&&bool(b.farming)&&bool(b.low)&&obj(b.factor)&&num(b.factor.enemy,.5,2)&&num(b.factor.reward,.5,2)&&num(b.factor.loss,.05,.4)&&['minh','kiem','duyen'].includes(b.talent)&&[null,'growth','shield','blade','fortify','stun','ember','frost','mend'].includes(b.relic))
+ return !!(obj(b)&&validCombatExpansion(b,c)&&validBattleAllies(b,c)&&validSquad(b,c)&&b.model===2&&key(ENEMIES,b.id)&&actor(b.p)&&actor(b.e)&&b.p.hp===c.hp&&b.p.mp===c.journey.mp&&b.p.hp>0&&b.e.hp>0&&int(b.elapsed,0,BALANCE.timeout-1)&&['nextP','nextE','nextPulse'].every(k=>int(b[k],b.elapsed+1,BALANCE.timeout+20000))&&int(b.rng,0,4294967295)&&int(b.started)&&int(b.pills,0,1000)&&int(b.phase,1,2)&&int(b.turns,0,300)&&int(b.relicAt,0,110000)&&text(b.last)&&lines(b.lines)&&key(STRATEGIES,b.tactic)&&strategy(b.strategy,c)&&bool(b.farming)&&bool(b.low)&&obj(b.factor)&&num(b.factor.enemy,.5,2)&&num(b.factor.reward,.5,2)&&num(b.factor.loss,.05,.4)&&['minh','kiem','duyen'].includes(b.talent)&&[null,'growth','shield','blade','fortify','stun','ember','frost','mend'].includes(b.relic))
 }
 

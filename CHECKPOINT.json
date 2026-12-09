@@ -1,0 +1,112 @@
+{
+  "schema": "ttpt-checkpoint-v1",
+  "project": "Tu Tien Phi Thang",
+  "spec_id": "TTPT-EXP-002-R2",
+  "version": "0.4.4-alpha.1",
+  "save_version": 8,
+  "approved_scope": "manual_release_only",
+  "source_branch": "development/consolidated-source",
+  "source_sha": "caddce14d41f2504c23c9812c8611a7399cf057c",
+  "source_state": "Base SHA; implementation worktree awaits remote commit and exact-SHA CI",
+  "gate": "G",
+  "gate_status": "IN_PROGRESS",
+  "tests": [
+    {
+      "name": "node-local",
+      "status": "PASS",
+      "passed": 264,
+      "failed": 0,
+      "ci_url": null
+    },
+    {
+      "name": "build-local",
+      "status": "PASS",
+      "passed": 1,
+      "failed": 0,
+      "ci_url": null
+    },
+    {
+      "name": "natural-365d",
+      "status": "PASS",
+      "passed": 20,
+      "failed": 0,
+      "ci_url": null
+    },
+    {
+      "name": "natural-1095d",
+      "status": "PASS",
+      "passed": 2,
+      "failed": 0,
+      "ci_url": null
+    },
+    {
+      "name": "chromium",
+      "status": "NOT_VERIFIED",
+      "passed": 0,
+      "failed": 0,
+      "ci_url": null
+    }
+  ],
+  "deployment": {
+    "target": "beta",
+    "url": "https://tu-tien-phi-thang-beta.vercel.app",
+    "sha": "705001944bda91bcf81da02585a3b5bf220b6f30",
+    "status": "BLOCKED",
+    "reason": "User no-deploy instruction; URL still serves previous Beta, not this candidate"
+  },
+  "gates": [
+    {
+      "gate": "A",
+      "status": "PASS"
+    },
+    {
+      "gate": "B",
+      "status": "PASS"
+    },
+    {
+      "gate": "C",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "gate": "D",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "gate": "E",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "gate": "F",
+      "status": "NOT_VERIFIED"
+    },
+    {
+      "gate": "G",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "gate": "H",
+      "status": "BLOCKED"
+    },
+    {
+      "gate": "I",
+      "status": "BLOCKED"
+    }
+  ],
+  "risks": [
+    "No physical Android/iOS acceptance",
+    "Do not downgrade save8 into save6/7",
+    "No release before exact-SHA CI and change to no-deploy constraint"
+  ],
+  "artifacts": [
+    {
+      "name": "Drive verified private checkpoint folder",
+      "url": "https://drive.google.com/drive/folders/1vErDAu419vT_tYtGgMtwiN5EyxjGDzpY"
+    }
+  ],
+  "next_actions": [
+    "Commit consolidated implementation without deployment",
+    "Run independent exact-SHA CI, fix any failures",
+    "Persist evidence before verified obsolete Drive trash"
+  ],
+  "updated_at": "2026-12-10T00:50:00+07:00"
+}

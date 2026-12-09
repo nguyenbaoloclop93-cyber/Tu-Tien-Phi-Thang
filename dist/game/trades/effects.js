@@ -1,14 +1,15 @@
+import {formationBonus} from '../expansion/artifacts.js';
 import {gainQi,MAX_QI} from '../qi-ledger.js';
 import {cultivationTarget} from '../realm-level.js';
 import {catalog,one,PETS,FORMATIONS,TALISMANS} from './catalog.js';
 import {STAGES,difficulty} from '../data.js';
 import {requireGame as need,take,integer,nextMark,trimMarks} from './state.js';
 export function tradeBonus(c,kind){
- const p=c.trades;if(!p)return 0;let value=0;
+ const p=c.trades;if(!p)return 0;let value=kind==='craft'?formationBonus(c,'craft')*100:0;
  const a=p.array&&one(FORMATIONS,p.array.id);
  if(a?.kind===kind&&p.array.active&&p.array.fuel>0)value+=a.power*(1+(p.array.level-1)*.1);
  const active=p.boosts[kind];if(active&&active.until>p.clock)value+=active.power;
- const pet=p.pet&&one(PETS,p.pet.id);if(pet?.kind===kind)value+=1+Math.min(10,p.pet.level*.5+p.pet.bond*.025);
+ const pet=p.pet&&one(PETS,p.pet.id);if(pet?.kind===kind&&(!c.expansion?.companions?.activeBeast||c.expansion.companions.activeBeast===p.pet.id))value+=1+Math.min(10,p.pet.level*.5+p.pet.bond*.025);
  if(p.relic&&c.journey.equipped.relic===p.relic.uid){if(kind==='atk')value+=p.relic.level*.6+(p.spirit?.level||0);if(kind==='craft')value+=p.relic.level*.3}
  return value;
 }

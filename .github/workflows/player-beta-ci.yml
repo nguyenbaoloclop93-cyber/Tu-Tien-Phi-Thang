@@ -1,9 +1,9 @@
-name: Player Beta CI
+name: Consolidated A-G QA (no deployment)
 on:
   push:
-    branches: [beta/player-release, feature/ascension-gates, qa/qi-*, feature/ttpt-ux-*]
+    branches: [development/consolidated-source]
   pull_request:
-    branches: [beta/player-release, feature/ascension-gates, qa/qi-*, feature/ttpt-ux-*]
+    branches: [development/consolidated-source]
   workflow_dispatch:
 permissions:
   contents: read
@@ -21,10 +21,26 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
+      - name: Package verified source and build
+        run: |
+          mkdir -p release
+          node -e "require('fs').writeFileSync('release/SOURCE_SHA.txt', process.env.GITHUB_SHA + '\n')"
+          git archive --format=zip --output=release/TTPT_V044_SOURCE.zip HEAD
+          cp package.json release/package.json
+          sha256sum release/TTPT_V044_SOURCE.zip > release/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TTPT-V044-source
+          path: release/
+          retention-days: 30
       - name: Guided natural economy (20 scenarios x 365 days)
         run: node qa/g8-natural-economy.mjs
       - name: Full 600-level guided natural path (two builds, 1095 days)
         run: node qa/g8-natural-long.mjs
+      - name: Expansion natural economy (6 scenarios x 365 days)
+        run: node qa/exp002-natural-economy.mjs
+      - name: Expansion synthetic balance (2400 pairs and 30 boss fights)
+        run: node qa/exp002-balance.mjs
       - name: Exclude developer tools
         run: |
           test ! -f dist/game/sandbox.js
@@ -35,7 +51,10 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: gate-v3-natural-economy
-          path: qa/results/natural-*.json
+          path: |
+            qa/results/natural-*.json
+            qa/results/exp002-natural-economy.json
+            qa/results/exp002-balance.json
           if-no-files-found: warn
           retention-days: 20
   browser-qa:
@@ -74,5 +93,7 @@ jobs:
             qa/results/ux002-browser.json
             qa/results/ux002-mobile.png
             qa/results/gateh-browser.json
+            qa/results/exp002-browser.json
+            qa/results/exp002-*.png
           if-no-files-found: warn
           retention-days: 20

@@ -1,4 +1,8 @@
 import {haltHunt,pickHunt} from './hunt.js';
+import {createBattleAllies,nextAllyEvent,tickAllies,absorbAllyDamage,finishAllies} from './expansion/companions.js';
+import {createCombatExpansion,nextExpansionCombatEvent,encounterAfterBattle,SYNERGIES} from './expansion/synergy.js';
+import {explorationBonus} from './expansion/artifacts.js';
+import {countExpansion,discover} from './expansion/state.js';
 import {formation,chooseTarget,packCap} from './encounters.js';
 import {actionDelay} from './turns.js';
 import {cultivationTarget} from './realm-level.js';
@@ -36,20 +40,53 @@ export function startBattle(c,id,t=Date.now(),auto=false,count=c.journey.packSiz
  b.daoCombat={path:c.dao.primary,enabled:c.stage>=5,skills:c.dao.auto.arts?c.dao.arts.map(id=>trainedSkill(c,id)):[],hit:false,hitCount:0,pillPower:combined(c).pillPower||0};
  for(const [k,v] of Object.entries(j.buffs))if(v.until>t)applyFx(b.p,k,'Đan dược',v.value,v.until-t,0);
  formation(c,b,e,count,AREAS[e.area],ENEMIES,x=>{const f=foeStats(c,x.id);return actor(f,f.hp,f.mana,x.element)},rng);
+ const allies=createBattleAllies(c,s);if(allies.length)b.allies=allies;
+ const expansionCombat=createCombatExpansion(c);if(expansionCombat)b.expansionCombat=expansionCombat;
  b.receipt=c.id+'/'+(j.fights+1)+'/'+t;c.battle=b;j.fights++;record(b,'Nhập trận tại '+AREAS[e.area].name+'.');log(c,boss(e)?'boss':'combat','Giao chiến với '+e.name+'.',t)
+ if(b.allies?.length)record(b,b.allies.map(a=>a.name).join(' · ')+' cùng xuất chiến.');
+ if(expansionCombat?.formation)record(b,'Chiến trận đã triển khai: tăng phòng ngự '+Math.round(expansionCombat.formation.power*100)+'%.');
+ for(const id of expansionCombat?.active||[])discover(c,'synergy:'+id);
 }
 function applyFx(target,id,source,value,life,clock){const old=target.fx[id];const stacks=id==='poison'?Math.min(3,(old?.stacks||0)+1):1;target.fx[id]={until:clock+Math.max(100,Math.round(life)),value:Math.max(old?.value||0,value),stacks,source}}
 function strike(b,a,d,skill,cfg,name){const s=a.s,ds=d.s;const chance=clip(s.accuracy-ds.dodge,.4,.985);if(rng(b)>chance){record(b,name+' · né tránh.');return false}
  const path=b.daoCombat?.path,hero=a===b.p;
- const def=ds.def*(hero&&path==='sword'&&b.turns%3===2?.76:1)*(d===b.p&&path==='array'&&b.elapsed>=10000?1.22:1)*(d.fx.guard?1+d.fx.guard.value:1)*(d.fx.break?.72:1);const k=25*(1+.12*cfg.stage);
+ const def=ds.def*(hero&&path==='sword'&&b.turns%3===2?.76:1)*(d===b.p&&path==='array'&&b.elapsed>=10000?1.22:1)*(d===b.p?1+(b.expansionCombat?.formation?.power||0):1)*(d.fx.guard?1+d.fx.guard.value:1)*(d.fx.break?.72:1);const k=25*(1+.12*cfg.stage);
  const atk=s.atk*(a.fx.power?1+a.fx.power.value:1)*(a.fx.weak?.75:1);
  const crit=rng(b)<clip(s.crit,0,.7);const elem=b.daoCombat?.enabled?elementFactor(skill?.element||a.element,d.element)*(1+(skill?s.elemental||0:0)):1+(skill?(s.elemental||0)*(elementBeats[a.element]===d.element?1.5:.6):0);
  let damage=Math.max(1,Math.round(atk*(skill?.mul??1)*cfg.first*(hero&&path==='demon'&&a.hp<a.s.hp*.5?1.3:1)*(hero&&path==='array'&&b.elapsed>=10000?1.18:1)*k/(k+Math.max(0,def*(1-clip(s.pierce,0,.7))))*(crit?s.critDamage:1)*elem*(1-clip(ds.resist,0,.7))*(.95+rng(b)*.1)));
+ if(Number.isFinite(cfg.damageCap))damage=Math.min(damage,Math.max(0,Math.floor(cfg.damageCap)));
  const shield=d.fx.shield;if(shield){const absorb=Math.min(damage,shield.value);if(b.turnRules&&absorb)record(b,'Khiên đỡ '+absorb+'.');damage-=absorb;shield.value-=absorb;if(shield.value<=0)delete d.fx.shield}
+ if(d===b.p&&damage>0&&b.allies?.length)damage=absorbAllyDamage(null,b,damage,record);
  if(b.daoCombat&&d===b.p&&damage>0){b.daoCombat.hit=true;b.daoCombat.hitCount++}
  if(hero&&path==='demon'&&a.hp<a.s.hp*.5)a.hp=Math.max(1,a.hp-1);
  const applied=Math.min(d.hp,damage);if(hero)b.damageDealt=(b.damageDealt||0)+applied;else b.damageTaken=(b.damageTaken||0)+applied;
  d.hp=Math.max(0,d.hp-damage);a.hp=Math.min(s.hp,a.hp+Math.floor(damage*s.leech));record(b,name+' · '+(skill?.name||'Đánh thường')+' '+damage+(crit?' · Bạo kích!':''));return true
+}
+function expansionCombatTick(c,b){
+ const x=b.expansionCombat;if(!x||!b.p.hp)return;
+ const target=b.squad?chooseTarget(b.squad,b.priority,b.p.element)?.actor:b.e;
+ if(!target?.hp)return;
+ let damageBudget=Math.max(1,Math.round(b.p.s.atk*.8));
+ const heal=(fraction,label)=>{const amount=Math.min(b.p.s.hp-b.p.hp,Math.max(1,Math.floor(b.p.s.hp*fraction)));if(amount){b.p.hp+=amount;x.healing+=amount;record(b,label+' · hồi '+amount+' sinh mệnh.');}};
+ const shield=(fraction,label)=>{const amount=Math.max(1,Math.floor(b.p.s.hp*fraction));applyFx(b.p,'shield',label,amount,5500,b.elapsed);x.shielding+=amount;record(b,label+' · tạo hộ thuẫn '+amount+'.');};
+ const hit=(power,element,label)=>{if(!damageBudget||!target.hp)return;const before=target.hp;strike(b,b.p,target,{name:label,mul:power,element},{stage:c.stage,first:1,damageCap:damageBudget},label);const dealt=before-target.hp;x.damage+=dealt;damageBudget-=dealt;};
+ const artifact=x.artifact;
+ if(artifact&&artifact.next<=b.elapsed){
+  artifact.next=b.elapsed+artifact.cooldown;
+  if(artifact.kind==='gourd')heal(.015+artifact.power*.025,'Pháp bảo · Dưỡng Linh');
+  else if(artifact.kind==='mirror'||artifact.kind==='bell')shield(.02+artifact.power*.025,'Pháp bảo · Hộ Mệnh');
+  else if(artifact.kind==='seal'){const amount=Math.min(b.p.s.mana-b.p.mp,2+Math.floor(artifact.level/10));b.p.mp+=amount;record(b,'Pháp bảo · hồi '+amount+' linh lực.');}
+  else hit(artifact.power,artifact.element,'Pháp bảo · '+(artifact.kind==='fan'?'Phong Nhận':'Ngự Kiếm'));
+ }
+ // One shared trigger per combat timestamp. Procs never call this dispatcher,
+ // so damage, shields and healing cannot recursively spawn another proc.
+ if(x.synergies.length&&x.synergyAt<=b.elapsed){
+  const combo=x.synergies[x.synergyCursor%x.synergies.length];x.synergyCursor++;x.synergyAt=b.elapsed+combo.cooldown;
+  if(combo.kind==='heal')heal(combo.power,'Cơ duyên · '+combo.name);
+  else if(combo.kind==='shield')shield(combo.power,'Cơ duyên · '+combo.name);
+  else if(target.hp)hit(combo.power,combo.element,'Cơ duyên · '+combo.name);
+  countExpansion(c,'synergy');
+ }
 }
 function activate(b,src,dst,id,label,stage,first=1,override=null){const skill=override||SKILLS[id];let hit=true;
  if(!skill||skill.mul>0)hit=strike(b,src,dst,skill,{stage,first},label);
@@ -116,6 +153,7 @@ function squadSlice(c,b,t){
  const group=b.squad;
  expire(b.p,b.elapsed);for(const u of group)expire(u.actor,b.elapsed);
  if(b.elapsed===b.nextPulse){pulse(b.p);for(const u of group)if(u.actor.hp&&!u.dormant)pulse(u.actor);b.nextPulse+=BALANCE.pulse}
+ if(b.p.hp){tickAllies(c,b,record);expansionCombatTick(c,b);}
  c.hp=b.p.hp;c.journey.mp=b.p.mp;
  const target=chooseTarget(group,b.priority,b.p.element);
  if(b.p.hp&&target&&b.nextP<=b.elapsed){b.e=target.actor;b.focus=target.slot;decide(b,'p',c,t,target.id);if(!c.battle)return;b.nextP+=actionDelay(b.p.s.speed)}
@@ -134,9 +172,10 @@ function squadSlice(c,b,t){
  if(!b.p.hp||!live.length||b.elapsed>=BALANCE.timeout||b.actionCount>=actionLimit(b)){finish(c,!b.p.hp?'loss':!live.length?'win':'retreat',t);return}
  const next=chooseTarget(group,b.priority,b.p.element);b.focus=next.slot;b.e=next.actor;b.nextE=Math.min(...live.map(u=>u.ready));
 }
-export function nextBattleEvent(b){return Math.min(b.nextP,b.nextE,b.nextPulse,BALANCE.timeout)}
+export function nextBattleEvent(b){return Math.min(b.nextP,b.nextE,b.nextPulse,nextAllyEvent(b),nextExpansionCombatEvent(b),BALANCE.timeout)}
 export function battleSlice(c,ms,t){const b=c.battle;const next=nextBattleEvent(b);const part=Math.min(ms,Math.max(0,next-b.elapsed));b.elapsed+=part;
  if(b.elapsed<next)return part;if(b.squad){squadSlice(c,b,t+part);return part}expire(b.p,b.elapsed);expire(b.e,b.elapsed);if(b.elapsed===b.nextPulse){pulse(b.p);pulse(b.e);b.nextPulse+=BALANCE.pulse}
+ if(b.p.hp&&b.e.hp){tickAllies(c,b,record);expansionCombatTick(c,b);}
  c.hp=b.p.hp;c.journey.mp=b.p.mp;
  if(b.p.hp&&b.e.hp&&b.nextP<=b.elapsed){decide(b,'p',c,t+part);if(!c.battle)return part;b.nextP+=actionDelay(b.p.s.speed)}
  if(b.e.hp&&b.p.hp&&b.nextE<=b.elapsed){decide(b,'e',c,t+part);b.nextE+=actionDelay(b.e.s.speed)}
@@ -148,7 +187,7 @@ function grant(c,b,t){const j=c.journey,e=ENEMIES[b.id],out={stones:0,qi:'0',ite
  if(row.condition&&row.condition!=='win'&&row.condition!==e.rank)continue;
  const defeated=b.squad?.filter(u=>!u.actor.hp).length||1;
  const packBoost=1+Math.min(.42,Math.max(0,defeated-1)*.075);
- if(row.chance<1&&rng(b)>clip(row.chance*Math.sqrt(b.factor.reward)*(b.talent==='duyen'?1.12:1)*packBoost,0,.95))continue;
+ if(row.chance<1&&rng(b)>clip(row.chance*Math.sqrt(b.factor.reward)*(b.talent==='duyen'?1.12:1)*packBoost*(1+explorationBonus(c)),0,.95))continue;
  let n=row.min+Math.floor(rng(b)*(row.max-row.min+1));if(b.squad&&['stones','qi',AREAS[e.area].resource].includes(row.id)){const defeated=b.squad.filter(u=>!u.actor.hp).length;const groupFactor=boss(e)?1+.07*Math.min(5,defeated-1):Math.max(1,defeated)**.65;n=Math.round(n*groupFactor)}
  if(!['stones','qi','gear','relic'].includes(row.id)&&defeated>1)n=Math.max(1,Math.round(n*(1+Math.min(.6,(defeated-1)*.09))));
  if(n<=0)continue;
@@ -168,15 +207,18 @@ function finish(c,result,t){const b=c.battle;if(!b?.model)return;const j=c.journ
  if(first&&e.rank==='boss'){const area=Object.values(AREAS).find(a=>a.realm===AREAS[e.area].realm+1);if(area)log(c,'system','Đã mở đường đến '+area.name+'.',t)}}
  if(!boss(e)&&rng(b)<AREAS[e.area].hiddenChance){j.hidden[e.area]=true;log(c,'boss','Phát hiện dấu vết Boss ẩn tại '+AREAS[e.area].name+'.',t)}
   battleDiscovery(c,b,e,t);
+  const defeated=b.squad?.filter(u=>!u.actor.hp).map(u=>u.id)||[e.id];for(const id of defeated)discover(c,'monster:'+id);countExpansion(c,'battle',defeated.length);
+  const encounter=encounterAfterBattle(c,b);if(encounter)log(c,'item','Cơ duyên hội tụ · '+SYNERGIES[encounter].name+'. Mở Cộng hưởng để nhận quà một lần.',t);
   if(boss(e)||c.wins%7===0){const found=discoverRecipe(c,boss(e)?'Boss':'Săn quái',c.seed+'/'+c.wins);if(found)log(c,'item','Tìm thấy công thức '+found+'.',t)}
  }else if(result==='loss'){lost=BigInt(Math.min(50,Math.ceil(e.stones*b.factor.loss)));if(lost>BigInt(c.stones))lost=BigInt(c.stones);c.stones=String(BigInt(c.stones)-lost)}
+ finishAllies(c,b,result);
  const label={win:'Thắng',loss:'Thua',retreat:'Rút lui khỏi trận gặp'}[result];record(b,label+' '+e.name+'.');log(c,boss(e)?'boss':'combat',label+' '+e.name+(result==='win'?' · +'+out.stones+' linh thạch'+(out.items.length?', '+out.items.join(', '):''):lost?' · −'+lost+' linh thạch':'')+'.',t);
  for(const uid of Object.values(j.equipped)){const gear=j.gear.find(g=>g.uid===uid);if(gear?.condition)gear.condition.left=Math.max(0,gear.condition.left-1)}
  if(b.receipt&&result==='win'){
   const defeated=(b.squad||[{id:e.id,slot:0}]).filter(u=>!u.actor||!u.actor.hp);
   out.shares=defeated.map((u,i)=>({transaction:b.receipt+'/'+u.slot,id:u.id,stones:Math.floor(out.stones/defeated.length)+Number(i<out.stones%defeated.length)}));
  }
- j.lastFight={...(b.turnRules?{receipt:b.receipt,kills:b.squad?b.squad.filter(u=>!u.actor.hp).length:Number(result==='win'),enemies:b.squad?.map(u=>({id:u.id,slot:u.slot,defeated:!u.actor.hp}))||[{id:e.id,slot:0,defeated:result==='win'}],actions:b.actionCount||0,damageDealt:b.damageDealt||0,damageTaken:b.damageTaken||0}:{}),id:e.id,result,elapsed:b.elapsed,lines:b.lines,loot:out,lost:String(lost),at:t};c.battle=null;normalizeVitals(c);
+ j.lastFight={...(b.turnRules?{receipt:b.receipt,kills:b.squad?b.squad.filter(u=>!u.actor.hp).length:Number(result==='win'),enemies:b.squad?.map(u=>({id:u.id,slot:u.slot,defeated:!u.actor.hp}))||[{id:e.id,slot:0,defeated:result==='win'}],actions:b.actionCount||0,damageDealt:b.damageDealt||0,damageTaken:b.damageTaken||0}:{}),...(b.allies?.length?{allyDamage:b.allyDamage||0,allyDamageTaken:b.allyDamageTaken||0,allies:b.allies.map(a=>({id:a.id,kind:a.kind,name:a.name,hp:a.hp,maxHp:a.s.hp,energy:a.energy,actions:a.actions}))}:{}),...(b.expansionCombat?{cooperation:{damage:b.expansionCombat.damage,healing:b.expansionCombat.healing,shielding:b.expansionCombat.shielding,procs:b.expansionCombat.synergyCursor}}:{}),id:e.id,result,elapsed:b.elapsed,lines:b.lines,loot:out,lost:String(lost),at:t};c.battle=null;normalizeVitals(c);
  if(b.farming){const s=f.session;
  // Default hunts and configured policies share the same combat summary.
  s.kills=(s.kills||0)+(j.lastFight.kills||0);s.bosses=(s.bosses||0)+Number(boss(e)&&result==='win');s.actions=(s.actions||0)+(b.actionCount||0);s.damage=(s.damage||0)+(b.damageDealt||0);s.bestStreak=Math.max(s.bestStreak||0,s.winStreak=result==='win'?(s.winStreak||0)+1:0);s.collected=(s.collected||0)+(out.quantities?.[f.policy?.item]||0);

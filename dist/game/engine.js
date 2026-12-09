@@ -1,5 +1,8 @@
+import {advanceCompanions} from './expansion/companions.js';
+import {newExpansion,countExpansion} from './expansion/state.js';
 import {breakthroughRules,spendGatePill,autoPermitted} from './breakthrough-rules.js';
 import {ascentInfo} from './ascension-trials.js';
+import {cultivationPracticeGuide} from './heart-trials.js';
 import {cultivationTarget} from './realm-level.js';
 import {gainQi,spendQi,loseGateQi,MAX_QI} from './qi-ledger.js';
 import {isNoviceGate,noviceRequirements,noviceCanPay,spendNoviceMaterials} from './novice-progression.js';
@@ -69,6 +72,7 @@ export function createCharacter(o, now = Date.now()) {
   c.journey=newJourney(c);
   c.dao=newDao(c);
   c.trades=newTrades();
+  c.expansion=newExpansion(c);
   const roll = random(c);
   c.quality = roll < .2?'thuong': roll < .75?'trung': 'ha';
   c.hp = stats(c).hp;
@@ -84,13 +88,13 @@ export function advanceInfo(c, minGrade = 1) {
   const cost=minor ? Math.max(1,Math.ceil(s.cost*(.12+.015*((c.realmLevel-1)%10)))) : s.cost+(premium||d?.primary==='chaos'?chargeCost(c,premium+(d.primary==='chaos'?5:0)):0);
   const rules = breakthroughRules(c,premium,minGrade);
   const novice=isNoviceGate(c), materials=novice?noviceRequirements(c):[];
-  const localLevel = c.stage ? 1+(c.realmLevel-1)%10 : 0;
-  const foundationReady = localLevel < 4 || d.foundation >= 2 || d.resolve >= 10;
-  const preparationReady = localLevel < 7 || d.foundation >= 3 || d.resolve >= 20 || d.mind >= 20;
-  const coreReady = foundationReady && preparationReady;
+  // Foundation and Dao-heart enhance small breakthroughs; they no longer
+  // create an unexplained hard wall at levels 4 or 7 of every ten-level phase.
+  // Major trials remain explicit, with a deterministic free preparation path.
+  const foundationReady = true, preparationReady = true;
   const ascent=ascentInfo(c);
   const trialReady=!ascent.available || ascent.done;
-  return {
+  const info = {
     ...rules,
     chance: novice||minor ? 100 : rules.chance,
     novice, materials,
@@ -99,14 +103,43 @@ export function advanceInfo(c, minGrade = 1) {
     need: cultivationTarget(c),
     final: !next,
     prepared:minor||mode!=='perfect'||d.perfectStage===c.stage,
-    ready: !!next && (novice ? noviceCanPay(c) : trialReady && coreReady && (minor||mode!=='perfect'||d.perfectStage===c.stage) && (!rules.required || rules.grade>0) && BigInt(c.qi) >= cultivationTarget(c) && BigInt(c.stones) >= BigInt(cost))
+    ready: !!next && (novice ? noviceCanPay(c) : trialReady && (minor||mode!=='perfect'||d.perfectStage===c.stage) && (!rules.required || rules.grade>0) && BigInt(c.qi) >= cultivationTarget(c) && BigInt(c.stones) >= BigInt(cost))
+  };
+  const checklist=[];
+  const add=(id,label,met,current,target,source)=>checklist.push({id,label,kind:'hard',met,current,target,source});
+  if(next){
+    if(novice){
+      for(const material of materials)add(material.id,'Nguyên liệu khởi đầu',(c.inventory[material.id]||0)>=material.count,c.inventory[material.id]||0,material.count,{tab:'adventure',item:material.id,label:'Xem nguồn nguyên liệu'});
+    }else{
+      add('qi','Tu vi',BigInt(c.qi)>=info.need,c.qi,String(info.need),{tab:'cultivate',action:'training',label:'Bật tu luyện — tích lũy cả khi vượt nhu cầu'});
+      add('stones','Linh thạch',BigInt(c.stones)>=BigInt(cost),c.stones,String(cost),{tab:'adventure',label:'Lịch luyện hoặc bán vật liệu dư'});
+      if(!info.prepared)add('perfect','Chuẩn bị hoàn mỹ',false,0,1,{tab:'dao',section:'channels',action:'calm',label:'Tĩnh tâm miễn phí 30 giây hoặc hoàn thành ngộ đạo'});
+      if(rules.required)add('pill',rules.name||'Đan vượt cảnh',rules.grade>0,rules.usable,1,{tab:'trades',section:'market',item:rules.id,label:'Mua tại hội quán phù hợp cảnh giới hoặc luyện đan'});
+      if(ascent.available){
+        add('trial',ascent.name,ascent.done,Number(ascent.done),1,{tab:'dao',section:'heart',action:'ascent',label:'Thực hiện đại khảo nghiệm'});
+        if(!ascent.done){
+          add('resolve','Kiên định',d.resolve>=ascent.minResolve,d.resolve,ascent.minResolve,{tab:'dao',section:'channels',action:'calm',label:'Tĩnh tâm miễn phí 30 giây'});
+          add('mind','Minh tâm',d.mind>=ascent.minMind,d.mind,ascent.minMind,{tab:'dao',section:'channels',action:'calm',label:'Tĩnh tâm miễn phí 30 giây'});
+          add('demons','Tâm ma tối đa',d.demons<=ascent.maxDemons,d.demons,ascent.maxDemons,{tab:'dao',section:'channels',action:'calm',label:'Tĩnh tâm để giảm ít nhất 10 tâm ma'});
+        }
+      }
+    }
   }
+  const practice=cultivationPracticeGuide(c);
+  const sessions=ascent.available&&!ascent.done?Math.max(0,Math.ceil((ascent.minResolve-d.resolve)/practice.resolveGain),Math.ceil((ascent.minMind-d.mind)/practice.mindGain),Math.ceil((d.demons-ascent.maxDemons)/practice.demonReduction)):0;
+  info.guidance={checklist,practice,preparationSessions:sessions,preparationSeconds:sessions*30,
+    recommendations:[{id:'foundation',label:'Căn cơ nâng chỉ số và cơ hội đột phá',kind:'soft',current:d.foundation,target:practice.foundation.target},
+      {id:'heart',label:'Đạo tâm và minh tâm giúp chuẩn bị đại khảo nghiệm',kind:'soft',current:d.resolve}],
+    mode:{id:mode,loss:info.loss,description:mode==='steady'?'Củng cố: tăng cơ hội, giảm một nửa tu vi mất khi thất bại.':mode==='perfect'?'Hoàn mỹ: cần một phiên tĩnh tâm hoặc ngộ đạo; thành công tăng căn cơ.':'Nhanh: dùng điều kiện cơ bản, giữ đầy đủ tu vi dư sau thành công.'},
+    pity:{failures:c.failures,guaranteedAfter:10,remaining:Math.max(0,10-c.failures)}};
+  info.blockers=checklist.filter(x=>!x.met);
+  return info;
 }
 export function breakthrough(c, now = Date.now(), minGrade = 1) {
   const a = advanceInfo(c,minGrade);
   if (c.trades?.mine||currentJob(c)?.mode==='active'||c.battle||c.journey.farm.active||c.dao.study)throw Error('Hãy kết thúc chiến đấu, săn quái hoặc bế quan trước khi đột phá.');
-  if (!a.novice && !a.prepared)throw Error('Hoàn tất một phiên ngộ đạo ở cảnh giới này để chuẩn bị đột phá hoàn mỹ.');
-  if (!a.ready)throw Error('Chưa đủ điều kiện đột phá.');
+  if (!a.novice && !a.prepared)throw Error('Tĩnh tâm miễn phí 30 giây hoặc hoàn tất một phiên ngộ đạo để chuẩn bị đột phá hoàn mỹ.');
+  if (!a.ready)throw Error(a.final?'Đã đạt giới hạn Phàm Giới.':'Chưa đủ điều kiện: '+a.blockers.map(x=>x.label+' ('+x.current+'/'+x.target+') — '+x.source.label).join('; '));
   if (a.novice) {
     spendNoviceMaterials(c);
     const before=stats(c);
@@ -206,6 +239,7 @@ function automaticGateCanBecomeReady(c) {
 }
 function cultivate(c, ms, offline, now, allowBreak = true) {
   if (!c.training || !ms)return 0n;
+  if(c.expansion){const before=Math.floor(c.expansion.cultivationMs/60000);c.expansion.cultivationMs=Math.min(Number.MAX_SAFE_INTEGER,c.expansion.cultivationMs+ms);countExpansion(c,'cultivate',Math.floor(c.expansion.cultivationMs/60000)-before);}
   if (!allowBreak || !automaticGateCanBecomeReady(c) || c.autoRetryAt >= now)return bulkCultivation(c,ms,offline,now);
   let gain = 0n, baseRate = 0n;
   // Work on deterministic wall-clock boundaries. If the Qi threshold is crossed
@@ -324,6 +358,7 @@ export function advance(c, now = Date.now(), offline = false, reportSlice = fals
     c.healCarry=hpTime%healEvery;j.mpCarry=mpTime%manaInterval;
   }
   while(rest>0){
+    const wasCombat=!!c.battle;
     const t=now-rest,f=j.farm;let window=Math.min(rest,boundary(c,offline));let part;
     if(f.active&&f.policy?.minutes){const left=f.policy.minutes*60000-f.session.elapsed;if(left<=0){stopFarm(c,'Đủ thời lượng săn',t);if(c.battle?.farming)retreat(c,t);continue}window=Math.min(window,left)}
     if(c.battle?.model===2){
@@ -362,6 +397,7 @@ export function advance(c, now = Date.now(), offline = false, reportSlice = fals
       tickIdleDao(c,part,t+part);
     }
     tickTrades(c,part,offline);
+    advanceCompanions(c,part,wasCombat);
     rest-=part;
   }
   c.worldMs += ms;

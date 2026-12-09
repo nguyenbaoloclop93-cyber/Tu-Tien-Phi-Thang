@@ -1,3 +1,9 @@
+import {vanPhapControls} from './ui/expansion-actions.js';
+import {collectionControls} from './ui/collection-actions.js';
+import {companionControls} from './ui/companion-actions.js';
+import {decorateItems} from './ui/item-label.js';
+import {perform} from './game/dao-play.js';
+import {advanceInfo} from './game/engine.js';
 import {startAscent,ascentChoice} from './game/ascension-trials.js';
 import {settleSlot} from './game/settle.js';
 import {playbackRate} from './game/turns.js';
@@ -54,6 +60,9 @@ function paintBattleLine() {
 const tradeUI=tradeControls({ctx,get:()=>character,show,close,mutate,refresh,notify,enqueue});
 const daoUI=daoControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
 const expansion=adventureControls({ctx,get:()=>character,show,close,mutate,render,refresh,go,notify,download,enqueue});
+const vanPhapUI=vanPhapControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
+const collectionUI=collectionControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
+const companionUI=companionControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
 function route() {
   const id = location.hash.slice(1);
   return Object.hasOwn(navs, id)?id: 'overview'
@@ -87,6 +96,7 @@ function enqueue(fn) {
 function render() {
   stylePrefs();
   app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + (issue?'<div role="alert" class="storageissue">' + esc(issue) + '</div>': '') + '<main id="main" tabindex="-1">' + content(page, character, ctx) + '</main></div>' + mobileNav(page);
+  decorateItems(app);
   document.title = navs[page][0] + ' · Tu Tiên Phi Thăng'
 }
 function patch(el, newEl) {
@@ -126,7 +136,7 @@ function refresh() {
   next.id = 'main';
   next.tabIndex = -1;
   next.innerHTML = content(page, character, ctx);
-  patch(document.querySelector('main'), next)
+  patch(document.querySelector('main'), next);decorateItems(app)
 }
 function go(id) {
   if (!Object.hasOwn(navs, id))return;
@@ -146,6 +156,7 @@ window.addEventListener('hashchange', () => {
 function show(html, name) {
   screen = name;
   modal.innerHTML = html;
+  decorateItems(modal);
   if (!modal.open)modal.showModal();
   modal.scrollTop = 0
 }
@@ -271,6 +282,17 @@ async function doAct(command) {
     const link=document.createElement('a');
     link.href='/signout-with-chatgpt?return_to=%2F';link.target='_top';
     document.body.append(link);link.click();link.remove();return;
+  }
+  if(await vanPhapUI.handle(command))return;
+  if(await collectionUI.handle(a,id))return;
+  if(await companionUI.handle(a,id))return;
+  if(a==='preparationCalm'){await mutate((c,t)=>perform(c,'calm','','',t));refresh();notify('Đang tĩnh tâm miễn phí30 giây.');return}
+  if(a==='preparationMode'){ctx.dao.tab='roots';go('dao');return}
+  if(a==='preparationSource'){
+    const source=advanceInfo(character).guidance.checklist.find(x=>x.id===id)?.source;
+    if(source?.item){await collectionUI.handle('collectionItem',source.item);return}
+    if(source?.action==='calm'){ctx.dao.tab='roots';go('dao');return}
+    go(source?.action==='ascent'?'cultivate':source?.tab==='adventure'?'combat':source?.tab==='trades'?'market':source?.tab||'cultivate');return;
   }
   if(await daoUI.handle(command))return;
   if(await expansion.handle(a,id))return;
@@ -406,9 +428,11 @@ document.addEventListener('click', e => {
   if (b.tagName === 'BUTTON')e.preventDefault();
   enqueue(() => doAct(b.dataset.act))
 });
+document.addEventListener('keydown', e=>{const el=e.target.closest('.rank-label[role=button]');if(el&&['Enter',' '].includes(e.key)){e.preventDefault();el.click()}});
 document.addEventListener('submit', e => {
   e.preventDefault();
   const form = e.target;
+  for(const controller of [vanPhapUI,companionUI])if(controller.formIds.includes(form.id)){const run=controller.submit(form);const button=form.querySelector('button[type=submit],button:not([type])');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
   if(daoUI.submit(form))return;
   if(expansion.formIds.includes(form.id)){const run=expansion.submit(form);const button=form.querySelector('[type=submit]');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
   if (form.id === 'createform') {
@@ -459,12 +483,12 @@ document.addEventListener('submit', e => {
   }
 });
 document.addEventListener('input', e => {
-  daoUI.input(e.target);expansion.input(e.target);
+  daoUI.input(e.target);collectionUI.input(e.target);companionUI.input(e.target);expansion.input(e.target);
   if (e.target.name === 'name')e.target.setCustomValidity('')
 });
 document.addEventListener('change', e => {
   const input = e.target;
-  if (input === fileInput||tradeUI.change(input)||daoUI.change(input)||expansion.change(input))return;
+  if (input === fileInput||tradeUI.change(input)||daoUI.change(input)||collectionUI.change(input)||companionUI.change(input)||expansion.change(input))return;
   const form = input.form;
   if (form?.id === 'createform') {
     collect(form, draft);

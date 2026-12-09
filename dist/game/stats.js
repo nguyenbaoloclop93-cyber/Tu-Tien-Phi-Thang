@@ -1,3 +1,7 @@
+import {codexBonuses} from './expansion/codex.js';
+import {resonance} from './expansion/gear.js';
+import {artifactBonuses,formationBonus} from './expansion/artifacts.js';
+import {synergyBonuses} from './expansion/synergy.js';
 import {statPosition,referenceRate} from './realm-level.js';
 import {effects} from './trades/effects.js';
 import {combined} from './dao-rules.js';
@@ -34,6 +38,9 @@ export function stats(c){
   else if(k in v)v[k]+=n;
  }
  effects(c,v);
+ const sources=[codexBonuses(c),resonance(c).bonuses,artifactBonuses(c),synergyBonuses(c),{rate:formationBonus(c,'cultivation')}];
+ const expansionBonus={};for(const source of sources)for(const [key,value] of Object.entries(source))expansionBonus[key]=(expansionBonus[key]||0)+value;
+ for(const [key,value] of Object.entries(expansionBonus))if(key in v)v[key]*=1+Math.min(.45,Math.max(0,value));
  if(c.stage>0){const reference=referenceRate(Math.max(c.legacyStatFloor || 0,statPosition(c.stage,c.realmLevel)));v.rate=clip(v.rate,reference*.4,reference*2.25)}
  for(const k of ['hp','mana','atk','def','speed'])v[k]=Math.max(1,Math.round(v[k]));
  for(const [k,lo,hi] of [['accuracy',.55,1.3],['dodge',0,.5],['crit',0,.65],['critDamage',1.1,2.8],['pierce',0,.7],['resist',0,.65],['leech',0,.25],['statusResist',0,.75],['elemental',0,.6]])v[k]=clip(v[k],lo,hi);

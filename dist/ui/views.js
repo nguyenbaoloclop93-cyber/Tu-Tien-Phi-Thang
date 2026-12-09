@@ -1,3 +1,6 @@
+import {forgeView,artifactsView,formationsView,resonanceView,cultivationGuideView} from './expansion-views.js';
+import {collectionView,questsView} from './collection-views.js';
+import {companionView} from './companion-views.js';
 import {ranked,itemText} from './item-label.js';
 import {autoDefaults} from '../game/breakthrough-rules.js';
 import {qiProgress} from '../game/qi-ledger.js';
@@ -21,11 +24,12 @@ export const navs = {
   combat: ['Chiến đấu', 'swords'],
   bag: ['Túi đồ', 'bag'], professions:['Bách Nghệ','layers'],market:['Thương hội','gem'],
   world:['Bản đồ','compass'], equipment:['Trang bị','shield'],shop:['Thương nhân','gem'],achievements:['Thành tựu','star'],
+  artifacts:['Pháp bảo','sparkle'],formations:['Trận pháp','compass'],companions:['Đồng hành','heart'],codex:['Đồ giám','scroll'],quests:['Nhiệm vụ','star'],resonance:['Cơ duyên','lotus'],
   realms: ['Cảnh giới', 'mountain'],
   log: ['Nhật ký', 'scroll'],
   settings: ['Cài đặt', 'settings']
 };
-const desc = {
+const desc = {artifacts:'Kết duyên, ôn dưỡng và điều khiển pháp bảo riêng.',formations:'Một chiến trận và một trận hỗ trợ theo hoạt động.',companions:'Linh thú và khôi lỗi cùng tu luyện, cùng chiến đấu.',codex:'Nguồn nhận và dấu ấn của vạn vật Phàm Giới.',quests:'Nhiệm vụ ngày, tuần, hành trình và thành tựu.',resonance:'Kết hợp ngũ hành, đồng hành và Vạn Pháp.',
   overview: 'Toàn cảnh hành trình tu tiên của đạo hữu.',
   character: 'Thân thế, căn cơ và sức mạnh của đạo hữu.',
   dao:'Công pháp và truyền thừa của mười trường phái Phàm Giới.',
@@ -33,7 +37,7 @@ const desc = {
   combat: 'Chọn đối thủ để bắt đầu một trận chiến tự động.',
   professions:'Thu thập, rèn nghề và quản lý sản xuất.',market:'Mua bán, giao đơn và đấu giá với thương nhân Phàm Giới.',
   bag: 'Linh thạch và những vật phẩm đã thu thập.',
-  world:'Chọn điểm đến và khám phá các khu vực của Phàm Giới.',equipment:'Quản lý chín ô trang bị và pháp bảo của đạo hữu.',shop:'Mua đan dược, trang bị và nguyên liệu bằng linh thạch.',achievements:'Ghi lại chiến công và nhận thưởng một lần cho mỗi dấu mốc.',
+  world:'Chọn điểm đến và khám phá các khu vực của Phàm Giới.',equipment:'Hai mươi loại trang bị, luyện khí và cộng hưởng.',shop:'Mua đan dược, trang bị và nguyên liệu bằng linh thạch.',achievements:'Ghi lại chiến công và nhận thưởng một lần cho mỗi dấu mốc.',
   realms: 'Mười một đại cảnh giới trên con đường tu tiên.',
   log: 'Theo dõi từng dấu mốc trên hành trình tu đạo.',
   settings: 'Điều chỉnh trải nghiệm và quản lý bản lưu.'
@@ -46,7 +50,7 @@ export const meter = (value, max, color = 'jade') => '<div class="meter ' + colo
 const pageHead = (page, c) => '<header class="pagehead"><div><h1>' + navs[page][0] + '</h1><p>' + desc[page] + '</p></div>' + (page === 'overview'?'<span class="worldpill">' + ico('compass', 15) + 'Phàm Giới</span>': '') + '</header>';
 export function sidebar(page, c) {
   const group = (title, ids) => '<div class="navgroup"><div class="grouplabel">' + title + '</div>' + ids.map(id => '<button class="navitem ' + (page === id?'active': '') + '" data-nav="' + id + '" ' + (page === id?'aria-current="page"': '') + '>' + ico(navs[id][1], 19) + navs[id][0] + '</button>').join('') + '</div>';
-  return '<aside class="sidebar"><button class="brand" data-nav="overview" aria-label="Tu Tiên Phi Thăng, tổng quan">' + brand() + '<span>Tu Tiên Phi Thăng<small>NGHỊCH THIÊN TU ĐẠO</small></span></button><nav>' + group('ĐẠO QUÁN', ['overview', 'character', 'cultivate', 'dao', 'combat','world']) + group('HÀNH TRANG', ['professions','market','bag','equipment','shop','realms','achievements']) + group('HỆ THỐNG', ['log','settings']) + '</nav><div class="sidefoot"><div class="version"><i></i>V' + VERSION + '<span>Tiên Lộ Tân Sinh</span></div><button class="profile" data-act="slots"><span class="avatar mini ' + (c?AVATARS[c.avatar].color: 'jade') + '">' + ico(c?AVATARS[c.avatar].icon: 'user', 21) + '</span><span><strong>' + esc(c?.name || 'Khách vãng lai') + '</strong><small>' + (c?STAGES[c.stage].name: 'Chưa có nhân vật') + '</small></span>' + ico('down', 14) + '</button></div></aside>'
+  return '<aside class="sidebar"><button class="brand" data-nav="overview" aria-label="Tu Tiên Phi Thăng, tổng quan">' + brand() + '<span>Tu Tiên Phi Thăng<small>NGHỊCH THIÊN TU ĐẠO</small></span></button><nav>' + group('ĐẠO QUÁN', ['overview', 'character', 'cultivate', 'dao', 'combat','world']) + group('HÀNH TRANG', ['professions','market','bag','equipment','shop','realms','achievements']) + group('VẠN PHÁP', ['artifacts','companions','formations','resonance','codex','quests']) + group('HỆ THỐNG', ['log','settings']) + '</nav><div class="sidefoot"><div class="version"><i></i>V' + VERSION + '<span>Vạn Pháp Đồng Tu</span></div><button class="profile" data-act="slots"><span class="avatar mini ' + (c?AVATARS[c.avatar].color: 'jade') + '">' + ico(c?AVATARS[c.avatar].icon: 'user', 21) + '</span><span><strong>' + esc(c?.name || 'Khách vãng lai') + '</strong><small>' + (c?STAGES[c.stage].name: 'Chưa có nhân vật') + '</small></span>' + ico('down', 14) + '</button></div></aside>'
 }
 export function topbar(page, c, light) {
   return '<div class="topbar"><div class="crumb"><span class="mobilebrand">' + brand() + '</span>' + ico('pagoda', 18) + '<span>Đạo quán</span><span class="slash">/</span><b>' + navs[page][0] + '</b></div><div class="toolrow"><span class="localstatus"><i></i>Chơi đơn</span>' + ('<span class="hunt-running"'+(c?.journey.farm.active?'':' hidden')+'>'+ico('compass',13)+' Đang săn liên tục</span>') + '<span class="tooldivider"></span><button class="roundbtn" data-act="guideOpen" aria-label="Cẩm nang tu tiên" title="Hướng dẫn chơi">' + ico('scroll', 18) + '</button><button class="roundbtn" data-act="theme" aria-label="Đổi giao diện ' + (light?'tối': 'sáng') + '" title="Đổi giao diện">' + ico(light?'moon': 'sun', 18) + '</button><button class="roundbtn" data-nav="settings" aria-label="Cài đặt" title="Cài đặt">' + ico('settings', 18) + '</button></div></div>'
@@ -139,11 +143,10 @@ function cultivation(c) {
     ['Tu vi còn sau thành công', a.final?'—':a.novice?qiN(c.qi):qiN(BigInt(c.qi)>=a.need?BigInt(c.qi)-a.need:0n)],
     ['Tu vi đang dư so với ngưỡng', a.final?'Tiếp tục tích lũy tại cấp 600':qiN(BigInt(c.qi)>a.need?BigInt(c.qi)-a.need:0n)],
     ['Số cấp đủ tu vi', a.final?'Đã viên mãn cấp 600':potentialLevelsByQi(c)+' cấp (chưa tính đan, linh thạch, căn cơ và xác suất)'],
-    ...(!a.novice && !a.final && c.stage && c.realmLevel%10!==0 ? [['Căn cơ (cấp 4–6)', a.foundationReady?'Đã đạt':'Chưa đạt: căn cơ từ 2 hoặc kiên định từ 10; Tĩnh tâm tại Tu đạo để rèn ý chí'], ['Chuẩn bị (cấp 7–9)', a.preparationReady?'Đã đạt':'Chưa đạt: căn cơ từ 3, kiên định từ 20 hoặc minh tâm từ 20']] : []),
     ...(!a.novice && !a.final && !a.minor && c.failures>0 ? [['Bảo hiểm thất bại', String(Math.min(c.failures,10)) + '/10 lần; lần sau được bảo đảm nếu đủ điều kiện']]:[]),
-    ...(!a.novice && c.dao.foundationMode==='perfect'?[['Chuẩn bị',a.prepared?'Đã ngộ đạo ở cảnh giới này':'Cần hoàn tất một phiên ngộ đạo']]:[]),
+    ...(!a.novice && c.dao.foundationMode==='perfect'?[['Chuẩn bị',a.prepared?'Đã chuẩn bị ở cảnh giới này':'Tĩnh tâm miễn phí30 giây hoặc hoàn tất ngộ đạo']]:[]),
     ['Khi thất bại',a.novice?'Không có thất bại ở giai đoạn khởi đầu':'Chỉ mất ' + pct(a.loss) + ' của ngưỡng tu vi đột phá và phí đột phá']
-  ]) + noviceMaterialsView(c,a) + (a.ascent?.available&&!a.ascent.done?'<section class="panel spaced"><h3>Đại khảo nghiệm: '+esc(a.ascent.name)+'</h3><p>'+esc(a.ascent.reason||'Chuẩn bị kỹ lưỡng trước khi vượt thử thách.')+'</p>'+(c.dao.ascension?.active?.realm===a.ascent.realm?'<p><strong>Giai đoạn '+(a.ascent.phase+1)+'/'+a.ascent.steps+': '+esc(a.ascent.step?.[0]||'')+'</strong></p><div class="dao-actions">'+Object.entries(TRIAL_ACTIONS).filter(([key])=>key===a.ascent.step?.[1]||['guard','release','focus'].includes(key)).map(([key,label])=>action('ascChoice:'+key,esc(label),'sparkle')).join('')+'</div>':action('ascStart','Bắt đầu khảo nghiệm','sparkle','btn primary',a.ascent.ready?'':'disabled'))+'</section>':'') + action('break', 'Đột phá cảnh giới', 'sparkle', 'btn amber wide', (a.ready && !busy)?'': 'disabled') + (busy?'<p>Đột phá sẽ khả dụng khi kết thúc chiến đấu, săn quái hoặc bế quan.</p>':'') + '<div class="below"><label class="switchline">Tự động đột phá <input type="checkbox" data-field="autoBreak" ' + (c.autoBreak?'checked': '') + '></label><label class="lineform">Ngưỡng thành công <select data-field="threshold">' + [50, 60, 70, 80, 90, 95, 100, ...(![50, 60, 70, 80, 90, 95, 100].includes(c.threshold)?[c.threshold]: [])].map(n => '<option value="' + n + '" ' + (c.threshold === n?'selected': '') + '>' + n + '%</option>').join('') + '</select></label><p>100%: chỉ tự động khi chắc chắn; sau 10 lần thất bại hợp lệ, lần thử tiếp theo được bảo đảm nếu đủ điều kiện.</p>' + breakPlanForm(c) + '</div></section></div>'
+  ]) + cultivationGuideView(c,a) + noviceMaterialsView(c,a) + (a.ascent?.available&&!a.ascent.done?'<section class="panel spaced"><h3>Đại khảo nghiệm: '+esc(a.ascent.name)+'</h3><p>'+esc(a.ascent.reason||'Chuẩn bị kỹ lưỡng trước khi vượt thử thách.')+'</p>'+(c.dao.ascension?.active?.realm===a.ascent.realm?'<p><strong>Giai đoạn '+(a.ascent.phase+1)+'/'+a.ascent.steps+': '+esc(a.ascent.step?.[0]||'')+'</strong></p><div class="dao-actions">'+Object.entries(TRIAL_ACTIONS).filter(([key])=>key===a.ascent.step?.[1]||['guard','release','focus'].includes(key)).map(([key,label])=>action('ascChoice:'+key,esc(label),'sparkle')).join('')+'</div>':action('ascStart','Bắt đầu khảo nghiệm','sparkle','btn primary',a.ascent.ready?'':'disabled'))+'</section>':'') + action('break', 'Đột phá cảnh giới', 'sparkle', 'btn amber wide', (a.ready && !busy)?'': 'disabled') + (busy?'<p>Đột phá sẽ khả dụng khi kết thúc chiến đấu, săn quái hoặc bế quan.</p>':'') + '<div class="below"><label class="switchline">Tự động đột phá <input type="checkbox" data-field="autoBreak" ' + (c.autoBreak?'checked': '') + '></label><label class="lineform">Ngưỡng thành công <select data-field="threshold">' + [50, 60, 70, 80, 90, 95, 100, ...(![50, 60, 70, 80, 90, 95, 100].includes(c.threshold)?[c.threshold]: [])].map(n => '<option value="' + n + '" ' + (c.threshold === n?'selected': '') + '>' + n + '%</option>').join('') + '</select></label><p>100%: chỉ tự động khi chắc chắn; sau 10 lần thất bại hợp lệ, lần thử tiếp theo được bảo đảm nếu đủ điều kiện.</p>' + breakPlanForm(c) + '</div></section></div>'
 }
 function breakPlanForm(c) {
   const plan={...autoDefaults,...c.breakPlan};
@@ -168,7 +171,7 @@ function settings(c, ctx) {
 }
 export function content(page, c, ctx) {
   if(page==='dao')return pageHead(page,c)+daoView(c,ctx);
-  const newPages={professions:(c,ctx)=>tradeView(c,ctx),market:(c,ctx)=>tradeView(c,ctx,true),combat:combatView,bag:bagView,world:worldView,equipment:equipmentView,shop:shopView,achievements:achievementView};
+  const newPages={professions:(c,ctx)=>tradeView(c,ctx),market:(c,ctx)=>tradeView(c,ctx,true),combat:combatView,bag:bagView,world:worldView,equipment:forgeView,artifacts:artifactsView,formations:formationsView,companions:companionView,codex:collectionView,quests:questsView,resonance:resonanceView,shop:shopView,achievements:achievementView};
   if(newPages[page])return pageHead(page,c)+(c||page==='world'?newPages[page](c,ctx)+(page==='achievements'?daoAwards(c)+achievementTrades(c):''):guest(navs[page][0], 'Tạo hoặc chọn nhân vật để sử dụng '+navs[page][0].toLocaleLowerCase('vi')+'.',navs[page][1]));
   const v = {overview, character, cultivate: cultivation,realms, log: logs, settings};
   return pageHead(page, c) + v[page](c, ctx) + (page==='character'&&c?daoHeader(c)+statSources(c):page==='settings'&&c?.difficulty==='custom'?advancedForm(c):'')

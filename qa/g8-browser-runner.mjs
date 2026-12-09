@@ -6,6 +6,8 @@ import {chromium} from 'playwright-core';
 import {runV3BrowserChecks} from './v3-browser-checks.mjs';
 import {runQiBrowserChecks} from './qi-browser-checks.mjs';
 import {runUx002BrowserChecks} from './ux002-browser-checks.mjs';
+import {runGateHBrowser} from './gateh-browser.mjs';
+import {runExp002BrowserChecks} from './exp002-browser-checks.mjs';
 const DIR='qa/results';
 await mkdir(DIR,{recursive:true});
 const server=spawn(process.execPath,['scripts/preview.mjs','--port','4177'],{stdio:'pipe'});
@@ -38,6 +40,8 @@ try{
    summary.checks.push(...await runV3BrowserChecks(browser));
    summary.checks.push(...await runQiBrowserChecks(browser));
    summary.checks.push(...await runUx002BrowserChecks(browser));
+   summary.checks.push(...await runGateHBrowser(browser));
+   summary.checks.push(...await runExp002BrowserChecks(browser));
  }
  if(!summary.result)summary.result=await page.locator('#result').textContent();
  summary.status=summary.result?.includes('Đạt ')&&summary.errors.length===0?'PASS':'FAIL';

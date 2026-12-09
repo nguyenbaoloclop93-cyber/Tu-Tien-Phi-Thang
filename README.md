@@ -1,37 +1,57 @@
 # Tu Tiên Phi Thăng
 
-## V0.4.0-rc.1 – Thiên Tài Địa Bảo
+## V0.4.4-alpha.1 · Vạn Pháp Đồng Tu — Phàm Giới Thiên
 
-Trong **Bách Nghệ**, chọn nghề, học công thức rồi đặt mẻ. **Thương hội** hiển thị giá, nhận đơn NPC và giữ hàng hoặc tiền khi đấu giá. Kết quả nghiệm thu và giới hạn của bản RC nằm trong [báo cáo V0.4.0](docs/BAO_CAO_V0.4.0.md).
+Nhánh phát triển hiện hành: **development/consolidated-source**. Bản này triển khai đề xuất **TTPT-EXP-002-R2**, kế thừa EXP-001 V2, UX-002 và bộ kiểm thử Gate H từ nguồn đã xác minh. Không sử dụng V0.4.3 làm nền. Phạm vi chỉ Phàm Giới; phiên bản bản lưu là **8**.
 
-Game idle RPG tiếng Việt cho trình duyệt và điện thoại. Chọn **Bắt đầu hành trình** để tạo đạo hữu, hoặc mở nhân vật đã lưu. Nhân vật mới tự **Tu luyện**. Khi bật, nhân vật tiếp tục nhận tu vi cả lúc chiến đấu, săn quái và bế quan. Mỗi giây có 10% cơ hội nhận gấp đôi tu vi tu luyện. Mở **Tu luyện** để tạm dừng hoặc bật lại. Từ **Bản đồ**, đến một vùng, chọn đối thủ rồi **Xuất chiến**. Chiến lợi phẩm xuất hiện trong **Túi đồ**. Mặc trang bị, lựa chọn chiến thuật hoặc thiết lập một phiên săn liên tục.
+**Trạng thái phát hành:** ứng viên đang nghiệm thu; không deploy. Beta công khai vẫn là V0.4.2-beta.1 tại runtime `705001944bda91bcf81da02585a3b5bf220b6f30`. STABLE và dữ liệu người chơi được giữ nguyên. Kết quả nghiệm thu cập nhật được lưu cùng checkpoint tại [hồ sơ nghiệm thu](https://drive.google.com/drive/folders/1vErDAu419vT_tYtGgMtwiN5EyxjGDzpY); CI của nhánh là bằng chứng cho đúng mã đang kiểm tra.
 
-Từ **Tu đạo → Tàng Kinh Các**, mở Dẫn Khí Quyết, lĩnh ngộ rồi trang bị. Ở Luyện Khí, chọn chủ tu để nhận bí tịch trường phái. Xem tài liệu [nghiệm thu bản thử](docs/BAO_CAO_V0.3.0.md) để đối chiếu phạm vi và kết quả.
+### Nội dung mới
 
-### Chạy game
+- **Tu luyện:** hướng dẫn điều kiện đột phá, nguồn đan và chi phí; tĩnh tâm miễn phí 30 giây để tăng đạo tâm/căn cơ luyện tập; tiểu cảnh giới không bị chặn bởi điều kiện đại cảnh giới; giữ tu vi dư và cơ chế EXP-001 V2.
+- **Trang bị:** 20 loại ô, mở theo cảnh giới; cường hóa tối đa +50, tinh luyện 25 sao, tẩy luyện có bản xem trước và khóa thuộc tính, 5 lỗ ngọc với ngọc cấp 10; dung hợp đúng loại và kế thừa bảo toàn ngọc; cộng hưởng bộ và tổng mức đầu tư.
+- **Pháp bảo và trận pháp:** 36 pháp bảo ở bốn vai trò riêng, 30 trận pháp có tâm trận và bốn trận kỳ; hiệu ứng theo bối cảnh và hồi chiêu thực tế.
+- **Đồng hành:** 40 linh thú, 20 khôi lỗi; tối đa một linh thú và một khôi lỗi xuất chiến; tu vi, trang bị, kỹ năng, chiến thuật, nuôi dưỡng, tiến hóa và trạng thái HP/MP/năng lượng riêng.
+- **Sưu tầm:** 20 nhóm đồ giám, thưởng mở mục/mốc một lần, nghiên cứu; nhiệm vụ ngày/tuần theo múi giờ Việt Nam, truyện và thành tựu; tra cứu nguồn vật phẩm và đi thẳng tới hoạt động tương ứng.
+- **Cơ duyên:** 37 tổ hợp liên kết trang bị, ngũ hành, pháp bảo, trận pháp và đồng hành, với giới hạn cộng chỉ số và hồi chiêu chung.
 
-Dự án dùng Node.js 22+ và các module chuẩn. Chạy từ thư mục gốc đã giải nén.
+### Chạy và kiểm thử
+
+Yêu cầu Node.js 24 cho môi trường CI. Không cần dịch vụ trả phí hoặc phụ thuộc runtime mới.
 
 ```sh
-npm run dev
+npm ci
 npm test
 npm run build
-node scripts/balance.mjs
+npm run dev
 ```
 
-Mở http://127.0.0.1:4173 để chơi thử trên máy phát triển. Máy chủ thử nghiệm cung cấp danh tính cục bộ. Máy chủ Sites dùng danh tính ChatGPT đã xác minh trước khi mở kho nhân vật. Đầu ra triển khai là `dist/server/index.js`. Để chạy hồi quy Chrome, dùng hồ sơ trình duyệt thử nghiệm, mở `/qa-check.html?peer=1` rồi mở `/qa-check.html` ở thẻ thứ hai trên máy chủ phát triển. Sau khi vào game và tải đủ tài nguyên, bạn có thể chơi tiếp khi mất mạng. **Cài đặt → Lưu và đăng xuất** chờ giao dịch ghi thành công trước khi rời game. Nhân vật được lưu trong trình duyệt của thiết bị. Tùy trình duyệt, dùng **Cài đặt** hoặc **Thêm vào màn hình chính**.
+Máy chủ phát triển tại `http://127.0.0.1:4173`. `dist/` chứa **mã nguồn game**, không phải thư mục có thể xóa để dọn build. Chỉ `dist/server/`, `dist/.openai/` và các tệp QA phát sinh được tạo lại khi build/thử nghiệm.
 
-### Cập nhật và bảo toàn dữ liệu
+```sh
+node qa/g8-natural-economy.mjs
+node qa/g8-natural-long.mjs
+node qa/exp002-natural-economy.mjs
+node qa/exp002-balance.mjs
+CHROME_PATH=/path/to/chrome node qa/g8-browser-runner.mjs
+```
 
-1. Triển khai phiên bản tiếp theo vào cùng dự án và địa chỉ Site. Giữ tên IndexedDB, tên kho và mã ô nhân vật. Thay đổi nguồn gốc trang sẽ tách vùng lưu của trình duyệt.
-2. Với thay đổi lược đồ, tăng saveVersion, bổ sung bước chuyển đổi trong migrations, bảo toàn trường cũ và mở rộng bộ xác thực. Mỗi bước chạy trên bản sao. Giữ lại nguyên bản ở kho preserved trước khi cam kết.
-3. Kiểm thử bản lưu cố định của mọi phiên bản đã phát hành. Thêm mẫu mới khi phát hành phiên bản kế tiếp. Giữ mẫu cũ để phát hiện sai khác.
-4. Khi dữ liệu chính hỏng, dùng bản dự phòng hợp lệ. Giữ nguyên bản hỏng để tra cứu. Khi phát hiện lược đồ mới hơn, dừng ghi và cho xuất bản gốc. Nhập JSON luôn tạo một ô mới.
-5. Đổi mã cache shell mỗi lần thay tài nguyên. Worker mới hoàn tất bộ cache trước khi thay worker cũ. Chỉ dọn cache giao diện mang tiền tố riêng. Giao dịch gameplay và dữ liệu IndexedDB độc lập với vòng đời bộ cache.
-6. Chạy `npm test` và thử nhân vật cũ trong bản mới, bao gồm ngoại tuyến, tu luyện đang bật và trận chưa kết thúc, trước khi phát hành.
+Bộ tự kiếm tài nguyên và bộ được cấp tài nguyên tổng hợp có báo cáo riêng. Kiểm thử trình duyệt dùng Chromium và slot thử nghiệm cách ly. Giả lập kích thước màn hình không được ghi thành kiểm thử Android/iOS thật.
 
-### Phát triển và chuyển giao
+### Dữ liệu và PWA
 
-Bắt đầu từ [DEVELOPMENT_STATUS.md](DEVELOPMENT_STATUS.md), [TASKS.md](TASKS.md) và [HANDOVER.md](HANDOVER.md). Công thức, sơ đồ module và lược đồ dữ liệu nằm trong [ARCHITECTURE.md](ARCHITECTURE.md). [CHANGELOG.md](CHANGELOG.md) ghi các thay đổi đã làm, [ROADMAP.md](ROADMAP.md) mô tả các mốc sau. Yêu cầu gốc nằm tại [MASTER_PROMPT.md](MASTER_PROMPT.md) và docs/prompts.
+Dữ liệu nhân vật được lưu tại IndexedDB của trình duyệt, theo đúng origin đang chơi. **Cài đặt → Xuất JSON** tạo bản sao lưu; nhập JSON tạo ô mới. Không có tuyên bố đồng bộ cloud cho dữ liệu game hiện tại.
 
-Dữ liệu nhân vật thuộc trình duyệt và thiết bị đang chơi. Trong **Cài đặt**, dùng **Xuất JSON** để sao lưu hoặc chuyển thiết bị. Nhập JSON tạo thêm một ô nhân vật. Hướng dẫn chạy bộ thử hai tab, cập nhật trên cùng Site và xuất ZIP trong HANDOVER.md.
+Migration 7→8 thêm hệ thống mở rộng mà giữ các trường cũ; migration ≤6 chỉ nâng độ chính xác carry một lần. Kho `preserved` lưu nguyên bản trước chuyển đổi; bản chính hỏng có đường phục hồi từ backup; bản lưu tương lai bị chặn ghi. Không dùng dữ liệu người chơi làm fixture.
+
+PWA có bước xác minh truy cập online ban đầu, sau đó cache tài nguyên để tiếp tục chơi ngoại tuyến. Cache giao diện độc lập với IndexedDB. Bản lưu 8 không được đưa ngược về runtime chỉ hỗ trợ bản lưu 6/7; rollback cần giữ nguyên bản lưu 8 và bản gốc tương ứng.
+
+### Tài liệu hiện hành
+
+- [Phạm vi được duyệt](docs/APPROVED_SPEC_TTPT_EXP_002_R2.md)
+- [Triển khai và ma trận nghiệm thu](docs/IMPLEMENTATION_TTPT_EXP_002_R2.md)
+- [Checkpoint](CHECKPOINT.json)
+- [Nguồn và nhánh đã đối chiếu](docs/SOURCE_AUDIT_20261210.md)
+- [Manifest dọn dẹp](docs/CLEANUP_MANIFEST_20261210.json) và [biên nhận](docs/CLEANUP_RECEIPTS_20261210.json)
+
+Tài liệu bàn giao cũ được chuyển vào `docs/archive/`; các tài liệu có tên phiên bản cụ thể trong `docs/` là bằng chứng lịch sử. Không dùng các trạng thái PASS của phiên bản trước để nghiệm thu bản này. Workflow hiện hành chỉ chạy trên nhánh hợp nhất và không có bước triển khai.
