@@ -23,7 +23,7 @@ test('linked content catalog contains distinct enemies, rolls, equipment profile
  for(const e of Object.values(ENEMIES)){assert(AREAS[e.area]);assert(e.skills.every(id=>SKILLS[id]));for(const r of e.loot){assert(GOODS[r.id]||['qi','stones','gear','relic'].includes(r.id));assert(r.max>=r.min&&r.chance>0&&r.chance<=1)}}
 });
 test('migrated in-flight release fixture remains intact and can finish without duplicate credit',()=>{
- const raw=JSON.parse(readFileSync('tests/fixtures/v0.1.0.json','utf8')),c=readSave(raw);assert.equal(c.saveVersion,5);for(const k of ['stage','qi','hp','difficulty','stones','inventory','battle','training','rng','logs','lastAt'])assert.deepEqual(c[k],raw[k]);assert.equal(raw.saveVersion,1);assert.equal(raw.journey,undefined);resolve(c);const mark=JSON.stringify(c);advance(c,c.lastAt,true);assert.equal(JSON.stringify(c),mark);assert.equal(c.wins,1);assert.equal(importCopy(c).journey.earned,'6')
+ const raw=JSON.parse(readFileSync('tests/fixtures/v0.1.0.json','utf8')),c=readSave(raw);assert.equal(c.saveVersion,6);for(const k of ['stage','qi','hp','difficulty','stones','inventory','battle','training','rng','logs','lastAt'])assert.deepEqual(c[k],raw[k]);assert.equal(raw.saveVersion,1);assert.equal(raw.journey,undefined);resolve(c);const mark=JSON.stringify(c);advance(c,c.lastAt,true);assert.equal(JSON.stringify(c),mark);assert.equal(c.wins,1);assert.equal(importCopy(c).journey.earned,'6')
 });
 test('fight resume, seeded randomness and advance partitioning reproduce exact battle and loot',()=>{
  const a=make();startBattle(a,'wolf',T);advance(a,T+1400);const b=copy(a);

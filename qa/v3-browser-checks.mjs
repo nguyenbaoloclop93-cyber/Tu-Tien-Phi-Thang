@@ -6,13 +6,22 @@ export async function runV3BrowserChecks(browser,base='http://127.0.0.1:4177'){
  const page=await context.newPage(),checks=[],errors=[];
  page.on('pageerror',e=>errors.push(e.message));
  async function completeSelection(){
-  const modal=page.locator('#modal[open]');
-  if(!(await modal.count()))return;
-  const choose=page.locator('#modal[open] [data-act^=\"choose:\"]');
-  if(await choose.count())await choose.first().click();
-  else {const close=page.locator('#modal[open] [data-act=\"close\"]');if(await close.count())await close.first().click();}
-  await page.waitForTimeout(150);
+  for(let i=0;i<8;i++){
+   await page.waitForTimeout(200);
+   const modal=page.locator('#modal[open]');
+   if(!(await modal.count())){
+     await page.waitForTimeout(250);
+     if(!(await modal.count()))return;
+     continue;
+   }
+   const choose=page.locator('#modal[open] [data-act^="choose:"]');
+   if(await choose.count())await choose.first().click();
+   else {const close=page.locator('#modal[open] [data-act="close"]');if(await close.count())await close.first().click();}
+   await modal.waitFor({state:'hidden',timeout:10000});
+  }
+  throw Error('Selection dialog failed to close after repeated accepted actions');
  }
+
  try{
   await page.goto(base+'/',{waitUntil:'domcontentloaded'});
   await page.waitForFunction(()=>document.documentElement.dataset.gate==='open',{timeout:15000});

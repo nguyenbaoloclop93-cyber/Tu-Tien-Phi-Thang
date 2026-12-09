@@ -38,6 +38,9 @@ migrations.set(1,c=>({...c,saveVersion:2,gameVersion:VERSION,journey:newJourney(
 migrations.set(2,c=>({...c,saveVersion:3,gameVersion:VERSION,dao:newDao(c)}));
 migrations.set(3,c=>({...c,saveVersion:4,gameVersion:VERSION,trades:newTrades()}));
 migrations.set(4,c=>({...c,saveVersion:5,gameVersion:VERSION,realmLevel:migratedLevel(c.stage)}));
+// New Qi rules allow balances above a gate target. Version 6 prevents older
+// V5 clients from mistaking a legitimate accumulated balance for corruption.
+migrations.set(5,c=>({...c,saveVersion:6}));
 export class NewerSave extends Error {}
 export function readSave(raw) {
   if (!obj(raw) || !int(raw.saveVersion, 0))throw Error('Bản lưu thiếu phiên bản dữ liệu.');
@@ -52,6 +55,7 @@ export function readSave(raw) {
     if (c.stage === 40 && c.realmLevel < 60) c.legacyStatFloor = 40;
     c.gameVersion = VERSION;
   }
+  if (raw.saveVersion < SAVE_VERSION)c.gameVersion=VERSION;
   const ok = (c.legacyStatFloor === undefined || c.legacyStatFloor === 40 && c.stage === 40) &&
     (c.autoRetryAt === undefined || int(c.autoRetryAt, 0)) && obj(c) && str(c.gameVersion, 1, 30) && str(c.id, 1, 100) && str(c.name, 1, 26) && c.name.trim().length > 0 && str(c.seed, 1, 80) && GENDERS.includes(c.gender) && has(AVATARS, c.avatar) && has(ORIGINS, c.origin) && has(ROOTS, c.root) && has(BODIES, c.body) && has(TALENTS, c.talent) && has(DIFFICULTIES, c.difficulty) && has(QUALITIES, c.quality)
   && obj(c.custom) && Object.entries(CUSTOM).every(([k, [, lo, hi]]) => number(c.custom[k], lo, hi)) && int(c.rng, 0, 4294967295) && int(c.createdAt, 0) && int(c.lastAt, 0) && int(c.worldMs, 0) && int(c.stage, 0, STAGES.length - 1)

@@ -62,7 +62,7 @@ try{
  try{await editSlot(fixture.id,c=>{c.stones='0'})}catch{failed=true}
  check(failed&&(await rawSlot(fixture.id)).current.saveVersion===999,'Từ chối ghi vào bản lưu có phiên bản mới hơn.');
  const old=structuredClone(before);old.current.saveVersion=0;delete old.current.clockWarn;await put(old);const migrated=await editSlot(fixture.id,()=>{});
- check(migrated.c.saveVersion===5&&migrated.c.stones==='32'&&migrated.c.id===fixture.id,'Nâng lược đồ thử nghiệm giữ nguyên mã nhân vật và linh thạch.');
+ check(migrated.c.saveVersion===6&&migrated.c.stones==='32'&&migrated.c.id===fixture.id,'Nâng lược đồ thử nghiệm giữ nguyên mã nhân vật và linh thạch.');
  const preserved=await new Promise(res=>{const req=idb.transaction('preserved').objectStore('preserved').getAll();req.onsuccess=()=>res(req.result)});
  check(preserved.filter(x=>x.slot===fixture.id).length===2,'Hai bản gốc trước phục hồi và chuyển đổi vẫn còn.');
  await editSlot(fixture.id,c=>{c.training=true});
@@ -76,16 +76,16 @@ try{
  check(up.c.battle.round===legacy.battle.round&&up.c.id===legacy.id&&up.c.stones===legacy.stones&&up.c.qi===legacy.qi&&JSON.stringify(up.c.inventory)===JSON.stringify(legacy.inventory),'Ô V0.1.0 có trận đang dở được chuyển với túi đồ, tài nguyên và lượt đánh nguyên vẹn.');
  const v2=await (await fetch('./qa-v020.json')).json();v2.id=crypto.randomUUID();
  await put({id:v2.id,current:v2,backup:v2});const migratedV2=await editSlot(v2.id,()=>{});
- check(migratedV2.c.saveVersion===5&&migratedV2.c.dao.points===9&&Object.keys(v2).filter(k=>!['gameVersion','saveVersion'].includes(k)).every(k=>JSON.stringify(v2[k])===JSON.stringify(migratedV2.c[k])),'Ô V0.2 đang chiến đấu giữ từng trường và nhận điểm hồi tố đúng một lần.');
+ check(migratedV2.c.saveVersion===6&&migratedV2.c.dao.points===9&&Object.keys(v2).filter(k=>!['gameVersion','saveVersion'].includes(k)).every(k=>JSON.stringify(v2[k])===JSON.stringify(migratedV2.c[k])),'Ô V0.2 đang chiến đấu giữ từng trường và nhận điểm hồi tố đúng một lần.');
  const rc3=await (await fetch('./qa-v030.json')).json();rc3.id=crypto.randomUUID();
  const original={id:rc3.id,current:rc3,backup:structuredClone(rc3)};
  await put(original);const migratedRC3=await editSlot(rc3.id,()=>{});
  const originals=await new Promise((res,rej)=>{const req=idb.transaction('preserved').objectStore('preserved').getAll();req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error)});
- check(migratedRC3.c.saveVersion===5&&Object.keys(rc3).filter(k=>!['gameVersion','saveVersion'].includes(k)).every(k=>JSON.stringify(rc3[k])===JSON.stringify(migratedRC3.c[k]))&&originals.some(row=>row.slot===rc3.id&&JSON.stringify(row.record)===JSON.stringify(original)),'Migration RC3 giữ toàn bộ dữ liệu nhân vật, bản chính và bản dự phòng gốc.');
+ check(migratedRC3.c.saveVersion===6&&Object.keys(rc3).filter(k=>!['gameVersion','saveVersion'].includes(k)).every(k=>JSON.stringify(rc3[k])===JSON.stringify(migratedRC3.c[k]))&&originals.some(row=>row.slot===rc3.id&&JSON.stringify(row.record)===JSON.stringify(original)),'Migration RC3 giữ toàn bộ dữ liệu nhân vật, bản chính và bản dự phòng gốc.');
  const stable=await (await fetch('./qa-v040.json')).json();stable.id=crypto.randomUUID();
  const oldPair={id:stable.id,current:stable,backup:{...stable,stones:'123455'}};
  await put(oldPair);const upgraded=await editSlot(stable.id,()=>{});await editSlot(stable.id,()=>{});const snapshots=await preservedSlots(stable.id);
- check(upgraded.c.saveVersion===5&&Object.keys(stable).filter(k=>!['gameVersion','saveVersion'].includes(k)).every(k=>JSON.stringify(stable[k])===JSON.stringify(upgraded.c[k]))&&snapshots.length===1&&JSON.stringify(snapshots[0].record)===JSON.stringify(oldPair),'V0.4.0 STABLE → RC1 qua IndexedDB giữ từng trường, lưu đúng cặp bản gốc và chỉ migration một lần.');
+ check(upgraded.c.saveVersion===6&&Object.keys(stable).filter(k=>!['gameVersion','saveVersion'].includes(k)).every(k=>JSON.stringify(stable[k])===JSON.stringify(upgraded.c[k]))&&snapshots.length===1&&JSON.stringify(snapshots[0].record)===JSON.stringify(oldPair),'V0.4.0 STABLE → RC1 qua IndexedDB giữ từng trường, lưu đúng cặp bản gốc và chỉ migration một lần.');
  // Independent documents get independent module instances, as in separate authenticated sessions.
  const runIdentity=async(scope,legacy,slot=null)=>{
   const helper=document.createElement('iframe');helper.hidden=true;

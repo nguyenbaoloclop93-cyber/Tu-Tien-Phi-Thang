@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createCharacter,advance,advanceInfo,breakthrough} from '../dist/game/engine.js';
-import {readSave} from '../dist/game/storage.js';
+import {readSave,NewerSave} from '../dist/game/storage.js';
 import {addQi} from '../dist/game/adventure.js';
 import {MAX_QI,gainQi,loseGateQi,qiProgress} from '../dist/game/qi-ledger.js';
 import {cultivationTarget,potentialLevelsByQi} from '../dist/game/realm-level.js';
@@ -99,4 +99,17 @@ test('EXP001: UI explains surplus, reserve, rate and expected level count withou
  const html=content('cultivate',c,{offline:'',install:false});
  for(const word of ['Tu vi tích lũy','Tu vi còn sau thành công','Tu vi giữ lại khi tự đột phá','Số cấp đủ tu vi'])assert(html.includes(word),word);
  assert(!html.includes('Infinity%')&&!html.includes('NaN%'));
+});
+
+test('EXP001: old V5 save upgrades to V6 without losing its exact Qi, and V7 is rejected',()=>{
+ const c=character('migrate');const original=structuredClone(c);
+ const old={...structuredClone(c),saveVersion:5,gameVersion:'0.4.1-rc.3'};
+ old.qi='987654321';
+ const newer=readSave(old);
+ assert.equal(newer.saveVersion,6);
+ assert.equal(newer.qi,old.qi);
+ assert.equal(newer.gameVersion,'0.4.1-rc.4');
+ assert.equal(original.qi,c.qi);
+ assert.equal(old.saveVersion,5,'migration must not mutate input');
+ assert.throws(()=>readSave({...newer,saveVersion:7}),NewerSave);
 });
