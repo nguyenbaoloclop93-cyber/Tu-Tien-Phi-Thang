@@ -11,7 +11,7 @@ import {catalog} from '../game/trades/catalog.js';
 import {tradeButton} from './trade-views.js';
 import {ico} from './icons.js';
 import {esc,action,details,dialogHead,pill,meter,smallStat,duration} from './views.js';
-import {STAGES,ROOTS,AVATARS,fmt,formatN,qiN,pct} from '../game/data.js';
+import {STAGES,REALMS,ROOTS,AVATARS,fmt,formatN,qiN,pct} from '../game/data.js';
 import {GEAR,GOODS,SLOTS,RARITIES} from '../game/items.js';
 import {AREAS,ENEMIES} from '../game/world.js';
 import {stats,power} from '../game/stats.js';
@@ -53,7 +53,7 @@ export function combatView(c,ctx){const j=c.journey,b=c.battle,a=AREAS[j.area],s
  const ordered=ids.map(id=>ENEMIES[id]).sort((x,y)=>(rankOrder[x.rank]??9)-(rankOrder[y.rank]??9)||x.stage-y.stage||x.name.localeCompare(y.name,'vi'));
  const options=Object.fromEntries(ordered.map(x=>[x.id,x.name+' · '+rankName[x.rank]+' · '+STAGES[x.stage].name]));
  return '<div class="arena-top">'+pill(a.name,'pin','gold')+'<div class="rowbuttons">'+btnNav('world','Đổi khu vực')+aBtn('tactics','Chiến thuật','settings')+'</div></div><section class="panel arena">'+head('Đấu trường',pill(b?'Đang giao chiến':'Sẵn sàng',b?'swords':'shield',b?'gold':'jade'))+
- (!b?'<div class="bagtools"><label>Đối thủ cùng trận '+'<select id="packSize" data-choice="packSize" aria-label="Số lượng đối thủ mở khóa">'+Array.from({length:10},(_,i)=>'<option value="'+(i+1)+'" '+((i+1)===(j.packSize||1)?'selected':'')+' '+(i+1>packCap(STAGES[c.stage].realm)?'disabled':'')+'>'+(i+1)+' quái'+(i+1>packCap(STAGES[c.stage].realm)?' · khóa đến '+(i+1>=10?'Đại Thừa':STAGES[1+4*(i)].name):'')+'</option>').join('')+'</select>'+'</label><label>Ưu tiên mục tiêu '+select('targetPriority',priorities,j.targetPriority||'weak')+'</label></div>':'')+
+ (!b?'<div class="bagtools"><label>Đối thủ cùng trận '+'<select id="packSize" data-choice="packSize" aria-label="Số lượng đối thủ mở khóa">'+Array.from({length:10},(_,i)=>'<option value="'+(i+1)+'" '+((i+1)===(j.packSize||1)?'selected':'')+' '+(i+1>packCap(STAGES[c.stage].realm)?'disabled':'')+'>'+(i+1)+' quái'+(i+1>packCap(STAGES[c.stage].realm)?' · khóa đến '+REALMS[i]:'')+'</option>').join('')+'</select>'+'</label><label>Ưu tiên mục tiêu '+select('targetPriority',priorities,j.targetPriority||'weak')+'</label></div>':'')+
  (b?.squad?'<p>Đã hạ '+b.squad.filter(u=>!u.actor.hp).length+' / '+b.squad.length+' đối thủ</p><div class="squad-list">'+b.squad.map(u=>'<div><b>'+esc(ENEMIES[u.id].name)+'</b><small>'+roles[u.role][0]+' · '+u.position+' · '+(u.dormant?'Chờ triệu hồi':u.actor.hp?'HP '+u.actor.hp+'/'+u.actor.s.hp+' · MP '+u.actor.mp:'Đã hạ')+'</small>'+meter(u.actor.hp,u.actor.s.hp,'red')+'</div>').join('')+'</div>':'')+
  '<div class="duel">'+fighter(c.name,levelTitle(c),AVATARS[c.avatar].icon,AVATARS[c.avatar].color,c.hp,j.mp,b?.p?.s||s,b?.p?.fx)+'<span class="versus">'+ico('swords',23)+'</span>'+fighter(b?.squad?ENEMIES[b.squad[b.focus].id].name:e.name,STAGES[e.stage].title,e.icon,e.color,b?.e?.hp??b?.hp??ss.hp,b?.e?.mp??ss.mana,ss,b?.e?.fx)+'</div>'+
  '<div class="arena-details"><span>'+ico('clock',15)+' '+time(b?.elapsed??0)+'</span><span>'+ico('compass',15)+' '+STRATEGIES[b?.tactic||j.tactic]+'</span><span>'+ico('sword',15)+' '+(b?.phase===2?'Giai đoạn II':rankName[e.rank])+'</span><label>Tốc độ hiển thị '+'<select id="speed" data-choice="speed">'+playbackOptions(c,ctx.speed)+'</select>'+'</label></div>'+

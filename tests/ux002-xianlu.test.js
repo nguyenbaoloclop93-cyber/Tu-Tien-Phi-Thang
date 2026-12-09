@@ -8,12 +8,14 @@ import {stageForLevel,cultivationTarget} from '../dist/game/realm-level.js';
 import {AREAS} from '../dist/game/world.js';
 import {startBattle,battleSlice,nextBattleEvent,skipBattle,startFarm,stopFarm} from '../dist/game/combat.js';
 import {packCap} from '../dist/game/encounters.js';
+import {huntDefaults} from '../dist/game/hunt.js';
 import {content} from '../dist/ui/views.js';
 import {materialGuide,combatView,combatResultView} from '../dist/ui/adventure-views.js';
 import {GUIDE,guideHtml} from '../dist/ui/guide.js';
 import {newDaoScreen} from '../dist/ui/dao-actions.js';
 import {tradeScreen} from '../dist/ui/trade-views.js';
-import {VERSION,SAVE_VERSION,STAGES} from '../dist/game/data.js';
+import {VERSION,SAVE_VERSION,STAGES,REALMS} from '../dist/game/data.js';
+import {BALANCE} from '../dist/game/adventure.js';
 const T=1740000000000;
 function character(seed='xianlu'){
  const c=createCharacter({name:'Tiên Lộ',avatar:'son',gender:'Không xác định',root:'moc',body:'pham',origin:'pham',talent:'minh',difficulty:'normal',seed},T);
@@ -89,6 +91,12 @@ test('UX002: enemy pack unlocks from Luyen The to Dai Thua, capped at ten',()=>{
  assert.equal(packCap(9),10);assert.equal(packCap(10),10);
  const c=character();let html=combatView(c,ctx);
  assert.match(html,/value="3" disabled/);assert.match(html,/pickEnemy:wolf/);
+ for(let count=3;count<=10;count++){
+  const option=html.match(new RegExp('<option value="'+count+'"[^>]*>([^<]+)</option>'));
+  assert.equal(option[1],count+' quái · khóa đến '+REALMS[count-1]);
+  c.stage=stageForLevel(count-1,1);c.realmLevel=1;
+  assert.match(combatView(c,ctx),new RegExp('<option value="'+count+'"(?![^>]*disabled)[^>]*>'+count+' quái</option>'));
+ }
  assert.match(html,/enemy-card normal/);assert.match(html,/enemy-card elite/);assert.match(html,/enemy-card boss/);
  c.stage=stageForLevel(5,1);c.realmLevel=1;c.hp=stats(c).hp;c.journey.mp=stats(c).mana;
  html=combatView(c,ctx);assert.match(html,/Bỏ qua diễn biến mở từ Nguyên Anh/);
@@ -100,19 +108,87 @@ test('UX002: actual skip battle has same state and receipt as natural battleSlic
  const simulated=structuredClone(c),skipped=structuredClone(c);
  for(let i=0;i<5000 && simulated.battle;i++){
   const b=simulated.battle;
-  battleSlice(simulated,Math.max(0,nextBattleEvent(b)-b.elapsed),T);
+  battleSlice(simulated,Math.max(0,nextBattleEvent(b)-b.elapsed),T+b.elapsed);
  }
  const result=skipBattle(skipped,T);
  assert.equal(skipped.battle,null);
- assert.deepEqual(result,simulated.journey.lastFight);
+ assert.deepEqual(result,{...simulated.journey.lastFight,at:T});
  assert.equal(skipped.stones,simulated.stones);
  assert.equal(skipped.qi,simulated.qi);
  assert.deepEqual(skipped.inventory,simulated.inventory);
- assert.deepEqual(skipped.journey.gear,simulated.journey.gear);
+ assert.deepEqual(skipped.journey.gear,simulated.journey.gear.map(g=>({...g,at:T})));
  assert.equal(readSave(skipped).journey.lastFight.receipt,result.receipt);
  assert.throws(()=>skipBattle(skipped,T),/Chỉ bỏ qua/);
  const popup=combatResultView(result);
  assert.match(popup,/Chiến lợi phẩm/);assert.match(popup,/Tu vi/);
+});
+
+function clockFixture(seed='clock-audit-1'){
+ const c=createCharacter({name:'Clock audit',avatar:'son',gender:'Không xác định',root:'moc',body:'pham',origin:'pham',talent:'minh',difficulty:'easy',seed},T);
+ c.stage=stageForLevel(5,1);c.realmLevel=1;c.hp=stats(c).hp;c.journey.mp=stats(c).mana;
+ c.journey.area='glacier';c.journey.visits.glacier=3;
+ c.inventory.hpPill=50;c.inventory.mpPill=50;
+ Object.assign(c.journey.strategy,{hp:90,mp:90,maxPills:20,retreat:0});
+ return c;
+}
+
+test('UX002: skip preserves repeated potion cooldowns and resumed fight outcome without advancing world clocks',()=>{
+ for(const prefix of [0,4500]){
+  const c=clockFixture();c.journey.pillReady.hpPill=T+1500;
+  startBattle(c,'iceknight',T,false,1);
+  while(c.battle&&c.battle.elapsed<prefix){const b=c.battle;battleSlice(c,Math.min(prefix-b.elapsed,nextBattleEvent(b)-b.elapsed),T+b.elapsed);}
+  assert(c.battle);const startElapsed=c.battle.elapsed,now=T+startElapsed;
+  c.lastAt=now;assert(readSave(c));
+  const natural=structuredClone(c),skipped=structuredClone(c);
+  const clocks={lastAt:c.lastAt,worldMs:c.worldMs,carry:c.carry,trades:c.trades.clock};
+  let end=now;
+  for(let i=0;i<5000&&natural.battle;i++){
+   const b=natural.battle,delta=Math.max(0,nextBattleEvent(b)-b.elapsed);
+   battleSlice(natural,delta,end);end+=delta;
+  }
+  assert.equal(natural.battle,null);
+  const fight=skipBattle(skipped,now);
+  assert(natural.inventory.hpPill<49,'fixture must exercise a repeated HP potion cooldown');
+  assert.equal(skipped.hp,natural.hp);assert.equal(skipped.journey.mp,natural.journey.mp);
+  assert.deepEqual(skipped.inventory,natural.inventory);
+  assert.equal(skipped.stones,natural.stones);assert.equal(skipped.qi,natural.qi);
+  assert.deepEqual(fight,{...natural.journey.lastFight,at:now});
+  assert.deepEqual(skipped.journey.gear,natural.journey.gear.map(g=>({...g,at:now})));
+  for(const [id,ready] of Object.entries(natural.journey.pillReady))assert.equal(Math.max(0,(skipped.journey.pillReady[id]||0)-now),Math.max(0,ready-end),id);
+  assert.deepEqual({lastAt:skipped.lastAt,worldMs:skipped.worldMs,carry:skipped.carry,trades:skipped.trades.clock},clocks);
+  assert(skipped.logs.every(x=>x.at<=now));assert(Object.values(skipped.journey.received).every(x=>x.at<=now));
+  assert.equal(readSave(skipped).journey.lastFight.receipt,fight.receipt);
+  const settled=structuredClone(skipped);assert.throws(()=>skipBattle(skipped,now));assert.deepEqual(skipped,settled);
+ }
+});
+
+test('UX002: skip settles boss rewards now and keeps the full real boss cooldown',()=>{
+ const c=clockFixture();c.journey.area='village';c.journey.visits.village=3;
+ const id=AREAS.village.boss;startBattle(c,id,T,false,1);
+ const fight=skipBattle(c,T);assert.equal(fight.result,'win');
+ assert.equal(fight.at,T);assert.equal(c.journey.bosses[id].next,T+BALANCE.bossCooldown);
+ assert(c.journey.gear.every(g=>g.at<=T));assert(Object.values(c.journey.received).every(x=>x.at<=T));
+ assert(readSave(c));
+});
+
+test('UX002: skip contributes hunt elapsed time and obeys its duration cap mid-battle',()=>{
+ for(const cutoff of [false,true]){
+  const c=clockFixture();startFarm(c,T);c.journey.farm.max=50;
+  if(cutoff){c.journey.farm.policy={...huntDefaults,minutes:1};c.journey.farm.session.elapsed=59000;}
+  startBattle(c,'iceknight',T,true,1);
+  const elapsed=c.journey.farm.session.elapsed,oldWorld=c.worldMs;
+  const fight=skipBattle(c,T);
+  assert.equal(c.journey.farm.session.elapsed,elapsed+fight.elapsed);
+  assert.equal(c.worldMs,oldWorld);assert.equal(c.lastAt,T);
+  assert.equal(c.journey.farm.session.battles,1);
+  if(cutoff){
+   assert.equal(fight.result,'retreat');assert.equal(fight.elapsed,1000);
+   assert.equal(c.journey.farm.session.elapsed,60000);assert.equal(c.journey.farm.active,false);
+   assert.equal(c.journey.farm.session.reason,'Đủ thời lượng săn');
+   assert.equal(fight.loot.qi,'0');assert.equal(fight.loot.stones,0);
+  }else assert.equal(fight.result,'win');
+  assert(readSave(c));
+ }
 });
 
 test('UX002: skip battle is level-gated and cannot jump ahead of Nguyên Anh',()=>{

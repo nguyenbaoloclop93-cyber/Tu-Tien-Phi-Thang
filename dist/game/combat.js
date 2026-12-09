@@ -212,9 +212,19 @@ export function skipBattle(c,now=c.lastAt){
  if(c.stage<17)throw Error('Bỏ qua diễn biến được mở từ Nguyên Anh.');
  if(c.battle?.model!==2)throw Error('Chỉ bỏ qua được trận chiến thế hệ mới đang diễn ra.');
  for(let i=0;i<5000 && c.battle;i++){
-  const b=c.battle,delta=Math.max(0,nextBattleEvent(b)-b.elapsed);
+  const b=c.battle,f=c.journey.farm;
+  const left=b.farming&&f.active&&f.policy?.minutes?Math.max(0,f.policy.minutes*60000-f.session.elapsed):Infinity;
+  if(!left){stopFarm(c,'Đủ thời lượng săn',now);retreat(c,now);break}
+  const delta=Math.min(left,Math.max(0,nextBattleEvent(b)-b.elapsed));
   const old=b.elapsed;
-  battleSlice(c,delta,now);
+  // Advance combat cooldowns in remaining-time space. Events settle at the
+  // real click time, so loot/logs/Boss cooldowns never acquire future dates.
+  for(const [id,ready] of Object.entries(c.journey.pillReady))if(ready>now)c.journey.pillReady[id]=Math.max(now,ready-delta);
+  if(b.farming)f.session.elapsed+=delta;
+  battleSlice(c,delta,now-delta);
+  if(b.farming&&f.active&&f.policy?.minutes&&f.session.elapsed>=f.policy.minutes*60000){
+   stopFarm(c,'Đủ thời lượng săn',now);if(c.battle)retreat(c,now);
+  }
   if(c.battle&&c.battle.elapsed<=old)throw Error('Không thể mô phỏng tiếp trận chiến.');
  }
  if(c.battle)throw Error('Trận chiến vượt giới hạn xử lý.');
