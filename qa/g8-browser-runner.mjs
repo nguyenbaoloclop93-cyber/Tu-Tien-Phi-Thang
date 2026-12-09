@@ -1,0 +1,45 @@
+// Real Chromium UI/IndexedDB regression for private QA branch; local preview
+// uses synthetic authenticated scope. NEVER a live account or deployment.
+import {spawn} from 'node:child_process';
+import {mkdir,writeFile} from 'node:fs/promises';
+import {chromium} from 'playwright-core';
+const DIR='qa/results';
+await mkdir(DIR,{recursive:true});
+const server=spawn(process.execPath,['scripts/preview.mjs','--port','4177'],{stdio:'pipe'});
+let browser,summary={status:'BLOCKED',reason:'UNVERIFIED',checks:[],errors:[]};
+try{
+ let serverReady=false;
+ for(let i=0;i<80;i++){
+  try{const r=await fetch('http://127.0.0.1:4177/access-check.json');serverReady=r.ok;if(serverReady)break}catch{}
+  await new Promise(r=>setTimeout(r,250));
+ }
+ if(!serverReady)throw Error('Local QA preview did not start');
+ const binary=process.env.CHROME_PATH;
+ if(!binary)throw Error('Set CHROME_PATH to installed Chrome/Chromium');
+ browser=await chromium.launch({headless:true,executablePath:binary,args:['--no-sandbox','--disable-dev-shm-usage']});
+ const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'allow'});
+ const page=await context.newPage(),peer=await context.newPage();
+ page.on('pageerror',e=>summary.errors.push(String(e)));
+ page.on('console',m=>{if(m.type()==='error')summary.errors.push(m.text())});
+ await peer.goto('http://127.0.0.1:4177/qa-check.html?peer=1',{waitUntil:'domcontentloaded'});
+ await page.goto('http://127.0.0.1:4177/qa-check.html',{waitUntil:'domcontentloaded'});
+ const started=Date.now();
+ while(Date.now()-started<140000){
+  const x=await page.locator('#result').textContent();
+  if(x&&!x.includes('Đang chạy')){summary.result=x;break}
+  if(summary.errors.some(e=>e.includes('Uncaught')||e.includes('SyntaxError')||e.includes('TypeError')))break;
+  await page.waitForTimeout(600);
+ }
+ summary.checks=await page.locator('#checks li').allTextContents();
+ if(!summary.result)summary.result=await page.locator('#result').textContent();
+ summary.status=summary.result?.includes('Đạt ')&&summary.errors.length===0?'PASS':'FAIL';
+ await page.screenshot({path:DIR+'/browser.png',fullPage:true}).catch(()=>{});
+ if(summary.status!=='PASS')throw Error('Browser harness did not pass: '+summary.result);
+} catch(e){summary.reason=String(e.stack||e);if(summary.status==='BLOCKED')summary.status='FAIL'}
+finally{
+ await writeFile(DIR+'/browser.json',JSON.stringify(summary,null,2));
+ if(browser)await browser.close().catch(()=>{});
+ server.kill('SIGTERM');
+}
+if(summary.status!=='PASS'){console.error(summary);process.exitCode=1}
+else console.log('Browser QA PASS',summary.result,summary.checks.length,'checks');
