@@ -4,7 +4,7 @@ import {questBoard,permanentQuestBoard,questResetText} from '../game/expansion/q
 const esc=s=>String(s??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const encode=encodeURIComponent;
 const btn=(act,text,disabled=false,kind='secondary')=>'<button class="btn '+kind+'" data-act="'+esc(act)+'"'+(disabled?' disabled':'')+'>'+esc(text)+'</button>';
-const itemsText=items=>Object.entries(items).map(([id,n])=>esc(describeItem(null,id)?.name||id)+' ×'+n).join(', ');
+const itemsText=items=>Object.entries(items).map(([id,n])=>'<button class="textlink" data-act="collectionItem:'+encode(id)+'">'+esc(describeItem(null,id)?.name||id)+'</button> ×'+n).join(', ');
 const rewardText=r=>r.stones+' linh thạch'+(Object.keys(r.items).length?' · '+itemsText(r.items):'');
 const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/đ/gi,'d').toLowerCase();
 const grid='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px';

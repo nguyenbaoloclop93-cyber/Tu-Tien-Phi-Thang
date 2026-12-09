@@ -4,6 +4,7 @@ import {mkdir,writeFile} from 'node:fs/promises';
 export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'){
  const context=await browser.newContext({viewport:{width:390,height:844},serviceWorkers:'block'});
  const page=await context.newPage(),checks=[],jsErrors=[];
+ let failedLayout=null;
  page.on('pageerror',e=>jsErrors.push(e.message));
  async function ready(){await page.waitForFunction(()=>document.documentElement.dataset.gate==='open'&&document.querySelector('#main'),{timeout:20000})}
  async function selection(){
@@ -107,7 +108,7 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
    for(const route of ['cultivate','combat']){
     await page.goto(base+'/#'+route,{waitUntil:'domcontentloaded'});await ready();await selection();
     const size=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,inner:innerWidth}));
-    if(size.scroll>size.inner+4)throw Error('Layout overflow at '+width+' '+route+': '+JSON.stringify(size));
+    if(size.scroll>size.inner+4){failedLayout={width,route,...size};throw Error('Layout overflow at '+width+' '+route+': '+JSON.stringify(size));}
    }
   }
   checks.push('UX002: cultivation and combat fit 320/390/768/1366 responsive viewports.');
@@ -115,7 +116,27 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   await mkdir('qa/results',{recursive:true});await page.screenshot({path:'qa/results/ux002-mobile.png',fullPage:true});
   await writeFile('qa/results/ux002-browser.json',JSON.stringify({status:'PASS',checks,jsErrors},null,2));
   return checks;
- }catch(e){await mkdir('qa/results',{recursive:true});await writeFile('qa/results/ux002-browser.json',JSON.stringify({status:'FAIL',error:String(e.stack||e),checks,jsErrors},null,2));throw e}
+ }catch(e){
+  await mkdir('qa/results',{recursive:true});
+  const layout=await page.evaluate(()=>{
+   const identify=el=>el.tagName.toLowerCase()+(el.id?'#'+el.id:'')+[...el.classList].slice(0,5).map(x=>'.'+x).join('');
+   const rect=r=>Object.fromEntries(['x','y','left','right','top','bottom','width','height'].map(k=>[k,Math.round(r[k]*100)/100]));
+   const offenders=[...document.querySelectorAll('body *')].flatMap(el=>{
+    const r=el.getBoundingClientRect();if(!r.width||!r.height||r.right<=innerWidth+4&&r.left>=-4)return [];
+    const s=getComputedStyle(el);if(s.display==='none'||s.visibility==='hidden')return [];
+    return [{selector:identify(el),parent:el.parentElement?identify(el.parentElement):null,
+     text:(el.textContent||'').trim().replace(/\s+/g,' ').slice(0,160),rect:rect(r),
+     clientWidth:el.clientWidth,scrollWidth:el.scrollWidth,parentClientWidth:el.parentElement?.clientWidth,
+     style:{display:s.display,position:s.position,width:s.width,minWidth:s.minWidth,maxWidth:s.maxWidth,
+      gridTemplateColumns:s.gridTemplateColumns,flexShrink:s.flexShrink,whiteSpace:s.whiteSpace,overflowX:s.overflowX}}];
+   }).sort((a,b)=>b.rect.right-a.rect.right||a.rect.width-b.rect.width).slice(0,50);
+   return {url:location.href,viewport:{width:innerWidth,height:innerHeight,scrollX,scrollY},
+    documentWidth:document.documentElement.scrollWidth,fonts:document.fonts.status,offenders};
+  }).catch(error=>({diagnosticError:String(error)}));
+  // Reuse the already-uploaded mobile artifact path even on early failure.
+  await page.screenshot({path:'qa/results/ux002-mobile.png',fullPage:true}).catch(()=>{});
+  await writeFile('qa/results/ux002-browser.json',JSON.stringify({status:'FAIL',error:String(e.stack||e),checks,jsErrors,failedLayout,layout},null,2));throw e;
+ }
  finally{await context.close()}
 }
 

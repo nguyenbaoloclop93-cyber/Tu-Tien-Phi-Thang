@@ -1,4 +1,4 @@
-const CACHE = 'tu-tien-shell-0.4.4-alpha.1-vanphap-r1';
+const CACHE = 'tu-tien-shell-0.4.4-alpha.1-vanphap-r2';
 const ASSETS = [
 './game/expansion/companions.js','./game/expansion/validate.js','./game/expansion/synergy.js','./game/expansion/sources.js','./game/expansion/companion-catalog.js','./game/expansion/quests.js','./game/expansion/catalog.js','./game/expansion/codex.js','./game/expansion/state.js','./game/expansion/gear.js','./game/expansion/artifacts.js','./ui/expansion-views.js','./ui/expansion-actions.js','./ui/collection-views.js','./ui/collection-actions.js','./ui/companion-views.js','./ui/companion-actions.js','./expansion.css',
   './game/settle.js',
