@@ -24,3 +24,15 @@ test('G6: group action limit grows with roster while remaining bounded',()=>{
  battleSlice(c,600,c.lastAt);
  assert(c.battle,'10 enemies must not retreat at 300 aggregate actions');
 });
+
+test('G6: boss phase transition happens once before enemy actions',()=>{
+ const a=AREAS.altar,d=createCharacter({name:'QA',avatar:'son',gender:'Nam',origin:'san',root:'hoa',body:'duong',talent:'kiem',difficulty:'normal',seed:'g6-boss-phase'},1740000000000);
+ d.stage=a.stage;d.realmLevel=1;d.journey.area=a.id;d.journey.visits[a.id]=5;d.hp=stats(d).hp;d.journey.mp=stats(d).mana;
+ startBattle(d,a.boss,d.lastAt,false,10);const b=d.battle,lead=b.squad[0];
+ lead.actor.hp=Math.floor(lead.actor.s.hp*.49);b.nextP=20000;b.nextPulse=20000;lead.ready=600;
+ for(const u of b.squad.slice(1))u.ready=20000;b.nextE=600;
+ battleSlice(d,600,d.lastAt);
+ assert.equal(lead.phase,2);const phases=b.lines.filter(x=>x.text.includes('giai đoạn II')).length;assert.equal(phases,1);
+ b.nextE=1200;lead.ready=1200;battleSlice(d,600,d.lastAt+600);
+ assert.equal(b.lines.filter(x=>x.text.includes('giai đoạn II')).length,1);
+});
