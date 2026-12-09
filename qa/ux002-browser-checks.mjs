@@ -43,7 +43,7 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   await page.locator('#modal [data-act="sourceEnemy:wolf"]').waitFor();
   await page.locator('#modal [data-act="sourceEnemy:wolf"]').click();
   await page.waitForFunction(()=>location.hash==='#combat');
-  await page.locator('main [data-act="pickEnemy:wolf"]').waitFor({state:'attached',timeout:15000});
+  await page.locator('main [data-act="pickEnemy:frostwyrm"]').waitFor({state:'attached',timeout:15000});
   checks.push('UX002: missing herb opens truthful drop map and navigates to Thanh Lang.');
   await page.evaluate(async id=>{
    const {editSlot}=await import('./game/storage.js');
@@ -59,8 +59,8 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   await page.evaluate(async()=>{
    const {createCharacter,stats}=await import('./game/engine.js');
    const {addSlot,setPref}=await import('./game/storage.js');
-   const c=createCharacter({name:'Nguyên Anh QA',avatar:'kiem',gender:'Không xác định',root:'kim',body:'duong',origin:'san',talent:'kiem',difficulty:'normal',seed:'ux002-combat'},Date.now());
-   c.stage=17;c.realmLevel=1;c.hp=stats(c).hp;c.journey.mp=stats(c).mana;c.journey.packSize=3;c.training=false;c.stones='9999';
+   const c=createCharacter({name:'Nguyên Anh QA',avatar:'kiem',gender:'Không xác định',root:'kim',body:'duong',origin:'san',talent:'kiem',difficulty:'easy',seed:'ux002-combat'},Date.now());
+   c.stage=17;c.realmLevel=1;c.hp=stats(c).hp;c.journey.mp=stats(c).mana;c.journey.area='glacier';c.journey.visits.glacier=3;c.journey.packSize=3;c.training=false;c.stones='9999';
    const inserted=await addSlot(c);setPref('active',inserted.id);
   });
   await page.goto(base+'/#combat',{waitUntil:'domcontentloaded'});await ready();await selection();
@@ -71,7 +71,7 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   const enemyIndex=page.locator('main .enemy-index');
   if(!(await enemyIndex.evaluate(el=>el.open)))await enemyIndex.locator('summary').click();
   await page.locator('main [data-act="pickEnemy:wolf"]').click();
-  await page.locator('main [data-act="fight:wolf"]').click();
+  await page.locator('main [data-act="fight:frostwyrm"]').click();
   await page.locator('main [data-act="skipBattle"]').click({timeout:15000});
   await page.locator('#modal[open]').getByText('Chiến lợi phẩm').waitFor({timeout:15000});
   const receipt=await page.evaluate(async()=>{
