@@ -43,7 +43,7 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   await page.locator('#modal [data-act="sourceEnemy:wolf"]').waitFor();
   await page.locator('#modal [data-act="sourceEnemy:wolf"]').click();
   await page.waitForFunction(()=>location.hash==='#combat');
-  if(!await page.locator('main [data-act="pickEnemy:wolf"]').count())throw Error('Source navigation did not open actual enemy roster');
+  await page.locator('main [data-act="pickEnemy:wolf"]').waitFor({state:'attached',timeout:15000});
   checks.push('UX002: missing herb opens truthful drop map and navigates to Thanh Lang.');
   await page.evaluate(async id=>{
    const {editSlot}=await import('./game/storage.js');
@@ -68,6 +68,8 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   if(await monsters.count()<10)throw Error('Ranked enemy roster not visible');
   if(!await page.locator('main .enemy-card.elite').count())throw Error('Elite enemy color legend missing');
   checks.push('UX002: classified/sorted enemy roster and unlock-labeled pack select visible.');
+  const enemyIndex=page.locator('main .enemy-index');
+  if(!(await enemyIndex.evaluate(el=>el.open)))await enemyIndex.locator('summary').click();
   await page.locator('main [data-act="pickEnemy:wolf"]').click();
   await page.locator('main [data-act="fight:wolf"]').click();
   await page.locator('main [data-act="skipBattle"]').click({timeout:15000});
