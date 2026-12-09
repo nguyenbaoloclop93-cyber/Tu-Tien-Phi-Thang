@@ -1,4 +1,4 @@
-const CACHE = 'tu-tien-shell-0.4.2-beta.1-xianlu-r2';
+const CACHE = 'tu-tien-shell-0.4.2-beta.1-xianlu-r3';
 const ASSETS = [
   './game/settle.js',
   './game/hunt.js',

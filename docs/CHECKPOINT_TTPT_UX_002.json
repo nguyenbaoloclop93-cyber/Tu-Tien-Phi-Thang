@@ -9,14 +9,14 @@
   "gate_status": "IN_PROGRESS",
   "tests": [
     {
-      "name": "node-local-pre-release-fix",
+      "name": "local-node-regression-after-preview-fixes",
       "status": "PASS",
-      "passed": 167,
+      "passed": 168,
       "failed": 0,
       "ci_url": null
     },
     {
-      "name": "exact-commit-ci-after-fix",
+      "name": "new-commit-independent-ci",
       "status": "NOT_VERIFIED",
       "passed": 0,
       "failed": 0,
@@ -29,36 +29,67 @@
     "sha": null,
     "status": "NOT_VERIFIED"
   },
+  "current_beta": {
+    "url": "https://tu-tien-phi-thang-beta.vercel.app/",
+    "sha": "88398bc135b3f3297f56778510d7c965d8a29f37",
+    "id": "dpl_E2xkWqTK1GugLeKkFfv5h5TxTJJw"
+  },
   "risks": [
-    "Real physical Android V0.4.2 acceptance not verified; Chromium viewport evidence only",
-    "New source commit requires all Player Beta CI jobs PASS before beta release",
-    "V7 saves are not readable by previous RC4 V6 client; rollback must preserve V7 data"
+    "Physical Android V0.4.2 acceptance remains NOT_VERIFIED.",
+    "Rollback to RC4 V6 cannot read V7 saves: preserve V7 data; never silently downgrade or delete.",
+    "Vercel server/function logs do not establish absence of client-side browser errors.",
+    "New candidate after Preview fixes requires fresh exact-SHA CI and deployment verification."
   ],
   "artifacts": [
-    "docs/APPROVED_SPEC_TTPT_UX_002.md",
-    "tests/ux002-xianlu.test.js",
-    "qa/ux002-browser-checks.mjs"
+    {
+      "name": "gate-v3-natural-economy",
+      "id": 16304682509,
+      "sha256": "35f7bec6bffab1d409048b0a5fb69695ecda75c72e731c10dfda1af81201a91f"
+    },
+    {
+      "name": "gate-v3-chromium",
+      "id": 16303154846,
+      "sha256": "c79ecbbd1c97cfbfd701bf0ffb1079b195b5437f2eabda8713c33b295ea78f18"
+    }
   ],
   "next_actions": [
-    "Verify all CI jobs at the remediation commit",
-    "Verify exact-SHA Preview and assets",
-    "Publish beta only on PASS, then verify alias/runtime and update release checkpoint"
+    "Commit Preview fixes with optimistic concurrency.",
+    "Verify new exact-SHA CI and Preview.",
+    "Promote verified candidate to beta, verify HTTPS/alias/assets/runtime and save final private checkpoint."
   ],
-  "updated_at": "2026-12-09T16:06:14.508Z",
-  "resume_base_sha": "0ab5a022fa90f46e213db7b88b4f5f47a31e292e",
-  "previous_ci": {
-    "sha": "0ab5a022fa90f46e213db7b88b4f5f47a31e292e",
-    "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48341714400",
-    "node": 164,
-    "chromium": 70,
-    "economy_365": 20,
-    "economy_1095": 2,
-    "status": "PASS_BEFORE_ADDITIONAL_FIXES"
+  "updated_at": "2026-12-09T23:20:42+07:00",
+  "drive_mirror": {
+    "status": "PASS",
+    "private_preflight_file": "https://drive.google.com/file/d/1yVKV2buV8VQxWs5h-_c9NK3-CA6E251w/view?usp=drivesdk",
+    "visibility": "owner_only_verified",
+    "original_folder_upload": "REJECTED_BY_AUTO_REVIEW_ANYONE_WRITER"
   },
-  "fixes": [
-    "P1: skip battle potion cooldown progression matches natural event simulation; preserve real settlement time and unrelated clocks",
-    "P1: skip within automatic hunt counts battle duration and obeys minute limit",
-    "P2: truthful realm labels for locked 3–10 enemy packs",
-    "P2: neutral tint for normal enemy rank; new PWA cache revision"
-  ]
+  "candidate_parent_sha": "a4655d9990b4301775f5c83546c39f054bdd1118",
+  "previous_exact_sha_ci": {
+    "sha": "a4655d9990b4301775f5c83546c39f054bdd1118",
+    "run_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48344881693",
+    "node": 167,
+    "chromium": 70,
+    "natural_365day": 20,
+    "full_1095day": 2,
+    "status": "PASS"
+  },
+  "preview_findings_fixed": [
+    "Default no-policy farm omitted kills/actions/damage/streak statistics; aggregate for every fight.",
+    "Hunt indicator did not refresh after start/stop while staying on a page; update hidden state on every refresh.",
+    "Version badge retained prior release name; label now Tiên Lộ Tân Sinh."
+  ],
+  "previous_preview_smoke": {
+    "sha": "a4655d9990b4301775f5c83546c39f054bdd1118",
+    "id": "dpl_7j8yyJPH9A2wzCbUjE5xKCssutD4",
+    "auth": "PASS",
+    "guide_7steps": "PASS",
+    "character_create": "PASS",
+    "breakthrough_material_gate": "PASS",
+    "material_source_navigation": "PASS",
+    "manual_itemized_rewards": "PASS",
+    "farm_navigation": "PASS",
+    "farm_summary_display": "NEEDS_REWORK",
+    "game_origin_console_errors": 0
+  }
 }

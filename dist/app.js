@@ -119,6 +119,8 @@ function patch(el, newEl) {
 }
 function refresh() {
   if (!document.querySelector('main'))return render();
+  const huntIndicator = app.querySelector('.hunt-running');
+  if (huntIndicator)huntIndicator.hidden = !character?.journey.farm.active;
   if (page === 'settings')return;
   const next = document.createElement('main');
   next.id = 'main';
@@ -586,3 +588,4 @@ async function init() {
   setInterval(paintBattleLine, 100)
 }
 init();
+

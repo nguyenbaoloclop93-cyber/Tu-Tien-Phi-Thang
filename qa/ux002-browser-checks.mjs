@@ -22,7 +22,7 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
    const {createCharacter}=await import('./game/engine.js');
    const {addSlot,setPref}=await import('./game/storage.js');
    const c=createCharacter({name:'Tân Sinh QA',avatar:'son',gender:'Không xác định',root:'moc',body:'pham',origin:'pham',talent:'minh',difficulty:'normal',seed:'ux002-newbie'},Date.now());
-   c.inventory.herb=0;c.training=false;
+   c.inventory.herb=0;c.training=false;c.journey.farm.max=1;
    const x=await addSlot(c);setPref('active',x.id);return x.id;
   });
   await page.reload({waitUntil:'domcontentloaded'});await ready();
@@ -56,6 +56,19 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
   if(stored.realmLevel!==1||stored.inventory.herb!==0)throw Error('Novice material gate not persisted');
   checks.push('UX002: real novice breakthrough consumes herb, persists level and displays success popup.');
   await page.locator('#modal [data-act="close"]').first().click();
+  // Verify the live indicator updates without a full page render, including
+  // automatic stop while the player is browsing another page.
+  await page.goto(base+'/#combat',{waitUntil:'domcontentloaded'});await ready();await selection();
+  await page.locator('main [data-act="farmStart"]').click();
+  await page.locator('.hunt-running').waitFor({state:'visible',timeout:15000});
+  await page.locator('[data-nav="bag"]').first().click();
+  await page.waitForFunction(()=>location.hash==='#bag');
+  await page.locator('.hunt-running').waitFor({state:'hidden',timeout:45000});
+  const stoppedFarm=await page.evaluate(async id=>{
+   const {rawSlot}=await import('./game/storage.js');return (await rawSlot(id)).current.journey.farm;
+  },id);
+  if(stoppedFarm.active||stoppedFarm.session.battles!==1)throw Error('Hunt indicator stopped before the real one-battle session ended');
+  checks.push('UX002: hunt indicator appears immediately and hides after automatic stop across page navigation.');
   await page.evaluate(async()=>{
    const {createCharacter,stats}=await import('./game/engine.js');
    const {addSlot,setPref}=await import('./game/storage.js');
@@ -105,3 +118,4 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
  }catch(e){await mkdir('qa/results',{recursive:true});await writeFile('qa/results/ux002-browser.json',JSON.stringify({status:'FAIL',error:String(e.stack||e),checks,jsErrors},null,2));throw e}
  finally{await context.close()}
 }
+
