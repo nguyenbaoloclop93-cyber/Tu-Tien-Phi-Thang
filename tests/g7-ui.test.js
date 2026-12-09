@@ -8,9 +8,9 @@ import {changesView} from '../dist/ui/adventure-views.js';
 test('G7: version, cache and PWA manifest coherent without save schema increment',()=>{
  assert.equal(VERSION,'0.4.1-rc.3');assert.equal(SAVE_VERSION,5);
  assert.equal(JSON.parse(fs.readFileSync('package.json')).version,VERSION);
- assert.match(fs.readFileSync('dist/index.html','utf8'),/app-version" content="0\\.4\\.1-rc\\.3/);
- assert.match(fs.readFileSync('dist/sw.js','utf8'),/0\\.4\\.1-rc\\.3-development/);
- assert.match(changesView(),/V0\\.4\\.1 RC3/);
+ assert.match(fs.readFileSync('dist/index.html','utf8'),/app-version" content="0[.]4[.]1-rc[.]3/);
+ assert.match(fs.readFileSync('dist/sw.js','utf8'),/0[.]4[.]1-rc[.]3-development/);
+ assert.match(changesView(),/V0[.]4[.]1 RC3/);
  const manifest=JSON.parse(fs.readFileSync('dist/manifest.webmanifest','utf8'));
  assert(manifest.icons.length>=2);assert.equal(manifest.display,'standalone');
 });
