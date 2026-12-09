@@ -25,8 +25,14 @@ export async function runUx002BrowserChecks(browser,base='http://127.0.0.1:4177'
    c.inventory.herb=0;c.training=false;
    const x=await addSlot(c);setPref('active',x.id);return x.id;
   });
-  await page.reload({waitUntil:'domcontentloaded'});await ready();await selection();
-  await page.locator('[data-act="guideOpen"]').first().click();
+  await page.reload({waitUntil:'domcontentloaded'});await ready();
+  await page.waitForTimeout(250);
+  // The real onboarding modal may open automatically for a newly created character.
+  const guide=page.locator('#modal[open] [data-act="guideNext"]');
+  if(!(await guide.count())){
+   await selection();await page.waitForTimeout(120);
+   if(!(await guide.count()))await page.locator('[data-act="guideOpen"]').first().click();
+  }
   await page.locator('#modal[open]').getByText('Sơ Nhập Tiên Môn').first().waitFor();
   for(let i=1;i<7;i++)await page.locator('#modal [data-act="guideNext"]').click();
   await page.locator('#modal [data-act="guideFinish"]').click();
