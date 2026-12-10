@@ -1,5 +1,7 @@
 # OPT Gate F — nghiên cứu heap và quyết định tối ưu bổ sung
 
+> Hồ sơ nghiên cứu lịch sử trên snapshot `8d0243d`. Các ngưỡng và kết luận dưới đây giữ nguyên tại thời điểm đo. Ngưỡng khởi động hiện hành đã được chủ dự án điều chỉnh từ 30% xuống 20% ngày 10/12/2026; xem [bản ghi phê duyệt](qa/opt-r2-boot-heap/acceptance-adjustment-20261210.json).
+
 ## Kết luận và thay đổi được chọn
 
 Chỉ nhận phương án **đếm số mục đồ giám mà chưa tạo mảng khóa hiển thị**. Phương án này giảm 58.284 byte heap ở trung vị của ba mẫu thăm dò, tương đương 1,43% so với control cùng lượt. Nó giữ nguyên giới hạn xác thực claim, toàn bộ ID, thứ tự khóa, dữ liệu catalog và khả năng tra cứu khi người chơi mở đồ giám.

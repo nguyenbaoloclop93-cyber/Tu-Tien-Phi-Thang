@@ -29,6 +29,13 @@ jobs:
         env:
           TTPT_CATALOG_TEST_ROOT: .build/runtime
         run: node --test tests/opt-lazy-catalog-public.test.js tests/opt-lazy-catalog-gameplay.test.js tests/opt-lazy-catalog-labels.test.js
+      - name: Compiled cultivation exact time boundaries (12 cases)
+        env:
+          TTPT_CATALOG_TEST_ROOT: .build/runtime
+        run: |
+          mkdir -p qa/results
+          node --test tests/opt-cultivation-boundary.test.js > qa/results/compiled-cultivation-boundary.tap
+          cat qa/results/compiled-cultivation-boundary.tap
       - name: Compiled client module ABI and singleton bindings
         run: |
           mkdir -p qa/results
@@ -52,6 +59,7 @@ jobs:
           tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner -cf release-runtime/TTPT_V045_COMPILED_RUNTIME.tar -C .build runtime
           cp .build/runtime/build-manifest.json release-runtime/build-manifest.json
           cp qa/results/compiled-runtime-abi.json release-runtime/compiled-runtime-abi.json
+          cp qa/results/compiled-cultivation-boundary.tap release-runtime/compiled-cultivation-boundary.tap
           sha256sum release-runtime/TTPT_V045_COMPILED_RUNTIME.tar release-runtime/build-manifest.json > release-runtime/SHA256.txt
       - uses: actions/upload-artifact@v4
         with:

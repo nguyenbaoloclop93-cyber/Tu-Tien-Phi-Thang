@@ -1,0 +1,43 @@
+{
+  "source_sha": "b81223e4bc00083602415bdde3dc2043a2a08cd0",
+  "run_id": 48471905944,
+  "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48471905944",
+  "overall": "FAIL",
+  "compiled_client_sha256": "92ba700cca74465ebb3720789f2562a84996fa80fb3d35ca95099cc6d32de0f8",
+  "node_passed": 650,
+  "compiled_portable_passed": 53,
+  "natural_cases_passed": 60,
+  "offline_cases_passed": 24,
+  "exact_sha_economy_verification": "PASS",
+  "metrics": {
+    "cold_boot": {
+      "baseline": 1611,
+      "candidate": 1184.1,
+      "unit": "ms",
+      "required_reduction": 0.3,
+      "status": "FAIL"
+    },
+    "whole_retained_heap": {
+      "baseline": 4146644,
+      "candidate": 3188048,
+      "unit": "bytes",
+      "required_reduction": 0.2,
+      "status": "PASS"
+    },
+    "offline": {
+      "baseline": 1.464151,
+      "candidate": 1.371306,
+      "unit": "ms",
+      "required_reduction": 0.4,
+      "status": "FAIL"
+    }
+  },
+  "browser_failure": "Legacy test helper required a hidden desktop nav element on compact mobile. Source fix passes 310 checks locally; not yet a CI result.",
+  "evidence_artifacts": {
+    "source": 16366905197,
+    "runtime": 16366805479,
+    "browser": 16366068419,
+    "economy_aggregate": 16367375048
+  },
+  "deployment": "Not performed"
+}

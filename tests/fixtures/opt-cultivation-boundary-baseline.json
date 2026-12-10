@@ -1,0 +1,530 @@
+{
+  "sourceSha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+  "syntheticOnly": true,
+  "provenance": {
+    "baselineArchiveSha256": "f251f8ddc8e6527bb88df0fa327fd286d3f408fe4c09cc442ba752c241a7b34a",
+    "baselineArchiveBytes": 1559054,
+    "moduleSha256": {
+      "dist/game/engine.js": "4d05bef3a544b1874577b2cbea6fb1b30a7216da4eff943a1732694c1ccad349",
+      "dist/game/data.js": "88bc5907e02f70659b58c2be78731e87fb36e5ce734fa28d649c708bdb58bbb8",
+      "dist/game/realm-level.js": "3e9949b8226c520719b4ffaf221a0cfa9e86a363f476a6ace34187530e776d4d",
+      "dist/game/qi-ledger.js": "352e445ac7b7fc3a382f280257c58dd30b5c97b9c9893f519e449a7ef5dda1d7"
+    },
+    "oracle": "Public createCharacter, stats, cultivationCriticalInfo and advance from the extracted V0.4.4 baseline; no candidate kernel or calculated expected rolls."
+  },
+  "options": {
+    "name": "Boundary oracle QA",
+    "root": "moc",
+    "avatar": "son",
+    "body": "pham",
+    "origin": "pham",
+    "gender": "Không xác định",
+    "talent": "minh",
+    "seed": "kernel-boundary-e8d5584",
+    "difficulty": "normal"
+  },
+  "initial": {
+    "qi": "987654321012345678901234567890",
+    "carry": 99999
+  },
+  "rows": [
+    {
+      "name": "2^31 / realm 0 / online",
+      "boundarySeconds": 2147483648,
+      "realm": 0,
+      "offline": false,
+      "startAt": 2147483347500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678901236196420",
+        "carry": 33899,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 2147483948499,
+        "stage": 0,
+        "realmLevel": 0,
+        "hp": 116,
+        "mp": 35,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 5,
+          "bonus": 50,
+          "realm": 1
+        },
+        "report": null
+      }
+    },
+    {
+      "name": "2^31 / realm 0 / offline",
+      "boundarySeconds": 2147483648,
+      "realm": 0,
+      "offline": true,
+      "startAt": 2147483347500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678901235870836",
+        "carry": 87099,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 2147483948499,
+        "stage": 0,
+        "realmLevel": 0,
+        "hp": 116,
+        "mp": 35,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 5,
+          "bonus": 50,
+          "realm": 1
+        },
+        "report": {
+          "dao": {
+            "insight": 0,
+            "uses": 0,
+            "points": 0,
+            "base": 0,
+            "xp": 0,
+            "channels": 0
+          },
+          "elapsed": 600999,
+          "ms": 600999,
+          "gain": "1302946",
+          "stones": "0",
+          "loot": [],
+          "wins": 0,
+          "battles": 0,
+          "pills": 0,
+          "earned": "0",
+          "spent": "0",
+          "drops": 0,
+          "reason": ""
+        }
+      }
+    },
+    {
+      "name": "2^31 / realm 1 / online",
+      "boundarySeconds": 2147483648,
+      "realm": 1,
+      "offline": false,
+      "startAt": 2147483347500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678901236652359",
+        "carry": 59399,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 2147483948499,
+        "stage": 1,
+        "realmLevel": 1,
+        "hp": 130,
+        "mp": 39,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 5,
+          "bonus": 50,
+          "realm": 1
+        },
+        "report": null
+      }
+    },
+    {
+      "name": "2^31 / realm 1 / offline",
+      "boundarySeconds": 2147483648,
+      "realm": 1,
+      "offline": true,
+      "startAt": 2147483347500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678901236235588",
+        "carry": 27499,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 2147483948499,
+        "stage": 1,
+        "realmLevel": 1,
+        "hp": 130,
+        "mp": 39,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 5,
+          "bonus": 50,
+          "realm": 1
+        },
+        "report": {
+          "dao": {
+            "insight": 0,
+            "uses": 0,
+            "points": 0,
+            "base": 0,
+            "xp": 0,
+            "channels": 0
+          },
+          "elapsed": 600999,
+          "ms": 600999,
+          "gain": "1667698",
+          "stones": "0",
+          "loot": [],
+          "wins": 0,
+          "battles": 0,
+          "pills": 0,
+          "earned": "0",
+          "spent": "0",
+          "drops": 0,
+          "reason": ""
+        }
+      }
+    },
+    {
+      "name": "2^31 / realm 10 / online",
+      "boundarySeconds": 2147483648,
+      "realm": 10,
+      "offline": false,
+      "startAt": 2147483347500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678918169733524",
+        "carry": 6799,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 2147483948499,
+        "stage": 37,
+        "realmLevel": 1,
+        "hp": 7683,
+        "mp": 2318,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 15,
+          "bonus": 100,
+          "realm": 10
+        },
+        "report": null
+      }
+    },
+    {
+      "name": "2^31 / realm 10 / offline",
+      "boundarySeconds": 2147483648,
+      "realm": 10,
+      "offline": true,
+      "startAt": 2147483347500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678914782699985",
+        "carry": 25499,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 2147483948499,
+        "stage": 37,
+        "realmLevel": 1,
+        "hp": 7683,
+        "mp": 2318,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 15,
+          "bonus": 100,
+          "realm": 10
+        },
+        "report": {
+          "dao": {
+            "insight": 0,
+            "uses": 0,
+            "points": 0,
+            "base": 0,
+            "xp": 0,
+            "channels": 0
+          },
+          "elapsed": 600999,
+          "ms": 600999,
+          "gain": "13548132095",
+          "stones": "0",
+          "loot": [],
+          "wins": 0,
+          "battles": 0,
+          "pills": 0,
+          "earned": "0",
+          "spent": "0",
+          "drops": 0,
+          "reason": ""
+        }
+      }
+    },
+    {
+      "name": "2^32 / realm 0 / online",
+      "boundarySeconds": 4294967296,
+      "realm": 0,
+      "offline": false,
+      "startAt": 4294966995500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678901236207064",
+        "carry": 33899,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 4294967596499,
+        "stage": 0,
+        "realmLevel": 0,
+        "hp": 116,
+        "mp": 35,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 5,
+          "bonus": 50,
+          "realm": 1
+        },
+        "report": null
+      }
+    },
+    {
+      "name": "2^32 / realm 0 / offline",
+      "boundarySeconds": 4294967296,
+      "realm": 0,
+      "offline": true,
+      "startAt": 4294966995500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678901235879352",
+        "carry": 87099,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 4294967596499,
+        "stage": 0,
+        "realmLevel": 0,
+        "hp": 116,
+        "mp": 35,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 5,
+          "bonus": 50,
+          "realm": 1
+        },
+        "report": {
+          "dao": {
+            "insight": 0,
+            "uses": 0,
+            "points": 0,
+            "base": 0,
+            "xp": 0,
+            "channels": 0
+          },
+          "elapsed": 600999,
+          "ms": 600999,
+          "gain": "1311462",
+          "stones": "0",
+          "loot": [],
+          "wins": 0,
+          "battles": 0,
+          "pills": 0,
+          "earned": "0",
+          "spent": "0",
+          "drops": 0,
+          "reason": ""
+        }
+      }
+    },
+    {
+      "name": "2^32 / realm 1 / online",
+      "boundarySeconds": 4294967296,
+      "realm": 1,
+      "offline": false,
+      "startAt": 4294966995500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678901236665983",
+        "carry": 59399,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 4294967596499,
+        "stage": 1,
+        "realmLevel": 1,
+        "hp": 130,
+        "mp": 39,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 5,
+          "bonus": 50,
+          "realm": 1
+        },
+        "report": null
+      }
+    },
+    {
+      "name": "2^32 / realm 1 / offline",
+      "boundarySeconds": 4294967296,
+      "realm": 1,
+      "offline": true,
+      "startAt": 4294966995500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678901236246488",
+        "carry": 27499,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 4294967596499,
+        "stage": 1,
+        "realmLevel": 1,
+        "hp": 130,
+        "mp": 39,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 5,
+          "bonus": 50,
+          "realm": 1
+        },
+        "report": {
+          "dao": {
+            "insight": 0,
+            "uses": 0,
+            "points": 0,
+            "base": 0,
+            "xp": 0,
+            "channels": 0
+          },
+          "elapsed": 600999,
+          "ms": 600999,
+          "gain": "1678598",
+          "stones": "0",
+          "loot": [],
+          "wins": 0,
+          "battles": 0,
+          "pills": 0,
+          "earned": "0",
+          "spent": "0",
+          "drops": 0,
+          "reason": ""
+        }
+      }
+    },
+    {
+      "name": "2^32 / realm 10 / online",
+      "boundarySeconds": 4294967296,
+      "realm": 10,
+      "offline": false,
+      "startAt": 4294966995500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678918268337252",
+        "carry": 6799,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 4294967596499,
+        "stage": 37,
+        "realmLevel": 1,
+        "hp": 7683,
+        "mp": 2318,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 15,
+          "bonus": 100,
+          "realm": 10
+        },
+        "report": null
+      }
+    },
+    {
+      "name": "2^32 / realm 10 / offline",
+      "boundarySeconds": 4294967296,
+      "realm": 10,
+      "offline": true,
+      "startAt": 4294966995500,
+      "elapsed": 600999,
+      "expected": {
+        "qi": "987654321012345678914861582965",
+        "carry": 25499,
+        "rng": 3975387240,
+        "worldMs": 600999,
+        "lastAt": 4294967596499,
+        "stage": 37,
+        "realmLevel": 1,
+        "hp": 7683,
+        "mp": 2318,
+        "healCarry": 249,
+        "mpCarry": 999,
+        "stones": "12",
+        "training": true,
+        "autoBreak": false,
+        "cultivationMs": 600999,
+        "critical": {
+          "chance": 15,
+          "bonus": 100,
+          "realm": 10
+        },
+        "report": {
+          "dao": {
+            "insight": 0,
+            "uses": 0,
+            "points": 0,
+            "base": 0,
+            "xp": 0,
+            "channels": 0
+          },
+          "elapsed": 600999,
+          "ms": 600999,
+          "gain": "13627015075",
+          "stones": "0",
+          "loot": [],
+          "wins": 0,
+          "battles": 0,
+          "pills": 0,
+          "earned": "0",
+          "spent": "0",
+          "drops": 0,
+          "reason": ""
+        }
+      }
+    }
+  ]
+}

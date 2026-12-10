@@ -21,7 +21,9 @@ const metric=(id,label,before,after,target,unit)=>{
  return {id,label,before,after,unit,targetReduction:target,reduction,status:reduction>=target?'PASS':'HOLD'};
 };
 const metrics=[
- metric('coldBoot','Cold application ready',browser.runs.baseline.bootMs,browser.runs.candidate.bootMs,.30,'ms'),
+ // Owner-approved adjustment on 2026-12-10: cold boot 30% -> 20%.
+ // Workload, readiness and the other five thresholds remain unchanged.
+ metric('coldBoot','Cold application ready',browser.runs.baseline.bootMs,browser.runs.candidate.bootMs,.20,'ms'),
  metric('offline','Eight-hour deterministic offline cultivation',baseline.offlineMs.median,candidate.offlineMs.median,.40,'ms'),
  metric('heavyScreen','Heavy log screen processing',baseline.logRenderMs.median,candidate.logRenderMs.median,.40,'ms'),
  metric('memory','Whole retained JavaScript heap after explicit GC',browser.runs.baseline.heapBytes,browser.runs.candidate.heapBytes,.20,'bytes'),

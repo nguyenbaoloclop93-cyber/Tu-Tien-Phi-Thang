@@ -104,7 +104,7 @@ Không có P0/P1 đang mở được biết sau review độc lập. Đây là k
 
 `player-beta-ci.yml` chạy unit, build, browser, migration/storage20.000 commits, kiểm tra click, PWA update, mô phỏng economy cũ, sáu shard natural đủ60 ca ×1.095 ngày và matrix24 offline có manager bật. `qa/verify-opt-ci.mjs` kiểm đúng release SHA, runtime hash,60 case duy nhất, tám checkpoint và24 offline case từ artifact thật.
 
-`qa/opt-performance-gate.mjs` bắt buộc so sánh các mục tiêu R2: mở game30%, ngoại tuyến40%, trang nặng40%, whole retained JS heap20%, ghi save dư50%, click60%. Metric thiếu hoặc chưa đạt giữ trạng tháiHOLD và trả exit1. Không thay mục tiêu bộ nhớ bằng số DOM node, không lấy lượng assertion làm số kịch bản, không coi chỉ số trên Node là đo thiết bị di động.
+`qa/opt-performance-gate.mjs` bắt buộc so sánh các mục tiêu R2 sau [điều chỉnh được chủ dự án yêu cầu ngày 10/12/2026](qa/opt-r2-boot-heap/acceptance-adjustment-20261210.json): mở game20%, ngoại tuyến40%, trang nặng40%, whole retained JS heap20%, ghi save dư50%, click60%. Metric thiếu hoặc chưa đạt giữ trạng tháiHOLD và trả exit1. Không thay mục tiêu bộ nhớ bằng số DOM node, không lấy lượng assertion làm số kịch bản, không coi chỉ số trên Node là đo thiết bị di động.
 
 Mã nguồn được đóng gói từ Git commit trong CI, có `SOURCE_SHA.txt` và SHA-256 của zip. Checkpointv2 và báo cáo kết quả được lưu ở commit hồ sơ tiếp theo để trỏ đúng candidate SHA mà không tự tham chiếu vô hạn. Drive mirror bổ sung bị auto-review từ chối trong phiên này; checkpoint vẫn được giữ trong Git đã được chủ dự án cho phép.
 

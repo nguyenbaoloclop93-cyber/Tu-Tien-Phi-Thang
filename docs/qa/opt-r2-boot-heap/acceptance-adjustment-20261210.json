@@ -1,0 +1,19 @@
+{
+  "spec": "TTPT-OPT-001-R2",
+  "observed_at": "2026-12-10T11:40:49+07:00",
+  "authorization": "explicit_user_instruction",
+  "user_instruction": "Giảm mốc 30% xuống còn 20%",
+  "metric": "coldBoot",
+  "previous_target_reduction": 0.30,
+  "approved_target_reduction": 0.20,
+  "retained_heap_target_reduction": 0.20,
+  "unchanged": [
+    "baseline source e8d55847901d47d1b8a22caa79dd65c05a338165",
+    "benchmark workload and seven samples per version",
+    "loaded profile readiness after committed settlement",
+    "whole retained JavaScript heap after explicit GC",
+    "offline 40%, heavy screen 40%, redundant writes 50%, clicks 60%",
+    "saveVersion 8 and all data integrity requirements"
+  ],
+  "historical_results_policy": "Keep original verdicts and thresholds. Evaluate the final source in a new CI run under the explicitly revised target."
+}

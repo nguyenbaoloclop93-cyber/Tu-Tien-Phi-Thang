@@ -1,0 +1,47 @@
+{
+  "stage": "PRECOMMIT_LOCAL_VERIFICATION",
+  "created_at": "2026-12-10T04:43:08.910305+00:00",
+  "source_sha": null,
+  "compiled_client_sha256": "c0b653cd9caaadf9110528c03264a476f3f8f36fe30f806e5fac3e92f651ff73",
+  "node": {
+    "passed": 662,
+    "failed": 0,
+    "skipped": 0
+  },
+  "compiled_catalog": {
+    "passed": 53,
+    "failed": 0
+  },
+  "compiled_cultivation_boundaries": {
+    "passed": 12,
+    "failed": 0
+  },
+  "compiled_abi": {
+    "status": "PASS",
+    "modules": 119,
+    "functions": 699,
+    "sourceModuleSHA256": "5652735339abae23ea2a29ab14722fd565a03337172d1fbec0dff7e2087ae2f6",
+    "emittedModuleSHA256": "b84dd8006ea36c73f96daa88fd414460202f50ea70831ba92e22e82905a8b6a5"
+  },
+  "core_performance": {
+    "oracle_exact": true,
+    "offline_reduction": 0.7895257601495503,
+    "heavy_screen_reduction": 0.9734187752023076
+  },
+  "active_targets": {
+    "cold_boot": 0.2,
+    "heap": 0.2
+  },
+  "browser_status": "Final-source browser metrics will be measured in exact-source CI. No earlier sample is relabeled for this runtime.",
+  "excluded_probes": [
+    "CSS content-visibility probe not integrated",
+    "aggregate minifySyntax probe not integrated"
+  ],
+  "evidence_logs_sha256": {
+    "final-revised-node.log": "7e3e116d98ff480009bb45ad22dcddf24f73ba3bf7827fb0760f3d68069080d7",
+    "final-revised-build.log": "78c7871dd744fb2bb5929b1a7cb28f7956f0fa514772c60f775d87d1ed4ab3a0",
+    "final-revised-compiled-catalog.log": "a0c88581da9c4e263cbb7b1eda32a7826cb4653b348c45d6319f3de909780319",
+    "final-revised-compiled-boundary.log": "7ec53e41a4801d75eb0ea64b9330928f3d4941d7276b38600559b453fc2f617f",
+    "final-revised-compiled-abi.json": "b835b74d4b5017f2d4d123dbc85a33074547319197c699fe8b09416d5285ba4e"
+  }
+}

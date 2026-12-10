@@ -10,6 +10,7 @@ const out=document.querySelector('#checks'),result=document.querySelector('#resu
 let count=0;const check=(condition,name)=>{if(!condition)throw Error(name);out.append(Object.assign(document.createElement('li'),{textContent:name}));count++};
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const until=async(fn,description='Giao diện chưa sẵn sàng.')=>{for(let i=0;i<400;i++){if(await fn())return;await wait(50)}throw Error(description)};
+const pageHeadings={overview:'Tổng quan',character:'Nhân vật',cultivate:'Tu luyện',combat:'Chiến đấu',bag:'Túi đồ',realms:'Cảnh giới',log:'Nhật ký',settings:'Cài đặt',dao:'Tu đạo',world:'Bản đồ',equipment:'Trang bị',professions:'Bách Nghệ',market:'Thương hội',shop:'Thương nhân',achievements:'Thành tựu'};
 const bus=new BroadcastChannel('ttpt-browser-qa');
 if(new URLSearchParams(location.search).has('peer')){
  frame.remove();result.textContent='Tab thứ hai đã sẵn sàng.';
@@ -117,7 +118,7 @@ try{
  for(const width of [320,390,768,1366]){
   frame.style.width=width+'px';const w=frame.contentWindow,doc=frame.contentDocument;
   if(doc.querySelector('dialog[open]'))doc.querySelector('[data-act="close"]')?.click();
-  for(const [key,title] of Object.entries({overview:'Tổng quan',character:'Nhân vật',cultivate:'Tu luyện',combat:'Chiến đấu',bag:'Túi đồ',realms:'Cảnh giới',log:'Nhật ký',settings:'Cài đặt',dao:'Tu đạo',world:'Bản đồ',equipment:'Trang bị',professions:'Bách Nghệ',market:'Thương hội',shop:'Thương nhân',achievements:'Thành tựu'})){
+  for(const [key,title] of Object.entries(pageHeadings)){
    w.location.hash=key;await until(()=>doc.querySelector('main h1')?.textContent===title);await wait(20);
    if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1)throw Error('Tràn ngang tại '+width+' px, '+title+': '+doc.documentElement.scrollWidth+' > '+doc.documentElement.clientWidth+' · '+Array.from(doc.querySelectorAll('*')).filter(el=>el.getBoundingClientRect().right>doc.documentElement.clientWidth+1).slice(0,8).map(el=>el.tagName+'.'+String(el.className).slice(0,45)+'@'+el.getBoundingClientRect().right.toFixed(1)).join('; '))
   }
@@ -135,7 +136,7 @@ try{
  // storage module/token. A parent-frame writer must not bypass the app lease.
  const appStorage=()=>frame.contentWindow.eval('import("./game/storage.js")');
  const editFixtureInApp=async(id,change)=>(await appStorage()).editSlot(id,change);
- const go=async(key)=>{frame.contentWindow.location.hash=key;await until(()=>q('main')&&q('.navitem.active')?.dataset.nav===key,'Điều hướng tới '+key)};
+ const go=async(key)=>{if(!Object.hasOwn(pageHeadings,key))throw Error('Chưa có tiêu đề kiểm thử cho '+key);frame.contentWindow.location.hash=key;await until(()=>frame.contentWindow.location.hash==='#'+key&&q('main h1')?.textContent===pageHeadings[key],'Điều hướng tới '+key)};
  const click=async(sel)=>{await until(()=>q(sel)&&!q(sel).disabled,'Chưa thấy '+sel);q(sel).click()};
  const change=(sel,value)=>{q(sel).value=value;q(sel).dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))};
  const slot=async()=>(await rawSlot(copy.id)).current;
