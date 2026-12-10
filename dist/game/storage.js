@@ -16,6 +16,7 @@ import {VERSION, SAVE_VERSION, STAGES, ROOTS, ORIGINS, QUALITIES, AVATARS, GENDE
 import {stats} from './engine.js';
 import {validOptimization} from './optimization/state.js';
 import {OPT_VERSION} from './optimization/catalog.js';
+import {validSect,SECT_VERSION} from './sect/state.js';
 import {WRITER_LEASE_MS, WriterConflict, RevisionConflict, leaseStatus, makeLease, assertWriter, extendLease, retireLease, canResumeLease} from './save-session.js';
 export {WRITER_LEASE_MS, WriterConflict, RevisionConflict} from './save-session.js';
 const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -59,6 +60,8 @@ export function readSave(raw) {
   if (raw.saveVersion > SAVE_VERSION)throw new NewerSave('Bản lưu thuộc phiên bản mới hơn. Hãy mở bằng phiên bản game tương thích.');
   if (obj(raw.optimization) && int(raw.optimization.version, 1) && raw.optimization.version > OPT_VERSION)
     throw new NewerSave('Dữ liệu tự động hóa thuộc phiên bản mới hơn. Hãy mở bằng phiên bản game tương thích.');
+  if (obj(raw.sect) && int(raw.sect.version, 1) && raw.sect.version > SECT_VERSION)
+    throw new NewerSave('Dữ liệu tông môn thuộc phiên bản mới hơn. Hãy mở bằng phiên bản game tương thích.');
   if(raw.saveVersion<7&&!int(raw.carry,0,999))throw Error('Phần lẻ tu vi của bản lưu cũ không hợp lệ.');
   let c = structuredClone(raw);
   while (c.saveVersion < SAVE_VERSION) {
@@ -80,7 +83,7 @@ export function readSave(raw) {
   const limits={minGrade:[1,5],stoneReserve:[0,999999999],pillReserve:[0,999999999],qiReserve:[0,Number.MAX_SAFE_INTEGER],maxRetries:[1,100],stopRank:[0,600]};
   const validPlan=c.breakPlan===undefined || (obj(c.breakPlan) && Object.entries(c.breakPlan).every(([k,v])=>
     ['autoMinor','autoPhase','autoMajor','optionalPill'].includes(k) ? typeof v==='boolean' : Object.hasOwn(limits,k) && int(v,...limits[k])));
-  if (!validOfflineRun(c.offlineRun) || !validPlan || !ok || !validAdventure(c) || !validDao(c) || !validTrades(c) || !validExpansion(c) || !validOptimization(c) || c.hp > stats(c).hp || c.journey.mp>stats(c).mana)throw Error('Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.');
+  if (!validOfflineRun(c.offlineRun) || !validPlan || !ok || !validAdventure(c) || !validDao(c) || !validTrades(c) || !validExpansion(c) || !validOptimization(c) || !validSect(c) || c.hp > stats(c).hp || c.journey.mp>stats(c).mana)throw Error('Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.');
   if (c.battle !== null) {
     const b = c.battle;
     if(b?.model===2){if(!validBattle(b,c)||!validDaoFight(b))throw Error('Trạng thái chiến đấu không hợp lệ.');return c}
@@ -341,6 +344,8 @@ export async function editSlot(id, change, options = {}) {
             const checked = readSave(c), revision = nextRevision(row);
             if (!originalPreserved && before.optimization === undefined && checked.optimization !== undefined)
               preserve(tx, id, row, 'optimization-v1-upgrade');
+            if (!originalPreserved && before.sect === undefined && checked.sect !== undefined)
+              preserve(tx, id, row, 'sect-v1-upgrade');
             os.put({...row, id, current: checked, backup: before, revision});
             if (operationId !== undefined) tx.objectStore('receipts').add({id: [id, operationId], slot: id, operationId, at: now(), revision, value: resultValue});
             done({c: checked, value: resultValue, recovered, revision, duplicate: false});

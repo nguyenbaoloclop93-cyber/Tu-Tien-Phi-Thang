@@ -2,8 +2,9 @@ import {AREAS,ENEMIES} from '../world.js';
 import {realmOf} from '../expansion/catalog.js';
 import {credit,requirePeace} from '../expansion/state.js';
 import {startBattle,visit,retreat,gate} from '../combat.js';
-import {ensureOptimization,appendJournal,validTime,reconcileState} from './state.js';
+import {ensureOptimization,appendJournal,validTime,reconcileState,decimal} from './state.js';
 import {towerDefinition} from './deterministic.js';
+import {readSave} from '../storage.js';
 export function towerFloorInfo(c,floor=(c.optimization?.tower.cleared||0)+1,now=c.lastAt){
  const def=towerDefinition(floor);if(!def)return null;const {realm,enemy,boss}=def,area=AREAS[def.area];
  let reason=realmOf(c)<realm?'Cần đạt đại cảnh giới '+realm:null;
@@ -21,6 +22,7 @@ export function startTowerChallenge(c,now=c.lastAt){
  startBattle(working,info.enemy,now,false,1);
  working.optimization.tower.active={floor:info.floor,enemy:info.enemy,receipt:working.battle.receipt,started:now};
  appendJournal(working,'tower','Thí luyện tầng '+info.floor,info.name+(info.boss?' · Boss':''),now);
+ readSave(working);
  reconcileState(c,working);return c.optimization.tower.active;
 }
 export function settleTower(c,now=c.lastAt){
@@ -33,7 +35,7 @@ export function settleTower(c,now=c.lastAt){
   // A full bag must not erase a proved victory if a later ordinary fight
   // replaces journey.lastFight. Persist the receipt until all rewards fit.
   active.wonAt=at;
-  if(Object.entries(info.reward.items).some(([id,n])=>(c.inventory[id]||0)+n>999999999))return false;
+  if(!decimal(String(BigInt(c.stones)+BigInt(info.reward.stones)))||Object.entries(info.reward.items).some(([id,n])=>(c.inventory[id]||0)+n>999999999))return false;
   c.stones=String(BigInt(c.stones)+BigInt(info.reward.stones));for(const [id,n] of Object.entries(info.reward.items))credit(c,id,n);
   t.cleared=active.floor;
  }

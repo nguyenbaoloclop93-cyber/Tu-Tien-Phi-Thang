@@ -1,8 +1,4 @@
-import {vanPhapControls} from './ui/expansion-actions.js';
-import {optimizationControls} from './ui/optimization-actions.js';
 import {withStatsSnapshot} from './game/stats.js';
-import {collectionControls} from './ui/collection-actions.js';
-import {companionControls} from './ui/companion-actions.js';
 import {decorateItems} from './ui/item-label.js';
 import {perform} from './game/dao-play.js';
 import {advanceInfo} from './game/engine.js';
@@ -10,19 +6,16 @@ import {startAscent,ascentChoice} from './game/ascension-trials.js';
 import {settleSlot} from './game/settle.js';
 import {playbackRate} from './game/turns.js';
 import {bagDefaults} from './game/bag.js';
-import {tradeScreen} from './ui/trade-views.js';
-import {tradeControls} from './ui/trade-actions.js';
+import {newDaoScreen,tradeScreen} from './ui/screen-state.js';
+import {createControllerLoader,controllerForCommand} from './ui/controller-loader.js';
+import {getView,loadView} from './ui/page-loader.js';
 import {sessionOpen,showGate} from './session.js';
-import {daoControls,newDaoScreen} from './ui/dao-actions.js';
-import {adventureControls} from './ui/adventure-actions.js';
 import {retreat,skipBattle} from './game/combat.js';
-import {guideHtml,GUIDE} from './ui/guide.js';
-import {combatResultView} from './ui/adventure-views.js';
 import {VERSION, STAGES, AVATARS, ORIGINS, DIFFICULTIES, CUSTOM, MONSTERS, qiN, formatN} from './game/data.js';
 import {createCharacter, advance, breakthrough, startBattle, setTraining, useItem, log} from './game/engine.js';
 import {readSave, selectCopy, listSlots, addSlot, editSlot, rawSlot, pref, setPref, acquireWriter,renewWriter,releaseWriter,prepareWriterHandoff,writerStatus,onStorageEvent,inspectSlot,previewImport,importSlot,exportSlot,recoverSlot,WriterConflict} from './game/storage.js';
 import {ico} from './ui/icons.js';
-import {navs, esc, sidebar, topbar, mobileNav, content, creator, originHint, traitHint, customFields, dialogHead, action, slotView, details, duration} from './ui/views.js';
+import {navs, esc, sidebar, topbar, mobileNav, content, loadingPage, pageReady, preparePage, registerSectView, creator, originHint, traitHint, customFields, dialogHead, action, slotView, details, duration} from './ui/views.js';
 const app = document.querySelector('#app'), modal = document.querySelector('#modal'), toast = document.querySelector('#toast'), fileInput = document.querySelector('#import-file');
 function loadBagPrefs(){try{const value=JSON.parse(pref('bag041','{}'));return Object.fromEntries(Object.keys(bagDefaults).filter(k=>typeof value?.[k]==='string').map(k=>[k,value[k]]))}catch{return {}}}
 const ctx = {
@@ -30,7 +23,7 @@ const ctx = {
   light: pref('theme') === 'light',
   motion: pref('motion') === 'true',
   performance: ['quality','balanced','economy'].includes(pref('performance'))?pref('performance'):'balanced',
-  writerStatus:null,slotInspection:null,readonly:false,
+  writerStatus:null,slotInspection:null,readonly:false,pageLoadErrors:{},
   filter: 'all',
   trade:tradeScreen(),
   sessionLogs: [{type: 'system', at: Date.now(), text: 'Đã mở Nghịch Thiên Tu Đạo.'}],
@@ -41,7 +34,7 @@ let character = null, slots = [], page = route(), issue = '', draft = null, step
 let liveKey = '', displayed = '', nextLineAt = 0;
 let guideIndex=0, pendingBreakthrough=null, pendingBattleReceipt=null;
 let importPreview=null,recoveryPreview=null,lastPassiveSave=0;
-const renderContent=()=>withStatsSnapshot(character,()=>content(page,character,ctx));
+const renderContent=()=>withStatsSnapshot(character,()=>pageReady(page,character)&&controllers.ready(page,character)?content(page,character,ctx):loadingPage(page,character,ctx));
 function paintBattleLine() {
   const pane = page === 'combat' && document.querySelector('[data-battle-line]');
   const fight = character?.battle;
@@ -63,13 +56,46 @@ function paintBattleLine() {
     pane.animate([{opacity:.58},{opacity:1}], {duration:190});
   }
 }
-const tradeUI=tradeControls({ctx,get:()=>character,show,close,mutate,refresh,notify,enqueue});
-const daoUI=daoControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
-const expansion=adventureControls({ctx,get:()=>character,show,close,mutate,render,refresh,go,notify,download,enqueue});
-const vanPhapUI=vanPhapControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
-const collectionUI=collectionControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
-const companionUI=companionControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
-const optimizationUI=optimizationControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue,setPerformance:value=>{setPref('performance',value);stylePrefs()}});
+const controllers=createControllerLoader({ctx,get:()=>character,show,close,mutate,render,refresh,go,notify,download,enqueue,setPerformance:value=>{setPref('performance',value);stylePrefs()}});
+const screenRequests=new Map();
+function prepareScreen(target=page,c=character) {
+  if(pageReady(target,c)&&controllers.ready(target,c))return Promise.resolve();
+  const key=target+':'+(c?c.difficulty:'guest');
+  if(screenRequests.has(key))return screenRequests.get(key);
+  delete ctx.pageLoadErrors[target];
+  const request=Promise.all([preparePage(target,c),controllers.prepare(target,c)]).then(()=>{
+    screenRequests.delete(key);delete ctx.pageLoadErrors[target];
+    if(page===target)refresh(true);
+  },cause=>{
+    screenRequests.delete(key);
+    ctx.pageLoadErrors[target]='Chưa mở được '+navs[target][0].toLocaleLowerCase('vi')+'. Kiểm tra kết nối rồi thử lại.';
+    if(page===target)refresh(true);
+    throw Error(ctx.pageLoadErrors[target],{cause});
+  });
+  screenRequests.set(key,request);
+  return request;
+}
+function ensureScreen() {
+  if(!ctx.pageLoadErrors[page]&&(!pageReady(page,character)||!controllers.ready(page,character)))void prepareScreen().catch(error);
+  if(page==='sect'&&character&&!sectUI&&!ctx.sectLoadError)void loadSectUI().catch(error);
+}
+let sectUI=null, sectLoading=null;
+function loadSectUI(){
+  if(sectUI)return Promise.resolve(sectUI);
+  if(sectLoading)return sectLoading;
+  ctx.sectLoadError='';
+  sectLoading=Promise.all([import('./ui/sect-views.js'),import('./ui/sect-actions.js')]).then(([views,actions])=>{
+    registerSectView(views.sectView);
+    sectUI=actions.sectControls({get:()=>character,show,close,mutate,refresh:()=>refresh(true),notify});
+    if(page==='sect')refresh(true);
+    return sectUI;
+  }).catch(e=>{
+    sectLoading=null;ctx.sectLoadError='Chưa tải được tông môn. Kiểm tra kết nối rồi thử lại.';
+    if(page==='sect')refresh(true);
+    throw e;
+  });
+  return sectLoading;
+}
 function route() {
   const id = location.hash.slice(1);
   return Object.hasOwn(navs, id)?id: 'overview'
@@ -108,6 +134,7 @@ function render() {
   app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + (issue?'<div role="alert" class="storageissue">' + esc(issue) + (ctx.readonly?action('storageTakeover','Chơi ở thẻ này','user'):'') + '</div>': '') + '<main id="main" tabindex="-1">' + renderContent() + '</main></div>' + mobileNav(page);
   decorateItems(app);
   document.title = navs[page][0] + ' · Tu Tiên Phi Thăng'
+  ensureScreen();
 }
 function patch(el, newEl) {
   if (!el || el.nodeType !== newEl.nodeType || el.nodeName !== newEl.nodeName) {
@@ -148,7 +175,7 @@ function refresh(force=false) {
   next.id = 'main';
   next.tabIndex = -1;
   next.innerHTML = renderContent();
-  patch(document.querySelector('main'), next);decorateItems(app)
+  patch(document.querySelector('main'), next);decorateItems(app);ensureScreen()
 }
 function go(id) {
   if (!Object.hasOwn(navs, id))return;
@@ -177,7 +204,7 @@ function close() {
   screen = ''
 }
 modal.addEventListener('close', () => {
-  expansion.stopReplay();screen = '';
+  controllers.get('adventure')?.stopReplay();screen = '';
   if (report)showReport();else showPendingMilestone()
 });
 function showPendingMilestone(){
@@ -187,7 +214,11 @@ function showPendingMilestone(){
   show(dialogHead('Đột phá thành công!','Linh khí hội tụ · Hành trình thêm một bước tiến.') + '<div class="breakthrough-celebration"><div class="tutorial-art">'+ico('sparkle',32)+'</div><h3>'+esc(x.to)+'</h3><p>Đã vượt '+x.steps+' cấp kể từ '+esc(x.from)+'.</p>'+details([['Tu vi vẫn giữ',qiN(x.qi)],['Cảnh giới mới',esc(x.to)]])+'</div>'+action('close','Tiếp tục tu tiên','check','btn primary wide'),'breakthrough-success');
   return;
  }
- if(pendingBattleReceipt){const x=pendingBattleReceipt;pendingBattleReceipt=null;show(combatResultView(x),'battle-result')}
+ if(pendingBattleReceipt){
+  const view=getView('adventure');
+  if(!view){void loadView('adventure').then(showPendingMilestone).catch(()=>notify('Chưa mở được kết quả trận đấu. Mở lại Chiến đấu để thử lại.'));return}
+  const x=pendingBattleReceipt;pendingBattleReceipt=null;show(view.combatResultView(x),'battle-result');
+ }
 }
 modal.addEventListener('click', e => {
   if (e.target === modal) {
@@ -296,7 +327,18 @@ function download(data, name) {
 async function doAct(command) {
   const [a, ...rest] = command.split(':'), id = rest.join(':');
   if(!sessionOpen())return;
-  if(await optimizationUI.handle(command))return;
+  if(a==='pageRetry'){
+    if(id!==page||!Object.hasOwn(navs,id))return;
+    delete ctx.pageLoadErrors[id];refresh(true);await prepareScreen();return;
+  }
+  if(command==='sectRetry'){await loadSectUI();return;}
+  if(command.startsWith('sect:')){await (await loadSectUI()).handle(command);return;}
+  // Log pagination belongs to the lightweight shell; it needs no optional UI.
+  if(a==='o'&&rest[0]==='logPage'){
+    const value=Number(rest[1]);
+    if(String(rest[1]).trim()===''||!Number.isSafeInteger(value)||value<1||value>10000)throw Error('Trang phải là số nguyên từ 1 đến 10000.');
+    ctx.logPage=value;refresh();return;
+  }
   if(command==='storageInspect'){
     if(!character)throw Error('Hãy chọn nhân vật trước.');
     ctx.slotInspection=await inspectSlot(character.id);ctx.writerStatus=ctx.slotInspection.writer;refresh(true);notify('Đã kiểm tra bản chính, bản sao và quyền ghi.');return;
@@ -341,21 +383,25 @@ async function doAct(command) {
     link.href='/signout-with-chatgpt?return_to=%2F';link.target='_top';
     document.body.append(link);link.click();link.remove();return;
   }
-  if(await vanPhapUI.handle(command))return;
-  if(await collectionUI.handle(a,id))return;
-  if(await companionUI.handle(a,id))return;
+  const owner=controllerForCommand(command);
+  if(owner){
+    const controller=await controllers.load(owner);
+    const handled=await (['collection','companion','adventure'].includes(owner)?controller.handle(a,id):controller.handle(command));
+    if(handled)return;
+  }
   if(a==='preparationCalm'){await mutate((c,t)=>perform(c,'calm','','',t));refresh();notify('Đang tĩnh tâm miễn phí30 giây.');return}
   if(a==='preparationMode'){ctx.dao.tab='roots';go('dao');return}
   if(a==='preparationSource'){
     const source=advanceInfo(character).guidance.checklist.find(x=>x.id===id)?.source;
-    if(source?.item){await collectionUI.handle('collectionItem',source.item);return}
+    if(source?.item){await (await controllers.load('collection')).handle('collectionItem',source.item);return}
     if(source?.action==='calm'){ctx.dao.tab='roots';go('dao');return}
     go(source?.action==='ascent'?'cultivate':source?.tab==='adventure'?'combat':source?.tab==='trades'?'market':source?.tab||'cultivate');return;
   }
-  if(await daoUI.handle(command))return;
-  if(await expansion.handle(a,id))return;
-  if(a==='guideOpen'){guideIndex=0;show(guideHtml(guideIndex),'guide');return}
-  if(a==='guideNext'||a==='guidePrev'){guideIndex=Math.max(0,Math.min(GUIDE.length-1,guideIndex+(a==='guideNext'?1:-1)));show(guideHtml(guideIndex),'guide');return}
+  if(['guideOpen','guideNext','guidePrev'].includes(a)){
+    const {guideHtml,GUIDE}=await loadView('guide');
+    guideIndex=a==='guideOpen'?0:Math.max(0,Math.min(GUIDE.length-1,guideIndex+(a==='guideNext'?1:-1)));
+    show(guideHtml(guideIndex),'guide');return;
+  }
   if(a==='guideGo'){close();go(id);return}
   if(a==='guideClose'||a==='guideFinish'){if(character)setPref('guide:'+character.id,'done');close();return}
   if (a === 'close') {
@@ -476,7 +522,7 @@ function goAfterSelection() {
 }
 document.addEventListener('click', e => {
   if(!sessionOpen())return;
-  if(tradeUI.act(e))return;
+  if(controllers.get('trade')?.act(e))return;
   const b = e.target.closest('[data-nav],[data-act]');
   if (!b || b.disabled)return;
   if (b.dataset.nav) {
@@ -490,9 +536,10 @@ document.addEventListener('keydown', e=>{const el=e.target.closest('.rank-label[
 document.addEventListener('submit', e => {
   e.preventDefault();
   const form = e.target;
-  for(const controller of [vanPhapUI,companionUI,optimizationUI])if(controller.formIds.includes(form.id)){let run;try{run=controller.submit(form)}catch(e){error(e);return}const button=form.querySelector('button[type=submit],button:not([type])');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
-  if(daoUI.submit(form))return;
-  if(expansion.formIds.includes(form.id)){const run=expansion.submit(form);const button=form.querySelector('[type=submit]');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
+  for(const controller of [controllers.get('vanPhap'),controllers.get('companion'),controllers.get('optimization'),sectUI].filter(Boolean))if(controller.formIds.includes(form.id)){let run;try{run=controller.submit(form)}catch(e){error(e);return}const button=form.querySelector('button[type=submit],button:not([type])');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
+  if(controllers.get('dao')?.submit(form))return;
+  const expansion=controllers.get('adventure');
+  if(expansion?.formIds.includes(form.id)){const run=expansion.submit(form);const button=form.querySelector('[type=submit]');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
   if (form.id === 'createform') {
     collect(form, draft);
     if (!draft.name.trim()) {
@@ -522,7 +569,7 @@ document.addEventListener('submit', e => {
         close();
         goAfterSelection();
         notify('Đã nhập đạo và bắt đầu tu luyện tại Thanh Vân Sơn.');
-        if(!pref('guide:'+c.id)){guideIndex=0;show(guideHtml(guideIndex),'guide')}
+        if(!pref('guide:'+c.id)){const {guideHtml}=await loadView('guide');guideIndex=0;show(guideHtml(guideIndex),'guide')}
       } finally {
         submit.disabled = false
       }
@@ -543,13 +590,12 @@ document.addEventListener('submit', e => {
   }
 });
 document.addEventListener('input', e => {
-  daoUI.input(e.target);collectionUI.input(e.target);companionUI.input(e.target);expansion.input(e.target);
-  optimizationUI.input(e.target);
+  for(const name of ['dao','collection','companion','adventure','optimization'])controllers.get(name)?.input(e.target);
   if (e.target.name === 'name')e.target.setCustomValidity('')
 });
 document.addEventListener('change', e => {
   const input = e.target;
-  if (input === fileInput||optimizationUI.change(input)||tradeUI.change(input)||daoUI.change(input)||collectionUI.change(input)||companionUI.change(input)||expansion.change(input))return;
+  if (input === fileInput||['optimization','trade','dao','collection','companion','adventure'].some(name=>controllers.get(name)?.change(input)))return;
   const form = input.form;
   if (form?.id === 'createform') {
     collect(form, draft);

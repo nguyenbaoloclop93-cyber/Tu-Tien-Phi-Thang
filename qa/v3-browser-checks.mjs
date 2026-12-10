@@ -59,6 +59,7 @@ export async function runV3BrowserChecks(browser,base='http://127.0.0.1:4177'){
   await page.waitForFunction(async id=>{const {rawSlot}=await import('./game/storage.js');const row=await rawSlot(id);return row?.current?.stage>=5;},id,{timeout:20000});
   checks.push('V3: finished trial unlocks actual advancement without skipping resource checks.');
   await page.reload({waitUntil:'domcontentloaded'});
+  await page.waitForFunction(()=>document.documentElement.dataset.gate==='open'&&document.querySelector('.profile strong'),null,{timeout:15000});
   const persisted=await page.evaluate(async(id)=>{
    const {rawSlot}=await import('./game/storage.js');const row=await rawSlot(id);
    return {stage:row.current.stage,completed:row.current.dao.ascension?.completed,heart:row.current.dao.heartPath};

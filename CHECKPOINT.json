@@ -1,140 +1,139 @@
 {
-  "schema": "ttpt-checkpoint-v1",
-  "project": "Tu Tien Phi Thang",
-  "spec_id": "TTPT-OPT-001-R2",
-  "version": "0.4.5-beta.1",
-  "save_version": 8,
-  "approved_scope": "all_OPT01_15_Auto24_Strategies6_UI20_GatesA_I",
-  "source_branch": "feature/ttpt-opt-001-v045",
-  "source_sha": "977d9481338ad1919e3fccdf0b134d352b98fa47",
-  "source_tree": "8b13283176297d0f3b243f452556585bee6a66df",
-  "base_sha": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
-  "gate": "F",
-  "gate_status": "IN_PROGRESS",
-  "status": "IMPLEMENTED_VALIDATING",
-  "gates": [
-    {
-      "gate": "A",
-      "status": "PASS"
-    },
-    {
-      "gate": "B",
-      "status": "IN_PROGRESS"
-    },
-    {
-      "gate": "C",
-      "status": "IN_PROGRESS"
-    },
-    {
-      "gate": "D",
-      "status": "IN_PROGRESS"
-    },
-    {
-      "gate": "E",
-      "status": "IN_PROGRESS"
-    },
-    {
-      "gate": "F",
-      "status": "IN_PROGRESS"
-    },
-    {
-      "gate": "G",
-      "status": "PENDING"
-    },
-    {
-      "gate": "H",
-      "status": "PENDING"
-    },
-    {
-      "gate": "I",
-      "status": "PENDING"
-    }
-  ],
-  "tests": [
-    {
-      "name": "baseline-plus-storage-initial",
-      "passed": 276,
-      "failed": 0,
-      "status": "PASS",
-      "scope": "intermediate source"
-    },
-    {
-      "name": "optimization-engine-golden-and-telemetry",
-      "passed": 67,
-      "failed": 0,
-      "status": "PASS",
-      "scope": "intermediate source"
-    },
-    {
-      "name": "storage-strict-transactions",
-      "passed": 20000,
-      "failed": 0,
-      "status": "PASS",
-      "scope": "pre-handoff runtime; final CI still required"
-    },
-    {
-      "name": "ui-responsive",
-      "passed": 104,
-      "failed": 0,
-      "status": "PASS",
-      "scope": "pre-lazy UI; final CI still required"
-    }
-  ],
-  "deployment": {
-    "target": "production",
-    "project_id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
-    "team_id": "team_WJHUbpCITz1QXnV9yj41J2Bx",
-    "project_name": "tu-tien-phi-thang-beta",
-    "id": "dpl_wgYwiU1x4SZ5tRCpnzsALxMpy3ut",
-    "url": "https://tu-tien-phi-thang-beta.vercel.app/",
-    "deployment_url": "https://tu-tien-phi-thang-beta-q5pkutds8-tu-tien-phi-thang.vercel.app/",
-    "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-    "status": "READY",
-    "ready_at": "2026-12-10T01:29:06.413000+07:00",
-    "source": "redeploy from verified Preview ID; withLatestCommit=false; production rebuilt and verified",
-    "alias_verified": true
+  "schema": "ttpt-checkpoint-v2",
+  "project": "tu-tien-phi-thang",
+  "spec_id": "TTPT-V050-R1",
+  "approved_scope": "beta_after_qa",
+  "approval": {
+    "source": "current_user_request",
+    "reference": "Đề xuất nâng cấp, triển khai phiên bản v0.5.0; triển khai theo ROADMAP Khai Tông Lập Phái, Beta sau toàn bộ gate của nền và phần mới. Không có quyền main/STABLE/chi phí mới/xóa dữ liệu.",
+    "release_authorized": true
   },
-  "current_beta": {
-    "url": "https://tu-tien-phi-thang-beta.vercel.app/",
-    "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-    "deployment_id": "dpl_wgYwiU1x4SZ5tRCpnzsALxMpy3ut",
-    "version": "0.4.4-alpha.1",
-    "status": "READY"
+  "source_branch": "feature/ttpt-v050-khai-tong",
+  "source_sha": null,
+  "base_sha": "d9f616bf8f4e0e194be50a07e3d31320a0481d41",
+  "gate": "F",
+  "gates": {
+    "A": {
+      "status": "IN_PROGRESS",
+      "required": true,
+      "evidence": [
+        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/tree/d9f616bf8f4e0e194be50a07e3d31320a0481d41",
+        "https://tu-tien-phi-thang-beta.vercel.app/"
+      ],
+      "reason": "Nguồn nền,204Gitblob,Beta và phạm vi đã xác minh; SOURCE_SHA ứng viên chờ commit sau khi xử lý kiểm thử."
+    },
+    "B": {
+      "status": "IN_PROGRESS",
+      "required": true,
+      "evidence": [],
+      "reason": "Đang triển khai/kiểm chứng ứng viên v0.5.0; chưa freeze SOURCE_SHA."
+    },
+    "C": {
+      "status": "IN_PROGRESS",
+      "required": true,
+      "evidence": [],
+      "reason": "Đang triển khai/kiểm chứng ứng viên v0.5.0; chưa freeze SOURCE_SHA."
+    },
+    "D": {
+      "status": "IN_PROGRESS",
+      "required": true,
+      "evidence": [],
+      "reason": "Đang triển khai/kiểm chứng ứng viên v0.5.0; chưa freeze SOURCE_SHA."
+    },
+    "E": {
+      "status": "IN_PROGRESS",
+      "required": true,
+      "evidence": [],
+      "reason": "Đang triển khai/kiểm chứng ứng viên v0.5.0; chưa freeze SOURCE_SHA."
+    },
+    "F": {
+      "status": "NEEDS_REWORK",
+      "required": true,
+      "evidence": [],
+      "reason": "Đo chẩn đoán cùng workload: coldboot giảm4.5% (mục tiêu30%), heap tăng5.5% (mục tiêu giảm20%); đang tách tải UI/controller. Ngoại tuyến/render/ghi lưu đạt phép đo ban đầu."
+    },
+    "G": {
+      "status": "NOT_STARTED",
+      "required": true,
+      "evidence": [],
+      "reason": "Chờ đóng băng mã, hoàn tất toàn bộ gate bắt buộc và CI đúng SOURCE_SHA."
+    },
+    "H": {
+      "status": "NOT_STARTED",
+      "required": true,
+      "evidence": [],
+      "reason": "Chờ đóng băng mã, hoàn tất toàn bộ gate bắt buộc và CI đúng SOURCE_SHA."
+    },
+    "I": {
+      "status": "NOT_STARTED",
+      "required": true,
+      "evidence": [],
+      "reason": "Chờ đóng băng mã, hoàn tất toàn bộ gate bắt buộc và CI đúng SOURCE_SHA."
+    }
+  },
+  "tests": [],
+  "deployment": {
+    "target": "none",
+    "provider_target": null,
+    "project_id": null,
+    "team_id": null,
+    "id": null,
+    "url": null,
+    "source_sha": null,
+    "status": "NOT_STARTED",
+    "verified_at": null,
+    "alias_verified": false,
+    "checks": [],
+    "rollback": {
+      "deployment_id": null,
+      "source_sha": null,
+      "save_compatible": false
+    }
+  },
+  "save": {
+    "observed_version": 8,
+    "target_version": 8,
+    "migration_policy": "Optional sect.version1; preserve unknown fields and first-addition raw original; reject future extension before backup fallback; DB3 unchanged.",
+    "backup_ref": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/d9f616bf8f4e0e194be50a07e3d31320a0481d41/CHECKPOINT.json"
   },
   "risks": [
-    "Cold boot and whole JavaScript heap targets not yet met; lazy UI separation in progress",
-    "Reload handoff P1 fix passed targeted QA; full regression pending",
-    "Exact-release-SHA CI, Preview and release gates pending",
-    "Physical Android/iOS Safari Firefox not verified"
-  ],
-  "next_actions": [
-    "Finish lazy UI and measured performance",
-    "Finish sixty full daily 1095-day natural scenarios",
-    "Run unified exact-source CI and archive evidence",
-    "Preview then Beta only after release gates"
-  ],
-  "updated_at": "2026-12-10T08:49:47.369782+07:00",
-  "preserved": {
-    "main_sha": "f755eec6d586f13d57df3da1265fd49afa946d04",
-    "main_changed": false,
-    "chatgpt_sites_stable_changed": false,
-    "force_push": false,
-    "player_data_deleted": false,
-    "scope_changed": false,
-    "beta_origin_changed": false,
-    "git_auto_deploy_enabled": false
-  },
-  "authorization": {
-    "explicit_user_text": "PHÊ DUYỆT TTPT-OPT-001-R2 – V0.4.5 Căn Cơ Vững Đạo. @Tu Tiên DevOps tự động thực hiện các tiến trình cho đến Gate I",
-    "preview_and_beta": true,
-    "no_new_paid_services": true,
-    "synthetic_only": true
-  },
-  "artifacts": [
     {
-      "name": "Verified V044 source",
-      "id": "1DLbF9KwwhrUu7IXZcqUCtAvs_lu0HiPK",
-      "sha256": "f251f8ddc8e6527bb88df0fa327fd286d3f408fe4c09cc442ba752c241a7b34a"
+      "id": "FOUNDATION-F-001",
+      "severity": "P2",
+      "status": "OPEN",
+      "description": "Inherited cold boot and heap performance targets unmet in first controlled measurement; required GateF blocks Beta."
+    },
+    {
+      "id": "SECT-P2-001",
+      "severity": "P2",
+      "status": "RESOLVED",
+      "description": "Cultivation task now measures exact milliseconds after acceptance; regression rejects241000/299999ms and accepts300000ms."
+    },
+    {
+      "id": "SECT-P2-003",
+      "severity": "P2",
+      "status": "OPEN",
+      "description": "Reader tab writes already fenced; sect UI should disable mutation buttons with readonly context, browser verification pending."
+    },
+    {
+      "id": "ROLLBACK-DB3",
+      "severity": "P2",
+      "status": "OPEN",
+      "description": "Current Beta0.4.4 reader opensDB2 and is not a writable rollback target forDB3/save8/sect1; choose compatible reader/forwardfix before release."
     }
-  ]
+  ],
+  "artifacts": [],
+  "next_actions": [
+    "Finish lazy legacy UI/controllers and rerun unchanged boot/heap benchmark.",
+    "Complete natural sect paths, legacy OPT1095-day scenarios and Chromium/storage/PWA QA.",
+    "Freeze candidate source, commit isolated branch and require integrated CI on that exact SHA.",
+    "Only after A–G pass, verify compatible recovery, Preview, then authorized Beta and post-release evidence."
+  ],
+  "updated_at": "2026-12-10T09:19:34.741161+07:00",
+  "observations": {
+    "observed_head_sha": "d9f616bf8f4e0e194be50a07e3d31320a0481d41",
+    "checkpoint_source_sha": "977d9481338ad1919e3fccdf0b134d352b98fa47",
+    "beta_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+    "observed_at": "2026-12-10T09:19:34.741161+07:00"
+  }
 }

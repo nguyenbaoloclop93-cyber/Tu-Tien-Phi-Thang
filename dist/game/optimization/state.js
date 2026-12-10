@@ -4,6 +4,7 @@ import {encounterOffers,towerDefinition} from './deterministic.js';
 export const dict=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 export const integer=(n,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 export const decimal=x=>typeof x==='string'&&/^(0|[1-9]\d{0,499})$/.test(x);
+export const ledgerDecimal=x=>typeof x==='string'&&/^(0|[1-9]\d{0,500})$/.test(x);
 export const signedDecimal=x=>decimal(x)||typeof x==='string'&&/^-[1-9]\d{0,499}$/.test(x);
 export const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
 export const validTime=t=>integer(t,0,8640000000000000);
@@ -45,7 +46,7 @@ export function validOptimization(c){
   if(typeof a.enabled!=='boolean'||typeof a.offline!=='boolean'||!own(STRATEGIES,a.strategy)||a.intervalMs!==AUTOMATION_INTERVAL||!validTime(a.clock)||!validTime(a.nextAt)||!validBudget(b)||!validWeights(a.weights)||!dict(a.actions)||Object.keys(a.actions).length!==24)return false;
   if(a.strategy!=='custom'&&!Object.keys(a.weights).every(k=>a.weights[k]===STRATEGIES[a.strategy].weights[k]))return false;
   for(const id of Object.keys(AUTO_CATALOG)){const x=a.actions[id];if(!dict(x)||typeof x.enabled!=='boolean'||!validActionOptions(id,x.options)||!validTime(x.lastAt)||!integer(x.count)||!text(x.reason,180))return false}
-  if(!dict(l)||!integer(l.day,0,100000001)||!decimal(l.opening)||!decimal(l.spent)||!dict(l.byCategory)||Object.keys(l.byCategory).length!==4||!categories.every(k=>decimal(l.byCategory[k]))||categories.reduce((v,k)=>v+BigInt(l.byCategory[k]),0n)!==BigInt(l.spent)||!validMap(l.items)||!validMap(l.counts)||Object.keys(l.counts).some(k=>!own(AUTO_CATALOG,k))||!integer(l.farmBattles,0,10000))return false;
+  if(!dict(l)||!integer(l.day,0,100000001)||!ledgerDecimal(l.opening)||!decimal(l.spent)||!dict(l.byCategory)||Object.keys(l.byCategory).length!==4||!categories.every(k=>decimal(l.byCategory[k]))||categories.reduce((v,k)=>v+BigInt(l.byCategory[k]),0n)!==BigInt(l.spent)||!validMap(l.items)||!validMap(l.counts)||Object.keys(l.counts).some(k=>!own(AUTO_CATALOG,k))||!integer(l.farmBattles,0,10000))return false;
   if(!dict(o.domicile.levels)||Object.keys(o.domicile.levels).length!==4||!Object.keys(DOMICILE_BUILDINGS).every(k=>integer(o.domicile.levels[k],0,Math.min(10,Math.max(1,realmOf(c)+1))))||!integer(o.domicile.harvestDay,-1,100000001))return false;
   const e=o.encounters;if(!integer(e.day,-1,100000001)||!Array.isArray(e.offers)||![0,3].includes(e.offers.length)||e.day<0&&e.offers.length||e.day>=0&&e.offers.length!==3)return false;
   if(!e.offers.every((v,i)=>dict(v)&&v.index===i&&own(ENCOUNTER_KINDS,v.kind)&&v.id===e.day+':'+i&&typeof v.claimed==='boolean'&&(v.claimed?['accept','decline'].includes(v.choice):v.choice===null))||new Set(e.offers.map(x=>x.kind)).size!==e.offers.length)return false;

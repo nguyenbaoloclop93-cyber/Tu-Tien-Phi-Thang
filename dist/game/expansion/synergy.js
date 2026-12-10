@@ -59,14 +59,21 @@ definitions.push(
 export const SYNERGY_IDS=Object.freeze(definitions.map(x=>x.id));
 export const SYNERGIES=Object.freeze(Object.fromEntries(definitions.map(({id,name,bonuses,proc:p})=>[id,{id,name,bonuses:{...bonuses},...(p?{proc:{...p}}:{}),desc:'Cơ duyên phối hợp căn cơ, hệ ngũ hành, trang bị, pháp bảo, đồng hành hoặc trận pháp. Xem Cộng hưởng để biết từng điều kiện; tổng tăng mỗi chỉ số tối đa 12%, kỹ năng dùng hồi chiêu chung.'}])));
 export function synergies(c){const x=context(c);return definitions.map(def=>{const requirements=def.requirements(x);return {id:def.id,name:def.name,requirements,active:requirements.every(r=>r.met),bonuses:{...def.bonuses},...(def.proc?{proc:{...def.proc}}:{})};});}
-export function synergyBonuses(c){const out={};for(const s of synergies(c))if(s.active)for(const [stat,value] of Object.entries(s.bonuses))out[stat]=Math.min(.12,(out[stat]||0)+value);return out;}
-export function synergyCombatPlan(c){return synergies(c).filter(s=>s.active&&s.proc).map(({id,name,proc:p})=>({id,name,...p}));}
+// Every current synergy requires equipment, an active artifact, a formation,
+// or an active companion. Unloaded/empty support slots cannot yield a bonus.
+export function activeSynergies(c){
+ const e=c.expansion;
+ if(!Object.values(c.journey.equipped).some(Boolean)&&!Object.values(e?.artifacts?.slots||{}).some(Boolean)&&!e?.formations?.combat&&!e?.formations?.utility&&!e?.companions?.activeBeast&&!e?.companions?.activePuppet)return [];
+ return synergies(c).filter(s=>s.active);
+}
+export function synergyBonuses(c){const out={};for(const s of activeSynergies(c))for(const [stat,value] of Object.entries(s.bonuses))out[stat]=Math.min(.12,(out[stat]||0)+value);return out;}
+export function synergyCombatPlan(c){return activeSynergies(c).filter(s=>s.proc).map(({id,name,proc:p})=>({id,name,...p}));}
 
 export function createCombatExpansion(c){
  const a=c.expansion?.artifacts,f=c.expansion?.formations,id=a?.slots.combat,spec=ARTIFACTS[id],owned=a?.owned[id],formationId=f?.combat;
  const artifact=spec&&owned?{id,element:spec.element,kind:spec.kind,level:owned.level,power:Math.min(.55,.18+owned.level*.004+owned.refine*.003+owned.awakening*.012+owned.spirit*.004),cooldown:8000,next:1600}:null;
  const formation=FORMATIONS[formationId]&&f.owned[formationId]?{id:formationId,power:formationBonus(c,'combat')}:null;
- const active=synergies(c).filter(s=>s.active),combinations=active.filter(s=>s.proc).map(({id,name,proc:p})=>({id,name,...p}));
+ const active=activeSynergies(c),combinations=active.filter(s=>s.proc).map(({id,name,proc:p})=>({id,name,...p}));
  if(!artifact&&!formation&&!active.length)return undefined;
  return {version:1,artifact,formation,active:active.map(s=>s.id),synergies:combinations,synergyAt:2200,synergyCursor:0,damage:0,healing:0,shielding:0};
 }

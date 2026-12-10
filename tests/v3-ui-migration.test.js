@@ -3,7 +3,7 @@ import test from 'node:test';import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 import {readSave} from '../dist/game/storage.js';
 import {createCharacter,advanceInfo} from '../dist/game/engine.js';
-import {content} from '../dist/ui/views.js';
+import {content,preparePage} from '../dist/ui/views.js';
 import {daoView} from '../dist/ui/dao-views.js';
 import {chooseHeartPath,startInnerTrial} from '../dist/game/heart-trials.js';
 import {startAscent} from '../dist/game/ascension-trials.js';
@@ -18,9 +18,10 @@ test('Gate F: Dao-heart tab has four actual selectable paths and gated inner dem
  const running=daoView(c,ctx);assert.match(running,/heartTrialChoice:steady/);
  assert.doesNotMatch(running,/data-act="heartTrial:obsession"/);
 });
-test('Gate F: cultivation explains real major trial prerequisites and displays submit controls',()=>{
+test('Gate F: cultivation explains real major trial prerequisites and displays submit controls',async()=>{
  const c=make();c.stage=4;c.realmLevel=60;c.dao.resolve=100;c.dao.mind=100;
  c.qi=String(advanceInfo(c).need);
+ await preparePage('cultivate',c);
  let html=content('cultivate',c,{});
  assert.match(html,/Đại khảo nghiệm/);assert.match(html,/ascStart/);
  startAscent(c);html=content('cultivate',c,{});

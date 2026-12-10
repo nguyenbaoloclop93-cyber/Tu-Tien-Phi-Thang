@@ -2,19 +2,22 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 const mime={'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.woff':'font/woff','.txt':'text/plain'};
 const types={},assets={};
-// Flatten the ESM discovery waterfall without bundling separate copies of
-// storage/session modules. Module preloads only fetch; access still gates execution.
-async function preloadModules(dir){
- const list=[];
- for(const e of await fs.readdir(dir,{withFileTypes:true})){
-  if(e.name.startsWith('.')||/^(qa-|server$)/.test(e.name))continue;
-  const full=path.join(dir,e.name);
-  if(e.isDirectory())list.push(...await preloadModules(full));
-  else if(e.name.endsWith('.js')&&e.name!=='sw.js')list.push('./'+path.relative('dist',full));
+// Flatten only the initial static graph. Optional import() screens must remain
+// absent from this list; modulepreload can otherwise parse them before navigation.
+async function preloadModules(entries){
+ const seen=new Set();
+ async function visit(file){
+  if(seen.has(file))return;
+  seen.add(file);
+  const source=await fs.readFile(file,'utf8');
+  const imports=/^[ \t]*(?:import\s+(?!\()(?:(?:[\w$*,{}\s])+?\s+from\s+)?|export\s+(?:\*(?:\s+as\s+\w+)?|\{[^}]*\})\s+from\s+)['"]([^'"]+)['"]/gm;
+  const dependencies=[...source.matchAll(imports)].map(match=>match[1]).filter(specifier=>specifier.startsWith('.'));
+  await Promise.all(dependencies.map(specifier=>visit(path.normalize(path.join(path.dirname(file),specifier)))));
  }
- return list.sort();
+ await Promise.all(entries.map(visit));
+ return [...seen].map(file=>'./'+path.relative('dist',file)).sort();
 }
-const preloads=(await preloadModules('dist')).map(src=>'<link rel="modulepreload" href="'+src+'">').join('');
+const preloads=(await preloadModules(['dist/start.js','dist/app.js'])).map(src=>'<link rel="modulepreload" href="'+src+'">').join('');
 const indexFile=await fs.readFile('dist/index.html','utf8');
 const cleanIndex=indexFile.replace(/<!--opt-preloads-->[\s\S]*?<!--\/opt-preloads-->/,'');
 await fs.writeFile('dist/index.html',cleanIndex.replace('</head>','<!--opt-preloads-->'+preloads+'<!--/opt-preloads--></head>'));

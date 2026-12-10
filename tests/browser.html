@@ -131,6 +131,10 @@ try{
  }
  frame.style.width='390px';
  const doc=()=>frame.contentDocument,q=(sel)=>doc().querySelector(sel);
+ // Synthetic fixture edits after the app opens must use that document's actual
+ // storage module/token. A parent-frame writer must not bypass the app lease.
+ const appStorage=()=>frame.contentWindow.eval('import("./game/storage.js")');
+ const editFixtureInApp=async(id,change)=>(await appStorage()).editSlot(id,change);
  const go=async(key)=>{frame.contentWindow.location.hash=key;await until(()=>q('main')&&q('.navitem.active')?.dataset.nav===key,'Điều hướng tới '+key)};
  const click=async(sel)=>{await until(()=>q(sel)&&!q(sel).disabled,'Chưa thấy '+sel);q(sel).click()};
  const change=(sel,value)=>{q(sel).value=value;q(sel).dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))};
@@ -159,14 +163,20 @@ try{
  check((await slot()).journey.farm.session.reason.length>0,'Bắt đầu săn từ bản đồ, tự chiến đấu rồi dừng đúng một trận.');
  await go('settings');await until(()=>doc().querySelector('main').textContent.includes('Đã tải đủ tài nguyên.'));
  check(true,'Service worker đã sẵn sàng và tải đủ tài nguyên của V0.3.0.');
- await editSlot(copy.id,c=>{c.stage=13;c.realmLevel=migratedLevel(c.stage);c.stones='1200';c.lastAt=Date.now();c.training=false;c.inventory.insightStone=3});
+ await editFixtureInApp(copy.id,c=>{c.stage=13;c.realmLevel=migratedLevel(c.stage);c.stones='1200';c.lastAt=Date.now();c.training=false;c.inventory.insightStone=3});
  // The fixture mutation must be read on a fresh app instance; otherwise the
  // next normal transaction can wrongly appear as a player-initiated breakthrough.
  const syncDaoDoc=doc();frame.contentWindow.location.reload();
  await until(()=>doc()!==syncDaoDoc && q('.profile strong')?.textContent===copy.name && doc().documentElement.dataset.gate==='open');
  await go('dao');await click('[data-act="daoTab:library"]');await click('[data-act="daoSeen:library"]');await until(async()=>(await slot()).dao.seen.library===true);check(!q('[data-act="daoSeen:library"]'),'Đọc hướng dẫn lần đầu được ghi theo nhân vật.');
  await click('[data-act="daoBook:sword1"]');
- const confirm=async(op,id,arg='')=>{await click('[data-act="daoOp:'+op+':'+id+':'+arg+'"]');await click('[data-act="daoConfirm"]');await until(()=>!q('dialog[open]'))};
+ const confirm=async(op,id,arg='')=>{
+  await click('[data-act="daoOp:'+op+':'+id+':'+arg+'"]');
+  // A closed dialog retains its old DOM. Wait for the new quote to open before
+  // confirming, then wait for the committed action to close that dialog.
+  await until(()=>q('dialog[open] [data-act="daoConfirm"]'),'Chưa mở xác nhận '+op);
+  await click('dialog[open] [data-act="daoConfirm"]');await until(()=>!q('dialog[open]'));
+ };
  await confirm('learn','sword1');check((await slot()).dao.library.sword1.learned,'Học bí tịch từ thư khố và lưu vào đúng nhân vật.');
  await click('[data-act="daoBook:sword1"]');await confirm('slot','sword1','heart');check((await slot()).dao.slots.heart==='sword1','Trang bị tâm pháp làm thay đổi ô nội công.');
  await click('[data-act="daoTab:paths"]');await confirm('primary','sword');check((await slot()).dao.library.sword2.copies===1,'Chọn Kiếm Tu mở bí tịch nhập môn.');
@@ -184,6 +194,11 @@ try{
  frame.src='./index.html#overview';await until(()=>q('.profile strong')?.textContent===copy.name&&doc().documentElement.dataset.gate==='open');
  const restored=await slot();
  check(restored.id===stateBeforeExit.id&&restored.stones===stateBeforeExit.stones&&JSON.stringify(restored.dao.builds)===JSON.stringify(stateBeforeExit.dao.builds)&&restored.dao.slots.heart==='sword1','Thoát tài liệu rồi mở lại giữ đúng ô nhân vật, linh thạch, bộ cấu hình và công pháp.');
+ // Closing through about:blank is a new navigation, not the same-document
+ // reload handoff. Resume through the visible takeover action when fenced.
+ if(q('[data-act="storageTakeover"]')){
+  await click('[data-act="storageTakeover"]');await until(async()=>(await(await appStorage()).writerStatus(copy.id)).mine&&!q('.opt-readonly'),'Chưa tiếp quản phiên sau khi mở tài liệu mới.');
+ }
  await go('settings');
  const guarded=await rawSlot(copy.id);await put({...guarded,current:{...guarded.current,saveVersion:999}});
  await click('[data-act="signout"]');await until(()=>q('#toast')?.textContent.includes('phiên bản mới hơn')||q('.storageissue')?.textContent.includes('phiên bản mới hơn'));
@@ -203,7 +218,11 @@ try{
  const backup={...stateBeforeExit,name:'Khôi phục QA',qi:'0',carry:0,training:false,lastAt:Date.now()};
  const w=frame.contentWindow,files=new w.DataTransfer();
  files.items.add(new w.File([JSON.stringify({id:copy.id,current:null,backup})],'ban-luu.json',{type:'application/json'}));
+ const countBeforeImport=(await listSlots()).length;
  q('#import-file').files=files.files;q('#import-file').dispatchEvent(new w.Event('change',{bubbles:true}));
+ await until(()=>q('[data-act="importConfirm"]'),'Chưa có xem trước bản nhập.');
+ check((await listSlots()).length===countBeforeImport,'Xem trước tệp JSON chưa tạo ô hoặc thay đổi nhân vật.');
+ await click('[data-act="importConfirm"]');
  await until(()=>q('.profile strong')?.textContent===backup.name,'Chưa mở được nhân vật từ tệp JSON dự phòng.');
  const restoredId=localStorage.getItem('ttpt.active');
  const recoveredSlot=async()=>(await rawSlot(restoredId)).current;
@@ -225,14 +244,14 @@ try{
  await click('[data-ttab="tab:jobs"]');await useTrade('job','alchemy');await go('market');await useTrade('buy');
  const v4row=await recoveredSlot();check(!!v4row.trades.jobs.alchemy&&v4row.trades.market.history.some(h=>h.type==='purchase'),'Thương hội xử lý mua hàng sau khi đã học nghề qua giao diện.');
  await go('professions');await click('[data-ttab="tab:craft"]');await useTrade('obtain');await useTrade('learn');
- await editSlot(restoredId,c=>{c.inventory.herb04_tu_linh=8;c.inventory.ore04_dong=6;c.stones='1500'});
+ await editFixtureInApp(restoredId,c=>{c.inventory.herb04_tu_linh=8;c.inventory.ore04_dong=6;c.stones='1500'});
  await until(()=>tradeButton('queue')&&!tradeButton('queue').disabled,'Chưa thể đặt mẻ qua giao diện.');
  await useTrade('queue');await go('market');await click('[data-ttab="market:auctions"]');await until(()=>tradeButton('bid'));
  const held=(await recoveredSlot()).trades.queue[0],beforeCraftReload=doc();frame.contentWindow.location.reload();await until(()=>doc()!==beforeCraftReload&&q('.profile strong')?.textContent===backup.name);
  check((await recoveredSlot()).trades.queue[0].id===held.id,'Đổi trang và tải lại giữa mẻ giữ đúng mã mẻ và vật tư đặt trước.');
  await go('professions');await click('[data-ttab="tab:craft"]');await until(()=>tradeButton('queueAction',held.id,'claim'),'Mẻ thử chưa hoàn thành.');
  await useTrade('queueAction',held.id,'claim');check((await recoveredSlot()).trades.queue[0].status==='CLAIMED'&&!tradeButton('queueAction',held.id,'claim'),'Nhận sản phẩm trong Chrome một lần duy nhất.');
- await editSlot(restoredId,c=>{c.inventory.hpPill=(c.inventory.hpPill||0)+4;const grades=c.trades.qualities.hpPill??={};grades[4]=(grades[4]||0)+4;const marks=c.trades.marks.hpPill??={};const counts=marks[4]??={};counts[8]=(counts[8]||0)+3;counts[9]=(counts[9]||0)+1});
+ await editFixtureInApp(restoredId,c=>{c.inventory.hpPill=(c.inventory.hpPill||0)+4;const grades=c.trades.qualities.hpPill??={};grades[4]=(grades[4]||0)+4;const marks=c.trades.marks.hpPill??={};const counts=marks[4]??={};counts[8]=(counts[8]||0)+3;counts[9]=(counts[9]||0)+1});
  await go('bag');await until(()=>q('[data-pick="hpPill@4@9"]'));const beforeLot=await recoveredSlot();await click('[data-pick="hpPill@4@9"]');await click('[data-act="batchSell"]');await click('#bulkform button[type="submit"]');
  await until(async()=>!(await recoveredSlot()).trades.marks.hpPill?.[4]?.[9]);const afterLot=await recoveredSlot();
  check(afterLot.inventory.hpPill===beforeLot.inventory.hpPill-1&&afterLot.trades.marks.hpPill[4][8]===beforeLot.trades.marks.hpPill[4][8],'Bán đúng lô Đan văn 9, giữ nguyên lô cùng phẩm có Đan văn 8.');
@@ -242,7 +261,7 @@ try{
  change('[data-bag="layout"]','grid');const oldBag=doc();w.location.reload();await until(()=>doc()!==oldBag&&q('#bagsearch')?.value==='hoi xuan');
  check(q('[data-bag="layout"]').value==='grid'&&q('.bag-grid'),'Tìm không dấu và kiểu lưới được nhớ sau khi mở lại túi.');
  await click('[data-act="bagReset"]');
- await editSlot(restoredId,c=>{c.stage=37;c.realmLevel=1;c.journey.area='altar';c.journey.visits.altar=4;c.journey.packSize=10;c.hp=stats(c).hp;c.journey.mp=stats(c).mana;c.lastAt=Date.now()});
+ await editFixtureInApp(restoredId,c=>{c.stage=37;c.realmLevel=1;c.journey.area='altar';c.journey.visits.altar=4;c.journey.packSize=10;c.hp=stats(c).hp;c.journey.mp=stats(c).mana;c.lastAt=Date.now()});
  await go('combat');await until(()=>q('#packSize')?.value==='10','Không tải được đội hình mười đối thủ');change('#speed','10');
  await click('[data-act^="fight:"]');await until(()=>doc().querySelectorAll('.squad-list>div').length===10);
  const ten=await recoveredSlot();frame.style.width='320px';await wait(50);

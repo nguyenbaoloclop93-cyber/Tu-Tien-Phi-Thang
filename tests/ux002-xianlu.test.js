@@ -9,7 +9,7 @@ import {AREAS} from '../dist/game/world.js';
 import {startBattle,battleSlice,nextBattleEvent,skipBattle,startFarm,stopFarm} from '../dist/game/combat.js';
 import {packCap} from '../dist/game/encounters.js';
 import {huntDefaults} from '../dist/game/hunt.js';
-import {content} from '../dist/ui/views.js';
+import {content,preparePage} from '../dist/ui/views.js';
 import {materialGuide,combatView,combatResultView} from '../dist/ui/adventure-views.js';
 import {GUIDE,guideHtml} from '../dist/ui/guide.js';
 import {newDaoScreen} from '../dist/ui/dao-actions.js';
@@ -44,13 +44,14 @@ test('UX002: novice levels 1–10 need ONLY accessible materials; carry Qi and s
  assert.equal(advanceInfo(c).novice,false);
 });
 
-test('UX002: material locator offers truthful drop location, rank, chance and accessible buttons',()=>{
+test('UX002: material locator offers truthful drop location, rank, chance and accessible buttons',async()=>{
  const c=character();c.inventory.herb=0;
  assert.equal(materialName('herb'),'Linh thảo');
  const listed=sourceLocations('herb');
  assert(listed.some(x=>x.areaId==='village'&&x.enemyId==='wolf'&&x.rate>0));
  const html=materialGuide(c,'herb');
  assert.match(html,/sourceEnemy:wolf/);assert.match(html,/Thanh Vân Thôn/);assert.match(html,/xác suất cơ bản/);
+ await preparePage('cultivate',c);
  const cultivation=content('cultivate',c,ctx);
  assert.match(cultivation,/locateMaterial:herb/);assert.match(cultivation,/Tìm nguồn/);
 });
@@ -210,10 +211,10 @@ test('UX002: pack size increases actual Qi/stone rewards while combat still comp
  assert.equal(multi.journey.lastFight.kills,4);
 });
 
-test('UX002: continuous hunt status persists and other screens remain usable',()=>{
+test('UX002: continuous hunt status persists and other screens remain usable',async()=>{
  const c=character();startFarm(c,T);
  assert.equal(c.journey.farm.active,true);
- for(const page of ['overview','cultivate','character','bag','dao','combat'])assert(content(page,c,ctx).length>100,page);
+ for(const page of ['overview','cultivate','character','bag','dao','combat']){await preparePage(page,c);assert(content(page,c,ctx).length>100,page);}
  assert.match(content('combat',c,ctx),/Săn liên tục/);
  stopFarm(c,'Kiểm thử',T);
  assert.equal(readSave(c).journey.farm.active,false);
@@ -233,7 +234,7 @@ test('UX002: PWA and build keep lightweight deployment contract',()=>{
  const sw=fs.readFileSync('dist/sw.js','utf8');
  assert(sw.includes('tu-tien-shell-'+VERSION));
  for(const asset of ['game/novice-progression.js','ui/guide.js','game/engine.js','game/storage.js'])assert(sw.includes(asset),asset);
- assert.equal(VERSION,'0.4.5-beta.1');assert.equal(SAVE_VERSION,8);
+ assert.equal(VERSION,JSON.parse(fs.readFileSync('package.json','utf8')).version);assert.equal(SAVE_VERSION,8);
  const css=fs.statSync('dist/style.css').size+fs.statSync('dist/adventure.css').size;
  assert(css<100000,'CSS should remain lightweight');
 });

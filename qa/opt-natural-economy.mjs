@@ -92,7 +92,7 @@ export function runOptNatural({mode='normal',strategy='balanced',build='guardian
   if(CHECKPOINTS.includes(day)||day===days){
    const restored=readSave(JSON.parse(JSON.stringify(c)));assert.deepEqual(restored.optimization,c.optimization);assert.equal(restored.stones,c.stones);out.validationChecks++;
    const before=JSON.stringify(c);advance(c,c.lastAt,true,true);assert.equal(JSON.stringify(c),before);out.replayChecks++;
-   out.snapshots.push({day,realm:realmOf(c),stage:c.stage,level:c.realmLevel,stones:c.stones,qi:c.qi,wins:c.wins,foundation:c.dao.foundation,heart:{resolve:c.dao.resolve,mind:c.dao.mind,demons:c.dao.demons},tower:c.optimization.tower.cleared,domicile:{...c.optimization.domicile.levels},owned:{artifacts:Object.keys(c.expansion.artifacts.owned).length,formations:Object.keys(c.expansion.formations.owned).length,beasts:Object.keys(c.expansion.companions.beasts).length,puppets:Object.keys(c.expansion.companions.puppets).length},budget:automationBudgetView(c,c.lastAt,{advanceInfo}),automation:Object.fromEntries(Object.entries(c.optimization.automation.actions).map(([id,a])=>[id,{count:a.count,reason:a.reason}])),coreBlockers:advanceInfo(c).blockers.map(x=>({id:x.id,current:x.current,target:x.target})),blocked:{...out.blocked}});onSnapshot(out.snapshots.at(-1));
+   out.snapshots.push({day,breakthroughChance:advanceInfo(c).chance,minimumAutoChance:c.optimization.automation.actions['AUTO-02'].options.minChance,realm:realmOf(c),stage:c.stage,level:c.realmLevel,stones:c.stones,qi:c.qi,wins:c.wins,foundation:c.dao.foundation,heart:{resolve:c.dao.resolve,mind:c.dao.mind,demons:c.dao.demons},tower:c.optimization.tower.cleared,domicile:{...c.optimization.domicile.levels},owned:{artifacts:Object.keys(c.expansion.artifacts.owned).length,formations:Object.keys(c.expansion.formations.owned).length,beasts:Object.keys(c.expansion.companions.beasts).length,puppets:Object.keys(c.expansion.companions.puppets).length},budget:automationBudgetView(c,c.lastAt,{advanceInfo}),automation:Object.fromEntries(Object.entries(c.optimization.automation.actions).map(([id,a])=>[id,{count:a.count,reason:a.reason}])),coreBlockers:advanceInfo(c).blockers.map(x=>({id:x.id,current:x.current,target:x.target})),blocked:{...out.blocked}});onSnapshot(out.snapshots.at(-1));
   }
   out.days=day;
  }catch(error){out.errors.push({day,error:error.message,stack:error.stack});break}
@@ -113,6 +113,7 @@ export async function runOptNaturalMatrix({days=1095,output='qa/results/opt-natu
   const caseIndex=index++,build=builds[caseIndex%builds.length];if(caseIndex>=limit||caseIndex%stride!==startIndex)continue;
   tasks.push({mode,strategy,build,seed,days,activeCadence,caseIndex,runtimeSha256,commit,output:caseDirectory+'/case-'+String(caseIndex).padStart(3,'0')+'.json'});
  }
+ assert(tasks.length>0,'Shard selects no natural scenarios');
  const queue=[...tasks],count=Math.max(1,Math.min(workers,availableParallelism(),queue.length));let completed=0;
  await new Promise((resolve,reject)=>{
   const pool=[];

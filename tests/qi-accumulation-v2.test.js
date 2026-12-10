@@ -6,7 +6,7 @@ import {addQi} from '../dist/game/adventure.js';
 import {MAX_QI,gainQi,loseGateQi,qiProgress} from '../dist/game/qi-ledger.js';
 import {cultivationTarget,potentialLevelsByQi,stageForLevel} from '../dist/game/realm-level.js';
 import {autoPermitted} from '../dist/game/breakthrough-rules.js';
-import {content} from '../dist/ui/views.js';
+import {content,preparePage} from '../dist/ui/views.js';
 import {SAVE_VERSION,VERSION} from '../dist/game/data.js';
 function character(seed='exp001'){
  const c=createCharacter({name:'Tích Lũy',root:'moc',avatar:'son',body:'pham',origin:'pham',gender:'Không xác định',talent:'minh',seed,difficulty:'normal'},1733000000000);
@@ -93,10 +93,11 @@ test('EXP001: huge BigInt and final level are safe and old saves remain valid',(
  const t=c.lastAt;advance(c,t+10000,true);
  assert(BigInt(c.qi)>0n);assert.equal(readSave(c).stage,40);
 });
-test('EXP001: UI explains surplus, reserve, rate and expected level count without Number overflow',()=>{
+test('EXP001: UI explains surplus, reserve, rate and expected level count without Number overflow',async()=>{
  const c=character();c.qi=String(MAX_QI);
  assert.equal(qiProgress(c,cultivationTarget(c)),100);
  assert(potentialLevelsByQi(c)>0);
+ await preparePage('cultivate',c);
  const html=content('cultivate',c,{offline:'',install:false});
  for(const word of ['Tu vi tích lũy','Tu vi còn sau thành công','Tu vi giữ lại khi tự đột phá','Số cấp đủ tu vi'])assert(html.includes(word),word);
  assert(!html.includes('Infinity%')&&!html.includes('NaN%'));

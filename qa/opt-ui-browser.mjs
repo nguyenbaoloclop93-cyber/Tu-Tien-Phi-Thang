@@ -9,9 +9,11 @@ export async function runOptUiBrowser(browser,base='http://127.0.0.1:4177') {
   const a=await context.newPage();
   const watch=page=>page.on('pageerror',error=>errors.push(error.message));watch(a);
   const check=(condition,message)=>{if(!condition)throw Error(message);checks.push(message)};
-  const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.gate==='open'&&document.querySelector('.pagehead h1'));
+  // A title is visible while a lazy route is loading. Wait for the actual view
+  // before measuring the unchanged viewport/action workload below.
+  const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.gate==='open'&&document.querySelector('.pagehead h1')&&!document.querySelector('[data-view-loading]'));
   const read=(page,id)=>page.evaluate(async id=>(await import('./game/storage.js')).rawSlot(id),id);
-  const changeRoute=async(page,route)=>{await page.evaluate(route=>{location.hash=route},route);await page.waitForFunction(route=>location.hash==='#'+route&&document.querySelector('.pagehead h1')?.textContent===window.qaNavLabels[route],route)};
+  const changeRoute=async(page,route)=>{await page.evaluate(route=>{location.hash=route},route);await page.waitForFunction(route=>location.hash==='#'+route&&document.querySelector('.pagehead h1')?.textContent===window.qaNavLabels[route]&&!document.querySelector('[data-view-loading]'),route)};
   const labels=async page=>page.evaluate(async()=>{window.qaNavLabels=Object.fromEntries(Object.entries((await import('./ui/views.js')).navs).map(([key,[label]])=>[key,label]));return window.qaNavLabels});
   async function closeReports(page) {
     for(let i=0;i<5;i++){
@@ -133,19 +135,21 @@ export async function runOptUiBrowser(browser,base='http://127.0.0.1:4177') {
 
     // The normal file chooser must show a preview before creating a new slot.
     await changeRoute(b,'settings');const beforeImport=(await read(b,fixture.id)).current;
-    const beforeSlots=await b.evaluate(async()=>(await (await import('./game/storage.js')).listSlots()).length);
+    const beforeIds=await b.evaluate(async()=>(await (await import('./game/storage.js')).listSlots()).map(row=>row.id));
+    const beforeSlots=beforeIds.length;
     const chooserPromise=b.waitForEvent('filechooser');await b.locator('main [data-act=import]').first().click();const chooser=await chooserPromise;
     await chooser.setFiles({name:'opt-ui-simulated-export.json',mimeType:'application/json',buffer:Buffer.from(exportedText)});
     await b.locator('#modal [data-act=importConfirm]').waitFor();
     const previewCount=await b.evaluate(async()=>(await (await import('./game/storage.js')).listSlots()).length);
     check(previewCount===beforeSlots&&(await b.locator('#modal').innerText()).includes('Xem trước bản nhập'),'Import previews the simulated save without writing a new slot yet.');
     await b.locator('#modal [data-act=importConfirm]').click();
-    await b.waitForFunction(async ({previous,id})=>{const s=await import('./game/storage.js');return (await s.listSlots()).length===previous+1&&s.pref('active')!==id},{previous:beforeSlots,id:fixture.id});await closeReports(b);
-    const importState=await b.evaluate(async originalId=>{
-      const s=await import('./game/storage.js'),active=s.pref('active'),row=await s.rawSlot(active),old=await s.rawSlot(originalId);
-      return {active,count:(await s.listSlots()).length,current:row.current,original:old.current,archive:(await s.exportSlot(active)).preserved};
-    },fixture.id);
-    check(importState.active!==fixture.id&&importState.current.id===importState.active&&importState.original.id===fixture.id,'Confirming import creates a distinct character ID and retains the original slot.');
+    await b.waitForFunction(async previous=>{const s=await import('./game/storage.js'),rows=await s.listSlots(),created=rows.find(row=>!previous.includes(row.id));return rows.length===previous.length+1&&created&&(await s.writerStatus(created.id)).mine},beforeIds);await closeReports(b);
+    const importState=await b.evaluate(async ({originalId,beforeIds})=>{
+      const s=await import('./game/storage.js'),slots=await s.listSlots(),created=slots.find(row=>!beforeIds.includes(row.id)),row=await s.rawSlot(created.id),old=await s.rawSlot(originalId);
+      return {created:created.id,count:slots.length,current:row.current,original:old.current,writer:await s.writerStatus(created.id),archive:(await s.exportSlot(created.id)).preserved};
+    },{originalId:fixture.id,beforeIds});
+    evidence.importIds={source:fixture.id,created:importState.created,current:importState.current?.id,original:importState.original?.id,count:importState.count};
+    check(importState.created!==fixture.id&&importState.current.id===importState.created&&importState.original.id===fixture.id&&importState.writer.mine,'Confirming import creates a distinct character ID, selects its writer and retains the original slot.');
     check(JSON.stringify(importState.original.inventory)===JSON.stringify(beforeImport.inventory)&&JSON.stringify(importState.original.journey.gear)===JSON.stringify(beforeImport.journey.gear)&&JSON.stringify(importState.original.optimization.automation.budget)===JSON.stringify(beforeImport.optimization.automation.budget),'Import leaves the original inventory, all equipment and automation budgets intact.');
     check(importState.archive.length>0,'Imported character retains its untouched source envelope for recovery.');
     evidence.applicationMultiTab={takeover:true,oldWriterFenced:true,readonlyExport:true,reloadPreserved:true,importPreview:true,newIdPreservedOriginal:true};

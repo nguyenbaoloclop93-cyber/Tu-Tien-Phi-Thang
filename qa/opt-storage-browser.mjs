@@ -314,7 +314,7 @@ export async function runOptStorageBrowser(browser,base='http://127.0.0.1:4177')
     await a.evaluate(id=>qaStorage.acquireWriter(id),fixture.id);
     check(expiredClaim.mine&&expiredFence,'A crashed or expired session is reclaimable without takeover, while its old token remains fenced.');
 
-    const recovery=await a.evaluate(async id=>{
+    const primaryRecovery=await a.evaluate(async id=>{
       const s=qaStorage,original=await s.rawSlot(id),broken=structuredClone(original);broken.current.qi='corrupt';await qaPut(broken);
       const info=await s.inspectSlot(id),archiveCount=(await s.preservedSlots(id)).length;
       const restored=await s.recoverSlot(id,{source:'backup',expectedRevision:info.revision});
@@ -324,7 +324,7 @@ export async function runOptStorageBrowser(browser,base='http://127.0.0.1:4177')
         valid:s.readSave(row.current).id===id&&s.readSave(row.backup).id===id,
         preserved:history.length===archiveCount+1&&JSON.stringify(history.find(x=>x.id===restored.archiveId).record)===JSON.stringify(broken),cas};
     },fixture.id);
-    check(Object.values(recovery).every(Boolean),'Recovery previews detect corruption, preserve the exact rejected original, restore two valid copies and reject stale revisions.');
+    check(Object.values(primaryRecovery).every(Boolean),'Recovery previews detect corruption, preserve the exact rejected original, restore two valid copies and reject stale revisions.');
 
     const future=await a.evaluate(async id=>{
       const s=qaStorage,row=await s.rawSlot(id),future=structuredClone(row);future.current.saveVersion=999;await qaPut(future);

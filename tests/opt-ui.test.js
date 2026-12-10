@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {createCharacter,advanceInfo} from '../dist/game/engine.js';
 import {stageForLevel} from '../dist/game/realm-level.js';
 import {ensureOptimization,optimizationView,appendJournal,recordProgress,selectAutomationStrategy,AUTO_CATALOG} from '../dist/game/optimization/index.js';
-import {content,meter,mobileNav,navs} from '../dist/ui/views.js';
+import {content,preparePage,meter,mobileNav,navs} from '../dist/ui/views.js';
 import {optimizationPage,automationActionDialog,cultivationEstimate,cultivationInsights,combatInsights,combatDamageBreakdown,storageHealthPanel,journalView} from '../dist/ui/optimization-views.js';
 import {optimizationControls,parseItemReserves,parseAllowedPurchases} from '../dist/ui/optimization-actions.js';
 import {bagView} from '../dist/ui/bag-view.js';
@@ -24,9 +24,10 @@ function controls(get,context=ctx()){
   return optimizationControls({ctx:context,get,mutate:async fn=>fn(get(),get().lastAt),refresh(){},notify(){},show(){},close(){},go(){}});
 }
 
-test('OPT10: five new routes render real state without changing save, RNG or ledgers',()=>{
+test('OPT10: five new routes render real state without changing save, RNG or ledgers',async()=>{
   const c=character(),before=structuredClone(c),context=ctx();
   for(const page of ['automation','domicile','journal','encounters','tower']){
+    await preparePage(page,c);
     const html=content(page,c,context);
     assert.match(html,/<h1>/);assert(!html.includes('undefined'));assert(!html.includes('NaN'));assert(html.length>1000);
   }
