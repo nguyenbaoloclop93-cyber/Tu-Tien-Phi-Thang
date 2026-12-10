@@ -9,17 +9,18 @@
     "release_authorized": true
   },
   "source_branch": "feature/ttpt-v050-dan-dao-r2",
-  "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+  "source_sha": "c0e8c4d9d7b59aae01507b9a7f70a69bff2d8e9b",
   "base_sha": "1d432452ce83ac579b1806a5321f1240dc1e69ef",
   "gate": "A",
   "gates": {
     "A": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "required": true,
       "evidence": [
-        "docs/SPEC_TTPT_V050_R2.md"
+        "docs/SPEC_TTPT_V050_R2.md",
+        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/commit/c0e8c4d9d7b59aae01507b9a7f70a69bff2d8e9b"
       ],
-      "reason": "Scope recorded; upstream integration and source reconciliation pending."
+      "reason": "Partial upstream port: exact cultivation kernel and boundary regression fixtures; catalog/UI/compiler reconciliation remains."
     },
     "B": {
       "status": "NOT_STARTED",
@@ -73,7 +74,25 @@
       "reason": "Required R2 gates not passed."
     }
   },
-  "tests": [],
+  "tests": [
+    {
+      "id": "R2-LOCAL-001",
+      "name": "Local Node full regression after exact kernel port",
+      "kind": "local",
+      "required": true,
+      "status": "PASS",
+      "source_sha": "c0e8c4d9d7b59aae01507b9a7f70a69bff2d8e9b",
+      "command": "npm test",
+      "environment": "Node 22.16.0; CI source archive 4ccf96d5 plus four exact verified Git blobs; documentation not included in runtime comparison",
+      "config_sha256": null,
+      "run_at": "2026-12-10T08:04:45.936Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/commit/c0e8c4d9d7b59aae01507b9a7f70a69bff2d8e9b",
+      "ci_url": null,
+      "passed": 686,
+      "failed": 0,
+      "skipped": 0
+    }
+  ],
   "deployment": {
     "target": "none",
     "provider_target": null,
@@ -101,13 +120,13 @@
   "risks": [],
   "artifacts": [],
   "next_actions": [
-    "Reconcile released OPT source a69dd2d with R1 sect runtime; preserve both and verify parity.",
-    "Implement 13 approved groups and run exact-source gates A–G.",
-    "Only then Preview, compatible recovery, Beta and postrelease checks."
+    "Reconcile remaining lazy catalog/store/compiler and UI changes from a69dd2d with R1 sect and storage contracts; do not overwrite conflicts.",
+    "Run exact-source CI; local tests do not satisfy release gate G.",
+    "Implement 13 approved R2 groups; preserve saveVersion 8; release only after all required gates."
   ],
-  "updated_at": "2026-12-10T07:57:51.481Z",
+  "updated_at": "2026-12-10T08:04:45.936Z",
   "observations": {
-    "observed_head_sha": "a47b6c8883bf41f6a13e0c8beceab2f521096ba0",
+    "observed_head_sha": "c0e8c4d9d7b59aae01507b9a7f70a69bff2d8e9b",
     "checkpoint_source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
     "beta_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
     "observed_at": null
