@@ -1,0 +1,64 @@
+{
+  "schema": "ttpt-ui-download-validation-v1",
+  "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "deployment_id": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+  "verified_at": "2026-12-10T14:20:04+07:00",
+  "method": "Three completed browser UI downloads were read from their exact returned local paths and parsed as JSON. Synthetic character only. Current and backup identity/version, seed and envelope were checked. Revision differences are expected while gameplay autosaves. No claim of full unchanged-state equality across time.",
+  "exports": [
+    {
+      "action": "export-json",
+      "status": "PASS",
+      "bytes": 36688,
+      "sha256": "808ee07fa9d25ffa7deba6b7308c7cd7c9bad00102b32f6aad2bc18e5071b862",
+      "character_id": "5907cebb-57ef-4268-bd33-1932213fe8fe",
+      "save_version": 8,
+      "game_version": "0.4.5-beta.1",
+      "revision": 24,
+      "export_meta": {
+        "format": "ttpt-slot",
+        "version": 1,
+        "exportedAt": 1796887044932
+      },
+      "preserved_count": 0,
+      "receipts_count": 0
+    },
+    {
+      "action": "export-full-backup",
+      "status": "PASS",
+      "bytes": 36688,
+      "sha256": "de62fb31eaf218bae8e7c2c5c7796171c0cacb3a147ed43bc03212b91c2649ac",
+      "character_id": "5907cebb-57ef-4268-bd33-1932213fe8fe",
+      "save_version": 8,
+      "game_version": "0.4.5-beta.1",
+      "revision": 25,
+      "export_meta": {
+        "format": "ttpt-slot",
+        "version": 1,
+        "exportedAt": 1796887045313
+      },
+      "preserved_count": 0,
+      "receipts_count": 0
+    },
+    {
+      "action": "recovery-raw-export",
+      "status": "PASS",
+      "bytes": 36998,
+      "sha256": "e746152518c900ee46282330db70f460062825cde11a68836310efdd005fff53",
+      "character_id": "5907cebb-57ef-4268-bd33-1932213fe8fe",
+      "save_version": 8,
+      "game_version": "0.4.5-beta.1",
+      "revision": 32,
+      "export_meta": {
+        "format": "ttpt-slot",
+        "version": 1,
+        "exportedAt": 1796887083327,
+        "mode": "readonly-recovery",
+        "databaseVersion": 3
+      },
+      "preserved_count": 0,
+      "receipts_count": 0
+    }
+  ],
+  "passed": 3,
+  "failed": 0
+}

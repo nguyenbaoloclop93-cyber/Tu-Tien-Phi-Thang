@@ -1,0 +1,178 @@
+{
+  "schema": "ttpt-postrelease-independent-review-v1",
+  "status": "PASS",
+  "reviewedAt": "2026-12-10T07:18:41.495549+00:00",
+  "reviewer": "release_review",
+  "scope": "Independent authenticated provider alias/source/ref/config reads and independent review of root-collected full public HTTP asset evidence; no fresh gameplay/full QA execution.",
+  "sourceSha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "deployment": {
+    "id": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+    "url": "tu-tien-phi-thang-beta-e3h3kx52i-tu-tien-phi-thang.vercel.app",
+    "project": {
+      "id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+      "name": "tu-tien-phi-thang-beta",
+      "framework": null
+    },
+    "readyState": "READY",
+    "state": "READY",
+    "target": "production",
+    "source": "redeploy",
+    "sourceSha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "sourceBranch": "feature/ttpt-opt-001-v045",
+    "createdAt": 1796886785134,
+    "readyAt": 1796886796151,
+    "aliasError": null
+  },
+  "alias": {
+    "hostname": "tu-tien-phi-thang-beta.vercel.app",
+    "deploymentId": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+    "projectId": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+    "redirect": null,
+    "protectionBypass": {},
+    "updatedAt": 1796886796324
+  },
+  "checks": {
+    "aliasAndDeploymentSource": "PASS",
+    "protectedGitRefs": "PASS",
+    "gitAutoDeploymentStillDisabled": "PASS",
+    "publicAssetReceiptReview": "PASS",
+    "projectProtectionUnchanged": "PASS"
+  },
+  "protectedRefs": [
+    {
+      "name": "main",
+      "beforeSha": "f755eec6d586f13d57df3da1265fd49afa946d04",
+      "afterSha": "f755eec6d586f13d57df3da1265fd49afa946d04",
+      "unchanged": true
+    },
+    {
+      "name": "development/consolidated-source",
+      "beforeSha": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
+      "afterSha": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
+      "unchanged": true
+    },
+    {
+      "name": "feature/ttpt-v050-khai-tong",
+      "beforeSha": "1d432452ce83ac579b1806a5321f1240dc1e69ef",
+      "afterSha": "1d432452ce83ac579b1806a5321f1240dc1e69ef",
+      "unchanged": true
+    }
+  ],
+  "observedOptBranchHead": "600957df02dfc9f4baec8342d53d1ea0c60cda4b",
+  "projectProtection": {
+    "observedCurrent": {
+      "id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+      "accountId": "team_WJHUbpCITz1QXnV9yj41J2Bx",
+      "nodeVersion": "26.x",
+      "ssoProtection": {
+        "enabled": true,
+        "deploymentType": "all_except_custom_domains"
+      },
+      "passwordProtection": {
+        "enabled": false,
+        "deploymentType": null
+      },
+      "trustedIps": {
+        "enabled": false,
+        "deploymentType": null,
+        "addresses": [],
+        "protectionMode": null
+      }
+    },
+    "preReleaseComparison": "PASS: exact before/after equality for SSO, password, trusted IP protection and Node version on the same project.",
+    "configurationWritesPerformedByReviewer": false,
+    "beforeReleaseEvidence": {
+      "path": "project-protection-before-release.json",
+      "sha256": "1c98b6f16aad174c7e3a3720802605b5ad6d505e52231c23882d4a1d0ffb8a97",
+      "provenance": "before release; API response retained in orchestration store",
+      "providerUpdatedAt": 1796840946694
+    },
+    "comparison": {
+      "projectIdMatches": true,
+      "fields": {
+        "ssoProtection": {
+          "before": {
+            "enabled": true,
+            "deploymentType": "all_except_custom_domains"
+          },
+          "after": {
+            "enabled": true,
+            "deploymentType": "all_except_custom_domains"
+          },
+          "unchanged": true
+        },
+        "passwordProtection": {
+          "before": {
+            "enabled": false,
+            "deploymentType": null
+          },
+          "after": {
+            "enabled": false,
+            "deploymentType": null
+          },
+          "unchanged": true
+        },
+        "trustedIps": {
+          "before": {
+            "enabled": false,
+            "deploymentType": null,
+            "addresses": [],
+            "protectionMode": null
+          },
+          "after": {
+            "enabled": false,
+            "deploymentType": null,
+            "addresses": [],
+            "protectionMode": null
+          },
+          "unchanged": true
+        },
+        "nodeVersion": {
+          "before": "26.x",
+          "after": "26.x",
+          "unchanged": true
+        }
+      },
+      "allEqual": true
+    }
+  },
+  "gitDeploymentConfig": {
+    "sourceBefore": {
+      "git": {
+        "deploymentEnabled": false
+      },
+      "buildCommand": "npm run build",
+      "outputDirectory": ".build/runtime/dist"
+    },
+    "sourceAfter": {
+      "git": {
+        "deploymentEnabled": false
+      },
+      "buildCommand": "npm run build",
+      "outputDirectory": ".build/runtime/dist"
+    },
+    "unchanged": true
+  },
+  "publicAssetEvidence": {
+    "path": "beta-public-assets.json",
+    "sha256": "b86c00b8e23b0783db814fd45099c93cc11723e78bf677497b74aad3906e99c7",
+    "method": "Unauthenticated HTTPS GET of exact public paths with normal TLS verification; compare full response bytes against verified CI compiled manifest. No player storage accessed.",
+    "sourceSha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "deploymentId": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+    "startedAt": "2026-12-10T07:13:44.933415+00:00",
+    "finishedAt": "2026-12-10T07:15:53.963640+00:00",
+    "fileCount": 147,
+    "passed": 147,
+    "failed": 0,
+    "exactPathSetAndNoDuplicates": true,
+    "allStatusBytesSha256FinalOriginAndMimeReviewed": true,
+    "expectedManifestSha256": "8971b96162ce515134132ac24fe1a4191bfa73b18d499089efdec14de14e37bc",
+    "expectedClientSha256": "c0b653cd9caaadf9110528c03264a476f3f8f36fe30f806e5fac3e92f651ff73"
+  },
+  "limitations": [
+    "Public HTTP GETs were collected by the release coordinator. This reviewer read the verifier code and checked every result against the independently verified CI manifest; did not repeat all 147 requests.",
+    "No independent live gameplay, PWA transition, player-data or runtime-log assessment is included in this review; coordinator evidence covers those separately.",
+    "Sites STABLE was not queried or modified by this reviewer."
+  ],
+  "errors": []
+}

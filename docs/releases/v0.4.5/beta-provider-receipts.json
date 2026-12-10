@@ -1,0 +1,504 @@
+{
+  "schema": "ttpt-provider-release-receipts-v1",
+  "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "create_request": {
+    "teamId": "team_WJHUbpCITz1QXnV9yj41J2Bx",
+    "requestBody": {
+      "name": "tu-tien-phi-thang-beta",
+      "project": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+      "deploymentId": "dpl_Q88EkuqYNgQBGrjDFnJayoLrN6Ns",
+      "withLatestCommit": false,
+      "target": "production"
+    }
+  },
+  "create_response": {
+    "deployment": {
+      "id": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+      "name": "tu-tien-phi-thang-beta",
+      "url": "tu-tien-phi-thang-beta-e3h3kx52i-tu-tien-phi-thang.vercel.app",
+      "type": "LAMBDAS",
+      "state": "INITIALIZING",
+      "createdAt": 1796886785134,
+      "project": {
+        "id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+        "name": "tu-tien-phi-thang-beta",
+        "framework": null
+      },
+      "meta": {
+        "githubCommitRef": "feature/ttpt-opt-001-v045",
+        "githubCommitSha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+        "githubCommitMessage": "perf(v045): preserve exact cultivation and apply approved 20% boot target\n\nReplace per-second division/modulo with exact bounded critical-hit counting; preserve every seeded roll, partial millisecond and Qi carry. Add 12 immutable V044 boundary cases for canonical and compiled runtime.\n\nFix legac...",
+        "githubRepo": "Tu-Tien-Phi-Thang",
+        "githubOrg": "nguyenbaoloclop93-cyber"
+      },
+      "alias": [
+        "tu-tien-phi-thang-beta-tu-tien-phi-thang.vercel.app",
+        "tu-tien-phi-thang-beta-git-feature-ttp-0649b1-tu-tien-phi-thang.vercel.app"
+      ],
+      "target": "production",
+      "regions": [
+        "iad1"
+      ],
+      "buildingAt": 1796886785134,
+      "readyState": "INITIALIZING",
+      "source": "redeploy"
+    }
+  },
+  "ready": {
+    "deployment": {
+      "id": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+      "name": "tu-tien-phi-thang-beta",
+      "url": "tu-tien-phi-thang-beta-e3h3kx52i-tu-tien-phi-thang.vercel.app",
+      "type": "LAMBDAS",
+      "state": "READY",
+      "createdAt": 1796886785134,
+      "project": {
+        "id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+        "name": "tu-tien-phi-thang-beta",
+        "framework": null
+      },
+      "meta": {
+        "githubCommitRef": "feature/ttpt-opt-001-v045",
+        "githubCommitSha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+        "githubCommitMessage": "perf(v045): preserve exact cultivation and apply approved 20% boot target\n\nReplace per-second division/modulo with exact bounded critical-hit counting; preserve every seeded roll, partial millisecond and Qi carry. Add 12 immutable V044 boundary cases for canonical and compiled runtime.\n\nFix legac...",
+        "githubRepo": "Tu-Tien-Phi-Thang",
+        "githubOrg": "nguyenbaoloclop93-cyber"
+      },
+      "alias": [
+        "tu-tien-phi-thang-beta.vercel.app",
+        "tu-tien-phi-thang-beta-tu-tien-phi-thang.vercel.app",
+        "tu-tien-phi-thang-beta-git-feature-ttp-0649b1-tu-tien-phi-thang.vercel.app"
+      ],
+      "target": "production",
+      "regions": [
+        "iad1"
+      ],
+      "buildingAt": 1796886786894,
+      "ready": 1796886796151,
+      "readyState": "READY",
+      "source": "redeploy",
+      "aliasError": null
+    }
+  },
+  "alias": {
+    "alias": "tu-tien-phi-thang-beta.vercel.app",
+    "created": "2026-12-09T10:43:26.366Z",
+    "createdAt": 1796813006366,
+    "deletedAt": null,
+    "deployment": {
+      "id": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+      "url": "tu-tien-phi-thang-beta-e3h3kx52i-tu-tien-phi-thang.vercel.app"
+    },
+    "deploymentId": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+    "projectId": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+    "redirect": null,
+    "redirectStatusCode": null,
+    "uid": "5156f6caf90164f854c2bf6b7a4d78293d8347804498b34fab30023a19b13f62a2937964fbc2efaafd15952d5c07db1c61e13b314c065934a3276df3a857a657",
+    "updatedAt": 1796886796324,
+    "protectionBypass": {}
+  },
+  "build_logs": {
+    "events": [
+      {
+        "created": 1796886786467,
+        "date": 1796886786467,
+        "type": "stdout",
+        "text": "Running build in Washington, D.C., USA (East) – iad1",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886786468,
+        "date": 1796886786468,
+        "type": "stdout",
+        "text": "Build machine configuration: 2 cores, 8 GB",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886786701,
+        "date": 1796886786701,
+        "type": "stdout",
+        "text": "Cloning github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang (Branch: feature/ttpt-opt-001-v045, Commit: a69dd2d)",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886786703,
+        "date": 1796886786703,
+        "type": "stdout",
+        "text": "Previous build caches not available.",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886787737,
+        "date": 1796886787737,
+        "type": "stdout",
+        "text": "Cloning completed: 1.036s",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886788806,
+        "date": 1796886788806,
+        "type": "stdout",
+        "text": "Running \"vercel build\"",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886788822,
+        "date": 1796886788822,
+        "type": "stderr",
+        "text": "Vercel CLI 68.9.0",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886789941,
+        "date": 1796886789941,
+        "type": "stdout",
+        "text": "Installing dependencies...",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791048,
+        "date": 1796886791048,
+        "type": "stderr",
+        "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791694,
+        "date": 1796886791694,
+        "type": "stdout",
+        "text": "",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791694,
+        "date": 1796886791694,
+        "type": "stdout",
+        "text": "added 3 packages in 1s",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791695,
+        "date": 1796886791695,
+        "type": "stderr",
+        "text": "npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791695,
+        "date": 1796886791695,
+        "type": "stderr",
+        "text": "npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791695,
+        "date": 1796886791695,
+        "type": "stderr",
+        "text": "npm warn install-scripts",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791696,
+        "date": 1796886791696,
+        "type": "stderr",
+        "text": "npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791877,
+        "date": 1796886791877,
+        "type": "stderr",
+        "text": "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+        "level": "warning",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791909,
+        "date": 1796886791909,
+        "type": "stdout",
+        "text": "",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791909,
+        "date": 1796886791909,
+        "type": "stdout",
+        "text": "> tu-tien-phi-thang@0.4.5-beta.1 build",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791909,
+        "date": 1796886791909,
+        "type": "stdout",
+        "text": "> node scripts/build.mjs",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886791909,
+        "date": 1796886791909,
+        "type": "stdout",
+        "text": "",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886794873,
+        "date": 1796886794873,
+        "type": "stdout",
+        "text": "{\"status\":\"PASS\",\"runtime\":\".build/runtime\",\"publicAssets\":147,\"eagerModules\":9,\"precacheAssets\":143,\"cacheName\":\"tu-tien-shell-0.4.5-beta.1-cancovungdao-76efb24494f9\",\"canonicalSha256\":\"3b577136b6a2e4731eaf1f92f4cda9269c8f614d279295514a9e161649792760\",\"compiledClientSha256\":\"c0b653cd9caaadf9110528c03264a476f3f8f36fe30f806e5fac3e92f651ff73\",\"compiler\":{\"name\":\"esbuild\",\"version\":\"0.28.2\",\"mode\":\"private-game-core\",\"options\":{\"format\":\"esm\",\"target\":\"esnext\",\"charset\":\"utf8\",\"minifyWhitespace\":true,\"minifySyntax\":false,\"minifyIdentifiers\":false,\"aggregateKeepNames\":true,\"aggregateMinifyIdentifiers\":true,\"parser\":\"acorn@8.15.0\"}}}",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886795110,
+        "date": 1796886795110,
+        "type": "stderr",
+        "text": "Build Completed in /vercel/output [5s]",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886795159,
+        "date": 1796886795159,
+        "type": "stdout",
+        "text": "Deploying outputs...",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886796263,
+        "date": 1796886796263,
+        "type": "stdout",
+        "text": "Deployment completed",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886796269,
+        "date": 1796886796269,
+        "type": "stdout",
+        "text": "Creating build cache...",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886797595,
+        "date": 1796886797595,
+        "type": "stdout",
+        "text": "Created build cache: 1s",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886797595,
+        "date": 1796886797595,
+        "type": "stdout",
+        "text": "Uploading build cache [4.52 MB]",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      },
+      {
+        "created": 1796886797733,
+        "date": 1796886797733,
+        "type": "stdout",
+        "text": "Build cache uploaded: 138.000ms",
+        "info": {
+          "type": "build",
+          "name": "bld_r12updoik",
+          "entrypoint": "."
+        }
+      }
+    ]
+  },
+  "initial_promotion_attempt": {
+    "error": {
+      "message": "Vercel API request failed (422: unprocessable_entity). You can promote only deployments with target \"production\". To build a new production deployment, send POST /v13/deployments with name, target \"production\", and this deployment ID as deploymentId.",
+      "recovery": "Check the API message, arguments, target team and resource state. Correct the request before retrying.",
+      "remediation": {
+        "action": "correct_request"
+      },
+      "status": 422,
+      "code": "unprocessable_entity",
+      "operation": "POST /v10/projects/{projectId}/promote/{deploymentId}",
+      "requestId": "iad1:sin1:iad1:sfo1::8qr8g-1796886766672-918c291bc91c"
+    },
+    "cliFallback": {
+      "commandTemplate": "vercel api /v10/projects/{projectId}/promote/{deploymentId} --method POST",
+      "guidance": "Check the API message, arguments, target team and resource state. Correct the request before retrying.",
+      "kind": "api",
+      "argv": [
+        "vercel",
+        "api",
+        "/v10/projects/{projectId}/promote/{deploymentId}",
+        "--method",
+        "POST"
+      ],
+      "help": "vercel api --help",
+      "limitations": "Same endpoint and method only after translating inputs. --input preserves JSON object bodies, not top-level arrays or primitives; use MCP for those forms. CLI authentication and default team can differ. JSONL stays text instead of MCP aggregation; response field selection, bounds and error handling differ.",
+      "contextBindings": {
+        "teamId": "teamId",
+        "projectId": "projectId"
+      },
+      "instructions": "Replace path placeholders with URL-encoded values. Add query inputs to the URL (repeat the key for arrays; omit null/undefined), headers with --header, and a JSON object body file with --input. Preserve schema defaults and coercions; an omitted optional JSON body on POST/PUT/PATCH is {} in MCP. Set teamId explicitly when supported; a slug alone does not override the CLI default team. Preserve required inputs and scoped context. Do not use -F for query parameters or --paginate unless all pages are intended. Native alternatives have limited input/output parity.",
+      "inputs": [
+        {
+          "key": "projectId",
+          "name": "projectId",
+          "location": "path",
+          "required": true
+        },
+        {
+          "key": "deploymentId",
+          "name": "deploymentId",
+          "location": "path",
+          "required": true
+        },
+        {
+          "key": "teamId",
+          "name": "teamId",
+          "location": "query",
+          "required": false
+        },
+        {
+          "key": "slug",
+          "name": "slug",
+          "location": "query",
+          "required": false
+        },
+        {
+          "key": "requestBody",
+          "name": "requestBody",
+          "location": "body",
+          "contentType": "application/json",
+          "required": false
+        }
+      ],
+      "targetInstructions": "Fill team/project placeholders from tool inputs and apply explicit scope selectors. Reuse known IDs without identity/team probes; discover only missing scope or diagnose a CLI access/not-found error. Never use a different CLI default.",
+      "context": {
+        "teamId": "team_WJHUbpCITz1QXnV9yj41J2Bx",
+        "projectId": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4"
+      }
+    },
+    "error_code": "INVALID_ARGUMENT"
+  },
+  "runtime_logs": {
+    "query": {
+      "since": "2026-12-10T07:13:16Z",
+      "environment": "production",
+      "level": [
+        "error",
+        "fatal"
+      ],
+      "deploymentId": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR"
+    },
+    "response": {
+      "text": "## Runtime Logs\n\n**Project:** prj_Uu7iU903bT5wskUKg9UVuWY2YiB4\n**Deployment:** dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR\n**Time range:** 2026-12-10T07:13:16.000Z → 2026-12-10T07:18:16.101Z\n\nNo logs found for the specified criteria."
+    },
+    "limitation": "Provider function/daemon logs are separate from browser console and do not prove absence of every client error."
+  }
+}

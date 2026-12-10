@@ -1,0 +1,165 @@
+{
+  "schema": "ttpt-beta-live-smoke-v1",
+  "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "deployment_id": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+  "url": "https://tu-tien-phi-thang-beta.vercel.app/",
+  "observed_window": {
+    "start": "2026-12-10T07:13:16Z",
+    "end": "2026-12-10T14:20:04+07:00"
+  },
+  "recorded_at": "2026-12-10T14:20:04+07:00",
+  "environment": "Existing authenticated Cloud Chromium; public UI actions; synthetic character only. This is not physical Android/iOS, Safari or Firefox evidence.",
+  "checks": [
+    {
+      "id": "version",
+      "status": "PASS",
+      "observation": "Beta UI renders V0.4.5-beta.1 Căn Cơ Vững Đạo after normal waiting-worker activation."
+    },
+    {
+      "id": "synthetic-create",
+      "status": "PASS",
+      "observation": "Created QA V045 Beta 20261210 using public UI and seed ttpt-v045-beta-release-20261210; origin previously had no characters."
+    },
+    {
+      "id": "route-thien-co",
+      "status": "PASS",
+      "observation": "Thiên Cơ renders 24 switches, 6 strategy controls and budget section; default dispatcher off, 5/24 allowed."
+    },
+    {
+      "id": "route-dong-phu",
+      "status": "PASS",
+      "observation": "Động phủ renders buildings, level requirements and upgrade costs."
+    },
+    {
+      "id": "route-ky-ngo",
+      "status": "PASS",
+      "observation": "Kỳ ngộ renders 3 daily choices and rewards/costs."
+    },
+    {
+      "id": "route-van-dao-thap",
+      "status": "PASS",
+      "observation": "Vấn Đạo Tháp renders 100-floor path, next floor and preparation."
+    },
+    {
+      "id": "route-tu-hanh-ky",
+      "status": "PASS",
+      "observation": "Tu hành ký renders daily/weekly/monthly statistics and recent activity."
+    },
+    {
+      "id": "manual-save-health",
+      "status": "PASS",
+      "observation": "Lưu ngay success; Kiểm tra dữ liệu shows saveVersion8, current readable, backup readable, current tab owns writer."
+    },
+    {
+      "id": "reload-persistence",
+      "status": "PASS",
+      "observation": "Reload completed authentication, returned existing synthetic character and version; offline receipt appeared and was dismissed normally."
+    },
+    {
+      "id": "export-json",
+      "status": "PASS",
+      "observation": "Xuất JSON completed a real UI download; parsed and checked in beta-export-validation.json."
+    },
+    {
+      "id": "export-full-backup",
+      "status": "PASS",
+      "observation": "Xuất bản sao đầy đủ completed a real UI download; parsed and checked in beta-export-validation.json."
+    },
+    {
+      "id": "recovery-reader",
+      "status": "PASS",
+      "observation": "Public Beta recovery.html lists exactly the synthetic character, current and backup present, version8, readonly disclosure."
+    },
+    {
+      "id": "recovery-export",
+      "status": "PASS",
+      "observation": "Xuất toàn bộ bản nguyên gốc completed a real UI download; parsed and checked in beta-export-validation.json."
+    },
+    {
+      "id": "pwa-ready",
+      "status": "PASS",
+      "observation": "Settings shows Đã tải đủ tài nguyên. Normal reopening activated new release after all old guest game tabs closed, without clearing storage/cache or unregistering service worker."
+    },
+    {
+      "id": "app-console",
+      "status": "PASS",
+      "observation": "Captured error entries all from chrome-extension metadata delivery; no game-origin errors/warnings observed during live smoke."
+    }
+  ],
+  "passed": 15,
+  "failed": 0,
+  "pwa_update_note": "Old V044 guest tabs held the waiting worker. After confirming no characters/unsaved work in those tabs, closed them and reopened Beta; V045 loaded. No user data deletion or cache reset.",
+  "data_health": {
+    "saveVersion": 8,
+    "current": "readable",
+    "backup": "readable",
+    "writer": "current-tab",
+    "observed_writes": 22,
+    "observed_size": "18.07 KB",
+    "preserved": 0
+  },
+  "console": {
+    "game_origin_error_count": 0,
+    "excluded": "Only unrelated chrome-extension:// metadata errors. Browser console observation is limited to the captured session."
+  },
+  "downloads": [
+    {
+      "action": "export-json",
+      "status": "PASS",
+      "bytes": 36688,
+      "sha256": "808ee07fa9d25ffa7deba6b7308c7cd7c9bad00102b32f6aad2bc18e5071b862",
+      "character_id": "5907cebb-57ef-4268-bd33-1932213fe8fe",
+      "save_version": 8,
+      "game_version": "0.4.5-beta.1",
+      "revision": 24,
+      "export_meta": {
+        "format": "ttpt-slot",
+        "version": 1,
+        "exportedAt": 1796887044932
+      },
+      "preserved_count": 0,
+      "receipts_count": 0
+    },
+    {
+      "action": "export-full-backup",
+      "status": "PASS",
+      "bytes": 36688,
+      "sha256": "de62fb31eaf218bae8e7c2c5c7796171c0cacb3a147ed43bc03212b91c2649ac",
+      "character_id": "5907cebb-57ef-4268-bd33-1932213fe8fe",
+      "save_version": 8,
+      "game_version": "0.4.5-beta.1",
+      "revision": 25,
+      "export_meta": {
+        "format": "ttpt-slot",
+        "version": 1,
+        "exportedAt": 1796887045313
+      },
+      "preserved_count": 0,
+      "receipts_count": 0
+    },
+    {
+      "action": "recovery-raw-export",
+      "status": "PASS",
+      "bytes": 36998,
+      "sha256": "e746152518c900ee46282330db70f460062825cde11a68836310efdd005fff53",
+      "character_id": "5907cebb-57ef-4268-bd33-1932213fe8fe",
+      "save_version": 8,
+      "game_version": "0.4.5-beta.1",
+      "revision": 32,
+      "export_meta": {
+        "format": "ttpt-slot",
+        "version": 1,
+        "exportedAt": 1796887083327,
+        "mode": "readonly-recovery",
+        "databaseVersion": 3
+      },
+      "preserved_count": 0,
+      "receipts_count": 0
+    }
+  ],
+  "limitations": [
+    "No second full CI run: exact source/runtime unchanged; existing passing CI evidence reused.",
+    "Live UI smoke covers route opening, create/save/reload/export and PWA activation; broader gameplay/storage coverage comes from exact-source CI.",
+    "Recovery synthetic DB2/3/4 matrix is local evidence; deployed fallback live activation tested separately."
+  ]
+}

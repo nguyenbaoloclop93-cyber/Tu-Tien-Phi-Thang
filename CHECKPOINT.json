@@ -11,7 +11,7 @@
   "source_branch": "feature/ttpt-opt-001-v045",
   "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
   "base_sha": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
-  "gate": "H",
+  "gate": "I",
   "gates": {
     "A": {
       "status": "PASS",
@@ -92,22 +92,27 @@
       "reason": "Workflow 48474147331 trên đúng a69dd2d hoàn tất SUCCESS, cả 10 job đạt; source/runtime/browser manifests thống nhất. Không có P0/P1 mở được biết trong phạm vi đã kiểm."
     },
     "H": {
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "required": true,
       "evidence": [
         "docs/releases/v0.4.5/preview-live-checks.json",
-        "docs/releases/v0.4.5/prior-cloud-preview-smoke.json",
-        "docs/releases/v0.4.5/preview-build-logs.json",
         "docs/releases/v0.4.5/recovery-live-checks.json",
-        "docs/releases/v0.4.5/recovery-provider-files.json"
+        "docs/releases/v0.4.5/beta-provider-receipts.json",
+        "docs/releases/v0.4.5/beta-public-assets.json"
       ],
-      "reason": "READY_FOR_BETA: Preview đúng a69dd2d và compiled client CI; 13 tài nguyên trọng yếu SHA256 khớp, live UI/save/PWA đạt theo phạm vi. Recovery chỉ đọc đã có deployment READY, đúng bundle, reader/worker hoạt động. Chưa chuyển alias Beta."
+      "reason": "Preview exact-source đã nghiệm thu; Beta production-target được redeploy từ đúng deployment Preview với withLatestCommit=false. Alias thực tế trỏ deployment READY dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR; source a69dd2d và toàn bộ147 public assets khớp CI."
     },
     "I": {
-      "status": "NOT_STARTED",
+      "status": "PASS",
       "required": true,
-      "evidence": [],
-      "reason": "Chỉ thực hiện sau khi chuyển Beta sang deployment đã nghiệm thu."
+      "evidence": [
+        "docs/releases/v0.4.5/beta-live-smoke.json",
+        "docs/releases/v0.4.5/beta-export-validation.json",
+        "docs/releases/v0.4.5/beta-provider-receipts.json",
+        "docs/releases/v0.4.5/postrelease-independent-review.json",
+        "docs/releases/v0.4.5/RELEASE.md"
+      ],
+      "reason": "147/147 live public files khớp CI, 15 observed UI smoke assertions và3 download JSON validation đạt; synthetic save/reload/readonly export hoạt động. Runtime error/fatal query không có bản ghi trong07:13:16–07:18:16Z. Recovery deployment READY và tương thích theo đúng phạm vi chỉ đọc. Protected refs/protection unchanged; checkpoint và bằng chứng được lưu vào Git."
     }
   },
   "tests": [
@@ -348,19 +353,70 @@
       "passed": 4,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "id": "beta-public-assets",
+      "name": "147 public HTTPS response bodies match immutable CI",
+      "kind": "artifact",
+      "required": true,
+      "status": "PASS",
+      "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "command": "python3 release-work/verify_beta_assets.py",
+      "environment": "Cloud Chromium and Python3 verifier; synthetic only; public Beta dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+      "config_sha256": "74c7a90d761cb2d32ba0b05792615b461843cdafa9a25e2a2697d50459cd7726",
+      "run_at": "2026-12-10T14:20:04+07:00",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/beta-public-assets.json",
+      "ci_url": null,
+      "passed": 147,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "beta-live-ui",
+      "name": "15 observed live Beta UI assertions; synthetic only",
+      "kind": "browser",
+      "required": true,
+      "status": "PASS",
+      "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "command": "Cloud Browser public UI: create;5routes;save;health;reload;3exports;PWA;console",
+      "environment": "Cloud Chromium and Python3 verifier; synthetic only; public Beta dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+      "config_sha256": "0e21c1538e2cbdb8a469691e0d35d24f041de991f4ced2909728135f63549f0e",
+      "run_at": "2026-12-10T14:20:04+07:00",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/beta-live-smoke.json",
+      "ci_url": null,
+      "passed": 15,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "beta-downloads",
+      "name": "Three actual UI export files parse with expected synthetic identity and save8",
+      "kind": "integration",
+      "required": true,
+      "status": "PASS",
+      "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "command": "Read exact completed browser download paths and parse JSON envelopes",
+      "environment": "Cloud Chromium and Python3 verifier; synthetic only; public Beta dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+      "config_sha256": "b8fe6ce439b398d944c7e708a46272407528c3e5ca69294c3b1e408fa2e6ddaf",
+      "run_at": "2026-12-10T14:20:04+07:00",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/beta-export-validation.json",
+      "ci_url": null,
+      "passed": 3,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "deployment": {
-    "target": "preview",
-    "provider_target": "preview",
+    "target": "beta",
+    "provider_target": "production",
     "project_id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
     "team_id": "team_WJHUbpCITz1QXnV9yj41J2Bx",
-    "id": "dpl_Q88EkuqYNgQBGrjDFnJayoLrN6Ns",
-    "url": "https://tu-tien-phi-thang-beta-6o5mhh4dw-tu-tien-phi-thang.vercel.app/",
+    "id": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+    "url": "https://tu-tien-phi-thang-beta.vercel.app/",
     "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
     "status": "READY",
-    "verified_at": "2026-12-10T14:11:07+07:00",
-    "alias_verified": false,
+    "verified_at": "2026-12-10T14:20:04+07:00",
+    "alias_verified": true,
     "checks": [
       {
         "name": "preview-source-build-and-critical-assets",
@@ -376,6 +432,36 @@
         "name": "compatible-readonly-recovery-deployment",
         "status": "PASS",
         "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/recovery-live-checks.json"
+      },
+      {
+        "name": "beta-source-alias-and-provider-ready",
+        "status": "PASS",
+        "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/beta-provider-receipts.json"
+      },
+      {
+        "name": "beta147-public-assets-exact-ci",
+        "status": "PASS",
+        "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/beta-public-assets.json"
+      },
+      {
+        "name": "beta-synthetic-live-ui-save-reload-export-pwa",
+        "status": "PASS",
+        "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/beta-live-smoke.json"
+      },
+      {
+        "name": "three-completed-export-json-downloads",
+        "status": "PASS",
+        "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/beta-export-validation.json"
+      },
+      {
+        "name": "runtime-error-fatal-observation-window",
+        "status": "PASS",
+        "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/beta-provider-receipts.json"
+      },
+      {
+        "name": "independent-source-protected-refs-and-protection",
+        "status": "PASS",
+        "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/postrelease-independent-review.json"
       }
     ],
     "rollback": {
@@ -425,7 +511,7 @@
       "id": "DRIVE-MIRROR",
       "severity": "P3",
       "status": "OPEN",
-      "description": "Mirror Drive chưa cập nhật sau lần automatic approval review từ chối trước đó; không retry trong checkpoint này. Hồ sơ được chuẩn bị để commit vào Git theo quyền hiện có."
+      "description": "Drive mirror remains pending after prior automatic approval review rejection; not retried. Canonical release evidence and checkpoint are persisted in Git on the authorized OPT branch."
     },
     {
       "id": "COMPILED-OFFLINE",
@@ -527,14 +613,15 @@
     }
   ],
   "next_actions": [
-    "Promote only dpl_Q88EkuqYNgQBGrjDFnJayoLrN6Ns to existing Beta project after a fresh alias check; source remains a69dd2d.",
-    "Verify alias/source, live HTTP assets, synthetic UI/save/reload/export and runtime observation window; then mark H/I and persist final checkpoint."
+    "V0.4.5 Beta release GateA–I complete in documented scope. Monitor user feedback during normal operation; no continuous background job is implied.",
+    "Physical Android/iOS and Safari/Firefox validation remain separately tracked P3 coverage.",
+    "V0.5.0 remains separate and unreleased; resolve its performance/integration gates before any future Beta release."
   ],
-  "updated_at": "2026-12-10T14:11:07+07:00",
+  "updated_at": "2026-12-10T14:20:04+07:00",
   "observations": {
-    "observed_head_sha": "18e2418c72f60a77af6749cb8e14c17fcd14ba7a",
+    "observed_head_sha": "600957df02dfc9f4baec8342d53d1ea0c60cda4b",
     "checkpoint_source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
-    "beta_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-    "observed_at": "2026-12-10T14:11:07+07:00"
+    "beta_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "observed_at": "2026-12-10T14:20:04+07:00"
   }
 }
