@@ -193,6 +193,7 @@ window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0)
 });
 function show(html, name) {
+  if(screen==='optimization-calm'&&name!=='optimization-calm')controllers.get('optimization')?.cancel?.();
   screen = name;
   modal.innerHTML = html;
   decorateItems(modal);
@@ -200,9 +201,11 @@ function show(html, name) {
   modal.scrollTop = 0
 }
 function close() {
+  controllers.get('optimization')?.cancel?.();
   if (modal.open)modal.close();
   screen = ''
 }
+modal.addEventListener('cancel',()=>controllers.get('optimization')?.cancel?.());
 modal.addEventListener('close', () => {
   controllers.get('adventure')?.stopReplay();screen = '';
   if (report)showReport();else showPendingMilestone()
@@ -288,7 +291,7 @@ async function selectSlot(id) {
     r={...selectCopy(await rawSlot(id)),value:{harvest:null}};
   }
   remember(r);lastPassiveSave=Date.now();
-  setPref('active', id);
+  if(!ctx.readonly)setPref('active', id);
   report = r.value.harvest;
   render();
   showReport();
@@ -693,7 +696,7 @@ async function offlineSetup() {
       if (!worker)return;
       const update = () => {
         if (worker.state === 'redundant' && !navigator.serviceWorker.controller)offlineStatus(failed);
-        if (worker.state === 'installed' && navigator.serviceWorker.controller)notify('Đã tải bản cập nhật. Mở lại game khi có mạng để áp dụng.');
+        if (worker.state === 'installed' && navigator.serviceWorker.controller)notify('Đã tải bản cập nhật. Đóng các thẻ game rồi mở lại để áp dụng.');
       };
       worker.addEventListener('statechange', update);
       update();

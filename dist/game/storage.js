@@ -14,7 +14,7 @@ import {newJourney} from './adventure.js';
 import {validAdventure,validBattle} from './validate-adventure.js';
 import {VERSION, SAVE_VERSION, STAGES, ROOTS, ORIGINS, QUALITIES, AVATARS, GENDERS, TALENTS, BODIES, DIFFICULTIES, CUSTOM, ITEMS, MONSTERS, LOGS, RULES} from './data.js';
 import {stats} from './engine.js';
-import {validOptimization} from './optimization/state.js';
+import {validOptimization,migrateLegacyEncounters} from './optimization/state.js';
 import {OPT_VERSION} from './optimization/catalog.js';
 import {validSect,SECT_VERSION} from './sect/state.js';
 import {WRITER_LEASE_MS, WriterConflict, RevisionConflict, leaseStatus, makeLease, assertWriter, extendLease, retireLease, canResumeLease} from './save-session.js';
@@ -55,6 +55,7 @@ migrations.set(6,c=>({...c,saveVersion:7,carry:c.carry*100}));
 // V8 adds independent loadouts; legacy readers must refuse rather than discard them.
 migrations.set(7,c=>{const next={...c,saveVersion:8,expansion:newExpansion(c)};adoptLegacyCompanion(next);return next});
 export class NewerSave extends Error {}
+const encounterSeedMigrated=(raw,c)=>raw?.optimization?.encounters?.legacySeed===undefined&&c.optimization?.encounters?.legacySeed!==undefined;
 export function readSave(raw) {
   if (!obj(raw) || !int(raw.saveVersion, 0))throw Error('Bản lưu thiếu phiên bản dữ liệu.');
   if (raw.saveVersion > SAVE_VERSION)throw new NewerSave('Bản lưu thuộc phiên bản mới hơn. Hãy mở bằng phiên bản game tương thích.');
@@ -74,6 +75,7 @@ export function readSave(raw) {
     c.gameVersion = VERSION;
   }
   if (raw.saveVersion < SAVE_VERSION)c.gameVersion=VERSION;
+  migrateLegacyEncounters(c);
   const ok = (c.legacyStatFloor === undefined || c.legacyStatFloor === 40 && c.stage === 40) &&
     (c.autoRetryAt === undefined || int(c.autoRetryAt, 0)) && obj(c) && str(c.gameVersion, 1, 30) && str(c.id, 1, 100) && str(c.name, 1, 26) && c.name.trim().length > 0 && str(c.seed, 1, 80) && GENDERS.includes(c.gender) && has(AVATARS, c.avatar) && has(ORIGINS, c.origin) && has(ROOTS, c.root) && has(BODIES, c.body) && has(TALENTS, c.talent) && has(DIFFICULTIES, c.difficulty) && has(QUALITIES, c.quality)
   && obj(c.custom) && Object.entries(CUSTOM).every(([k, [, lo, hi]]) => number(c.custom[k], lo, hi)) && int(c.rng, 0, 4294967295) && int(c.createdAt, 0) && int(c.lastAt, 0) && int(c.worldMs, 0) && int(c.stage, 0, STAGES.length - 1)
@@ -306,7 +308,7 @@ export async function addSlot(c) {
   const checked = readSave(c);
   await trans(['characters', 'preserved'], 'readwrite', tx => {
     tx.objectStore('characters').add({id: checked.id, current: checked, backup: structuredClone(checked), revision: 1});
-    if (c.saveVersion !== SAVE_VERSION) preserve(tx, checked.id, {id: c.id, current: c, backup: structuredClone(c)}, 'migration');
+    if (c.saveVersion !== SAVE_VERSION || encounterSeedMigrated(c,checked)) preserve(tx, checked.id, {id: c.id, current: c, backup: structuredClone(c)}, 'migration');
   });
   return checked;
 }
@@ -325,7 +327,7 @@ export async function editSlot(id, change, options = {}) {
             if (receipt) { done({c, value: structuredClone(receipt.value), recovered, duplicate: true, revision: revisionOf(row)}); return; }
             checkRevision(row, expectedRevision);
             const before = structuredClone(c);
-            const originalPreserved = recovered || row.current.saveVersion !== SAVE_VERSION;
+            const originalPreserved = recovered || row.current.saveVersion !== SAVE_VERSION || encounterSeedMigrated(row.current,c);
             if (originalPreserved)
               preserve(tx, id, row, recovered ? 'automatic-recovery' : 'migration');
             syncCollections(c, c.lastAt);
@@ -452,7 +454,7 @@ export function previewImport(raw) {
   const selected = isSlot ? selectCopy(original) : {c: readSave(original), recovered: false};
   const source = isSlot ? selected.recovered ? 'backup' : 'current' : 'character';
   const fromVersion = isSlot ? original[source]?.saveVersion : original.saveVersion;
-  return {character: selected.c, source, recovered: selected.recovered, migrated: fromVersion !== SAVE_VERSION,
+  return {character: selected.c, source, recovered: selected.recovered, migrated: fromVersion !== SAVE_VERSION || encounterSeedMigrated(isSlot?original[source]:original,selected.c),
     fromVersion, toVersion: SAVE_VERSION, bytes: bytesOf(original)};
 }
 export function importCopy(raw) {

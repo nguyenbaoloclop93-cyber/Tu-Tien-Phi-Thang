@@ -37,7 +37,8 @@ export async function runOptActionEfficiency(browser,base='http://127.0.0.1:4189
           Object.assign(c.dao,{resolve:workload.initial.resolve,mind:workload.initial.mind,demons:workload.initial.demons});
           c.hp=stats(c).hp;c.journey.mp=stats(c).mana;
           await storage.addSlot(c);storage.setPref('active',c.id);storage.setPref('guide:'+c.id,'done');
-          return {id:c.id,seed:c.seed,stage:c.stage,realmLevel:c.realmLevel,training:c.training,heart:{resolve:c.dao.resolve,mind:c.dao.mind,demons:c.dao.demons},defaultsEnabled:Object.entries(c.optimization.automation.actions).filter(([,a])=>a.enabled).map(([id])=>id),automationTarget:c.optimization.automation.actions['AUTO-03'].options.target,resources:{stones:c.stones,qi:c.qi,inventory:c.inventory}};
+          const a=c.optimization.automation;
+          return {id:c.id,seed:c.seed,stage:c.stage,realmLevel:c.realmLevel,training:c.training,heart:{resolve:c.dao.resolve,mind:c.dao.mind,demons:c.dao.demons},defaultsEnabled:Object.entries(a.actions).filter(([,a])=>a.enabled).map(([id])=>id),automationTarget:a.actions['AUTO-03'].options.target,preservedConfiguration:{offline:a.offline,budget:a.budget,weights:a.weights,options:Object.fromEntries(Object.entries(a.actions).map(([id,x])=>[id,x.options]))},resources:{stones:c.stones,qi:c.qi,inventory:c.inventory}};
         },WORKLOAD);
         output.fixture=fixture;
         await page.reload({waitUntil:'domcontentloaded'});await page.waitForFunction(()=>document.querySelector('.profile strong')?.textContent==='Đạo Tâm · UX QA');
@@ -61,9 +62,24 @@ export async function runOptActionEfficiency(browser,base='http://127.0.0.1:4189
         }else{
           check(fixture.automationTarget===WORKLOAD.autoTarget,'Automatic target uses the existing default 60; the workload was not retuned.');
           await page.locator('[data-nav="automation"]').first().click();
-          for(const id of fixture.defaultsEnabled)await page.locator('[data-act="o:toggle:'+id+':0"]').click();
-          await page.locator('[data-act="o:toggle:AUTO-03:1"]').click();
-          await page.locator('[data-act="o:master:1"]').click();
+          await page.locator('#optimization-automation-form').waitFor();
+          if(await page.locator('[data-act="o:calmSetup"]').count()){
+            output.setupPath='reviewed-calm-preset';
+            await page.locator('[data-act="o:calmSetup"]').click();
+            await page.locator('#optimization-calm-form').waitFor();
+            check(/Tắt cả 23 chức năng/.test(await page.locator('#modal[open]').innerText()),'The real quick-setup review explicitly discloses disabling all 23 other actions.');
+            await page.locator('#optimization-calm-form button[type=submit]').click();
+            await page.locator('#optimization-calm-form').waitFor({state:'hidden'});
+          }else{
+            output.setupPath='individual-action-toggles';
+            for(const id of fixture.defaultsEnabled)await page.locator('[data-act="o:toggle:'+id+':0"]').click();
+            await page.locator('[data-act="o:toggle:AUTO-03:1"]').click();
+            await page.locator('[data-act="o:master:1"]').click();
+          }
+          await page.waitForFunction(async id=>{const a=(await (await import('./game/storage.js')).rawSlot(id)).current.optimization.automation;return a.enabled&&Object.entries(a.actions).every(([key,x])=>x.enabled===(key==='AUTO-03'))},fixture.id);
+          const a=(await read()).optimization.automation;
+          assert.deepEqual({offline:a.offline,budget:a.budget,weights:a.weights,options:Object.fromEntries(Object.entries(a.actions).map(([id,x])=>[id,x.options]))},fixture.preservedConfiguration,'Automation setup preserves every budget, reserve, target, weight and offline setting');
+          check(true,'Measured setup preserves all budgets, reserves, action options, weights and the existing offline choice.');
           await page.evaluate(()=>{window.__optUx.phase='workload'});
           let complete=false;
           for(let step=0;step<100;step++){

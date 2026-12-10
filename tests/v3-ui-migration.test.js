@@ -42,5 +42,6 @@ test('Gate G: legacy V0.4.0 save remains valid and can opt into new optional fie
 });
 test('Gate F: PWA precaches both new runtime modules for online-first installs',()=>{
  const sw=readFileSync('dist/sw.js','utf8');
- for(const file of ['ascension-trials.js','heart-trials.js'])assert(sw.includes("'./game/"+file+"'"));
+ const assets=JSON.parse(sw.match(/const ASSETS\s*=\s*(\[[\s\S]*?\]);/)[1]);
+ for(const file of ['ascension-trials.js','heart-trials.js'])assert(assets.includes('./game/'+file));
 });

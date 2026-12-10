@@ -102,7 +102,7 @@ jobs:
     timeout-minutes: 25
     strategy:
       fail-fast: false
-      matrix: {suite: [g8-browser-runner, v050-opt-browser-runner, sect-browser]}
+      matrix: {suite: [g8-browser-runner, v050-opt-browser-runner, sect-browser, lazy-ui-browser, opt-encounter-compat-browser]}
     steps:
       - uses: actions/checkout@v4
         with: {persist-credentials: false}

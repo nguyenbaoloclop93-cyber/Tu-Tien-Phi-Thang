@@ -53,7 +53,7 @@ export async function runSectBrowser(browser,base='http://127.0.0.1:4187') {
     await page.waitForLoadState('domcontentloaded');await ready(page);await page.locator('.sect-page').waitFor();await reports();
     await page.waitForFunction(()=>document.documentElement.dataset.readonly!=='true');
   }
-  async function layout(label){for(const width of evidence.viewports){await page.setViewportSize({width,height:900});await page.evaluate(()=>document.fonts.ready);const measure=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('.sect-page *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&(r.left< -1||r.right>innerWidth+1)}).slice(0,6).map(el=>({tag:el.tagName,class:String(el.className),text:el.textContent.slice(0,70)}))}));layouts.push({label,...measure});check(measure.scroll<=width+1&&!measure.overflow.length,label+' fits '+width+'px without horizontal overflow.');if([390,1366].includes(width))await page.screenshot({path:'qa/results/sect-'+label+'-'+width+'.png',fullPage:false})}}
+  async function layout(label){await page.evaluate(()=>scrollTo(0,0));for(const width of evidence.viewports){await page.setViewportSize({width,height:900});await page.evaluate(()=>document.fonts.ready);const measure=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,overflow:[...document.querySelectorAll('.sect-page *')].filter(el=>{const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&(r.left< -1||r.right>innerWidth+1)}).slice(0,6).map(el=>({tag:el.tagName,class:String(el.className),text:el.textContent.slice(0,70)}))}));layouts.push({label,...measure});check(measure.scroll<=width+1&&!measure.overflow.length,label+' fits '+width+'px without horizontal overflow.');if([390,1366].includes(width))await page.screenshot({path:'qa/results/sect-'+label+'-'+width+'.png',fullPage:false})}}
   try {
     await mkdir('qa/results',{recursive:true});
     await page.goto(base+'/',{waitUntil:'domcontentloaded'});await ready(page);
@@ -92,7 +92,7 @@ export async function runSectBrowser(browser,base='http://127.0.0.1:4187') {
     const section=page.locator('.sect-navigation [data-act="sect:scroll:sect-tasks"]');await section.click();
     check(await page.evaluate(()=>location.hash)==='#sect'&&await page.locator('#sect-tasks').count()===1,'Section navigation scrolls within the sect page without changing the application route.');
     const beforeStipend=await current();await clickCommand('stipend',{double:true});saved=await current();
-    check(BigInt(saved.stones)-BigInt(beforeStipend.stones)===5n&&saved.sect.revision===beforeStipend.sect.revision+1&&saved.sect.daily.stipendClaimed,'Submitting the same visible stipend confirmation twice credits five stones exactly once.');
+    check(BigInt(saved.stones)-BigInt(beforeStipend.stones)===5n&&saved.sect.revision===beforeStipend.sect.revision+1&&saved.sect.daily.stipendClaimed,'Clicking the same visible stipend control twice credits five stones exactly once.');
     check(await page.locator('[data-act="sect:stipend"]').isDisabled(),'Claimed stipend is visibly disabled.');
 
     // A stale visible quote must fail even if another valid command commits first.
@@ -132,7 +132,7 @@ export async function runSectBrowser(browser,base='http://127.0.0.1:4187') {
     await clickCommand('assign:'+discipleId+':herbs');saved=await current();
     check(saved.inventory.herb04_hoi_xuan===assignmentBefore&&saved.sect.founded.disciples[0].assignment!==null,'Starting an assignment charges its cost and grants no material early.');
     await advanceClock(30*60000+1000);await clickCommand('claimAssignment:'+discipleId,{double:true});saved=await current();
-    check(saved.inventory.herb04_hoi_xuan===assignmentBefore+1&&saved.sect.founded.completedAssignments===1&&saved.sect.founded.disciples[0].assignment===null,'A completed disciple assignment yields its one material exactly once under duplicate confirmation.');
+    check(saved.inventory.herb04_hoi_xuan===assignmentBefore+1&&saved.sect.founded.completedAssignments===1&&saved.sect.founded.disciples[0].assignment===null,'A completed disciple assignment yields its one material exactly once under duplicate clicks.');
     await layout('founder');await page.setViewportSize({width:390,height:900});
     const beforeReload=await current();await page.reload({waitUntil:'domcontentloaded'});await ready(page);await page.locator('.sect-page').waitFor();await reports();saved=await current();
     check(JSON.stringify(saved.sect)===JSON.stringify(beforeReload.sect)&&JSON.stringify(saved.unrelatedExtension)===JSON.stringify(beforeReload.unrelatedExtension),'Reload retains the entire sect state and unrelated extension data.');
@@ -144,13 +144,19 @@ export async function runSectBrowser(browser,base='http://127.0.0.1:4187') {
     await peer.goto(base+'/#sect',{waitUntil:'domcontentloaded'});await ready(peer);await peer.locator('.sect-page').waitFor();await reports(peer);
     await peer.waitForFunction(()=>document.documentElement.dataset.readonly==='true');
     check(await peer.locator('[data-act="sect:recruit:herb"]').isDisabled(),'Sect mutation controls are disabled in a second read-only application tab.');
+    await peer.locator('[data-act="sect:scroll:sect-options"]').focus();await peer.keyboard.press('Enter');
+    check(await peer.evaluate(()=>location.hash==='#sect'&&document.documentElement.dataset.readonly==='true')&&JSON.stringify((await current()).sect)===JSON.stringify(saved.sect),'Keyboard section navigation remains available in the read-only tab without acquiring a writer or mutating sect state.');
+    await peer.setViewportSize({width:390,height:900});await peer.evaluate(()=>scrollTo(0,0));await peer.screenshot({path:'qa/results/sect-readonly-390.png',fullPage:false});
     await peer.close();
-    await route('settings');const downloadPromise=page.waitForEvent('download');await page.locator('main [data-act=export]').click();const download=await downloadPromise,stream=await download.createReadStream(),chunks=[];
+    await route('settings');const [download]=await Promise.all([page.waitForEvent('download'),page.locator('main [data-act=export]').first().click()]);const stream=await download.createReadStream(),chunks=[];
     for await(const chunk of stream)chunks.push(chunk);const bytes=Buffer.concat(chunks),exported=JSON.parse(bytes.toString('utf8'));
     check(exported.current.sect.founded.name===foundedName&&exported.current.unrelatedExtension.kept==='synthetic-only'&&exported.preserved.some(x=>x.reason==='sect-v1-upgrade'),'Normal UI export includes sect state, unrelated extensions and pre-upgrade originals.');
-    const chooserPromise=page.waitForEvent('filechooser');await page.locator('main [data-act=import]').click();const chooser=await chooserPromise;await chooser.setFiles({name:'sect-synthetic-export.json',mimeType:'application/json',buffer:bytes});
-    await page.locator('#modal [data-act=importConfirm]').waitFor();await page.locator('#modal [data-act=importConfirm]').click();await page.waitForFunction(async oldId=>(await import('./game/storage.js')).pref('active')!==oldId,evidence.fixture.id);await reports();
-    const imported=await page.evaluate(async()=>{const s=await import('./game/storage.js');return (await s.rawSlot(s.pref('active'))).current});
+    const beforeImportIds=await page.evaluate(async()=>(await (await import('./game/storage.js')).listSlots()).map(row=>row.id));
+    const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.locator('main [data-act=import]').first().click()]);await chooser.setFiles({name:'sect-synthetic-export.json',mimeType:'application/json',buffer:bytes});
+    await page.locator('#modal [data-act=importConfirm]').waitFor();await page.locator('#modal [data-act=importConfirm]').click();
+    await page.waitForFunction(async previous=>{const s=await import('./game/storage.js'),rows=await s.listSlots(),created=rows.find(row=>!previous.includes(row.id));return rows.length===previous.length+1&&created&&(await s.writerStatus(created.id)).mine},beforeImportIds);await reports();
+    const imported=await page.evaluate(async previous=>{const s=await import('./game/storage.js'),created=(await s.listSlots()).find(row=>!previous.includes(row.id));return (await s.rawSlot(created.id)).current},beforeImportIds);
+    evidence.importComparison={sourceId:evidence.fixture.id,createdId:imported.id,expectedSect:exported.current.sect,actualSect:imported.sect,extension:imported.unrelatedExtension};
     check(imported.id!==evidence.fixture.id&&JSON.stringify(imported.sect)===JSON.stringify(exported.current.sect)&&imported.unrelatedExtension.kept==='synthetic-only','Import through preview creates a new character slot with the complete sect state and extension data.');
     check(dialogs.length===0&&errors.length===0,'No unexpected dialogs or unhandled JavaScript errors occurred in the sect application flows.');
     check(await runtimeDigest()===evidence.runtimeSha256,'Runtime source remained unchanged throughout the browser scenario.');
