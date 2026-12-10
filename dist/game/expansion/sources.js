@@ -25,7 +25,10 @@ const goods=()=>({...GOODS,...EXPANSION_GOODS});
 // A lightweight key index keeps validation and collection synchronization from
 // retaining a second copy of every display descriptor on every game screen.
 const tables=()=>({item:goods(),gear:GEAR,monster:ENEMIES,artifact:ARTIFACTS,beast:BEASTS,puppet:PUPPETS,formation:FORMATIONS,book:SCROLLS,art:ARTS,physique:PHYSIQUES,gift:GIFTS,meridian:MERIDIANS,inheritance:INHERITANCES,realm:Object.fromEntries(REALMS.map((name,id)=>[id,{id,name}])),area:AREAS,recipe:RECIPES,synergy:SYNERGIES,skill:SKILLS,furnace:Object.fromEntries(FURNACES.map(x=>[x.id,x])),flame:Object.fromEntries(FLAMES.map(x=>[x.id,x])),tool:Object.fromEntries(TOOLS.map(x=>[x.job,x]))});
-let collectionKeys;
+let collectionKeys,collectionCount;
+// Validation needs the catalogue size, not a retained array of every display
+// key. Count the same merged namespaces and build that array only on demand.
+export function codexKeyCount(){return collectionCount??=Object.values(tables()).reduce((sum,entries)=>sum+Object.keys(entries).length,0)}
 export function codexKeys(){return collectionKeys??=Object.freeze(Object.entries(tables()).flatMap(([kind,entries])=>Object.keys(entries).map(id=>kind+':'+id)))}
 export function hasCodexKey(key){
  if(typeof key!=='string')return false;

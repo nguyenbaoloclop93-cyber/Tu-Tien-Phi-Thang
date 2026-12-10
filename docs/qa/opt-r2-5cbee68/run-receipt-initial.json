@@ -1,0 +1,48 @@
+{
+  "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+  "tree_sha": "498659c30c409877250fdb21de62a6d6c46bb90c",
+  "run_id": 48456407290,
+  "run_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
+  "node": "24.22.3",
+  "runner": "ubuntu-26.04 20261129.15",
+  "synthetic_only": true,
+  "configs_sha256": {
+    "package-lock.json": "3f63f9df9e87c222a1daaba0749cc5becaed7e685ffba1284dedea499b81db7f",
+    ".github/workflows/player-beta-ci.yml": "69a7d4197f481df98693a8700d5237458dadf7f0bd2d4ea80ea6d3a5b5384590",
+    "qa/g8-browser-runner.mjs": "ebf2b8d93eecd934f01a83a40ec7bbb0ec8cbd3304633a2b92bc40ff41c1bee8",
+    "qa/opt-natural-economy.mjs": "581b05fda8a1d878787544a2c5767204121630d6227a0239ed753088803a9a07",
+    "qa/opt-offline-soak.mjs": "5ce4d933a2cfd5bfd419d9b4100e56aa394a55a2b70e6f05cbc6aa9ad8bd7d77",
+    "qa/opt-browser-performance.mjs": "1e8cdec9aaf77c45b9df58862198a176988d9e315768c8961bb87b4f869921f1",
+    "qa/opt-performance-gate.mjs": "48158591152929a0537af1edb594e00222cfc1ac2d84d098e3647e965af90f93"
+  },
+  "node_tests": {
+    "passed": 571,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 16727.790305
+  },
+  "regression": {
+    "guided365": {
+      "runs": 20,
+      "failed": 0
+    },
+    "guided1095": {
+      "runs": 2,
+      "failed": 0,
+      "final_complete": 2
+    },
+    "expansion365": {
+      "runs": 6,
+      "failed": 0
+    },
+    "synthetic_pairs": 2400,
+    "synthetic_bosses": 30
+  },
+  "browser": {
+    "status": "FAIL",
+    "completed_checks": 55,
+    "failed_suite": "V3 compatibility",
+    "reason": "QA fixture did not wait for actual writer readiness; corrected test under verification, no PASS assigned to original run."
+  },
+  "release_status": "HOLD"
+}

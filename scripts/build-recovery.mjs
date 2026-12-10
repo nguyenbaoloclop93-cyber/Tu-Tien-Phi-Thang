@@ -62,9 +62,11 @@ self.addEventListener('fetch',event=>{
 `;
  put('/sw.js',worker);
  if(accessContract)put('/access-check.json',accessContract);
- const sourceCommit=process.env.GITHUB_SHA||process.env.TTPT_SOURCE_COMMIT||gitValue(['rev-parse','HEAD']);
+ const sourceCommit=process.env.GITHUB_SHA||process.env.VERCEL_GIT_COMMIT_SHA||process.env.TTPT_SOURCE_COMMIT||null;
+ if(sourceCommit!==null&&!/^[a-f0-9]{40}$/i.test(sourceCommit))throw Error('Release source SHA must be a full commit supplied by GITHUB_SHA, VERCEL_GIT_COMMIT_SHA or TTPT_SOURCE_COMMIT.');
+ const gitStatus=gitValue(['status','--porcelain']);
  const manifest={format:'ttpt-recovery-build',version:1,mode:'readonly-recovery',gameplay_restored:false,productVersion:packageInfo.version,
-  buildId,sourceSha256,sourceCommit,sourceCommitOrigin:process.env.GITHUB_SHA?'GITHUB_SHA':process.env.TTPT_SOURCE_COMMIT?'TTPT_SOURCE_COMMIT':'local-git-head',workingTreeDirty:!!gitValue(['status','--porcelain']),
+  buildId,sourceSha256,sourceCommit,sourceCommitOrigin:process.env.GITHUB_SHA?'GITHUB_SHA':process.env.VERCEL_GIT_COMMIT_SHA?'VERCEL_GIT_COMMIT_SHA':process.env.TTPT_SOURCE_COMMIT?'TTPT_SOURCE_COMMIT':null,workingTreeDirty:gitStatus===null?null:!!gitStatus,
   generatedAt:new Date().toISOString(),entrypoints:['/','/index.html','/recovery.html'],assetPrefix:prefix,
   saveCompatibility:{mode:'read-export-only',opensExistingDatabaseWithoutVersion:true,saveVersion:'raw; no gameplay validation or migration',gameplayRestored:false},
   auth:{mode:authMode,adapterSource:'server/access.js',adapterSha256:digest(auth),accessCheckNetworkOnly:true,...(accessContract?{suppliedContractSha256:digest(accessContract),suppliedContractFile:path.basename(accessContractPath),scopeGenerated:false}:{})},

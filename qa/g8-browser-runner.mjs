@@ -45,12 +45,19 @@ async function stopPreview(){
  throw Error('Preview remains reachable after stop: HTTP '+response.status);
 }
 const previewControl={base:BASE,start:startPreview,stop:stopPreview};
-let browser,summary={status:'BLOCKED',reason:'UNVERIFIED',checks:[],errors:[]};
+let browser,summary={status:'BLOCKED',reason:'UNVERIFIED',checks:[],errors:[],suites:[],scope:'synthetic-data-only',sourceCommit:process.env.GITHUB_SHA||process.env.TTPT_SOURCE_COMMIT||null};
+async function suite(name,run){
+ const started=Date.now(),entry={name,status:'RUNNING'};summary.suites.push(entry);
+ console.log('Browser QA started:',name);
+ try{const checks=await run();summary.checks.push(...checks);Object.assign(entry,{status:'PASS',checks:checks.length,elapsedMs:Date.now()-started});console.log('Browser QA passed:',name,checks.length,'checks',entry.elapsedMs+'ms')}
+ catch(error){Object.assign(entry,{status:'FAIL',elapsedMs:Date.now()-started,error:String(error.stack||error)});throw error}
+}
 try{
  await startPreview();
  const binary=process.env.CHROME_PATH;
  if(!binary)throw Error('Set CHROME_PATH to installed Chrome/Chromium');
  browser=await chromium.launch({headless:true,executablePath:binary,args:['--no-sandbox','--disable-dev-shm-usage']});
+ summary.browser=await browser.version();summary.node=process.version;
  const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'allow'});
  const page=await context.newPage(),peer=await context.newPage();
  page.on('pageerror',e=>summary.errors.push(String(e)));
@@ -58,6 +65,7 @@ try{
  await peer.goto('http://127.0.0.1:4177/qa-check.html?peer=1',{waitUntil:'domcontentloaded'});
  await page.goto('http://127.0.0.1:4177/qa-check.html',{waitUntil:'domcontentloaded'});
  const started=Date.now();
+ console.log('Browser QA started: legacy application and IndexedDB harness');
  while(Date.now()-started<140000){
   const x=await page.locator('#result').textContent();
   if(x&&!x.includes('Đang chạy')){summary.result=x;break}
@@ -65,19 +73,35 @@ try{
   await page.waitForTimeout(600);
  }
  summary.checks=await page.locator('#checks li').allTextContents();
+ summary.suites.push({name:'legacy application and IndexedDB',status:summary.result?.includes('Đạt ')?'PASS':'FAIL',checks:summary.checks.length,elapsedMs:Date.now()-started});
+ if(!summary.result?.includes('Đạt '))summary.failureState=await page.evaluate(()=>{
+   const frame=document.querySelector('iframe'),doc=frame?.contentDocument;
+   return {frameUrl:frame?.contentWindow?.location.href,gate:doc?.documentElement.dataset.gate,readonly:doc?.documentElement.dataset.readonly,
+     profile:doc?.querySelector('.profile strong')?.textContent,route:doc?.querySelector('main h1')?.textContent,
+     toast:doc?.querySelector('#toast')?.textContent,storageIssue:doc?.querySelector('.storageissue')?.textContent,
+     dialog:doc?.querySelector('dialog[open]')?.textContent?.slice(0,1200)};
+ }).catch(()=>null);
  if(summary.result?.includes('Đạt ')){
-   summary.checks.push(...await runV3BrowserChecks(browser));
-   summary.checks.push(...await runQiBrowserChecks(browser));
-   summary.checks.push(...await runUx002BrowserChecks(browser));
-   summary.checks.push(...await runGateHBrowser(browser,BASE,previewControl));
-   summary.checks.push(...await runExp002BrowserChecks(browser));
+   console.log('Browser QA passed: legacy application and IndexedDB',summary.checks.length,'checks');
+   await page.screenshot({path:DIR+'/browser.png',fullPage:true});
+   // End the fixture's active battle/timers before independent suites begin.
+   await context.close();
+   await suite('V3 compatibility',()=>runV3BrowserChecks(browser,BASE));
+   await suite('Qi precision',()=>runQiBrowserChecks(browser,BASE));
+   await suite('UX002 application',()=>runUx002BrowserChecks(browser,BASE));
+   await suite('Gate H migration and network outage',()=>runGateHBrowser(browser,BASE,previewControl));
+   await suite('EXP002 gameplay',()=>runExp002BrowserChecks(browser,BASE));
  }
  if(!summary.result)summary.result=await page.locator('#result').textContent();
  summary.status=summary.result?.includes('Đạt ')&&summary.errors.length===0?'PASS':'FAIL';
+ if(summary.status==='PASS')delete summary.reason;
  await page.screenshot({path:DIR+'/browser.png',fullPage:true}).catch(()=>{});
  if(summary.status!=='PASS')throw Error('Browser harness did not pass: '+summary.result);
 } catch(e){summary.reason=String(e.stack||e);if(summary.status==='BLOCKED')summary.status='FAIL'}
 finally{
+ summary.legacyResult=summary.result;
+ summary.completedChecks=summary.checks.length;
+ summary.result=summary.status==='PASS'?'Đạt '+summary.completedChecks+' kiểm tra trình duyệt.':'Hoàn thành '+summary.completedChecks+' kiểm tra; bộ kiểm thử chưa đạt.';
  await writeFile(DIR+'/browser.json',JSON.stringify(summary,null,2));
  if(browser)await browser.close().catch(()=>{});
  await stopPreview().catch(e=>{console.error('Local preview cleanup failed:',String(e));process.exitCode=1});

@@ -36,11 +36,14 @@ function summarizeHeap(heap,sourceFiles){
  const intersect=(a,b)=>{while(a!==b){while(rank[a]>rank[b])a=idom[a];while(rank[b]>rank[a])b=idom[b]}return a};
  let changed=true,passes=0;while(changed&&passes++<100){changed=false;for(const v of rpo.slice(1)){let p=-1;for(const q of pred[v])if(idom[q]!==-1)p=p===-1?q:intersect(p,q);if(p!==idom[v]){idom[v]=p;changed=true}}}
  if(changed)throw Error('Heap dominator analysis did not converge');
- const retained=Float64Array.from({length:N},(_,i)=>nodes[i*ns+si]);for(const v of post)if(v&&idom[v]>=0)retained[idom[v]]+=retained[v];
+ const retained=Float64Array.from({length:N},(_,i)=>nodes[i*ns+si]),retainedJs=Float64Array.from({length:N},(_,i)=>nt[nodes[i*ns+ti]]==='native'?0:nodes[i*ns+si]);
+ for(const v of post)if(v&&idom[v]>=0){retained[idom[v]]+=retained[v];retainedJs[idom[v]]+=retainedJs[v]}
  const type=i=>nt[nodes[i*ns+ti]],name=i=>strings[nodes[i*ns+ni]],short=s=>String(s).length>150?String(s).slice(0,150)+'…':String(s);
  const sourceByText=new Map(sourceFiles.map(x=>[x.text,x.path]));
  const children=i=>{const list=[];for(let k=offsets[i];k<offsets[i+1];k+=es)if(['property','context'].includes(et[edges[k]]))list.push({key:strings[edges[k+1]],to:edges[k+2]/ns});return list};
- const brief=i=>({index:i,type:type(i),name:sourceByText.get(name(i))||short(name(i)),selfBytes:nodes[i*ns+si],retainedBytes:retained[i]});
+ const brief=i=>({index:i,type:type(i),name:sourceByText.get(name(i))||short(name(i)),selfBytes:nodes[i*ns+si],retainedBytes:retained[i],retainedJsBytes:retainedJs[i]});
+ const child=(i,key)=>{for(let k=offsets[i];k<offsets[i+1];k+=es)if(et[edges[k]]!=='weak'&&strings[edges[k+1]]===key)return edges[k+2]/ns;return -1};
+ const generatorSource=i=>{const f=child(i,'function'),shared=f>=0?child(f,'shared'):-1,script=shared>=0?child(shared,'script'):-1;return script>=0?name(script):''};
  function describe(i){const d=brief(i);d.owners=incoming[i].slice(0,6).map(x=>({edge:x.edge,node:brief(x.from)}));d.dominatorPath=[];let v=i;for(let j=0;j<5&&v&&idom[v]>=0;j++){v=idom[v];d.dominatorPath.push(brief(v))}return d}
  const order=Array.from({length:N},(_,i)=>i),byType=new Map(),sourceStrings=[];
  for(let i=0;i<N;i++){const t=type(i),x=byType.get(t)||{type:t,nodes:0,selfBytes:0};x.nodes++;x.selfBytes+=nodes[i*ns+si];byType.set(t,x);if(sourceByText.has(name(i)))sourceStrings.push({path:sourceByText.get(name(i)),selfBytes:nodes[i*ns+si],characters:name(i).length})}
@@ -50,7 +53,9 @@ function summarizeHeap(heap,sourceFiles){
   byType:[...byType.values()].sort((a,b)=>b.selfBytes-a.selfBytes),sourceStrings:sourceStrings.sort((a,b)=>b.selfBytes-a.selfBytes),
   largestSelf:order.sort((a,b)=>nodes[b*ns+si]-nodes[a*ns+si]).slice(0,35).map(describe),
   largestRetainers:order.filter(i=>!['synthetic','native'].includes(type(i))).sort((a,b)=>retained[b]-retained[a]).slice(0,35).map(describe),
-  largestDataObjects:objects.sort((a,b)=>retained[b]-retained[a]).slice(0,80).map(i=>({...describe(i),keys:children(i).map(x=>x.key).slice(0,30)})),stateCopies:copies};
+  largestDataObjects:objects.sort((a,b)=>retainedJs[b]-retainedJs[a]).slice(0,80).map(i=>({...describe(i),keys:children(i).map(x=>x.key).slice(0,30)})),stateCopies:copies,
+  scriptRetainers:order.filter(i=>type(i)==='code'&&name(i).includes('system / Script / http://')).map(describe),
+  moduleGenerators:order.filter(i=>type(i)==='object'&&name(i)==='Generator'&&generatorSource(i).includes('http://')).map(i=>({...describe(i),source:generatorSource(i)}))};
 }
 
 if(process.argv.includes('--analyze-existing')){
@@ -58,7 +63,7 @@ if(process.argv.includes('--analyze-existing')){
  for(const [label,run] of Object.entries(saved.runs)){
   const sourceFiles=[];for(const mod of run.loadedModules){const rel=mod.path.slice(1);sourceFiles.push({path:rel,text:await readFile(path.join(run.root,'dist',rel),'utf8')})}
   const heap=summarizeHeap(JSON.parse(await readFile(out+'/'+label+'.heapsnapshot','utf8')),sourceFiles);
-  extra[label]={stateCopies:heap.stateCopies,largestDataObjects:heap.largestDataObjects};
+  extra[label]={stateCopies:heap.stateCopies,largestDataObjects:heap.largestDataObjects,scriptRetainers:heap.scriptRetainers,moduleGenerators:heap.moduleGenerators};
  }
  await writeFile(out+'/retainers.json',JSON.stringify(extra,null,2));console.log('Saved heap-retainer analysis without reopening a browser.');
 }else{

@@ -1,0 +1,34 @@
+{
+  "recorded_at": "2026-12-10T02:57:11.216299+00:00",
+  "kind": "LOCAL_PRE_CANDIDATE_REVIEW",
+  "not_release_attestation": true,
+  "runtime_frozen": true,
+  "review": {
+    "runtime": "No unresolved P0/P1 identified by the focused sect, save, lazy UI and recovery reviews. This is limited to reviewed scope.",
+    "pipeline": "Exact-SHA economy coverage and unchanged performance thresholds confirmed. Standalone performance provenance P2 resolved; 13 metadata fixtures passed without rerunning or modifying measured reports."
+  },
+  "tests": {
+    "node": {
+      "passed": 674,
+      "failed": 0,
+      "skipped": 0
+    },
+    "recovery": {
+      "passed": 41,
+      "source_sha256": "09efa0d404ed0347987cf6f519c1662ee3674d9219f596a9647033383d783b5c"
+    }
+  },
+  "performance": {
+    "status": "NEEDS_REWORK",
+    "blocking_targets": [
+      "cold-boot-30-percent",
+      "javascript-heap-20-percent"
+    ],
+    "bundle_prototype_included": false
+  },
+  "source_scope": {
+    "base_commit": "d9f616bf8f4e0e194be50a07e3d31320a0481d41",
+    "upstream_port_commit": "f5ab31f3d4daf5a0b128e315d124af488b5e701e",
+    "last_durable_wip": "00a498bdcebee0e797527ee619a496adf3a3e584"
+  }
+}

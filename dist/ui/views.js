@@ -91,8 +91,16 @@ function pathPanel(c) {
     return '<div class="node ' + (k === idx?'current': k < idx?'done': '') + '"><div class="nodeicon">' + ico(icons[k % icons.length], 20) + '</div><b>' + n + '</b><small>' + (k < idx?'Đã đạt': k === idx?(c?'Hiện tại': 'Khởi điểm'): 'Chưa đạt') + '</small></div>'
   }).join('') + '</div><div class="panelnote">' + ico('layers', 15) + 'Phàm Giới <span>·</span> 10 đại cảnh giới</div></section>'
 }
+const timeFormatOptions={hour:'2-digit',minute:'2-digit',hour12:false};
+const timeFormatter=new Intl.DateTimeFormat('vi-VN',timeFormatOptions);
+const logDateFormatter=new Intl.DateTimeFormat('vi-VN');
 export function timeStr(ms) {
-  return new Date(ms).toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit', hour12: false})
+  const date=new Date(ms);
+  return Number.isNaN(date.getTime())?date.toLocaleTimeString('vi-VN',timeFormatOptions):timeFormatter.format(date)
+}
+function logDateStr(ms) {
+  const date=new Date(ms);
+  return Number.isNaN(date.getTime())?date.toLocaleDateString('vi-VN'):logDateFormatter.format(date)
 }
 export function duration(ms) {
   let n = Math.floor(ms / 1000);
@@ -100,7 +108,7 @@ export function duration(ms) {
 }
 function logRows(arr, full = false) {
   const color = {system: 'blue', combat: 'gold', cultivation: 'jade', bag: 'purple', breakthrough: 'gold'};
-  return arr.map(l => '<div class="logrow"><i class="eventdot ' + color[l.type] + '"></i><div><small>' + LOGS[l.type] + '</small><p>' + itemText(l.text) + '</p></div><time>' + (full?new Date(l.at).toLocaleDateString('vi-VN') + ' ': '') + timeStr(l.at) + '</time></div>').join('') || '<p class="muted empty">Chưa có hoạt động thuộc mục này.</p>'
+  return arr.map(l => '<div class="logrow"><i class="eventdot ' + color[l.type] + '"></i><div><small>' + LOGS[l.type] + '</small><p>' + itemText(l.text) + '</p></div><time>' + (full?logDateStr(l.at) + ' ': '') + timeStr(l.at) + '</time></div>').join('') || '<p class="muted empty">Chưa có hoạt động thuộc mục này.</p>'
 }
 function recent(c, ctx) {
   const arr = c?c.logs: ctx.sessionLogs;

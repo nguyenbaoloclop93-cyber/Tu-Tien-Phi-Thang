@@ -9,7 +9,7 @@
     "release_authorized": true
   },
   "source_branch": "feature/ttpt-v050-khai-tong",
-  "source_sha": "d71e484bb6b894b93a1437a9c38db19b34dd32f2",
+  "source_sha": "00a498bdcebee0e797527ee619a496adf3a3e584",
   "base_sha": "d9f616bf8f4e0e194be50a07e3d31320a0481d41",
   "gate": "F",
   "gates": {
@@ -20,7 +20,7 @@
         "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/tree/d9f616bf8f4e0e194be50a07e3d31320a0481d41",
         "https://tu-tien-phi-thang-beta.vercel.app/"
       ],
-      "reason": "Base d9 and live Beta verified; upstream5cbee68 safety ports in progress. source_sha is durable WIP checkpoint, not frozen candidate. See docs/checkpoints/V050_LOCAL_PROGRESS.json."
+      "reason": "Base d9 and live Beta were verified. Relevant upstream changes through f5ab31f3 have been ported; the independently reviewed v050 UI architecture is retained. source_sha identifies the last durable WIP, not the upcoming CI candidate."
     },
     "B": {
       "status": "IN_PROGRESS",
@@ -50,7 +50,7 @@
       "status": "NEEDS_REWORK",
       "required": true,
       "evidence": [],
-      "reason": "Controlled unchanged7-sample comparison after safety/lazy fixes: boot1632.6→1447.6ms (11.33%, target30%); heap4236828→4123916B (2.67%, target20%). Other4targets passed locally. Separate bundling/Intl diagnostics in progress; no threshold waiver."
+      "reason": "Last unchanged seven-sample comparison: boot reduction 11.33% versus required 30%; heap reduction 2.67% versus required 20%. Four other targets passed locally. Count-only catalog and cached Intl are included for the next exact-source run. Separate bundling experiments were not accepted into the build."
     },
     "G": {
       "status": "NOT_STARTED",
@@ -124,16 +124,16 @@
   ],
   "artifacts": [],
   "next_actions": [
-    "Use measured startup/heap profile to finish legitimate optimizations; unchangedworkload/thresholds remain required.",
-    "Finish recovery-only artifact and same-origin data/SW proof; it restores raw export, not gameplay.",
-    "Freeze complete source and run full15-job integrated CI including60 daily1095-day OPT scenarios.",
-    "Only after A–G PASS, create verified Preview and compatible recoverydeployment, then authorizedBeta andpost-releasechecks."
+    "Freeze the complete source and run integrated CI on that exact commit, including the full 60-case natural matrix and its artifact verifier.",
+    "Complete the separate recovery artifact and same-origin read/export/SW proof; this restores data access, not gameplay.",
+    "Keep Gate F fail-closed if the unchanged measurements remain below boot or heap targets.",
+    "Create Preview and Beta only after all required pre-release gates pass, with a verified compatible recovery deployment."
   ],
-  "updated_at": "2026-12-10T02:44:46.758057+00:00",
+  "updated_at": "2026-12-10T02:52:42.141756+00:00",
   "observations": {
-    "observed_head_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+    "observed_head_sha": "f5ab31f3d4daf5a0b128e315d124af488b5e701e",
     "checkpoint_source_sha": "977d9481338ad1919e3fccdf0b134d352b98fa47",
     "beta_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-    "observed_at": "2026-12-10T02:30:08.772075+00:00"
+    "observed_at": "2026-12-10T02:52:42.141742+00:00"
   }
 }
