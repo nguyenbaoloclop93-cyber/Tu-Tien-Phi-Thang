@@ -10,6 +10,8 @@ import {runGateHBrowser} from './gateh-browser.mjs';
 import {runExp002BrowserChecks} from './exp002-browser-checks.mjs';
 import {runOptStorageBrowser} from './opt-storage-browser.mjs';
 import {runOptUiBrowser} from './opt-ui-browser.mjs';
+import {runOptInteractionBrowser} from './opt-interaction-browser.mjs';
+import {runOptPwaUpdateBrowser} from './opt-pwa-update.mjs';
 const DIR='qa/results';
 await mkdir(DIR,{recursive:true});
 const BASE='http://127.0.0.1:4177';
@@ -47,7 +49,7 @@ async function stopPreview(){
  throw Error('Preview remains reachable after stop: HTTP '+response.status);
 }
 const previewControl={base:BASE,start:startPreview,stop:stopPreview};
-let browser,summary={status:'BLOCKED',reason:'UNVERIFIED',checks:[],errors:[],suites:[],scope:'synthetic-data-only'};
+let browser,summary={status:'BLOCKED',reason:'UNVERIFIED',checks:[],errors:[],suites:[],scope:'synthetic-data-only',sourceCommit:process.env.GITHUB_SHA||process.env.TTPT_SOURCE_COMMIT||null};
 async function suite(name,run){
  const started=Date.now(),entry={name,status:'RUNNING'};summary.suites.push(entry);
  console.log('Browser QA started:',name);
@@ -91,8 +93,10 @@ try{
    await suite('Qi precision',()=>runQiBrowserChecks(browser,BASE));
    await suite('UX002 application',()=>runUx002BrowserChecks(browser,BASE));
    await suite('Gate H migration and network outage',()=>runGateHBrowser(browser,BASE,previewControl));
+   await suite('OPT safe PWA replacement with open tabs',()=>runOptPwaUpdateBrowser(browser));
    await suite('EXP002 gameplay',()=>runExp002BrowserChecks(browser,BASE));
    await suite('OPT Thiên Đạo UI 2.0',()=>runOptUiBrowser(browser,BASE));
+   await suite('OPT measured interaction reduction',()=>runOptInteractionBrowser(browser,BASE));
    await suite('OPT storage, 20k commits, handoff and recovery',()=>runOptStorageBrowser(browser,BASE));
  }
  if(!summary.result)summary.result=await page.locator('#result').textContent();

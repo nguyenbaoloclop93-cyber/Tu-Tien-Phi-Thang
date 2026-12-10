@@ -6,8 +6,8 @@
   "save_version": 8,
   "approved_scope": "all_OPT01_15_Auto24_Strategies6_UI20_GatesA_I",
   "source_branch": "feature/ttpt-opt-001-v045",
-  "source_sha": "d9f616bf8f4e0e194be50a07e3d31320a0481d41",
-  "source_tree": "b4dccded3a58df40a796b1f3f99b06cb07308294",
+  "source_sha": "4010e1b5295f6a778fc00b49f79925abd5d8127e",
+  "source_tree": "19790b02949d746692b0aa404a85cf8ee0fb395e",
   "base_sha": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
   "gate": "F",
   "gate_status": "PERFORMANCE_TARGETS_PENDING",
@@ -114,19 +114,18 @@
     "status": "READY"
   },
   "risks": [
-    "Cold boot and whole retained JavaScript heap targets not yet met; measured variants are being compared, no metric has been relabeled",
-    "Sixty full daily 1095-day natural cases in progress, no errors in completed cases",
-    "Exact-release-SHA CI, Preview and release gates pending",
-    "Physical Android/iOS Safari Firefox not verified"
+    "Cold boot and whole retained JavaScript heap below approved R2 reduction targets; CI performance step will hold release",
+    "Final exact-SHA CI pending; local previous natural60 and offline24 evidence remain associated with runtime6406f135",
+    "Physical Android/iOS Safari Firefox not verified",
+    "Additional Drive checkpoint upload rejected by automatic approval review; authorized Git checkpoints preserve source/progress"
   ],
   "next_actions": [
-    "Finish measured performance work; retain only behavior-preserving improvements backed by parity checks",
-    "Finish sixty full daily 1095-day natural scenarios",
-    "Finish offline-automation soak and click-reduction evidence",
-    "Run exact-source CI and archive evidence",
-    "Preview then Beta only after release gates"
+    "Commit frozen candidate and run full CI including enforced performance thresholds",
+    "Verify sixty natural cases and24 offline cases from exact-SHA CI artifacts",
+    "Record v2 checkpoint and source/evidence archives",
+    "Proceed to Preview/Beta only after all required gates PASS; no waiver inferred"
   ],
-  "updated_at": "2026-12-10T09:06:02.338056+07:00",
+  "updated_at": "2026-12-10T09:24:05.904232+07:00",
   "preserved": {
     "main_sha": "f755eec6d586f13d57df3da1265fd49afa946d04",
     "main_changed": false,
@@ -150,6 +149,6 @@
       "sha256": "f251f8ddc8e6527bb88df0fa327fd286d3f408fe4c09cc442ba752c241a7b34a"
     }
   ],
-  "source_reference_role": "previous immutable source checkpoint; current pending changes are captured by the next Git commit",
+  "source_reference_role": "last immutable checkpoint before candidate freeze; new v2 receipt will reference the exact CI commit",
   "pending_workspace": true
 }

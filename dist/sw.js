@@ -1,4 +1,4 @@
-const CACHE = "tu-tien-shell-0.4.5-beta.1-cancovungdao-05e9b68185d8";
+const CACHE = "tu-tien-shell-0.4.5-beta.1-cancovungdao-2b58f2cba3c9";
 const ASSETS = [
   "./adventure.css",
   "./app.js",
@@ -130,12 +130,15 @@ const cachedPaths=new Set(ASSETS.map(path=>new URL(path,APP).href));
 const entryPaths=new Set([new URL(APP).pathname,new URL('index.html',APP).pathname]);
 const lockedPage='<!doctype html><html lang="vi"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#0c1113"><title>Tu Tiên Phi Thăng</title><style>html{color-scheme:dark;background:#0c1113;color:#edf2ec;font:16px system-ui}body{min-height:92vh;display:grid;place-content:center;text-align:center;padding:0 24px}h1{font:2.4rem Georgia,serif}a{color:#8de0bb}</style><h1>Tu Tiên Phi Thăng</h1><p>Cần kết nối mạng để xác minh đăng nhập và mở game.</p><p>Tiến trình đã lưu vẫn nằm trên thiết bị này.</p><a href="">Thử lại</a></html>';
 self.addEventListener('install', event => event.waitUntil((async() => {
+  const existed = (await caches.keys()).includes(CACHE);
   const cache = await caches.open(CACHE);
   try {
     await cache.addAll(ASSETS.map(path => new Request(new URL(path, APP), {cache: 'reload', credentials: 'same-origin', redirect: 'error'})))
-    await self.skipWaiting();
+    // Let a replacement wait until existing clients close. Lazy screens must
+    // keep using the same module generation as their already loaded engine.
+    // A first installation still activates normally and claims its clients.
   } catch (e) {
-    await caches.delete(CACHE);
+    if (!existed)await caches.delete(CACHE);
     throw e
   }
 })()));

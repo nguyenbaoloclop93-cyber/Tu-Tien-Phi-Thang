@@ -7,7 +7,7 @@ import {acquireArtifact,acquireFormation} from '../dist/game/expansion/artifacts
 import {acquireBeast,identifyCompanionEgg,advanceCompanions,hatchCompanion,craftPuppet,companionQiNeed} from '../dist/game/expansion/companions.js';
 import {PUPPETS} from '../dist/game/expansion/companion-catalog.js';
 import {syncQuests} from '../dist/game/expansion/quests.js';
-import {learnJob} from '../dist/game/trades/state.js';
+import {learnJob,give} from '../dist/game/trades/state.js';
 import {plant} from '../dist/game/trades/land.js';
 import {AREAS} from '../dist/game/world.js';
 import {manageBuild} from '../dist/game/dao-play.js';
@@ -54,6 +54,70 @@ const cases=[
 for(const [id,prepare,check] of cases)test('OPT automation executes original gameplay transaction '+id,()=>{
  const c=character();prepare(c);const result=run(c);assert.equal(result.executed,1,c.optimization.automation.actions[id].reason);check(c);assert.equal(c.optimization.automation.actions[id].count,1);assert(opt.validOptimization(c));
  const after=structuredClone(c);assert.equal(run(c).ran,false);assert.deepEqual(c,after,'Replayed same timestamp must be a no-op');
+});
+
+function optionalGate(realm,level,grade=1){
+ const c=character(realm,level);c.breakPlan={optionalPill:true};c.failures=10;c.dao.resolve=100;c.dao.mind=100;
+ if(level===60)c.dao.ascension={completed:[realm],active:null,finalComplete:false};
+ c.qi=String(advanceInfo(c).need);const id=advanceInfo(c).id;assert(id);give(c,id,1,grade===1?null:grade);
+ activate(c,'AUTO-02',{minGrade:grade});assert(readSave(c));return c;
+}
+const optionalGates=[['major',1,60],['phase',5,40]];
+for(const [kind,realm,level] of optionalGates)for(const grade of [1,3])test('OPT AUTO02 optional '+kind+' pill grade'+grade+' matches manual costs and advances exactly once',()=>{
+ const c=optionalGate(realm,level,grade),info=advanceInfo(c,grade),manual=structuredClone(c),before=BigInt(c.stones);
+ assert(info.ready);assert.equal(info.required,false);assert.equal(info.grade,grade);assert.equal(info.chance,100);
+ assert.equal(breakthrough(manual,NOW,grade),true);const result=run(c);
+ assert.equal(result.executed,1,c.optimization.automation.actions['AUTO-02'].reason);
+ for(const key of ['stage','realmLevel','stones','qi','rng','inventory','failures'])assert.deepEqual(c[key],manual[key],key);
+ assert.deepEqual(c.trades.qualities,manual.trades.qualities);assert.equal(c.inventory[info.id],0);
+ assert.equal(c.optimization.automation.ledger.spent,String(before-BigInt(manual.stones)));
+ assert.equal(c.optimization.automation.ledger.items[info.id],1);assert.equal(c.optimization.automation.ledger.counts['AUTO-02'],1);
+ assert(readSave(c));const saved=structuredClone(c);assert.equal(run(c).ran,false);assert.deepEqual(c,saved);
+});
+for(const [kind,realm,level] of optionalGates)for(const mode of ['disabled','missing','below_minimum'])test('OPT AUTO02 '+kind+' does not quote or spend an optional pill when '+mode,()=>{
+ const c=optionalGate(realm,level),id=advanceInfo(c).id;
+ if(mode==='disabled')c.breakPlan.optionalPill=false;
+ if(mode==='missing')c.inventory[id]=0;
+ if(mode==='below_minimum')activate(c,'AUTO-02',{minGrade:2});
+ const minGrade=c.optimization.automation.actions['AUTO-02'].options.minGrade,info=advanceInfo(c,minGrade),stock=c.inventory[id];
+ assert.equal(info.grade,0);assert.equal(info.required,false);assert(info.ready);
+ // A zero daily item cap must still allow a legal breakthrough that consumes no pill.
+ opt.configureAutomation(c,{budget:{itemLimit:0}});assert.equal(run(c).executed,1,c.optimization.automation.actions['AUTO-02'].reason);
+ assert.equal(c.inventory[id],stock);assert.equal(c.optimization.automation.ledger.items[id],undefined);assert.equal(c.realmLevel,kind==='major'?1:41);assert(readSave(c));
+});
+for(const [kind,realm,level] of optionalGates)for(const guard of ['reserve','daily_limit','favorite'])test('OPT AUTO02 optional '+kind+' pill '+guard+' rejects before any charge or RNG change',()=>{
+ const c=optionalGate(realm,level),info=advanceInfo(c),id=info.id;
+ if(guard==='reserve')opt.configureAutomation(c,{budget:{itemReserve:{[id]:1}}});
+ if(guard==='daily_limit')opt.configureAutomation(c,{budget:{itemLimit:0}});
+ if(guard==='favorite')c.trades.favorite[id]=true;
+ const before=structuredClone(c);let calls=0;
+ const result=opt.runAutomation(c,NOW,false,{...hooks,breakthrough:(...args)=>{calls++;return breakthrough(...args)}});
+ assert.equal(result.executed,0);assert.equal(calls,0);
+ for(const key of ['stage','realmLevel','stones','qi','inventory','rng','failures','dao','trades'])assert.deepEqual(c[key],before[key],key);
+ assert.equal(c.optimization.automation.ledger.spent,'0');assert.deepEqual(c.optimization.automation.ledger.items,{});assert.equal(c.optimization.automation.actions['AUTO-02'].count,0);
+ assert.match(c.optimization.automation.actions['AUTO-02'].reason,guard==='reserve'?/nguyên liệu dự phòng/:guard==='daily_limit'?/giới hạn vật liệu/:/bảo vệ/);assert(readSave(c));
+});
+for(const [kind,realm,level] of optionalGates)test('OPT reserve protects the actually selected optional '+kind+' pill from competing actions',()=>{
+ const c=optionalGate(realm,level),id=advanceInfo(c).id;opt.configureAutomation(c,{budget:{protectBreakthrough:true}});
+ assert.equal(opt.budgetCheck(c,'AUTO-15',{stones:0,items:{[id]:1}},NOW,hooks),'Giữ nguyên liệu dự phòng');
+ assert.equal(opt.budgetCheck(c,'AUTO-02',{stones:advanceInfo(c).cost,items:{[id]:1}},NOW,hooks,true),null);
+ // The optional grade1 pill will not be consumed under the configured grade2 minimum.
+ activate(c,'AUTO-02',{minGrade:2});assert.equal(advanceInfo(c,2).grade,0);
+ assert.equal(opt.budgetCheck(c,'AUTO-15',{stones:0,items:{[id]:1}},NOW,hooks),null);
+});
+test('OPT AUTO02 optional pill transaction rolls back a command exception after a real deduction',()=>{
+ const c=optionalGate(1,60),before=structuredClone(c);let calls=0;
+ const result=opt.runAutomation(c,NOW,false,{...hooks,breakthrough:(z,...args)=>{calls++;breakthrough(z,...args);throw Error('optional-pill injected failure')}});
+ assert.equal(calls,1);assert.equal(result.executed,0);
+ for(const key of ['stage','realmLevel','stones','qi','inventory','rng','failures','dao','trades'])assert.deepEqual(c[key],before[key],key);
+ assert.equal(c.optimization.automation.ledger.spent,'0');assert.deepEqual(c.optimization.automation.ledger.items,{});assert.equal(c.optimization.automation.actions['AUTO-02'].count,0);assert(readSave(c));
+});
+test('OPT AUTO02 optional pill retains normal charged costs for a genuine failed breakthrough roll',()=>{
+ const c=optionalGate(5,40),id=advanceInfo(c).id;c.failures=0;c.rng=1960;activate(c,'AUTO-02',{minChance:0});
+ const info=advanceInfo(c),manual=structuredClone(c);assert(info.chance<100);assert.equal(breakthrough(manual,NOW),false);
+ assert.equal(run(c).executed,1,c.optimization.automation.actions['AUTO-02'].reason);
+ for(const key of ['stage','realmLevel','stones','qi','inventory','rng','failures'])assert.deepEqual(c[key],manual[key],key);
+ assert.equal(c.optimization.automation.ledger.spent,String(info.cost));assert.equal(c.optimization.automation.ledger.items[id],1);assert.equal(c.failures,1);assert(readSave(c));
 });
 
 test('OPT automation: master and offline toggles prevent actions without consuming budget',()=>{

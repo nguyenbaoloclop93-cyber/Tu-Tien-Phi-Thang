@@ -22,7 +22,35 @@ export const CODEX_CATEGORIES={
 };
 const stageForRealm=r=>r?1+(r-1)*4:0;
 const goods=()=>({...GOODS,...EXPANSION_GOODS});
+// A lightweight key index keeps validation and collection synchronization from
+// retaining a second copy of every display descriptor on every game screen.
+const tables=()=>({item:goods(),gear:GEAR,monster:ENEMIES,artifact:ARTIFACTS,beast:BEASTS,puppet:PUPPETS,formation:FORMATIONS,book:SCROLLS,art:ARTS,physique:PHYSIQUES,gift:GIFTS,meridian:MERIDIANS,inheritance:INHERITANCES,realm:Object.fromEntries(REALMS.map((name,id)=>[id,{id,name}])),area:AREAS,recipe:RECIPES,synergy:SYNERGIES,skill:SKILLS,furnace:Object.fromEntries(FURNACES.map(x=>[x.id,x])),flame:Object.fromEntries(FLAMES.map(x=>[x.id,x])),tool:Object.fromEntries(TOOLS.map(x=>[x.job,x]))});
+let collectionKeys;
+export function codexKeys(){return collectionKeys??=Object.freeze(Object.entries(tables()).flatMap(([kind,entries])=>Object.keys(entries).map(id=>kind+':'+id)))}
+export function hasCodexKey(key){
+ if(typeof key!=='string')return false;
+ const at=key.indexOf(':');if(at<1)return false;const kind=key.slice(0,at),id=key.slice(at+1);
+ switch(kind){
+  case 'item':return Object.hasOwn(GOODS,id)||Object.hasOwn(EXPANSION_GOODS,id);
+  case 'gear':return Object.hasOwn(GEAR,id);case 'monster':return Object.hasOwn(ENEMIES,id);
+  case 'artifact':return Object.hasOwn(ARTIFACTS,id);case 'beast':return Object.hasOwn(BEASTS,id);case 'puppet':return Object.hasOwn(PUPPETS,id);
+  case 'formation':return Object.hasOwn(FORMATIONS,id);case 'book':return Object.hasOwn(SCROLLS,id);case 'art':return Object.hasOwn(ARTS,id);
+  case 'physique':return Object.hasOwn(PHYSIQUES,id);case 'gift':return Object.hasOwn(GIFTS,id);case 'meridian':return Object.hasOwn(MERIDIANS,id);case 'inheritance':return Object.hasOwn(INHERITANCES,id);
+  case 'realm':return /^(0|[1-9]\d*)$/.test(id)&&Number(id)<REALMS.length;
+  case 'area':return Object.hasOwn(AREAS,id);case 'recipe':return Object.hasOwn(RECIPES,id);
+  case 'synergy':return Object.hasOwn(SYNERGIES,id);case 'skill':return Object.hasOwn(SKILLS,id);
+  case 'furnace':return FURNACES.some(x=>x.id===id);case 'flame':return FLAMES.some(x=>x.id===id);case 'tool':return TOOLS.some(x=>x.job===id);
+  default:return false;
+ }
+}
+function codexCategory(key){
+ const at=key.indexOf(':'),kind=key.slice(0,at),id=key.slice(at+1);
+ if(kind==='item'){const x=EXPANSION_GOODS[id]||GOODS[id];return x.gem?'gems':['pill','craftedPill'].includes(x.category)?'pills':x.category==='treasure'?'treasures':x.category==='talisman'?'talismans':x.category==='array'?'formations':'materials'}
+ return ({gear:'gear',monster:'monsters',artifact:'artifacts',beast:'beasts',puppet:'puppets',formation:'formations',book:'books',art:'arts',physique:'physiques',gift:'gifts',meridian:'meridians',inheritance:'inheritances',realm:'realms',area:'areas',recipe:'recipes',synergy:'arts',skill:'arts',furnace:'artifacts',flame:'artifacts',tool:'gear'})[kind];
+}
+export function codexCategoryKeys(category){return category?codexKeys().filter(key=>codexCategory(key)===category):codexKeys()}
 let index;
+
 export function codexCatalog(){
  if(index)return index;
  index={};

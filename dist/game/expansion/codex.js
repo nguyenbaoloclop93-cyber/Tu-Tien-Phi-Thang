@@ -1,14 +1,13 @@
 import {expansion,countExpansion,credit} from './state.js';
-import {codexCatalog,CODEX_CATEGORIES} from './sources.js';
+import {codexCatalog,CODEX_CATEGORIES,codexKeys,hasCodexKey,codexCategoryKeys} from './sources.js';
 import {syncQuests,validQuests} from './quests.js';
 import {realmOf} from './catalog.js';
-import {synergies} from './synergy.js';
+import {activeSynergies} from './synergy.js';
 import {skillList} from '../adventure.js';
 export const CODEX_MILESTONES=[10,25,50,100,200,400,700];
-const own=(v,k)=>Object.hasOwn(v,k);
 export function syncCollections(c,now=c.lastAt){
- const e=expansion(c),catalog=codexCatalog();
- const seen=key=>{if(own(catalog,key))e.codex.seen[key]=true};
+ const e=expansion(c);
+ const seen=key=>{if(hasCodexKey(key))e.codex.seen[key]=true};
  for(const [id,n] of Object.entries(c.inventory))if(n>0)seen('item:'+id);
  for(const id of Object.keys(c.journey.received||{}))seen('item:'+id);
  for(const g of c.journey.gear){seen('gear:'+g.base);for(const gem of g.gems||[])if(gem)seen('item:'+gem)}
@@ -32,17 +31,17 @@ export function syncCollections(c,now=c.lastAt){
  for(const id of Object.keys(e.companions.beasts))seen('beast:'+id);
  for(const id of Object.keys(e.companions.puppets))seen('puppet:'+id);
  for(const id of skillList(c))seen('skill:'+id);
- for(const synergy of synergies(c))if(synergy.active)seen('synergy:'+synergy.id);
+ for(const synergy of activeSynergies(c))seen('synergy:'+synergy.id);
  syncQuests(c,now);return e.codex;
 }
 export function codexProgress(c,category=null){
- const entries=Object.values(codexCatalog()).filter(x=>!category||x.category===category),data=c.expansion?.codex||{seen:{},research:{}};
- return {total:entries.length,seen:entries.filter(x=>data.seen[x.key]).length,research:entries.reduce((n,x)=>n+(data.research[x.key]||0),0)};
+ const entries=codexCategoryKeys(category),data=c.expansion?.codex||{seen:{},research:{}};
+ return {total:entries.length,seen:entries.filter(key=>data.seen[key]).length,research:entries.reduce((n,key)=>n+(data.research[key]||0),0)};
 }
 export function discoveryReward(){return {stones:2,items:{}}}
 export function claimDiscovery(c,key){
  const e=expansion(c);
- if(!own(codexCatalog(),key)||!e.codex.seen[key]||e.codex.claimed.includes(key))throw Error('Mục đồ giám chưa mở hoặc đã nhận thưởng.');
+ if(!hasCodexKey(key)||!e.codex.seen[key]||e.codex.claimed.includes(key))throw Error('Mục đồ giám chưa mở hoặc đã nhận thưởng.');
  c.stones=String(BigInt(c.stones)+2n);e.codex.claimed.push(key);return discoveryReward();
 }
 export function codexMilestoneReward(goal){return {stones:goal,items:{mat01:Math.max(1,Math.floor(goal/25)),spiritEssence:Math.max(1,Math.floor(goal/50))}}}
@@ -75,11 +74,11 @@ export function codexBonuses(c){
  return {hp:Math.min(.02,total*.0002),rate:Math.min(.02,total*.0002)};
 }
 export function validCollections(e){
- const obj=v=>v&&typeof v==='object'&&!Array.isArray(v),catalog=codexCatalog(),d=e.codex;
+ const obj=v=>v&&typeof v==='object'&&!Array.isArray(v),d=e.codex;
  if(!obj(d)||!obj(d.seen)||!obj(d.research)||!Array.isArray(d.claimed)||new Set(d.claimed).size!==d.claimed.length)return false;
- if(Object.entries(d.seen).some(([key,v])=>!own(catalog,key)||v!==true))return false;
- if(Object.entries(d.research).some(([key,v])=>!own(catalog,key)||!d.seen[key]||!Number.isSafeInteger(v)||v<1||v>3))return false;
- if(d.claimed.length>Object.keys(catalog).length+CODEX_MILESTONES.length||d.claimed.some(key=>!own(catalog,key)&&!CODEX_MILESTONES.some(n=>key==='milestone:'+n)))return false;
+ if(Object.entries(d.seen).some(([key,v])=>!hasCodexKey(key)||v!==true))return false;
+ if(Object.entries(d.research).some(([key,v])=>!hasCodexKey(key)||!d.seen[key]||!Number.isSafeInteger(v)||v<1||v>3))return false;
+ if(d.claimed.length>codexKeys().length+CODEX_MILESTONES.length||d.claimed.some(key=>!hasCodexKey(key)&&!CODEX_MILESTONES.some(n=>key==='milestone:'+n)))return false;
  return validQuests(e.quests);
 }
 export {CODEX_CATEGORIES};

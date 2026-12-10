@@ -11,9 +11,9 @@ export function syncAutomationLedger(c,now){
 }
 function breakthroughReserve(c,hooks){
  if(typeof hooks?.advanceInfo!=='function')return {stones:0n,items:{}};
- const info=hooks.advanceInfo(c),items={};
+ const info=hooks.advanceInfo(c,c.optimization?.automation.actions['AUTO-02']?.options.minGrade??1),items={};
  for(const row of info.materials||[])items[row.id]=(items[row.id]||0)+row.count;
- if(info.required&&info.id)items[info.id]=(items[info.id]||0)+1;
+ if(info.id&&info.grade>0)items[info.id]=(items[info.id]||0)+1;
  return {stones:info.final?0n:BigInt(info.cost||0),items};
 }
 export function automationBudgetView(c,now=c.lastAt,hooks={}){

@@ -57,6 +57,26 @@ jobs:
             qa/results/exp002-balance.json
           if-no-files-found: warn
           retention-days: 20
+  offline-automation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: All 24 actions, six strategies, 8h and 12h offline caps
+        run: node qa/opt-offline-soak.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TTPT-V045-offline-automation
+          path: qa/results/opt-offline-*.json
+          if-no-files-found: error
+          retention-days: 30
   browser-qa:
     runs-on: ubuntu-latest
     timeout-minutes: 15
@@ -67,6 +87,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '24'
+      - uses: actions/checkout@v4
+        with:
+          ref: e8d55847901d47d1b8a22caa79dd65c05a338165
+          path: .qa-baseline-v044
+          persist-credentials: false
       - run: |
           npm ci
           npm install --no-save --package-lock=false playwright-core@1.56.1
@@ -81,6 +106,11 @@ jobs:
           fi
           export CHROME_PATH
           node qa/g8-browser-runner.mjs
+          node qa/opt-core-performance.mjs .qa-baseline-v044 qa/results/opt-core-baseline.json
+          node qa/opt-core-performance.mjs . qa/results/opt-core-candidate.json
+          node qa/opt-browser-performance.mjs .qa-baseline-v044
+      - name: Enforce R2 performance thresholds
+        run: node qa/opt-performance-gate.mjs
       - name: Upload browser evidence
         if: always()
         uses: actions/upload-artifact@v4

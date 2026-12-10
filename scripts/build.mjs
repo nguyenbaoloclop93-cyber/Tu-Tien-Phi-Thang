@@ -14,7 +14,10 @@ async function preloadModule(file){
  for(const match of imports)await preloadModule(path.normalize(path.join(path.dirname(file),match[1])));
 }
 await preloadModule('dist/start.js');await preloadModule('dist/app.js');
-const preloads=[...eager].sort().map(file=>'<link rel="modulepreload" href="./'+path.relative('dist',file)+'">').join('');
+// Preserve bootstrap order. Alphabetical preloads put scope/session/start
+// behind the whole game graph and delayed the required access check.
+const bootModules=new Set(['dist/start.js','dist/scope.js','dist/session.js']);
+const preloads=[...eager].map(file=>'<link rel="modulepreload"'+(bootModules.has(file)?' fetchpriority="high"':'')+' href="./'+path.relative('dist',file)+'">').join('');
 const indexFile=await fs.readFile('dist/index.html','utf8');
 const cleanIndex=indexFile.replace(/<!--opt-preloads-->[\s\S]*?<!--\/opt-preloads-->/,'');
 await fs.writeFile('dist/index.html',cleanIndex.replace('</head>','<!--opt-preloads-->'+preloads+'<!--/opt-preloads--></head>'));
@@ -34,8 +37,11 @@ await walk('dist');
 // The cache key follows bytes, so a failed install cannot delete the active shell.
 const cachePaths=Object.keys(assets).filter(url=>url!=='/sw.js'&&!url.endsWith('.html')).sort();
 const hash=createHash('sha256');for(const url of cachePaths)hash.update(url+'\n'+assets[url]+'\n');
+const swSource=await fs.readFile('dist/sw.js','utf8');
+hash.update(swSource.replace(/const CACHE = ['"][^'"]+['"];/,'const CACHE = "generated";')
+ .replace(/const ASSETS = \[[\s\S]*?\];/,'const ASSETS = [];'));
 const cacheName='tu-tien-shell-'+VERSION+'-cancovungdao-'+hash.digest('hex').slice(0,12);
-const sw=(await fs.readFile('dist/sw.js','utf8')).replace(/const CACHE = '[^']+';/,'const CACHE = '+JSON.stringify(cacheName)+';')
+const sw=swSource.replace(/const CACHE = '[^']+';/,'const CACHE = '+JSON.stringify(cacheName)+';')
  .replace(/const CACHE = "[^"]+";/,'const CACHE = '+JSON.stringify(cacheName)+';')
  .replace(/const ASSETS = \[[\s\S]*?\];/,'const ASSETS = '+JSON.stringify(cachePaths.map(url=>'.'+url),null,2)+';');
 await fs.writeFile('dist/sw.js',sw);assets['/sw.js']=Buffer.from(sw).toString('base64');

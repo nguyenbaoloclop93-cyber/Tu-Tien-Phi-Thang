@@ -8,14 +8,36 @@ import {optimizationPage,automationActionDialog,cultivationEstimate,cultivationI
 import {optimizationControls,parseItemReserves,parseAllowedPurchases} from '../dist/ui/optimization-actions.js';
 import {bagView} from '../dist/ui/bag-view.js';
 import {makeGear} from '../dist/game/equipment.js';
-import {GEAR} from '../dist/game/items.js';
+import {GEAR,GOODS} from '../dist/game/items.js';
+import {itemText,ranked} from '../dist/ui/item-label.js';
 import {ensurePage,renderPage,isPageReady} from '../dist/ui/page-loader.js';
 import {newDaoScreen,tradeScreen} from '../dist/ui/state.js';
+import {daoView} from '../dist/ui/dao-views.js';
+import {tradeView} from '../dist/ui/trade-views.js';
+import {tacticDialog,farmDialog} from '../dist/ui/adventure-views.js';
 
 const now=Date.UTC(2026,11,10,3);
 function character(){return createCharacter({name:'Thiên Cơ <img src=x onerror=alert(1)>',root:'moc',avatar:'son',body:'pham',origin:'pham',gender:'Không xác định',talent:'minh',seed:'ui-opt-synthetic',difficulty:'normal'},now)}
 const ctx=()=>({selected:new Set(),filter:'all',sessionLogs:[],offline:'Sẵn sàng ngoại tuyến',light:false,motion:false,performance:'balanced'});
 const occurrences=(html,text)=>html.split(text).length-1;
+test('OPT09/10: indexed item labels preserve literal longest-match, rarity, links and escaping across the complete catalog',()=>{
+  const entries=Object.values({...GEAR,...GOODS}),byName=new Map(entries.map(x=>[x.name,x]));
+  const escape=value=>String(value).replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+  const label=(name,q=0)=>'<span class="rank-label" data-rank="'+(Number.isInteger(q)?q:0)+'"'+(byName.has(name)?' data-lookup="'+byName.get(name).id+'"':'')+'>'+escape(name)+'</span>';
+  // Independent compatibility oracle: the former regexp renderer. This checks
+  // matching semantics rather than duplicating the new prefix-index algorithm.
+  const pattern=new RegExp([...byName.keys()].sort((a,b)=>b.length-a.length).map(x=>x.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'gu');
+  function legacy(value){const s=String(value);let at=0,html='';for(const m of s.matchAll(pattern)){html+=escape(s.slice(at,m.index))+label(m[0],byName.get(m[0]).rarity??0);at=m.index+m[0].length}return html+escape(s.slice(at))}
+  const cases=[null,undefined,0,'','<img src=x onerror=1>','&<>"\'','🔥🗡️ & lt','__proto__',entries.map(x=>x.name).join('')];
+  for(const x of entries){
+    cases.push(x.name,'Nhận '+x.name+' ×2; '+x.name+' &',x.name+'-'+x.name,'<b>'+x.name+'</b>');
+    for(const q of [undefined,0,1,6,-2,1.1,NaN])assert.equal(ranked(x.name,q),label(x.name,q));
+  }
+  let seed=17;const next=()=>{seed=Math.imul(seed,1664525)+1013904223|0;return seed>>>0};
+  for(let i=0;i<2000;i++)cases.push(Array.from({length:2+next()%6},()=>entries[next()%entries.length].name).join([' ',' ×2; ','<script>','🔥',''][next()%5]));
+  for(const value of cases)assert.equal(itemText(value),legacy(value),String(value));
+  assert.equal(ranked('<script>'),'<span class="rank-label" data-rank="0">&lt;script&gt;</span>');
+});
 function budgetForm(extra={}){
   return {id:'optimization-automation-form',dataset:{},fields:{periodLimit:'100',reserveStones:'25',reservePercent:'20',itemLimit:'9',protectBreakthrough:'on',offline:'on',itemReserve:'hpPill=4\nmpPill=2',weight_cultivation:'30',weight_combat:'20',weight_equipment:'20',weight_companions:'20',weight_reserve:'10',...extra}};
 }
@@ -49,6 +71,24 @@ test('OPT10: five new routes render real state without changing save, RNG or led
   assert.equal(occurrences(html,'role="switch"'),24);
   assert.equal(occurrences(html,'class="opt-profile"'),6);
   for(const id of Object.keys(AUTO_CATALOG))assert(html.includes('data-auto-id="'+id+'"'));
+});
+
+test('OPT10: active Thiên Cơ explains legacy automation priority without changing preferences or manual controls',()=>{
+  const c=character();ensureOptimization(c);c.autoBreak=true;c.dao.auto.practice=true;c.dao.auto.mastery=true;c.dao.auto.pages=true;c.trades.auto.enabled=true;
+  const context={...ctx(),dao:{...newDaoScreen(),tab:'study'},trade:{...tradeScreen(),market:'auto'}};
+  const screens=()=>[content('cultivate',c,context),daoView(c,context),tradeView(c,context,true),tacticDialog(c),farmDialog(c)];
+  const inactiveBefore=structuredClone(c);for(const html of screens())assert(!html.includes('automation-priority-note'));
+  assert.deepEqual(c,inactiveBefore);
+  c.optimization.automation.enabled=true;const before=structuredClone(c),enabled=screens();
+  for(const html of enabled){assert.match(html,/Thiên Cơ đang điều phối/);assert.match(html,/data-nav="automation"/)}
+  assert.match(enabled[0],/AUTO-02/);assert.match(enabled[0],/lựa chọn dùng đan hỗ trợ vẫn được giữ/);
+  assert.match(enabled[0],/data-field="autoBreak" checked/);
+  const train=enabled[0].match(/<button[^>]*data-act="train"[^>]*>/)?.[0];assert(train&&!train.includes('disabled'));
+  assert.match(enabled[1],/Tu tập, rèn thuần thục và dùng thần thông vẫn theo lựa chọn/);
+  assert.match(enabled[1],/data-dao-toggle="practice" checked/);assert.match(enabled[1],/data-dao-toggle="pages" checked/);
+  assert.match(enabled[2],/Thiết lập tự động nghề nghiệp ở đây tạm ngưng/);
+  for(const html of enabled.slice(3)){assert.match(html,/AUTO-06\/07/);assert.match(html,/rút lui và kỹ năng giữ hiệu lực/)}
+  assert.deepEqual(c,before);
 });
 
 test('OPT10: all action editors match the catalog and retain chosen targets',()=>{

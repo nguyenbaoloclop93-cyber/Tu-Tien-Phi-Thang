@@ -674,7 +674,7 @@ async function offlineSetup() {
       if (!worker)return;
       const update = () => {
         if (worker.state === 'redundant' && !navigator.serviceWorker.controller)offlineStatus(failed);
-        if (worker.state === 'installed' && navigator.serviceWorker.controller)notify('Đã tải bản cập nhật. Mở lại game khi có mạng để áp dụng.');
+        if (worker.state === 'installed' && navigator.serviceWorker.controller)notify('Đã tải bản cập nhật. Đóng các thẻ game rồi mở lại để áp dụng.');
       };
       worker.addEventListener('statechange', update);
       update();
