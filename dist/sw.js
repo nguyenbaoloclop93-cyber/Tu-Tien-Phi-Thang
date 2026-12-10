@@ -1,5 +1,6 @@
-const CACHE = 'tu-tien-shell-0.4.4-alpha.1-vanphap-r3';
+const CACHE = 'tu-tien-shell-0.4.5-beta.1-cancovungdao-r1';
 const ASSETS = [
+'./optimization.css','./ui/optimization-views.js','./ui/optimization-actions.js','./game/save-session.js','./game/optimization/budget.js','./game/optimization/tower.js','./game/optimization/events.js','./game/optimization/domicile.js','./game/optimization/catalog.js','./game/optimization/automation.js','./game/optimization/state.js','./game/optimization/index.js',
 './game/expansion/companions.js','./game/expansion/validate.js','./game/expansion/synergy.js','./game/expansion/sources.js','./game/expansion/companion-catalog.js','./game/expansion/quests.js','./game/expansion/catalog.js','./game/expansion/codex.js','./game/expansion/state.js','./game/expansion/gear.js','./game/expansion/artifacts.js','./ui/expansion-views.js','./ui/expansion-actions.js','./ui/collection-views.js','./ui/collection-actions.js','./ui/companion-views.js','./ui/companion-actions.js','./expansion.css',
   './game/settle.js',
   './game/hunt.js',

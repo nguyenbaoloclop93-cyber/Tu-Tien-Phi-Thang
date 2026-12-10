@@ -51,7 +51,7 @@ export async function runGateHBrowser(browser,base='http://127.0.0.1:4177',previ
    const legacy={...structuredClone(original),id:crypto.randomUUID()};
    const row={id:legacy.id,current:legacy,backup:{...structuredClone(legacy),qi:'123456789'}};
    await new Promise((resolve,reject)=>{
-    const open=indexedDB.open(accountStore(),2);open.onerror=()=>reject(open.error);
+    const open=indexedDB.open(accountStore());open.onerror=()=>reject(open.error);
     open.onsuccess=()=>{const db=open.result,tx=db.transaction('characters','readwrite');tx.objectStore('characters').add(row);
       tx.oncomplete=()=>{db.close();resolve()};tx.onerror=tx.onabort=()=>{db.close();reject(tx.error)}};
    });

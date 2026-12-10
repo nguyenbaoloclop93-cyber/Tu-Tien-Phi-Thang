@@ -33,9 +33,10 @@ export function foeStats(c,id){const e=ENEMIES[id],d=difficulty(c);return {hp:Ma
 function actor(s,hp,mp,element){return {s,hp,mp,element,fx:{},cd:{}}}
 function record(b,text){b.last=text;b.lines.push({ms:b.elapsed,text});if(b.lines.length>90)b.lines.shift()}
 export function startBattle(c,id,t=Date.now(),auto=false,count=c.journey.packSize||1){if(!auto&&(c.trades?.mine||c.trades?.queue.some(z=>z.mode==='active'&&['RUNNING','QUEUED'].includes(z.status))))throw Error('Hãy kết thúc hoạt động nghề chủ động.');if(c.dao?.study)throw Error('Hãy kết thúc bế quan trước.');const e=ENEMIES[id];const msg=gate(c,e,t);if(msg)throw Error(msg);
- const ch=c.trades?.charm;if(ch?.auto&&ch.ready<=c.trades.clock&&c.inventory[ch.id]&&!c.journey.locked[ch.id])charmEffect(c,ch.id,true);
+ const ch=c.trades?.charm;if(ch?.auto&&!c.optimization?.automation.enabled&&ch.ready<=c.trades.clock&&c.inventory[ch.id]&&!c.journey.locked[ch.id])charmEffect(c,ch.id,true);
  if(c.battle||(!auto&&c.journey.farm.active))throw Error('Đã có hoạt động săn quái.');const s=stats(c);if(c.hp<Math.ceil(s.hp*BALANCE.lowHP))throw Error('Cần ít nhất 25% sinh mệnh.');if(availableGear(c)<=0)throw Error('Túi trang bị đã đầy.');
  const f=foeStats(c,id),j=c.journey;const b={model:2,id,elapsed:0,nextP:600,nextE:900,nextPulse:1000,rng:Math.floor(rng(c)*4294967296),p:actor(s,c.hp,j.mp,c.root),e:actor(f,f.hp,f.mana,e.element),pills:0,turns:0,phase:1,lines:[],last:'',started:t,tactic:j.tactic,strategy:structuredClone(j.strategy),factor:{...difficulty(c)},talent:c.talent,relic:relicEffect(c),relicAt:0,farming:auto,low:false};
+ b.damageSources={basic:0,skills:0,artifact:0,synergy:0,beast:0,puppet:0,dot:0};
  b.turnRules=1;b.actionCount=0;b.damageDealt=0;b.damageTaken=0;b.nextP=s.speed>=f.speed?600:900;b.nextE=s.speed>=f.speed?900:600;
  b.daoCombat={path:c.dao.primary,enabled:c.stage>=5,skills:c.dao.auto.arts?c.dao.arts.map(id=>trainedSkill(c,id)):[],hit:false,hitCount:0,pillPower:combined(c).pillPower||0};
  for(const [k,v] of Object.entries(j.buffs))if(v.until>t)applyFx(b.p,k,'Đan dược',v.value,v.until-t,0);
@@ -59,7 +60,7 @@ function strike(b,a,d,skill,cfg,name){const s=a.s,ds=d.s;const chance=clip(s.acc
  if(d===b.p&&damage>0&&b.allies?.length)damage=absorbAllyDamage(null,b,damage,record);
  if(b.daoCombat&&d===b.p&&damage>0){b.daoCombat.hit=true;b.daoCombat.hitCount++}
  if(hero&&path==='demon'&&a.hp<a.s.hp*.5)a.hp=Math.max(1,a.hp-1);
- const applied=Math.min(d.hp,damage);if(hero)b.damageDealt=(b.damageDealt||0)+applied;else b.damageTaken=(b.damageTaken||0)+applied;
+ const applied=Math.min(d.hp,damage);if(hero){b.damageDealt=(b.damageDealt||0)+applied;if(b.damageSources)b.damageSources[cfg.source||(skill?'skills':'basic')]+=applied}else b.damageTaken=(b.damageTaken||0)+applied;
  d.hp=Math.max(0,d.hp-damage);a.hp=Math.min(s.hp,a.hp+Math.floor(damage*s.leech));record(b,name+' · '+(skill?.name||'Đánh thường')+' '+damage+(crit?' · Bạo kích!':''));return true
 }
 function expansionCombatTick(c,b){
@@ -69,7 +70,7 @@ function expansionCombatTick(c,b){
  let damageBudget=Math.max(1,Math.round(b.p.s.atk*.8));
  const heal=(fraction,label)=>{const amount=Math.min(b.p.s.hp-b.p.hp,Math.max(1,Math.floor(b.p.s.hp*fraction)));if(amount){b.p.hp+=amount;x.healing+=amount;record(b,label+' · hồi '+amount+' sinh mệnh.');}};
  const shield=(fraction,label)=>{const amount=Math.max(1,Math.floor(b.p.s.hp*fraction));applyFx(b.p,'shield',label,amount,5500,b.elapsed);x.shielding+=amount;record(b,label+' · tạo hộ thuẫn '+amount+'.');};
- const hit=(power,element,label)=>{if(!damageBudget||!target.hp)return;const before=target.hp;strike(b,b.p,target,{name:label,mul:power,element},{stage:c.stage,first:1,damageCap:damageBudget},label);const dealt=before-target.hp;x.damage+=dealt;damageBudget-=dealt;};
+ const hit=(power,element,label)=>{if(!damageBudget||!target.hp)return;const before=target.hp;strike(b,b.p,target,{name:label,mul:power,element},{stage:c.stage,first:1,damageCap:damageBudget,source:label.startsWith('Pháp bảo')?'artifact':'synergy'},label);const dealt=before-target.hp;x.damage+=dealt;damageBudget-=dealt;};
  const artifact=x.artifact;
  if(artifact&&artifact.next<=b.elapsed){
   artifact.next=b.elapsed+artifact.cooldown;
@@ -115,7 +116,7 @@ export function actionLimit(b){return b.squad?Math.min(1200,300+100*Math.max(0,b
 function decide(b,side,c,t,enemyId=b.id){b.actionCount=(b.actionCount||0)+1;const hero=side==='p',a=b[side],d=b[hero?'e':'p'],e=ENEMIES[enemyId],j=c.journey,s=b.strategy;
  if(a.fx.stun||a.fx.freeze){record(b,(hero?c.name:e.name)+' bị khống chế.');return}
  if(hero&&a.hp/a.s.hp*100<=s.retreat){finish(c,'retreat',t);return}
- if(hero&&b.pills<s.maxPills){const want=a.hp<a.s.hp&&a.hp/a.s.hp*100<=s.hp?'hpPill':a.mp<a.s.mana&&a.mp/a.s.mana*100<=s.mp?'mpPill':a.fx.poison?'antidote':a.fx.weak||a.fx.break?'clearPill':b.tactic==='attack'&&!a.fx.power?'ragePill':b.tactic==='defense'&&!a.fx.guard?'guardPill':null;if(want&&c.inventory[want]>(b.farming?(j.farm.policy?.reserve||0):0)&&!j.locked[want]&&(j.pillReady[want]||0)<=t)consume(c,want,t,true)}
+ if(hero&&!c.optimization?.automation.enabled&&b.pills<s.maxPills){const want=a.hp<a.s.hp&&a.hp/a.s.hp*100<=s.hp?'hpPill':a.mp<a.s.mana&&a.mp/a.s.mana*100<=s.mp?'mpPill':a.fx.poison?'antidote':a.fx.weak||a.fx.break?'clearPill':b.tactic==='attack'&&!a.fx.power?'ragePill':b.tactic==='defense'&&!a.fx.guard?'guardPill':null;if(want&&c.inventory[want]>(b.farming?(j.farm.policy?.reserve||0):0)&&!j.locked[want]&&(j.pillReady[want]||0)<=t)consume(c,want,t,true)}
  let list=hero?skillList(c):e.skills;const life=a.hp/a.s.hp;
  if(hero){const defense=b.tactic==='defense'? .85:b.tactic==='attack'?.23:b.tactic==='custom'?s.guard/100:.54;
   const attack=list.filter(k=>!SKILLS[k].self).reverse();list=b.tactic==='custom'?(life<=defense?[...s.priority.filter(k=>SKILLS[k].self),...s.priority.filter(k=>!SKILLS[k].self)]:s.priority):life<=defense?['mend','shield',...attack]:attack}
@@ -147,12 +148,12 @@ function decide(b,side,c,t,enemyId=b.id){b.actionCount=(b.actionCount||0)+1;cons
  if(hero){b.turns++;if(b.relic&&b.elapsed>=b.relicAt&&d.hp>0){b.relicAt=b.elapsed+6700;const skill={blade:'slash',fortify:'fortify',shield:'shield',stun:'stun',ember:'ember',frost:'frost',mend:'mend'}[b.relic];if(skill)activate(b,a,d,skill,'Pháp bảo',c.stage)}}
 }
 function expire(a,clock){for(const [id,f] of Object.entries(a.fx))if(f.until<=clock)delete a.fx[id]}
-function pulse(a){for(const k of ['burn','poison'])if(a.fx[k])a.hp=Math.max(0,a.hp-a.fx[k].value*a.fx[k].stacks);if(a.hp>0)a.hp=Math.min(a.s.hp,a.hp+Math.floor(a.s.regen)+(a.fx.regen?.value||0));a.mp=Math.min(a.s.mana,a.mp+1)}
+function pulse(a,b){for(const k of ['burn','poison'])if(a.fx[k]){const applied=Math.min(a.hp,a.fx[k].value*a.fx[k].stacks);a.hp-=applied;if(b&&b.damageSources){if(a===b.p)b.damageTaken+=applied;else {b.damageSources.dot+=applied;b.damageDealt+=applied}}}if(a.hp>0)a.hp=Math.min(a.s.hp,a.hp+Math.floor(a.s.regen)+(a.fx.regen?.value||0));a.mp=Math.min(a.s.mana,a.mp+1)}
 function phase(b,c,id=b.id){const e=ENEMIES[id];if(b.turnRules&&boss(e)&&b.phase===1&&!b.phaseWarned&&b.e.hp<=b.e.s.hp*.70&&b.e.hp>0){record(b,e.name+' tụ lực chuẩn bị chuyển pha.');b.phaseWarned=true}if(!boss(e)||b.phase!==1||b.e.hp>b.e.s.hp*.5||b.e.hp<=0)return;b.phase=2;record(b,e.name+' chuyển sang giai đoạn II.');if(e.phase==='heal')b.e.hp=Math.min(b.e.s.hp,b.e.hp+Math.round(b.e.s.hp*.16));else if(e.phase==='shift'){b.e.element=elementBeats[b.e.element];activate(b,b.e,b.p,'ember',e.name,e.stage)}else applyFx(b.e,e.phase==='shield'?'shield':'power',e.name,e.phase==='shield'?Math.ceil(b.e.s.hp*.22):.34,12000,b.elapsed)}
 function squadSlice(c,b,t){
  const group=b.squad;
  expire(b.p,b.elapsed);for(const u of group)expire(u.actor,b.elapsed);
- if(b.elapsed===b.nextPulse){pulse(b.p);for(const u of group)if(u.actor.hp&&!u.dormant)pulse(u.actor);b.nextPulse+=BALANCE.pulse}
+ if(b.elapsed===b.nextPulse){pulse(b.p,b);for(const u of group)if(u.actor.hp&&!u.dormant)pulse(u.actor,b);b.nextPulse+=BALANCE.pulse}
  if(b.p.hp){tickAllies(c,b,record);expansionCombatTick(c,b);}
  c.hp=b.p.hp;c.journey.mp=b.p.mp;
  const target=chooseTarget(group,b.priority,b.p.element);
@@ -174,7 +175,7 @@ function squadSlice(c,b,t){
 }
 export function nextBattleEvent(b){return Math.min(b.nextP,b.nextE,b.nextPulse,nextAllyEvent(b),nextExpansionCombatEvent(b),BALANCE.timeout)}
 export function battleSlice(c,ms,t){const b=c.battle;const next=nextBattleEvent(b);const part=Math.min(ms,Math.max(0,next-b.elapsed));b.elapsed+=part;
- if(b.elapsed<next)return part;if(b.squad){squadSlice(c,b,t+part);return part}expire(b.p,b.elapsed);expire(b.e,b.elapsed);if(b.elapsed===b.nextPulse){pulse(b.p);pulse(b.e);b.nextPulse+=BALANCE.pulse}
+ if(b.elapsed<next)return part;if(b.squad){squadSlice(c,b,t+part);return part}expire(b.p,b.elapsed);expire(b.e,b.elapsed);if(b.elapsed===b.nextPulse){pulse(b.p,b);pulse(b.e,b);b.nextPulse+=BALANCE.pulse}
  if(b.p.hp&&b.e.hp){tickAllies(c,b,record);expansionCombatTick(c,b);}
  c.hp=b.p.hp;c.journey.mp=b.p.mp;
  if(b.p.hp&&b.e.hp&&b.nextP<=b.elapsed){decide(b,'p',c,t+part);if(!c.battle)return part;b.nextP+=actionDelay(b.p.s.speed)}
@@ -218,7 +219,7 @@ function finish(c,result,t){const b=c.battle;if(!b?.model)return;const j=c.journ
   const defeated=(b.squad||[{id:e.id,slot:0}]).filter(u=>!u.actor||!u.actor.hp);
   out.shares=defeated.map((u,i)=>({transaction:b.receipt+'/'+u.slot,id:u.id,stones:Math.floor(out.stones/defeated.length)+Number(i<out.stones%defeated.length)}));
  }
- j.lastFight={...(b.turnRules?{receipt:b.receipt,kills:b.squad?b.squad.filter(u=>!u.actor.hp).length:Number(result==='win'),enemies:b.squad?.map(u=>({id:u.id,slot:u.slot,defeated:!u.actor.hp}))||[{id:e.id,slot:0,defeated:result==='win'}],actions:b.actionCount||0,damageDealt:b.damageDealt||0,damageTaken:b.damageTaken||0}:{}),...(b.allies?.length?{allyDamage:b.allyDamage||0,allyDamageTaken:b.allyDamageTaken||0,allies:b.allies.map(a=>({id:a.id,kind:a.kind,name:a.name,hp:a.hp,maxHp:a.s.hp,energy:a.energy,actions:a.actions}))}:{}),...(b.expansionCombat?{cooperation:{damage:b.expansionCombat.damage,healing:b.expansionCombat.healing,shielding:b.expansionCombat.shielding,procs:b.expansionCombat.synergyCursor}}:{}),id:e.id,result,elapsed:b.elapsed,lines:b.lines,loot:out,lost:String(lost),at:t};c.battle=null;normalizeVitals(c);
+ j.lastFight={...(b.damageSources?{damageSources:{...b.damageSources}}:{}),...(b.turnRules?{receipt:b.receipt,kills:b.squad?b.squad.filter(u=>!u.actor.hp).length:Number(result==='win'),enemies:b.squad?.map(u=>({id:u.id,slot:u.slot,defeated:!u.actor.hp}))||[{id:e.id,slot:0,defeated:result==='win'}],actions:b.actionCount||0,damageDealt:b.damageDealt||0,damageTaken:b.damageTaken||0}:{}),...(b.allies?.length?{allyDamage:b.allyDamage||0,allyDamageTaken:b.allyDamageTaken||0,allies:b.allies.map(a=>({id:a.id,kind:a.kind,name:a.name,hp:a.hp,maxHp:a.s.hp,energy:a.energy,actions:a.actions}))}:{}),...(b.expansionCombat?{cooperation:{damage:b.expansionCombat.damage,healing:b.expansionCombat.healing,shielding:b.expansionCombat.shielding,procs:b.expansionCombat.synergyCursor}}:{}),id:e.id,result,elapsed:b.elapsed,lines:b.lines,loot:out,lost:String(lost),at:t};c.battle=null;normalizeVitals(c);
  if(b.farming){const s=f.session;
  // Default hunts and configured policies share the same combat summary.
  s.kills=(s.kills||0)+(j.lastFight.kills||0);s.bosses=(s.bosses||0)+Number(boss(e)&&result==='win');s.actions=(s.actions||0)+(b.actionCount||0);s.damage=(s.damage||0)+(b.damageDealt||0);s.bestStreak=Math.max(s.bestStreak||0,s.winStreak=result==='win'?(s.winStreak||0)+1:0);s.collected=(s.collected||0)+(out.quantities?.[f.policy?.item]||0);

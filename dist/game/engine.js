@@ -1,4 +1,5 @@
 import {advanceCompanions} from './expansion/companions.js';
+import {newOptimization,ensureOptimization,recordProgress,runAutomation,nextAutomationAt,settleTower,DAY_MS,DAY_OFFSET} from './optimization/index.js';
 import {newExpansion,countExpansion} from './expansion/state.js';
 import {breakthroughRules,spendGatePill,autoPermitted} from './breakthrough-rules.js';
 import {ascentInfo} from './ascension-trials.js';
@@ -73,6 +74,7 @@ export function createCharacter(o, now = Date.now()) {
   c.dao=newDao(c);
   c.trades=newTrades();
   c.expansion=newExpansion(c);
+  c.optimization=newOptimization(c,now);
   const roll = random(c);
   c.quality = roll < .2?'thuong': roll < .75?'trung': 'ha';
   c.hp = stats(c).hp;
@@ -218,18 +220,30 @@ function cultivationMultiplier(c,second){
 function bulkCultivation(c,ms,offline,now) {
   const rate=BigInt(Math.max(1,Math.round(stats(c).rate * (offline ? RULES.offlineEfficiency : 1)*1000)));
   const start=now-ms,end=now;
-  let t=start,weighted=0n;
-  if(t%1000){const part=Math.min(end-t,1000-t%1000);weighted+=BigInt(part*cultivationMultiplier(c,Math.floor(t/1000)));t+=part;}
+  let t=start,weighted=0,total=0n;
+  if(t%1000){const part=Math.min(end-t,1000-t%1000);weighted+=part*cultivationMultiplier(c,Math.floor(t/1000));t+=part;}
   const seconds=Math.floor((end-t)/1000);
-  for(let i=0;i<seconds;i++)weighted+=BigInt(1000*cultivationMultiplier(c,Math.floor(t/1000)+i));
+  const first=Math.floor(t/1000),seed=seedNumber(c.seed),crit=cultivationCriticalInfo(c),threshold=crit.chance/100*4294967296;
+  // Integer accumulation removes one BigInt allocation and realm lookup per
+  // second while retaining every original seeded roll, including 2^32 wrap.
+  for(let i=0;i<seconds;i++){
+    const second=first+i,lo=second|0,hi=Math.floor(second/4294967296);
+    let hash=(seed^Math.imul(lo,0x9e3779b1)^Math.imul(hi,0x85ebca6b))>>>0;
+    hash=Math.imul(hash^(hash>>>16),0x7feb352d);
+    hash=Math.imul(hash^(hash>>>15),0x846ca68b);
+    hash=(hash^(hash>>>16))>>>0;
+    weighted+=1000*(hash<threshold?100+crit.bonus:100);
+    if(i%1000000===999999){total+=BigInt(weighted);weighted=0;}
+  }
   t+=seconds*1000;
-  if(t<end)weighted+=BigInt((end-t)*cultivationMultiplier(c,Math.floor(t/1000)));
-  const raw=rate*weighted+BigInt(c.carry);
+  if(t<end)weighted+=(end-t)*cultivationMultiplier(c,Math.floor(t/1000));
+  const raw=rate*(total+BigInt(weighted))+BigInt(c.carry);
   const added=gainQi(c,raw/100000n);
   c.carry=BigInt(c.qi)===MAX_QI?0:Number(raw%100000n);
   return added;
 }
 function automaticGateCanBecomeReady(c) {
+  if(c.optimization?.automation.enabled)return false;
   if(!c.autoBreak || !nextLevel(c))return false;
   if(isNoviceGate(c))return autoPermitted(c,advanceInfo(c,c.breakPlan?.minGrade??1));
   const target=cultivationTarget(c)+BigInt(c.breakPlan?.qiReserve??0);
@@ -330,6 +344,7 @@ function round(c, now) {
 }
 export function advance(c, now = Date.now(), offline = false, reportSlice = false) {
   now = Math.trunc(now);
+  if(!Number.isSafeInteger(now)||now<0)throw Error('Mốc thời gian không hợp lệ.');
   if (now < c.lastAt) {
     if (!c.clockWarn) {
       log(c, 'system', 'Đồng hồ đang lùi. Tiến trình sẽ tiếp tục từ mốc đã lưu.', now);
@@ -339,6 +354,7 @@ export function advance(c, now = Date.now(), offline = false, reportSlice = fals
   }
   const elapsed = now - c.lastAt;
   if (!elapsed)return null;
+  ensureOptimization(c,c.lastAt);
   const ms = offline?Math.min(elapsed, difficulty(c).hours * 3600000): elapsed;
   const before = BigInt(c.stones);
   const items = {...c.inventory};
@@ -358,8 +374,13 @@ export function advance(c, now = Date.now(), offline = false, reportSlice = fals
     c.healCarry=hpTime%healEvery;j.mpCarry=mpTime%manaInterval;
   }
   while(rest>0){
+    const t=now-rest,autoQi=BigInt(c.qi),autoStones=BigInt(c.stones),autoWins=c.wins;
+    runAutomation(c,t,offline,{advanceInfo,breakthrough,setTraining,stats});
+    recordProgress(c,{qiNet:String(BigInt(c.qi)-autoQi),stonesNet:String(BigInt(c.stones)-autoStones),wins:c.wins-autoWins,elapsed:0},t);
+    const qiBefore=BigInt(c.qi),stonesBefore=BigInt(c.stones),winsBefore=c.wins,fightBefore=j.lastFight?.receipt;
     const wasCombat=!!c.battle;
-    const t=now-rest,f=j.farm;let window=Math.min(rest,boundary(c,offline));let part;
+    const midnight=(Math.floor((t+DAY_OFFSET)/DAY_MS)+1)*DAY_MS-DAY_OFFSET;
+    const f=j.farm;let window=Math.min(rest,boundary(c,offline),Math.max(1,nextAutomationAt(c,t,offline)-t),midnight-t);let part;
     if(f.active&&f.policy?.minutes){const left=f.policy.minutes*60000-f.session.elapsed;if(left<=0){stopFarm(c,'Đủ thời lượng săn',t);if(c.battle?.farming)retreat(c,t);continue}window=Math.min(window,left)}
     if(c.battle?.model===2){
       const battle=c.battle, oldPills=battle.pills;
@@ -398,13 +419,20 @@ export function advance(c, now = Date.now(), offline = false, reportSlice = fals
     }
     tickTrades(c,part,offline);
     advanceCompanions(c,part,wasCombat);
+    settleTower(c,t+part);
+    recordProgress(c,{qiNet:String(BigInt(c.qi)-qiBefore),stonesNet:String(BigInt(c.stones)-stonesBefore),wins:c.wins-winsBefore,battles:Number(j.lastFight?.receipt!==fightBefore),elapsed:part},t+part);
     rest-=part;
   }
+  const endpointQi=BigInt(c.qi),endpointStones=BigInt(c.stones),endpointWins=c.wins;
+  runAutomation(c,now,offline,{advanceInfo,breakthrough,setTraining,stats});
+  settleTower(c,now);
+  recordProgress(c,{qiNet:String(BigInt(c.qi)-endpointQi),stonesNet:String(BigInt(c.stones)-endpointStones),wins:c.wins-endpointWins,elapsed:0},now);
   c.worldMs += ms;
-  if (stats(c).age >= stats(c).life - 3 && !c.lifeWarning) {
+  const endingStats=stats(c);
+  if (endingStats.age >= endingStats.life - 3 && !c.lifeWarning) {
     c.lifeWarning = true;
     log(c, 'system', 'Thọ nguyên sắp cạn. Đột phá đại cảnh giới để kéo dài tuổi thọ.', now);
-  } else if (stats(c).age < stats(c).life - 3) {
+  } else if (endingStats.age < endingStats.life - 3) {
     c.lifeWarning = false
   }
   if (offline && (reportSlice || elapsed >= RULES.offlineReportMs)) {

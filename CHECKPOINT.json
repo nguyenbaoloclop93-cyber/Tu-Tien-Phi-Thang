@@ -6,60 +6,80 @@
   "save_version": 8,
   "approved_scope": "all_OPT01_15_Auto24_Strategies6_UI20_GatesA_I",
   "source_branch": "feature/ttpt-opt-001-v045",
-  "source_sha": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
+  "source_sha": "977d9481338ad1919e3fccdf0b134d352b98fa47",
   "source_tree": "8b13283176297d0f3b243f452556585bee6a66df",
   "base_sha": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
-  "gate": "B",
+  "gate": "F",
   "gate_status": "IN_PROGRESS",
-  "status": "IMPLEMENTING",
+  "status": "IMPLEMENTED_VALIDATING",
   "gates": [
     {
       "gate": "A",
-      "status": "PASS",
-      "evidence": "docs/APPROVED_SPEC_TTPT_OPT_001_R2.md"
+      "status": "PASS"
     },
     {
       "gate": "B",
-      "status": "IN_PROGRESS",
-      "evidence": null
+      "status": "IN_PROGRESS"
     },
     {
       "gate": "C",
-      "status": "PENDING",
-      "evidence": null
+      "status": "IN_PROGRESS"
     },
     {
       "gate": "D",
-      "status": "PENDING",
-      "evidence": null
+      "status": "IN_PROGRESS"
     },
     {
       "gate": "E",
-      "status": "PENDING",
-      "evidence": null
+      "status": "IN_PROGRESS"
     },
     {
       "gate": "F",
-      "status": "PENDING",
-      "evidence": null
+      "status": "IN_PROGRESS"
     },
     {
       "gate": "G",
-      "status": "PENDING",
-      "evidence": null
+      "status": "PENDING"
     },
     {
       "gate": "H",
-      "status": "PENDING",
-      "evidence": null
+      "status": "PENDING"
     },
     {
       "gate": "I",
-      "status": "PENDING",
-      "evidence": null
+      "status": "PENDING"
     }
   ],
-  "tests": [],
+  "tests": [
+    {
+      "name": "baseline-plus-storage-initial",
+      "passed": 276,
+      "failed": 0,
+      "status": "PASS",
+      "scope": "intermediate source"
+    },
+    {
+      "name": "optimization-engine-golden-and-telemetry",
+      "passed": 67,
+      "failed": 0,
+      "status": "PASS",
+      "scope": "intermediate source"
+    },
+    {
+      "name": "storage-strict-transactions",
+      "passed": 20000,
+      "failed": 0,
+      "status": "PASS",
+      "scope": "pre-handoff runtime; final CI still required"
+    },
+    {
+      "name": "ui-responsive",
+      "passed": 104,
+      "failed": 0,
+      "status": "PASS",
+      "scope": "pre-lazy UI; final CI still required"
+    }
+  ],
   "deployment": {
     "target": "production",
     "project_id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
@@ -82,15 +102,18 @@
     "status": "READY"
   },
   "risks": [
-    "Physical-device QA not yet verified",
-    "Performance and compatibility gates pending; Beta must not be released until gates pass"
+    "Cold boot and whole JavaScript heap targets not yet met; lazy UI separation in progress",
+    "Reload handoff P1 fix passed targeted QA; full regression pending",
+    "Exact-release-SHA CI, Preview and release gates pending",
+    "Physical Android/iOS Safari Firefox not verified"
   ],
   "next_actions": [
-    "Implement gameplay, storage and UI",
-    "Run exact-source QA and balance",
-    "Create verified Preview, then Beta only after all release criteria pass"
+    "Finish lazy UI and measured performance",
+    "Finish sixty full daily 1095-day natural scenarios",
+    "Run unified exact-source CI and archive evidence",
+    "Preview then Beta only after release gates"
   ],
-  "updated_at": "2026-12-10T08:36:11.603894+07:00",
+  "updated_at": "2026-12-10T08:49:47.369782+07:00",
   "preserved": {
     "main_sha": "f755eec6d586f13d57df3da1265fd49afa946d04",
     "main_changed": false,

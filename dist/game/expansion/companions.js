@@ -159,7 +159,7 @@ function allyAttack(c,b,a,target,skill,record){
  let amount=Math.max(1,Math.round(a.s.atk*mul*affinity*combo*k/(k+Math.max(0,target.s.def*(1-a.s.pierce)))*(1-target.s.resist)*(crit?a.s.critDamage:1)));
  if(rng(b)>clamp(a.s.accuracy-target.s.dodge,.4,.985)){emit(b,record,a.name+' · mục tiêu né tránh.');return}
  if(target.fx?.shield){const blocked=Math.min(amount,target.fx.shield.value);amount-=blocked;target.fx.shield.value-=blocked;if(target.fx.shield.value<=0)delete target.fx.shield;}
- const applied=Math.min(target.hp,amount);target.hp-=applied;b.damageDealt=(b.damageDealt||0)+applied;b.allyDamage=(b.allyDamage||0)+applied;
+ const applied=Math.min(target.hp,amount);target.hp-=applied;b.damageDealt=(b.damageDealt||0)+applied;b.allyDamage=(b.allyDamage||0)+applied;if(b.damageSources)b.damageSources[a.kind]+=applied;
  emit(b,record,a.name+' · '+(s?.name||'Đánh thường')+' '+applied+(crit?' · Bạo kích!':''));
 }
 export function tickAllies(c,b,record){

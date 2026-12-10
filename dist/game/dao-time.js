@@ -20,6 +20,7 @@ export function useRitualPill(c,id,m){
  else {if(d.preparation[k])throw Error('Dược lực này vẫn còn.');d.preparation[k]=true}
 }
 function limited(c,op,id,t){
+ if(c.optimization?.automation.enabled)return false;
  const d=c.dao,o=offer(c,op,id),rule=d.autoRules?.[op];
  if(rule&&((rule.count||0)>=rule.max||(rule.spent||0)+o.stones>rule.budget||BigInt(c.stones)-BigInt(o.stones)<BigInt(rule.reserve)||Object.entries(o.items).some(([k,n])=>(c.inventory[k]||0)-n<rule.keepItems)))return false;
  if(o.condition||!canPay(c,o)||d.uses>=d.limit||d.spent+o.stones>d.budget||BigInt(c.stones)-BigInt(o.stones)<BigInt(d.reserve))return false;

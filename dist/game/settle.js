@@ -21,7 +21,7 @@ export async function settleSlot(edit,id,now,forceOffline,action){
    const elapsed=now-c.lastAt,offline=forceOffline||!!prior||elapsed>15000;
    if(elapsed<0){advance(c,now,offline);done=true;return {harvest:null,result:action?.(c,c.lastAt)}}
    let end=now,skipped=0;
-   if(offline&&c.journey.farm.active&&elapsed>sliceMs){
+   if(offline&&(c.journey.farm.active||c.optimization?.automation.enabled)&&elapsed>sliceMs){
     const credit=Math.min(elapsed,difficulty(c).hours*3600000);
     skipped=elapsed-credit;
     c.lastAt=now-credit;end=Math.min(now,c.lastAt+sliceMs);

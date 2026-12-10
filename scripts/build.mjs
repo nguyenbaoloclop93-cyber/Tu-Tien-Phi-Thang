@@ -2,6 +2,22 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 const mime={'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.woff':'font/woff','.txt':'text/plain'};
 const types={},assets={};
+// Flatten the ESM discovery waterfall without bundling separate copies of
+// storage/session modules. Module preloads only fetch; access still gates execution.
+async function preloadModules(dir){
+ const list=[];
+ for(const e of await fs.readdir(dir,{withFileTypes:true})){
+  if(e.name.startsWith('.')||/^(qa-|server$)/.test(e.name))continue;
+  const full=path.join(dir,e.name);
+  if(e.isDirectory())list.push(...await preloadModules(full));
+  else if(e.name.endsWith('.js')&&e.name!=='sw.js')list.push('./'+path.relative('dist',full));
+ }
+ return list.sort();
+}
+const preloads=(await preloadModules('dist')).map(src=>'<link rel="modulepreload" href="'+src+'">').join('');
+const indexFile=await fs.readFile('dist/index.html','utf8');
+const cleanIndex=indexFile.replace(/<!--opt-preloads-->[\s\S]*?<!--\/opt-preloads-->/,'');
+await fs.writeFile('dist/index.html',cleanIndex.replace('</head>','<!--opt-preloads-->'+preloads+'<!--/opt-preloads--></head>'));
 async function walk(dir){
  for(const e of await fs.readdir(dir,{withFileTypes:true})){
   const full=path.join(dir,e.name),url='/'+path.relative('dist',full);

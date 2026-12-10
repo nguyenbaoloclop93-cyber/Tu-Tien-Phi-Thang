@@ -233,7 +233,7 @@ test('UX002: PWA and build keep lightweight deployment contract',()=>{
  const sw=fs.readFileSync('dist/sw.js','utf8');
  assert(sw.includes('tu-tien-shell-'+VERSION));
  for(const asset of ['game/novice-progression.js','ui/guide.js','game/engine.js','game/storage.js'])assert(sw.includes(asset),asset);
- assert.equal(VERSION,'0.4.4-alpha.1');assert.equal(SAVE_VERSION,8);
+ assert.equal(VERSION,'0.4.5-beta.1');assert.equal(SAVE_VERSION,8);
  const css=fs.statSync('dist/style.css').size+fs.statSync('dist/adventure.css').size;
  assert(css<100000,'CSS should remain lightweight');
 });

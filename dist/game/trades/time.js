@@ -61,5 +61,5 @@ export function tickTrades(c,elapsed,offline){
  }
  if(p.array?.active){p.array.fuel=Math.max(0,p.array.fuel-ms);if(!p.array.fuel){p.array.active=false;count(c,'formation');awardXP(c,'formation',4)}}
  settleAuctions(c);
- if(minutes&&p.auto.enabled)automation(c);
+ if(minutes&&p.auto.enabled&&!c.optimization?.automation.enabled)automation(c);
 }

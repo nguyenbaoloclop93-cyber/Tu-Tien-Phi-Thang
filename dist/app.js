@@ -1,4 +1,6 @@
 import {vanPhapControls} from './ui/expansion-actions.js';
+import {optimizationControls} from './ui/optimization-actions.js';
+import {withStatsSnapshot} from './game/stats.js';
 import {collectionControls} from './ui/collection-actions.js';
 import {companionControls} from './ui/companion-actions.js';
 import {decorateItems} from './ui/item-label.js';
@@ -18,7 +20,7 @@ import {guideHtml,GUIDE} from './ui/guide.js';
 import {combatResultView} from './ui/adventure-views.js';
 import {VERSION, STAGES, AVATARS, ORIGINS, DIFFICULTIES, CUSTOM, MONSTERS, qiN, formatN} from './game/data.js';
 import {createCharacter, advance, breakthrough, startBattle, setTraining, useItem, log} from './game/engine.js';
-import {readSave, listSlots, addSlot, editSlot, rawSlot, pref, setPref, importCopy} from './game/storage.js';
+import {readSave, selectCopy, listSlots, addSlot, editSlot, rawSlot, pref, setPref, acquireWriter,renewWriter,releaseWriter,prepareWriterHandoff,writerStatus,onStorageEvent,inspectSlot,previewImport,importSlot,exportSlot,recoverSlot,WriterConflict} from './game/storage.js';
 import {ico} from './ui/icons.js';
 import {navs, esc, sidebar, topbar, mobileNav, content, creator, originHint, traitHint, customFields, dialogHead, action, slotView, details, duration} from './ui/views.js';
 const app = document.querySelector('#app'), modal = document.querySelector('#modal'), toast = document.querySelector('#toast'), fileInput = document.querySelector('#import-file');
@@ -27,6 +29,8 @@ const ctx = {
   dao:newDaoScreen(),...bagDefaults,...loadBagPrefs(),selected:new Set(),speed:Number(pref('speed', '1')) || 1,paused:false,storeCat:'pill',enemy:null,
   light: pref('theme') === 'light',
   motion: pref('motion') === 'true',
+  performance: ['quality','balanced','economy'].includes(pref('performance'))?pref('performance'):'balanced',
+  writerStatus:null,slotInspection:null,readonly:false,
   filter: 'all',
   trade:tradeScreen(),
   sessionLogs: [{type: 'system', at: Date.now(), text: 'Đã mở Nghịch Thiên Tu Đạo.'}],
@@ -36,6 +40,8 @@ const ctx = {
 let character = null, slots = [], page = route(), issue = '', draft = null, step = 1, busy = Promise.resolve(), toastTimer = 0, report = null, screen = '';
 let liveKey = '', displayed = '', nextLineAt = 0;
 let guideIndex=0, pendingBreakthrough=null, pendingBattleReceipt=null;
+let importPreview=null,recoveryPreview=null,lastPassiveSave=0;
+const renderContent=()=>withStatsSnapshot(character,()=>content(page,character,ctx));
 function paintBattleLine() {
   const pane = page === 'combat' && document.querySelector('[data-battle-line]');
   const fight = character?.battle;
@@ -63,6 +69,7 @@ const expansion=adventureControls({ctx,get:()=>character,show,close,mutate,rende
 const vanPhapUI=vanPhapControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
 const collectionUI=collectionControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
 const companionUI=companionControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
+const optimizationUI=optimizationControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue,setPerformance:value=>{setPref('performance',value);stylePrefs()}});
 function route() {
   const id = location.hash.slice(1);
   return Object.hasOwn(navs, id)?id: 'overview'
@@ -70,6 +77,8 @@ function route() {
 function stylePrefs() {
   document.documentElement.dataset.theme = ctx.light?'light': 'dark';
   document.documentElement.classList.toggle('no-motion', ctx.motion)
+  document.documentElement.dataset.performance=ctx.performance;
+  document.documentElement.dataset.readonly=String(ctx.readonly);
 }
 function notify(msg) {
   toast.textContent = msg;
@@ -77,6 +86,7 @@ function notify(msg) {
   toastTimer = setTimeout(() => toast.textContent = '', 4200)
 }
 function error(e) {
+  if(e instanceof WriterConflict){ctx.readonly=true;ctx.writerStatus=e.status||{mine:false,active:true};issue=e.message;render()}
   const msg = e?.name === 'QuotaExceededError'?'Bộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.': (e?.message || 'Không thể hoàn tất thao tác.');
   if (modal.open) {
     let el = modal.querySelector('.dialogerror');
@@ -95,7 +105,7 @@ function enqueue(fn) {
 }
 function render() {
   stylePrefs();
-  app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + (issue?'<div role="alert" class="storageissue">' + esc(issue) + '</div>': '') + '<main id="main" tabindex="-1">' + content(page, character, ctx) + '</main></div>' + mobileNav(page);
+  app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + (issue?'<div role="alert" class="storageissue">' + esc(issue) + (ctx.readonly?action('storageTakeover','Chơi ở thẻ này','user'):'') + '</div>': '') + '<main id="main" tabindex="-1">' + renderContent() + '</main></div>' + mobileNav(page);
   decorateItems(app);
   document.title = navs[page][0] + ' · Tu Tiên Phi Thăng'
 }
@@ -127,15 +137,17 @@ function patch(el, newEl) {
   }
   while (el.childNodes.length > children.length)el.lastChild.remove()
 }
-function refresh() {
+function refresh(force=false) {
   if (!document.querySelector('main'))return render();
   const huntIndicator = app.querySelector('.hunt-running');
   if (huntIndicator)huntIndicator.hidden = !character?.journey.farm.active;
-  if (page === 'settings')return;
+  if (page === 'settings'&&!force)return;
+  // Do not replace a player's in-progress form while background progress ticks.
+  if(!force&&document.activeElement?.closest('#optimization-automation-form'))return;
   const next = document.createElement('main');
   next.id = 'main';
   next.tabIndex = -1;
-  next.innerHTML = content(page, character, ctx);
+  next.innerHTML = renderContent();
   patch(document.querySelector('main'), next);decorateItems(app)
 }
 function go(id) {
@@ -214,11 +226,14 @@ function remember(r) {
 }
 async function mutate(fn, offline = false) {
   if (!character)throw Error('Hãy chọn nhân vật trước.');
+  if(ctx.readonly)throw new WriterConflict('lost',ctx.writerStatus);
   const id = character.id;
   const r = await settleSlot(editSlot,id,Date.now(),offline,fn);
   const oldStage = character.stage, oldLevel=character.realmLevel, oldTitle=character.stage?STAGES[character.stage].name+' · cấp '+oldLevel:'Phàm Nhân';
   const oldBattle=character.battle,oldReceipt=character.journey.lastFight?.receipt;
   remember(r);
+  lastPassiveSave=Date.now();
+  if(ctx.slotInspection){ctx.slotInspection.revision=r.revision??ctx.slotInspection.revision;ctx.slotInspection.lastAt=character.lastAt;ctx.slotInspection.currentValid=true;}
   if((oldStage!==character.stage||oldLevel!==character.realmLevel)&&!r.value.harvest){
    const steps=(character.stage?((STAGES[character.stage].realm-1)*60+character.realmLevel):0)-(oldStage?((STAGES[oldStage].realm-1)*60+oldLevel):0);
    if(steps>0)pendingBreakthrough={from:oldTitle,to:STAGES[character.stage].name+' · cấp '+character.realmLevel,steps,qi:character.qi};
@@ -232,10 +247,17 @@ async function mutate(fn, offline = false) {
   return r.value.result
 }
 async function selectSlot(id) {
-  const r = await settleSlot(editSlot,id,Date.now(),true);
-  remember(r);
+  if(character&&character.id!==id)await releaseWriter(character.id);
+  ctx.slotInspection=null;ctx.readonly=false;
+  let r;
+  try{await acquireWriter(id);ctx.writerStatus=await writerStatus(id);r=await settleSlot(editSlot,id,Date.now(),true);issue='';}
+  catch(e){
+    if(!(e instanceof WriterConflict))throw e;
+    ctx.readonly=true;ctx.writerStatus=e.status||await writerStatus(id);issue=e.message;
+    r={...selectCopy(await rawSlot(id)),value:{harvest:null}};
+  }
+  remember(r);lastPassiveSave=Date.now();
   setPref('active', id);
-  issue = '';
   report = r.value.harvest;
   render();
   showReport();
@@ -274,6 +296,42 @@ function download(data, name) {
 async function doAct(command) {
   const [a, ...rest] = command.split(':'), id = rest.join(':');
   if(!sessionOpen())return;
+  if(await optimizationUI.handle(command))return;
+  if(command==='storageInspect'){
+    if(!character)throw Error('Hãy chọn nhân vật trước.');
+    ctx.slotInspection=await inspectSlot(character.id);ctx.writerStatus=ctx.slotInspection.writer;refresh(true);notify('Đã kiểm tra bản chính, bản sao và quyền ghi.');return;
+  }
+  if(command==='storageTakeover'){
+    if(!character)throw Error('Hãy chọn nhân vật trước.');
+    await acquireWriter(character.id,{takeover:true});ctx.readonly=false;ctx.writerStatus=await writerStatus(character.id);
+    const r=await settleSlot(editSlot,character.id,Date.now(),true);remember(r);report=r.value.harvest;issue='';
+    ctx.slotInspection=await inspectSlot(character.id);render();showReport();notify('Đã chuyển quyền điều khiển và nạp bản lưu mới nhất.');return;
+  }
+  if(command==='importConfirm'){
+    if(!importPreview)throw Error('Hãy chọn lại tệp để xem trước.');
+    const original=importPreview;const c=await importSlot(original);importPreview=null;close();await selectSlot(c.id);goAfterSelection();notify('Đã nhập thành nhân vật riêng và giữ nguyên tệp gốc.');return;
+  }
+  if(command==='backups'){
+    if(!character)throw Error('Hãy chọn nhân vật trước.');
+    const i=await inspectSlot(character.id);ctx.slotInspection=i;recoveryPreview={id:i.id,revision:i.revision};
+    show(dialogHead('Bản lưu được bảo toàn','Khôi phục giữ nguyên bản đang thay thế trong lịch sử. Hãy xuất JSON trước nếu cần bản sao bên ngoài thiết bị.')+
+      '<div class="rowbuttons">'+action('export','Xuất toàn bộ bản lưu','download')+(i.backupValid?action('recover:backup','Dùng bản sao gần nhất','layers'):'')+'</div><div class="backuplist">'+i.preserved.slice(0,50).map(x=>'<article class="panel"><b>'+esc(new Date(x.at).toLocaleString('vi-VN'))+'</b><p>'+esc(x.reason)+' · saveVersion '+esc(x.version??'?')+'</p>'+action('recover:'+x.id,'Khôi phục bản này','layers')+'</article>').join('')+'</div>'+(!i.preserved.length?'<p>Chưa có bản lịch sử; bản sao gần nhất được giữ cùng ô nhân vật.</p>':''),'backups');return;
+  }
+  if(a==='recover'){
+    if(ctx.readonly)throw new WriterConflict('lost',ctx.writerStatus);
+    if(!recoveryPreview||recoveryPreview.id!==character?.id)throw Error('Hãy mở lại danh sách bản lưu.');
+    const row=await exportSlot(character.id),raw=id==='backup'?row.backup:row.preserved.find(x=>x.id===id)?.record;
+    const c=raw?.current?selectCopy(raw).c:readSave(raw);recoveryPreview.source=id;
+    show(dialogHead('Xác nhận bản khôi phục','Bản hiện tại được giữ trong lịch sử trước khi thay thế.')+details([
+      ['Đạo hiệu',esc(c.name)],['Thời điểm bản lưu',esc(new Date(c.lastAt).toLocaleString('vi-VN'))],['Cảnh giới',esc(STAGES[c.stage].name)+' · '+c.realmLevel],['Tu vi',qiN(c.qi)],['Linh thạch',formatN(c.stones)]
+    ])+'<div class="dialogactions">'+action('close','Giữ bản hiện tại')+action('recoverConfirm','Khôi phục bản đã xem','check','btn primary')+'</div>','recover-confirm');return;
+  }
+  if(command==='recoverConfirm'){
+    if(ctx.readonly)throw new WriterConflict('lost',ctx.writerStatus);
+    if(!recoveryPreview?.source||recoveryPreview.id!==character?.id)throw Error('Hãy mở lại danh sách bản lưu.');
+    const r=await recoverSlot(character.id,{source:recoveryPreview.source,expectedRevision:recoveryPreview.revision});remember(r);recoveryPreview=null;close();
+    ctx.slotInspection=await inspectSlot(character.id);render();notify('Đã khôi phục. Bản vừa thay thế vẫn được bảo toàn.');return;
+  }
   if(command==='signout'){
     if(character)await mutate();
     if(!navigator.onLine){notify('Tiến trình đã lưu. Cần kết nối mạng để đăng xuất ChatGPT.');return}
@@ -363,16 +421,16 @@ async function doAct(command) {
     return
   }
   if (a === 'export') {
-    let snapshot = character;
+    if(!character)throw Error('Hãy chọn nhân vật trước.');
     try {
-      await mutate();
-      snapshot = character
+      if(!ctx.readonly)await mutate();
     } catch {
       // Export must remain possible when the browser refuses new writes.
       notify('Đang xuất bản lưu gần nhất còn đọc được.');
     }
-    download(snapshot, 'tu-tien-' + snapshot.name.replace(/[^\p{L}\p{N} -]/gu, '') + '.json');
-    notify('Đã xuất bản lưu JSON.');
+    const snapshot=await exportSlot(character.id);
+    download(snapshot, 'tu-tien-' + character.name.replace(/[^\p{L}\p{N} -]/gu, '') + '.json');
+    notify('Đã xuất bản chính, bản sao và toàn bộ lịch sử được bảo toàn.');
     return
   }
   if (a === 'save') {
@@ -432,7 +490,7 @@ document.addEventListener('keydown', e=>{const el=e.target.closest('.rank-label[
 document.addEventListener('submit', e => {
   e.preventDefault();
   const form = e.target;
-  for(const controller of [vanPhapUI,companionUI])if(controller.formIds.includes(form.id)){const run=controller.submit(form);const button=form.querySelector('button[type=submit],button:not([type])');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
+  for(const controller of [vanPhapUI,companionUI,optimizationUI])if(controller.formIds.includes(form.id)){let run;try{run=controller.submit(form)}catch(e){error(e);return}const button=form.querySelector('button[type=submit],button:not([type])');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
   if(daoUI.submit(form))return;
   if(expansion.formIds.includes(form.id)){const run=expansion.submit(form);const button=form.querySelector('[type=submit]');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
   if (form.id === 'createform') {
@@ -455,6 +513,8 @@ document.addEventListener('submit', e => {
     enqueue(async() => {
       try {
         const c = await addSlot(createCharacter(data));
+        if(character)await releaseWriter(character.id);
+        await acquireWriter(c.id);ctx.writerStatus=await writerStatus(c.id);ctx.readonly=false;ctx.slotInspection=null;
         ctx.dao=newDaoScreen();character = c;
         setPref('active', c.id);
         issue = '';
@@ -484,11 +544,12 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   daoUI.input(e.target);collectionUI.input(e.target);companionUI.input(e.target);expansion.input(e.target);
+  optimizationUI.input(e.target);
   if (e.target.name === 'name')e.target.setCustomValidity('')
 });
 document.addEventListener('change', e => {
   const input = e.target;
-  if (input === fileInput||tradeUI.change(input)||daoUI.change(input)||collectionUI.change(input)||companionUI.change(input)||expansion.change(input))return;
+  if (input === fileInput||optimizationUI.change(input)||tradeUI.change(input)||daoUI.change(input)||collectionUI.change(input)||companionUI.change(input)||expansion.change(input))return;
   const form = input.form;
   if (form?.id === 'createform') {
     collect(form, draft);
@@ -525,18 +586,20 @@ fileInput.addEventListener('change', () => {
   const f = fileInput.files[0];
   if (!f)return;
   enqueue(async() => {
-    if (f.size > 4000000)throw Error('Tệp quá lớn. Giới hạn nhập là 4 MB.');
-    const c = importCopy(JSON.parse(await f.text()));
-    await addSlot(c);
-    close();
-    await selectSlot(c.id);
-    goAfterSelection();
-    notify('Đã nhập thành một ô nhân vật mới.')
+    if (f.size > 16*1024*1024)throw Error('Tệp quá lớn. Giới hạn nhập là 16 MiB.');
+    const original=await f.text(),p=previewImport(original),c=p.character;importPreview=original;
+    show(dialogHead('Xem trước bản nhập','Tạo nhân vật riêng để bạn đối chiếu tiến trình.')+details([
+      ['Đạo hiệu',esc(c.name)],['Cảnh giới',esc(STAGES[c.stage].name)+' · '+c.realmLevel],['Tu vi',qiN(c.qi)],['Linh thạch',formatN(c.stones)],
+      ['Dữ liệu',String(p.fromVersion)+' → '+p.toVersion],['Nguồn đọc',p.recovered?'Bản sao hợp lệ trong tệp':p.source],['Dung lượng',Math.ceil(p.bytes/1024)+' KB']
+    ])+'<div class="dialogactions">'+action('close','Để sau')+action('importConfirm','Nhập thành nhân vật riêng','check','btn primary')+'</div>','import-preview');
   })
 });
 let ticking = false;
 function tick(offline = false) {
-  if (!sessionOpen() || !character || ticking || document.hidden)return;
+  if (!sessionOpen() || !character || ctx.readonly || ticking || document.hidden||['backups','recover-confirm'].includes(screen))return;
+  // Passive time is reconstructible from the last durable timestamp. Commit
+  // every five seconds; every player action and lifecycle checkpoint is immediate.
+  if(!offline&&Date.now()-lastPassiveSave<5000)return;
   ticking = true;
   enqueue(async() => {
     try {
@@ -558,13 +621,13 @@ function tick(offline = false) {
 }
 let checkpoint=null;
 function saveBeforeLeaving(){
-  if(!character||checkpoint||document.documentElement.dataset.gate==='signin')return;
+  if(!character||ctx.readonly||checkpoint||document.documentElement.dataset.gate==='signin')return;
   checkpoint=enqueue(()=>mutate()).finally(()=>{checkpoint=null});
 }
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden)saveBeforeLeaving();else if(sessionOpen())tick(true);
+  if(document.hidden)saveBeforeLeaving();else if(sessionOpen()&&character&&!ctx.readonly)enqueue(async()=>{await acquireWriter(character.id);ctx.writerStatus=await writerStatus(character.id);await mutate(null,true);refresh();showReport()});
 });
-window.addEventListener('pagehide',saveBeforeLeaving);
+window.addEventListener('pagehide',()=>{if(character&&!ctx.readonly)prepareWriterHandoff(character.id);saveBeforeLeaving()});
 document.addEventListener('freeze',saveBeforeLeaving);
 window.addEventListener('beforeinstallprompt', e => {
   e.preventDefault();
@@ -609,7 +672,16 @@ async function init() {
     render()
   }
   setInterval(() => tick(), 1250);
+  setInterval(()=>{if(character&&!ctx.readonly&&!document.hidden&&sessionOpen())enqueue(async()=>{await renewWriter(character.id);ctx.writerStatus=await writerStatus(character.id)})},5000);
+  setInterval(()=>{if(character&&ctx.readonly&&!document.hidden&&sessionOpen())enqueue(async()=>{const row=await rawSlot(character.id);remember({...selectCopy(row),value:{harvest:null}});ctx.writerStatus=await writerStatus(character.id);refresh()})},5000);
   setInterval(paintBattleLine, 100)
 }
 init();
+onStorageEvent(event=>{
+  if(event.type==='versionchange'||event.type==='upgrade-blocked'||event.type==='writer-lost'&&event.id===character?.id){
+    ctx.readonly=true;ctx.writerStatus={...(ctx.writerStatus||{}),mine:false};
+    issue=event.type==='versionchange'?'Một phiên bản game mới đã mở. Tải lại trang để tiếp tục với dữ liệu được giữ nguyên.':'Quyền ghi đã chuyển hoặc hết hạn. Thẻ này đang chỉ xem; có thể xuất dữ liệu hoặc tiếp quản.';
+    render();
+  }
+});
 
