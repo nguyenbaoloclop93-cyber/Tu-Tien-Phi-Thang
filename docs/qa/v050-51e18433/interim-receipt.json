@@ -1,0 +1,68 @@
+{
+  "source_sha": "51e18433ce1133161c857c9fceeb9bfa6931fe79",
+  "run_id": 48460961515,
+  "run_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48460961515",
+  "recorded_at": "2026-12-10T03:10:14.086903+00:00",
+  "release_status": "HOLD",
+  "node": {
+    "passed": 674,
+    "failed": 0,
+    "skipped": 0
+  },
+  "source_archive": {
+    "files": 305,
+    "all_git_blob_hashes_match": true
+  },
+  "natural_sect": {
+    "cases": 21,
+    "days": 365,
+    "failed": 0,
+    "runtime_unchanged": true,
+    "scope": "5 difficulties x (solo + 3 NPC sects), plus one normal founder; guardian starting build. Fifteen NPC/solo comparisons, not twenty independent paired builds."
+  },
+  "legacy_economy": {
+    "guided365_cases": 20,
+    "guided1095_cases": 2,
+    "expansion365_cases": 6,
+    "synthetic_companion_cases": 2400,
+    "synthetic_combat_cases": 30
+  },
+  "browser_job_results_before_wait_fix": {
+    "opt": {
+      "status": "success",
+      "checks": 186
+    },
+    "sect": {
+      "status": "success",
+      "checks": 51
+    },
+    "lazy": {
+      "status": "success",
+      "checks": 7
+    },
+    "encounter": {
+      "status": "success",
+      "checks": 12
+    },
+    "recovery": {
+      "status": "success",
+      "checks": 41
+    },
+    "g8": {
+      "status": "failure",
+      "legacy_checks": 55,
+      "completed_v3_checkpoints_before_failure": 4,
+      "reason": "Async waitForFunction predicate could resolve false without being polled again; the subsequent persistence read ran before account binding."
+    }
+  },
+  "browser_acceptance": "Affected asynchronous-wait suites must run again with the corrected harness. Job-reported PASS values above are historical results, not final release acceptance.",
+  "performance": {
+    "status": "NEEDS_REWORK",
+    "provenance": "PASS",
+    "failed_targets": [
+      "cold-boot",
+      "javascript-heap"
+    ]
+  },
+  "opt_1095_matrix": "In progress at the time this interim receipt was recorded; do not infer final coverage."
+}

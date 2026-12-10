@@ -58,7 +58,7 @@ The core and browser performance producers now record the explicit source commit
 
 ## Natural economy observations
 
-Before the latest upstream safety merge, 20 paired NPC/solo scenarios covered five difficulties and four starting paths over 365 simulated days. All saves remained valid, final progression matched the paired solo route, and the observed stone difference was approximately +2.6% to +3.8% for the NPC route.
+Before the latest upstream safety merge, 20 NPC/solo scenarios covered five difficulties and four paths (solo plus three NPC sects), giving 15 NPC/solo comparisons over 365 simulated days. All saves remained valid, final progression matched the paired solo route, and the observed stone difference was approximately +2.6% to +3.8% for the NPC route.
 
 The original founder driver did not reach founding because it gathered in the wrong region; its original report was preserved. A corrected driver used public travel and regional gathering, with no resource or progression grants. It founded on day 9 after 34 gathering operations and 8 visits, then reached three level-5 buildings, nine disciples and the Lão tổ rank by day 365. These are outcomes of a specified script, not a claim about every player's pace. The final CI reruns the corrected 21-case sect matrix and all inherited economy workloads.
 
@@ -89,6 +89,12 @@ A separate esbuild prototype, outside the candidate, reduced three-sample cold b
 Independent heap review found one retained character, no repeated state or IndexedDB callback leak near the missing 0.6–0.7 MB, and approximately 59,888 B held by the avoidable key array. Large script size figures were mostly native source backing and cannot be counted as recoverable JavaScript heap. Lazy catalog variants that changed property, freeze or clone behavior were rejected. No workload, threshold or validation was weakened.
 
 **Gate F remains NEEDS_REWORK until the unchanged benchmark on the candidate proves every target.** Passing UI, DOM, writes or simulation checks does not waive boot or heap requirements.
+
+## First exact-source CI attempt
+
+[Run 48460961515](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48460961515) tested source `51e18433ce1133161c857c9fceeb9bfa6931fe79`. Node 674/674, reproducible build and all 305 source-archive blob checks passed. The measured performance gate retained all six targets and valid provenance; cold boot and heap failed. Historical evidence is in [the first CI receipt](qa/v050-51e18433/README.md).
+
+G8 exposed an async predicate wait defect in the harness after reload. The stored advancement, trial certificate and Dao-heart state were intact; the next read ran before the new page had bound its account. A real Playwright 1.56.1 reproduction confirmed that `waitForFunction` can stop polling when an async predicate returns a Promise that resolves to false. The corrected helper awaits `page.evaluate`, polls until the actual result is true and preserves runtime errors and timeouts. Twenty affected waits were converted without changing their predicates, assertions, action order or timeout values. Focused local runs with the actual Playwright 1.56.1 package passed: G8 95, OPT 186, sect 51, recovery 41, and click-efficiency 23 checks. An independent helper proof passed 8 checks; these are QA harness checks, separate from gameplay counts. The final helper cleanup and combined runner will be validated by the next exact-source CI. No game logic is changed by this correction.
 
 ## Recovery and release
 

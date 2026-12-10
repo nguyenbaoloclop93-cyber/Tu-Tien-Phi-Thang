@@ -1,6 +1,7 @@
 // Pre-registered synthetic UX workload: ten genuine 30-second calming sessions.
 // Measure trusted browser clicks, including all navigation and automation setup.
 // No post-fixture direct state writes or estimated click counts are used.
+import {waitForAsync} from './browser-async-wait.mjs';
 import assert from 'node:assert/strict';
 import {mkdir,writeFile,readdir,readFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
@@ -54,7 +55,7 @@ export async function runOptActionEfficiency(browser,base='http://127.0.0.1:4189
           await page.evaluate(()=>{window.__optUx.phase='workload'});
           for(let round=1;round<=WORKLOAD.sessions;round++){
             await page.locator('[data-act="preparationCalm"]').click();
-            await page.waitForFunction(async id=>(await (await import('./game/storage.js')).rawSlot(id)).current.dao.study?.type==='calm',fixture.id);
+            await waitForAsync(page,async id=>(await (await import('./game/storage.js')).rawSlot(id)).current.dao.study?.type==='calm',fixture.id);
             let complete=false;
             for(let step=0;step<10;step++){await advance();if((await read()).dao.study===null){complete=true;break}}
             check(complete,'Manual calm session '+round+' completed through actual game timers.');
@@ -76,7 +77,7 @@ export async function runOptActionEfficiency(browser,base='http://127.0.0.1:4189
             await page.locator('[data-act="o:toggle:AUTO-03:1"]').click();
             await page.locator('[data-act="o:master:1"]').click();
           }
-          await page.waitForFunction(async id=>{const a=(await (await import('./game/storage.js')).rawSlot(id)).current.optimization.automation;return a.enabled&&Object.entries(a.actions).every(([key,x])=>x.enabled===(key==='AUTO-03'))},fixture.id);
+          await waitForAsync(page,async id=>{const a=(await (await import('./game/storage.js')).rawSlot(id)).current.optimization.automation;return a.enabled&&Object.entries(a.actions).every(([key,x])=>x.enabled===(key==='AUTO-03'))},fixture.id);
           const a=(await read()).optimization.automation;
           assert.deepEqual({offline:a.offline,budget:a.budget,weights:a.weights,options:Object.fromEntries(Object.entries(a.actions).map(([id,x])=>[id,x.options]))},fixture.preservedConfiguration,'Automation setup preserves every budget, reserve, target, weight and offline setting');
           check(true,'Measured setup preserves all budgets, reserves, action options, weights and the existing offline choice.');
@@ -105,7 +106,7 @@ export async function runOptActionEfficiency(browser,base='http://127.0.0.1:4189
           check(output.automaticExecutions===10&&Object.entries(autoState.actions).every(([id,a])=>id==='AUTO-03'||a.count===0),'Only the configured calming action executed, exactly ten times.');
           await page.evaluate(()=>{window.__optUx.phase='optional-stop'});
           await page.locator('[data-act="o:master:0"]').click();
-          await page.waitForFunction(async id=>!(await (await import('./game/storage.js')).rawSlot(id)).current.optimization.automation.enabled,fixture.id);
+          await waitForAsync(page,async id=>!(await (await import('./game/storage.js')).rawSlot(id)).current.optimization.automation.enabled,fixture.id);
           output.withStopInteractions=await page.evaluate(()=>window.__optUx.events);
           output.withStopClicks=output.withStopInteractions.length;
         }

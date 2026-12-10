@@ -1,5 +1,6 @@
 // Independent V0.5 integration QA. All accounts, clocks and characters are synthetic.
 // The exported suite uses the real application UI, IndexedDB and writer session.
+import {waitForAsync} from './browser-async-wait.mjs';
 import {mkdir,writeFile,readFile,readdir} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {spawn} from 'node:child_process';
@@ -31,7 +32,7 @@ export async function runSectBrowser(browser,base='http://127.0.0.1:4187') {
     if(immediate){
       const before=(await current()).sect?.revision||0,button=page.locator('main [data-act="sect:'+command+'"]');
       if(double)await button.evaluate(b=>{b.click();b.click()});else await button.click();
-      await page.waitForFunction(async({id,before})=>(await (await import('./game/storage.js')).rawSlot(id)).current.sect?.revision===before+1,{id:evidence.fixture.id,before});
+      await waitForAsync(page,async({id,before})=>(await (await import('./game/storage.js')).rawSlot(id)).current.sect?.revision===before+1,{id:evidence.fixture.id,before});
       return;
     }
     await page.locator('main [data-act="sect:'+command+'"]').click();
@@ -42,7 +43,7 @@ export async function runSectBrowser(browser,base='http://127.0.0.1:4187') {
     const before=(await current()).sect?.revision||0;
     if(double)await page.locator('#sect-confirm-form').evaluate(form=>{form.requestSubmit();form.requestSubmit()});
     else await page.locator('#sect-confirm-form button[type=submit]').click();
-    await page.waitForFunction(async({id,before})=>(await (await import('./game/storage.js')).rawSlot(id)).current.sect?.revision===before+1,{id:evidence.fixture.id,before});
+    await waitForAsync(page,async({id,before})=>(await (await import('./game/storage.js')).rawSlot(id)).current.sect?.revision===before+1,{id:evidence.fixture.id,before});
     await page.locator('#sect-confirm-form').waitFor({state:'hidden'});
   }
   async function advanceClock(ms){
@@ -154,7 +155,7 @@ export async function runSectBrowser(browser,base='http://127.0.0.1:4187') {
     const beforeImportIds=await page.evaluate(async()=>(await (await import('./game/storage.js')).listSlots()).map(row=>row.id));
     const [chooser]=await Promise.all([page.waitForEvent('filechooser'),page.locator('main [data-act=import]').first().click()]);await chooser.setFiles({name:'sect-synthetic-export.json',mimeType:'application/json',buffer:bytes});
     await page.locator('#modal [data-act=importConfirm]').waitFor();await page.locator('#modal [data-act=importConfirm]').click();
-    await page.waitForFunction(async previous=>{const s=await import('./game/storage.js'),rows=await s.listSlots(),created=rows.find(row=>!previous.includes(row.id));return rows.length===previous.length+1&&created&&(await s.writerStatus(created.id)).mine},beforeImportIds);await reports();
+    await waitForAsync(page,async previous=>{const s=await import('./game/storage.js'),rows=await s.listSlots(),created=rows.find(row=>!previous.includes(row.id));return rows.length===previous.length+1&&created&&(await s.writerStatus(created.id)).mine},beforeImportIds);await reports();
     const imported=await page.evaluate(async previous=>{const s=await import('./game/storage.js'),created=(await s.listSlots()).find(row=>!previous.includes(row.id));return (await s.rawSlot(created.id)).current},beforeImportIds);
     evidence.importComparison={sourceId:evidence.fixture.id,createdId:imported.id,expectedSect:exported.current.sect,actualSect:imported.sect,extension:imported.unrelatedExtension};
     check(imported.id!==evidence.fixture.id&&JSON.stringify(imported.sect)===JSON.stringify(exported.current.sect)&&imported.unrelatedExtension.kept==='synthetic-only','Import through preview creates a new character slot with the complete sect state and extension data.');
@@ -178,7 +179,7 @@ export async function runSectPwaBrowser(browser,base='http://127.0.0.1:4187') {
     const modal=page.locator('#modal[open] [data-act=close]');if(await modal.count())await modal.first().click();
     await context.setOffline(true);await page.evaluate(()=>{location.hash='sect'});await page.locator('.sect-page').waitFor();
     check(await page.locator('[data-sect-option]').count()===3,'A previously unopened lazy sect page renders after the already-open application loses the network.');
-    await page.locator('[data-act="sect:join:thanhvan"]').click();await page.locator('#sect-confirm-form button[type=submit]').click();await page.waitForFunction(async()=>{const s=await import('./game/storage.js');return (await s.rawSlot(s.pref('active'))).current.sect?.activeId==='thanhvan'});
+    await page.locator('[data-act="sect:join:thanhvan"]').click();await page.locator('#sect-confirm-form button[type=submit]').click();await waitForAsync(page,async()=>{const s=await import('./game/storage.js');return (await s.rawSlot(s.pref('active'))).current.sect?.activeId==='thanhvan'});
     check(await page.locator('#sect-membership').count()===1&&errors.length===0,'The offline-open application saves a confirmed sect action locally without JavaScript errors.');
     await context.setOffline(false);check(await runtimeDigest()===evidence.runtimeSha256,'Runtime source remained unchanged throughout the PWA scenario.');evidence.status='PASS';await writeFile('qa/results/sect-pwa-browser.json',JSON.stringify(evidence,null,2));return checks;
   }catch(error){evidence.status='FAIL';evidence.error=String(error.stack||error);await writeFile('qa/results/sect-pwa-browser.json',JSON.stringify(evidence,null,2));throw error}

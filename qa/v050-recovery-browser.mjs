@@ -1,6 +1,7 @@
 // Temporary-origin, synthetic-only recovery deployment rehearsal. The production
 // reader and access adapter are copied unchanged; only this local QA server uses
 // the existing 000... preview identity contract for its simulated provider.
+import {waitForAsync} from './browser-async-wait.mjs';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import path from 'node:path';
@@ -128,7 +129,7 @@ export async function runV050RecoveryBrowser(browser){
    });db.close();s.setPref('active',founder.id);s.setPref('guide:'+founder.id,'done');return {npcId:npc.id,founderId:founder.id};
   });
   await game.reload();await game.waitForFunction(()=>document.querySelector('.profile strong')?.textContent==='Recovery Founder'&&document.documentElement.dataset.readonly!=='true');
-  await game.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.active,null,{timeout:15000});await game.waitForFunction(()=>!!navigator.serviceWorker.controller);
+  await waitForAsync(game,async()=>!!(await navigator.serviceWorker.getRegistration())?.active,null,{timeout:15000});await game.waitForFunction(()=>!!navigator.serviceWorker.controller);
   const gameCaches=await game.evaluate(()=>caches.keys());check(gameCaches.some(key=>key.startsWith('tu-tien-shell-')),'The rehearsal starts with the real gameplay Service Worker installed and its cache populated.');
   await game.close();await new Promise(resolve=>setTimeout(resolve,150));
   let page=await auditedPage(context);await page.goto(base+'/__qa_blank');const before=await page.evaluate(browserSnapshot);
@@ -143,7 +144,7 @@ export async function runV050RecoveryBrowser(browser){
    check(exported.exportMeta.mode==='readonly-recovery'&&exported.exportMeta.databaseVersion===3,'Downloaded exact envelope, books, unknown fields, originals and receipts for '+row.id+'.');
   }
   assert.deepEqual(await page.evaluate(browserSnapshot),before);check(true,'Recovery listing and actual downloads leave every database store, lease and local preference unchanged.');await audit(page,'All recovery transactions are readonly, unversioned, with zero attempted data or preference writes.');
-  await page.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting,null,{timeout:10000});
+  await waitForAsync(page,async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting,null,{timeout:10000});
   check(await recoveryWorkerStatus(page)===null,'The new recovery worker waits while the old gameplay worker still controls an open page.');
   stage('recovery-normal-worker-activation');await page.close();await new Promise(resolve=>setTimeout(resolve,150));page=await auditedPage(context);await page.goto(base+'/recovery.html');await ready(page);
   let worker=await recoveryWorkerStatus(page);

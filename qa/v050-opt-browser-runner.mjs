@@ -7,6 +7,7 @@ import {runOptUiBrowser} from './opt-ui-browser.mjs';
 import {runOptStorageBrowser} from './opt-storage-browser.mjs';
 import {runOptInteractionBrowser} from './opt-interaction-browser.mjs';
 import {runOptPwaUpdateBrowser} from './opt-pwa-update.mjs';
+import {runBrowserAsyncWaitProof} from './browser-async-wait-proof.mjs';
 const base='http://127.0.0.1:4185';
 const server=spawn(process.execPath,['scripts/preview.mjs','--port','4185'],{stdio:'ignore'});
 const result={sourceCommit:process.env.GITHUB_SHA||process.env.TTPT_SOURCE_COMMIT||null,syntheticOnly:true,status:'IN_PROGRESS',node:process.version,suites:[]};
@@ -20,6 +21,12 @@ try{
   }
   const executablePath=process.env.CHROME_PATH;if(!executablePath)throw Error('Set CHROME_PATH to installed Chromium');
   browser=await chromium.launch({executablePath,headless:true,args:['--no-sandbox','--disable-dev-shm-usage']});result.browser=await browser.version();
+  // Harness regression is reported separately from the 186 gameplay checks.
+  const proofStarted=Date.now();
+  try{
+    const proof=await runBrowserAsyncWaitProof(browser);
+    result.harness={id:'async-predicate-polling',status:proof.status,checks:proof.checks.length,playwright:proof.playwright,durationMs:Date.now()-proofStarted};
+  }catch(error){result.harness={id:'async-predicate-polling',status:'FAIL',error:String(error.stack||error)};throw error}
   for(const [id,run] of [['opt-ui',runOptUiBrowser],['opt-storage',runOptStorageBrowser],['opt-interaction',runOptInteractionBrowser],['opt-pwa-update',runOptPwaUpdateBrowser]]){
     const started=Date.now(),checks=await run(browser,base);result.suites.push({id,status:'PASS',checks:checks.length,durationMs:Date.now()-started});
   }

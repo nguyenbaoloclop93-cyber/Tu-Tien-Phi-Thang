@@ -1,5 +1,6 @@
 // Real Service Worker lifecycle, using the shipped worker with a two-asset
 // synthetic manifest. No player database, authentication bypass or live host.
+import {waitForAsync} from './browser-async-wait.mjs';
 import assert from 'node:assert/strict';
 import http from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
@@ -37,7 +38,7 @@ export async function runOptPwaUpdateBrowser(browser){
   check('Initial lazy module comes from generation 1',(await first.evaluate(()=>import('/panel.js').then(m=>m.generation)))===1);
   generation=2;
   await first.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()});
-  await first.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting);
+  await waitForAsync(first,async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting);
   const during=await first.evaluate(async()=>({changes:window.__changes,panel:await fetch('/panel.js').then(r=>r.text()),keys:await caches.keys()}));
   check('Replacement waits while an old client is open',during.changes===0&&during.keys.includes(prefix+1)&&during.keys.includes(prefix+2));
   check('Existing page keeps generation 1 for a newly requested lazy asset',during.panel.includes('generation=1'));
