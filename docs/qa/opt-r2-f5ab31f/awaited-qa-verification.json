@@ -1,0 +1,87 @@
+{
+  "runtimeBaseCommit": "f5ab31f3d4daf5a0b128e315d124af488b5e701e",
+  "qaWorkingTreeOnly": true,
+  "browserRunStatus": "PASS",
+  "helperTestsPassed": 4,
+  "frameworkRepro": "async-predicate-repro.json",
+  "focusedTests": "awaited-wait-focused.json",
+  "delayedAuthenticationTests": "awaited-wait-delayed-auth.json",
+  "sourceSha256": {
+    "qa/wait-for-page-state.mjs": "159d4ea26c1e882c7cc5ce29f208b78206c1f6602b66c03c6b53d9817b847d6e",
+    "qa/v3-browser-checks.mjs": "225d22f24b881681483797de1a81e82634166dc44492816e7f46733f0e8e5adc",
+    "qa/opt-ui-browser.mjs": "2f9e99b3a6f8ad4fb2d4b52eac386b4de4c450e13fd7e9c34f88d7a86d8219d1",
+    "qa/opt-pwa-update.mjs": "987803099df99246805ef7c3fa5d8ee995ad997f131862d79616e0618861cd5d",
+    "tests/qa-page-state-wait.test.js": "1f83435d70879b6bd7f9c04d77677a9dd91d84827ab3d2a0739d8fd2263418a7",
+    "qa/g8-browser-runner.mjs": "c4d5672ee47749a32e2988b59f1fc04c0baad7b21fe142227d5067e3209c373e"
+  },
+  "localOnly": true,
+  "exactNewCommitCiRequired": true,
+  "completedChecks": 277,
+  "browser": "158.0.8127.0",
+  "node": "v24.22.3",
+  "runtimeFilesEdited": false,
+  "sourceFilesChangedDuringRun": [],
+  "evidenceDirectory": "awaited-local-browser",
+  "suites": [
+    {
+      "name": "legacy application and IndexedDB",
+      "status": "PASS",
+      "checks": 55,
+      "elapsedMs": 59419
+    },
+    {
+      "name": "V3 compatibility",
+      "status": "PASS",
+      "checks": 6,
+      "elapsedMs": 3282
+    },
+    {
+      "name": "Qi precision",
+      "status": "PASS",
+      "checks": 4,
+      "elapsedMs": 446
+    },
+    {
+      "name": "UX002 application",
+      "status": "PASS",
+      "checks": 7,
+      "elapsedMs": 14080
+    },
+    {
+      "name": "Gate H migration and network outage",
+      "status": "PASS",
+      "checks": 9,
+      "elapsedMs": 2515
+    },
+    {
+      "name": "OPT safe PWA replacement with open tabs",
+      "status": "PASS",
+      "checks": 9,
+      "elapsedMs": 1366
+    },
+    {
+      "name": "EXP002 gameplay",
+      "status": "PASS",
+      "checks": 14,
+      "elapsedMs": 13297
+    },
+    {
+      "name": "OPT Thiên Đạo UI 2.0",
+      "status": "PASS",
+      "checks": 129,
+      "elapsedMs": 17665
+    },
+    {
+      "name": "OPT measured interaction reduction",
+      "status": "PASS",
+      "checks": 9,
+      "elapsedMs": 22878
+    },
+    {
+      "name": "OPT storage, 20k commits, handoff and recovery",
+      "status": "PASS",
+      "checks": 35,
+      "elapsedMs": 57211
+    }
+  ]
+}

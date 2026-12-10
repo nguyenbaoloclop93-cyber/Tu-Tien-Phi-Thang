@@ -5,6 +5,7 @@ import http from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
+import {waitForPageState} from './wait-for-page-state.mjs';
 export async function runOptPwaUpdateBrowser(browser){
  const source=await readFile('dist/sw.js','utf8'),sourceSha256=createHash('sha256').update(source).digest('hex');
  let generation=1,fail=false;const prefix='tu-tien-shell-opt-update-';
@@ -37,7 +38,7 @@ export async function runOptPwaUpdateBrowser(browser){
   check('Initial lazy module comes from generation 1',(await first.evaluate(()=>import('/panel.js').then(m=>m.generation)))===1);
   generation=2;
   await first.evaluate(async()=>{const r=await navigator.serviceWorker.getRegistration();await r.update()});
-  await first.waitForFunction(async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting);
+  await waitForPageState(first,async()=>!!(await navigator.serviceWorker.getRegistration())?.waiting,null,{label:'replacement worker waiting behind existing clients'});
   const during=await first.evaluate(async()=>({changes:window.__changes,panel:await fetch('/panel.js').then(r=>r.text()),keys:await caches.keys()}));
   check('Replacement waits while an old client is open',during.changes===0&&during.keys.includes(prefix+1)&&during.keys.includes(prefix+2));
   check('Existing page keeps generation 1 for a newly requested lazy asset',during.panel.includes('generation=1'));

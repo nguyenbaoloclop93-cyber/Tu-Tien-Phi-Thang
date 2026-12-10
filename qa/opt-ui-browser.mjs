@@ -1,6 +1,7 @@
 // Thiên Đạo UI 2.0: real application controls in an isolated synthetic account.
 // The caller owns Chromium and the preview server. No external player state is read.
 import {mkdir,writeFile} from 'node:fs/promises';
+import {waitForPageState} from './wait-for-page-state.mjs';
 
 export async function runOptUiBrowser(browser,base='http://127.0.0.1:4177') {
   const checks=[],errors=[],layouts=[];
@@ -70,7 +71,7 @@ export async function runOptUiBrowser(browser,base='http://127.0.0.1:4177') {
     await a.locator('[name=reserveStones]').focus();await a.waitForTimeout(5500);
     check(await a.locator('[name=periodLimit]').inputValue()==='321'&&await a.locator('[name=reserveStones]').inputValue()==='77','Background progress preserves a focused automation draft.');
     await a.locator('#optimization-automation-form button[type=submit]').click();
-    await a.waitForFunction(async id=>(await (await import('./game/storage.js')).rawSlot(id)).current.optimization.automation.budget.periodLimit==='321',fixture.id);
+    await waitForPageState(a,async id=>(await (await import('./game/storage.js')).rawSlot(id)).current.optimization.automation.budget.periodLimit==='321',fixture.id,{label:'saved automation budget'});
     const budget=(await read(a,fixture.id)).current.optimization.automation.budget;
     check(budget.periodLimit==='321'&&budget.reserveStones==='77','Default balanced strategy saves the exact entered budget and reserve.');
     evidence.budget=budget;
@@ -86,7 +87,7 @@ export async function runOptUiBrowser(browser,base='http://127.0.0.1:4177') {
     check((await read(a,fixture.id)).current.optimization.automation.actions['AUTO-06'].enabled,'An individual automation switch writes its own saved policy.');
 
     await changeRoute(a,'domicile');await a.locator('[data-act="o:upgrade:meditation:1"]').click();
-    await a.waitForFunction(async id=>(await (await import('./game/storage.js')).rawSlot(id)).current.optimization.domicile.levels.meditation===2,fixture.id);
+    await waitForPageState(a,async id=>(await (await import('./game/storage.js')).rawSlot(id)).current.optimization.domicile.levels.meditation===2,fixture.id,{label:'saved domicile upgrade'});
     check((await read(a,fixture.id)).current.optimization.domicile.levels.meditation===2,'Domicile upgrade uses the visible expected level and persists the next level.');
     await changeRoute(a,'encounters');const encounterButton=a.locator('[data-act^="o:encounter:"][data-act$=":decline"]').first();
     const datedCommand=await encounterButton.getAttribute('data-act');await encounterButton.click();
@@ -141,7 +142,7 @@ export async function runOptUiBrowser(browser,base='http://127.0.0.1:4177') {
     const previewCount=await b.evaluate(async()=>(await (await import('./game/storage.js')).listSlots()).length);
     check(previewCount===beforeSlots&&(await b.locator('#modal').innerText()).includes('Xem trước bản nhập'),'Import previews the simulated save without writing a new slot yet.');
     await b.locator('#modal [data-act=importConfirm]').click();
-    await b.waitForFunction(async previous=>{const s=await import('./game/storage.js'),rows=await s.listSlots(),created=rows.find(row=>!previous.includes(row.id));return rows.length===previous.length+1&&created&&(await s.writerStatus(created.id)).mine},beforeIds);await closeReports(b);
+    await waitForPageState(b,async previous=>{const s=await import('./game/storage.js'),rows=await s.listSlots(),created=rows.find(row=>!previous.includes(row.id));return Boolean(rows.length===previous.length+1&&created&&(await s.writerStatus(created.id)).mine)},beforeIds,{label:'imported character and selected writer'});await closeReports(b);
     const importState=await b.evaluate(async ({originalId,beforeIds})=>{
       const s=await import('./game/storage.js'),slots=await s.listSlots(),created=slots.find(row=>!beforeIds.includes(row.id)),row=await s.rawSlot(created.id),old=await s.rawSlot(originalId);
       return {created:created.id,count:slots.length,current:row.current,original:old.current,writer:await s.writerStatus(created.id),archive:(await s.exportSlot(created.id)).preserved};
