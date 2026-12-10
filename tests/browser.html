@@ -1,0 +1,248 @@
+<!doctype html><html lang="vi"><meta charset="utf-8"><title>Kiểm thử Thiên Tài Địa Bảo</title><style>body{background:#10191a;color:#e3eee6;font:16px system-ui}iframe{height:620px;border:1px solid #30614a;max-width:none}li{margin:5px 0}h1{font:27px Georgia}#result{color:#9cdeb6}</style><h1>Kiểm thử IndexedDB và bố cục</h1><ol id="checks"></ol><p id="result">Đang chạy…</p><iframe title="Bố cục điện thoại" id="mobile" style="width:390px" src="about:blank"></iframe><script type="module">
+import {migratedLevel} from './game/realm-level.js';
+
+import {createCharacter,advance,stats} from './game/engine.js';
+import {addSlot,editSlot,rawSlot,listSlots,importCopy,preservedSlots} from './game/storage.js';
+import {verifyAccess} from './session.js';
+if(await verifyAccess()!=='open')throw Error('Tài khoản QA chưa xác minh.');
+const out=document.querySelector('#checks'),result=document.querySelector('#result'),frame=document.querySelector('iframe');
+let count=0;const check=(condition,name)=>{if(!condition)throw Error(name);out.append(Object.assign(document.createElement('li'),{textContent:name}));count++};
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const until=async(fn,description='Giao diện chưa sẵn sàng.')=>{for(let i=0;i<400;i++){if(await fn())return;await wait(50)}throw Error(description)};
+const bus=new BroadcastChannel('ttpt-browser-qa');
+if(new URLSearchParams(location.search).has('peer')){
+ frame.remove();result.textContent='Tab thứ hai đã sẵn sàng.';
+ bus.onmessage=async({data})=>{
+  if(data.op==='ping')bus.postMessage({op:'ready'});
+  if(data.op==='notifySignout')localStorage.setItem('ttpt.signed-out',crypto.randomUUID());
+  if(data.op==='credit'){
+   try{await editSlot(data.id,c=>advance(c,data.at,true));bus.postMessage({op:'done',id:data.id})}
+   catch(e){bus.postMessage({op:'error',message:e.message})}
+  }
+ };
+}else{
+// When upgrading an existing RC2 install, capture a real record on the old connection.
+let witness=null;
+const prior=await new Promise((resolve,reject)=>{
+ const req=indexedDB.open('tu-tien-phi-thang',1);
+ req.onupgradeneeded=()=>{for(const name of ['characters','preserved'])req.result.createObjectStore(name,{keyPath:'id'})};
+ req.onerror=()=>req.error.name==='VersionError'?resolve(null):reject(req.error);
+ req.onsuccess=()=>resolve(req.result);
+});
+if(prior){
+ const oldChar=createCharacter({name:'Nhân vật RC2',avatar:'son',gender:'Không xác định',root:'kim',origin:'pham',talent:'kiem',body:'linh',difficulty:'normal',seed:'version-change'});
+ oldChar.gameVersion='0.3.0-rc.2';oldChar.training=false;
+ witness={id:oldChar.id,current:oldChar,backup:structuredClone(oldChar)};
+ await new Promise((res,rej)=>{const tx=prior.transaction('characters','readwrite');tx.objectStore('characters').add(witness);tx.oncomplete=res;tx.onerror=()=>rej(tx.error)});
+ prior.onversionchange=()=>prior.close();
+}
+await listSlots();
+const refused=await new Promise((res,rej)=>{
+ const req=indexedDB.open('tu-tien-phi-thang',1);
+ req.onerror=()=>res(req.error.name==='VersionError');req.onsuccess=()=>{req.result.close();res(false)};
+ req.onblocked=()=>rej(Error('Kết nối cũ chưa đóng.'));
+});
+check(refused,'Thẻ dùng phiên bản dữ liệu cũ bị chặn ghi sau nâng cấp.');
+if(witness)check(JSON.stringify(await rawSlot(witness.id))===JSON.stringify(witness),'Nâng phiên bản IndexedDB giữ nguyên từng trường của bản chính và dự phòng RC2.');
+const idb=await new Promise((res,rej)=>{const req=indexedDB.open('tu-tien-phi-thang');req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error)});
+const put=row=>new Promise((res,rej)=>{const t=idb.transaction(['characters'],'readwrite');t.objectStore('characters').put(row);t.oncomplete=res;t.onerror=()=>rej(t.error)});
+const now=Date.now();const fixture=createCharacter({name:'Ô dữ liệu QA',avatar:'son',gender:'Không xác định',root:'kim',origin:'pham',talent:'kiem',body:'linh',difficulty:'normal',seed:'verify'},now);
+try{
+ await addSlot(fixture);
+ await Promise.all(Array.from({length:20},()=>editSlot(fixture.id,c=>{c.stones=String(BigInt(c.stones)+1n)})));
+ check((await rawSlot(fixture.id)).current.stones==='32','20 giao dịch song song giữ đủ 20 lần cộng linh thạch.');
+ const before=await rawSlot(fixture.id);
+ try{await editSlot(fixture.id,c=>{c.stones='-1'})}catch{}
+ check(JSON.stringify(before)===JSON.stringify(await rawSlot(fixture.id)),'Giao dịch sai bị hủy, bản chính và dự phòng giữ nguyên.');
+ const copy=importCopy(JSON.parse(JSON.stringify(before.current)));await addSlot(copy);await editSlot(copy.id,c=>{c.stones='9'});
+ check((await rawSlot(fixture.id)).current.stones==='32'&&(await rawSlot(copy.id)).current.stones==='9','Nhập JSON tạo ô mới, không thay thế nhân vật gốc.');
+ await put({...before,current:{...before.current,qi:'err'}});
+ const recovered=await editSlot(fixture.id,()=>{});check(recovered.recovered&&recovered.c.stones===before.backup.stones,'Khôi phục đúng bản dự phòng khi bản chính hỏng.');
+ const newer=await rawSlot(fixture.id);newer.current.saveVersion=999;await put(newer);let failed=false;
+ try{await editSlot(fixture.id,c=>{c.stones='0'})}catch{failed=true}
+ check(failed&&(await rawSlot(fixture.id)).current.saveVersion===999,'Từ chối ghi vào bản lưu có phiên bản mới hơn.');
+ const old=structuredClone(before);old.current.saveVersion=0;delete old.current.clockWarn;await put(old);const migrated=await editSlot(fixture.id,()=>{});
+ check(migrated.c.saveVersion===5&&migrated.c.stones==='32'&&migrated.c.id===fixture.id,'Nâng lược đồ thử nghiệm giữ nguyên mã nhân vật và linh thạch.');
+ const preserved=await new Promise(res=>{const req=idb.transaction('preserved').objectStore('preserved').getAll();req.onsuccess=()=>res(req.result)});
+ check(preserved.filter(x=>x.slot===fixture.id).length===2,'Hai bản gốc trước phục hồi và chuyển đổi vẫn còn.');
+ await editSlot(fixture.id,c=>{c.training=true});
+ await Promise.all([1,2].map(()=>editSlot(fixture.id,c=>advance(c,now+60000,true))));
+ check((await rawSlot(fixture.id)).current.logs.filter(x=>x.text.startsWith('Trở về sau')).length===1,'Hai lượt mở đồng thời chỉ ghi nhận một lần thu hoạch ngoại tuyến.');
+ const sl=await listSlots();check(sl.some(x=>x.id===fixture.id)&&sl.some(x=>x.id===copy.id),'Danh sách chọn nhân vật hiển thị riêng hai ô thử nghiệm.');
+ const legacy=await (await fetch('./qa-v010.json')).json();
+ legacy.id=crypto.randomUUID();
+ await put({id:legacy.id,current:legacy,backup:legacy});
+ const up=await editSlot(legacy.id,()=>{});
+ check(up.c.battle.round===legacy.battle.round&&up.c.id===legacy.id&&up.c.stones===legacy.stones&&up.c.qi===legacy.qi&&JSON.stringify(up.c.inventory)===JSON.stringify(legacy.inventory),'Ô V0.1.0 có trận đang dở được chuyển với túi đồ, tài nguyên và lượt đánh nguyên vẹn.');
+ const v2=await (await fetch('./qa-v020.json')).json();v2.id=crypto.randomUUID();
+ await put({id:v2.id,current:v2,backup:v2});const migratedV2=await editSlot(v2.id,()=>{});
+ check(migratedV2.c.saveVersion===5&&migratedV2.c.dao.points===9&&Object.keys(v2).filter(k=>!['gameVersion','saveVersion'].includes(k)).every(k=>JSON.stringify(v2[k])===JSON.stringify(migratedV2.c[k])),'Ô V0.2 đang chiến đấu giữ từng trường và nhận điểm hồi tố đúng một lần.');
+ const rc3=await (await fetch('./qa-v030.json')).json();rc3.id=crypto.randomUUID();
+ const original={id:rc3.id,current:rc3,backup:structuredClone(rc3)};
+ await put(original);const migratedRC3=await editSlot(rc3.id,()=>{});
+ const originals=await new Promise((res,rej)=>{const req=idb.transaction('preserved').objectStore('preserved').getAll();req.onsuccess=()=>res(req.result);req.onerror=()=>rej(req.error)});
+ check(migratedRC3.c.saveVersion===5&&Object.keys(rc3).filter(k=>!['gameVersion','saveVersion'].includes(k)).every(k=>JSON.stringify(rc3[k])===JSON.stringify(migratedRC3.c[k]))&&originals.some(row=>row.slot===rc3.id&&JSON.stringify(row.record)===JSON.stringify(original)),'Migration RC3 giữ toàn bộ dữ liệu nhân vật, bản chính và bản dự phòng gốc.');
+ const stable=await (await fetch('./qa-v040.json')).json();stable.id=crypto.randomUUID();
+ const oldPair={id:stable.id,current:stable,backup:{...stable,stones:'123455'}};
+ await put(oldPair);const upgraded=await editSlot(stable.id,()=>{});await editSlot(stable.id,()=>{});const snapshots=await preservedSlots(stable.id);
+ check(upgraded.c.saveVersion===5&&Object.keys(stable).filter(k=>!['gameVersion','saveVersion'].includes(k)).every(k=>JSON.stringify(stable[k])===JSON.stringify(upgraded.c[k]))&&snapshots.length===1&&JSON.stringify(snapshots[0].record)===JSON.stringify(oldPair),'V0.4.0 STABLE → RC1 qua IndexedDB giữ từng trường, lưu đúng cặp bản gốc và chỉ migration một lần.');
+ // Independent documents get independent module instances, as in separate authenticated sessions.
+ const runIdentity=async(scope,legacy,slot=null)=>{
+  const helper=document.createElement('iframe');helper.hidden=true;
+  const token=crypto.randomUUID(),reply=new Promise((resolve,reject)=>{
+   const handler=e=>{if(e.origin!==location.origin||e.source!==helper.contentWindow||e.data?.token!==token)return;
+    clearTimeout(timeout);removeEventListener('message',handler);e.data.error?reject(Error(e.data.error)):resolve(e.data)};
+   const timeout=setTimeout(()=>{removeEventListener('message',handler);reject(Error('Hết thời gian kiểm tra tài khoản.'))},10000);
+   addEventListener('message',handler);
+  });
+  const args=JSON.stringify({scope,legacy,token,slot,origin:location.origin});
+  helper.srcdoc='<script type="module">import {bindAccount} from "./scope.js";import {rawSlot,addSlot,listSlots} from "./game/storage.js";const a='+args+';try{bindAccount({site:"tu-tien-phi-thang",scope:a.scope,legacy:a.legacy});if(a.slot)await addSlot(a.slot);const rows=await listSlots();parent.postMessage({token:a.token,ids:rows.map(r=>r.id)},a.origin)}catch(e){parent.postMessage({token:a.token,error:e.message},a.origin)}<\/script>';
+  document.body.append(helper);try{return await reply}finally{helper.remove()}
+ };
+ const firstScope='a'.repeat(64),secondScope='b'.repeat(64);
+ const privateSlot=importCopy(fixture);await runIdentity(firstScope,false,privateSlot);
+ const second=await runIdentity(secondScope,false),returning=await runIdentity(firstScope,false);
+ check(!second.ids.includes(privateSlot.id)&&!second.ids.includes(rc3.id)&&returning.ids.includes(privateSlot.id)&&!returning.ids.includes(rc3.id),'Kho IndexedDB tách hai danh tính thử nghiệm và kho RC3; mở lại đúng danh tính tìm lại đúng nhân vật.');
+ let peerReady=false,peerDone=false;
+ bus.onmessage=({data})=>{if(data.op==='ready')peerReady=true;if(data.op==='done'&&data.id===fixture.id)peerDone=true};
+ bus.postMessage({op:'ping'});
+ await until(()=>{if(!peerReady)bus.postMessage({op:'ping'});return peerReady},'Mở trang QA với ?peer=1 trong tab thứ hai.');
+ bus.postMessage({op:'credit',id:fixture.id,at:now+120000});
+ await editSlot(fixture.id,c=>advance(c,now+120000,true));await until(()=>peerDone);
+ check((await rawSlot(fixture.id)).current.logs.filter(l=>l.text.startsWith('Trở về sau')).length===2,'Hai tab cùng xử lý một mốc ngoại tuyến, phần thu hoạch chỉ được ghi một lần.');
+ await editSlot(copy.id,c=>{c.stones='1200';c.lastAt=Date.now();c.training=false});
+ localStorage.setItem('ttpt.active',copy.id);frame.src='./index.html#overview';
+ await until(()=>frame.contentDocument?.querySelector('.profile strong')?.textContent===copy.name);
+ for(const width of [320,390,768,1366]){
+  frame.style.width=width+'px';const w=frame.contentWindow,doc=frame.contentDocument;
+  if(doc.querySelector('dialog[open]'))doc.querySelector('[data-act="close"]')?.click();
+  for(const [key,title] of Object.entries({overview:'Tổng quan',character:'Nhân vật',cultivate:'Tu luyện',combat:'Chiến đấu',bag:'Túi đồ',realms:'Cảnh giới',log:'Nhật ký',settings:'Cài đặt',dao:'Tu đạo',world:'Bản đồ',equipment:'Trang bị',professions:'Bách Nghệ',market:'Thương hội',shop:'Thương nhân',achievements:'Thành tựu'})){
+   w.location.hash=key;await until(()=>doc.querySelector('main h1')?.textContent===title);await wait(20);
+   if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1)throw Error('Tràn ngang tại '+width+' px, '+title+': '+doc.documentElement.scrollWidth+' > '+doc.documentElement.clientWidth)
+  }
+  w.location.hash='dao';await until(()=>doc.querySelector('.dao-tabs'));
+  for(const tab of ['library','books','arts','paths','roots','gifts','channels','study','legacy','builds']){
+   const button=()=>doc.querySelector('[data-act="daoTab:'+tab+'"]');button().click();await until(()=>button()?.getAttribute('aria-pressed')==='true','Mở mục '+tab);
+   if(doc.documentElement.scrollWidth>doc.documentElement.clientWidth+1)throw Error('Tràn ngang '+tab+' ở '+width);
+  }
+  check(true,'Mười mục Tu đạo vừa khung '+width+' px.');
+  check((w.getComputedStyle(doc.querySelector('.mobile-nav')).display!=='none')===(width<=760),'Cả 15 trang của nhân vật vừa khung '+width+' px, hiển thị đúng kiểu điều hướng.');
+ }
+ frame.style.width='390px';
+ const doc=()=>frame.contentDocument,q=(sel)=>doc().querySelector(sel);
+ const go=async(key)=>{frame.contentWindow.location.hash=key;await until(()=>q('main')&&q('.navitem.active')?.dataset.nav===key,'Điều hướng tới '+key)};
+ const click=async(sel)=>{await until(()=>q(sel)&&!q(sel).disabled,'Chưa thấy '+sel);q(sel).click()};
+ const change=(sel,value)=>{q(sel).value=value;q(sel).dispatchEvent(new frame.contentWindow.Event('change',{bubbles:true}))};
+ const slot=async()=>(await rawSlot(copy.id)).current;
+ await go('shop');change('#storeCat','gear');await click('[data-act="purchase:kiemTruc"]');
+ await click('#quantityform button[type="submit"]');await until(async()=>(await slot()).journey.gear.length===1);
+ const bought=await slot(),uid=bought.journey.gear[0].uid;
+ check(BigInt(bought.stones)<1200n,'Thương nhân trừ tiền và ghi một cá thể Kiếm Trúc.');
+ await go('bag');await click('[data-act="item:'+uid+'"]');await click('[data-act="equip:'+uid+'"]');
+ await until(async()=>Object.values((await slot()).journey.equipped).includes(uid));await go('equipment');
+ check(doc().querySelector('main').textContent.includes('Kiếm Trúc'),'Trang bị từ túi đồ xuất hiện đúng ở màn hình Trang bị.');
+ await go('combat');check(q('#speed option[value="10"]').disabled,'Tốc độ ×10 bị khóa trước Nguyên Anh.');const allowedSpeed=[...q('#speed').options].filter(o=>!o.disabled).at(-1).value;change('#speed',allowedSpeed);await click('[data-act^="fight:"]');
+ await until(async()=>!!(await slot()).battle);await until(()=>q('[data-battle-line]'));await click('[data-act="pauseFeed"]');await until(()=>q('[data-act="pauseFeed"]').textContent.includes('Tiếp tục'));
+ const active=(await slot()).battle,preFightDoc=doc();frame.contentWindow.location.reload();await until(()=>doc()!==preFightDoc&&q('.profile strong')?.textContent===copy.name&&q('#speed')?.value===allowedSpeed);
+ const resumed=await slot();
+ check((resumed.battle?.started===active.started||resumed.journey.lastFight?.at>=active.started)&&resumed.journey.fights===1,'Tải lại khi chiến đấu giữ cùng trận, tốc độ hiển thị đã mở và số lần xuất chiến.');
+ const retreatButton=q('[data-act="retreat"]');
+ if(retreatButton && !retreatButton.disabled)retreatButton.click();
+ await until(async()=>(await slot()).journey.lastFight);await go('achievements');await click('[data-act="claim:first"]');
+ await until(async()=>(await slot()).journey.claimed.includes('first'));const credited=await slot();
+ const preRewardDoc=doc();frame.contentWindow.location.reload();await until(()=>doc()!==preRewardDoc&&q('.profile strong')?.textContent===copy.name&&q('main h1')?.textContent==='Thành tựu');
+ check((await slot()).stones===credited.stones&&(await slot()).journey.claimed.filter(k=>k==='first').length===1,'Tải lại sau nhận thành tựu giữ nguyên linh thạch và một lần nhận.');
+ await go('world');await click('[data-act="visit:village"]');await until(()=>q('#opponent'));await click('[data-act="farmConfig"]');
+ await until(()=>q('#farmform'));q('#farmform [name="max"]').value='1';await click('#farmform button.btn.primary');await until(async()=>(await slot()).journey.farm.max===1);await click('[data-act="farmStart"]');
+ await until(async()=>{const f=(await slot()).journey.farm;return f.session.battles===1&&!f.active},'Phiên săn chưa tự kết thúc.');
+ check((await slot()).journey.farm.session.reason.length>0,'Bắt đầu săn từ bản đồ, tự chiến đấu rồi dừng đúng một trận.');
+ await go('settings');await until(()=>doc().querySelector('main').textContent.includes('Đã tải đủ tài nguyên.'));
+ check(true,'Service worker đã sẵn sàng và tải đủ tài nguyên của V0.3.0.');
+ await editSlot(copy.id,c=>{c.stage=13;c.realmLevel=migratedLevel(c.stage);c.stones='1200';c.lastAt=Date.now();c.training=false;c.inventory.insightStone=3});
+ await go('dao');await click('[data-act="daoTab:library"]');await click('[data-act="daoSeen:library"]');await until(async()=>(await slot()).dao.seen.library===true);check(!q('[data-act="daoSeen:library"]'),'Đọc hướng dẫn lần đầu được ghi theo nhân vật.');
+ await click('[data-act="daoBook:sword1"]');
+ const confirm=async(op,id,arg='')=>{await click('[data-act="daoOp:'+op+':'+id+':'+arg+'"]');await click('[data-act="daoConfirm"]');await until(()=>!q('dialog[open]'))};
+ await confirm('learn','sword1');check((await slot()).dao.library.sword1.learned,'Học bí tịch từ thư khố và lưu vào đúng nhân vật.');
+ await click('[data-act="daoBook:sword1"]');await confirm('slot','sword1','heart');check((await slot()).dao.slots.heart==='sword1','Trang bị tâm pháp làm thay đổi ô nội công.');
+ await click('[data-act="daoTab:paths"]');await confirm('primary','sword');check((await slot()).dao.library.sword2.copies===1,'Chọn Kiếm Tu mở bí tịch nhập môn.');
+ await click('[data-act="daoTab:library"]');await click('[data-act="daoBook:sword2"]');await confirm('learn','sword2');await click('[data-act="daoTab:arts"]');await confirm('art','swordArt1');check((await slot()).dao.arts[0]==='swordArt1','Trang bị thần thông từ đúng công pháp nguồn.');
+ await click('[data-act="daoTab:builds"]');await until(()=>q('[data-dao-form="build"]'));q('[data-dao-form="build"] input').value='Bộ QA';await click('[data-dao-form="build"] button');await until(async()=>(await slot()).dao.builds.some(b=>b.name==='Bộ QA'));
+ const build=(await slot()).dao.builds.at(-1);await click('[data-act="daoBuild:copy:'+build.id+'"]');await click('[data-dao-form="confirmBuild"] button');await until(async()=>(await slot()).dao.builds.length===7);
+ check((await slot()).dao.builds.at(-1).arts.includes('swordArt1'),'Lưu và sao chép cấu hình giữ ô thần thông và tham chiếu trang bị.');
+ await click('[data-act="daoTab:study"]');await until(()=>q('[data-dao-toggle="mastery"]'));await click('[data-dao-toggle="mastery"]');await until(async()=>(await slot()).dao.auto.mastery);
+ const limitsSelector='[data-dao-form="limits"]';q(limitsSelector+' [name="limit"]').value='7';await click(limitsSelector+' button');await until(async()=>(await slot()).dao.limit===7);
+ const ruleForm=q('[data-dao-form="ruleLimits"]');ruleForm.closest('details').open=true;ruleForm.querySelector('[name="max"]').value='2';await click('[data-dao-form="ruleLimits"] button');await until(async()=>(await slot()).dao.autoRules?.upgrade.max===2);check(true,'Lưu được hạn mức chung và riêng cho hoạt động tự động.');
+ const pre=doc();frame.contentWindow.location.reload();await until(()=>doc()!==pre&&q('.profile strong')?.textContent===copy.name);
+ check((await slot()).dao.auto.mastery&&(await slot()).dao.builds.length===7,'Đóng/mở màn hình giữ công tắc tự động và các bộ cấu hình.');
+ await go('overview');
+ const stateBeforeExit=await slot();frame.src='about:blank';await until(()=>frame.contentWindow.location.href==='about:blank');
+ frame.src='./index.html#overview';await until(()=>q('.profile strong')?.textContent===copy.name&&doc().documentElement.dataset.gate==='open');
+ const restored=await slot();
+ check(restored.id===stateBeforeExit.id&&restored.stones===stateBeforeExit.stones&&JSON.stringify(restored.dao.builds)===JSON.stringify(stateBeforeExit.dao.builds)&&restored.dao.slots.heart==='sword1','Thoát tài liệu rồi mở lại giữ đúng ô nhân vật, linh thạch, bộ cấu hình và công pháp.');
+ await go('settings');
+ const guarded=await rawSlot(copy.id);await put({...guarded,current:{...guarded.current,saveVersion:999}});
+ await click('[data-act="signout"]');await until(()=>q('#toast')?.textContent.includes('phiên bản mới hơn')||q('.storageissue')?.textContent.includes('phiên bản mới hơn'));
+ check(doc().documentElement.dataset.gate==='open'&&(await rawSlot(copy.id)).current.saveVersion===999,'Khi giao dịch lưu bị từ chối, nút đăng xuất giữ nguyên ô và phiên chơi.');
+ await put(guarded);
+ let exitLink=null;
+ doc().addEventListener('click',ev=>{const a=ev.target.closest('a');if(a?.pathname==='/signout-with-chatgpt'){ev.preventDefault();exitLink=a}},true);
+ await click('[data-act="signout"]');await until(()=>exitLink!==null,'Lưu và đăng xuất chưa mở đường dẫn của Sites.');
+ const afterSignout=await slot();
+ check(exitLink.target==='_top'&&afterSignout.lastAt>=guarded.current.lastAt&&afterSignout.stones===restored.stones&&doc().documentElement.dataset.gate==='leaving','Nút đăng xuất đợi lưu thành công trước khi chuyển sang đường dẫn đăng xuất của Sites.');
+ frame.src='about:blank';await until(()=>frame.contentWindow.location.href==='about:blank');frame.src='./index.html';
+ await until(()=>q('.profile strong')?.textContent===copy.name&&doc().documentElement.dataset.gate==='open');
+ bus.postMessage({op:'notifySignout'});await until(()=>doc().documentElement.dataset.gate==='signin','Thẻ chưa khóa sau khi thẻ khác đăng xuất.');
+ check(getComputedStyle(q('#app')).display==='none'&&q('#enter-account').getAttribute('target')==='_top','Đăng xuất ở thẻ khác che giao diện và yêu cầu đăng nhập lại.');
+ frame.src='about:blank';await until(()=>frame.contentWindow.location.href==='about:blank');frame.src='./index.html#settings';
+ await until(()=>q('.profile strong')?.textContent===copy.name && doc().documentElement.dataset.gate==='open');
+ const backup={...stateBeforeExit,name:'Khôi phục QA',qi:'0',carry:0,training:false,lastAt:Date.now()};
+ const w=frame.contentWindow,files=new w.DataTransfer();
+ files.items.add(new w.File([JSON.stringify({id:copy.id,current:null,backup})],'ban-luu.json',{type:'application/json'}));
+ q('#import-file').files=files.files;q('#import-file').dispatchEvent(new w.Event('change',{bubbles:true}));
+ await until(()=>q('.profile strong')?.textContent===backup.name,'Chưa mở được nhân vật từ tệp JSON dự phòng.');
+ const restoredId=localStorage.getItem('ttpt.active');
+ const recoveredSlot=async()=>(await rawSlot(restoredId)).current;
+ const imported=await recoveredSlot(),source=await slot();
+ check(restoredId!==copy.id && source.name===copy.name && source.stones===backup.stones && imported.stones===backup.stones && imported.training===false && JSON.stringify(imported.dao.builds)===JSON.stringify(backup.dao.builds),'Nhập tệp JSON có bản chính null mở một ô mới từ dự phòng, giữ ô gốc, cấu hình, tiền và lựa chọn tạm dừng.');
+ await go('cultivate');await until(()=>q('main').textContent.includes('10% mỗi giây · ×2'));
+ await click('[data-act="train"]');await until(async()=>BigInt((await recoveredSlot()).qi)>0n);
+ const savedTraining=await recoveredSlot(),preTrainingDoc=doc();w.location.reload();
+ await until(()=>doc()!==preTrainingDoc && q('.profile strong')?.textContent===backup.name);
+ const afterReload=await recoveredSlot();
+ check(afterReload.training && BigInt(afterReload.qi)>=BigInt(savedTraining.qi) && localStorage.getItem('ttpt.active')===restoredId,'Bật tu luyện rồi tải lại giữ tu vi, trạng thái bật và đúng ô vừa khôi phục.');
+
+ const tradeButton=(op,id,arg)=>Array.from(doc().querySelectorAll('[data-trade]')).find(b=>{const v=JSON.parse(b.dataset.trade);return v.op===op&&(id===undefined||v.params.id===id)&&(arg===undefined||v.params.arg===arg)});
+ const useTrade=async(op,id,arg)=>{
+  const prior=(await recoveredSlot()).trades.revision;await until(()=>tradeButton(op,id,arg)&&!tradeButton(op,id,arg).disabled,'Thiếu thao tác '+op);
+  tradeButton(op,id,arg).click();await click('[data-trade-confirm]');await until(async()=>(await recoveredSlot()).trades.revision>prior,'Giao dịch chưa ghi '+op);
+ };
+ await go('professions');await useTrade('gather');check((await recoveredSlot()).trades.mine!==null,'Thu thập qua giao diện đặt đúng một lượt ở Thanh Vân Thôn.');
+ await click('[data-ttab="tab:jobs"]');await useTrade('job','alchemy');await go('market');await useTrade('buy');
+ const v4row=await recoveredSlot();check(!!v4row.trades.jobs.alchemy&&v4row.trades.market.history.some(h=>h.type==='purchase'),'Thương hội xử lý mua hàng sau khi đã học nghề qua giao diện.');
+ await go('professions');await click('[data-ttab="tab:craft"]');await useTrade('obtain');await useTrade('learn');
+ await editSlot(restoredId,c=>{c.inventory.herb04_tu_linh=8;c.inventory.ore04_dong=6;c.stones='1500'});
+ await until(()=>tradeButton('queue')&&!tradeButton('queue').disabled,'Chưa thể đặt mẻ qua giao diện.');
+ await useTrade('queue');await go('market');await click('[data-ttab="market:auctions"]');await until(()=>tradeButton('bid'));
+ const held=(await recoveredSlot()).trades.queue[0],beforeCraftReload=doc();frame.contentWindow.location.reload();await until(()=>doc()!==beforeCraftReload&&q('.profile strong')?.textContent===backup.name);
+ check((await recoveredSlot()).trades.queue[0].id===held.id,'Đổi trang và tải lại giữa mẻ giữ đúng mã mẻ và vật tư đặt trước.');
+ await go('professions');await click('[data-ttab="tab:craft"]');await until(()=>tradeButton('queueAction',held.id,'claim'),'Mẻ thử chưa hoàn thành.');
+ await useTrade('queueAction',held.id,'claim');check((await recoveredSlot()).trades.queue[0].status==='CLAIMED'&&!tradeButton('queueAction',held.id,'claim'),'Nhận sản phẩm trong Chrome một lần duy nhất.');
+ await editSlot(restoredId,c=>{c.inventory.hpPill=(c.inventory.hpPill||0)+4;const grades=c.trades.qualities.hpPill??={};grades[4]=(grades[4]||0)+4;const marks=c.trades.marks.hpPill??={};const counts=marks[4]??={};counts[8]=(counts[8]||0)+3;counts[9]=(counts[9]||0)+1});
+ await go('bag');await until(()=>q('[data-pick="hpPill@4@9"]'));const beforeLot=await recoveredSlot();await click('[data-pick="hpPill@4@9"]');await click('[data-act="batchSell"]');await click('#bulkform button[type="submit"]');
+ await until(async()=>!(await recoveredSlot()).trades.marks.hpPill?.[4]?.[9]);const afterLot=await recoveredSlot();
+ check(afterLot.inventory.hpPill===beforeLot.inventory.hpPill-1&&afterLot.trades.marks.hpPill[4][8]===beforeLot.trades.marks.hpPill[4][8],'Bán đúng lô Đan văn 9, giữ nguyên lô cùng phẩm có Đan văn 8.');
+ await go('cultivate');change('[data-plan="pillReserve"]','3');await until(async()=>(await recoveredSlot()).breakPlan?.pillReserve===3);
+ check(true,'Dự trữ đan của M01 được ghi qua giao diện.');
+ await go('bag');q('#bagsearch').value='hoi xuan';q('#bagsearch').dispatchEvent(new w.Event('input',{bubbles:true}));
+ change('[data-bag="layout"]','grid');const oldBag=doc();w.location.reload();await until(()=>doc()!==oldBag&&q('#bagsearch')?.value==='hoi xuan');
+ check(q('[data-bag="layout"]').value==='grid'&&q('.bag-grid'),'Tìm không dấu và kiểu lưới được nhớ sau khi mở lại túi.');
+ await click('[data-act="bagReset"]');
+ await editSlot(restoredId,c=>{c.stage=37;c.realmLevel=1;c.journey.area='altar';c.journey.visits.altar=4;c.journey.packSize=10;c.hp=stats(c).hp;c.journey.mp=stats(c).mana;c.lastAt=Date.now()});
+ await go('combat');await until(()=>q('#packSize')?.value==='10','Không tải được đội hình mười đối thủ');change('#speed','10');
+ await click('[data-act^="fight:"]');await until(()=>doc().querySelectorAll('.squad-list>div').length===10);
+ const ten=await recoveredSlot();frame.style.width='320px';await wait(50);
+ check(q('#speed').value==='10'&&ten.battle.squad.length===10&&doc().documentElement.scrollWidth<=doc().documentElement.clientWidth+1,'Chrome 320 px hiển thị 10 đối thủ ở ×10 và giữ đủ cá thể trong bản lưu.');
+ result.textContent='Đạt '+count+' kiểm tra trình duyệt.';
+}catch(e){result.textContent='Lỗi: '+e.message;console.error(e)}
+}
+</script></html>

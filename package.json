@@ -1,0 +1,13 @@
+{
+  "name": "tu-tien-phi-thang",
+  "version": "0.4.9",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/preview.mjs",
+    "start": "node scripts/preview.mjs",
+    "lint": "node --check scripts/preview.mjs scripts/build.mjs server/access.js dist/app.js dist/start.js dist/session.js dist/scope.js dist/game/items.js dist/game/equipment.js dist/game/adventure.js dist/game/combat.js dist/game/validate-adventure.js dist/game/dao-play.js dist/game/bag.js dist/game/systems.js dist/game/companions.js dist/game/synergy.js dist/game/codex.js dist/game/missions.js dist/game/sources.js dist/ui/icons.js dist/ui/art.js dist/ui/views.js dist/ui/adventure-views.js dist/ui/adventure-actions.js dist/ui/bag-view.js dist/ui/systems-views.js dist/ui/systems-actions.js dist/ui/companions-views.js dist/ui/forge-views.js dist/ui/codex-views.js"
+  }
+}
