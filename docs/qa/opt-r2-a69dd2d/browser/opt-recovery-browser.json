@@ -1,0 +1,15 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Standalone rollback reader preserves unknown future saves without loading a game engine or requesting a schema change.",
+    "Rollback reads only readonly transactions and exports exact preserved originals and receipts, including old stores without indexes.",
+    "A different account sees no slots, and reading an absent account store creates no database.",
+    "The compatible reader refuses list, raw-read and export of a legacy store claimed by a different verified account.",
+    "Recovery UI lists raw names as text and never executes imported markup.",
+    "Verified recovery.html downloads the complete future/corrupt-safe raw envelope without changing any character field.",
+    "A failed current access check closes the recovery screen and clears displayed character information.",
+    "Standalone recovery UI completes without unhandled JavaScript errors."
+  ],
+  "jsErrors": [],
+  "syntheticOnly": true
+}

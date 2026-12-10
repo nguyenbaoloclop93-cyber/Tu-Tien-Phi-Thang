@@ -1,0 +1,17 @@
+{
+  "kind": "synthetic-service-worker-only",
+  "sourceSha256": "53852b9efe11e8e0b2aef04403dba164fa9cbb44d699403e393e463e972d56f7",
+  "status": "PASS",
+  "checks": [
+    "A first installation activates and controls its current page",
+    "Initial lazy module comes from generation 1",
+    "Replacement waits while an old client is open",
+    "Existing page keeps generation 1 for a newly requested lazy asset",
+    "Another tab is kept on the same active generation",
+    "Replacement activates only after every old client closes",
+    "Reopened page receives generation 2",
+    "Activation preserves synthetic local preferences and save data byte for byte",
+    "Failed replacement preserves the active shell and removes only its new cache"
+  ],
+  "errors": []
+}

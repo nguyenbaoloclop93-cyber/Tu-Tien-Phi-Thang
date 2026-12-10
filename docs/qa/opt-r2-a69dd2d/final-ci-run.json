@@ -1,0 +1,1626 @@
+{
+  "run": {
+    "id": 48474147331,
+    "name": "V045 OPT R2 A-G QA (no deployment)",
+    "node_id": "WFR_kwLOWMlKi88AAAALSUjKAw",
+    "head_branch": "feature/ttpt-opt-001-v045",
+    "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "path": ".github/workflows/player-beta-ci.yml",
+    "display_title": "perf(v045): preserve exact cultivation and apply approved 20% boot ta…",
+    "run_number": 47,
+    "event": "push",
+    "status": "completed",
+    "conclusion": "success",
+    "workflow_id": 446883583,
+    "check_suite_id": 131039858475,
+    "check_suite_node_id": "CS_kwDOWMlKi88AAAAegpWPKw",
+    "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+    "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+    "pull_requests": [],
+    "created_at": "2026-12-10T04:43:51Z",
+    "updated_at": "2026-12-10T04:54:15Z",
+    "actor": {
+      "login": "nguyenbaoloclop93-cyber",
+      "id": 366872586,
+      "node_id": "U_kgDOFd4ICg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/366872586?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nguyenbaoloclop93-cyber",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber",
+      "followers_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/followers",
+      "following_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/subscriptions",
+      "organizations_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/orgs",
+      "repos_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/repos",
+      "events_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "run_attempt": 1,
+    "referenced_workflows": [],
+    "run_started_at": "2026-12-10T04:43:51Z",
+    "triggering_actor": {
+      "login": "nguyenbaoloclop93-cyber",
+      "id": 366872586,
+      "node_id": "U_kgDOFd4ICg",
+      "avatar_url": "https://avatars.githubusercontent.com/u/366872586?v=4",
+      "gravatar_id": "",
+      "url": "https://api.github.com/users/nguyenbaoloclop93-cyber",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber",
+      "followers_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/followers",
+      "following_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/following{/other_user}",
+      "gists_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/gists{/gist_id}",
+      "starred_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/starred{/owner}{/repo}",
+      "subscriptions_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/subscriptions",
+      "organizations_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/orgs",
+      "repos_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/repos",
+      "events_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/events{/privacy}",
+      "received_events_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/received_events",
+      "type": "User",
+      "user_view_type": "public",
+      "site_admin": false
+    },
+    "jobs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/jobs",
+    "logs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/logs",
+    "check_suite_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/check-suites/131039858475",
+    "artifacts_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/artifacts",
+    "cancel_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/cancel",
+    "rerun_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/rerun",
+    "previous_attempt_url": null,
+    "workflow_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/workflows/446883583",
+    "head_commit": {
+      "id": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "tree_id": "902644dbad541cba77765ccb4c096bbc29eecfe4",
+      "message": "perf(v045): preserve exact cultivation and apply approved 20% boot target\n\nReplace per-second division/modulo with exact bounded critical-hit counting; preserve every seeded roll, partial millisecond and Qi carry. Add 12 immutable V044 boundary cases for canonical and compiled runtime.\n\nFix legacy mobile navigation waits to observe the actual route and page heading. Apply the owner's explicit 2026-12-10 instruction to lower cold-boot reduction from 30% to 20%; keep the baseline, workload, readiness and all five other thresholds unchanged. Preserve historical CI verdicts.\n\nLocal verification: 662 canonical tests, 53 compiled catalog cases, 12 compiled boundary cases and module ABI guard PASS. Compiled offline median improves 78.95% against V044 with exact oracle. Fresh exact-source CI still required. No deployment.",
+      "timestamp": "2026-12-10T04:43:38Z",
+      "author": {
+        "name": "nguyenbaoloclop93-cyber",
+        "email": "nguyenbaoloclop93@gmail.com"
+      },
+      "committer": {
+        "name": "nguyenbaoloclop93-cyber",
+        "email": "nguyenbaoloclop93@gmail.com"
+      }
+    },
+    "repository": {
+      "id": 1489586827,
+      "node_id": "R_kgDOWMlKiw",
+      "name": "Tu-Tien-Phi-Thang",
+      "full_name": "nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+      "private": true,
+      "owner": {
+        "login": "nguyenbaoloclop93-cyber",
+        "id": 366872586,
+        "node_id": "U_kgDOFd4ICg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/366872586?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/nguyenbaoloclop93-cyber",
+        "html_url": "https://github.com/nguyenbaoloclop93-cyber",
+        "followers_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/followers",
+        "following_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/following{/other_user}",
+        "gists_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/subscriptions",
+        "organizations_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/orgs",
+        "repos_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/repos",
+        "events_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+      "description": null,
+      "fork": false,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+      "forks_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/forks",
+      "keys_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/teams",
+      "hooks_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/hooks",
+      "issue_events_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/events",
+      "assignees_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/tags",
+      "blobs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/languages",
+      "stargazers_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/stargazers",
+      "contributors_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/contributors",
+      "subscribers_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/subscribers",
+      "subscription_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/subscription",
+      "commits_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/merges",
+      "archive_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/downloads",
+      "issues_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/labels{/name}",
+      "releases_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/deployments"
+    },
+    "head_repository": {
+      "id": 1489586827,
+      "node_id": "R_kgDOWMlKiw",
+      "name": "Tu-Tien-Phi-Thang",
+      "full_name": "nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+      "private": true,
+      "owner": {
+        "login": "nguyenbaoloclop93-cyber",
+        "id": 366872586,
+        "node_id": "U_kgDOFd4ICg",
+        "avatar_url": "https://avatars.githubusercontent.com/u/366872586?v=4",
+        "gravatar_id": "",
+        "url": "https://api.github.com/users/nguyenbaoloclop93-cyber",
+        "html_url": "https://github.com/nguyenbaoloclop93-cyber",
+        "followers_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/followers",
+        "following_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/following{/other_user}",
+        "gists_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/gists{/gist_id}",
+        "starred_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/starred{/owner}{/repo}",
+        "subscriptions_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/subscriptions",
+        "organizations_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/orgs",
+        "repos_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/repos",
+        "events_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/events{/privacy}",
+        "received_events_url": "https://api.github.com/users/nguyenbaoloclop93-cyber/received_events",
+        "type": "User",
+        "user_view_type": "public",
+        "site_admin": false
+      },
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+      "description": null,
+      "fork": false,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+      "forks_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/forks",
+      "keys_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/keys{/key_id}",
+      "collaborators_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/collaborators{/collaborator}",
+      "teams_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/teams",
+      "hooks_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/hooks",
+      "issue_events_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/issues/events{/number}",
+      "events_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/events",
+      "assignees_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/assignees{/user}",
+      "branches_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/branches{/branch}",
+      "tags_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/tags",
+      "blobs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/git/blobs{/sha}",
+      "git_tags_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/git/tags{/sha}",
+      "git_refs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/git/refs{/sha}",
+      "trees_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/git/trees{/sha}",
+      "statuses_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/statuses/{sha}",
+      "languages_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/languages",
+      "stargazers_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/stargazers",
+      "contributors_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/contributors",
+      "subscribers_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/subscribers",
+      "subscription_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/subscription",
+      "commits_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/commits{/sha}",
+      "git_commits_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/git/commits{/sha}",
+      "comments_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/comments{/number}",
+      "issue_comment_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/issues/comments{/number}",
+      "contents_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/contents/{+path}",
+      "compare_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/compare/{base}...{head}",
+      "merges_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/merges",
+      "archive_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/{archive_format}{/ref}",
+      "downloads_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/downloads",
+      "issues_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/issues{/number}",
+      "pulls_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/pulls{/number}",
+      "milestones_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/milestones{/number}",
+      "notifications_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/notifications{?since,all,participating}",
+      "labels_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/labels{/name}",
+      "releases_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/releases{/id}",
+      "deployments_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/deployments"
+    }
+  },
+  "jobs": [
+    {
+      "id": 148905462734,
+      "run_id": 48474147331,
+      "workflow_name": "V045 OPT R2 A-G QA (no deployment)",
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWMlKi88AAAAiq3ULzg",
+      "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/jobs/148905462734",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/job/148905462734",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T04:43:52Z",
+      "started_at": "2026-12-10T04:43:54Z",
+      "completed_at": "2026-12-10T04:45:47Z",
+      "name": "offline-automation",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T04:43:55Z",
+          "completed_at": "2026-12-10T04:43:56Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T04:43:56Z",
+          "completed_at": "2026-12-10T04:43:58Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T04:43:58Z",
+          "completed_at": "2026-12-10T04:43:58Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T04:43:58Z",
+          "completed_at": "2026-12-10T04:43:59Z"
+        },
+        {
+          "name": "All 24 actions, six strategies, 8h and 12h offline caps",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T04:43:59Z",
+          "completed_at": "2026-12-10T04:45:43Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T04:45:43Z",
+          "completed_at": "2026-12-10T04:45:45Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T04:45:45Z",
+          "completed_at": "2026-12-10T04:45:45Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T04:45:45Z",
+          "completed_at": "2026-12-10T04:45:45Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T04:45:45Z",
+          "completed_at": "2026-12-10T04:45:45Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/check-runs/148905462734",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000194,
+      "runner_name": "GitHub Actions 1000000194",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148905463034,
+      "run_id": 48474147331,
+      "workflow_name": "V045 OPT R2 A-G QA (no deployment)",
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWMlKi88AAAAiq3UM-g",
+      "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/jobs/148905463034",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/job/148905463034",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T04:43:52Z",
+      "started_at": "2026-12-10T04:43:55Z",
+      "completed_at": "2026-12-10T04:51:19Z",
+      "name": "Natural daily R2 shard 5",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T04:43:55Z",
+          "completed_at": "2026-12-10T04:43:56Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T04:43:56Z",
+          "completed_at": "2026-12-10T04:43:58Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T04:43:58Z",
+          "completed_at": "2026-12-10T04:43:58Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T04:43:58Z",
+          "completed_at": "2026-12-10T04:44:00Z"
+        },
+        {
+          "name": "Ten genuine daily scenarios to 1095 days",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T04:44:00Z",
+          "completed_at": "2026-12-10T04:51:16Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T04:51:16Z",
+          "completed_at": "2026-12-10T04:51:17Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T04:51:17Z",
+          "completed_at": "2026-12-10T04:51:17Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T04:51:17Z",
+          "completed_at": "2026-12-10T04:51:17Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T04:51:17Z",
+          "completed_at": "2026-12-10T04:51:17Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/check-runs/148905463034",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000195,
+      "runner_name": "GitHub Actions 1000000195",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148905463040,
+      "run_id": 48474147331,
+      "workflow_name": "V045 OPT R2 A-G QA (no deployment)",
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWMlKi88AAAAiq3UNAA",
+      "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/jobs/148905463040",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/job/148905463040",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T04:43:52Z",
+      "started_at": "2026-12-10T04:43:55Z",
+      "completed_at": "2026-12-10T04:51:23Z",
+      "name": "Natural daily R2 shard 4",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T04:43:56Z",
+          "completed_at": "2026-12-10T04:43:57Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T04:43:57Z",
+          "completed_at": "2026-12-10T04:43:59Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T04:43:59Z",
+          "completed_at": "2026-12-10T04:44:00Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T04:44:00Z",
+          "completed_at": "2026-12-10T04:44:01Z"
+        },
+        {
+          "name": "Ten genuine daily scenarios to 1095 days",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T04:44:01Z",
+          "completed_at": "2026-12-10T04:51:18Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T04:51:18Z",
+          "completed_at": "2026-12-10T04:51:20Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T04:51:20Z",
+          "completed_at": "2026-12-10T04:51:20Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T04:51:20Z",
+          "completed_at": "2026-12-10T04:51:20Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T04:51:20Z",
+          "completed_at": "2026-12-10T04:51:20Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/check-runs/148905463040",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000198,
+      "runner_name": "GitHub Actions 1000000198",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148905463041,
+      "run_id": 48474147331,
+      "workflow_name": "V045 OPT R2 A-G QA (no deployment)",
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWMlKi88AAAAiq3UNAQ",
+      "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/jobs/148905463041",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/job/148905463041",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T04:43:52Z",
+      "started_at": "2026-12-10T04:43:55Z",
+      "completed_at": "2026-12-10T04:51:35Z",
+      "name": "Natural daily R2 shard 2",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T04:43:55Z",
+          "completed_at": "2026-12-10T04:43:56Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T04:43:56Z",
+          "completed_at": "2026-12-10T04:43:57Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T04:43:57Z",
+          "completed_at": "2026-12-10T04:43:58Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T04:43:58Z",
+          "completed_at": "2026-12-10T04:43:59Z"
+        },
+        {
+          "name": "Ten genuine daily scenarios to 1095 days",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T04:43:59Z",
+          "completed_at": "2026-12-10T04:51:32Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T04:51:32Z",
+          "completed_at": "2026-12-10T04:51:33Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T04:51:33Z",
+          "completed_at": "2026-12-10T04:51:33Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T04:51:33Z",
+          "completed_at": "2026-12-10T04:51:33Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T04:51:33Z",
+          "completed_at": "2026-12-10T04:51:33Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/check-runs/148905463041",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000196,
+      "runner_name": "GitHub Actions 1000000196",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148905463077,
+      "run_id": 48474147331,
+      "workflow_name": "V045 OPT R2 A-G QA (no deployment)",
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWMlKi88AAAAiq3UNJQ",
+      "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/jobs/148905463077",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/job/148905463077",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T04:43:52Z",
+      "started_at": "2026-12-10T04:43:55Z",
+      "completed_at": "2026-12-10T04:52:46Z",
+      "name": "Natural daily R2 shard 1",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T04:43:56Z",
+          "completed_at": "2026-12-10T04:43:57Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T04:43:57Z",
+          "completed_at": "2026-12-10T04:43:58Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T04:43:58Z",
+          "completed_at": "2026-12-10T04:43:59Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T04:43:59Z",
+          "completed_at": "2026-12-10T04:44:00Z"
+        },
+        {
+          "name": "Ten genuine daily scenarios to 1095 days",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T04:44:00Z",
+          "completed_at": "2026-12-10T04:52:42Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T04:52:42Z",
+          "completed_at": "2026-12-10T04:52:44Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T04:52:44Z",
+          "completed_at": "2026-12-10T04:52:44Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T04:52:44Z",
+          "completed_at": "2026-12-10T04:52:44Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T04:52:44Z",
+          "completed_at": "2026-12-10T04:52:44Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/check-runs/148905463077",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000200,
+      "runner_name": "GitHub Actions 1000000200",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148905463092,
+      "run_id": 48474147331,
+      "workflow_name": "V045 OPT R2 A-G QA (no deployment)",
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWMlKi88AAAAiq3UNNA",
+      "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/jobs/148905463092",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/job/148905463092",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T04:43:52Z",
+      "started_at": "2026-12-10T04:43:55Z",
+      "completed_at": "2026-12-10T04:46:25Z",
+      "name": "regression",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T04:43:56Z",
+          "completed_at": "2026-12-10T04:43:57Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T04:43:57Z",
+          "completed_at": "2026-12-10T04:43:59Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T04:43:59Z",
+          "completed_at": "2026-12-10T04:44:00Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T04:44:00Z",
+          "completed_at": "2026-12-10T04:44:01Z"
+        },
+        {
+          "name": "Run npm test",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T04:44:01Z",
+          "completed_at": "2026-12-10T04:44:29Z"
+        },
+        {
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T04:44:29Z",
+          "completed_at": "2026-12-10T04:44:31Z"
+        },
+        {
+          "name": "Require canonical generation to match the source commit",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T04:44:31Z",
+          "completed_at": "2026-12-10T04:44:31Z"
+        },
+        {
+          "name": "Compiled client immutable catalog parity (53 cases)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T04:44:31Z",
+          "completed_at": "2026-12-10T04:44:38Z"
+        },
+        {
+          "name": "Compiled cultivation exact time boundaries (12 cases)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-10T04:44:38Z",
+          "completed_at": "2026-12-10T04:44:38Z"
+        },
+        {
+          "name": "Compiled client module ABI and singleton bindings",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T04:44:38Z",
+          "completed_at": "2026-12-10T04:44:39Z"
+        },
+        {
+          "name": "Package verified canonical source",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T04:44:39Z",
+          "completed_at": "2026-12-10T04:44:40Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T04:44:40Z",
+          "completed_at": "2026-12-10T04:44:41Z"
+        },
+        {
+          "name": "Package compiled runtime separately",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T04:44:41Z",
+          "completed_at": "2026-12-10T04:44:41Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T04:44:41Z",
+          "completed_at": "2026-12-10T04:44:43Z"
+        },
+        {
+          "name": "Guided natural economy (20 scenarios x 365 days)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-10T04:44:43Z",
+          "completed_at": "2026-12-10T04:45:01Z"
+        },
+        {
+          "name": "Full 600-level guided natural path (two builds, 1095 days)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 16,
+          "started_at": "2026-12-10T04:45:01Z",
+          "completed_at": "2026-12-10T04:45:05Z"
+        },
+        {
+          "name": "Expansion natural economy (6 scenarios x 365 days)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 17,
+          "started_at": "2026-12-10T04:45:05Z",
+          "completed_at": "2026-12-10T04:46:20Z"
+        },
+        {
+          "name": "Expansion synthetic balance (2400 pairs and 30 boss fights)",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 18,
+          "started_at": "2026-12-10T04:46:20Z",
+          "completed_at": "2026-12-10T04:46:22Z"
+        },
+        {
+          "name": "Exclude developer tools",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 19,
+          "started_at": "2026-12-10T04:46:22Z",
+          "completed_at": "2026-12-10T04:46:22Z"
+        },
+        {
+          "name": "Upload natural economy evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-10T04:46:22Z",
+          "completed_at": "2026-12-10T04:46:23Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 39,
+          "started_at": "2026-12-10T04:46:23Z",
+          "completed_at": "2026-12-10T04:46:23Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 40,
+          "started_at": "2026-12-10T04:46:23Z",
+          "completed_at": "2026-12-10T04:46:23Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 41,
+          "started_at": "2026-12-10T04:46:23Z",
+          "completed_at": "2026-12-10T04:46:23Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/check-runs/148905463092",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000202,
+      "runner_name": "GitHub Actions 1000000202",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148905463102,
+      "run_id": 48474147331,
+      "workflow_name": "V045 OPT R2 A-G QA (no deployment)",
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWMlKi88AAAAiq3UNPg",
+      "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/jobs/148905463102",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/job/148905463102",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T04:43:52Z",
+      "started_at": "2026-12-10T04:43:55Z",
+      "completed_at": "2026-12-10T04:53:57Z",
+      "name": "Natural daily R2 shard 3",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T04:43:56Z",
+          "completed_at": "2026-12-10T04:43:57Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T04:43:57Z",
+          "completed_at": "2026-12-10T04:43:58Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T04:43:58Z",
+          "completed_at": "2026-12-10T04:43:59Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T04:43:59Z",
+          "completed_at": "2026-12-10T04:44:00Z"
+        },
+        {
+          "name": "Ten genuine daily scenarios to 1095 days",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T04:44:00Z",
+          "completed_at": "2026-12-10T04:53:53Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T04:53:53Z",
+          "completed_at": "2026-12-10T04:53:55Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T04:53:55Z",
+          "completed_at": "2026-12-10T04:53:55Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T04:53:55Z",
+          "completed_at": "2026-12-10T04:53:55Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T04:53:55Z",
+          "completed_at": "2026-12-10T04:53:55Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/check-runs/148905463102",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000197,
+      "runner_name": "GitHub Actions 1000000197",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148905463143,
+      "run_id": 48474147331,
+      "workflow_name": "V045 OPT R2 A-G QA (no deployment)",
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWMlKi88AAAAiq3UNZw",
+      "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/jobs/148905463143",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/job/148905463143",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T04:43:52Z",
+      "started_at": "2026-12-10T04:43:54Z",
+      "completed_at": "2026-12-10T04:48:12Z",
+      "name": "browser-qa",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T04:43:55Z",
+          "completed_at": "2026-12-10T04:43:56Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T04:43:56Z",
+          "completed_at": "2026-12-10T04:43:57Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T04:43:57Z",
+          "completed_at": "2026-12-10T04:43:58Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T04:43:58Z",
+          "completed_at": "2026-12-10T04:43:59Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T04:43:59Z",
+          "completed_at": "2026-12-10T04:44:02Z"
+        },
+        {
+          "name": "Build verified client for browser QA",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T04:44:02Z",
+          "completed_at": "2026-12-10T04:44:04Z"
+        },
+        {
+          "name": "Resolve Chromium executable",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T04:44:04Z",
+          "completed_at": "2026-12-10T04:44:04Z"
+        },
+        {
+          "name": "Real Chromium E2E",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 8,
+          "started_at": "2026-12-10T04:44:04Z",
+          "completed_at": "2026-12-10T04:47:06Z"
+        },
+        {
+          "name": "Measure R2 performance independently",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 9,
+          "started_at": "2026-12-10T04:47:06Z",
+          "completed_at": "2026-12-10T04:48:09Z"
+        },
+        {
+          "name": "Enforce R2 performance thresholds",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 10,
+          "started_at": "2026-12-10T04:48:09Z",
+          "completed_at": "2026-12-10T04:48:09Z"
+        },
+        {
+          "name": "Upload browser evidence",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T04:48:09Z",
+          "completed_at": "2026-12-10T04:48:10Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 20,
+          "started_at": "2026-12-10T04:48:10Z",
+          "completed_at": "2026-12-10T04:48:10Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 21,
+          "started_at": "2026-12-10T04:48:10Z",
+          "completed_at": "2026-12-10T04:48:11Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 22,
+          "started_at": "2026-12-10T04:48:11Z",
+          "completed_at": "2026-12-10T04:48:11Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 23,
+          "started_at": "2026-12-10T04:48:11Z",
+          "completed_at": "2026-12-10T04:48:11Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/check-runs/148905463143",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000199,
+      "runner_name": "GitHub Actions 1000000199",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148905463153,
+      "run_id": 48474147331,
+      "workflow_name": "V045 OPT R2 A-G QA (no deployment)",
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWMlKi88AAAAiq3UNcQ",
+      "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/jobs/148905463153",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/job/148905463153",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T04:43:52Z",
+      "started_at": "2026-12-10T04:43:55Z",
+      "completed_at": "2026-12-10T04:51:57Z",
+      "name": "Natural daily R2 shard 0",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T04:43:56Z",
+          "completed_at": "2026-12-10T04:43:57Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T04:43:57Z",
+          "completed_at": "2026-12-10T04:43:58Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T04:43:58Z",
+          "completed_at": "2026-12-10T04:43:59Z"
+        },
+        {
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T04:43:59Z",
+          "completed_at": "2026-12-10T04:44:00Z"
+        },
+        {
+          "name": "Ten genuine daily scenarios to 1095 days",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T04:44:00Z",
+          "completed_at": "2026-12-10T04:51:53Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T04:51:53Z",
+          "completed_at": "2026-12-10T04:51:54Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-10T04:51:54Z",
+          "completed_at": "2026-12-10T04:51:55Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-10T04:51:55Z",
+          "completed_at": "2026-12-10T04:51:55Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T04:51:55Z",
+          "completed_at": "2026-12-10T04:51:55Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/check-runs/148905463153",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000201,
+      "runner_name": "GitHub Actions 1000000201",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    },
+    {
+      "id": 148909668353,
+      "run_id": 48474147331,
+      "workflow_name": "V045 OPT R2 A-G QA (no deployment)",
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+      "run_attempt": 1,
+      "node_id": "CR_kwDOWMlKi88AAAAiq7U4AQ",
+      "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/jobs/148909668353",
+      "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/job/148909668353",
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2026-12-10T04:53:58Z",
+      "started_at": "2026-12-10T04:54:00Z",
+      "completed_at": "2026-12-10T04:54:14Z",
+      "name": "Verify exact-SHA economy artifact coverage",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-10T04:54:01Z",
+          "completed_at": "2026-12-10T04:54:05Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-10T04:54:05Z",
+          "completed_at": "2026-12-10T04:54:06Z"
+        },
+        {
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-10T04:54:06Z",
+          "completed_at": "2026-12-10T04:54:07Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-10T04:54:07Z",
+          "completed_at": "2026-12-10T04:54:08Z"
+        },
+        {
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-10T04:54:08Z",
+          "completed_at": "2026-12-10T04:54:09Z"
+        },
+        {
+          "name": "Require all 60 natural cases and the full 24-case offline matrix",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-10T04:54:09Z",
+          "completed_at": "2026-12-10T04:54:09Z"
+        },
+        {
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-10T04:54:09Z",
+          "completed_at": "2026-12-10T04:54:11Z"
+        },
+        {
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-10T04:54:11Z",
+          "completed_at": "2026-12-10T04:54:11Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-10T04:54:11Z",
+          "completed_at": "2026-12-10T04:54:11Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-10T04:54:11Z",
+          "completed_at": "2026-12-10T04:54:11Z"
+        }
+      ],
+      "check_run_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/check-runs/148909668353",
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "runner_id": 1000000203,
+      "runner_name": "GitHub Actions 1000000203",
+      "runner_group_id": 0,
+      "runner_group_name": "GitHub Actions"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16368011048,
+      "name": "TTPT-V045-offline-automation",
+      "size_in_bytes": 9054,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16368011048",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16368011048/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:45:44Z",
+      "expires_at": "2027-01-09T04:45:43Z",
+      "updated_at": "2026-12-10T04:45:44Z",
+      "digest": "sha256:745685018a10ee5d14376fbf7fdcc719dd6a9f7533bcf1d7a44b58a368e2e178",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    },
+    {
+      "id": 16367977724,
+      "name": "TTPT-V045-natural-4",
+      "size_in_bytes": 52204,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367977724",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367977724/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:51:19Z",
+      "expires_at": "2027-01-09T04:51:18Z",
+      "updated_at": "2026-12-10T04:51:19Z",
+      "digest": "sha256:2eb95298731c9878d19d914a4fbed95479483559e24bba399178f4dd34707cd8",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    },
+    {
+      "id": 16367925642,
+      "name": "TTPT-V045-chromium",
+      "size_in_bytes": 8166409,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367925642",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367925642/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:48:10Z",
+      "expires_at": "2026-12-30T04:48:09Z",
+      "updated_at": "2026-12-10T04:48:10Z",
+      "digest": "sha256:e0fe2993d62dedd2b459302ba98426cb53ededbfb9dcecb65c10c458dbeb4ea9",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    },
+    {
+      "id": 16367852888,
+      "name": "TTPT-V045-natural-5",
+      "size_in_bytes": 52264,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367852888",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367852888/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:51:17Z",
+      "expires_at": "2027-01-09T04:51:16Z",
+      "updated_at": "2026-12-10T04:51:17Z",
+      "digest": "sha256:f472d1cae633fefc1cc5a401639dc3e67d42a3d8e4b9087c3586a9f2f9f66ec0",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    },
+    {
+      "id": 16367821236,
+      "name": "TTPT-V045-source",
+      "size_in_bytes": 2300437,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367821236",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367821236/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:44:41Z",
+      "expires_at": "2027-01-09T04:44:40Z",
+      "updated_at": "2026-12-10T04:44:41Z",
+      "digest": "sha256:2fa451e72f29dd8760c1775d8815424123f3c0ebf78db1377afa831f0e203ebe",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    },
+    {
+      "id": 16367499398,
+      "name": "TTPT-V045-natural-3",
+      "size_in_bytes": 53648,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367499398",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367499398/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:53:54Z",
+      "expires_at": "2027-01-09T04:53:54Z",
+      "updated_at": "2026-12-10T04:53:54Z",
+      "digest": "sha256:5bca7d50b6397af40b3cac3fcbb8c66d3bfbcc49a2d7e4c5c7ce25d6ce3f3a93",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    },
+    {
+      "id": 16367233912,
+      "name": "TTPT-V045-economy-verification",
+      "size_in_bytes": 4381,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367233912",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367233912/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:54:10Z",
+      "expires_at": "2027-01-09T04:54:09Z",
+      "updated_at": "2026-12-10T04:54:10Z",
+      "digest": "sha256:9caada4d90c8b4f38052d5221913f96451ca40202cb010ffcdace2c5e1f28bb2",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    },
+    {
+      "id": 16367203841,
+      "name": "TTPT-V045-natural-2",
+      "size_in_bytes": 53354,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367203841",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16367203841/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:51:33Z",
+      "expires_at": "2027-01-09T04:51:32Z",
+      "updated_at": "2026-12-10T04:51:33Z",
+      "digest": "sha256:6a55887e8dcb2957890e658580262c4ea90f3c10c39e0912c312b089d804e885",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    },
+    {
+      "id": 16366829845,
+      "name": "TTPT-V045-natural-1",
+      "size_in_bytes": 52228,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16366829845",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16366829845/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:52:43Z",
+      "expires_at": "2027-01-09T04:52:42Z",
+      "updated_at": "2026-12-10T04:52:43Z",
+      "digest": "sha256:33c7348ed7d277855f9d50820974104b625e286cd13942d9ca2c4e4009fb7614",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    },
+    {
+      "id": 16366503997,
+      "name": "TTPT-V045-natural-0",
+      "size_in_bytes": 52071,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16366503997",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16366503997/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:51:54Z",
+      "expires_at": "2027-01-09T04:51:53Z",
+      "updated_at": "2026-12-10T04:51:54Z",
+      "digest": "sha256:7cc5dc8b973ca1871005d8b6499c150f48822edb8a1ebc123817cd1e24a9471a",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    },
+    {
+      "id": 16366199375,
+      "name": "TTPT-V045-regression-evidence",
+      "size_in_bytes": 78523,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16366199375",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16366199375/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:46:23Z",
+      "expires_at": "2026-12-30T04:46:22Z",
+      "updated_at": "2026-12-10T04:46:23Z",
+      "digest": "sha256:b0b49790347c69bddfd62baf2d1a2ef5d8f958c721e2b16e527ff86bc50fbef1",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    },
+    {
+      "id": 16365969605,
+      "name": "TTPT-V045-compiled-runtime",
+      "size_in_bytes": 2816675,
+      "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16365969605",
+      "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16365969605/zip",
+      "expired": false,
+      "created_at": "2026-12-10T04:44:43Z",
+      "expires_at": "2027-01-09T04:44:42Z",
+      "updated_at": "2026-12-10T04:44:43Z",
+      "digest": "sha256:a38bfc359482b8056d2f90897a6458452b655510279bd29121ea027a9d59605d",
+      "workflow_run": {
+        "id": 48474147331,
+        "repository_id": 1489586827,
+        "head_repository_id": 1489586827,
+        "head_branch": "feature/ttpt-opt-001-v045",
+        "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      }
+    }
+  ]
+}

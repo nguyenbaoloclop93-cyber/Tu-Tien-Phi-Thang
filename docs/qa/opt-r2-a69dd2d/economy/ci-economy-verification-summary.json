@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "kind": "CI_RECORDED_ECONOMY_VERIFICATION_INSPECTION",
+  "runId": 48474147331,
+  "runUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331",
+  "sourceCommit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "runtimeSha256": "05e364e614a1f07b570506496cc6f2c505a8e4faef30a7962ad1708101fbf778",
+  "aggregateJobId": 148909668353,
+  "recordedAt": "2026-12-10T04:55:54.871Z",
+  "methodology": "CI-recorded verification: read the completed exact-source GitHub job and its downloaded report. Locally verify artifact outer size/digest and inspect reported metadata/counts. No 60 case files downloaded and no simulation or verify-opt-ci rerun.",
+  "checks": {
+    "ciStatusPass": true,
+    "exactSource": true,
+    "commonRuntime": true,
+    "sixSuccessfulShards": true,
+    "naturalCaseCount60": true,
+    "naturalIndices0Through59": true,
+    "offline24Cases": true,
+    "offline2880Validations": true,
+    "offlineTwoCrashResumes": true,
+    "ciRead67Files": true,
+    "noErrors": true,
+    "allSixLogSummaries1095Days": true,
+    "downloadedOfflineTotalsMatch": true
+  },
+  "ciRecorded": {
+    "status": "PASS",
+    "naturalCases": 60,
+    "naturalDaysPerCaseFromShardLogs": 1095,
+    "naturalShards": 6,
+    "offline": {
+      "status": "PASS",
+      "file": "TTPT-V045-offline-automation/opt-offline-soak.json",
+      "cases": 24,
+      "validations": 2880,
+      "crashResumes": 2,
+      "capHours": [
+        8,
+        12
+      ]
+    },
+    "filesRead": 67,
+    "errors": []
+  },
+  "downloadedOfflineTotals": {
+    "cases": 24,
+    "validations": 2880,
+    "crashResumeCases": [
+      22,
+      23
+    ],
+    "errors": []
+  },
+  "rawAggregatePath": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/economy/aggregate/opt-ci-economy-verification.json",
+  "rawOfflinePath": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/economy/offline/opt-offline-soak.json",
+  "receipts": [
+    "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/economy/aggregate-artifact-receipt.json",
+    "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/economy/offline-artifact-receipt.json"
+  ]
+}

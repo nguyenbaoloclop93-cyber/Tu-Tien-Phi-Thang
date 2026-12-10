@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "kind": "GITHUB_ARTIFACT_DOWNLOAD_VERIFICATION",
+  "artifact": {
+    "id": 16368011048,
+    "name": "TTPT-V045-offline-automation",
+    "size_in_bytes": 9054,
+    "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16368011048",
+    "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16368011048/zip",
+    "expired": false,
+    "created_at": "2026-12-10T04:45:44Z",
+    "expires_at": "2027-01-09T04:45:43Z",
+    "updated_at": "2026-12-10T04:45:44Z",
+    "digest": "sha256:745685018a10ee5d14376fbf7fdcc719dd6a9f7533bcf1d7a44b58a368e2e178",
+    "workflow_run": {
+      "id": 48474147331,
+      "repository_id": 1489586827,
+      "head_repository_id": 1489586827,
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+    }
+  },
+  "archivePath": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/economy/TTPT-V045-offline-automation.zip",
+  "actualSize": 9054,
+  "actualSha256": "745685018a10ee5d14376fbf7fdcc719dd6a9f7533bcf1d7a44b58a368e2e178",
+  "entries": [
+    {
+      "member": "opt-offline-soak.json",
+      "path": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/economy/offline/opt-offline-soak.json",
+      "size": 83725,
+      "sha256": "a0aa7994105efe21d91dd0d368d83fdc9529796ed30d6af88f547de20c719731"
+    }
+  ],
+  "note": "Artifact download verified against GitHub metadata. This is not a rerun of the simulation."
+}

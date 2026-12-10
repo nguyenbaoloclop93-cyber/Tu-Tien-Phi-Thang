@@ -1,0 +1,117 @@
+{
+  "passed": true,
+  "repository": "nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+  "runId": 48474147331,
+  "sourceCommit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "expectedTree": "902644dbad541cba77765ccb4c096bbc29eecfe4",
+  "method": "Read-only independent archive, Git index, byte-hash and recorded-CI-evidence verification; no build, runtime execution, tests or timing rerun.",
+  "artifacts": {
+    "TTPT-V045-source": {
+      "id": 16367821236,
+      "bytes": 2300437,
+      "sha256": "2fa451e72f29dd8760c1775d8815424123f3c0ebf78db1377afa831f0e203ebe",
+      "metadataDigestVerified": true,
+      "archive": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/TTPT-V045-source.zip",
+      "extracted": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/TTPT-V045-source-outer"
+    },
+    "TTPT-V045-compiled-runtime": {
+      "id": 16365969605,
+      "bytes": 2816675,
+      "sha256": "a38bfc359482b8056d2f90897a6458452b655510279bd29121ea027a9d59605d",
+      "metadataDigestVerified": true,
+      "archive": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/TTPT-V045-compiled-runtime.zip",
+      "extracted": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/TTPT-V045-compiled-runtime-outer"
+    }
+  },
+  "checks": {
+    "source": {
+      "passed": true,
+      "zipComment": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "trackedFiles": 460,
+      "allGitBlobHashesMatchLocalIndex": true,
+      "executableModesMatchIndex": true,
+      "extraFiles": [],
+      "missingFiles": [],
+      "computedIndexTree": "902644dbad541cba77765ccb4c096bbc29eecfe4",
+      "innerZip": {
+        "bytes": 2351615,
+        "sha256": "fb0db08bc74395c60fb8b1f2a36fdb0c3d030533024b16ff37f350474d60ca44"
+      },
+      "sourceShaReceiptVerified": true,
+      "sha256ReceiptVerified": true,
+      "extracted": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/source-extracted"
+    },
+    "runtime": {
+      "passed": true,
+      "sourceCommit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "tar": {
+        "bytes": 4874240,
+        "sha256": "82c1633177dc2347f9ecbb2ce509a3dd41e89c8e9af32455358d24f3932d0469"
+      },
+      "manifest": {
+        "bytes": 150275,
+        "sha256": "8971b96162ce515134132ac24fe1a4191bfa73b18d499089efdec14de14e37bc"
+      },
+      "outputFiles": 150,
+      "clientFiles": 147,
+      "canonicalInputFiles": 223,
+      "clientSha256": "c0b653cd9caaadf9110528c03264a476f3f8f36fe30f806e5fac3e92f651ff73",
+      "canonicalSha256": "241433c7b4ea5506a504fd4c4174d9a7fd488b588920a21763f95ee82f58db55",
+      "outputSha256": "806fe6542263a946f73df6f09c431f53802afe0cc2636f2a7035a5afad25e2cb",
+      "everyOutputByteHashVerified": true,
+      "exactOutputSetVerified": true,
+      "extraFiles": [],
+      "missingFiles": [],
+      "sourceInputsMatchSourceArchiveAndLocal": true,
+      "allOutputBytesMatchLocal": true,
+      "innerAndOuterManifestIdentical": true,
+      "sha256ReceiptVerified": true,
+      "localManifestOnlyDifference": {
+        "field": "sourceCommit",
+        "local": null,
+        "ci": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+      },
+      "compiler": {
+        "name": "esbuild",
+        "version": "0.28.2",
+        "mode": "private-game-core",
+        "options": {
+          "format": "esm",
+          "target": "esnext",
+          "charset": "utf8",
+          "minifyWhitespace": true,
+          "minifySyntax": false,
+          "minifyIdentifiers": false,
+          "aggregateKeepNames": true,
+          "aggregateMinifyIdentifiers": true,
+          "parser": "acorn@8.15.0"
+        }
+      },
+      "extracted": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/runtime-extracted/runtime"
+    },
+    "recordedCiEvidence": {
+      "passed": true,
+      "abi": {
+        "passed": true,
+        "node": "v24.22.3",
+        "modules": 119,
+        "functions": 699,
+        "selectedModules": 66,
+        "catalogFamilies": 14,
+        "catalogTables": 39,
+        "sourceModuleSHA256": "5652735339abae23ea2a29ab14722fd565a03337172d1fbec0dff7e2087ae2f6",
+        "emittedModuleSHA256": "b84dd8006ea36c73f96daa88fd414460202f50ea70831ba92e22e82905a8b6a5",
+        "moduleByteHashesBoundToSourceAndTar": true,
+        "file": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/TTPT-V045-compiled-runtime-outer/compiled-runtime-abi.json"
+      },
+      "compiledBoundary": {
+        "tests": 12,
+        "passed": 12,
+        "failed": 0,
+        "skipped": 0,
+        "file": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/TTPT-V045-compiled-runtime-outer/compiled-cultivation-boundary.tap"
+      }
+    }
+  },
+  "errors": []
+}

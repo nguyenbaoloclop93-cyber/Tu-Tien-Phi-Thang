@@ -1,5 +1,11 @@
 # V0.4.5 — cold start and retained heap remediation
 
+## Latest verified result
+
+Final source `a69dd2daa50a2fb6d41175583e40cd285f788cd6` passed all ten jobs in [CI run 48474147331](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331). Cold boot improved **36.2425%** (1538.8 → 981.1 ms), and whole retained JavaScript heap improved **23.2795%** (4,150,128 → 3,184,000 bytes). Both exceed the active **20%** targets. All six independent performance metrics passed; browser QA passed 310 checks with no errors. Full raw evidence, source/runtime verification and the final checkpoint are recorded in `docs/qa/opt-r2-a69dd2d/README.md` and `CHECKPOINT.json`.
+
+The final client SHA-256 is `c0b653cd9caaadf9110528c03264a476f3f8f36fe30f806e5fac3e92f651ff73`. The sections below retain the earlier local and failed-CI history. Their original criteria and verdicts have not been rewritten.
+
 Scope: TTPT-OPT-001-R2, resumed by the owner's explicit request to address the two remaining V0.4.5 startup and memory targets. Work stays on `feature/ttpt-opt-001-v045`. Runtime release approval remains conditional on all required gates.
 
 ## Problem and acceptance

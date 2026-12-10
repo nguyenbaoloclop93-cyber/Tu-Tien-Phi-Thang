@@ -1,0 +1,125 @@
+{
+  "kind": "CI_RECORDED_JOB_LOG_SUMMARY",
+  "runId": 48474147331,
+  "sourceCommit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "recordedAt": "2026-12-10T04:55:54.871Z",
+  "methodology": "CI-recorded verification from completed GitHub job logs and downloaded offline/aggregate artifacts. Outer artifact digests and sizes verified locally. No simulations, 60-case artifact download, or verification harness rerun.",
+  "regression": {
+    "jobId": 148905463092,
+    "status": "success",
+    "testCountLines": [
+      "ℹ tests 662",
+      "ℹ pass 662",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ tests 53",
+      "ℹ pass 53",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ tests 12",
+      "ℹ pass 12",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0"
+    ],
+    "runtimeVerification": [
+      {
+        "status": "PASS",
+        "sourceCommit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+        "canonicalSha256": "241433c7b4ea5506a504fd4c4174d9a7fd488b588920a21763f95ee82f58db55",
+        "compiledClientSha256": "c0b653cd9caaadf9110528c03264a476f3f8f36fe30f806e5fac3e92f651ff73",
+        "compiler": {
+          "name": "esbuild",
+          "version": "0.28.2",
+          "mode": "private-game-core",
+          "options": {
+            "format": "esm",
+            "target": "esnext",
+            "charset": "utf8",
+            "minifyWhitespace": true,
+            "minifySyntax": false,
+            "minifyIdentifiers": false,
+            "aggregateKeepNames": true,
+            "aggregateMinifyIdentifiers": true,
+            "parser": "acorn@8.15.0"
+          }
+        },
+        "publicAssets": 147
+      }
+    ]
+  },
+  "offline": {
+    "jobId": 148905462734,
+    "status": "success",
+    "summary": {
+      "status": "PASS",
+      "scope": "SYNTHETIC_ONLY",
+      "method": "Accelerated production offline scheduler with manager+offline enabled and all24 actions selected. Six strategies × fresh/mid fixtures × normal8h/easy12h. One48h absence; five-minute durable slices compared to one capped pass. Two mid/custom crash-resume cases.",
+      "completeMatrix": true,
+      "requestedCases": 24,
+      "completedCases": 24,
+      "sourceCommit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "runtimeSha256": "05e364e614a1f07b570506496cc6f2c505a8e4faef30a7962ad1708101fbf778",
+      "runtimeUnchanged": true,
+      "runtime": {
+        "node": "v24.23.0",
+        "platform": "linux",
+        "arch": "x64",
+        "gcExposed": false
+      },
+      "capHours": [
+        8,
+        12
+      ],
+      "strategies": [
+        "cultivation",
+        "combat",
+        "hoard",
+        "companion",
+        "balanced",
+        "custom"
+      ],
+      "fixtures": [
+        "fresh",
+        "mid"
+      ],
+      "automationEnabled": true,
+      "automationOffline": true,
+      "durationMs": 103985.24,
+      "validationChecks": 2880,
+      "caveats": [
+        "Mid fixtures have disclosed initial progression/resources; fresh fixtures have no resource grants.",
+        "Engine equality uses an in-memory transactional adapter, not IDB performance. Actual strict IDB commits are covered by opt-storage-browser.",
+        "Memory is sampled at commit boundaries and process endpoints; it is not an exact peak, isolated retained-heap measurement, mobile browser result or wall-clock soak.",
+        "Only display logs are excluded from state equality because settlement produces one aggregate message. Gameplay, budgets, journal, daily totals, RNG and receipt state must match.",
+        "Offline efficiency remains the production80% rule; no equality against online rewards is claimed."
+      ]
+    }
+  },
+  "runStatus": "completed",
+  "runConclusion": "success",
+  "natural": {
+    "shards": 6,
+    "caseCount": 60,
+    "daysPerCase": 1095,
+    "failed": 0,
+    "sourceCommit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "runtimeSha256": "05e364e614a1f07b570506496cc6f2c505a8e4faef30a7962ad1708101fbf778",
+    "logSummariesPath": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/economy/natural-shard-log-summaries.json"
+  },
+  "aggregate": {
+    "jobId": 148909668353,
+    "status": "success",
+    "artifactId": 16367233912,
+    "rawReportPath": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/economy/aggregate/opt-ci-economy-verification.json",
+    "summaryPath": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/economy/ci-economy-verification-summary.json",
+    "reportedFilesRead": 67,
+    "reportedStatus": "PASS",
+    "reportedErrors": []
+  }
+}

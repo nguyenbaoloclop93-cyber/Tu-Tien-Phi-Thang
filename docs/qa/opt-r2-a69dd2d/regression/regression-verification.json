@@ -1,0 +1,536 @@
+{
+  "passed": true,
+  "runId": 48474147331,
+  "job": {
+    "id": 148905463092,
+    "conclusion": "success",
+    "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/job/148905463092",
+    "steps": {
+      "guidedNatural": {
+        "name": "Guided natural economy (20 scenarios x 365 days)",
+        "conclusion": "success",
+        "script": "qa/g8-natural-economy.mjs",
+        "scriptSha256": "2afd7585f87a685ddcd5e4ef8a0d61b7140b1a4a2c4df73b4df9f0620243bc5c",
+        "executionTarget": "canonical dist/"
+      },
+      "guidedLong": {
+        "name": "Full 600-level guided natural path (two builds, 1095 days)",
+        "conclusion": "success",
+        "script": "qa/g8-natural-long.mjs",
+        "scriptSha256": "663cf6c63d9c66c99fd49edf3662daaf00ec59992303a8b835d89a2d2eaa28aa",
+        "executionTarget": "canonical dist/"
+      },
+      "expansionNatural": {
+        "name": "Expansion natural economy (6 scenarios x 365 days)",
+        "conclusion": "success",
+        "script": "qa/exp002-natural-economy.mjs",
+        "scriptSha256": "a10290967cccfb01e54d7c30beaac712a096015e4d16943e321c1f3a7d3a2687",
+        "executionTarget": "canonical dist/"
+      },
+      "injectedBalance": {
+        "name": "Expansion synthetic balance (2400 pairs and 30 boss fights)",
+        "conclusion": "success",
+        "script": "qa/exp002-balance.mjs",
+        "scriptSha256": "0eab8c474c85bf2543eaee65ae7ccf85669f3b28bd6e19c6f055d0f645bfd1a3",
+        "executionTarget": "canonical dist/"
+      }
+    }
+  },
+  "source": {
+    "commit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "artifactWorkflowHeadVerified": true,
+    "verifiedSourceTree": "902644dbad541cba77765ccb4c096bbc29eecfe4",
+    "canonicalInputsSha256": "241433c7b4ea5506a504fd4c4174d9a7fd488b588920a21763f95ee82f58db55",
+    "executionTarget": "canonical maintained dist; these are not compiled-runtime simulations",
+    "binding": "Commit identity comes from GitHub artifact workflow_run.head_sha, the successful same-run job and independently verified SOURCE.zip. Individual regression JSON files do not embed a source commit.",
+    "sourceRuntimeVerification": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/source-runtime-verification.json"
+  },
+  "artifact": {
+    "id": 16366199375,
+    "name": "TTPT-V045-regression-evidence",
+    "bytes": 78523,
+    "sha256": "b0b49790347c69bddfd62baf2d1a2ef5d8f958c721e2b16e527ff86bc50fbef1",
+    "outerDigestMatchesMetadata": true,
+    "zipCrcVerifiedDuringExtraction": true,
+    "archive": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/regression/regression-evidence.zip",
+    "extracted": "/workspace/scratch/7ecfcb52a525/evidence/ci-a69dd2d/regression/extracted"
+  },
+  "files": {
+    "exp002-balance.json": {
+      "bytes": 853028,
+      "sha256": "d7946bbb6ac8ed7a39ab0905daaa1db812c39351bd844b1f392de20f570d86d9"
+    },
+    "exp002-natural-economy.json": {
+      "bytes": 259579,
+      "sha256": "9ffc44d0388ec55b7def0c1d6aa61f6ce1bdc0a36314531c55300b3a055736df"
+    },
+    "natural-economy.json": {
+      "bytes": 19066,
+      "sha256": "dfd418ee2b8dbe9f44f6cea5e51fde058bee97335a677f8b73557754aa6b53b5"
+    },
+    "natural-long-summary.json": {
+      "bytes": 1354,
+      "sha256": "1583e3b01fc27021a36f113eff8047335827b5018135672b5c914dabcd059a1e"
+    },
+    "natural-long.json": {
+      "bytes": 2469,
+      "sha256": "16ff39e28d6cf4c28798f993774e4fdd7470fdccbdaeeb56b2a385c04596e300"
+    },
+    "natural-summary.json": {
+      "bytes": 1479,
+      "sha256": "ab916c39e53f875227ad94ebad1c323ebb7cdfbe8262db7150b50a35af6dbaf4"
+    }
+  },
+  "guidedNatural": {
+    "passed": true,
+    "runs": 20,
+    "daysEach": 365,
+    "failedScenarios": 0,
+    "scenarioErrors": 0,
+    "progressDays": [
+      7,
+      30,
+      90,
+      180,
+      365
+    ],
+    "byDifficulty": {
+      "easy": {
+        "runs": 4,
+        "stages365": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "purchases": 49,
+        "farmStarts": 403,
+        "calmSessions": 117,
+        "ascensionTrials": 40,
+        "gearSold": 400,
+        "pillDelayedDays": 109
+      },
+      "normal": {
+        "runs": 4,
+        "stages365": [
+          37,
+          38,
+          40,
+          40
+        ],
+        "purchases": 60,
+        "farmStarts": 482,
+        "calmSessions": 100,
+        "ascensionTrials": 36,
+        "gearSold": 600,
+        "pillDelayedDays": 133
+      },
+      "hard": {
+        "runs": 4,
+        "stages365": [
+          35,
+          36,
+          36,
+          36
+        ],
+        "purchases": 60,
+        "farmStarts": 376,
+        "calmSessions": 90,
+        "ascensionTrials": 33,
+        "gearSold": 480,
+        "pillDelayedDays": 92
+      },
+      "inverse": {
+        "runs": 4,
+        "stages365": [
+          32,
+          32,
+          35,
+          35
+        ],
+        "purchases": 57,
+        "farmStarts": 317,
+        "calmSessions": 82,
+        "ascensionTrials": 30,
+        "gearSold": 280,
+        "pillDelayedDays": 68
+      },
+      "destiny": {
+        "runs": 4,
+        "stages365": [
+          40,
+          40,
+          40,
+          40
+        ],
+        "purchases": 68,
+        "farmStarts": 392,
+        "calmSessions": 116,
+        "ascensionTrials": 39,
+        "gearSold": 600,
+        "pillDelayedDays": 118
+      }
+    },
+    "cases": [
+      {
+        "difficulty": "easy",
+        "build": "basic",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 12,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "easy",
+        "build": "basic",
+        "seed": 2,
+        "days": 365,
+        "offlineCapHours": 12,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "easy",
+        "build": "cultivator",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 12,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "easy",
+        "build": "cultivator",
+        "seed": 2,
+        "days": 365,
+        "offlineCapHours": 12,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "normal",
+        "build": "basic",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 8,
+        "finalStage": 37,
+        "finalLevel": 10,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "normal",
+        "build": "basic",
+        "seed": 2,
+        "days": 365,
+        "offlineCapHours": 8,
+        "finalStage": 38,
+        "finalLevel": 11,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "normal",
+        "build": "cultivator",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 8,
+        "finalStage": 40,
+        "finalLevel": 43,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "normal",
+        "build": "cultivator",
+        "seed": 2,
+        "days": 365,
+        "offlineCapHours": 8,
+        "finalStage": 40,
+        "finalLevel": 44,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "hard",
+        "build": "basic",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 7,
+        "finalStage": 35,
+        "finalLevel": 26,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "hard",
+        "build": "basic",
+        "seed": 2,
+        "days": 365,
+        "offlineCapHours": 7,
+        "finalStage": 36,
+        "finalLevel": 38,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "hard",
+        "build": "cultivator",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 7,
+        "finalStage": 36,
+        "finalLevel": 58,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "hard",
+        "build": "cultivator",
+        "seed": 2,
+        "days": 365,
+        "offlineCapHours": 7,
+        "finalStage": 36,
+        "finalLevel": 60,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "inverse",
+        "build": "basic",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 6,
+        "finalStage": 32,
+        "finalLevel": 50,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "inverse",
+        "build": "basic",
+        "seed": 2,
+        "days": 365,
+        "offlineCapHours": 6,
+        "finalStage": 32,
+        "finalLevel": 45,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "inverse",
+        "build": "cultivator",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 6,
+        "finalStage": 35,
+        "finalLevel": 30,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "inverse",
+        "build": "cultivator",
+        "seed": 2,
+        "days": 365,
+        "offlineCapHours": 6,
+        "finalStage": 35,
+        "finalLevel": 25,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "destiny",
+        "build": "basic",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 10,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "destiny",
+        "build": "basic",
+        "seed": 2,
+        "days": 365,
+        "offlineCapHours": 10,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "destiny",
+        "build": "cultivator",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 10,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "destiny",
+        "build": "cultivator",
+        "seed": 2,
+        "days": 365,
+        "offlineCapHours": 10,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "scenarioErrors": 0
+      }
+    ],
+    "note": "The per-run field named failed records gameplay breakthrough failures; QA failure status uses the errors arrays and summary.failed."
+  },
+  "guidedLong": {
+    "passed": true,
+    "runs": 2,
+    "daysEach": 1095,
+    "failedScenarios": 0,
+    "scenarioErrors": 0,
+    "finalComplete": 2,
+    "progressDays": [
+      7,
+      30,
+      90,
+      180,
+      365,
+      730,
+      1095
+    ],
+    "cases": [
+      {
+        "difficulty": "normal",
+        "build": "basic",
+        "seed": 1,
+        "days": 1095,
+        "offlineCapHours": 8,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "finalComplete": true,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "normal",
+        "build": "cultivator",
+        "seed": 1,
+        "days": 1095,
+        "offlineCapHours": 8,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "finalComplete": true,
+        "scenarioErrors": 0
+      }
+    ]
+  },
+  "expansionNatural": {
+    "passed": true,
+    "kind": "NATURAL_NO_GRANTS",
+    "runs": 6,
+    "daysEach": 365,
+    "failedScenarios": 0,
+    "scenarioErrors": 0,
+    "finalComplete": 2,
+    "method": "One ten-minute active session per day plus difficulty-capped offline interval; all resource changes through public gameplay commands; reserve next gate before optional systems.",
+    "cases": [
+      {
+        "difficulty": "easy",
+        "build": "guardian",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 12,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "finalComplete": true,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "easy",
+        "build": "cultivator",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 12,
+        "finalStage": 40,
+        "finalLevel": 60,
+        "finalComplete": true,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "normal",
+        "build": "guardian",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 8,
+        "finalStage": 39,
+        "finalLevel": 29,
+        "finalComplete": false,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "normal",
+        "build": "cultivator",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 8,
+        "finalStage": 40,
+        "finalLevel": 57,
+        "finalComplete": false,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "inverse",
+        "build": "guardian",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 6,
+        "finalStage": 32,
+        "finalLevel": 57,
+        "finalComplete": false,
+        "scenarioErrors": 0
+      },
+      {
+        "difficulty": "inverse",
+        "build": "cultivator",
+        "seed": 1,
+        "days": 365,
+        "offlineCapHours": 6,
+        "finalStage": 36,
+        "finalLevel": 37,
+        "finalComplete": false,
+        "scenarioErrors": 0
+      }
+    ]
+  },
+  "injectedBalance": {
+    "passed": true,
+    "kind": "INJECTED_FIXTURES_NOT_NATURAL_PROGRESS",
+    "companionCases": 2400,
+    "uniqueCompanionPairs": 800,
+    "beasts": 40,
+    "puppets": 20,
+    "strategies": {
+      "balanced": 800,
+      "attack": 800,
+      "defense": 800
+    },
+    "durationPerCompanionCaseMs": 60000,
+    "medianCompanionShare": 0.2084352961256187,
+    "p95CompanionShare": 0.22554620242362178,
+    "maximumCompanionShare": 0.24584345451442224,
+    "declaredResonanceCap": 0.25,
+    "declaredAggregateExpansionCap": 0.45,
+    "combatCases": 30,
+    "combatResults": {
+      "win": 30
+    },
+    "combatRealms": {
+      "1": 6,
+      "3": 6,
+      "5": 6,
+      "8": 6,
+      "10": 6
+    },
+    "combatDifficulties": {
+      "easy": 10,
+      "normal": 10,
+      "inverse": 10
+    },
+    "withTeam": 15,
+    "withoutTeam": 15,
+    "limitations": "Resources, levels and top gear are deliberately injected. DPS is measured against a zero-defence target and nominal hero basic-attack budget; it is not a player-versus-player win guarantee or an economy timeline."
+  },
+  "verificationMethod": "Downloaded artifact and compared its digest; parsed recorded outputs, checked row counts against summaries, linked successful steps to archived source hashes. No tests, build, gameplay or simulation executed."
+}

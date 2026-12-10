@@ -1,0 +1,112 @@
+{
+  "status": "PASS",
+  "sourceCommit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "runId": 48474147331,
+  "jobId": 148905463143,
+  "artifactId": 16367925642,
+  "artifactBytes": 8166409,
+  "artifactSha256": "e0fe2993d62dedd2b459302ba98426cb53ededbfb9dcecb65c10c458dbeb4ea9",
+  "metadataDigestVerified": true,
+  "compiledManifestByteIdenticalToRegression": true,
+  "clientSha256": "c0b653cd9caaadf9110528c03264a476f3f8f36fe30f806e5fac3e92f651ff73",
+  "canonicalSha256": "241433c7b4ea5506a504fd4c4174d9a7fd488b588920a21763f95ee82f58db55",
+  "browser": "158.0.8127.88",
+  "node": "v24.22.3",
+  "browserChecks": 310,
+  "browserErrors": [],
+  "allSuitesPass": true,
+  "rawSamplesPerArm": 7,
+  "rawMediansRecomputed": true,
+  "coreOracleExact": true,
+  "metrics": [
+    {
+      "id": "coldBoot",
+      "label": "Cold application ready",
+      "before": 1538.7999999999884,
+      "after": 981.1000000000058,
+      "unit": "ms",
+      "targetReduction": 0.2,
+      "reduction": 0.3624252664413743,
+      "status": "PASS"
+    },
+    {
+      "id": "offline",
+      "label": "Eight-hour deterministic offline cultivation",
+      "before": 1.2791710000000194,
+      "after": 0.29213799999999424,
+      "unit": "ms",
+      "targetReduction": 0.4,
+      "reduction": 0.771619275296274,
+      "status": "PASS"
+    },
+    {
+      "id": "heavyScreen",
+      "label": "Heavy log screen processing",
+      "before": 8.916165089999994,
+      "after": 0.22545326000000046,
+      "unit": "ms",
+      "targetReduction": 0.4,
+      "reduction": 0.9747140998709345,
+      "status": "PASS"
+    },
+    {
+      "id": "memory",
+      "label": "Whole retained JavaScript heap after explicit GC",
+      "before": 4150128,
+      "after": 3184000,
+      "unit": "bytes",
+      "targetReduction": 0.2,
+      "reduction": 0.23279474753549767,
+      "status": "PASS"
+    },
+    {
+      "id": "redundantWrites",
+      "label": "Character autosave writes during eleven idle seconds",
+      "before": 8,
+      "after": 2,
+      "unit": "character writes",
+      "targetReduction": 0.5,
+      "reduction": 0.75,
+      "status": "PASS"
+    },
+    {
+      "id": "clicks",
+      "label": "Collection workload including first-time automation setup",
+      "before": 90,
+      "after": 7,
+      "unit": "visible clicks",
+      "targetReduction": 0.6,
+      "reduction": 0.9222222222222223,
+      "status": "PASS"
+    }
+  ],
+  "protocol": {
+    "latencyMs": 40,
+    "downloadMbps": 10,
+    "cpuSlowdown": 4,
+    "viewport": "390x844",
+    "samples": 7,
+    "coldHttpCache": true,
+    "serviceWorkers": "blocked",
+    "heap": "CDP after explicit GC, log page 180 stored entries"
+  },
+  "fileSha256": {
+    "opt-storage-browser.json": "f2e486802909d07358295c575c45b32c7b6899d7d2f55d1e5ff14fa0e45a7e82",
+    "opt-performance-gate.json": "e1dacf5544cf9921e38d3418c1d8e8d375d950ebe1fcde7914d173883312338b",
+    "gateh-browser.json": "651f0f14379f61f3686d9acb3e6464190b28cfb3ced8c029474a6fef0af05128",
+    "compiled-runtime-manifest.json": "8971b96162ce515134132ac24fe1a4191bfa73b18d499089efdec14de14e37bc",
+    "opt-recovery-browser.json": "c7f4542e0859f404bf1ba0920d7c86ab10be3f038ddb5f9fbcf6e6d15e686a22",
+    "opt-interaction-browser.json": "64c24f7f2a8cf0b332cbcdc142e698ce6b2d3c9fb0cc1a2aa97dcd7780bdd4ac",
+    "opt-core-candidate.json": "a94dafa2e25b2341906080faa42e089bc9bfedf32e86ace1110c605a39f8de24",
+    "ux002-browser.json": "0f50264d0e4f1af4c79de8a2601010912c06ea51077cf15ba58d565cea9efa7e",
+    "opt-storage-handoff.json": "5a3be92acd4d6598be232b24277f52960da6e23545b6505568955ca38b9bbf21",
+    "exp002-browser.json": "7cd02a05fa9e3c2e2d859a28cf444fb42246974c62775131f7f6dc19fd2a0f95",
+    "opt-core-baseline.json": "d394a083752ede4d47455635e5846665d75b67ca96f292fce1acf0a2df171406",
+    "opt-browser-performance.json": "b30721b4c9e00c2ce479af2c47c5dbd75d7a501daef78f7242d874235b0a1cdd",
+    "opt-ui-browser.json": "1c3c6cf1809ab8227820af8e2c9bc1afd68b911317a3707a5731f6105107c035",
+    "browser.json": "50f505e9e5d454352dbc5e34f96b59f0e17959cf36d1d49720878c177c476c79",
+    "opt-pwa-update.json": "91ac079ac91289449774557b8e8129e579032500e1872fe0f68aa57df4fa5171",
+    "opt-boot-regression.json": "2134347d300ac68eec1eed7737eb95f9c672a2eaadde4bac35233341953e1c20",
+    "qi-browser.json": "aae42c43faf971637783410e582fb57fa55d75ce05c1aa670d563b62644c1bda"
+  }
+}
