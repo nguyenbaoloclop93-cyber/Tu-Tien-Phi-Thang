@@ -1,5 +1,5 @@
-import {esc,action,details,pill,smallStat,duration} from './helpers.js';
-import {ico} from './icons.js';
+import {esc,action,details,pill,smallStat,duration} from './core.js';
+import {ico} from './core.js';
 import {formatN} from '../game/data.js';
 import {stats,power} from '../game/stats.js';
 import {findGear} from '../game/equipment.js';

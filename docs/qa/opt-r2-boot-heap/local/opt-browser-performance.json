@@ -1,0 +1,138 @@
+{
+  "kind": "synthetic-only",
+  "baselineVersion": "0.4.4-alpha.1",
+  "candidateVersion": "0.4.5-beta.1",
+  "parameters": {
+    "latencyMs": 40,
+    "downloadMbps": 10,
+    "cpuSlowdown": 4,
+    "viewport": "390x844",
+    "samples": 7,
+    "coldHttpCache": true,
+    "serviceWorkers": "blocked",
+    "heap": "CDP after explicit GC, log page 180 stored entries"
+  },
+  "runs": {
+    "baseline": {
+      "samples": [
+        {
+          "bootMs": 1836.4000000003725,
+          "heapBytes": 4233276,
+          "domNodes": 2038,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1715.9000000003725,
+          "heapBytes": 4236904,
+          "domNodes": 2038,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1764.5999999996275,
+          "heapBytes": 4236808,
+          "domNodes": 2038,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1600.699999999255,
+          "heapBytes": 4236808,
+          "domNodes": 2038,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1560.7000000011176,
+          "heapBytes": 4233276,
+          "domNodes": 2038,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1634.5999999996275,
+          "heapBytes": 4233256,
+          "domNodes": 2038,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1638.5999999996275,
+          "heapBytes": 4233256,
+          "domNodes": 2038,
+          "saveWrites": 9,
+          "errors": []
+        }
+      ],
+      "bootMs": 1638.5999999996275,
+      "heapBytes": 4233276,
+      "domNodes": 2038,
+      "saveWrites": 9
+    },
+    "candidate": {
+      "samples": [
+        {
+          "bootMs": 1068.2999999988824,
+          "heapBytes": 3279380,
+          "domNodes": 770,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1033.800000000745,
+          "heapBytes": 3276116,
+          "domNodes": 770,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1023.1000000014901,
+          "heapBytes": 3276116,
+          "domNodes": 770,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1126.300000000745,
+          "heapBytes": 3279068,
+          "domNodes": 770,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1110,
+          "heapBytes": 3276116,
+          "domNodes": 770,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1034.4000000003725,
+          "heapBytes": 3275700,
+          "domNodes": 770,
+          "saveWrites": null,
+          "errors": []
+        },
+        {
+          "bootMs": 1080.5,
+          "heapBytes": 3276096,
+          "domNodes": 770,
+          "saveWrites": 2,
+          "errors": []
+        }
+      ],
+      "bootMs": 1068.2999999988824,
+      "heapBytes": 3276116,
+      "domNodes": 770,
+      "saveWrites": 2
+    }
+  },
+  "browser": "158.0.8127.0",
+  "improvement": {
+    "bootMs": 0.3480410106193548,
+    "heapBytes": 0.22610384959544338,
+    "domNodes": 0.6221786064769381,
+    "saveWrites": 0.7777777777777778
+  }
+}

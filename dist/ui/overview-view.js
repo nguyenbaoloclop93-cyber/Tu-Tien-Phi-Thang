@@ -1,5 +1,5 @@
-import {esc,action,link,smallStat} from './helpers.js';
-import {ico} from './icons.js';
+import {esc,action,link,smallStat} from './core.js';
+import {ico} from './core.js';
 import {ROOTS,STAGES,REALMS,ACTIVITIES,qiN,formatN} from '../game/data.js';
 import {levelTitle} from '../game/realm-level.js';
 import {tradeDashboard,daoHeader,summary,optimizationOverview} from './overview-sections.js';

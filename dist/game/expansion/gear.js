@@ -1,6 +1,6 @@
-import {GEAR,GOODS} from '../items.js';
+import {GEAR,GOODS} from '../items-store.js';
 import {rng} from '../adventure.js';
-import {gearLimits,realmOf,GEM_TYPES,SETS,GEAR_RESONANCE} from './catalog.js';
+import {gearLimits,realmOf,GEM_TYPES,SETS,GEAR_RESONANCE} from './catalog-core.js';
 import {debit,credit,requirePeace,countExpansion,discover} from './state.js';
 const find=(c,uid)=>c.journey.gear.find(g=>g.uid===uid);
 export const gearRealm=g=>GEAR[g.base].stage?Math.floor((GEAR[g.base].stage-1)/4)+1:0;

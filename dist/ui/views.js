@@ -1,10 +1,10 @@
 // Synchronous compatibility facade for pure rendering tests and consumers.
 // The application uses page-loader.js so unopened pages are not evaluated.
-export * from './helpers.js';
-export * from './shell.js';
-export {creator,originHint,traitHint,slotView} from './session-views.js';
-import {guest} from './helpers.js';
-import {navs,pageHead} from './shell.js';
+export {esc,action,link,automationPriorityNote,pill,meter,timeStr,duration,smallStat,details,options,customFields,dialogHead,guest} from './core.js';
+export {navs,desc,pageHead,sidebar,topbar,mobileNav} from './core.js';
+export {creator,originHint,traitHint,slotView} from './core.js';
+import {guest} from './core.js';
+import {navs,pageHead} from './core.js';
 import {overview} from './overview-view.js';
 import {character} from './character-view.js';
 import {cultivation} from './cultivate-view.js';
@@ -20,7 +20,7 @@ import {daoHeader} from './overview-sections.js';
 import {worldView,shopView,combatView,achievementView} from './adventure-views.js';
 import {bagView} from './bag-view.js';
 import {OPT_PAGES,optimizationPage,cultivationInsights,combatInsights,storageHealthPanel} from './optimization-views.js';
-import {readOnlyBanner} from './ownership-view.js';
+import {readOnlyBanner} from './core.js';
 
 export function content(page, c, ctx) {
   if(OPT_PAGES.includes(page))return pageHead(page,c)+(c?optimizationPage(page,c,ctx):guest(navs[page][0],'Chọn nhân vật để tiếp tục hành trình.',navs[page][1]));

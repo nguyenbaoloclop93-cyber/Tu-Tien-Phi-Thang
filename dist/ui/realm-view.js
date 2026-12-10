@@ -1,5 +1,5 @@
-import {pill} from './helpers.js';
-import {ico} from './icons.js';
+import {pill} from './core.js';
+import {ico} from './core.js';
 import {STAGES,REALMS} from '../game/data.js';
 import {REALM_PHASES} from '../game/realm-level.js';
 

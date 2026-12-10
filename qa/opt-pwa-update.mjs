@@ -5,9 +5,12 @@ import http from 'node:http';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
+import path from 'node:path';
+import {validateRuntime} from '../scripts/client-artifact.mjs';
 import {waitForPageState} from './wait-for-page-state.mjs';
 export async function runOptPwaUpdateBrowser(browser){
- const source=await readFile('dist/sw.js','utf8'),sourceSha256=createHash('sha256').update(source).digest('hex');
+ const {clientRoot}=await validateRuntime(path.resolve('.'));
+ const source=await readFile(path.join(clientRoot,'sw.js'),'utf8'),sourceSha256=createHash('sha256').update(source).digest('hex');
  let generation=1,fail=false;const prefix='tu-tien-shell-opt-update-';
  const server=http.createServer((req,res)=>{
   const path=new URL(req.url,'http://localhost').pathname;

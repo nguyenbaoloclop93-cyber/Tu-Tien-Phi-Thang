@@ -1,4 +1,4 @@
-import {COUNTERS} from './catalog.js';
+import {COUNTERS} from './catalog-core.js';
 import {validArtifacts} from './artifacts.js';
 import {validCollections} from './codex.js';
 import {validCompanions} from './companions.js';

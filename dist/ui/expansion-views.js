@@ -1,6 +1,6 @@
 import {GEAR,GOODS,SLOTS,RARITIES} from '../game/items.js';
 import {findGear,gearValues,upgradeInfo} from '../game/equipment.js';
-import {gearLimits,slotOpen,ARTIFACTS,ARTIFACT_ROLES,FORMATIONS,realmOf,GEAR_RESONANCE,SETS} from '../game/expansion/catalog.js';
+import {gearLimits,slotOpen,ARTIFACTS,ARTIFACT_ROLES,FORMATIONS,realmOf,GEAR_RESONANCE,SETS} from '../game/expansion/catalog-core.js';
 import {resonance,refineInfo,gearSet,gearProtected,gearRealm} from '../game/expansion/gear.js';
 import {artifactUpgradeInfo} from '../game/expansion/artifacts.js';
 import {STAT_NAMES} from '../game/adventure.js';

@@ -1,12 +1,12 @@
 import {JOBS,requireGame as need,profession,spend,integer,owns} from './state.js';
-import {obtain,learn,enqueueJob,queueAction} from './production.js';
+import {obtain,learn,enqueueJob,queueAction} from './production-core.js';
 import {outfit} from './artisan.js';
 import {startGather,plant,fieldAction,formation,beast,antique,divine,useTreasure} from './land.js';
 import {trade,deliver,bid,listAuction,claimAuction,trophy} from './market.js';
 import {charmEffect} from './effects.js';
 import {configureAuto} from './time.js';
 import {learnJob} from './state.js';
-import {catalog,one,TALISMANS} from './catalog.js';
+import {catalog,one,TALISMANS} from './catalog-store.js';
 import {consume} from '../combat.js';
 import {log} from '../adventure.js';
 function apply(c,op,{id='',arg='',n=1,i=0,price=0,day=0,auto=null,other=''}={},receipt){

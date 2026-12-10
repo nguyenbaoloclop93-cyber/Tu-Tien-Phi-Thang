@@ -1,4 +1,4 @@
-import {COUNTERS} from './catalog.js';
+import {COUNTERS} from './catalog-core.js';
 export const emptyCounters=()=>Object.fromEntries(COUNTERS.map(k=>[k,0]));
 export function newExpansion(c){return {
  version:1,artifacts:{owned:{},slots:{bound:null,combat:null,cultivation:null,exploration:null}},

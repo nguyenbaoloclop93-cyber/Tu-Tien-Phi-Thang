@@ -1,12 +1,12 @@
-import {GEAR} from '../items.js';
+import {GEAR} from '../items-store.js';
 import {makeGear,availableGear} from '../equipment.js';
-import {SCROLLS} from '../scrolls.js';
+import {SCROLLS} from '../scrolls-store.js';
 import {grantBook} from '../dao-play.js';
-import {AREAS} from '../world.js';
+import {AREAS} from '../world-store.js';
 import {difficulty} from '../data.js';
-import {WILD,catalog,HERBS,ORES,REFINED,TREASURES,PETS,FORMATIONS,CLUES,one} from './catalog.js';
+import {WILD,catalog,HERBS,ORES,REFINED,TREASURES,PETS,FORMATIONS,CLUES,one} from './catalog-store.js';
 import {spend,profession,awardXP,take,give,count,sample,rank,integer,requireGame as need} from './state.js';
-import {currentJob} from './production.js';
+import {currentJob} from './production-core.js';
 import {activateBoost,tradeBonus} from './effects.js';
 import {nurture} from './artisan.js';
 export const AGES=[1,10,50,100,500,1000,10000];

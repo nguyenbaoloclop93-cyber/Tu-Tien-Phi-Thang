@@ -1,4 +1,4 @@
-import {BEASTS,PUPPETS} from '../game/expansion/companion-catalog.js';
+import {BEASTS,PUPPETS} from '../game/expansion/companion-core.js';
 import {acquireBeast,identifyCompanionEgg,hatchCompanion,craftPuppet,deployCompanion,setCompanionStrategy,equipCompanion,trainCompanion,feedCompanion,chargePuppet,refineCompanionSkill,evolveCompanion,startCompanionExpedition,claimCompanionExpedition} from '../game/expansion/companions.js';
 import {companionDialog} from './companion-views.js';
 import {normalizeVitals} from '../game/stats.js';

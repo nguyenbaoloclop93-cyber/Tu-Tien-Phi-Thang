@@ -1,14 +1,14 @@
-import {AREAS} from './world.js';
+import {AREAS} from './world-store.js';
 import {STAGES} from './data.js';
 import {PATHS,DAO_SLOTS,CONDITIONS,FOUNDATION_MODES,ELEMENTS,AUTO,LIMITS,DAO_MILESTONES} from './dao-config.js';
-import {SCROLLS} from './scrolls.js';
-import {ARTS} from './arts.js';
-import {GIFTS,NODES,MERIDIANS,PHYSIQUES,INHERITANCES} from './traits.js';
+import {SCROLLS} from './scrolls-store.js';
+import {ARTS} from './arts-store.js';
+import {GIFTS,NODES,MERIDIANS,PHYSIQUES,INHERITANCES} from './traits-store.js';
 import {manualRank,realmOf} from './dao-state.js';
 import {chargeCost,scrollDifficulty,hasArt,slotFits,maxArts,milestoneValue,studyFactors,clamp} from './dao-rules.js';
 import {rng,log,STRATEGIES} from './adventure.js';
-import {GEAR,SLOTS} from './items.js';
-import {slotOpen} from './expansion/catalog.js';
+import {GEAR,SLOTS} from './items-store.js';
+import {slotOpen} from './expansion/catalog-core.js';
 import {assignedCompanion} from './expansion/gear.js';
 
 const requireThat=(value,reason)=>{if(!value)throw Error(reason)};

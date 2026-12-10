@@ -1,10 +1,18 @@
-import {action,timeStr} from './helpers.js';
+import {action} from './core.js';
 import {itemText} from './item-label.js';
 import {LOGS} from '../game/data.js';
 
 export function logRows(arr, full = false) {
   const color = {system: 'blue', combat: 'gold', cultivation: 'jade', bag: 'purple', breakthrough: 'gold'};
-  return arr.map(l => '<div class="logrow"><i class="eventdot ' + color[l.type] + '"></i><div><small>' + LOGS[l.type] + '</small><p>' + itemText(l.text) + '</p></div><time>' + (full?new Date(l.at).toLocaleDateString('vi-VN') + ' ': '') + timeStr(l.at) + '</time></div>').join('') || '<p class="muted empty">Chưa có hoạt động thuộc mục này.</p>'
+  // One pair per redraw retains the current default time zone without rebuilding
+  // locale formatters for every log row. Invalid dates keep Date's original text.
+  const dateFormat = full?new Intl.DateTimeFormat('vi-VN'):null;
+  const timeFormat = new Intl.DateTimeFormat('vi-VN', {hour: '2-digit', minute: '2-digit', hour12: false});
+  const format = (formatter, value) => {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime())?'Invalid Date':formatter.format(date);
+  };
+  return arr.map(l => '<div class="logrow"><i class="eventdot ' + color[l.type] + '"></i><div><small>' + LOGS[l.type] + '</small><p>' + itemText(l.text) + '</p></div><time>' + (full?format(dateFormat, l.at) + ' ': '') + format(timeFormat, l.at) + '</time></div>').join('') || '<p class="muted empty">Chưa có hoạt động thuộc mục này.</p>'
 }
 
 export function logs(c, ctx) {

@@ -1,4 +1,4 @@
-import {esc,action,customFields,options} from './helpers.js';
+import {esc,action,customFields,options} from './core.js';
 import {DIFFICULTIES} from '../game/data.js';
 import {performanceSettings} from './optimization-views.js';
 

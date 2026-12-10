@@ -1,11 +1,11 @@
-import {BEASTS,PUPPETS,BEAST_SLOTS,PUPPET_SLOTS,COMPANION_SKILLS,COMPANION_STRATEGIES} from '../game/expansion/companion-catalog.js';
+import {BEASTS,PUPPETS,BEAST_SLOTS,PUPPET_SLOTS,COMPANION_SKILLS,COMPANION_STRATEGIES} from '../game/expansion/companion-core.js';
 import {companionStats,companionLevelCap,companionQiNeed,companionGearOwner} from '../game/expansion/companions.js';
 import {expansion} from '../game/expansion/state.js';
-import {realmOf,ELEMENT_NAMES} from '../game/expansion/catalog.js';
+import {realmOf,ELEMENT_NAMES} from '../game/expansion/catalog-core.js';
 import {REALMS} from '../game/data.js';
 import {GEAR,RARITIES} from '../game/items.js';
 import {stats} from '../game/stats.js';
-import {esc,action,dialogHead,meter,details} from './helpers.js';
+import {esc,action,dialogHead,meter,details} from './core.js';
 
 const key=(kind,id)=>kind+'~'+id;
 const book=kind=>kind==='beast'?BEASTS:PUPPETS;

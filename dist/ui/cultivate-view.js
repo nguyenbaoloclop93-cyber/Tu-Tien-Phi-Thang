@@ -1,5 +1,5 @@
-import {esc,guest,action,pill,meter,details,automationPriorityNote} from './helpers.js';
-import {ico} from './icons.js';
+import {esc,guest,action,pill,meter,details,automationPriorityNote} from './core.js';
+import {ico} from './core.js';
 import {stats,advanceInfo,cultivationCriticalInfo} from '../game/engine.js';
 import {autoDefaults} from '../game/breakthrough-rules.js';
 import {qiProgress} from '../game/qi-ledger.js';

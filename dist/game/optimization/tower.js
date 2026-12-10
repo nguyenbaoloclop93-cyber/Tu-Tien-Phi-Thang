@@ -1,5 +1,5 @@
-import {AREAS,ENEMIES} from '../world.js';
-import {realmOf} from '../expansion/catalog.js';
+import {AREAS,ENEMIES} from '../world-store.js';
+import {realmOf} from '../expansion/catalog-core.js';
 import {credit,requirePeace} from '../expansion/state.js';
 import {startBattle,visit,retreat,gate} from '../combat.js';
 import {ensureOptimization,appendJournal,validTime,reconcileState,decimal} from './state.js';

@@ -3,10 +3,10 @@ import {stats,advanceInfo,cultivationCriticalInfo} from '../game/engine.js';
 import {innate} from '../game/stats.js';
 import {GOODS} from '../game/items.js';
 import {AREAS,ENEMIES} from '../game/world.js';
-import {ARTIFACTS,FORMATIONS} from '../game/expansion/catalog.js';
-import {BEASTS,PUPPETS} from '../game/expansion/companion-catalog.js';
+import {ARTIFACTS,FORMATIONS} from '../game/expansion/catalog-core.js';
+import {BEASTS,PUPPETS} from '../game/expansion/companion-core.js';
 import {REALMS,formatN,qiN,fmt} from '../game/data.js';
-import {ico} from './icons.js';
+import {ico} from './core.js';
 
 const escape=value=>String(value??'').replace(/[&<>"']/g,s=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[s]));
 const n=value=>Number.isFinite(Number(value))?Number(value):0;
@@ -30,7 +30,7 @@ export const OPT_PAGES=['automation','domicile','journal','encounters','tower'];
 export const JOURNAL_PAGE_SIZE=50;
 const net=(value,qi=false)=>{const amount=BigInt(value||0),absolute=amount<0n?-amount:amount,display=qi?(absolute<1000000n?fmt(Number(absolute)/1000):qiN(absolute)):formatN(absolute);return (amount>0n?'+':amount<0n?'−':'')+display};
 
-import {readOnlyBanner} from './ownership-view.js';
+import {readOnlyBanner} from './core.js';
 export {readOnlyBanner};
 
 function integerField(name,label,value,{min=0,max=999,help=''}={}) {

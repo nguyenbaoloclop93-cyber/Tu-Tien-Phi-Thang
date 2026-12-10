@@ -1,8 +1,8 @@
 // Load only the screen the player opens. Factories become visible atomically;
 // the synchronous views.js facade remains available to deterministic tests.
-import {navs,pageHead} from './shell.js';
-import {guest} from './helpers.js';
-import {readOnlyBanner} from './ownership-view.js';
+import {navs,pageHead} from './core.js';
+import {guest} from './core.js';
+import {readOnlyBanner} from './core.js';
 
 const loaded=new Map(),pending=new Map();
 const optPages=new Set(['automation','domicile','journal','encounters','tower']);

@@ -12,6 +12,7 @@ import {runOptStorageBrowser} from './opt-storage-browser.mjs';
 import {runOptUiBrowser} from './opt-ui-browser.mjs';
 import {runOptInteractionBrowser} from './opt-interaction-browser.mjs';
 import {runOptPwaUpdateBrowser} from './opt-pwa-update.mjs';
+import {runOptBootRegression} from './opt-boot-regression.mjs';
 const DIR='qa/results';
 await mkdir(DIR,{recursive:true});
 const BASE='http://127.0.0.1:4177';
@@ -97,6 +98,7 @@ try{
    await suite('OPT safe PWA replacement with open tabs',()=>runOptPwaUpdateBrowser(browser));
    await suite('EXP002 gameplay',()=>runExp002BrowserChecks(browser,BASE));
    await suite('OPT Thiên Đạo UI 2.0',()=>runOptUiBrowser(browser,BASE));
+   await suite('OPT startup and responsive state preservation',()=>runOptBootRegression(browser,BASE));
    await suite('OPT measured interaction reduction',()=>runOptInteractionBrowser(browser,BASE));
    await suite('OPT storage, 20k commits, handoff and recovery',()=>runOptStorageBrowser(browser,BASE));
  }

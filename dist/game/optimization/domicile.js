@@ -1,5 +1,5 @@
 // Deliberately independent of combat/stats: safe to import from stats.js.
-import {realmOf} from '../expansion/catalog.js';
+import {realmOf} from '../expansion/catalog-core.js';
 import {debit,credit,requirePeace} from '../expansion/state.js';
 import {DOMICILE_BUILDINGS} from './catalog.js';
 import {ensureOptimization,snapshotOptimization,appendJournal,dayAt,integer,own,validTime} from './state.js';

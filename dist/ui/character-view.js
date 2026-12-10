@@ -1,5 +1,5 @@
-import {esc,guest,action,details,smallStat} from './helpers.js';
-import {ico} from './icons.js';
+import {esc,guest,action,details,smallStat} from './core.js';
+import {ico} from './core.js';
 import {stats} from '../game/engine.js';
 import {levelTitle} from '../game/realm-level.js';
 import {AVATARS,ORIGINS,ROOTS,QUALITIES,TALENTS,BODIES,RULES,fmt,pct,qiN,formatN} from '../game/data.js';

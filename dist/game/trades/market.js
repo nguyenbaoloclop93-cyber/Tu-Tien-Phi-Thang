@@ -1,5 +1,5 @@
 import {difficulty} from '../data.js';
-import {catalog,groups,GUILDS,ORDERS,TROPHIES,TREASURES,one,HERBS,ORES} from './catalog.js';
+import {catalog,groups,GUILDS,ORDERS,TROPHIES,TREASURES,one,HERBS,ORES} from './catalog-store.js';
 import {spend,credit,record,take,give,unit,nextMark,count,awardXP,sample,integer,requireGame as need} from './state.js';
 export const PERIOD=600000;
 const period=c=>Math.floor(c.trades.clock/PERIOD);

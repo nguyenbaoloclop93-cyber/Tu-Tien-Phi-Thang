@@ -1,4 +1,4 @@
-import {gearLimits} from '../game/expansion/catalog.js';
+import {gearLimits} from '../game/expansion/catalog-core.js';
 import {huntModes} from '../game/hunt.js';
 import {packCap,priorities} from '../game/encounters.js';
 import {playbackRate,playbackOptions} from '../game/turns.js';
@@ -10,7 +10,7 @@ import {visit,startFarm,stopFarm,consume,areaOpen} from '../game/combat.js';
 import {findGear,cleanGear,salvageYield,saleValue,shopPrice,buy,dispose,sellStack,quickEquip,equip,enhance} from '../game/equipment.js';
 import {normalizeVitals} from '../game/stats.js';
 import {preservedSlots,setPref} from '../game/storage.js';
-import {esc,action,details,dialogHead} from './helpers.js';
+import {esc,action,details,dialogHead} from './core.js';
 import {changesView,itemDialog,upgradeDialog,tacticDialog,farmDialog,bagRecords,materialGuide} from './adventure-views.js';
 const btn=(name)=>'<button type="submit" class="btn primary">'+name+'</button>';
 const num=(d,k,lo,hi)=>{const n=Number(d.get(k));if(!Number.isInteger(n)||n<lo||n>hi)throw Error('Giá trị '+k+' nằm ngoài giới hạn.');return n};

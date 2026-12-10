@@ -1,0 +1,5290 @@
+{
+  "scope": "Synthetic functional regression fixtures. Explicit stage/realm credit, stone balance and item grants are setup only; all battle, queue, learned books, equipped arts, nodes, gifts, channels, build and study state are created through existing game APIs. This is not economy or natural progression evidence. Synthetic functional fixtures only. Stage, realm credit, stones and materials explicitly injected; ownership, deployment, skills, upgrades, egg and battle created through original APIs.",
+  "rows": [
+    {
+      "name": "battle",
+      "raw": {
+        "saveVersion": 8,
+        "gameVersion": "0.4.5-beta.1",
+        "id": "482b2372-20e2-48eb-a7bc-0b8c324eb60a",
+        "name": "Cold battle",
+        "avatar": "son",
+        "gender": "Nam",
+        "origin": "thuong",
+        "root": "moc",
+        "body": "pham",
+        "talent": "minh",
+        "difficulty": "normal",
+        "seed": "cold-persisted-battle",
+        "custom": {
+          "name": "Tùy Chỉnh",
+          "rate": 1,
+          "chance": 0,
+          "enemy": 1,
+          "reward": 1,
+          "hours": 8,
+          "loss": 0.14
+        },
+        "rng": 4118804262,
+        "createdAt": 1796864400000,
+        "lastAt": 1796864400000,
+        "worldMs": 0,
+        "stage": 0,
+        "realmLevel": 0,
+        "qi": "0",
+        "carry": 0,
+        "stones": "100000",
+        "inventory": {
+          "herb": 1,
+          "essence": 0
+        },
+        "quality": "thuong",
+        "hp": 116,
+        "training": true,
+        "autoBreak": false,
+        "threshold": 90,
+        "failures": 0,
+        "wins": 0,
+        "battle": {
+          "model": 2,
+          "id": "wolf",
+          "elapsed": 0,
+          "nextP": 600,
+          "nextE": 900,
+          "nextPulse": 1000,
+          "rng": 4118804262,
+          "p": {
+            "s": {
+              "accuracy": 0.96,
+              "dodge": 0.04,
+              "pierce": 0.015,
+              "resist": 0.02,
+              "leech": 0,
+              "regen": 0,
+              "statusResist": 0.06,
+              "elemental": 0.055,
+              "critDamage": 1.6,
+              "hp": 116,
+              "atk": 13,
+              "def": 5,
+              "speed": 10,
+              "mana": 35,
+              "stamina": 60,
+              "spirit": 8,
+              "crit": 0.1,
+              "rate": 2.6352480000000003,
+              "age": 16,
+              "life": 80
+            },
+            "hp": 116,
+            "mp": 35,
+            "element": "moc",
+            "fx": {},
+            "cd": {}
+          },
+          "e": {
+            "s": {
+              "hp": 36,
+              "atk": 5,
+              "def": 2,
+              "speed": 8,
+              "mana": 19,
+              "reward": 6,
+              "crit": 0.085,
+              "critDamage": 1.5,
+              "accuracy": 0.94,
+              "dodge": 0.035,
+              "pierce": 0.02,
+              "resist": 0.02,
+              "leech": 0,
+              "regen": 0,
+              "statusResist": 0.07,
+              "elemental": 0.05
+            },
+            "hp": 36,
+            "mp": 19,
+            "element": "moc",
+            "fx": {},
+            "cd": {}
+          },
+          "pills": 0,
+          "turns": 0,
+          "phase": 1,
+          "lines": [
+            {
+              "ms": 0,
+              "text": "Nhập trận tại Thanh Vân Thôn."
+            }
+          ],
+          "last": "Nhập trận tại Thanh Vân Thôn.",
+          "started": 1796864400000,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          },
+          "factor": {
+            "name": "Bình Thường",
+            "rate": 1,
+            "chance": 0,
+            "enemy": 1,
+            "reward": 1,
+            "hours": 8,
+            "loss": 0.14
+          },
+          "talent": "minh",
+          "relic": null,
+          "relicAt": 0,
+          "farming": false,
+          "low": false,
+          "damageSources": {
+            "basic": 0,
+            "skills": 0,
+            "artifact": 0,
+            "synergy": 0,
+            "beast": 0,
+            "puppet": 0,
+            "dot": 0
+          },
+          "turnRules": 1,
+          "actionCount": 0,
+          "damageDealt": 0,
+          "damageTaken": 0,
+          "daoCombat": {
+            "path": null,
+            "enabled": false,
+            "skills": [],
+            "hit": false,
+            "hitCount": 0,
+            "pillPower": 0
+          },
+          "receipt": "482b2372-20e2-48eb-a7bc-0b8c324eb60a/1/1796864400000"
+        },
+        "logs": [
+          {
+            "at": 1796864400000,
+            "type": "combat",
+            "text": "Giao chiến với Thanh Lang."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+          }
+        ],
+        "clockWarn": false,
+        "healCarry": 0,
+        "journey": {
+          "area": "village",
+          "gear": [],
+          "equipped": {},
+          "serial": 0,
+          "locked": {},
+          "received": {},
+          "visits": {
+            "village": 0
+          },
+          "bosses": {},
+          "hidden": {},
+          "claimed": [],
+          "bestRarity": -1,
+          "bestPlus": 0,
+          "latestRare": "",
+          "earned": "0",
+          "rewardQi": "0",
+          "fights": 1,
+          "lastFight": null,
+          "mp": 35,
+          "mpCarry": 0,
+          "pillReady": {},
+          "buffs": {},
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          },
+          "farm": {
+            "active": false,
+            "wait": 0,
+            "max": 10,
+            "losses": 2,
+            "rest": true,
+            "needPills": false,
+            "salvage": -1,
+            "sell": -1,
+            "session": {
+              "elapsed": 0,
+              "battles": 0,
+              "wins": 0,
+              "losses": 0,
+              "retreats": 0,
+              "streak": 0,
+              "stones": "0",
+              "qi": "0",
+              "drops": 0,
+              "pills": 0,
+              "spent": "0",
+              "reason": ""
+            }
+          }
+        },
+        "dao": {
+          "primary": null,
+          "secondary": null,
+          "paths": {},
+          "library": {
+            "sword1": {
+              "copies": 1,
+              "learned": false,
+              "level": 0,
+              "xp": 0,
+              "favorite": false,
+              "locked": false
+            }
+          },
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "artLevels": {},
+          "focus": null,
+          "roots": [
+            "moc"
+          ],
+          "purity": 0,
+          "awake": 0,
+          "physique": "pham",
+          "evolutions": 0,
+          "gifts": {},
+          "nodes": {},
+          "points": 0,
+          "realmCredit": 0,
+          "channels": {},
+          "foundation": 1,
+          "foundationMode": "quick",
+          "mind": 0,
+          "resolve": 0,
+          "wisdom": 0,
+          "demons": 0,
+          "karma": 0,
+          "merit": 0,
+          "insight": 0,
+          "study": null,
+          "taskTarget": null,
+          "practiceCarry": 0,
+          "autoCarry": 0,
+          "inspiration": 0,
+          "preparation": {},
+          "legacies": {},
+          "fused": {},
+          "claimed": [],
+          "auto": {
+            "practice": false,
+            "mastery": false,
+            "insight": false,
+            "pages": false,
+            "meridian": false,
+            "foundation": false,
+            "calm": false,
+            "arts": false
+          },
+          "reserve": 20,
+          "budget": 100,
+          "spent": 0,
+          "limit": 3,
+          "uses": 0,
+          "builds": [
+            {
+              "id": "build1",
+              "name": "Tu luyện",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build2",
+              "name": "Săn quái",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "attack",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build3",
+              "name": "Khiêu chiến Boss",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "custom",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 60,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 65
+              }
+            },
+            {
+              "id": "build4",
+              "name": "Phòng thủ",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "defense",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 65,
+                "mp": 22,
+                "retreat": 15,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build5",
+              "name": "Tùy chỉnh",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            }
+          ],
+          "buildSerial": 5,
+          "practiceTotal": 0,
+          "seen": {},
+          "receipts": []
+        },
+        "trades": {
+          "serial": 0,
+          "revision": 0,
+          "clock": 0,
+          "primary": null,
+          "secondary": null,
+          "jobs": {},
+          "plans": {},
+          "learned": {},
+          "queue": [],
+          "counts": {},
+          "claimed": {},
+          "field": [
+            null
+          ],
+          "mine": null,
+          "nodes": {},
+          "egg": null,
+          "pet": null,
+          "relic": null,
+          "spirit": null,
+          "sigils": {},
+          "array": null,
+          "charm": null,
+          "forecast": null,
+          "divineReady": 0,
+          "sealed": null,
+          "furnace": "clayFurnace",
+          "fire": "hearthFire",
+          "furnaces": {
+            "clayFurnace": 1
+          },
+          "fires": {
+            "hearthFire": 1
+          },
+          "poison": 0,
+          "boosts": {},
+          "merit": {},
+          "qualities": {},
+          "marks": {},
+          "favorite": {},
+          "market": {
+            "stock": {},
+            "auctions": [],
+            "orders": {},
+            "rep": 0,
+            "income": "0",
+            "expense": "0",
+            "history": []
+          },
+          "auto": {
+            "enabled": false,
+            "actions": [],
+            "recipe": null,
+            "budget": 0,
+            "reserve": 0,
+            "target": 1,
+            "spent": 0
+          },
+          "receipts": []
+        },
+        "expansion": {
+          "version": 1,
+          "artifacts": {
+            "owned": {},
+            "slots": {
+              "bound": null,
+              "combat": null,
+              "cultivation": null,
+              "exploration": null
+            }
+          },
+          "formations": {
+            "owned": {},
+            "combat": null,
+            "utility": null
+          },
+          "companions": {
+            "beasts": {},
+            "puppets": {},
+            "activeBeast": null,
+            "activePuppet": null,
+            "egg": null,
+            "expedition": null
+          },
+          "codex": {
+            "seen": {},
+            "claimed": [],
+            "research": {}
+          },
+          "quests": {
+            "daily": null,
+            "weekly": null,
+            "achievements": [],
+            "story": []
+          },
+          "counters": {
+            "enhance": 0,
+            "refine": 0,
+            "reroll": 0,
+            "socket": 0,
+            "fusion": 0,
+            "artifact": 0,
+            "formation": 0,
+            "beast": 0,
+            "puppet": 0,
+            "research": 0,
+            "synergy": 0,
+            "quest": 0,
+            "gather": 0,
+            "craft": 0,
+            "battle": 0,
+            "cultivate": 0,
+            "breakthrough": 0,
+            "explore": 0,
+            "trade": 0
+          },
+          "encounters": {
+            "pity": 0,
+            "found": [],
+            "claimed": []
+          },
+          "clock": 1796864400000,
+          "cultivationMs": 0,
+          "receipts": [],
+          "tracked": null
+        },
+        "optimization": {
+          "version": 1,
+          "automation": {
+            "enabled": false,
+            "offline": true,
+            "strategy": "balanced",
+            "intervalMs": 5000,
+            "nextAt": 1796864400000,
+            "clock": 1796864400000,
+            "budget": {
+              "periodLimit": "100",
+              "reservePercent": 20,
+              "reserveStones": "0",
+              "protectBreakthrough": true,
+              "itemReserve": {},
+              "itemLimit": 20
+            },
+            "weights": {
+              "cultivation": 30,
+              "combat": 20,
+              "equipment": 20,
+              "companions": 20,
+              "reserve": 10
+            },
+            "ledger": {
+              "day": 20797,
+              "opening": "32",
+              "spent": "0",
+              "byCategory": {
+                "cultivation": "0",
+                "combat": "0",
+                "equipment": "0",
+                "companions": "0"
+              },
+              "items": {},
+              "counts": {},
+              "farmBattles": 0
+            },
+            "actions": {
+              "AUTO-01": {
+                "enabled": true,
+                "options": {
+                  "mode": "steady"
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-02": {
+                "enabled": false,
+                "options": {
+                  "minChance": 90,
+                  "minGrade": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-03": {
+                "enabled": false,
+                "options": {
+                  "target": 60
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-04": {
+                "enabled": false,
+                "options": {
+                  "target": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-05": {
+                "enabled": false,
+                "options": {
+                  "item": "essence",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-06": {
+                "enabled": false,
+                "options": {
+                  "threshold": 35,
+                  "item": "hpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-07": {
+                "enabled": false,
+                "options": {
+                  "threshold": 25,
+                  "item": "mpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-08": {
+                "enabled": false,
+                "options": {
+                  "area": "",
+                  "maxBattles": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-09": {
+                "enabled": false,
+                "options": {
+                  "enemy": "",
+                  "limit": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-10": {
+                "enabled": false,
+                "options": {
+                  "beast": ""
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-11": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-12": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-13": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-14": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-15": {
+                "enabled": false,
+                "options": {
+                  "target": 5,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-16": {
+                "enabled": false,
+                "options": {
+                  "target": 3,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-17": {
+                "enabled": false,
+                "options": {
+                  "maxRarity": 0,
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-18": {
+                "enabled": false,
+                "options": {
+                  "artifact": "",
+                  "kind": "level",
+                  "target": 5,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-19": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-20": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "skill": "strike",
+                  "target": 2,
+                  "limit": 2
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-21": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "threshold": 25,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-22": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "target": 10,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-23": {
+                "enabled": false,
+                "options": {
+                  "formation": "",
+                  "index": 0,
+                  "target": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-24": {
+                "enabled": false,
+                "options": {
+                  "allowlist": [
+                    "hpPill",
+                    "mpPill"
+                  ],
+                  "stock": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              }
+            }
+          },
+          "domicile": {
+            "levels": {
+              "meditation": 0,
+              "field": 0,
+              "forge": 0,
+              "array": 0
+            },
+            "harvestDay": -1
+          },
+          "encounters": {
+            "day": -1,
+            "offers": []
+          },
+          "tower": {
+            "cleared": 0,
+            "active": null,
+            "lastResult": null
+          },
+          "journal": {
+            "serial": 0,
+            "entries": [],
+            "observedAt": 0,
+            "daily": []
+          }
+        }
+      },
+      "offsets": [
+        650,
+        60000
+      ],
+      "invalid": {
+        "path": [
+          "battle",
+          "id"
+        ],
+        "value": "missing-enemy"
+      }
+    },
+    {
+      "name": "queue",
+      "raw": {
+        "saveVersion": 8,
+        "gameVersion": "0.4.5-beta.1",
+        "id": "c6627f47-e593-40c5-b5c9-c904747e3587",
+        "name": "Cold queue",
+        "avatar": "son",
+        "gender": "Nam",
+        "origin": "thuong",
+        "root": "moc",
+        "body": "pham",
+        "talent": "minh",
+        "difficulty": "normal",
+        "seed": "cold-persisted-queue",
+        "custom": {
+          "name": "Tùy Chỉnh",
+          "rate": 1,
+          "chance": 0,
+          "enemy": 1,
+          "reward": 1,
+          "hours": 8,
+          "loss": 0.14
+        },
+        "rng": 2328631444,
+        "createdAt": 1796864400000,
+        "lastAt": 1796864400000,
+        "worldMs": 0,
+        "stage": 5,
+        "realmLevel": 1,
+        "qi": "0",
+        "carry": 0,
+        "stones": "99996",
+        "inventory": {
+          "herb": 1,
+          "essence": 0,
+          "herb04_tu_linh": 0,
+          "ore04_dong": 0
+        },
+        "quality": "trung",
+        "hp": 204,
+        "training": true,
+        "autoBreak": false,
+        "threshold": 90,
+        "failures": 0,
+        "wins": 0,
+        "battle": null,
+        "logs": [
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+          }
+        ],
+        "clockWarn": false,
+        "healCarry": 0,
+        "journey": {
+          "area": "village",
+          "gear": [],
+          "equipped": {},
+          "serial": 0,
+          "locked": {},
+          "received": {
+            "herb04_tu_linh": {
+              "at": 1796864400000,
+              "source": "Bách Nghệ / Thương hội"
+            },
+            "ore04_dong": {
+              "at": 1796864400000,
+              "source": "Bách Nghệ / Thương hội"
+            }
+          },
+          "visits": {
+            "village": 0
+          },
+          "bosses": {},
+          "hidden": {},
+          "claimed": [],
+          "bestRarity": -1,
+          "bestPlus": 0,
+          "latestRare": "",
+          "earned": "0",
+          "rewardQi": "0",
+          "fights": 0,
+          "lastFight": null,
+          "mp": 60,
+          "mpCarry": 0,
+          "pillReady": {},
+          "buffs": {},
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          },
+          "farm": {
+            "active": false,
+            "wait": 0,
+            "max": 10,
+            "losses": 2,
+            "rest": true,
+            "needPills": false,
+            "salvage": -1,
+            "sell": -1,
+            "session": {
+              "elapsed": 0,
+              "battles": 0,
+              "wins": 0,
+              "losses": 0,
+              "retreats": 0,
+              "streak": 0,
+              "stones": "0",
+              "qi": "0",
+              "drops": 0,
+              "pills": 0,
+              "spent": "0",
+              "reason": ""
+            }
+          }
+        },
+        "dao": {
+          "primary": null,
+          "secondary": null,
+          "paths": {},
+          "library": {
+            "sword1": {
+              "copies": 1,
+              "learned": false,
+              "level": 0,
+              "xp": 0,
+              "favorite": false,
+              "locked": false
+            }
+          },
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "artLevels": {},
+          "focus": null,
+          "roots": [
+            "moc"
+          ],
+          "purity": 0,
+          "awake": 0,
+          "physique": "pham",
+          "evolutions": 0,
+          "gifts": {},
+          "nodes": {},
+          "points": 6,
+          "realmCredit": 2,
+          "channels": {},
+          "foundation": 1,
+          "foundationMode": "quick",
+          "mind": 0,
+          "resolve": 0,
+          "wisdom": 0,
+          "demons": 0,
+          "karma": 0,
+          "merit": 0,
+          "insight": 0,
+          "study": null,
+          "taskTarget": null,
+          "practiceCarry": 0,
+          "autoCarry": 0,
+          "inspiration": 0,
+          "preparation": {},
+          "legacies": {},
+          "fused": {},
+          "claimed": [],
+          "auto": {
+            "practice": false,
+            "mastery": false,
+            "insight": false,
+            "pages": false,
+            "meridian": false,
+            "foundation": false,
+            "calm": false,
+            "arts": false
+          },
+          "reserve": 20,
+          "budget": 100,
+          "spent": 0,
+          "limit": 3,
+          "uses": 0,
+          "builds": [
+            {
+              "id": "build1",
+              "name": "Tu luyện",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build2",
+              "name": "Săn quái",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "attack",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build3",
+              "name": "Khiêu chiến Boss",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "custom",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 60,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 65
+              }
+            },
+            {
+              "id": "build4",
+              "name": "Phòng thủ",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "defense",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 65,
+                "mp": 22,
+                "retreat": 15,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build5",
+              "name": "Tùy chỉnh",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            }
+          ],
+          "buildSerial": 5,
+          "practiceTotal": 0,
+          "seen": {},
+          "receipts": []
+        },
+        "trades": {
+          "serial": 1,
+          "revision": 0,
+          "clock": 0,
+          "primary": null,
+          "secondary": null,
+          "jobs": {
+            "alchemy": {
+              "xp": 0,
+              "tool": 1,
+              "done": 0,
+              "failed": 0
+            }
+          },
+          "plans": {},
+          "learned": {
+            "brew_hpPill": true
+          },
+          "queue": [
+            {
+              "id": "job1",
+              "recipe": "brew_hpPill",
+              "n": 2,
+              "mode": "auto",
+              "ms": 13044,
+              "left": 12723,
+              "fee": 2,
+              "mp": 1,
+              "started": true,
+              "status": "RUNNING",
+              "escrow": [
+                [
+                  "herb04_tu_linh",
+                  4,
+                  2
+                ],
+                [
+                  "ore04_dong",
+                  2,
+                  2
+                ]
+              ],
+              "outcomes": [
+                {
+                  "ok": true,
+                  "q": 1,
+                  "bonus": false,
+                  "mark": 7,
+                  "refund": false
+                },
+                {
+                  "ok": true,
+                  "q": 1,
+                  "bonus": false,
+                  "mark": 9,
+                  "refund": false
+                }
+              ]
+            }
+          ],
+          "counts": {
+            "professions": 1
+          },
+          "claimed": {},
+          "field": [
+            null
+          ],
+          "mine": null,
+          "nodes": {},
+          "egg": null,
+          "pet": null,
+          "relic": null,
+          "spirit": null,
+          "sigils": {},
+          "array": null,
+          "charm": null,
+          "forecast": null,
+          "divineReady": 0,
+          "sealed": null,
+          "furnace": "clayFurnace",
+          "fire": "hearthFire",
+          "furnaces": {
+            "clayFurnace": 1
+          },
+          "fires": {
+            "hearthFire": 1
+          },
+          "poison": 0,
+          "boosts": {},
+          "merit": {},
+          "qualities": {
+            "herb04_tu_linh": {},
+            "ore04_dong": {}
+          },
+          "marks": {},
+          "favorite": {},
+          "market": {
+            "stock": {},
+            "auctions": [],
+            "orders": {},
+            "rep": 0,
+            "income": "0",
+            "expense": "4",
+            "history": [
+              {
+                "at": 1796864400000,
+                "type": "craft",
+                "detail": "Hồi Xuân Đan",
+                "amount": -4
+              }
+            ]
+          },
+          "auto": {
+            "enabled": false,
+            "actions": [],
+            "recipe": null,
+            "budget": 0,
+            "reserve": 0,
+            "target": 1,
+            "spent": 0
+          },
+          "receipts": []
+        },
+        "expansion": {
+          "version": 1,
+          "artifacts": {
+            "owned": {},
+            "slots": {
+              "bound": null,
+              "combat": null,
+              "cultivation": null,
+              "exploration": null
+            }
+          },
+          "formations": {
+            "owned": {},
+            "combat": null,
+            "utility": null
+          },
+          "companions": {
+            "beasts": {},
+            "puppets": {},
+            "activeBeast": null,
+            "activePuppet": null,
+            "egg": null,
+            "expedition": null
+          },
+          "codex": {
+            "seen": {},
+            "claimed": [],
+            "research": {}
+          },
+          "quests": {
+            "daily": null,
+            "weekly": null,
+            "achievements": [],
+            "story": []
+          },
+          "counters": {
+            "enhance": 0,
+            "refine": 0,
+            "reroll": 0,
+            "socket": 0,
+            "fusion": 0,
+            "artifact": 0,
+            "formation": 0,
+            "beast": 0,
+            "puppet": 0,
+            "research": 0,
+            "synergy": 0,
+            "quest": 0,
+            "gather": 0,
+            "craft": 0,
+            "battle": 0,
+            "cultivate": 0,
+            "breakthrough": 0,
+            "explore": 0,
+            "trade": 0
+          },
+          "encounters": {
+            "pity": 0,
+            "found": [],
+            "claimed": []
+          },
+          "clock": 1796864400000,
+          "cultivationMs": 0,
+          "receipts": [],
+          "tracked": null
+        },
+        "optimization": {
+          "version": 1,
+          "automation": {
+            "enabled": false,
+            "offline": true,
+            "strategy": "balanced",
+            "intervalMs": 5000,
+            "nextAt": 1796864400000,
+            "clock": 1796864400000,
+            "budget": {
+              "periodLimit": "100",
+              "reservePercent": 20,
+              "reserveStones": "0",
+              "protectBreakthrough": true,
+              "itemReserve": {},
+              "itemLimit": 20
+            },
+            "weights": {
+              "cultivation": 30,
+              "combat": 20,
+              "equipment": 20,
+              "companions": 20,
+              "reserve": 10
+            },
+            "ledger": {
+              "day": 20797,
+              "opening": "32",
+              "spent": "0",
+              "byCategory": {
+                "cultivation": "0",
+                "combat": "0",
+                "equipment": "0",
+                "companions": "0"
+              },
+              "items": {},
+              "counts": {},
+              "farmBattles": 0
+            },
+            "actions": {
+              "AUTO-01": {
+                "enabled": true,
+                "options": {
+                  "mode": "steady"
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-02": {
+                "enabled": false,
+                "options": {
+                  "minChance": 90,
+                  "minGrade": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-03": {
+                "enabled": false,
+                "options": {
+                  "target": 60
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-04": {
+                "enabled": false,
+                "options": {
+                  "target": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-05": {
+                "enabled": false,
+                "options": {
+                  "item": "essence",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-06": {
+                "enabled": false,
+                "options": {
+                  "threshold": 35,
+                  "item": "hpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-07": {
+                "enabled": false,
+                "options": {
+                  "threshold": 25,
+                  "item": "mpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-08": {
+                "enabled": false,
+                "options": {
+                  "area": "",
+                  "maxBattles": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-09": {
+                "enabled": false,
+                "options": {
+                  "enemy": "",
+                  "limit": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-10": {
+                "enabled": false,
+                "options": {
+                  "beast": ""
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-11": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-12": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-13": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-14": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-15": {
+                "enabled": false,
+                "options": {
+                  "target": 5,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-16": {
+                "enabled": false,
+                "options": {
+                  "target": 3,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-17": {
+                "enabled": false,
+                "options": {
+                  "maxRarity": 0,
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-18": {
+                "enabled": false,
+                "options": {
+                  "artifact": "",
+                  "kind": "level",
+                  "target": 5,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-19": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-20": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "skill": "strike",
+                  "target": 2,
+                  "limit": 2
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-21": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "threshold": 25,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-22": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "target": 10,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-23": {
+                "enabled": false,
+                "options": {
+                  "formation": "",
+                  "index": 0,
+                  "target": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-24": {
+                "enabled": false,
+                "options": {
+                  "allowlist": [
+                    "hpPill",
+                    "mpPill"
+                  ],
+                  "stock": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              }
+            }
+          },
+          "domicile": {
+            "levels": {
+              "meditation": 0,
+              "field": 0,
+              "forge": 0,
+              "array": 0
+            },
+            "harvestDay": -1
+          },
+          "encounters": {
+            "day": -1,
+            "offers": []
+          },
+          "tower": {
+            "cleared": 0,
+            "active": null,
+            "lastResult": null
+          },
+          "journal": {
+            "serial": 0,
+            "entries": [],
+            "observedAt": 0,
+            "daily": []
+          }
+        }
+      },
+      "offsets": [
+        1000,
+        60000
+      ],
+      "claim": "job1",
+      "invalid": {
+        "path": [
+          "trades",
+          "queue",
+          0,
+          "recipe"
+        ],
+        "value": "missing-recipe"
+      }
+    },
+    {
+      "name": "dao",
+      "raw": {
+        "saveVersion": 8,
+        "gameVersion": "0.4.5-beta.1",
+        "id": "1e656df3-3ed2-4c09-bd72-b166e3e8d988",
+        "name": "Cold dao",
+        "avatar": "son",
+        "gender": "Nam",
+        "origin": "thuong",
+        "root": "moc",
+        "body": "pham",
+        "talent": "minh",
+        "difficulty": "normal",
+        "seed": "cold-persisted-dao",
+        "custom": {
+          "name": "Tùy Chỉnh",
+          "rate": 1,
+          "chance": 0,
+          "enemy": 1,
+          "reward": 1,
+          "hours": 8,
+          "loss": 0.14
+        },
+        "rng": 2754709213,
+        "createdAt": 1796864400000,
+        "lastAt": 1796864400000,
+        "worldMs": 0,
+        "stage": 13,
+        "realmLevel": 1,
+        "qi": "0",
+        "carry": 0,
+        "stones": "99972",
+        "inventory": {
+          "herb": 1,
+          "essence": 0,
+          "giftEssence": 5,
+          "channelEssence": 1,
+          "channelPill": 1,
+          "insightStone": 2,
+          "scrollPage": 2
+        },
+        "quality": "trung",
+        "hp": 515,
+        "training": true,
+        "autoBreak": false,
+        "threshold": 90,
+        "failures": 0,
+        "wins": 0,
+        "battle": null,
+        "logs": [
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Ngộ đạo trong 60 giây. Tu luyện đang bật sẽ tiếp tục tích lũy tu vi."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Lên cấp 2 và nhận 12 thuần thục."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Mở tầng 1 Nhâm Mạch."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Thức tỉnh hoặc nâng Tầm Thảo thêm một cấp."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Tăng một cấp Điều Tức."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Đã cập nhật đạo pháp."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Trang bị Dẫn Khí Quyết vào ô Tâm pháp."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Học vĩnh viễn Thanh Phong Kiếm Quyết."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Học vĩnh viễn Dẫn Khí Quyết."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Nhận sở trường của Kiếm Tu. Công pháp đã học được giữ lại."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+          }
+        ],
+        "clockWarn": false,
+        "healCarry": 0,
+        "journey": {
+          "area": "village",
+          "gear": [],
+          "equipped": {},
+          "serial": 0,
+          "locked": {},
+          "received": {
+            "giftEssence": {
+              "at": 1796864400000,
+              "source": "Bách Nghệ / Thương hội"
+            },
+            "channelEssence": {
+              "at": 1796864400000,
+              "source": "Bách Nghệ / Thương hội"
+            },
+            "channelPill": {
+              "at": 1796864400000,
+              "source": "Bách Nghệ / Thương hội"
+            },
+            "insightStone": {
+              "at": 1796864400000,
+              "source": "Bách Nghệ / Thương hội"
+            },
+            "scrollPage": {
+              "at": 1796864400000,
+              "source": "Bách Nghệ / Thương hội"
+            }
+          },
+          "visits": {
+            "village": 0
+          },
+          "bosses": {},
+          "hidden": {},
+          "claimed": [],
+          "bestRarity": -1,
+          "bestPlus": 0,
+          "latestRare": "",
+          "earned": "0",
+          "rewardQi": "0",
+          "fights": 0,
+          "lastFight": null,
+          "mp": 161,
+          "mpCarry": 0,
+          "pillReady": {},
+          "buffs": {},
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          },
+          "farm": {
+            "active": false,
+            "wait": 0,
+            "max": 10,
+            "losses": 2,
+            "rest": true,
+            "needPills": false,
+            "salvage": -1,
+            "sell": -1,
+            "session": {
+              "elapsed": 0,
+              "battles": 0,
+              "wins": 0,
+              "losses": 0,
+              "retreats": 0,
+              "streak": 0,
+              "stones": "0",
+              "qi": "0",
+              "drops": 0,
+              "pills": 0,
+              "spent": "0",
+              "reason": ""
+            }
+          }
+        },
+        "dao": {
+          "primary": "sword",
+          "secondary": null,
+          "paths": {
+            "sword": 1
+          },
+          "library": {
+            "sword1": {
+              "copies": 0,
+              "learned": true,
+              "level": 2,
+              "xp": 12,
+              "favorite": false,
+              "locked": false
+            },
+            "sword2": {
+              "copies": 0,
+              "learned": true,
+              "level": 1,
+              "xp": 0,
+              "locked": false,
+              "favorite": false
+            }
+          },
+          "slots": {
+            "heart": "sword1"
+          },
+          "arts": [
+            "swordArt1"
+          ],
+          "rules": {},
+          "artLevels": {},
+          "focus": "sword1",
+          "roots": [
+            "moc"
+          ],
+          "purity": 0,
+          "awake": 0,
+          "physique": "pham",
+          "evolutions": 0,
+          "gifts": {
+            "herbFinder": 1
+          },
+          "nodes": {
+            "training1": 1
+          },
+          "points": 11,
+          "realmCredit": 4,
+          "channels": {
+            "ren": 1
+          },
+          "foundation": 1,
+          "foundationMode": "quick",
+          "mind": 0,
+          "resolve": 0,
+          "wisdom": 0,
+          "demons": 0,
+          "karma": 0,
+          "merit": 0,
+          "insight": 0,
+          "study": {
+            "type": "study",
+            "target": "sword1",
+            "left": 60000
+          },
+          "taskTarget": "sword1",
+          "practiceCarry": 0,
+          "autoCarry": 0,
+          "inspiration": 0,
+          "preparation": {},
+          "legacies": {},
+          "fused": {},
+          "claimed": [],
+          "auto": {
+            "practice": false,
+            "mastery": false,
+            "insight": false,
+            "pages": false,
+            "meridian": false,
+            "foundation": false,
+            "calm": false,
+            "arts": true
+          },
+          "reserve": 20,
+          "budget": 100,
+          "spent": 0,
+          "limit": 3,
+          "uses": 0,
+          "builds": [
+            {
+              "id": "build1",
+              "name": "Tu luyện",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build2",
+              "name": "Săn quái",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "attack",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build3",
+              "name": "Khiêu chiến Boss",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "custom",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 60,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 65
+              }
+            },
+            {
+              "id": "build4",
+              "name": "Phòng thủ",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "defense",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 65,
+                "mp": 22,
+                "retreat": 15,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build5",
+              "name": "Tùy chỉnh",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "name": "Cold checkpoint",
+              "autoArts": true,
+              "slots": {
+                "heart": "sword1"
+              },
+              "arts": [
+                "swordArt1"
+              ],
+              "rules": {},
+              "gear": {},
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              },
+              "focus": "sword1",
+              "id": "build6"
+            }
+          ],
+          "buildSerial": 6,
+          "practiceTotal": 0,
+          "seen": {},
+          "receipts": []
+        },
+        "trades": {
+          "serial": 0,
+          "revision": 0,
+          "clock": 0,
+          "primary": null,
+          "secondary": null,
+          "jobs": {},
+          "plans": {},
+          "learned": {},
+          "queue": [],
+          "counts": {},
+          "claimed": {},
+          "field": [
+            null
+          ],
+          "mine": null,
+          "nodes": {},
+          "egg": null,
+          "pet": null,
+          "relic": null,
+          "spirit": null,
+          "sigils": {},
+          "array": null,
+          "charm": null,
+          "forecast": null,
+          "divineReady": 0,
+          "sealed": null,
+          "furnace": "clayFurnace",
+          "fire": "hearthFire",
+          "furnaces": {
+            "clayFurnace": 1
+          },
+          "fires": {
+            "hearthFire": 1
+          },
+          "poison": 0,
+          "boosts": {},
+          "merit": {},
+          "qualities": {},
+          "marks": {},
+          "favorite": {},
+          "market": {
+            "stock": {},
+            "auctions": [],
+            "orders": {},
+            "rep": 0,
+            "income": "0",
+            "expense": "0",
+            "history": []
+          },
+          "auto": {
+            "enabled": false,
+            "actions": [],
+            "recipe": null,
+            "budget": 0,
+            "reserve": 0,
+            "target": 1,
+            "spent": 0
+          },
+          "receipts": []
+        },
+        "expansion": {
+          "version": 1,
+          "artifacts": {
+            "owned": {},
+            "slots": {
+              "bound": null,
+              "combat": null,
+              "cultivation": null,
+              "exploration": null
+            }
+          },
+          "formations": {
+            "owned": {},
+            "combat": null,
+            "utility": null
+          },
+          "companions": {
+            "beasts": {},
+            "puppets": {},
+            "activeBeast": null,
+            "activePuppet": null,
+            "egg": null,
+            "expedition": null
+          },
+          "codex": {
+            "seen": {},
+            "claimed": [],
+            "research": {}
+          },
+          "quests": {
+            "daily": null,
+            "weekly": null,
+            "achievements": [],
+            "story": []
+          },
+          "counters": {
+            "enhance": 0,
+            "refine": 0,
+            "reroll": 0,
+            "socket": 0,
+            "fusion": 0,
+            "artifact": 0,
+            "formation": 0,
+            "beast": 0,
+            "puppet": 0,
+            "research": 0,
+            "synergy": 0,
+            "quest": 0,
+            "gather": 0,
+            "craft": 0,
+            "battle": 0,
+            "cultivate": 0,
+            "breakthrough": 0,
+            "explore": 0,
+            "trade": 0
+          },
+          "encounters": {
+            "pity": 0,
+            "found": [],
+            "claimed": []
+          },
+          "clock": 1796864400000,
+          "cultivationMs": 0,
+          "receipts": [],
+          "tracked": null
+        },
+        "optimization": {
+          "version": 1,
+          "automation": {
+            "enabled": false,
+            "offline": true,
+            "strategy": "balanced",
+            "intervalMs": 5000,
+            "nextAt": 1796864400000,
+            "clock": 1796864400000,
+            "budget": {
+              "periodLimit": "100",
+              "reservePercent": 20,
+              "reserveStones": "0",
+              "protectBreakthrough": true,
+              "itemReserve": {},
+              "itemLimit": 20
+            },
+            "weights": {
+              "cultivation": 30,
+              "combat": 20,
+              "equipment": 20,
+              "companions": 20,
+              "reserve": 10
+            },
+            "ledger": {
+              "day": 20797,
+              "opening": "32",
+              "spent": "0",
+              "byCategory": {
+                "cultivation": "0",
+                "combat": "0",
+                "equipment": "0",
+                "companions": "0"
+              },
+              "items": {},
+              "counts": {},
+              "farmBattles": 0
+            },
+            "actions": {
+              "AUTO-01": {
+                "enabled": true,
+                "options": {
+                  "mode": "steady"
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-02": {
+                "enabled": false,
+                "options": {
+                  "minChance": 90,
+                  "minGrade": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-03": {
+                "enabled": false,
+                "options": {
+                  "target": 60
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-04": {
+                "enabled": false,
+                "options": {
+                  "target": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-05": {
+                "enabled": false,
+                "options": {
+                  "item": "essence",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-06": {
+                "enabled": false,
+                "options": {
+                  "threshold": 35,
+                  "item": "hpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-07": {
+                "enabled": false,
+                "options": {
+                  "threshold": 25,
+                  "item": "mpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-08": {
+                "enabled": false,
+                "options": {
+                  "area": "",
+                  "maxBattles": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-09": {
+                "enabled": false,
+                "options": {
+                  "enemy": "",
+                  "limit": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-10": {
+                "enabled": false,
+                "options": {
+                  "beast": ""
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-11": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-12": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-13": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-14": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-15": {
+                "enabled": false,
+                "options": {
+                  "target": 5,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-16": {
+                "enabled": false,
+                "options": {
+                  "target": 3,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-17": {
+                "enabled": false,
+                "options": {
+                  "maxRarity": 0,
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-18": {
+                "enabled": false,
+                "options": {
+                  "artifact": "",
+                  "kind": "level",
+                  "target": 5,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-19": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-20": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "skill": "strike",
+                  "target": 2,
+                  "limit": 2
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-21": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "threshold": 25,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-22": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "target": 10,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-23": {
+                "enabled": false,
+                "options": {
+                  "formation": "",
+                  "index": 0,
+                  "target": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-24": {
+                "enabled": false,
+                "options": {
+                  "allowlist": [
+                    "hpPill",
+                    "mpPill"
+                  ],
+                  "stock": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              }
+            }
+          },
+          "domicile": {
+            "levels": {
+              "meditation": 0,
+              "field": 0,
+              "forge": 0,
+              "array": 0
+            },
+            "harvestDay": -1
+          },
+          "encounters": {
+            "day": -1,
+            "offers": []
+          },
+          "tower": {
+            "cleared": 0,
+            "active": null,
+            "lastResult": null
+          },
+          "journal": {
+            "serial": 0,
+            "entries": [],
+            "observedAt": 0,
+            "daily": []
+          }
+        }
+      },
+      "offsets": [
+        1000,
+        70000
+      ],
+      "invalid": {
+        "path": [
+          "dao",
+          "slots",
+          "heart"
+        ],
+        "value": "missing-book"
+      }
+    },
+    {
+      "name": "companions",
+      "raw": {
+        "saveVersion": 8,
+        "gameVersion": "0.4.5-beta.1",
+        "id": "2532d89f-0846-4eae-9483-31979056ff45",
+        "name": "Expansion private QA",
+        "avatar": "son",
+        "gender": "Không xác định",
+        "origin": "pham",
+        "root": "moc",
+        "body": "pham",
+        "talent": "minh",
+        "difficulty": "normal",
+        "seed": "expansion-private-parity",
+        "custom": {
+          "name": "Tùy Chỉnh",
+          "rate": 1,
+          "chance": 0,
+          "enemy": 1,
+          "reward": 1,
+          "hours": 8,
+          "loss": 0.14
+        },
+        "rng": 2017035933,
+        "createdAt": 1796864400000,
+        "lastAt": 1796864400000,
+        "worldMs": 0,
+        "stage": 9,
+        "realmLevel": 1,
+        "qi": "0",
+        "carry": 0,
+        "stones": "998993",
+        "inventory": {
+          "herb": 1,
+          "essence": 0,
+          "spiritEssence": 9985,
+          "formationInk": 9991,
+          "puppetCore": 9995
+        },
+        "quality": "trung",
+        "hp": 334,
+        "training": false,
+        "autoBreak": false,
+        "threshold": 90,
+        "failures": 0,
+        "wins": 0,
+        "battle": null,
+        "logs": [
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+          }
+        ],
+        "clockWarn": false,
+        "healCarry": 0,
+        "journey": {
+          "area": "village",
+          "gear": [],
+          "equipped": {},
+          "serial": 0,
+          "locked": {},
+          "received": {},
+          "visits": {
+            "village": 0
+          },
+          "bosses": {},
+          "hidden": {},
+          "claimed": [],
+          "bestRarity": -1,
+          "bestPlus": 0,
+          "latestRare": "",
+          "earned": "0",
+          "rewardQi": "0",
+          "fights": 0,
+          "lastFight": null,
+          "mp": 97,
+          "mpCarry": 0,
+          "pillReady": {},
+          "buffs": {},
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          },
+          "farm": {
+            "active": false,
+            "wait": 0,
+            "max": 10,
+            "losses": 2,
+            "rest": true,
+            "needPills": false,
+            "salvage": -1,
+            "sell": -1,
+            "session": {
+              "elapsed": 0,
+              "battles": 0,
+              "wins": 0,
+              "losses": 0,
+              "retreats": 0,
+              "streak": 0,
+              "stones": "0",
+              "qi": "0",
+              "drops": 0,
+              "pills": 0,
+              "spent": "0",
+              "reason": ""
+            }
+          }
+        },
+        "dao": {
+          "primary": null,
+          "secondary": null,
+          "paths": {},
+          "library": {
+            "sword1": {
+              "copies": 1,
+              "learned": false,
+              "level": 0,
+              "xp": 0,
+              "favorite": false,
+              "locked": false
+            }
+          },
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "artLevels": {},
+          "focus": null,
+          "roots": [
+            "moc"
+          ],
+          "purity": 0,
+          "awake": 0,
+          "physique": "pham",
+          "evolutions": 0,
+          "gifts": {},
+          "nodes": {},
+          "points": 9,
+          "realmCredit": 3,
+          "channels": {},
+          "foundation": 1,
+          "foundationMode": "quick",
+          "mind": 0,
+          "resolve": 0,
+          "wisdom": 0,
+          "demons": 0,
+          "karma": 0,
+          "merit": 0,
+          "insight": 0,
+          "study": null,
+          "taskTarget": null,
+          "practiceCarry": 0,
+          "autoCarry": 0,
+          "inspiration": 0,
+          "preparation": {},
+          "legacies": {},
+          "fused": {},
+          "claimed": [],
+          "auto": {
+            "practice": false,
+            "mastery": false,
+            "insight": false,
+            "pages": false,
+            "meridian": false,
+            "foundation": false,
+            "calm": false,
+            "arts": false
+          },
+          "reserve": 20,
+          "budget": 100,
+          "spent": 0,
+          "limit": 3,
+          "uses": 0,
+          "builds": [
+            {
+              "id": "build1",
+              "name": "Tu luyện",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build2",
+              "name": "Săn quái",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "attack",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build3",
+              "name": "Khiêu chiến Boss",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "custom",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 60,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 65
+              }
+            },
+            {
+              "id": "build4",
+              "name": "Phòng thủ",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "defense",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 65,
+                "mp": 22,
+                "retreat": 15,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build5",
+              "name": "Tùy chỉnh",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            }
+          ],
+          "buildSerial": 5,
+          "practiceTotal": 0,
+          "seen": {},
+          "receipts": []
+        },
+        "trades": {
+          "serial": 0,
+          "revision": 0,
+          "clock": 0,
+          "primary": null,
+          "secondary": null,
+          "jobs": {},
+          "plans": {},
+          "learned": {},
+          "queue": [],
+          "counts": {},
+          "claimed": {},
+          "field": [
+            null
+          ],
+          "mine": null,
+          "nodes": {},
+          "egg": null,
+          "pet": null,
+          "relic": null,
+          "spirit": null,
+          "sigils": {},
+          "array": null,
+          "charm": null,
+          "forecast": null,
+          "divineReady": 0,
+          "sealed": null,
+          "furnace": "clayFurnace",
+          "fire": "hearthFire",
+          "furnaces": {
+            "clayFurnace": 1
+          },
+          "fires": {
+            "hearthFire": 1
+          },
+          "poison": 0,
+          "boosts": {},
+          "merit": {},
+          "qualities": {},
+          "marks": {},
+          "favorite": {},
+          "market": {
+            "stock": {},
+            "auctions": [],
+            "orders": {},
+            "rep": 0,
+            "income": "0",
+            "expense": "0",
+            "history": []
+          },
+          "auto": {
+            "enabled": false,
+            "actions": [],
+            "recipe": null,
+            "budget": 0,
+            "reserve": 0,
+            "target": 1,
+            "spent": 0
+          },
+          "receipts": []
+        },
+        "expansion": {
+          "version": 1,
+          "artifacts": {
+            "owned": {
+              "artifact_bell_1": {
+                "level": 2,
+                "refine": 0,
+                "awakening": 0,
+                "spirit": 0
+              },
+              "artifact_sword_2": {
+                "level": 1,
+                "refine": 0,
+                "awakening": 0,
+                "spirit": 0
+              }
+            },
+            "slots": {
+              "bound": "artifact_bell_1",
+              "combat": "artifact_sword_2",
+              "cultivation": null,
+              "exploration": null
+            }
+          },
+          "formations": {
+            "owned": {
+              "formation_combat_3": {
+                "core": 2,
+                "flags": [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "formation_cultivation_1": {
+                "core": 2,
+                "flags": [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            "combat": "formation_combat_3",
+            "utility": "formation_cultivation_1"
+          },
+          "companions": {
+            "beasts": {
+              "beast_exclusive_3": {
+                "id": "beast_exclusive_3",
+                "level": 121,
+                "qi": "0",
+                "xp": 0,
+                "quality": 1,
+                "evolution": 0,
+                "bond": 1,
+                "health": 10000,
+                "mana": 10000,
+                "energy": 100,
+                "carry": 0,
+                "skills": {
+                  "strike": 1,
+                  "elemental": 1,
+                  "support": 1,
+                  "ultimate": 1
+                },
+                "equipped": {},
+                "strategy": "balanced",
+                "legacy": null
+              }
+            },
+            "puppets": {
+              "puppet_3": {
+                "id": "puppet_3",
+                "level": 121,
+                "qi": "0",
+                "xp": 0,
+                "quality": 1,
+                "evolution": 0,
+                "bond": 1,
+                "health": 10000,
+                "mana": 10000,
+                "energy": 100,
+                "carry": 0,
+                "skills": {
+                  "strike": 1,
+                  "elemental": 1,
+                  "support": 1,
+                  "ultimate": 1
+                },
+                "equipped": {},
+                "strategy": "balanced",
+                "legacy": null
+              }
+            },
+            "activeBeast": "beast_exclusive_3",
+            "activePuppet": "puppet_3",
+            "egg": null,
+            "expedition": null
+          },
+          "codex": {
+            "seen": {
+              "artifact:artifact_bell_1": true,
+              "artifact:artifact_sword_2": true,
+              "formation:formation_combat_3": true,
+              "formation:formation_cultivation_1": true,
+              "beast:beast_exclusive_3": true,
+              "puppet:puppet_3": true
+            },
+            "claimed": [],
+            "research": {}
+          },
+          "quests": {
+            "daily": null,
+            "weekly": null,
+            "achievements": [],
+            "story": []
+          },
+          "counters": {
+            "enhance": 0,
+            "refine": 0,
+            "reroll": 0,
+            "socket": 0,
+            "fusion": 0,
+            "artifact": 3,
+            "formation": 4,
+            "beast": 4,
+            "puppet": 4,
+            "research": 0,
+            "synergy": 0,
+            "quest": 0,
+            "gather": 0,
+            "craft": 0,
+            "battle": 0,
+            "cultivate": 0,
+            "breakthrough": 0,
+            "explore": 0,
+            "trade": 0
+          },
+          "encounters": {
+            "pity": 0,
+            "found": [],
+            "claimed": []
+          },
+          "clock": 1796864400000,
+          "cultivationMs": 0,
+          "receipts": [],
+          "tracked": null
+        },
+        "optimization": {
+          "version": 1,
+          "automation": {
+            "enabled": false,
+            "offline": true,
+            "strategy": "balanced",
+            "intervalMs": 5000,
+            "nextAt": 1796864400000,
+            "clock": 1796864400000,
+            "budget": {
+              "periodLimit": "100",
+              "reservePercent": 20,
+              "reserveStones": "0",
+              "protectBreakthrough": true,
+              "itemReserve": {},
+              "itemLimit": 20
+            },
+            "weights": {
+              "cultivation": 30,
+              "combat": 20,
+              "equipment": 20,
+              "companions": 20,
+              "reserve": 10
+            },
+            "ledger": {
+              "day": 20797,
+              "opening": "12",
+              "spent": "0",
+              "byCategory": {
+                "cultivation": "0",
+                "combat": "0",
+                "equipment": "0",
+                "companions": "0"
+              },
+              "items": {},
+              "counts": {},
+              "farmBattles": 0
+            },
+            "actions": {
+              "AUTO-01": {
+                "enabled": true,
+                "options": {
+                  "mode": "steady"
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-02": {
+                "enabled": false,
+                "options": {
+                  "minChance": 90,
+                  "minGrade": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-03": {
+                "enabled": false,
+                "options": {
+                  "target": 60
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-04": {
+                "enabled": false,
+                "options": {
+                  "target": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-05": {
+                "enabled": false,
+                "options": {
+                  "item": "essence",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-06": {
+                "enabled": false,
+                "options": {
+                  "threshold": 35,
+                  "item": "hpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-07": {
+                "enabled": false,
+                "options": {
+                  "threshold": 25,
+                  "item": "mpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-08": {
+                "enabled": false,
+                "options": {
+                  "area": "",
+                  "maxBattles": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-09": {
+                "enabled": false,
+                "options": {
+                  "enemy": "",
+                  "limit": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-10": {
+                "enabled": false,
+                "options": {
+                  "beast": ""
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-11": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-12": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-13": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-14": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-15": {
+                "enabled": false,
+                "options": {
+                  "target": 5,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-16": {
+                "enabled": false,
+                "options": {
+                  "target": 3,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-17": {
+                "enabled": false,
+                "options": {
+                  "maxRarity": 0,
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-18": {
+                "enabled": false,
+                "options": {
+                  "artifact": "",
+                  "kind": "level",
+                  "target": 5,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-19": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-20": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "skill": "strike",
+                  "target": 2,
+                  "limit": 2
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-21": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "threshold": 25,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-22": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "target": 10,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-23": {
+                "enabled": false,
+                "options": {
+                  "formation": "",
+                  "index": 0,
+                  "target": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-24": {
+                "enabled": false,
+                "options": {
+                  "allowlist": [
+                    "hpPill",
+                    "mpPill"
+                  ],
+                  "stock": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              }
+            }
+          },
+          "domicile": {
+            "levels": {
+              "meditation": 0,
+              "field": 0,
+              "forge": 0,
+              "array": 0
+            },
+            "harvestDay": -1
+          },
+          "encounters": {
+            "day": -1,
+            "offers": []
+          },
+          "tower": {
+            "cleared": 0,
+            "active": null,
+            "lastResult": null
+          },
+          "journal": {
+            "serial": 0,
+            "entries": [],
+            "observedAt": 0,
+            "daily": []
+          }
+        }
+      },
+      "offsets": [
+        1000,
+        60000,
+        160000
+      ],
+      "action": "duplicateArtifact",
+      "invalid": {
+        "path": [
+          "expansion",
+          "artifacts",
+          "owned",
+          "missing-artifact"
+        ],
+        "value": {
+          "level": 2,
+          "refine": 0,
+          "awakening": 0,
+          "spirit": 0
+        }
+      }
+    },
+    {
+      "name": "companion-battle",
+      "raw": {
+        "saveVersion": 8,
+        "gameVersion": "0.4.5-beta.1",
+        "id": "2532d89f-0846-4eae-9483-31979056ff45",
+        "name": "Expansion private QA",
+        "avatar": "son",
+        "gender": "Không xác định",
+        "origin": "pham",
+        "root": "moc",
+        "body": "pham",
+        "talent": "minh",
+        "difficulty": "normal",
+        "seed": "expansion-private-parity",
+        "custom": {
+          "name": "Tùy Chỉnh",
+          "rate": 1,
+          "chance": 0,
+          "enemy": 1,
+          "reward": 1,
+          "hours": 8,
+          "loss": 0.14
+        },
+        "rng": 1750226776,
+        "createdAt": 1796864400000,
+        "lastAt": 1796864400000,
+        "worldMs": 0,
+        "stage": 9,
+        "realmLevel": 1,
+        "qi": "0",
+        "carry": 0,
+        "stones": "998993",
+        "inventory": {
+          "herb": 1,
+          "essence": 0,
+          "spiritEssence": 9985,
+          "formationInk": 9991,
+          "puppetCore": 9995
+        },
+        "quality": "trung",
+        "hp": 334,
+        "training": false,
+        "autoBreak": false,
+        "threshold": 90,
+        "failures": 0,
+        "wins": 0,
+        "battle": {
+          "model": 2,
+          "id": "hydra",
+          "elapsed": 0,
+          "nextP": 900,
+          "nextE": 600,
+          "nextPulse": 1000,
+          "rng": 1750226776,
+          "p": {
+            "s": {
+              "accuracy": 0.96,
+              "dodge": 0.04,
+              "pierce": 0.015,
+              "resist": 0.02,
+              "leech": 0,
+              "regen": 0,
+              "statusResist": 0.06,
+              "elemental": 0.055,
+              "critDamage": 1.6,
+              "hp": 334,
+              "atk": 37,
+              "def": 15,
+              "speed": 14,
+              "mana": 97,
+              "stamina": 87,
+              "spirit": 26,
+              "crit": 0.1,
+              "rate": 26.498978313368145,
+              "age": 16,
+              "life": 350
+            },
+            "hp": 334,
+            "mp": 97,
+            "element": "moc",
+            "fx": {},
+            "cd": {}
+          },
+          "e": {
+            "s": {
+              "hp": 328,
+              "atk": 38,
+              "def": 13,
+              "speed": 16,
+              "mana": 108,
+              "reward": 80,
+              "crit": 0.17,
+              "critDamage": 1.5,
+              "accuracy": 0.94,
+              "dodge": 0.035,
+              "pierce": 0.12,
+              "resist": 0.09,
+              "leech": 0,
+              "regen": 0,
+              "statusResist": 0.55,
+              "elemental": 0.05
+            },
+            "hp": 328,
+            "mp": 108,
+            "element": "thuy",
+            "fx": {},
+            "cd": {}
+          },
+          "pills": 0,
+          "turns": 0,
+          "phase": 1,
+          "lines": [
+            {
+              "ms": 0,
+              "text": "Nhập trận tại Vạn Thú Cốc."
+            },
+            {
+              "ms": 0,
+              "text": "Bích Ngọc Kỳ Lân · Thanh Đồng Linh Cơ cùng xuất chiến."
+            },
+            {
+              "ms": 0,
+              "text": "Chiến trận đã triển khai: tăng phòng ngự 1%."
+            }
+          ],
+          "last": "Chiến trận đã triển khai: tăng phòng ngự 1%.",
+          "started": 1796864400000,
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          },
+          "factor": {
+            "name": "Bình Thường",
+            "rate": 1,
+            "chance": 0,
+            "enemy": 1,
+            "reward": 1,
+            "hours": 8,
+            "loss": 0.14
+          },
+          "talent": "minh",
+          "relic": null,
+          "relicAt": 0,
+          "farming": false,
+          "low": false,
+          "damageSources": {
+            "basic": 0,
+            "skills": 0,
+            "artifact": 0,
+            "synergy": 0,
+            "beast": 0,
+            "puppet": 0,
+            "dot": 0
+          },
+          "turnRules": 1,
+          "actionCount": 0,
+          "damageDealt": 0,
+          "damageTaken": 0,
+          "daoCombat": {
+            "path": null,
+            "enabled": true,
+            "skills": [],
+            "hit": false,
+            "hitCount": 0,
+            "pillPower": 0
+          },
+          "allies": [
+            {
+              "id": "beast_exclusive_3",
+              "kind": "beast",
+              "name": "Bích Ngọc Kỳ Lân",
+              "s": {
+                "hp": 140,
+                "mana": 44,
+                "atk": 4,
+                "def": 5,
+                "speed": 11,
+                "crit": 0.08,
+                "critDamage": 1.4,
+                "accuracy": 0.94,
+                "dodge": 0.025,
+                "pierce": 0.02,
+                "resist": 0.02,
+                "leech": 0,
+                "regen": 0,
+                "statusResist": 0.08,
+                "elemental": 0.04
+              },
+              "hp": 140,
+              "mp": 44,
+              "element": "thuy",
+              "fx": {},
+              "cd": {},
+              "ready": 800,
+              "pulseAt": 1000,
+              "energy": 100,
+              "strategy": "balanced",
+              "skills": {
+                "strike": 1,
+                "elemental": 1,
+                "support": 1,
+                "ultimate": 1
+              },
+              "actions": 0
+            },
+            {
+              "id": "puppet_3",
+              "kind": "puppet",
+              "name": "Thanh Đồng Linh Cơ",
+              "s": {
+                "hp": 201,
+                "mana": 44,
+                "atk": 7,
+                "def": 8,
+                "speed": 12,
+                "crit": 0.08,
+                "critDamage": 1.4,
+                "accuracy": 0.94,
+                "dodge": 0.025,
+                "pierce": 0.02,
+                "resist": 0.02,
+                "leech": 0,
+                "regen": 0,
+                "statusResist": 0.08,
+                "elemental": 0.04
+              },
+              "hp": 201,
+              "mp": 44,
+              "element": "thuy",
+              "fx": {},
+              "cd": {},
+              "ready": 800,
+              "pulseAt": 1000,
+              "energy": 100,
+              "strategy": "balanced",
+              "skills": {
+                "strike": 1,
+                "elemental": 1,
+                "support": 1,
+                "ultimate": 1
+              },
+              "actions": 0
+            }
+          ],
+          "expansionCombat": {
+            "version": 1,
+            "artifact": {
+              "id": "artifact_sword_2",
+              "element": "moc",
+              "kind": "sword",
+              "level": 1,
+              "power": 0.184,
+              "cooldown": 8000,
+              "next": 1600
+            },
+            "formation": {
+              "id": "formation_combat_3",
+              "power": 0.009000000000000001
+            },
+            "active": [
+              "beast_artifact_thuy",
+              "puppet_formation_thuy",
+              "fourfold_concord"
+            ],
+            "synergies": [
+              {
+                "id": "beast_artifact_thuy",
+                "name": "Thủy Linh Hộ Bảo",
+                "kind": "damage",
+                "power": 0.1,
+                "element": "thuy",
+                "cooldown": 8000
+              },
+              {
+                "id": "puppet_formation_thuy",
+                "name": "Thủy Cơ Trấn Trận",
+                "kind": "shield",
+                "power": 0.025,
+                "element": "thuy",
+                "cooldown": 10000
+              },
+              {
+                "id": "fourfold_concord",
+                "name": "Vạn Pháp Cùng Về",
+                "kind": "damage",
+                "power": 0.18,
+                "element": "kim",
+                "cooldown": 10000
+              }
+            ],
+            "synergyAt": 2200,
+            "synergyCursor": 0,
+            "damage": 0,
+            "healing": 0,
+            "shielding": 0
+          },
+          "receipt": "2532d89f-0846-4eae-9483-31979056ff45/1/1796864400000"
+        },
+        "logs": [
+          {
+            "at": 1796864400000,
+            "type": "boss",
+            "text": "Giao chiến với Vạn Thú Chi Vương."
+          },
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+          }
+        ],
+        "clockWarn": false,
+        "healCarry": 0,
+        "journey": {
+          "area": "valley",
+          "gear": [],
+          "equipped": {},
+          "serial": 0,
+          "locked": {},
+          "received": {},
+          "visits": {
+            "village": 0,
+            "valley": 5
+          },
+          "bosses": {},
+          "hidden": {},
+          "claimed": [],
+          "bestRarity": -1,
+          "bestPlus": 0,
+          "latestRare": "",
+          "earned": "0",
+          "rewardQi": "0",
+          "fights": 1,
+          "lastFight": null,
+          "mp": 97,
+          "mpCarry": 0,
+          "pillReady": {},
+          "buffs": {},
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          },
+          "farm": {
+            "active": false,
+            "wait": 0,
+            "max": 10,
+            "losses": 2,
+            "rest": true,
+            "needPills": false,
+            "salvage": -1,
+            "sell": -1,
+            "session": {
+              "elapsed": 0,
+              "battles": 0,
+              "wins": 0,
+              "losses": 0,
+              "retreats": 0,
+              "streak": 0,
+              "stones": "0",
+              "qi": "0",
+              "drops": 0,
+              "pills": 0,
+              "spent": "0",
+              "reason": ""
+            }
+          }
+        },
+        "dao": {
+          "primary": null,
+          "secondary": null,
+          "paths": {},
+          "library": {
+            "sword1": {
+              "copies": 1,
+              "learned": false,
+              "level": 0,
+              "xp": 0,
+              "favorite": false,
+              "locked": false
+            }
+          },
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "artLevels": {},
+          "focus": null,
+          "roots": [
+            "moc"
+          ],
+          "purity": 0,
+          "awake": 0,
+          "physique": "pham",
+          "evolutions": 0,
+          "gifts": {},
+          "nodes": {},
+          "points": 9,
+          "realmCredit": 3,
+          "channels": {},
+          "foundation": 1,
+          "foundationMode": "quick",
+          "mind": 0,
+          "resolve": 0,
+          "wisdom": 0,
+          "demons": 0,
+          "karma": 0,
+          "merit": 0,
+          "insight": 0,
+          "study": null,
+          "taskTarget": null,
+          "practiceCarry": 0,
+          "autoCarry": 0,
+          "inspiration": 0,
+          "preparation": {},
+          "legacies": {},
+          "fused": {},
+          "claimed": [],
+          "auto": {
+            "practice": false,
+            "mastery": false,
+            "insight": false,
+            "pages": false,
+            "meridian": false,
+            "foundation": false,
+            "calm": false,
+            "arts": false
+          },
+          "reserve": 20,
+          "budget": 100,
+          "spent": 0,
+          "limit": 3,
+          "uses": 0,
+          "builds": [
+            {
+              "id": "build1",
+              "name": "Tu luyện",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build2",
+              "name": "Săn quái",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "attack",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build3",
+              "name": "Khiêu chiến Boss",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "custom",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 60,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 65
+              }
+            },
+            {
+              "id": "build4",
+              "name": "Phòng thủ",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "defense",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 65,
+                "mp": 22,
+                "retreat": 15,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build5",
+              "name": "Tùy chỉnh",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            }
+          ],
+          "buildSerial": 5,
+          "practiceTotal": 0,
+          "seen": {},
+          "receipts": []
+        },
+        "trades": {
+          "serial": 0,
+          "revision": 0,
+          "clock": 0,
+          "primary": null,
+          "secondary": null,
+          "jobs": {},
+          "plans": {},
+          "learned": {},
+          "queue": [],
+          "counts": {},
+          "claimed": {},
+          "field": [
+            null
+          ],
+          "mine": null,
+          "nodes": {},
+          "egg": null,
+          "pet": null,
+          "relic": null,
+          "spirit": null,
+          "sigils": {},
+          "array": null,
+          "charm": null,
+          "forecast": null,
+          "divineReady": 0,
+          "sealed": null,
+          "furnace": "clayFurnace",
+          "fire": "hearthFire",
+          "furnaces": {
+            "clayFurnace": 1
+          },
+          "fires": {
+            "hearthFire": 1
+          },
+          "poison": 0,
+          "boosts": {},
+          "merit": {},
+          "qualities": {},
+          "marks": {},
+          "favorite": {},
+          "market": {
+            "stock": {},
+            "auctions": [],
+            "orders": {},
+            "rep": 0,
+            "income": "0",
+            "expense": "0",
+            "history": []
+          },
+          "auto": {
+            "enabled": false,
+            "actions": [],
+            "recipe": null,
+            "budget": 0,
+            "reserve": 0,
+            "target": 1,
+            "spent": 0
+          },
+          "receipts": []
+        },
+        "expansion": {
+          "version": 1,
+          "artifacts": {
+            "owned": {
+              "artifact_bell_1": {
+                "level": 2,
+                "refine": 0,
+                "awakening": 0,
+                "spirit": 0
+              },
+              "artifact_sword_2": {
+                "level": 1,
+                "refine": 0,
+                "awakening": 0,
+                "spirit": 0
+              }
+            },
+            "slots": {
+              "bound": "artifact_bell_1",
+              "combat": "artifact_sword_2",
+              "cultivation": null,
+              "exploration": null
+            }
+          },
+          "formations": {
+            "owned": {
+              "formation_combat_3": {
+                "core": 2,
+                "flags": [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              },
+              "formation_cultivation_1": {
+                "core": 2,
+                "flags": [
+                  1,
+                  1,
+                  1,
+                  1
+                ]
+              }
+            },
+            "combat": "formation_combat_3",
+            "utility": "formation_cultivation_1"
+          },
+          "companions": {
+            "beasts": {
+              "beast_exclusive_3": {
+                "id": "beast_exclusive_3",
+                "level": 121,
+                "qi": "0",
+                "xp": 0,
+                "quality": 1,
+                "evolution": 0,
+                "bond": 1,
+                "health": 10000,
+                "mana": 10000,
+                "energy": 100,
+                "carry": 0,
+                "skills": {
+                  "strike": 1,
+                  "elemental": 1,
+                  "support": 1,
+                  "ultimate": 1
+                },
+                "equipped": {},
+                "strategy": "balanced",
+                "legacy": null
+              }
+            },
+            "puppets": {
+              "puppet_3": {
+                "id": "puppet_3",
+                "level": 121,
+                "qi": "0",
+                "xp": 0,
+                "quality": 1,
+                "evolution": 0,
+                "bond": 1,
+                "health": 10000,
+                "mana": 10000,
+                "energy": 100,
+                "carry": 0,
+                "skills": {
+                  "strike": 1,
+                  "elemental": 1,
+                  "support": 1,
+                  "ultimate": 1
+                },
+                "equipped": {},
+                "strategy": "balanced",
+                "legacy": null
+              }
+            },
+            "activeBeast": "beast_exclusive_3",
+            "activePuppet": "puppet_3",
+            "egg": null,
+            "expedition": null
+          },
+          "codex": {
+            "seen": {
+              "artifact:artifact_bell_1": true,
+              "artifact:artifact_sword_2": true,
+              "formation:formation_combat_3": true,
+              "formation:formation_cultivation_1": true,
+              "beast:beast_exclusive_3": true,
+              "puppet:puppet_3": true,
+              "synergy:beast_artifact_thuy": true,
+              "synergy:puppet_formation_thuy": true,
+              "synergy:fourfold_concord": true
+            },
+            "claimed": [],
+            "research": {}
+          },
+          "quests": {
+            "daily": null,
+            "weekly": null,
+            "achievements": [],
+            "story": []
+          },
+          "counters": {
+            "enhance": 0,
+            "refine": 0,
+            "reroll": 0,
+            "socket": 0,
+            "fusion": 0,
+            "artifact": 3,
+            "formation": 4,
+            "beast": 4,
+            "puppet": 4,
+            "research": 0,
+            "synergy": 0,
+            "quest": 0,
+            "gather": 0,
+            "craft": 0,
+            "battle": 0,
+            "cultivate": 0,
+            "breakthrough": 0,
+            "explore": 0,
+            "trade": 0
+          },
+          "encounters": {
+            "pity": 0,
+            "found": [],
+            "claimed": []
+          },
+          "clock": 1796864400000,
+          "cultivationMs": 0,
+          "receipts": [],
+          "tracked": null
+        },
+        "optimization": {
+          "version": 1,
+          "automation": {
+            "enabled": false,
+            "offline": true,
+            "strategy": "balanced",
+            "intervalMs": 5000,
+            "nextAt": 1796864400000,
+            "clock": 1796864400000,
+            "budget": {
+              "periodLimit": "100",
+              "reservePercent": 20,
+              "reserveStones": "0",
+              "protectBreakthrough": true,
+              "itemReserve": {},
+              "itemLimit": 20
+            },
+            "weights": {
+              "cultivation": 30,
+              "combat": 20,
+              "equipment": 20,
+              "companions": 20,
+              "reserve": 10
+            },
+            "ledger": {
+              "day": 20797,
+              "opening": "12",
+              "spent": "0",
+              "byCategory": {
+                "cultivation": "0",
+                "combat": "0",
+                "equipment": "0",
+                "companions": "0"
+              },
+              "items": {},
+              "counts": {},
+              "farmBattles": 0
+            },
+            "actions": {
+              "AUTO-01": {
+                "enabled": true,
+                "options": {
+                  "mode": "steady"
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-02": {
+                "enabled": false,
+                "options": {
+                  "minChance": 90,
+                  "minGrade": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-03": {
+                "enabled": false,
+                "options": {
+                  "target": 60
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-04": {
+                "enabled": false,
+                "options": {
+                  "target": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-05": {
+                "enabled": false,
+                "options": {
+                  "item": "essence",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-06": {
+                "enabled": false,
+                "options": {
+                  "threshold": 35,
+                  "item": "hpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-07": {
+                "enabled": false,
+                "options": {
+                  "threshold": 25,
+                  "item": "mpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-08": {
+                "enabled": false,
+                "options": {
+                  "area": "",
+                  "maxBattles": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-09": {
+                "enabled": false,
+                "options": {
+                  "enemy": "",
+                  "limit": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-10": {
+                "enabled": false,
+                "options": {
+                  "beast": ""
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-11": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-12": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-13": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-14": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-15": {
+                "enabled": false,
+                "options": {
+                  "target": 5,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-16": {
+                "enabled": false,
+                "options": {
+                  "target": 3,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-17": {
+                "enabled": false,
+                "options": {
+                  "maxRarity": 0,
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-18": {
+                "enabled": false,
+                "options": {
+                  "artifact": "",
+                  "kind": "level",
+                  "target": 5,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-19": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-20": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "skill": "strike",
+                  "target": 2,
+                  "limit": 2
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-21": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "threshold": 25,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-22": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "target": 10,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-23": {
+                "enabled": false,
+                "options": {
+                  "formation": "",
+                  "index": 0,
+                  "target": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-24": {
+                "enabled": false,
+                "options": {
+                  "allowlist": [
+                    "hpPill",
+                    "mpPill"
+                  ],
+                  "stock": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              }
+            }
+          },
+          "domicile": {
+            "levels": {
+              "meditation": 0,
+              "field": 0,
+              "forge": 0,
+              "array": 0
+            },
+            "harvestDay": -1
+          },
+          "encounters": {
+            "day": -1,
+            "offers": []
+          },
+          "tower": {
+            "cleared": 0,
+            "active": null,
+            "lastResult": null
+          },
+          "journal": {
+            "serial": 0,
+            "entries": [],
+            "observedAt": 0,
+            "daily": []
+          }
+        }
+      },
+      "offsets": [
+        1000,
+        60000,
+        160000
+      ],
+      "action": null,
+      "invalid": {
+        "path": [
+          "battle",
+          "allies",
+          0,
+          "id"
+        ],
+        "value": "missing-beast"
+      }
+    },
+    {
+      "name": "incubation",
+      "raw": {
+        "saveVersion": 8,
+        "gameVersion": "0.4.5-beta.1",
+        "id": "4cc9fc9d-add4-443e-b755-5c43713edcd4",
+        "name": "Expansion private QA",
+        "avatar": "son",
+        "gender": "Không xác định",
+        "origin": "pham",
+        "root": "moc",
+        "body": "pham",
+        "talent": "minh",
+        "difficulty": "normal",
+        "seed": "expansion-private-parity",
+        "custom": {
+          "name": "Tùy Chỉnh",
+          "rate": 1,
+          "chance": 0,
+          "enemy": 1,
+          "reward": 1,
+          "hours": 8,
+          "loss": 0.14
+        },
+        "rng": 2017035933,
+        "createdAt": 1796864400000,
+        "lastAt": 1796864400000,
+        "worldMs": 0,
+        "stage": 9,
+        "realmLevel": 1,
+        "qi": "0",
+        "carry": 0,
+        "stones": "999847",
+        "inventory": {
+          "herb": 1,
+          "essence": 0,
+          "spiritEssence": 10000,
+          "formationInk": 10000,
+          "puppetCore": 10000
+        },
+        "quality": "trung",
+        "hp": 116,
+        "training": false,
+        "autoBreak": false,
+        "threshold": 90,
+        "failures": 0,
+        "wins": 0,
+        "battle": null,
+        "logs": [
+          {
+            "at": 1796864400000,
+            "type": "system",
+            "text": "Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn."
+          }
+        ],
+        "clockWarn": false,
+        "healCarry": 0,
+        "journey": {
+          "area": "village",
+          "gear": [],
+          "equipped": {},
+          "serial": 0,
+          "locked": {},
+          "received": {},
+          "visits": {
+            "village": 0
+          },
+          "bosses": {},
+          "hidden": {},
+          "claimed": [],
+          "bestRarity": -1,
+          "bestPlus": 0,
+          "latestRare": "",
+          "earned": "0",
+          "rewardQi": "0",
+          "fights": 0,
+          "lastFight": null,
+          "mp": 35,
+          "mpCarry": 0,
+          "pillReady": {},
+          "buffs": {},
+          "tactic": "balanced",
+          "strategy": {
+            "priority": [
+              "slash",
+              "venom",
+              "shield",
+              "mend"
+            ],
+            "hp": 42,
+            "mp": 22,
+            "retreat": 0,
+            "maxPills": 2,
+            "guard": 55
+          },
+          "farm": {
+            "active": false,
+            "wait": 0,
+            "max": 10,
+            "losses": 2,
+            "rest": true,
+            "needPills": false,
+            "salvage": -1,
+            "sell": -1,
+            "session": {
+              "elapsed": 0,
+              "battles": 0,
+              "wins": 0,
+              "losses": 0,
+              "retreats": 0,
+              "streak": 0,
+              "stones": "0",
+              "qi": "0",
+              "drops": 0,
+              "pills": 0,
+              "spent": "0",
+              "reason": ""
+            }
+          }
+        },
+        "dao": {
+          "primary": null,
+          "secondary": null,
+          "paths": {},
+          "library": {
+            "sword1": {
+              "copies": 1,
+              "learned": false,
+              "level": 0,
+              "xp": 0,
+              "favorite": false,
+              "locked": false
+            }
+          },
+          "slots": {},
+          "arts": [],
+          "rules": {},
+          "artLevels": {},
+          "focus": null,
+          "roots": [
+            "moc"
+          ],
+          "purity": 0,
+          "awake": 0,
+          "physique": "pham",
+          "evolutions": 0,
+          "gifts": {},
+          "nodes": {},
+          "points": 9,
+          "realmCredit": 3,
+          "channels": {},
+          "foundation": 1,
+          "foundationMode": "quick",
+          "mind": 0,
+          "resolve": 0,
+          "wisdom": 0,
+          "demons": 0,
+          "karma": 0,
+          "merit": 0,
+          "insight": 0,
+          "study": null,
+          "taskTarget": null,
+          "practiceCarry": 0,
+          "autoCarry": 0,
+          "inspiration": 0,
+          "preparation": {},
+          "legacies": {},
+          "fused": {},
+          "claimed": [],
+          "auto": {
+            "practice": false,
+            "mastery": false,
+            "insight": false,
+            "pages": false,
+            "meridian": false,
+            "foundation": false,
+            "calm": false,
+            "arts": false
+          },
+          "reserve": 20,
+          "budget": 100,
+          "spent": 0,
+          "limit": 3,
+          "uses": 0,
+          "builds": [
+            {
+              "id": "build1",
+              "name": "Tu luyện",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build2",
+              "name": "Săn quái",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "attack",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build3",
+              "name": "Khiêu chiến Boss",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "custom",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 60,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 65
+              }
+            },
+            {
+              "id": "build4",
+              "name": "Phòng thủ",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "defense",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 65,
+                "mp": 22,
+                "retreat": 15,
+                "maxPills": 2,
+                "guard": 55
+              }
+            },
+            {
+              "id": "build5",
+              "name": "Tùy chỉnh",
+              "slots": {},
+              "arts": [],
+              "rules": {},
+              "gear": {},
+              "focus": null,
+              "tactic": "balanced",
+              "strategy": {
+                "priority": [
+                  "slash",
+                  "venom",
+                  "shield",
+                  "mend"
+                ],
+                "hp": 42,
+                "mp": 22,
+                "retreat": 0,
+                "maxPills": 2,
+                "guard": 55
+              }
+            }
+          ],
+          "buildSerial": 5,
+          "practiceTotal": 0,
+          "seen": {},
+          "receipts": []
+        },
+        "trades": {
+          "serial": 0,
+          "revision": 0,
+          "clock": 0,
+          "primary": null,
+          "secondary": null,
+          "jobs": {},
+          "plans": {},
+          "learned": {},
+          "queue": [],
+          "counts": {},
+          "claimed": {},
+          "field": [
+            null
+          ],
+          "mine": null,
+          "nodes": {},
+          "egg": null,
+          "pet": null,
+          "relic": null,
+          "spirit": null,
+          "sigils": {},
+          "array": null,
+          "charm": null,
+          "forecast": null,
+          "divineReady": 0,
+          "sealed": null,
+          "furnace": "clayFurnace",
+          "fire": "hearthFire",
+          "furnaces": {
+            "clayFurnace": 1
+          },
+          "fires": {
+            "hearthFire": 1
+          },
+          "poison": 0,
+          "boosts": {},
+          "merit": {},
+          "qualities": {},
+          "marks": {},
+          "favorite": {},
+          "market": {
+            "stock": {},
+            "auctions": [],
+            "orders": {},
+            "rep": 0,
+            "income": "0",
+            "expense": "0",
+            "history": []
+          },
+          "auto": {
+            "enabled": false,
+            "actions": [],
+            "recipe": null,
+            "budget": 0,
+            "reserve": 0,
+            "target": 1,
+            "spent": 0
+          },
+          "receipts": []
+        },
+        "expansion": {
+          "version": 1,
+          "artifacts": {
+            "owned": {},
+            "slots": {
+              "bound": null,
+              "combat": null,
+              "cultivation": null,
+              "exploration": null
+            }
+          },
+          "formations": {
+            "owned": {},
+            "combat": null,
+            "utility": null
+          },
+          "companions": {
+            "beasts": {},
+            "puppets": {},
+            "activeBeast": null,
+            "activePuppet": null,
+            "egg": {
+              "id": "beast_exclusive_3",
+              "remaining": 88500,
+              "identified": true
+            },
+            "expedition": null
+          },
+          "codex": {
+            "seen": {},
+            "claimed": [],
+            "research": {}
+          },
+          "quests": {
+            "daily": null,
+            "weekly": null,
+            "achievements": [],
+            "story": []
+          },
+          "counters": {
+            "enhance": 0,
+            "refine": 0,
+            "reroll": 0,
+            "socket": 0,
+            "fusion": 0,
+            "artifact": 0,
+            "formation": 0,
+            "beast": 0,
+            "puppet": 0,
+            "research": 0,
+            "synergy": 0,
+            "quest": 0,
+            "gather": 0,
+            "craft": 0,
+            "battle": 0,
+            "cultivate": 0,
+            "breakthrough": 0,
+            "explore": 0,
+            "trade": 0
+          },
+          "encounters": {
+            "pity": 0,
+            "found": [],
+            "claimed": []
+          },
+          "clock": 1796864400000,
+          "cultivationMs": 0,
+          "receipts": [],
+          "tracked": null
+        },
+        "optimization": {
+          "version": 1,
+          "automation": {
+            "enabled": false,
+            "offline": true,
+            "strategy": "balanced",
+            "intervalMs": 5000,
+            "nextAt": 1796864400000,
+            "clock": 1796864400000,
+            "budget": {
+              "periodLimit": "100",
+              "reservePercent": 20,
+              "reserveStones": "0",
+              "protectBreakthrough": true,
+              "itemReserve": {},
+              "itemLimit": 20
+            },
+            "weights": {
+              "cultivation": 30,
+              "combat": 20,
+              "equipment": 20,
+              "companions": 20,
+              "reserve": 10
+            },
+            "ledger": {
+              "day": 20797,
+              "opening": "12",
+              "spent": "0",
+              "byCategory": {
+                "cultivation": "0",
+                "combat": "0",
+                "equipment": "0",
+                "companions": "0"
+              },
+              "items": {},
+              "counts": {},
+              "farmBattles": 0
+            },
+            "actions": {
+              "AUTO-01": {
+                "enabled": true,
+                "options": {
+                  "mode": "steady"
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-02": {
+                "enabled": false,
+                "options": {
+                  "minChance": 90,
+                  "minGrade": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-03": {
+                "enabled": false,
+                "options": {
+                  "target": 60
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-04": {
+                "enabled": false,
+                "options": {
+                  "target": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-05": {
+                "enabled": false,
+                "options": {
+                  "item": "essence",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-06": {
+                "enabled": false,
+                "options": {
+                  "threshold": 35,
+                  "item": "hpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-07": {
+                "enabled": false,
+                "options": {
+                  "threshold": 25,
+                  "item": "mpPill",
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-08": {
+                "enabled": false,
+                "options": {
+                  "area": "",
+                  "maxBattles": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-09": {
+                "enabled": false,
+                "options": {
+                  "enemy": "",
+                  "limit": 1
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-10": {
+                "enabled": false,
+                "options": {
+                  "beast": ""
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-11": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-12": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-13": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-14": {
+                "enabled": true,
+                "options": {},
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-15": {
+                "enabled": false,
+                "options": {
+                  "target": 5,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-16": {
+                "enabled": false,
+                "options": {
+                  "target": 3,
+                  "limit": 5
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-17": {
+                "enabled": false,
+                "options": {
+                  "maxRarity": 0,
+                  "limit": 10
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-18": {
+                "enabled": false,
+                "options": {
+                  "artifact": "",
+                  "kind": "level",
+                  "target": 5,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-19": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-20": {
+                "enabled": false,
+                "options": {
+                  "beast": "",
+                  "skill": "strike",
+                  "target": 2,
+                  "limit": 2
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-21": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "threshold": 25,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-22": {
+                "enabled": false,
+                "options": {
+                  "puppet": "",
+                  "target": 10,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-23": {
+                "enabled": false,
+                "options": {
+                  "formation": "",
+                  "index": 0,
+                  "target": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              },
+              "AUTO-24": {
+                "enabled": false,
+                "options": {
+                  "allowlist": [
+                    "hpPill",
+                    "mpPill"
+                  ],
+                  "stock": 3,
+                  "limit": 3
+                },
+                "lastAt": 0,
+                "count": 0,
+                "reason": "Chưa chạy"
+              }
+            }
+          },
+          "domicile": {
+            "levels": {
+              "meditation": 0,
+              "field": 0,
+              "forge": 0,
+              "array": 0
+            },
+            "harvestDay": -1
+          },
+          "encounters": {
+            "day": -1,
+            "offers": []
+          },
+          "tower": {
+            "cleared": 0,
+            "active": null,
+            "lastResult": null
+          },
+          "journal": {
+            "serial": 0,
+            "entries": [],
+            "observedAt": 0,
+            "daily": []
+          }
+        }
+      },
+      "offsets": [
+        1000,
+        60000,
+        160000
+      ],
+      "action": "hatch",
+      "invalid": {
+        "path": [
+          "expansion",
+          "companions",
+          "egg",
+          "id"
+        ],
+        "value": "missing-beast"
+      }
+    }
+  ]
+}

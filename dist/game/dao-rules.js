@@ -1,13 +1,14 @@
 import {STAGES,difficulty} from './data.js';
 import {PATHS,DAO_SLOTS,LIMITS,CONDITIONS,resonates} from './dao-config.js';
-import {SCROLLS} from './scrolls.js';
-import {ARTS} from './arts.js';
-import {GIFTS,NODES,PHYSIQUES,MERIDIANS,INHERITANCES} from './traits.js';
+import {SCROLLS} from './scrolls-store.js';
+import {ARTS} from './arts-store.js';
+import {GIFTS,NODES,PHYSIQUES,MERIDIANS,INHERITANCES} from './traits-store.js';
 import {manualRank,realmOf} from './dao-state.js';
 
 export const clamp=(x,min,max)=>Math.max(min,Math.min(max,x));
 export const learned=c=>Object.keys(c.dao.library).filter(id=>c.dao.library[id].learned);
-export const bookForArt=Object.fromEntries(Object.values(SCROLLS).filter(b=>b.spell).map(b=>[b.spell,b.id]));
+import {BOOK_FOR_ART as bookForArt} from './scrolls-store.js';
+export {bookForArt};
 export const hasArt=(c,id)=>Boolean(c.dao.library[bookForArt[id]]?.learned);
 export const maxArts=c=>[5,9,13].filter(stage=>c.stage>=stage).length;
 export const affinity=(c,b)=>c.dao.primary===b.path?1.25:c.dao.secondary===b.path?1.15:c.dao.primary==='chaos'?1.12:1;

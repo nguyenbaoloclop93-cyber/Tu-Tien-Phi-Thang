@@ -1,0 +1,49 @@
+{
+  "status": "PASS",
+  "scope": "compiled-pipeline-only; no performance claim",
+  "compiler": {
+    "name": "esbuild",
+    "version": "0.28.2",
+    "mode": "private-game-core",
+    "options": {
+      "format": "esm",
+      "target": "esnext",
+      "charset": "utf8",
+      "minifyWhitespace": true,
+      "minifySyntax": false,
+      "minifyIdentifiers": false,
+      "aggregateKeepNames": true,
+      "parser": "acorn@8.15.0"
+    }
+  },
+  "canonicalSha256": "b5f61d53891d37ecb3bceca13cfb363d487e8d2b5afe90e1cd4350d82a60480d",
+  "compiledClientSha256": "938d6b4d78470e05aac11a89438c093ee8827d1c6250d1e8a5e51c747d10696f",
+  "manifestSha256": "2489fcfaae1abe2fd893f036fc88dd5317f0773dab325e3453e152056a480e95",
+  "deterministicRebuild": true,
+  "runs": [
+    {
+      "durationMs": 2989,
+      "stdout": "{\"status\":\"PASS\",\"runtime\":\".build/runtime\",\"publicAssets\":147,\"eagerModules\":9,\"precacheAssets\":143,\"cacheName\":\"tu-tien-shell-0.4.5-beta.1-cancovungdao-eaa31c51e968\",\"canonicalSha256\":\"b5f61d53891d37ecb3bceca13cfb363d487e8d2b5afe90e1cd4350d82a60480d\",\"compiledClientSha256\":\"938d6b4d78470e05aac11a89438c093ee8827d1c6250d1e8a5e51c747d10696f\",\"compiler\":{\"name\":\"esbuild\",\"version\":\"0.28.2\",\"mode\":\"private-game-core\",\"options\":{\"format\":\"esm\",\"target\":\"esnext\",\"charset\":\"utf8\",\"minifyWhitespace\":true,\"minifySyntax\":false,\"minifyIdentifiers\":false,\"aggregateKeepNames\":true,\"parser\":\"acorn@8.15.0\"}}}"
+    },
+    {
+      "durationMs": 2946,
+      "stdout": "{\"status\":\"PASS\",\"runtime\":\".build/runtime\",\"publicAssets\":147,\"eagerModules\":9,\"precacheAssets\":143,\"cacheName\":\"tu-tien-shell-0.4.5-beta.1-cancovungdao-eaa31c51e968\",\"canonicalSha256\":\"b5f61d53891d37ecb3bceca13cfb363d487e8d2b5afe90e1cd4350d82a60480d\",\"compiledClientSha256\":\"938d6b4d78470e05aac11a89438c093ee8827d1c6250d1e8a5e51c747d10696f\",\"compiler\":{\"name\":\"esbuild\",\"version\":\"0.28.2\",\"mode\":\"private-game-core\",\"options\":{\"format\":\"esm\",\"target\":\"esnext\",\"charset\":\"utf8\",\"minifyWhitespace\":true,\"minifySyntax\":false,\"minifyIdentifiers\":false,\"aggregateKeepNames\":true,\"parser\":\"acorn@8.15.0\"}}}"
+    }
+  ],
+  "publicAssets": 147,
+  "staticReferences": 349,
+  "dynamicReferences": 38,
+  "eagerPreloads": [
+    "start.js",
+    "scope.js",
+    "session.js",
+    "app.js",
+    "game/eager-core.js",
+    "ui/item-label.js",
+    "ui/core.js",
+    "ui/state.js",
+    "ui/page-loader.js"
+  ],
+  "precacheAssets": 143,
+  "sitesEmbeddedAssets": 146
+}

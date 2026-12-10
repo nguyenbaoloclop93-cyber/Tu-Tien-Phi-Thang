@@ -6,6 +6,11 @@
   "scripts": {
     "test": "node --test tests/*.test.js",
     "build": "node scripts/build.mjs",
-    "dev": "node scripts/preview.mjs"
+    "dev": "npm run build && node scripts/preview.mjs",
+    "verify:runtime": "node scripts/verify-runtime.mjs"
+  },
+  "devDependencies": {
+    "acorn": "8.15.0",
+    "esbuild": "0.28.2"
   }
 }

@@ -1,10 +1,10 @@
 import {validAscentExtension} from './ascension-trials.js';
 import {validHeartExtensions} from './heart-trials.js';
 import {PATHS,ELEMENTS,CONDITIONS,DAO_SLOTS,FOUNDATION_MODES,AUTO,DAO_MILESTONES,LIMITS} from './dao-config.js';
-import {SCROLLS} from './scrolls.js';
-import {ARTS} from './arts.js';
-import {PHYSIQUES,GIFTS,NODES,MERIDIANS,INHERITANCES} from './traits.js';
-import {SLOTS} from './items.js';
+import {SCROLLS} from './scrolls-store.js';
+import {ARTS} from './arts-store.js';
+import {PHYSIQUES,GIFTS,NODES,MERIDIANS,INHERITANCES} from './traits-store.js';
+import {SLOTS} from './items-store.js';
 import {STRATEGIES,skillList} from './adventure.js';
 import {slotFits,bookForArt} from './dao-rules.js';
 const dict=v=>v!==null&&typeof v==='object'&&!Array.isArray(v);

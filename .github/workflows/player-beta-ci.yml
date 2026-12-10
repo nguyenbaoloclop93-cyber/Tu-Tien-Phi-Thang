@@ -21,7 +21,19 @@ jobs:
       - run: npm ci
       - run: npm test
       - run: npm run build
-      - name: Package verified source and build
+      - name: Require canonical generation to match the source commit
+        run: |
+          git diff --exit-code -- dist scripts
+          test -z "$(git ls-files --others --exclude-standard -- dist scripts)"
+      - name: Compiled client immutable catalog parity (53 cases)
+        env:
+          TTPT_CATALOG_TEST_ROOT: .build/runtime
+        run: node --test tests/opt-lazy-catalog-public.test.js tests/opt-lazy-catalog-gameplay.test.js tests/opt-lazy-catalog-labels.test.js
+      - name: Compiled client module ABI and singleton bindings
+        run: |
+          mkdir -p qa/results
+          node qa/verify-compiled-runtime.mjs . .build/runtime > qa/results/compiled-runtime-abi.json
+      - name: Package verified canonical source
         run: |
           mkdir -p release
           node -e "require('fs').writeFileSync('release/SOURCE_SHA.txt', process.env.GITHUB_SHA + '\n')"
@@ -32,6 +44,19 @@ jobs:
         with:
           name: TTPT-V045-source
           path: release/
+          retention-days: 30
+      - name: Package compiled runtime separately
+        run: |
+          npm run verify:runtime
+          mkdir -p release-runtime
+          tar --sort=name --mtime='@0' --owner=0 --group=0 --numeric-owner -cf release-runtime/TTPT_V045_COMPILED_RUNTIME.tar -C .build runtime
+          cp .build/runtime/build-manifest.json release-runtime/build-manifest.json
+          cp qa/results/compiled-runtime-abi.json release-runtime/compiled-runtime-abi.json
+          sha256sum release-runtime/TTPT_V045_COMPILED_RUNTIME.tar release-runtime/build-manifest.json > release-runtime/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: TTPT-V045-compiled-runtime
+          path: release-runtime/
           retention-days: 30
       - name: Guided natural economy (20 scenarios x 365 days)
         run: node qa/g8-natural-economy.mjs
@@ -95,6 +120,14 @@ jobs:
       - run: |
           npm ci
           npm install --no-save --package-lock=false playwright-core@1.56.1
+      - name: Build verified client for browser QA
+        id: runtime
+        run: |
+          npm run build
+          git diff --exit-code -- dist scripts
+          test -z "$(git ls-files --others --exclude-standard -- dist scripts)"
+          mkdir -p qa/results
+          cp .build/runtime/build-manifest.json qa/results/compiled-runtime-manifest.json
       - name: Resolve Chromium executable
         id: chromium
         shell: bash
@@ -110,10 +143,10 @@ jobs:
         run: node qa/g8-browser-runner.mjs
       - name: Measure R2 performance independently
         id: performance
-        if: always() && steps.chromium.outcome == 'success'
+        if: always() && steps.chromium.outcome == 'success' && steps.runtime.outcome == 'success'
         run: |
           node qa/opt-core-performance.mjs .qa-baseline-v044 qa/results/opt-core-baseline.json
-          node qa/opt-core-performance.mjs . qa/results/opt-core-candidate.json
+          node qa/opt-core-performance.mjs .build/runtime qa/results/opt-core-candidate.json
           node qa/opt-browser-performance.mjs .qa-baseline-v044
       - name: Enforce R2 performance thresholds
         if: always() && steps.performance.outcome == 'success'
@@ -135,6 +168,7 @@ jobs:
             qa/results/exp002-*.png
             qa/results/opt-*.json
             qa/results/opt-*.png
+            qa/results/compiled-runtime-manifest.json
           if-no-files-found: warn
           retention-days: 20
 

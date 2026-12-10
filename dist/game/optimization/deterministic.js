@@ -1,5 +1,5 @@
 import {ENCOUNTER_KINDS} from './catalog.js';
-import {AREAS,ENEMIES} from '../world.js';
+import {AREAS,ENEMIES} from '../world-store.js';
 export function stableHash(value){let h=2166136261;for(const ch of String(value)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
 export function encounterOffers(c,day){
  // Slot UUID changes when importing a copy. The character's immutable seed

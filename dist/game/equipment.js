@@ -1,10 +1,10 @@
-import {slotOpen,gearLimits} from './expansion/catalog.js';
+import {slotOpen,gearLimits} from './expansion/catalog-core.js';
 import {enhancementExtras,gearProtected,assignedCompanion} from './expansion/gear.js';
 import {countExpansion,credit,discover} from './expansion/state.js';
 import {favorite,protectedStack} from './bag.js';
 import {take} from './trades/state.js';
 import {craftedStats} from './trades/artisan.js';
-import {GEAR,GOODS,SLOTS} from './items.js';
+import {GEAR,GOODS,SLOTS} from './items-store.js';
 import {difficulty} from './data.js';
 import {rng,log,clip,BALANCE} from './adventure.js';
 export const findGear=(c,id)=>c.journey.gear.find(g=>g.uid===id);

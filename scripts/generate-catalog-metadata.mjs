@@ -1,0 +1,15 @@
+import {readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {buildMaterials} from '../dist/game/trades/materials-factory.js';
+import {buildRemedies} from '../dist/game/trades/remedies-factory.js';
+import {buildSigils} from '../dist/game/trades/sigils-factory.js';
+import {buildSupplies} from '../dist/game/trades/supplies-factory.js';
+import {buildEggs,buildCatalog} from '../dist/game/trades/catalog-factory.js';
+const m=buildMaterials(),r=buildRemedies(),s=buildSigils(),u=buildSupplies(),eggs=buildEggs(m.PETS);
+const groups={egg:eggs,wild:u.WILD,supply:u.SUPPLIES,herb:m.HERBS,ore:m.ORES,refined:m.REFINED,treasure:m.TREASURES,pill:r.PILLS,array:s.FORMATIONS,charm:s.TALISMANS};
+const catalog=buildCatalog(groups),metadata={CATALOG_IDS:Object.keys(catalog),EGG_IDS:eggs.map(x=>x.id),GATE_OUTPUT_IDS:Object.values(catalog).filter(x=>x.kind==='break'||x.id==='bodyPill').map(x=>x.id)};
+const hash=createHash('sha256');
+for(const file of ['materials','remedies','sigils','supplies','catalog'])hash.update(await readFile(new URL('../dist/game/trades/'+file+'-factory.js',import.meta.url)));
+const output='// Generated canonical catalogue metadata.\n// input-sha256: '+hash.digest('hex')+'\n'+Object.entries(metadata).map(([key,value])=>'export const '+key+'='+JSON.stringify(value)+';').join('\n')+'\n';
+const file=new URL('../dist/game/trades/catalog-metadata.js',import.meta.url);
+if(process.argv.includes('--check')){if(await readFile(file,'utf8')!==output)throw Error('Trade catalogue metadata drift');}else await writeFile(file,output);

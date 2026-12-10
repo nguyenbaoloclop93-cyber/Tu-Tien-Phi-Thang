@@ -1,0 +1,40 @@
+{
+  "schema": "ttpt-opt-two-targets-precommit-v1",
+  "status": "LOCAL_PASS_CI_PENDING",
+  "created_at": "2026-12-10T04:21:31.391809+00:00",
+  "source_sha": null,
+  "observed_remote_parent": "3e526190e9401af77eb0eea082d00a56f9afbd61",
+  "baseline_source_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+  "baseline_archive_sha256": "f251f8ddc8e6527bb88df0fa327fd286d3f408fe4c09cc442ba752c241a7b34a",
+  "canonical_sha256": "fb0a91d138dd0be257bc1f20c98b2f2acd20d351f98fb0e4af656ae5dab436f6",
+  "compiled_client_sha256": "92ba700cca74465ebb3720789f2562a84996fa80fb3d35ca95099cc6d32de0f8",
+  "node": {
+    "passed": 650,
+    "failed": 0,
+    "skipped": 0,
+    "evidence_log_sha256": "d496781c4ca862d91ddc0c43fab5ac61bebbea39dac473175e1dbadbba9920a8"
+  },
+  "compiled_portable": {
+    "passed": 53,
+    "failed": 0,
+    "stage": "final printer isolated build, client bytes verified identical to integrated artifact"
+  },
+  "startup_browser": {
+    "passed": 33,
+    "failed": 0
+  },
+  "metrics": {
+    "coldBoot": {
+      "target_reduction": 0.3,
+      "observed": 0.3480410106193548,
+      "status": "PASS"
+    },
+    "retainedWholeHeap": {
+      "target_reduction": 0.2,
+      "observed": 0.22610384959544338,
+      "status": "PASS"
+    }
+  },
+  "scope": "Synthetic data, local Chromium 158.0.8127.0; exact-source CI, remaining release gates and deployment are not claimed by this precommit evidence.",
+  "protected_refs_unchanged": true
+}

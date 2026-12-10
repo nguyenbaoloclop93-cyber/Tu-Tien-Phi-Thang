@@ -8,14 +8,14 @@ import {playbackRate} from './game/turns.js';
 import {bagDefaults} from './game/bag.js';
 import {sessionOpen,showGate} from './session.js';
 import {retreat,skipBattle} from './game/combat.js';
-import {guideHtml,GUIDE} from './ui/guide.js';
+import {guideHtml,GUIDE} from './ui/core.js';
 import {VERSION, STAGES, AVATARS, ORIGINS, DIFFICULTIES, CUSTOM, MONSTERS, qiN, formatN} from './game/data.js';
 import {createCharacter, advance, breakthrough, startBattle, setTraining, useItem, log} from './game/engine.js';
 import {readSave, selectCopy, listSlots, addSlot, editSlot, rawSlot, pref, setPref, acquireWriter,renewWriter,releaseWriter,prepareWriterHandoff,writerStatus,onStorageEvent,inspectSlot,previewImport,importSlot,exportSlot,recoverSlot,WriterConflict} from './game/storage.js';
-import {ico} from './ui/icons.js';
-import {navs,sidebar,topbar,mobileNav} from './ui/shell.js';
-import {esc,customFields,dialogHead,action,details,duration} from './ui/helpers.js';
-import {creator,originHint,traitHint,slotView,combatResultView} from './ui/session-views.js';
+import {ico} from './ui/core.js';
+import {navs,sidebar,topbar,mobileNav} from './ui/core.js';
+import {esc,customFields,dialogHead,action,details,duration} from './ui/core.js';
+import {creator,originHint,traitHint,slotView,combatResultView} from './ui/core.js';
 import {tradeScreen,newDaoScreen} from './ui/state.js';
 import {ensurePage,renderPage,isPageReady} from './ui/page-loader.js';
 const app = document.querySelector('#app'), modal = document.querySelector('#modal'), toast = document.querySelector('#toast'), fileInput = document.querySelector('#import-file');
@@ -36,6 +36,9 @@ let character = null, slots = [], page = route(), issue = '', draft = null, step
 let liveKey = '', displayed = '', nextLineAt = 0;
 let guideIndex=0, pendingBreakthrough=null, pendingBattleReceipt=null;
 let importPreview=null,recoveryPreview=null,lastPassiveSave=0;
+const compactLayout=matchMedia('(max-width:760px)');
+// Update only the responsive rail; retain unsaved forms, dialogs and gameplay UI.
+compactLayout.addEventListener('change',()=>{const rail=app.querySelector('.sidebar');if(rail)rail.outerHTML=sidebar(page,character,compactLayout.matches)});
 const renderContent=()=>isPageReady(page)?withStatsSnapshot(character,()=>renderPage(page,character,ctx)):'<section class="panel" aria-busy="true">Đang mở đạo quán…</section>';
 function paintBattleLine() {
   const pane = page === 'combat' && document.querySelector('[data-battle-line]');
@@ -124,7 +127,7 @@ function enqueue(fn) {
 }
 function render() {
   stylePrefs();
-  app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + (issue?'<div role="alert" class="storageissue">' + esc(issue) + (ctx.readonly?action('storageTakeover','Chơi ở thẻ này','user'):'') + '</div>': '') + '<main id="main" tabindex="-1">' + renderContent() + '</main></div>' + mobileNav(page);
+  app.innerHTML = sidebar(page, character, compactLayout.matches) + '<div class="frame">' + topbar(page, character, ctx.light) + (issue?'<div role="alert" class="storageissue">' + esc(issue) + (ctx.readonly?action('storageTakeover','Chơi ở thẻ này','user'):'') + '</div>': '') + '<main id="main" tabindex="-1">' + renderContent() + '</main></div>' + mobileNav(page);
   decorateItems(app);
   document.title = navs[page][0] + ' · Tu Tiên Phi Thăng'
 }
@@ -269,10 +272,21 @@ async function mutate(fn, offline = false) {
 async function selectSlot(id) {
   if(character&&character.id!==id)await releaseWriter(character.id);
   ctx.slotInspection=null;ctx.readonly=false;
-  let r;
-  try{await acquireWriter(id);ctx.writerStatus=await writerStatus(id);r=await settleSlot(editSlot,id,Date.now(),true);issue='';}
+  let r,acquired=false;
+  try{ctx.writerStatus=await acquireWriter(id);acquired=true;r=await settleSlot(editSlot,id,Date.now(),true);issue='';}
   catch(e){
-    if(!(e instanceof WriterConflict))throw e;
+    if(!(e instanceof WriterConflict)){
+      ctx.writerStatus=null;
+      if(character){ctx.readonly=true;issue=e.message;render();}
+      // A failed validation/settlement must not leave a lease belonging to this
+      // attempt behind. releaseWriter checks the same owner/epoch/nonce and
+      // cannot retire a lease that another tab has since taken over.
+      if(acquired){
+        try{await releaseWriter(id);}
+        catch(cleanup){throw Error(e.message+' Chưa thể kết thúc phiên lưu. Hãy xuất bản gốc và thử lại sau.',{cause:e});}
+      }
+      throw e;
+    }
     ctx.readonly=true;ctx.writerStatus=e.status||await writerStatus(id);issue=e.message;
     r={...selectCopy(await rawSlot(id)),value:{harvest:null}};
   }
@@ -688,17 +702,35 @@ async function offlineSetup() {
   }
 }
 async function init() {
+  const last=pref('active');
+  // A remembered slot is validated by settlement inside its guarded atomic
+  // transaction. Listing the account first would validate that same save twice.
+  // Without an active slot, load the chooser rows alongside its view instead.
+  const slotsReady=last?null:listSlots().then(value=>({value}),error=>({error}));
   await preparePage(page);
-  render();
-  offlineSetup();
   try {
-    slots = await listSlots();
-    const last = pref('active');
-    if (last && slots.some(s => s.id === last && !s.error))await selectSlot(last);else if (slots.length)await slotDialog()
+    if(last){
+      try{await selectSlot(last);}
+      catch(error){
+        if(!character){ctx.readonly=false;ctx.writerStatus=null;}
+        // Missing, corrupt, future and temporarily unwritable saves all keep
+        // their original records and active preference. A failed valid slot
+        // also exposes raw export instead of retrying a known failed write.
+        slots=(await listSlots()).map(slot=>slot.id===last&&!slot.error?{...slot,error:error.message}:slot);
+        issue='Không thể mở bản lưu. '+error.message;
+        render();if(slots.length)show(slotView(slots,character),'slots');
+      }
+    }else{
+      const loaded=await slotsReady;
+      if(loaded.error)throw loaded.error;
+      slots=loaded.value;
+      render();if(slots.length)show(slotView(slots,character),'slots');
+    }
   } catch (e) {
     issue = 'Không thể mở bản lưu. ' + e.message;
     render()
   }
+  offlineSetup();
   setInterval(() => tick(), 1250);
   setInterval(()=>{if(character&&!ctx.readonly&&!document.hidden&&sessionOpen())enqueue(async()=>{await renewWriter(character.id);ctx.writerStatus=await writerStatus(character.id)})},5000);
   setInterval(()=>{if(character&&ctx.readonly&&!document.hidden&&sessionOpen())enqueue(async()=>{const row=await rawSlot(character.id);remember({...selectCopy(row),value:{harvest:null}});ctx.writerStatus=await writerStatus(character.id);refresh()})},5000);

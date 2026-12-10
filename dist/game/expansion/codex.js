@@ -1,7 +1,7 @@
 import {expansion,countExpansion,credit} from './state.js';
 import {codexCatalog,CODEX_CATEGORIES,codexKeyCount,hasCodexKey,codexCategoryKeys} from './sources.js';
 import {syncQuests,validQuests} from './quests.js';
-import {realmOf} from './catalog.js';
+import {realmOf} from './catalog-core.js';
 import {activeSynergies} from './synergy.js';
 import {skillList} from '../adventure.js';
 export const CODEX_MILESTONES=[10,25,50,100,200,400,700];
