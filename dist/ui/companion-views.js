@@ -5,7 +5,7 @@ import {realmOf,ELEMENT_NAMES} from '../game/expansion/catalog.js';
 import {REALMS} from '../game/data.js';
 import {GEAR,RARITIES} from '../game/items.js';
 import {stats} from '../game/stats.js';
-import {esc,action,dialogHead,meter,details} from './views.js';
+import {esc,action,dialogHead,meter,details} from './helpers.js';
 
 const key=(kind,id)=>kind+'~'+id;
 const book=kind=>kind==='beast'?BEASTS:PUPPETS;

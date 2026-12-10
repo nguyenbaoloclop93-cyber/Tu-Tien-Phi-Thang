@@ -113,6 +113,7 @@ export async function runOptNaturalMatrix({days=1095,output='qa/results/opt-natu
   const caseIndex=index++,build=builds[caseIndex%builds.length];if(caseIndex>=limit||caseIndex%stride!==startIndex)continue;
   tasks.push({mode,strategy,build,seed,days,activeCadence,caseIndex,runtimeSha256,commit,output:caseDirectory+'/case-'+String(caseIndex).padStart(3,'0')+'.json'});
  }
+ assert(tasks.length>0,'Shard selects no natural scenarios');
  const queue=[...tasks],count=Math.max(1,Math.min(workers,availableParallelism(),queue.length));let completed=0;
  await new Promise((resolve,reject)=>{
   const pool=[];

@@ -2,7 +2,9 @@ import {ENCOUNTER_KINDS} from './catalog.js';
 import {AREAS,ENEMIES} from '../world.js';
 export function stableHash(value){let h=2166136261;for(const ch of String(value)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
 export function encounterOffers(c,day){
- const kinds=Object.keys(ENCOUNTER_KINDS),seed=stableHash(c.seed+'/'+c.id+'/daily/'+day),start=seed%kinds.length,step=seed&1?1:5;
+ // Slot UUID changes when importing a copy. The character's immutable seed
+ // keeps already-offered encounters and their receipts valid in that copy.
+ const kinds=Object.keys(ENCOUNTER_KINDS),seed=stableHash(c.seed+'/daily/'+day),start=seed%kinds.length,step=seed&1?1:5;
  return Array.from({length:3},(_,index)=>({id:day+':'+index,index,kind:kinds[(start+step*index)%kinds.length],claimed:false,choice:null}));
 }
 export function towerDefinition(floor){

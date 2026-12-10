@@ -1,5 +1,5 @@
 import {levelTitle} from '../game/realm-level.js';
-import {esc,action,details,dialogHead,pill,duration} from './views.js';
+import {esc,action,details,dialogHead,pill,duration} from './helpers.js';
 import {ico} from './icons.js';
 import {STAGES,formatN} from '../game/data.js';
 import {SCROLLS} from '../game/scrolls.js';
@@ -18,7 +18,8 @@ import {HEART_PATHS,DEMON_TYPES,daoHeartView} from '../game/heart-trials.js';
 export const TABS={library:'Tàng Kinh Các',books:'Công pháp',arts:'Thần thông',paths:'Trường phái',roots:'Căn cơ',gifts:'Thiên phú',channels:'Kinh mạch',study:'Ngộ đạo',heart:'Đạo Tâm & Tâm Ma',legacy:'Truyền thừa',builds:'Cấu hình'};
 const artKinds={attack:'Công kích',defense:'Phòng ngự',heal:'Hồi phục',control:'Khống chế',move:'Di chuyển',support:'Phụ trợ',counter:'Phản kích',passive:'Bị động',ultimate:'Tuyệt kỹ'};
 const names={...STAT_NAMES,insight:'Lĩnh ngộ',luck:'Cơ duyên',pillPower:'Dược lực'};
-export const titleOf=id=>SCROLLS[id]?.name||ARTS[id]?.name||PATHS[id]?.name||ELEMENTS[id]||id;
+import {titleOf} from './dao-labels.js';
+export {titleOf};
 const effects=o=>Object.entries(o||{}).map(([k,v])=>(names[k]||k)+' '+(v>=0?'+':'')+(Math.round(v*1000)/10).toLocaleString('vi-VN')+'%').join(' · ');
 const txt=(s)=>'<p class="muted">'+esc(s)+'</p>';
 const row=items=>'<div class="dao-actions">'+items+'</div>';
@@ -39,10 +40,7 @@ const section=(title,subtitle,body)=>'<div class="sectionhead dao-section"><div>
 const stat=(label,value)=>'<div><small>'+esc(label)+'</small><strong>'+esc(value)+'</strong></div>';
 const catalogRows=(table,fn)=>Object.values(table).map(fn).join('');
 const rootType=d=>d.roots.includes('chaos')?'Linh căn đặc biệt':d.roots.some(e=>!['kim','moc','thuy','hoa','tho'].includes(e))?'Dị linh căn':['','Đơn hệ','Song hệ','Tam hệ','Đa hệ','Đa hệ'][d.roots.length];
-export function daoHeader(c){
- if(!c)return '';
- const d=c.dao;return '<section class="panel dao-summary"><div class="panelhead"><span class="leading">'+ico('pagoda',20)+'<h2>Đạo pháp</h2></span>'+tabBtn('library','Mở Tàng Kinh Các')+'</div><div class="dao-metrics">'+stat('Con đường',PATHS[d.primary]?.name||'Chưa chọn')+stat('Công pháp đang tu',SCROLLS[d.focus]?.name||'Chưa chọn')+stat('Điểm thiên phú',d.points)+stat('Căn cơ',FOUNDATION[d.foundation])+'</div>'+fold('Tâm cảnh và tiến trình',details([['Tâm cảnh / đạo tâm',d.mind+' / '+d.resolve],['Kinh mạch đã mở',Object.keys(d.channels).length+' / 8'],['Thần thông',d.arts.map(titleOf).join(', ')||'Chưa trang bị'],['Hoạt động',d.study?(d.study.type==='calm'?'Tĩnh tâm':'Ngộ đạo')+' · còn '+duration(d.study.left):c.battle?'Chiến đấu':c.training?'Tĩnh tọa':'Đang nghỉ'],['Dược lực / Đốn Ngộ',d.inspiration?'Đốn Ngộ · '+duration(d.inspiration):Object.keys(d.preparation).length+' hiệu ứng chuẩn bị']]))+'</section>';
-}
+export {daoHeader} from './overview-sections.js';
 function bookTile(c,b){
  const s=c?.dao.library[b.id],school=PATHS[b.path];
  return '<article class="panel tome"><div class="tome-mark grade-'+b.grade+'">'+ico(school.icon,27)+'</div><div class="tome-meta"><small>'+esc(KINDS[b.kind])+' · '+GRADES[b.grade]+' cấp</small><h3>'+esc(b.name)+'</h3><p>'+esc(b.desc)+'</p></div><footer><span>'+esc(s?.learned?MASTERY[manualRank(s)]:s?.copies?'Đang sở hữu':ELEMENTS[b.element]+' hành')+'</span><button class="textlink" data-act="daoBook:'+b.id+'">Chi tiết '+ico('right',14)+'</button></footer></article>';

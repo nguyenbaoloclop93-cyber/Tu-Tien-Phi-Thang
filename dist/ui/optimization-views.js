@@ -30,11 +30,8 @@ export const OPT_PAGES=['automation','domicile','journal','encounters','tower'];
 export const JOURNAL_PAGE_SIZE=50;
 const net=(value,qi=false)=>{const amount=BigInt(value||0),absolute=amount<0n?-amount:amount,display=qi?(absolute<1000000n?fmt(Number(absolute)/1000):qiN(absolute)):formatN(absolute);return (amount>0n?'+':amount<0n?'−':'')+display};
 
-export function readOnlyBanner(ctx={}) {
-  if(!readOnly(ctx))return '';
-  const writer=ctx.writerStatus||ctx.slotInspection?.writer;
-  return `<aside class="opt-readonly" role="status">${ico('shield',23)}<div><strong>Thẻ này đang ở chế độ chỉ xem</strong><p>${writer?.active&&!writer.mine?'Nhân vật đang được điều khiển ở thẻ khác.':'Thẻ này chưa giữ quyền ghi tiến trình.'} Chuyển quyền điều khiển để tiếp tục tại đây.</p></div>${button('storageTakeover','Chơi ở thẻ này','user')}</aside>`;
-}
+import {readOnlyBanner} from './ownership-view.js';
+export {readOnlyBanner};
 
 function integerField(name,label,value,{min=0,max=999,help=''}={}) {
   return `<label>${escape(label)}<input name="${escape(name)}" type="number" min="${min}" max="${max}" step="1" value="${escape(value)}" required>${help?`<small>${escape(help)}</small>`:''}</label>`;
@@ -104,8 +101,8 @@ function encountersPage(c,ctx,snapshot) {
 function towerPage(c,ctx,snapshot) {
   const t=snapshot.tower,locked=readOnly(ctx),next=t.next;
   return hero('VẤN ĐẠO THÁP · TRĂM TẦNG THÍ LUYỆN','Lấy chiến chứng đạo','Từng tầng là một dấu mốc sức mạnh. Kiểm tra đối thủ và phần thưởng, chuẩn bị đội hình rồi bước vào thử thách.','mountain')+
-    `<div class="opt-summary">${metric('Tầng đã vượt',t.cleared+' / '+t.total,'gold')}${metric('Mục tiêu kế tiếp',t.complete?'Đã viên mãn':'Tầng '+t.nextFloor,'jade')}${metric('Trạng thái',t.active?'Đang thử thách':'Sẵn sàng chuẩn bị')}${metric('Kết quả gần nhất',({win:'Vượt tầng',loss:'Chưa vượt',retreat:'Đã rút lui',interrupted:'Đã gián đoạn'}[typeof t.lastResult==='string'?t.lastResult:t.lastResult?.result])||'Chưa ghi nhận')}</div>`+
-    `<div class="twogrid"><section class="panel">${head('Lộ trình Vấn Đạo',t.complete?'Bạn đã hoàn thành toàn bộ thử thách.':'Tầng vàng là thử thách tiếp theo. Viền đôi đánh dấu tầng Boss.')}<div class="opt-tower-map" aria-label="Lộ trình tháp ${t.total} tầng">${Array.from({length:t.total},(_,i)=>{const floor=i+1;return `<span class="opt-floor ${floor<=t.cleared?'is-cleared':''} ${floor===t.nextFloor&&!t.complete?'is-next':''} ${floor%10===0?'is-boss':''}" title="Tầng ${floor}${floor<=t.cleared?' · Đã vượt':floor===t.nextFloor?' · Tiếp theo':' · Chưa mở'}${floor%10===0?' · Boss':''}">${floor}</span>`}).join('')}</div><div class="opt-floor-key"><span><i class="done"></i>Đã vượt</span><span><i class="next"></i>Tiếp theo</span><span><i></i>Chưa mở</span></div></section><section class="panel">${head(t.active?'Thử thách đang diễn ra':next?'Tầng '+next.floor+' · '+next.name:'Vấn Đạo viên mãn',next?(next.boss?'Tầng Boss · ':'')+'Cảnh giới yêu cầu: '+REALMS[next.realm]:'Bạn đã chinh phục tất cả các tầng hiện có.')}<p>${escape(t.active?'Trận đấu tiếp tục trong Chiến đấu. Kết quả được ghi nhận một lần khi trận kết thúc.':next?.reason||'Kiểm tra sinh lực, linh lực và trang bị trước khi tiến vào.')}</p>${rewardView(next?.reward)}<div class="rowbuttons opt-form-actions">${t.active?link('combat','Theo dõi trận đấu')+button('o:towerAbandon','Rời thí luyện','right','secondary',locked):next?button('o:towerStart:'+next.floor,'Bắt đầu thí luyện','swords','primary',locked||!next.available||busy(c)):badge('Trăm tầng đã vượt','gold','star')}</div><div class="opt-context-links">${link('equipment','Chuẩn bị trang bị')}${link('companions','Đội hình đồng hành')}${link('formations','Chọn trận pháp')}</div></section></div>`;
+    `<div class="opt-summary">${metric('Tầng đã vượt',t.cleared+' / '+t.total,'gold')}${metric('Mục tiêu kế tiếp',t.complete?'Đã viên mãn':'Tầng '+t.nextFloor,'jade')}${metric('Trạng thái',t.active?.wonAt?'Chờ nhận thưởng':t.active?'Đang thử thách':'Sẵn sàng chuẩn bị')}${metric('Kết quả gần nhất',({win:'Vượt tầng',loss:'Chưa vượt',retreat:'Đã rút lui',interrupted:'Đã gián đoạn'}[typeof t.lastResult==='string'?t.lastResult:t.lastResult?.result])||'Chưa ghi nhận')}</div>`+
+    `<div class="twogrid"><section class="panel">${head('Lộ trình Vấn Đạo',t.complete?'Bạn đã hoàn thành toàn bộ thử thách.':'Tầng vàng là thử thách tiếp theo. Viền đôi đánh dấu tầng Boss.')}<div class="opt-tower-map" aria-label="Lộ trình tháp ${t.total} tầng">${Array.from({length:t.total},(_,i)=>{const floor=i+1;return `<span class="opt-floor ${floor<=t.cleared?'is-cleared':''} ${floor===t.nextFloor&&!t.complete?'is-next':''} ${floor%10===0?'is-boss':''}" title="Tầng ${floor}${floor<=t.cleared?' · Đã vượt':floor===t.nextFloor?' · Tiếp theo':' · Chưa mở'}${floor%10===0?' · Boss':''}">${floor}</span>`}).join('')}</div><div class="opt-floor-key"><span><i class="done"></i>Đã vượt</span><span><i class="next"></i>Tiếp theo</span><span><i></i>Chưa mở</span></div></section><section class="panel">${head(t.active?.wonAt?'Chiến thắng · thưởng đang chờ':t.active?'Thử thách đang diễn ra':next?'Tầng '+next.floor+' · '+next.name:'Vấn Đạo viên mãn',next?(next.boss?'Tầng Boss · ':'')+'Cảnh giới yêu cầu: '+REALMS[next.realm]:'Bạn đã chinh phục tất cả các tầng hiện có.')}<p>${escape(t.active?.wonAt?'Bạn đã vượt tầng. Hành trang chưa đủ chỗ để nhận toàn bộ phần thưởng; tiến trình chiến thắng được giữ lại và sẽ nhận thưởng khi đủ chỗ.':t.active?'Trận đấu tiếp tục trong Chiến đấu. Kết quả được ghi nhận một lần khi trận kết thúc.':next?.reason||'Kiểm tra sinh lực, linh lực và trang bị trước khi tiến vào.')}</p>${rewardView(next?.reward)}<div class="rowbuttons opt-form-actions">${t.active?.wonAt?link('bag','Kiểm tra hành trang'):t.active?link('combat','Theo dõi trận đấu')+button('o:towerAbandon','Rời thí luyện','right','secondary',locked):next?button('o:towerStart:'+next.floor,'Bắt đầu thí luyện','swords','primary',locked||!next.available||busy(c)):badge('Trăm tầng đã vượt','gold','star')}</div><div class="opt-context-links">${link('equipment','Chuẩn bị trang bị')}${link('companions','Đội hình đồng hành')}${link('formations','Chọn trận pháp')}</div></section></div>`;
 }
 
 export function optimizationPage(page,c,ctx={}) {
@@ -115,11 +112,7 @@ export function optimizationPage(page,c,ctx={}) {
   return readOnlyBanner(ctx)+(['domicile','encounters','tower'].includes(page)&&busy(c)?'<p class="opt-inline-note">Kết thúc chiến đấu, săn quái hoặc hoạt động chủ động để thực hiện thao tác mới tại đây.</p>':'')+pages[page](c,ctx,snapshot);
 }
 
-export function optimizationOverview(c) {
-  if(!c)return '';
-  const s=optimizationView(c,c.lastAt),a=s.automation,count=a.actions.filter(x=>x.enabled).length;
-  return `<section class="opt-home"><header><div><span class="leading">${ico('pagoda',22)}<h2>Căn Cơ Vững Đạo</h2></span><p>Chăm chút nền tảng, nhàn tâm tiến bước.</p></div>${link('journal','Tu hành ký')}</header><div class="opt-home-grid"><button type="button" data-nav="automation">${ico('compass',21)}<strong>Thiên Cơ tự động</strong><small>${a.enabled?'Đã bật điều phối':'Điều phối đang nghỉ'} · ${count}/${a.actions.length} chức năng</small></button><button type="button" data-nav="domicile">${ico('pagoda',21)}<strong>Động phủ</strong><small>${s.domicile.buildings.reduce((sum,b)=>sum+n(b.level),0)} cấp công trình${s.domicile.harvestReady?' · Sẵn thu hoạch':''}</small></button><button type="button" data-nav="encounters">${ico('sparkle',21)}<strong>Kỳ ngộ hôm nay</strong><small>${s.encounters.remaining} lựa chọn đang chờ</small></button><button type="button" data-nav="tower">${ico('mountain',21)}<strong>Vấn Đạo Tháp</strong><small>Đã vượt ${s.tower.cleared}/${s.tower.total} tầng</small></button></div></section>`;
-}
+export {optimizationOverview} from './overview-sections.js';
 
 export function cultivationEstimate(c) {
   const a=advanceInfo(c),s=stats(c),base=innate(c),crit=cultivationCriticalInfo(c);
@@ -186,6 +179,9 @@ export function automationActionDialog(c,id) {
   if(!a)throw Error('Không tìm thấy chức năng tự động.');
   const fields=(a.fields||[]).map(field=>{
     const value=a.options?.[field.key]??'',choices=fieldChoices(field,a,c);
+    // A saved target may be unavailable after migration or a loadout change.
+    // Keep it selected until the player deliberately chooses another target.
+    if(choices&&!choices.some(([id])=>String(id)===String(value)))choices.push([String(value),String(value)+' · mục tiêu chưa khả dụng']);
     if(field.key==='allowlist')return `<fieldset class="opt-allowlist opt-span"><legend>${escape(field.label)}</legend>${['hpPill','mpPill','herb','mat01','essence'].map(id=>`<label class="opt-check"><input name="allowlist" type="checkbox" value="${id}"${checked(Array.isArray(value)&&value.includes(id))}><span>${escape(nameOf(id))}<small> Đang có ${escape(c.inventory[id]||0)}</small></span></label>`).join('')}<p>Chỉ mua vật tư được chọn, trong hạn mức chung. Tắt chức năng nếu chưa muốn tự mua.</p></fieldset>`;
     if(choices)return `<label>${escape(fieldNames[field.key]||field.label)}<select name="${escape(field.key)}">${choices.map(([v,label])=>`<option value="${escape(v)}"${String(value)===String(v)?' selected':''}>${escape(label)}</option>`).join('')}</select></label>`;
     return field.type==='number'?integerField(field.key,field.label,value,{min:field.min??0,max:field.max??999}):`<label>${escape(field.label)}<input name="${escape(field.key)}" type="text" maxlength="120" value="${escape(value)}"></label>`;

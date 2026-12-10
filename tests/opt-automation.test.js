@@ -10,6 +10,8 @@ import {syncQuests} from '../dist/game/expansion/quests.js';
 import {learnJob} from '../dist/game/trades/state.js';
 import {plant} from '../dist/game/trades/land.js';
 import {AREAS} from '../dist/game/world.js';
+import {manageBuild} from '../dist/game/dao-play.js';
+import {readSave} from '../dist/game/storage.js';
 import * as opt from '../dist/game/optimization/index.js';
 const NOW=1733000000000,hooks={advanceInfo,breakthrough,setTraining,stats};
 function character(realm=3,level=10){
@@ -77,6 +79,12 @@ test('OPT automation: exact BigInt balances and 500-digit reserves survive confi
  const c=character(),big='9'.repeat(500);c.stones=big;c.optimization=opt.newOptimization(c,NOW);opt.configureAutomation(c,{budget:{reserveStones:big,periodLimit:big}});
  assert(opt.validOptimization(JSON.parse(JSON.stringify(c))));assert.equal(opt.budgetCheck(c,'AUTO-24',{stones:1,items:{}},NOW),'Giữ linh thạch dự phòng');assert.equal(c.stones,big);
 });
+test('OPT automation: 501-digit accounted opening preserves valid500-digit wallet plus prior spend',()=>{
+ const c=character();c.stones='9'.repeat(500);c.optimization.automation.ledger=opt.newLedger(c,NOW);
+ c.optimization.automation.ledger.spent='1';c.optimization.automation.ledger.byCategory.combat='1';opt.syncAutomationLedger(c,NOW);
+ assert.equal(c.optimization.automation.ledger.opening,'1'+'0'.repeat(500));assert.equal(c.stones,'9'.repeat(500));assert(opt.validOptimization(c));
+ const copy=JSON.parse(JSON.stringify(c));assert.equal(copy.optimization.automation.ledger.opening,c.optimization.automation.ledger.opening);assert(opt.validOptimization(copy));
+});
 test('OPT automation: next breakthrough stones and materials remain protected while other upgrades run',()=>{
  const c=character();c.stones='100';c.inventory.mat01=5;c.optimization.automation.ledger=opt.newLedger(c,NOW);opt.configureAutomation(c,{budget:{protectBreakthrough:true}});
  const h={advanceInfo:()=>({cost:95,materials:[{id:'mat01',count:5}],required:false,final:false})};
@@ -124,7 +132,7 @@ test('OPT automation: declared per-day operation count holds across consecutive 
 });
 test('OPT automation: safe filters preserve equipped, starred, preset, crafted and upgraded items',()=>{
  const c=character(),items=Array.from({length:9},()=>makeGear(c,'kiemTruc',0,'Synthetic QA',NOW));
- equip(c,items[0].uid);items[1].locked=true;items[2].protected=true;c.journey.bagStars[items[3].uid]=true;c.dao.builds.push({gear:{weapon:items[4].uid}});items[5].crafted=true;items[6].plus=1;items[7].refine=1;items[8].gems=['gem_ruby_1'];
+ equip(c,items[4].uid);manageBuild(c,'create','','Bộ dự phòng QA');equip(c,items[0].uid);items[1].locked=true;items[2].protected=true;c.journey.bagStars[items[3].uid]=true;items[5].crafted=true;items[6].plus=1;items[7].refine=1;items[8].gems=['gem_ruby_1'];
  for(const g of items)assert.equal(opt.autoSalvageEligible(c,g,2),false,g.uid);
  const spare=makeGear(c,'kiemTruc',0,'Synthetic QA',NOW);activate(c,'AUTO-17');run(c);assert.equal(c.journey.gear.length,9);assert(!c.journey.gear.some(x=>x.uid===spare.uid));
 });
@@ -169,4 +177,33 @@ test('OPT integrated scheduler: offline retains the explicit80percent economy ru
 test('OPT integrated scheduler: offline opt-out preserves automation quota and inventory',()=>{
  const c=character();activate(c,'AUTO-24',{allowlist:['hpPill'],stock:99});opt.configureAutomation(c,{offline:false});const count=c.inventory.hpPill;
  advance(c,NOW+3600000,true,true);assert.equal(c.inventory.hpPill,count);assert.equal(c.optimization.automation.actions['AUTO-24'].count,0);assert.equal(c.optimization.automation.ledger.spent,'0');
+});
+test('OPT postcondition: overflowing500-digit wallet leaves automatic codex reward unclaimed',()=>{
+ const c=character();c.stones='9'.repeat(500);activate(c,'AUTO-14');assert(readSave(c));const before=c.stones;
+ run(c);assert.equal(c.stones,before);assert.equal(c.expansion.codex.claimed.length,0);assert.equal(c.optimization.automation.actions['AUTO-14'].count,0);assert.match(c.optimization.automation.actions['AUTO-14'].reason,/Giữ nguyên dữ liệu/);assert(readSave(c));
+});
+test('OPT postcondition: saturated fight counter cannot poison the save through automatic battle start',()=>{
+ const c=character();c.journey.fights=Number.MAX_SAFE_INTEGER;activate(c,'AUTO-08',{area:'village'});assert(readSave(c));
+ run(c);assert.equal(c.journey.fights,Number.MAX_SAFE_INTEGER);assert.equal(c.battle,null);assert.equal(c.optimization.automation.actions['AUTO-08'].count,0);assert(readSave(c));
+});
+test('OPT postcondition: generated equipment beyond the persisted UID width is rejected atomically',()=>{
+ const c=character();c.journey.serial=999999999999999;assert(readSave(c));const before=structuredClone(c);
+ const r=opt.executeBudgeted(c,'AUTO-11',{stones:0,items:{}},z=>makeGear(z,'kiemTruc',0,'Synthetic QA',NOW),NOW);
+ assert.equal(r.ok,false);assert.deepEqual(c,before);assert(readSave(c));
+});
+test('OPT postcondition: an unsafe material count is rejected without touching its prior stack',()=>{
+ const c=character();c.inventory.mat01=Number.MAX_SAFE_INTEGER;assert(readSave(c));const before=structuredClone(c);
+ const r=opt.executeBudgeted(c,'AUTO-17',{stones:0,items:{}},z=>{z.inventory.mat01++},NOW);assert.equal(r.ok,false);assert.deepEqual(c,before);
+});
+test('OPT postcondition: legacy capped herb and essence stacks retain their original valid amounts',()=>{
+ for(const item of ['herb','essence']){const c=character();c.inventory[item]=999999999;assert(readSave(c));const before=structuredClone(c);
+  const r=opt.executeBudgeted(c,'AUTO-11',{stones:0,items:{}},z=>{z.inventory[item]++},NOW);assert.equal(r.ok,false);assert.deepEqual(c,before)}
+});
+test('OPT postcondition: a valid material stack beyond1billion is preserved and can be spent',()=>{
+ const c=character();c.inventory.mat01=1000000001;assert(readSave(c));
+ assert(opt.executeBudgeted(c,'AUTO-15',{stones:0,items:{mat01:1}},z=>{z.inventory.mat01--},NOW).ok);assert.equal(c.inventory.mat01,1000000000);assert(readSave(c));
+});
+test('OPT postcondition: a failed journal append cannot leak successful command rewards',()=>{
+ const c=character();c.optimization.journal.serial=Number.MAX_SAFE_INTEGER;assert(readSave(c));const before=structuredClone(c);
+ const r=opt.executeBudgeted(c,'AUTO-14',{stones:0,items:{}},z=>{z.stones=String(BigInt(z.stones)+2n)},NOW);assert.equal(r.ok,false);assert.deepEqual(c,before);
 });

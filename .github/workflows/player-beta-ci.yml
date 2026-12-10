@@ -1,7 +1,7 @@
-name: Consolidated A-G QA (no deployment)
+name: V045 OPT R2 A-G QA (no deployment)
 on:
   push:
-    branches: [development/consolidated-source]
+    branches: [development/consolidated-source, feature/ttpt-opt-001-v045]
   pull_request:
     branches: [development/consolidated-source]
   workflow_dispatch:
@@ -25,12 +25,12 @@ jobs:
         run: |
           mkdir -p release
           node -e "require('fs').writeFileSync('release/SOURCE_SHA.txt', process.env.GITHUB_SHA + '\n')"
-          git archive --format=zip --output=release/TTPT_V044_SOURCE.zip HEAD
+          git archive --format=zip --output=release/TTPT_V045_SOURCE.zip HEAD
           cp package.json release/package.json
-          sha256sum release/TTPT_V044_SOURCE.zip > release/SHA256.txt
+          sha256sum release/TTPT_V045_SOURCE.zip > release/SHA256.txt
       - uses: actions/upload-artifact@v4
         with:
-          name: TTPT-V044-source
+          name: TTPT-V045-source
           path: release/
           retention-days: 30
       - name: Guided natural economy (20 scenarios x 365 days)
@@ -50,7 +50,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gate-v3-natural-economy
+          name: TTPT-V045-regression-evidence
           path: |
             qa/results/natural-*.json
             qa/results/exp002-natural-economy.json
@@ -85,7 +85,7 @@ jobs:
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: gate-v3-chromium
+          name: TTPT-V045-chromium
           path: |
             qa/results/browser.*
             qa/results/v3-playable.png
@@ -95,5 +95,41 @@ jobs:
             qa/results/gateh-browser.json
             qa/results/exp002-browser.json
             qa/results/exp002-*.png
+            qa/results/opt-*.json
+            qa/results/opt-*.png
           if-no-files-found: warn
           retention-days: 20
+
+  natural-r2:
+    name: Natural daily R2 shard ${{ matrix.shard }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [0, 1, 2, 3, 4, 5]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - name: Ten genuine daily scenarios to 1095 days
+        env:
+          TTPT_OPT_NATURAL_START_INDEX: ${{ matrix.shard }}
+          TTPT_OPT_NATURAL_STRIDE: '6'
+          TTPT_OPT_NATURAL_WORKERS: '1'
+          TTPT_OPT_NATURAL_DAYS: '1095'
+          TTPT_OPT_NATURAL_CADENCE: '1'
+          TTPT_OPT_NATURAL_LIMIT: '60'
+          TTPT_OPT_NATURAL_OUTPUT: qa/results/natural-shard-${{ matrix.shard }}.json
+        run: node qa/opt-natural-economy.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TTPT-V045-natural-${{ matrix.shard }}
+          path: qa/results/natural-shard-*
+          retention-days: 30
+          if-no-files-found: error

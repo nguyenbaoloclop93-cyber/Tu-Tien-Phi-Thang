@@ -1,8 +1,4 @@
-import {vanPhapControls} from './ui/expansion-actions.js';
-import {optimizationControls} from './ui/optimization-actions.js';
 import {withStatsSnapshot} from './game/stats.js';
-import {collectionControls} from './ui/collection-actions.js';
-import {companionControls} from './ui/companion-actions.js';
 import {decorateItems} from './ui/item-label.js';
 import {perform} from './game/dao-play.js';
 import {advanceInfo} from './game/engine.js';
@@ -10,19 +6,18 @@ import {startAscent,ascentChoice} from './game/ascension-trials.js';
 import {settleSlot} from './game/settle.js';
 import {playbackRate} from './game/turns.js';
 import {bagDefaults} from './game/bag.js';
-import {tradeScreen} from './ui/trade-views.js';
-import {tradeControls} from './ui/trade-actions.js';
 import {sessionOpen,showGate} from './session.js';
-import {daoControls,newDaoScreen} from './ui/dao-actions.js';
-import {adventureControls} from './ui/adventure-actions.js';
 import {retreat,skipBattle} from './game/combat.js';
 import {guideHtml,GUIDE} from './ui/guide.js';
-import {combatResultView} from './ui/adventure-views.js';
 import {VERSION, STAGES, AVATARS, ORIGINS, DIFFICULTIES, CUSTOM, MONSTERS, qiN, formatN} from './game/data.js';
 import {createCharacter, advance, breakthrough, startBattle, setTraining, useItem, log} from './game/engine.js';
 import {readSave, selectCopy, listSlots, addSlot, editSlot, rawSlot, pref, setPref, acquireWriter,renewWriter,releaseWriter,prepareWriterHandoff,writerStatus,onStorageEvent,inspectSlot,previewImport,importSlot,exportSlot,recoverSlot,WriterConflict} from './game/storage.js';
 import {ico} from './ui/icons.js';
-import {navs, esc, sidebar, topbar, mobileNav, content, creator, originHint, traitHint, customFields, dialogHead, action, slotView, details, duration} from './ui/views.js';
+import {navs,sidebar,topbar,mobileNav} from './ui/shell.js';
+import {esc,customFields,dialogHead,action,details,duration} from './ui/helpers.js';
+import {creator,originHint,traitHint,slotView,combatResultView} from './ui/session-views.js';
+import {tradeScreen,newDaoScreen} from './ui/state.js';
+import {ensurePage,renderPage,isPageReady} from './ui/page-loader.js';
 const app = document.querySelector('#app'), modal = document.querySelector('#modal'), toast = document.querySelector('#toast'), fileInput = document.querySelector('#import-file');
 function loadBagPrefs(){try{const value=JSON.parse(pref('bag041','{}'));return Object.fromEntries(Object.keys(bagDefaults).filter(k=>typeof value?.[k]==='string').map(k=>[k,value[k]]))}catch{return {}}}
 const ctx = {
@@ -41,7 +36,7 @@ let character = null, slots = [], page = route(), issue = '', draft = null, step
 let liveKey = '', displayed = '', nextLineAt = 0;
 let guideIndex=0, pendingBreakthrough=null, pendingBattleReceipt=null;
 let importPreview=null,recoveryPreview=null,lastPassiveSave=0;
-const renderContent=()=>withStatsSnapshot(character,()=>content(page,character,ctx));
+const renderContent=()=>isPageReady(page)?withStatsSnapshot(character,()=>renderPage(page,character,ctx)):'<section class="panel" aria-busy="true">Đang mở đạo quán…</section>';
 function paintBattleLine() {
   const pane = page === 'combat' && document.querySelector('[data-battle-line]');
   const fight = character?.battle;
@@ -63,13 +58,37 @@ function paintBattleLine() {
     pane.animate([{opacity:.58},{opacity:1}], {duration:190});
   }
 }
-const tradeUI=tradeControls({ctx,get:()=>character,show,close,mutate,refresh,notify,enqueue});
-const daoUI=daoControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
-const expansion=adventureControls({ctx,get:()=>character,show,close,mutate,render,refresh,go,notify,download,enqueue});
-const vanPhapUI=vanPhapControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
-const collectionUI=collectionControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
-const companionUI=companionControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
-const optimizationUI=optimizationControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue,setPerformance:value=>{setPref('performance',value);stylePrefs()}});
+const emptyController={handle:()=>false,act:()=>false,submit:()=>false,change:()=>false,input:()=>false,stopReplay:()=>{},formIds:[]};
+let tradeUI=emptyController,daoUI=emptyController,expansion=emptyController,vanPhapUI=emptyController,collectionUI=emptyController,companionUI=emptyController,optimizationUI=emptyController;
+const controllerPromises=new Map();
+async function ensureController(name){
+ if(!controllerPromises.has(name)){
+  const api={ctx,get:()=>character,show,close,mutate,render,refresh,go,notify,download,enqueue,setPerformance:value=>{setPref('performance',value);stylePrefs()}};
+  const factories={
+   trade:()=>import('./ui/trade-actions.js').then(m=>tradeUI=m.tradeControls(api)),
+   dao:()=>import('./ui/dao-actions.js').then(m=>daoUI=m.daoControls(api)),
+   adventure:()=>import('./ui/adventure-actions.js').then(m=>expansion=m.adventureControls(api)),
+   vanPhap:()=>import('./ui/expansion-actions.js').then(m=>vanPhapUI=m.vanPhapControls(api)),
+   collection:()=>import('./ui/collection-actions.js').then(m=>collectionUI=m.collectionControls(api)),
+   companion:()=>import('./ui/companion-actions.js').then(m=>companionUI=m.companionControls(api)),
+   optimization:()=>import('./ui/optimization-actions.js').then(m=>optimizationUI=m.optimizationControls(api))
+  };
+  controllerPromises.set(name,factories[name]().catch(error=>{controllerPromises.delete(name);throw error}));
+ }
+ return controllerPromises.get(name);
+}
+const pageControllers={dao:['dao'],cultivate:['dao'],settings:['optimization','dao'],combat:['adventure'],world:['adventure'],bag:['adventure'],equipment:['adventure','vanPhap'],shop:['adventure'],achievements:['adventure','trade','dao'],professions:['trade'],market:['trade'],artifacts:['vanPhap'],formations:['vanPhap'],resonance:['vanPhap'],codex:['collection'],quests:['collection'],companions:['companion'],automation:['optimization'],domicile:['optimization'],journal:['optimization'],encounters:['optimization'],tower:['optimization']};
+const preparePage=id=>Promise.all([ensurePage(id),...(pageControllers[id]||[]).map(ensureController)]);
+const coreCommands=new Set(['storageInspect','storageTakeover','importConfirm','backups','recover','recoverConfirm','signout','preparationCalm','preparationMode','preparationSource','guideOpen','guideNext','guidePrev','guideGo','guideClose','guideFinish','close','theme','motion','more','create','create-back','slots','choose','open-cult','import','raw','install','export','save','train','ascStart','ascChoice','break','fight','skipBattle','retreat','sell','use']);
+async function prepareCommand(command){
+ const a=command.split(':')[0];
+ if(a==='o')await ensureController('optimization');
+ else if(a==='v')await ensureController('vanPhap');
+ else if(a.startsWith('collection')||a==='preparationSource')await ensureController('collection');
+ else if(a.startsWith('expCompanion')||a.startsWith('expBeast')||a.startsWith('expPuppet')||['expEggIdentify','expEggHatch'].includes(a))await ensureController('companion');
+ else if(a.startsWith('dao')||a.startsWith('heart'))await ensureController('dao');
+ else if(!coreCommands.has(a))await ensureController('adventure');
+}
 function route() {
   const id = location.hash.slice(1);
   return Object.hasOwn(navs, id)?id: 'overview'
@@ -150,20 +169,21 @@ function refresh(force=false) {
   next.innerHTML = renderContent();
   patch(document.querySelector('main'), next);decorateItems(app)
 }
-function go(id) {
+async function go(id) {
   if (!Object.hasOwn(navs, id))return;
   close();
   if (location.hash !== '#' + id)location.hash = id;else {
-    page = id;
+    await preparePage(id);if(route()!==id)return;page = id;
     render();
     window.scrollTo(0, 0)
   }
 }
-window.addEventListener('hashchange', () => {
-  page = route();
+let navigationEpoch=0;
+window.addEventListener('hashchange', async () => {
+  const next=route(),epoch=++navigationEpoch;
   close();
-  render();
-  window.scrollTo(0, 0)
+  try{await preparePage(next);if(epoch!==navigationEpoch)return;page=next;render();window.scrollTo(0,0)}
+  catch(e){error(e)}
 });
 function show(html, name) {
   screen = name;
@@ -257,7 +277,7 @@ async function selectSlot(id) {
     r={...selectCopy(await rawSlot(id)),value:{harvest:null}};
   }
   remember(r);lastPassiveSave=Date.now();
-  setPref('active', id);
+  if(!ctx.readonly)setPref('active', id);
   report = r.value.harvest;
   render();
   showReport();
@@ -296,6 +316,7 @@ function download(data, name) {
 async function doAct(command) {
   const [a, ...rest] = command.split(':'), id = rest.join(':');
   if(!sessionOpen())return;
+  await prepareCommand(command);
   if(await optimizationUI.handle(command))return;
   if(command==='storageInspect'){
     if(!character)throw Error('Hãy chọn nhân vật trước.');
@@ -465,7 +486,10 @@ async function doAct(command) {
   showReport();
   showPendingMilestone()
 }
-function goAfterSelection() {
+async function goAfterSelection() {
+  const epoch=++navigationEpoch;
+  await preparePage('overview');
+  if(epoch!==navigationEpoch)return;
   if (page !== 'overview') {
     page = 'overview';
     history.replaceState(null, '', '#overview')
@@ -476,6 +500,9 @@ function goAfterSelection() {
 }
 document.addEventListener('click', e => {
   if(!sessionOpen())return;
+  if(tradeUI===emptyController&&e.target.closest('[data-ttab],[data-trade],[data-trade-confirm]')){
+    e.preventDefault();enqueue(async()=>{await ensureController('trade');tradeUI.act(e)});return;
+  }
   if(tradeUI.act(e))return;
   const b = e.target.closest('[data-nav],[data-act]');
   if (!b || b.disabled)return;
@@ -661,6 +688,7 @@ async function offlineSetup() {
   }
 }
 async function init() {
+  await preparePage(page);
   render();
   offlineSetup();
   try {
@@ -676,7 +704,7 @@ async function init() {
   setInterval(()=>{if(character&&ctx.readonly&&!document.hidden&&sessionOpen())enqueue(async()=>{const row=await rawSlot(character.id);remember({...selectCopy(row),value:{harvest:null}});ctx.writerStatus=await writerStatus(character.id);refresh()})},5000);
   setInterval(paintBattleLine, 100)
 }
-init();
+init().catch(e=>{issue='Không thể mở game. '+e.message;render()});
 onStorageEvent(event=>{
   if(event.type==='versionchange'||event.type==='upgrade-blocked'||event.type==='writer-lost'&&event.id===character?.id){
     ctx.readonly=true;ctx.writerStatus={...(ctx.writerStatus||{}),mine:false};

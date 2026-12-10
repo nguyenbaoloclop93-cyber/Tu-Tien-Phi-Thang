@@ -9,6 +9,8 @@ import {optimizationControls,parseItemReserves,parseAllowedPurchases} from '../d
 import {bagView} from '../dist/ui/bag-view.js';
 import {makeGear} from '../dist/game/equipment.js';
 import {GEAR} from '../dist/game/items.js';
+import {ensurePage,renderPage,isPageReady} from '../dist/ui/page-loader.js';
+import {newDaoScreen,tradeScreen} from '../dist/ui/state.js';
 
 const now=Date.UTC(2026,11,10,3);
 function character(){return createCharacter({name:'Thiên Cơ <img src=x onerror=alert(1)>',root:'moc',avatar:'son',body:'pham',origin:'pham',gender:'Không xác định',talent:'minh',seed:'ui-opt-synthetic',difficulty:'normal'},now)}
@@ -23,6 +25,16 @@ function installFormData(t){
 function controls(get,context=ctx()){
   return optimizationControls({ctx:context,get,mutate:async fn=>fn(get(),get().lastAt),refresh(){},notify(){},show(){},close(){},go(){}});
 }
+
+test('OPT09/10: asynchronous route loading preserves all synchronous player and guest pages exactly',async()=>{
+  const c=character(),before=structuredClone(c),context={...ctx(),dao:newDaoScreen(),trade:tradeScreen()};
+  for(const page of Object.keys(navs)){
+    const [first,second]=await Promise.all([ensurePage(page),ensurePage(page)]);
+    assert.equal(first,second,'overlapping navigation uses one ready factory');assert.equal(isPageReady(page),true);
+    for(const player of [c,null])assert.equal(renderPage(page,player,context),content(page,player,context),page+' preserves controls and displayed data');
+  }
+  assert.deepEqual(c,before);await assert.rejects(ensurePage('missing-route'),/không tồn tại/);
+});
 
 test('OPT10: five new routes render real state without changing save, RNG or ledgers',()=>{
   const c=character(),before=structuredClone(c),context=ctx();
@@ -52,6 +64,10 @@ test('OPT10: all action editors match the catalog and retain chosen targets',()=
   const area=automationActionDialog(c,'AUTO-08');
   assert.match(area,/<option value="" selected>Khu vực hiện tại/);
   assert(!area.includes('undefined'));
+  c.optimization.automation.actions['AUTO-09'].options.enemy='<img src=x>';
+  const unavailable=automationActionDialog(c,'AUTO-09');
+  assert.match(unavailable,/<option value="&lt;img src=x&gt;" selected>/);
+  assert.match(unavailable,/mục tiêu chưa khả dụng/);assert(!unavailable.includes('<img src=x>'));
 });
 
 test('OPT10: read-only ownership disables new mutations and preserves available inspection',()=>{

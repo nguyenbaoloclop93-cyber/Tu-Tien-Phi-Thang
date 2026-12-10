@@ -8,7 +8,7 @@ export async function runExp002BrowserChecks(browser,base='http://127.0.0.1:4177
  const page=await context.newPage(),checks=[],jsErrors=[],layouts=[];
  const evidence={status:'UNVERIFIED',environment:'Headless Chromium; responsive emulation, not a physical mobile device',
   fixture:'Fresh isolated synthetic slot, level600, 100000000 stones and 10000 of each item; not natural economy',
-  mutationPolicy:'After setup, game changes use real buttons/forms only. Playwright clock advances timed activities through the ordinary game loop.',checks,jsErrors,layouts};
+  mutationPolicy:'After setup, game changes use real buttons/forms only. Playwright clock advances timed activities; sleep jumps beyond the writer lease resume through the visible takeover action before ordinary offline settlement.',checks,jsErrors,layouts};
  let fixture;
  page.on('pageerror',e=>jsErrors.push(e.message));
  const ready=()=>page.waitForFunction(()=>document.documentElement.dataset.gate==='open'&&document.querySelector('#main'),null,{timeout:20000});
@@ -34,6 +34,16 @@ export async function runExp002BrowserChecks(browser,base='http://127.0.0.1:4177
    await close.first().click();await modal.waitFor({state:'hidden',timeout:12000});
   }
   if(await page.locator('#modal[open]').count())throw Error('Repeated unexpected blocking dialogs');
+ }
+ async function sleepAndResume(ms,label){
+  // fastForward fires each due timer once after a jump, modelling a suspended
+  // document rather than 80 seconds of uninterrupted heartbeat execution.
+  await page.clock.fastForward(ms);
+  await page.waitForFunction(()=>document.documentElement.dataset.readonly==='true',null,{timeout:12000});
+  await page.locator('[data-act="storageTakeover"]').first().click();
+  await page.waitForFunction(()=>document.documentElement.dataset.readonly==='false',null,{timeout:12000});
+  await closeModal();
+  checks.push('EXP002: '+label+' sleep expires the writer lease, then explicit UI takeover resumes the latest save.');
  }
  const titles={equipment:'Trang bị',codex:'Đồ giám',quests:'Nhiệm vụ',artifacts:'Pháp bảo',formations:'Trận pháp',companions:'Đồng hành',resonance:'Cơ duyên',cultivate:'Tu luyện',dao:'Tu đạo',combat:'Chiến đấu',bag:'Túi đồ',overview:'Tổng quan',world:'Bản đồ'};
  async function go(route){
@@ -164,7 +174,7 @@ export async function runExp002BrowserChecks(browser,base='http://127.0.0.1:4177
   await go('companions');await button('expCompanion:beast~'+fixture.beast).click();await modalButton('expBeastEgg:'+fixture.beast).click();
   await saved(c=>c.expansion.companions.egg?.id===fixture.beast,'beast egg contract');
   await button('expEggIdentify').click();await saved(c=>c.expansion.companions.egg?.identified,'egg identification');
-  await page.clock.fastForward(80000);await saved(c=>c.expansion.companions.egg?.remaining===0,'ordinary incubation timer');
+  await sleepAndResume(80000,'80-second incubation');await saved(c=>c.expansion.companions.egg?.remaining===0,'ordinary incubation timer');
   await go('overview');await go('companions');await button('expEggHatch').click();
   await saved(c=>!!c.expansion.companions.beasts[fixture.beast]&&!c.expansion.companions.egg,'beast hatch');
   await button('expCompanion:beast~'+fixture.beast).click();await modalButton('expCompanionDeploy:beast~'+fixture.beast).click();
@@ -202,7 +212,7 @@ export async function runExp002BrowserChecks(browser,base='http://127.0.0.1:4177
 
   await go('cultivate');await page.locator('[data-cultivation-guide]').waitFor({state:'visible'});
   const beforeCalm=await read();await button('preparationCalm').click();await saved(c=>!!c.dao.study,'free preparation begins');
-  await page.clock.fastForward(32000);
+  await sleepAndResume(32000,'32-second preparation');
   state=await saved(c=>!c.dao.study&&c.dao.resolve>beforeCalm.dao.resolve&&c.dao.mind>beforeCalm.dao.mind,'free preparation completes');
   if(state.stones!==beforeCalm.stones||JSON.stringify(state.inventory)!==JSON.stringify(beforeCalm.inventory))throw Error('Free preparation charged resources');
   // A fast-forward of >15 seconds deliberately follows the ordinary offline

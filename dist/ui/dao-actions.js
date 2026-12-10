@@ -2,9 +2,9 @@ import {TABS,bookDialog,preview} from './dao-views.js';
 import {offer,perform,manageBuild} from '../game/dao-play.js';
 import {chooseHeartPath,startInnerTrial,innerTrialChoice} from '../game/heart-trials.js';
 import {normalizeVitals} from '../game/stats.js';
-import {esc,action,dialogHead} from './views.js';
+import {esc,action,dialogHead} from './helpers.js';
 
-export const newDaoScreen=()=>({tab:'library',filters:{},page:0});
+export {newDaoScreen} from './state.js';
 const buildLabels={apply:'Áp dụng',save:'Cập nhật',rename:'Đổi tên',copy:'Sao chép',delete:'Xóa'};
 const filters=new Set(['grade','scope','path','element','kind','realm']);
 function numberIn(data,key,min,max,integer=true){

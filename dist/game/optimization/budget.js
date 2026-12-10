@@ -1,5 +1,6 @@
 import {ensureOptimization,snapshotOptimization,newLedger,dayAt,decimal,integer,reconcileState,appendJournal} from './state.js';
 import {AUTO_CATALOG} from './catalog.js';
+import {readSave} from '../storage.js';
 const min=(a,b)=>a<b?a:b,max=(a,b)=>a>b?a:b;
 function ledgerAt(c,a,now){
  const effective=Math.max(now,a.clock),day=dayAt(effective),l=day>a.ledger.day?newLedger(c,effective):a.ledger;
@@ -52,11 +53,17 @@ export function executeBudgeted(c,id,quote,operation,now,hooks={},breakthrough=f
  }
  if(spent>BigInt(quote.stones||0))return {ok:false,reason:'Chi phí thực tế khác báo giá'};
  const actualReason=budgetCheck(c,id,{stones:String(spent),items},now,hooks,breakthrough);if(actualReason)return {ok:false,reason:actualReason};
- reconcileState(c,working);
- const a=c.optimization.automation,l=a.ledger,x=a.actions[id],category=AUTO_CATALOG[id].category;
+ const a=working.optimization.automation,l=a.ledger,x=a.actions[id],category=AUTO_CATALOG[id].category;
  l.spent=String(BigInt(l.spent)+spent);l.byCategory[category]=String(BigInt(l.byCategory[category])+spent);
  for(const [key,n] of Object.entries(items))l.items[key]=(l.items[key]||0)+n;
  l.counts[id]=(l.counts[id]||0)+1;x.count=Math.min(Number.MAX_SAFE_INTEGER,x.count+1);x.lastAt=now;x.reason='Đã thực hiện';
- appendJournal(c,'automation',AUTO_CATALOG[id].name,'−'+spent+' linh thạch'+(Object.keys(items).length?' · '+Object.entries(items).map(([k,n])=>n+' '+k).join(', '):''),now);
+ try{
+  appendJournal(working,'automation',AUTO_CATALOG[id].name,'−'+spent+' linh thạch'+(Object.keys(items).length?' · '+Object.entries(items).map(([k,n])=>n+' '+k).join(', '):''),now);
+  // Validate the complete candidate, including counters, actors, receipts and
+  // wallet width. Validation runs only after a real command succeeds, never
+  // on an idle scheduler tick. A rejected candidate leaves its reward pending.
+  readSave(working);
+ }catch(error){return {ok:false,reason:('Giữ nguyên dữ liệu: '+String(error.message||error)).slice(0,180)}}
+ reconcileState(c,working);
  return {ok:true,value,spent:String(spent),items};
 }

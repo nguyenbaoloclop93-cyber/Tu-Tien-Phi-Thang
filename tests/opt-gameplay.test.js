@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createCharacter,stats,advance} from '../dist/game/engine.js';
-import {readSave} from '../dist/game/storage.js';
+import {readSave,importCopy} from '../dist/game/storage.js';
 import {stageForLevel} from '../dist/game/realm-level.js';
 import {battleSlice,nextBattleEvent} from '../dist/game/combat.js';
 import {ENEMIES,AREAS} from '../dist/game/world.js';
@@ -72,6 +72,11 @@ test('OPT encounters: rendering, reloads and combat RNG cannot reroll the determ
  const other=structuredClone(c);other.rng=42;assert.deepEqual(opt.dailyEncounterView(other,NOW),one);assert.equal(new Set(one.offers.map(x=>x.kind)).size,3);
  opt.syncDailyEncounters(c,NOW);const saved=JSON.parse(JSON.stringify(c));assert.deepEqual(opt.dailyEncounterView(saved,NOW).offers,one.offers);assert(opt.validOptimization(saved));
 });
+test('OPT encounters: importing a new slot UUID preserves the exact offers and claim receipts',()=>{
+ const c=character(),offer=opt.dailyEncounterView(c,NOW).offers[0];opt.chooseDailyEncounter(c,offer.id,'accept',NOW);
+ const copy=importCopy(c);assert.notEqual(copy.id,c.id);assert.deepEqual(copy.optimization,c.optimization);assert(opt.validOptimization(copy));assert(readSave(copy));
+ const before=structuredClone(copy);assert.equal(opt.chooseDailyEncounter(copy,offer.id,'accept',NOW).duplicate,true);assert.deepEqual(copy,before);
+});
 for(const kind of Object.keys(opt.ENCOUNTER_KINDS))test('OPT encounter '+kind+' grants only its bounded declared reward once',()=>{
  const c=character(),{offer,now}=offerFor(c,kind),before={stones:BigInt(c.stones),qi:BigInt(c.qi),inventory:{...c.inventory},mind:c.dao.mind};
  const result=opt.chooseDailyEncounter(c,offer.id,'accept',now),r=result.reward;assert.equal(c.stones,String(before.stones+BigInt(r.stones)));assert.equal(c.qi,String(before.qi+BigInt(r.qi)));assert.equal(c.dao.mind,Math.min(100,before.mind+r.mind));
@@ -130,6 +135,13 @@ test('OPT tower: a proven capacity-blocked victory survives an unrelated subsequ
  assert.equal(opt.settleTower(c,NOW+f.elapsed),false);assert.equal(c.optimization.tower.active.wonAt,f.at);assert(opt.validOptimization(c));
  c.journey.lastFight={...f,receipt:'different-battle',result:'loss',at:f.at+1000};c.inventory.mat01--;const before=BigInt(c.stones);
  assert.equal(opt.settleTower(c,f.at+1000),true);assert.equal(c.optimization.tower.cleared,1);assert.equal(BigInt(c.stones),before+10n);assert.equal(opt.settleTower(c,f.at+1000),false);
+});
+test('OPT tower: first-clear reward waits at500-digit wallet capacity instead of corrupting save',()=>{
+ const c=character(10,60);opt.startTowerChallenge(c,NOW);const f=finishBattle(c);c.stones='9'.repeat(500);const before=c.stones;
+ assert.equal(opt.settleTower(c,NOW+f.elapsed),false);assert.equal(c.stones,before);assert.equal(c.optimization.tower.cleared,0);assert.equal(c.optimization.tower.active.wonAt,f.at);assert(readSave(c));
+});
+test('OPT tower: saturated fight counter fails before a new battle can replace saved state',()=>{
+ const c=character();c.journey.fights=Number.MAX_SAFE_INTEGER;assert(readSave(c));const before=structuredClone(c);assert.throws(()=>opt.startTowerChallenge(c,NOW));assert.deepEqual(c,before);
 });
 test('OPT save: altered daily encounter order is rejected before any reward can be consumed',()=>{
  const c=character();opt.syncDailyEncounters(c,NOW);const e=c.optimization.encounters;[e.offers[0].kind,e.offers[1].kind]=[e.offers[1].kind,e.offers[0].kind];assert.equal(opt.validOptimization(c),false);

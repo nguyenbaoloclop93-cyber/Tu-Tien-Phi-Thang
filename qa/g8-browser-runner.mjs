@@ -8,6 +8,8 @@ import {runQiBrowserChecks} from './qi-browser-checks.mjs';
 import {runUx002BrowserChecks} from './ux002-browser-checks.mjs';
 import {runGateHBrowser} from './gateh-browser.mjs';
 import {runExp002BrowserChecks} from './exp002-browser-checks.mjs';
+import {runOptStorageBrowser} from './opt-storage-browser.mjs';
+import {runOptUiBrowser} from './opt-ui-browser.mjs';
 const DIR='qa/results';
 await mkdir(DIR,{recursive:true});
 const BASE='http://127.0.0.1:4177';
@@ -45,7 +47,13 @@ async function stopPreview(){
  throw Error('Preview remains reachable after stop: HTTP '+response.status);
 }
 const previewControl={base:BASE,start:startPreview,stop:stopPreview};
-let browser,summary={status:'BLOCKED',reason:'UNVERIFIED',checks:[],errors:[]};
+let browser,summary={status:'BLOCKED',reason:'UNVERIFIED',checks:[],errors:[],suites:[],scope:'synthetic-data-only'};
+async function suite(name,run){
+ const started=Date.now(),entry={name,status:'RUNNING'};summary.suites.push(entry);
+ console.log('Browser QA started:',name);
+ try{const checks=await run();summary.checks.push(...checks);Object.assign(entry,{status:'PASS',checks:checks.length,elapsedMs:Date.now()-started});console.log('Browser QA passed:',name,checks.length,'checks',entry.elapsedMs+'ms')}
+ catch(error){Object.assign(entry,{status:'FAIL',elapsedMs:Date.now()-started,error:String(error.stack||error)});throw error}
+}
 try{
  await startPreview();
  const binary=process.env.CHROME_PATH;
@@ -58,6 +66,7 @@ try{
  await peer.goto('http://127.0.0.1:4177/qa-check.html?peer=1',{waitUntil:'domcontentloaded'});
  await page.goto('http://127.0.0.1:4177/qa-check.html',{waitUntil:'domcontentloaded'});
  const started=Date.now();
+ console.log('Browser QA started: legacy application and IndexedDB harness');
  while(Date.now()-started<140000){
   const x=await page.locator('#result').textContent();
   if(x&&!x.includes('Đang chạy')){summary.result=x;break}
@@ -65,15 +74,30 @@ try{
   await page.waitForTimeout(600);
  }
  summary.checks=await page.locator('#checks li').allTextContents();
+ summary.suites.push({name:'legacy application and IndexedDB',status:summary.result?.includes('Đạt ')?'PASS':'FAIL',checks:summary.checks.length,elapsedMs:Date.now()-started});
+ if(!summary.result?.includes('Đạt '))summary.failureState=await page.evaluate(()=>{
+   const frame=document.querySelector('iframe'),doc=frame?.contentDocument;
+   return {frameUrl:frame?.contentWindow?.location.href,gate:doc?.documentElement.dataset.gate,readonly:doc?.documentElement.dataset.readonly,
+     profile:doc?.querySelector('.profile strong')?.textContent,route:doc?.querySelector('main h1')?.textContent,
+     toast:doc?.querySelector('#toast')?.textContent,storageIssue:doc?.querySelector('.storageissue')?.textContent,
+     dialog:doc?.querySelector('dialog[open]')?.textContent?.slice(0,1200)};
+ }).catch(()=>null);
  if(summary.result?.includes('Đạt ')){
-   summary.checks.push(...await runV3BrowserChecks(browser));
-   summary.checks.push(...await runQiBrowserChecks(browser));
-   summary.checks.push(...await runUx002BrowserChecks(browser));
-   summary.checks.push(...await runGateHBrowser(browser,BASE,previewControl));
-   summary.checks.push(...await runExp002BrowserChecks(browser));
+   console.log('Browser QA passed: legacy application and IndexedDB',summary.checks.length,'checks');
+   await page.screenshot({path:DIR+'/browser.png',fullPage:true});
+   // End the fixture's active battle/timers before independent suites begin.
+   await context.close();
+   await suite('V3 compatibility',()=>runV3BrowserChecks(browser,BASE));
+   await suite('Qi precision',()=>runQiBrowserChecks(browser,BASE));
+   await suite('UX002 application',()=>runUx002BrowserChecks(browser,BASE));
+   await suite('Gate H migration and network outage',()=>runGateHBrowser(browser,BASE,previewControl));
+   await suite('EXP002 gameplay',()=>runExp002BrowserChecks(browser,BASE));
+   await suite('OPT Thiên Đạo UI 2.0',()=>runOptUiBrowser(browser,BASE));
+   await suite('OPT storage, 20k commits, handoff and recovery',()=>runOptStorageBrowser(browser,BASE));
  }
  if(!summary.result)summary.result=await page.locator('#result').textContent();
  summary.status=summary.result?.includes('Đạt ')&&summary.errors.length===0?'PASS':'FAIL';
+ if(summary.status==='PASS')delete summary.reason;
  await page.screenshot({path:DIR+'/browser.png',fullPage:true}).catch(()=>{});
  if(summary.status!=='PASS')throw Error('Browser harness did not pass: '+summary.result);
 } catch(e){summary.reason=String(e.stack||e);if(summary.status==='BLOCKED')summary.status='FAIL'}
