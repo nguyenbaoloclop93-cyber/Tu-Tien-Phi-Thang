@@ -1,6 +1,6 @@
 // Seven-step self-paced introduction, available from every screen.
 import {ico} from './icons.js';
-import {esc,action,dialogHead} from './helpers.js';
+import {esc,action,dialogHead} from './views.js';
 export const GUIDE=[
  {title:'Sơ Nhập Tiên Môn',desc:'Đạo hiệu, linh căn, thiên phú và độ khó tạo nên lối tu hành của bạn. Mọi lựa chọn đều có điểm mạnh riêng.',page:'character',cta:'Xem nhân vật'},
  {title:'Hấp Thụ Linh Khí',desc:'Tĩnh tọa sinh tu vi liên tục. Mỗi đại cảnh giới có tỷ lệ bạo kích khác nhau; tu vi dư vẫn được giữ lại.',page:'cultivate',cta:'Đến Tu luyện'},

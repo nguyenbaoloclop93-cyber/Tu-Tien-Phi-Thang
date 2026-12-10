@@ -1,5 +1,5 @@
 import {ranked,itemText} from './item-label.js';
-import {esc,details,automationPriorityNote} from './helpers.js';
+import {esc,details,automationPriorityNote} from './views.js';
 import {ico} from './icons.js';
 import {STAGES,fmt,formatN} from '../game/data.js';
 import {GEAR,GOODS} from '../game/items.js';
@@ -10,7 +10,7 @@ import {RECIPES,preview} from '../game/trades/production.js';
 import {stockNode,deposits,plantAge} from '../game/trades/land.js';
 import {saleTotal,offerList,quote,openOrders,orderQuote,auctionQuote} from '../game/trades/market.js';
 import {AUTOMATIONS} from '../game/trades/time.js';
-export {tradeScreen} from './state.js';
+export {tradeScreen} from './screen-state.js';
 const status={QUEUED:'Chờ',RUNNING:'Đang làm',PAUSED:'Tạm dừng',COMPLETED:'Đã xong',FAILED:'Thất bại',CANCELLED:'Đã hủy',CLAIMED:'Đã nhận',OPEN:'Đang đấu',WON:'Thắng',LOST:'Không khớp'};
 const names={gather:'Thu thập',jobs:'Nghề nghiệp',craft:'Chế tạo',garden:'Linh điền',mystic:'Kỳ thuật',smith:'Khí đạo',trade:'Giao thương',orders:'Đơn hàng',auctions:'Đấu giá',auto:'Tự động'};
 const sec=ms=>Math.ceil(Math.max(ms,0)/1000)+' giây';
@@ -61,7 +61,7 @@ function commerce(c,v){
  const learned=Object.keys(p.learned).map(k=>({id:k,name:RECIPES[k].name}));
  return panel('Tự động nghề nghiệp',automationPriorityNote(c,'trades')+note('Mỗi phút thực hiện tối đa một thao tác theo thứ tự đã chọn. Hạn mức được tính theo ngày chơi. Chi tiêu hôm nay '+p.auto.spent+' LT.')+Object.entries(AUTOMATIONS).map(([k,label])=>'<label class="trade-auto"><input data-auto-action="'+k+'" type="checkbox" '+(a.actions.includes(k)?'checked':'')+'>'+esc(label)+(a.actions.includes(k)?' · ưu tiên '+(a.actions.indexOf(k)+1):'')+'</label>').join('')+number('autoBudget','Ngân sách mỗi ngày (LT)',a.budget,0,1000000)+number('autoReserve','Giữ lại tối thiểu (LT và mỗi loại nguyên liệu)',a.reserve,0,1000000)+number('autoTarget','Mục tiêu tồn',a.target,1,20)+select('autoRecipe','Phương tự động',[{id:'',name:'Chưa chọn'},...learned],a.recipe||'')+button('Lưu và bật','auto',{auto:{...a,enabled:true}})+button('Lưu và tắt','auto',{auto:{...a,enabled:false}}));
 }
-export {tradeDashboard} from './overview-sections.js';
+export function tradeDashboard(c){const p=c.trades;return '<section class="panel artisan-summary"><div><h2>Bách Nghệ</h2><p>'+[Object.keys(p.jobs).length+' nghề',p.queue.filter(z=>!['CLAIMED','CANCELLED'].includes(z.status)).length+' mẻ',p.field.filter(f=>f&&f.age>=f.ms).length+' ô chờ thu','Đan độc '+p.poison+'/100'].join(' · ')+'</p></div><button class="btn secondary" data-nav="professions">Mở Bách Nghệ</button></section>'}
 export function achievementTrades(c){return panel('Thành tựu Bách Nghệ',TROPHIES.map(t=>row(t.name,t.description+' · '+Math.min(t.target,c.trades.counts[t.counter]||0)+'/'+t.target,button(c.trades.claimed[t.id]?'Đã nhận':'Nhận '+t.stones+' LT','trophy',{id:t.id},!!c.trades.claimed[t.id]||(c.trades.counts[t.counter]||0)<t.target))).join(''))}
 export function tradeView(c,ctx,market=false){const v=ctx.trade,active=market?v.market:v.tab;
  const nav=market?['trade','orders','auctions','auto']:['gather','jobs','craft','garden','mystic','smith'];

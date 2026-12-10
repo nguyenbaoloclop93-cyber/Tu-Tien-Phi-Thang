@@ -1,4 +1,4 @@
-const CACHE = "tu-tien-shell-0.4.5-beta.1-cancovungdao-3986245a0a0f";
+const CACHE = "tu-tien-shell-0.5.0-alpha.1-khaitong-676f99cba466";
 const ASSETS = [
   "./adventure.css",
   "./app.js",
@@ -59,6 +59,9 @@ const ASSETS = [
   "./game/rollback-storage.js",
   "./game/save-session.js",
   "./game/scrolls.js",
+  "./game/sect/catalog.js",
+  "./game/sect/index.js",
+  "./game/sect/state.js",
   "./game/settle.js",
   "./game/stats.js",
   "./game/storage.js",
@@ -87,6 +90,7 @@ const ASSETS = [
   "./recovery.css",
   "./recovery.js",
   "./scope.js",
+  "./sect.css",
   "./session.js",
   "./start.js",
   "./style.css",
@@ -94,33 +98,24 @@ const ASSETS = [
   "./ui/adventure-actions.js",
   "./ui/adventure-views.js",
   "./ui/bag-view.js",
-  "./ui/character-view.js",
   "./ui/collection-actions.js",
   "./ui/collection-views.js",
   "./ui/companion-actions.js",
   "./ui/companion-views.js",
-  "./ui/cultivate-view.js",
+  "./ui/controller-loader.js",
   "./ui/dao-actions.js",
-  "./ui/dao-labels.js",
   "./ui/dao-views.js",
   "./ui/expansion-actions.js",
   "./ui/expansion-views.js",
   "./ui/guide.js",
-  "./ui/helpers.js",
   "./ui/icons.js",
   "./ui/item-label.js",
-  "./ui/log-view.js",
   "./ui/optimization-actions.js",
   "./ui/optimization-views.js",
-  "./ui/overview-sections.js",
-  "./ui/overview-view.js",
-  "./ui/ownership-view.js",
   "./ui/page-loader.js",
-  "./ui/realm-view.js",
-  "./ui/session-views.js",
-  "./ui/settings-view.js",
-  "./ui/shell.js",
-  "./ui/state.js",
+  "./ui/screen-state.js",
+  "./ui/sect-actions.js",
+  "./ui/sect-views.js",
   "./ui/trade-actions.js",
   "./ui/trade-views.js",
   "./ui/views.js"
@@ -134,9 +129,9 @@ self.addEventListener('install', event => event.waitUntil((async() => {
   const cache = await caches.open(CACHE);
   try {
     await cache.addAll(ASSETS.map(path => new Request(new URL(path, APP), {cache: 'reload', credentials: 'same-origin', redirect: 'error'})))
-    // Let a replacement wait until existing clients close. Lazy screens must
-    // keep using the same module generation as their already loaded engine.
-    // A first installation still activates normally and claims its clients.
+    // A replacement waits for every existing page to close. Its lazy imports
+    // must keep the same generation as the engine that is already running.
+    // A first installation activates normally without forcing a takeover.
   } catch (e) {
     if (!existed)await caches.delete(CACHE);
     throw e

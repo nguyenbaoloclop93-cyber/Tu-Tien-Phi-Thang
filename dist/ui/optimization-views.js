@@ -30,8 +30,11 @@ export const OPT_PAGES=['automation','domicile','journal','encounters','tower'];
 export const JOURNAL_PAGE_SIZE=50;
 const net=(value,qi=false)=>{const amount=BigInt(value||0),absolute=amount<0n?-amount:amount,display=qi?(absolute<1000000n?fmt(Number(absolute)/1000):qiN(absolute)):formatN(absolute);return (amount>0n?'+':amount<0n?'−':'')+display};
 
-import {readOnlyBanner} from './ownership-view.js';
-export {readOnlyBanner};
+export function readOnlyBanner(ctx={}) {
+  if(!readOnly(ctx))return '';
+  const writer=ctx.writerStatus||ctx.slotInspection?.writer;
+  return `<aside class="opt-readonly" role="status">${ico('shield',23)}<div><strong>Thẻ này đang ở chế độ chỉ xem</strong><p>${writer?.active&&!writer.mine?'Nhân vật đang được điều khiển ở thẻ khác.':'Thẻ này chưa giữ quyền ghi tiến trình.'} Chuyển quyền điều khiển để tiếp tục tại đây.</p></div>${button('storageTakeover','Chơi ở thẻ này','user')}</aside>`;
+}
 
 function integerField(name,label,value,{min=0,max=999,help=''}={}) {
   return `<label>${escape(label)}<input name="${escape(name)}" type="number" min="${min}" max="${max}" step="1" value="${escape(value)}" required>${help?`<small>${escape(help)}</small>`:''}</label>`;
@@ -65,10 +68,19 @@ function automationPage(c,ctx,snapshot) {
   const cards=categories.map(category=>`<section class="opt-section"><header><h2>${escape(weightNames[category]||category)}</h2><p>${a.actions.filter(x=>x.category===category&&x.enabled).length} / ${a.actions.filter(x=>x.category===category).length} chức năng được bật</p></header><div class="opt-auto-grid">${a.actions.filter(x=>x.category===category).map(x=>`<article class="opt-auto-card ${x.enabled?'is-on':''}" data-auto-id="${escape(x.id)}"><div class="opt-auto-heading"><span class="opt-auto-number" aria-hidden="true">${escape(x.id.replace('AUTO-',''))}</span><div><h3>${escape(x.name)}</h3><p>${escape(x.id)} · ${x.enabled?'Đã bật':'Đang tắt'}</p></div><button type="button" class="opt-toggle" role="switch" aria-label="${escape(x.name)}" aria-checked="${!!x.enabled}" data-act="o:toggle:${escape(x.id)}:${x.enabled?0:1}"${disabled(locked)}><span class="opt-sr">${x.enabled?'Tắt':'Bật'}</span></button></div><p class="opt-auto-status">${escape(x.reason||(!a.enabled?'Bật bộ điều phối để tự thực hiện khi đủ điều kiện.':x.enabled?'Chờ lượt kiểm tra điều kiện.':'Bật chức năng khi bạn muốn dùng.'))}</p><div class="opt-auto-footer"><small>${formatN(x.count||0)} lần đã thực hiện${x.lastAt?' · '+escape(dt(x.lastAt)):''}</small>${Array.isArray(x.fields)&&x.fields.length?`<button type="button" class="textlink" data-act="o:configure:${escape(x.id)}"${disabled(locked)}>Điều kiện${ico('settings',13)}</button>`:''}</div></article>`).join('')}</div></section>`).join('');
   return hero('THIÊN CƠ · TỰ ĐỘNG HÓA','Tâm an, đạo vẫn tiến','Đặt mục tiêu và phần dự trữ. Thiên Cơ chỉ thực hiện những việc bạn cho phép, theo điều kiện và ngân sách đã lưu.','compass')+
     `<div class="opt-summary">${metric('Bộ điều phối',a.enabled?'Đã bật':'Đang nghỉ',a.enabled?'jade':'')}${metric('Chức năng được phép',count+' / '+a.actions.length)}${metric('Đã chi hôm nay',formatN(a.spent)+' linh thạch','gold')}${metric('Hạn mức mỗi ngày',formatN(b.periodLimit)+' linh thạch')}</div>`+
-    `<section class="panel">${head('Điều phối hành trình','Cấu hình được lưu riêng cho nhân vật này.',badge(a.enabled?'Đã bật':'Đang nghỉ',a.enabled?'jade':'gold',a.enabled?'play':'pause'))}<div class="rowbuttons">${button('o:master:'+(a.enabled?0:1),a.enabled?'Tạm dừng toàn bộ':'Bật bộ điều phối',a.enabled?'pause':'play',a.enabled?'secondary':'primary',locked)}${link('journal','Xem nhật ký thực hiện')}</div><p class="opt-inline-note">Mỗi lượt chỉ thực hiện thao tác hợp lệ. Vật phẩm khóa, đang sử dụng hoặc được bảo vệ vẫn tuân theo quy tắc của từng hệ thống.</p></section>`+
+    `<section class="panel">${head('Điều phối hành trình','Cấu hình được lưu riêng cho nhân vật này.',badge(a.enabled?'Đã bật':'Đang nghỉ',a.enabled?'jade':'gold',a.enabled?'play':'pause'))}<div class="rowbuttons">${button('o:master:'+(a.enabled?0:1),a.enabled?'Tạm dừng toàn bộ':'Bật bộ điều phối',a.enabled?'pause':'play',a.enabled?'secondary':'primary',locked)}${button('o:calmSetup','Chỉ tự tĩnh tâm','lotus','secondary',locked)}${link('journal','Xem nhật ký thực hiện')}</div><p class="opt-inline-note">Mỗi lượt chỉ thực hiện thao tác hợp lệ. Vật phẩm khóa, đang sử dụng hoặc được bảo vệ vẫn tuân theo quy tắc của từng hệ thống.</p></section>`+
     `<section class="opt-section"><header><div><h2>Sáu chiến lược tu hành</h2><p>Chọn mức ưu tiên; chỉnh từng chức năng ở bên dưới.</p></div></header><div class="opt-profile-grid">${strategies}</div></section>`+
     `<section class="panel opt-section">${head('Ngân sách và dự trữ','Hạn mức có hiệu lực khi lưu. Số lớn được giữ nguyên, không làm tròn.')}
     <form id="optimization-automation-form"><fieldset${disabled(locked)}><legend class="opt-sr">Ngân sách tự động hóa</legend><div class="opt-form-grid">${moneyField('periodLimit','Linh thạch được chi mỗi ngày',b.periodLimit,'Tổng hạn mức áp dụng cho mọi chức năng tự động.')}${moneyField('reserveStones','Linh thạch luôn giữ lại',b.reserveStones,'Bộ điều phối dừng chi khi chạm mức này.')}${integerField('reservePercent','Tỷ lệ linh thạch dự trữ (%)',b.reservePercent,{max:100})}${integerField('itemLimit','Mỗi loại vật phẩm tối đa / ngày',b.itemLimit,{max:999})}</div><label class="opt-check"><input name="protectBreakthrough" type="checkbox"${checked(b.protectBreakthrough)}><span>Bảo vệ tài nguyên cần cho lần đột phá tiếp theo.</span></label><label class="opt-check"><input name="offline" type="checkbox"${checked(a.offline)}><span>Cho phép tự động khi ngoại tuyến, trong giới hạn ngân sách.</span></label><details class="fold"><summary>Ưu tiên tùy chỉnh và dự trữ vật phẩm</summary><p class="muted">Các trọng số chỉ áp dụng khi chọn chiến lược Tùy chỉnh; tổng năm trọng số phải bằng 100.</p>${Object.entries(weightNames).map(([id,name])=>`<label class="opt-weight-row"><span>${name}</span><input name="weight_${id}" type="number" min="0" max="100" step="1" value="${escape(a.weights?.[id]??0)}"${disabled(a.strategy!=='custom')} required></label>`).join('')}<label class="opt-field">Dự trữ vật phẩm<textarea name="itemReserve" spellcheck="false" rows="3" placeholder="hpPill=5&#10;mpPill=3">${escape(Object.entries(b.itemReserve||{}).map(([id,value])=>id+'='+value).join('\n'))}</textarea><small>Mỗi dòng: mã vật phẩm=số lượng. Dùng mã có trong Đồ giám; để trống nếu không đặt dự trữ riêng.</small></label></details><div class="opt-form-actions"><button type="submit" class="btn primary">${ico('check',16)}Lưu giới hạn tự động</button><p>Thay đổi trên biểu mẫu chỉ có hiệu lực sau khi lưu.</p></div></fieldset></form></section>`+cards;
+}
+
+export function calmSetupDialog(c,token,ctx={}) {
+  const a=optimizationView(c,c.lastAt).automation,target=a.actions.find(action=>action.id==='AUTO-03').options.target;
+  return `<div class="dialoghead"><div><h2>Chỉ tự tĩnh tâm</h2><p>Xem cấu hình dành cho ${escape(c.name)} trước khi xác nhận.</p></div>${button('o:calmCancel','Đóng','x')}</div>`+
+    `<p>Thiên Cơ sẽ tự bắt đầu tĩnh tâm khi nhân vật rảnh. Mỗi lượt cần đủ <strong>30 giây</strong>, không tiêu linh thạch hoặc vật phẩm.</p>`+
+    `<dl class="details"><div><dt>Mục tiêu đã lưu</dt><dd>Minh tâm và đạo tâm đạt ${escape(target)} / 100, tâm ma không quá 20.</dd></div><div><dt>Chức năng được bật</dt><dd>Tĩnh tâm theo mục tiêu · AUTO-03</dd></div><div><dt>Các chức năng khác</dt><dd>Tắt cả 23 chức năng tự động còn lại.</dd></div><div><dt>Chiến lược</dt><dd>Tùy chỉnh · giữ nguyên năm trọng số hiện tại.</dd></div><div><dt>Ngoại tuyến</dt><dd>Giữ ${a.offline?'bật':'tắt'} theo lựa chọn đã lưu.</dd></div></dl>`+
+    `<p>Ngân sách, dự trữ, điều kiện và mục tiêu của từng chức năng được giữ nguyên. Bộ điều phối sẽ được bật; bạn có thể chỉnh lại các chức năng trong Thiên Cơ.</p>`+
+    `<form id="optimization-calm-form" data-opt-calm-token="${escape(token)}"><div class="dialogactions">${button('o:calmCancel','Giữ cấu hình hiện tại')}<button type="submit" class="btn primary"${disabled(readOnly(ctx))}>Xác nhận chỉ tự tĩnh tâm</button></div></form>`;
 }
 
 function domicilePage(c,ctx,snapshot) {
@@ -112,7 +124,11 @@ export function optimizationPage(page,c,ctx={}) {
   return readOnlyBanner(ctx)+(['domicile','encounters','tower'].includes(page)&&busy(c)?'<p class="opt-inline-note">Kết thúc chiến đấu, săn quái hoặc hoạt động chủ động để thực hiện thao tác mới tại đây.</p>':'')+pages[page](c,ctx,snapshot);
 }
 
-export {optimizationOverview} from './overview-sections.js';
+export function optimizationOverview(c) {
+  if(!c)return '';
+  const s=optimizationView(c,c.lastAt),a=s.automation,count=a.actions.filter(x=>x.enabled).length;
+  return `<section class="opt-home"><header><div><span class="leading">${ico('pagoda',22)}<h2>Căn Cơ Vững Đạo</h2></span><p>Chăm chút nền tảng, nhàn tâm tiến bước.</p></div>${link('journal','Tu hành ký')}</header><div class="opt-home-grid"><button type="button" data-nav="automation">${ico('compass',21)}<strong>Thiên Cơ tự động</strong><small>${a.enabled?'Đã bật điều phối':'Điều phối đang nghỉ'} · ${count}/${a.actions.length} chức năng</small></button><button type="button" data-nav="domicile">${ico('pagoda',21)}<strong>Động phủ</strong><small>${s.domicile.buildings.reduce((sum,b)=>sum+n(b.level),0)} cấp công trình${s.domicile.harvestReady?' · Sẵn thu hoạch':''}</small></button><button type="button" data-nav="encounters">${ico('sparkle',21)}<strong>Kỳ ngộ hôm nay</strong><small>${s.encounters.remaining} lựa chọn đang chờ</small></button><button type="button" data-nav="tower">${ico('mountain',21)}<strong>Vấn Đạo Tháp</strong><small>Đã vượt ${s.tower.cleared}/${s.tower.total} tầng</small></button></div></section>`;
+}
 
 export function cultivationEstimate(c) {
   const a=advanceInfo(c),s=stats(c),base=innate(c),crit=cultivationCriticalInfo(c);
@@ -179,8 +195,7 @@ export function automationActionDialog(c,id) {
   if(!a)throw Error('Không tìm thấy chức năng tự động.');
   const fields=(a.fields||[]).map(field=>{
     const value=a.options?.[field.key]??'',choices=fieldChoices(field,a,c);
-    // A saved target may be unavailable after migration or a loadout change.
-    // Keep it selected until the player deliberately chooses another target.
+    // Keep unavailable saved targets until the player deliberately replaces them.
     if(choices&&!choices.some(([id])=>String(id)===String(value)))choices.push([String(value),String(value)+' · mục tiêu chưa khả dụng']);
     if(field.key==='allowlist')return `<fieldset class="opt-allowlist opt-span"><legend>${escape(field.label)}</legend>${['hpPill','mpPill','herb','mat01','essence'].map(id=>`<label class="opt-check"><input name="allowlist" type="checkbox" value="${id}"${checked(Array.isArray(value)&&value.includes(id))}><span>${escape(nameOf(id))}<small> Đang có ${escape(c.inventory[id]||0)}</small></span></label>`).join('')}<p>Chỉ mua vật tư được chọn, trong hạn mức chung. Tắt chức năng nếu chưa muốn tự mua.</p></fieldset>`;
     if(choices)return `<label>${escape(fieldNames[field.key]||field.label)}<select name="${escape(field.key)}">${choices.map(([v,label])=>`<option value="${escape(v)}"${String(value)===String(v)?' selected':''}>${escape(label)}</option>`).join('')}</select></label>`;

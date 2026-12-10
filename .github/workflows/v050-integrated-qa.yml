@@ -1,0 +1,199 @@
+name: V050 integrated QA (no deployment)
+on:
+  push:
+    branches: [feature/ttpt-v050-khai-tong]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: v050-qa-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Require reproducible maintained runtime assets
+        run: git diff --exit-code -- dist
+      - name: Package source identified by actual tested commit
+        run: |
+          mkdir -p release
+          git archive --format=zip --output=release/TTPT_V050_SOURCE.zip HEAD
+          node -e "require('fs').writeFileSync('release/SOURCE_SHA.txt', process.env.GITHUB_SHA + '\n')"
+          sha256sum release/TTPT_V050_SOURCE.zip > release/SHA256.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: v050-source-${{ github.sha }}
+          path: release/
+          retention-days: 30
+  natural-sect-and-existing:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: npm ci
+      - run: node qa/sect-natural-economy.mjs
+      - run: node qa/g8-natural-economy.mjs
+      - run: node qa/g8-natural-long.mjs
+      - run: node qa/exp002-natural-economy.mjs
+      - run: node qa/exp002-balance.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v050-economy-${{ github.sha }}
+          path: qa/results/*.json
+          retention-days: 30
+  inherited-offline-automation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: npm ci
+      - name: All 24 actions, six strategies and actual offline caps
+        run: node qa/opt-offline-soak.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v050-offline-${{ github.sha }}
+          path: qa/results/opt-offline-*.json
+          retention-days: 30
+          if-no-files-found: error
+  inherited-opt-long:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      max-parallel: 3
+      matrix: {shard: [0, 1, 2, 3, 4, 5]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: npm ci
+      - name: Full 1095-day daily-active OPT matrix shard
+        env:
+          TTPT_OPT_NATURAL_DAYS: '1095'
+          TTPT_OPT_NATURAL_LIMIT: '60'
+          TTPT_OPT_NATURAL_CADENCE: '1'
+          TTPT_OPT_NATURAL_START_INDEX: '${{ matrix.shard }}'
+          TTPT_OPT_NATURAL_STRIDE: '6'
+          TTPT_OPT_NATURAL_WORKERS: '2'
+          TTPT_OPT_NATURAL_OUTPUT: 'qa/results/natural-shard-${{ matrix.shard }}.json'
+        run: node qa/opt-natural-economy.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v050-opt-long-${{ matrix.shard }}-${{ github.sha }}
+          path: qa/results/natural-shard-*
+          retention-days: 30
+          if-no-files-found: error
+  verify-economy-evidence:
+    needs: [inherited-opt-long, inherited-offline-automation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: v050-opt-long-*-${{ github.sha }}
+          path: qa-ci-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: v050-offline-${{ github.sha }}
+          path: qa-ci-input/offline
+      - name: Verify all 60 natural cases and 24 offline cases against this commit
+        shell: bash
+        run: |
+          mkdir -p qa/results
+          node qa/verify-opt-ci.mjs qa-ci-input "$GITHUB_SHA" | tee qa/results/v050-economy-verification.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v050-economy-verification-${{ github.sha }}
+          path: qa/results/v050-economy-verification.json
+          retention-days: 30
+          if-no-files-found: error
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix: {suite: [g8-browser-runner, v050-opt-browser-runner, sect-browser, lazy-ui-browser, opt-encounter-compat-browser, v050-recovery-browser]}
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright-core@1.56.1
+      - run: npm run build
+      - name: Synthetic Chromium suite
+        env:
+          QA_SUITE: ${{ matrix.suite }}
+        run: |
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          export CHROME_PATH
+          node "qa/${QA_SUITE}.mjs"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v050-${{ matrix.suite }}-${{ github.sha }}
+          path: qa/results/
+          retention-days: 30
+  inherited-performance:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TTPT_BASELINE_SOURCE_COMMIT: e8d55847901d47d1b8a22caa79dd65c05a338165
+    steps:
+      - uses: actions/checkout@v4
+        with: {persist-credentials: false}
+      - uses: actions/checkout@v4
+        with:
+          ref: e8d55847901d47d1b8a22caa79dd65c05a338165
+          path: .baseline-v044
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with: {node-version: '24'}
+      - run: npm ci
+      - run: npm install --no-save --package-lock=false playwright-core@1.56.1
+      - run: npm run build
+      - name: Measure baseline core on its explicit source commit
+        env:
+          TTPT_SOURCE_COMMIT: e8d55847901d47d1b8a22caa79dd65c05a338165
+        run: node qa/opt-core-performance.mjs .baseline-v044 qa/results/v044-core-performance.json
+      - run: node qa/opt-core-performance.mjs . qa/results/v050-core-performance.json
+      - name: Same-workload browser baseline and candidate
+        run: |
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          export CHROME_PATH
+          node qa/opt-browser-performance.mjs .baseline-v044
+      - name: Ten genuine calming sessions with all setup clicks included
+        run: |
+          CHROME_PATH="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium)"
+          export CHROME_PATH
+          node qa/opt-action-efficiency.mjs
+      - run: node qa/v050-performance-gate.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: v050-performance-${{ github.sha }}
+          path: qa/results/
+          retention-days: 30

@@ -12,7 +12,7 @@ export async function runQiBrowserChecks(browser,base='http://127.0.0.1:4177') {
   const result=await page.evaluate(async()=>{
    const {createCharacter,advanceInfo,breakthrough}=await import('./game/engine.js');
    const {addSlot,rawSlot}=await import('./game/storage.js');
-   const {content}=await import('./ui/views.js');
+   const {content,preparePage}=await import('./ui/views.js');
    const {stageForLevel}=await import('./game/realm-level.js');
    const {readSave}=await import('./game/storage.js');
    const c=createCharacter({name:'Đạo hữu cộng dồn',root:'moc',avatar:'son',body:'pham',origin:'pham',gender:'Không xác định',talent:'minh',seed:'exp001-browser',difficulty:'normal'},1733000000000);
@@ -20,6 +20,7 @@ export async function runQiBrowserChecks(browser,base='http://127.0.0.1:4177') {
    readSave(c); // The initial fixture must itself be a legal persisted character.
    const before=advanceInfo(c).need;
    c.qi=String(before+987654n);
+   await preparePage('cultivate',c);
    const html=content('cultivate',c,{offline:'',install:false});
    const ok=breakthrough(c,c.lastAt);
    await addSlot(c);

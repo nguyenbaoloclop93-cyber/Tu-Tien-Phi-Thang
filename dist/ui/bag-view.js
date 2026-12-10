@@ -4,7 +4,7 @@ import {score} from '../game/equipment.js';
 import {CAT} from '../game/adventure.js';
 import {REALMS,formatN} from '../game/data.js';
 import {QLABEL} from '../game/trades/state.js';
-import {esc,action} from './helpers.js';
+import {esc,action} from './views.js';
 import {ico} from './icons.js';
 export const bagRecords=(c,ctx)=>queryBag(bagRows(c),ctx);
 const byIndex=arr=>Object.fromEntries(arr.map((x,i)=>[i,x]));

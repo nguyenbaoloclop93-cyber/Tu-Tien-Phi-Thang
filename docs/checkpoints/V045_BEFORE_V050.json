@@ -1,0 +1,140 @@
+{
+  "schema": "ttpt-checkpoint-v1",
+  "project": "Tu Tien Phi Thang",
+  "spec_id": "TTPT-OPT-001-R2",
+  "version": "0.4.5-beta.1",
+  "save_version": 8,
+  "approved_scope": "all_OPT01_15_Auto24_Strategies6_UI20_GatesA_I",
+  "source_branch": "feature/ttpt-opt-001-v045",
+  "source_sha": "977d9481338ad1919e3fccdf0b134d352b98fa47",
+  "source_tree": "8b13283176297d0f3b243f452556585bee6a66df",
+  "base_sha": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
+  "gate": "F",
+  "gate_status": "IN_PROGRESS",
+  "status": "IMPLEMENTED_VALIDATING",
+  "gates": [
+    {
+      "gate": "A",
+      "status": "PASS"
+    },
+    {
+      "gate": "B",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "gate": "C",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "gate": "D",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "gate": "E",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "gate": "F",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "gate": "G",
+      "status": "PENDING"
+    },
+    {
+      "gate": "H",
+      "status": "PENDING"
+    },
+    {
+      "gate": "I",
+      "status": "PENDING"
+    }
+  ],
+  "tests": [
+    {
+      "name": "baseline-plus-storage-initial",
+      "passed": 276,
+      "failed": 0,
+      "status": "PASS",
+      "scope": "intermediate source"
+    },
+    {
+      "name": "optimization-engine-golden-and-telemetry",
+      "passed": 67,
+      "failed": 0,
+      "status": "PASS",
+      "scope": "intermediate source"
+    },
+    {
+      "name": "storage-strict-transactions",
+      "passed": 20000,
+      "failed": 0,
+      "status": "PASS",
+      "scope": "pre-handoff runtime; final CI still required"
+    },
+    {
+      "name": "ui-responsive",
+      "passed": 104,
+      "failed": 0,
+      "status": "PASS",
+      "scope": "pre-lazy UI; final CI still required"
+    }
+  ],
+  "deployment": {
+    "target": "production",
+    "project_id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+    "team_id": "team_WJHUbpCITz1QXnV9yj41J2Bx",
+    "project_name": "tu-tien-phi-thang-beta",
+    "id": "dpl_wgYwiU1x4SZ5tRCpnzsALxMpy3ut",
+    "url": "https://tu-tien-phi-thang-beta.vercel.app/",
+    "deployment_url": "https://tu-tien-phi-thang-beta-q5pkutds8-tu-tien-phi-thang.vercel.app/",
+    "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+    "status": "READY",
+    "ready_at": "2026-12-10T01:29:06.413000+07:00",
+    "source": "redeploy from verified Preview ID; withLatestCommit=false; production rebuilt and verified",
+    "alias_verified": true
+  },
+  "current_beta": {
+    "url": "https://tu-tien-phi-thang-beta.vercel.app/",
+    "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+    "deployment_id": "dpl_wgYwiU1x4SZ5tRCpnzsALxMpy3ut",
+    "version": "0.4.4-alpha.1",
+    "status": "READY"
+  },
+  "risks": [
+    "Cold boot and whole JavaScript heap targets not yet met; lazy UI separation in progress",
+    "Reload handoff P1 fix passed targeted QA; full regression pending",
+    "Exact-release-SHA CI, Preview and release gates pending",
+    "Physical Android/iOS Safari Firefox not verified"
+  ],
+  "next_actions": [
+    "Finish lazy UI and measured performance",
+    "Finish sixty full daily 1095-day natural scenarios",
+    "Run unified exact-source CI and archive evidence",
+    "Preview then Beta only after release gates"
+  ],
+  "updated_at": "2026-12-10T08:49:47.369782+07:00",
+  "preserved": {
+    "main_sha": "f755eec6d586f13d57df3da1265fd49afa946d04",
+    "main_changed": false,
+    "chatgpt_sites_stable_changed": false,
+    "force_push": false,
+    "player_data_deleted": false,
+    "scope_changed": false,
+    "beta_origin_changed": false,
+    "git_auto_deploy_enabled": false
+  },
+  "authorization": {
+    "explicit_user_text": "PHÊ DUYỆT TTPT-OPT-001-R2 – V0.4.5 Căn Cơ Vững Đạo. @Tu Tiên DevOps tự động thực hiện các tiến trình cho đến Gate I",
+    "preview_and_beta": true,
+    "no_new_paid_services": true,
+    "synthetic_only": true
+  },
+  "artifacts": [
+    {
+      "name": "Verified V044 source",
+      "id": "1DLbF9KwwhrUu7IXZcqUCtAvs_lu0HiPK",
+      "sha256": "f251f8ddc8e6527bb88df0fa327fd286d3f408fe4c09cc442ba752c241a7b34a"
+    }
+  ]
+}

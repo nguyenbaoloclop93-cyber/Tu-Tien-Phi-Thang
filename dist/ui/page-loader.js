@@ -1,71 +1,48 @@
-// Load only the screen the player opens. Factories become visible atomically;
-// the synchronous views.js facade remains available to deterministic tests.
-import {navs,pageHead} from './shell.js';
-import {guest} from './helpers.js';
-import {readOnlyBanner} from './ownership-view.js';
-
-const loaded=new Map(),pending=new Map();
-const optPages=new Set(['automation','domicile','journal','encounters','tower']);
-const characterRequired=new Set(['professions','market','combat','bag','equipment','artifacts','formations','companions','codex','quests','resonance','shop','achievements']);
-const loaders={
-  overview:()=>import('./overview-view.js').then(module=>module.overview),
-  log:()=>import('./log-view.js').then(module=>module.logs),
-  realms:()=>import('./realm-view.js').then(module=>module.realms),
-  character:async()=>{
-    const [player,dao,summary]=await Promise.all([import('./character-view.js'),import('./dao-views.js'),import('./overview-sections.js')]);
-    return (c,ctx)=>player.character(c,ctx)+(c?summary.daoHeader(c)+dao.statSources(c):'');
-  },
-  cultivate:async()=>{
-    const [player,optimization]=await Promise.all([import('./cultivate-view.js'),import('./optimization-views.js')]);
-    return (c,ctx)=>player.cultivation(c,ctx)+(c?optimization.cultivationInsights(c):'');
-  },
-  settings:async()=>{
-    const [settings,optimization,dao]=await Promise.all([import('./settings-view.js'),import('./optimization-views.js'),import('./dao-views.js')]);
-    return (c,ctx)=>settings.settings(c,ctx)+(c?optimization.storageHealthPanel(c,ctx):'')+(c?.difficulty==='custom'?dao.advancedForm(c):'');
-  },
-  dao:()=>import('./dao-views.js').then(module=>module.daoView),
-  professions:()=>import('./trade-views.js').then(module=>module.tradeView),
-  market:()=>import('./trade-views.js').then(module=>(c,ctx)=>module.tradeView(c,ctx,true)),
-  combat:async()=>{
-    const [adventure,optimization]=await Promise.all([import('./adventure-views.js'),import('./optimization-views.js')]);
-    return (c,ctx)=>adventure.combatView(c,ctx)+optimization.combatInsights(c);
-  },
-  bag:()=>import('./bag-view.js').then(module=>module.bagView),
-  world:()=>import('./adventure-views.js').then(module=>module.worldView),
-  equipment:()=>import('./expansion-views.js').then(module=>module.forgeView),
-  artifacts:()=>import('./expansion-views.js').then(module=>module.artifactsView),
-  formations:()=>import('./expansion-views.js').then(module=>module.formationsView),
-  resonance:()=>import('./expansion-views.js').then(module=>module.resonanceView),
-  companions:()=>import('./companion-views.js').then(module=>module.companionView),
-  codex:()=>import('./collection-views.js').then(module=>module.collectionView),
-  quests:()=>import('./collection-views.js').then(module=>module.questsView),
-  shop:()=>import('./adventure-views.js').then(module=>module.shopView),
-  achievements:async()=>{
-    const [adventure,dao,trade]=await Promise.all([import('./adventure-views.js'),import('./dao-views.js'),import('./trade-views.js')]);
-    return c=>adventure.achievementView(c)+dao.daoAwards(c)+trade.achievementTrades(c);
+// Optional screens are loaded only when their route or dialog is requested.
+// The same prepare/render contract is used by the browser and other callers.
+export function createModuleLoader(importers) {
+  const loaded=new Map(),pending=new Map();
+  const get=name=>loaded.get(name);
+  function load(name) {
+    if(loaded.has(name))return Promise.resolve(loaded.get(name));
+    if(pending.has(name))return pending.get(name);
+    if(!Object.hasOwn(importers,name))return Promise.reject(Error('Không tìm thấy màn hình cần mở.'));
+    const request=Promise.resolve().then(()=>importers[name]()).then(value=>{
+      loaded.set(name,value);pending.delete(name);return value;
+    },cause=>{pending.delete(name);throw Error('Chưa tải được nội dung. Kiểm tra kết nối rồi mở lại thao tác.',{cause})});
+    pending.set(name,request);
+    return request;
   }
+  return {get,load};
+}
+
+const views=createModuleLoader({
+  adventure:()=>import('./adventure-views.js'),
+  bag:()=>import('./bag-view.js'),
+  collection:()=>import('./collection-views.js'),
+  companion:()=>import('./companion-views.js'),
+  dao:()=>import('./dao-views.js'),
+  expansion:()=>import('./expansion-views.js'),
+  optimization:()=>import('./optimization-views.js'),
+  trade:()=>import('./trade-views.js'),
+  guide:()=>import('./guide.js')
+});
+export const getView=views.get;
+export const loadView=views.load;
+export const OPT_PAGES=['automation','domicile','journal','encounters','tower'];
+const routes={
+  overview:['optimization','trade','dao','adventure'],
+  character:['dao'],cultivate:['expansion','optimization'],dao:['dao'],
+  professions:['trade'],market:['trade'],combat:['adventure','optimization'],
+  bag:['bag'],world:['adventure'],equipment:['expansion'],
+  artifacts:['expansion'],formations:['expansion'],resonance:['expansion'],
+  companions:['companion'],codex:['collection'],quests:['collection'],
+  shop:['adventure'],achievements:['adventure','dao','trade']
 };
-for(const page of optPages)loaders[page]=()=>import('./optimization-views.js').then(module=>(c,ctx)=>module.optimizationPage(page,c,ctx));
-
-export function isPageReady(page) {return loaded.has(page)}
-export async function ensurePage(page) {
-  if(!Object.hasOwn(loaders,page))throw Error('Trang không tồn tại.');
-  if(loaded.has(page))return loaded.get(page);
-  if(!pending.has(page)){
-    const promise=loaders[page]().then(factory=>{
-      if(typeof factory!=='function')throw Error('Không thể mở trang '+page+'.');
-      loaded.set(page,factory);pending.delete(page);return factory;
-    }).catch(error=>{pending.delete(page);throw error});
-    pending.set(page,promise);
-  }
-  return pending.get(page);
+export function pageModules(page,character=true) {
+  if(page==='settings')return character===true||character?.difficulty==='custom'?['optimization','dao']:['optimization'];
+  if(!character&&!['world','dao'].includes(page))return [];
+  return OPT_PAGES.includes(page)?['optimization']:[...(routes[page]||[])];
 }
-export function renderPage(page,c,ctx) {
-  const factory=loaded.get(page);
-  if(!factory)throw Error('Trang chưa sẵn sàng. Hãy chờ tải xong trước khi hiển thị.');
-  const heading=pageHead(page,c);
-  if(optPages.has(page))return heading+(c?factory(c,ctx):guest(navs[page][0],'Chọn nhân vật để tiếp tục hành trình.',navs[page][1]));
-  const readOnly=c?readOnlyBanner(ctx):'';
-  if(characterRequired.has(page)&&!c)return heading+readOnly+guest(navs[page][0],'Tạo hoặc chọn nhân vật để sử dụng '+navs[page][0].toLocaleLowerCase('vi')+'.',navs[page][1]);
-  return heading+readOnly+factory(c,ctx);
-}
+export const pageReady=(page,character=true)=>pageModules(page,character).every(name=>!!getView(name));
+export const preparePage=(page,character=true)=>Promise.all(pageModules(page,character).map(loadView));

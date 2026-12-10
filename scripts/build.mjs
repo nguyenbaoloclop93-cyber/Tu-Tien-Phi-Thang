@@ -4,20 +4,25 @@ import {createHash} from 'node:crypto';
 import {VERSION} from '../dist/game/data.js';
 const mime={'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.woff':'font/woff','.txt':'text/plain'};
 const types={},assets={};
-// Preload only the eager static graph. modulepreload also parses/compiles, so
-// preloading lazy screens would undo their memory and cold-start savings.
-const eager=new Set();
-async function preloadModule(file){
- if(eager.has(file))return;eager.add(file);
- const source=await fs.readFile(file,'utf8');
- const imports=source.matchAll(/\b(?:import|export)\s+(?:[^'";]*?\s+from\s+)?['"](\.[^'"]+)['"]/g);
- for(const match of imports)await preloadModule(path.normalize(path.join(path.dirname(file),match[1])));
+// Flatten only the initial static graph. Optional import() screens must remain
+// absent from this list; modulepreload can otherwise parse them before navigation.
+async function preloadModules(entries){
+ const seen=new Set();
+ async function visit(file){
+  if(seen.has(file))return;
+  seen.add(file);
+  const source=await fs.readFile(file,'utf8');
+  const imports=/^[ \t]*(?:import\s+(?!\()(?:(?:[\w$*,{}\s])+?\s+from\s+)?|export\s+(?:\*(?:\s+as\s+\w+)?|\{[^}]*\})\s+from\s+)['"]([^'"]+)['"]/gm;
+  const dependencies=[...source.matchAll(imports)].map(match=>match[1]).filter(specifier=>specifier.startsWith('.'));
+  await Promise.all(dependencies.map(specifier=>visit(path.normalize(path.join(path.dirname(file),specifier)))));
+ }
+ await Promise.all(entries.map(visit));
+ return [...seen].map(file=>'./'+path.relative('dist',file)).sort();
 }
-await preloadModule('dist/start.js');await preloadModule('dist/app.js');
-// Preserve bootstrap order. Alphabetical preloads put scope/session/start
-// behind the whole game graph and delayed the required access check.
-const bootModules=new Set(['dist/start.js','dist/scope.js','dist/session.js']);
-const preloads=[...eager].map(file=>'<link rel="modulepreload"'+(bootModules.has(file)?' fetchpriority="high"':'')+' href="./'+path.relative('dist',file)+'">').join('');
+const bootstrap=['./start.js','./scope.js','./session.js'];
+const preloadPaths=await preloadModules(['dist/start.js','dist/app.js']);
+const orderedPreloads=[...bootstrap.filter(src=>preloadPaths.includes(src)),...preloadPaths.filter(src=>!bootstrap.includes(src)).sort()];
+const preloads=orderedPreloads.map(src=>'<link rel="modulepreload"'+(bootstrap.includes(src)?' fetchpriority="high"':'')+' href="'+src+'">').join('');
 const indexFile=await fs.readFile('dist/index.html','utf8');
 const cleanIndex=indexFile.replace(/<!--opt-preloads-->[\s\S]*?<!--\/opt-preloads-->/,'');
 await fs.writeFile('dist/index.html',cleanIndex.replace('</head>','<!--opt-preloads-->'+preloads+'<!--/opt-preloads--></head>'));
@@ -33,18 +38,18 @@ async function walk(dir){
  }
 }
 await walk('dist');
-// Every lazy module is cached for an already authenticated offline session.
-// The cache key follows bytes, so a failed install cannot delete the active shell.
+// Cache every runtime asset, including lazy screens and recovery modules, under
+// a content-derived generation. HTML and the access check stay network-only.
 const cachePaths=Object.keys(assets).filter(url=>url!=='/sw.js'&&!url.endsWith('.html')).sort();
-const hash=createHash('sha256');for(const url of cachePaths)hash.update(url+'\n'+assets[url]+'\n');
+const cacheHash=createHash('sha256');
+for(const url of cachePaths)cacheHash.update(url+'\n'+assets[url]+'\n');
 const swSource=await fs.readFile('dist/sw.js','utf8');
-hash.update(swSource.replace(/const CACHE = ['"][^'"]+['"];/,'const CACHE = "generated";')
+cacheHash.update(swSource.replace(/const CACHE = ['"][^'"]+['"];/,'const CACHE = "generated";')
  .replace(/const ASSETS = \[[\s\S]*?\];/,'const ASSETS = [];'));
-const cacheName='tu-tien-shell-'+VERSION+'-cancovungdao-'+hash.digest('hex').slice(0,12);
-const sw=swSource.replace(/const CACHE = '[^']+';/,'const CACHE = '+JSON.stringify(cacheName)+';')
- .replace(/const CACHE = "[^"]+";/,'const CACHE = '+JSON.stringify(cacheName)+';')
+const cacheName='tu-tien-shell-'+VERSION+'-khaitong-'+cacheHash.digest('hex').slice(0,12);
+const worker=swSource.replace(/const CACHE = ['"][^'"]+['"];/,'const CACHE = '+JSON.stringify(cacheName)+';')
  .replace(/const ASSETS = \[[\s\S]*?\];/,'const ASSETS = '+JSON.stringify(cachePaths.map(url=>'.'+url),null,2)+';');
-await fs.writeFile('dist/sw.js',sw);assets['/sw.js']=Buffer.from(sw).toString('base64');
+await fs.writeFile('dist/sw.js',worker);assets['/sw.js']=Buffer.from(worker).toString('base64');
 const auth=await fs.readFile('server/access.js','utf8');
 const code=auth+'\nconst assets='+JSON.stringify(assets)+';\nconst types='+JSON.stringify(types)+`;
 export default {async fetch(request){

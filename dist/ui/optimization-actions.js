@@ -1,6 +1,6 @@
-import {optimizationView,configureAutomation,setAutomationAction,selectAutomationStrategy,upgradeDomicile,harvestDomicile,chooseDailyEncounter,startTowerChallenge,abandonTowerChallenge} from '../game/optimization/index.js';
+import {optimizationView,snapshotOptimization,AUTO_CATALOG,configureAutomation,setAutomationAction,selectAutomationStrategy,upgradeDomicile,harvestDomicile,chooseDailyEncounter,startTowerChallenge,abandonTowerChallenge} from '../game/optimization/index.js';
 import {GOODS} from '../game/items.js';
-import {automationActionDialog} from './optimization-views.js';
+import {automationActionDialog,calmSetupDialog} from './optimization-views.js';
 
 const WHOLE=/^(0|[1-9][0-9]*)$/;
 function integer(raw,min,max,label) {
@@ -35,9 +35,19 @@ export function parseAllowedPurchases(text) {
   return values;
 }
 
+function automationSettings(c) {
+  const a=snapshotOptimization(c,c.lastAt).automation;
+  return {enabled:a.enabled,offline:a.offline,strategy:a.strategy,budget:structuredClone(a.budget),weights:{...a.weights},actions:Object.fromEntries(Object.keys(AUTO_CATALOG).map(id=>[id,{enabled:a.actions[id].enabled,options:structuredClone(a.actions[id].options)}]))};
+}
+
 export function optimizationControls({ctx,get,mutate,refresh,notify,show,close,enqueue,go,setPerformance,startTower,abandonTower,towerHooks}={}) {
-  const formIds=['optimization-automation-form','optimization-targets-form'];
-  let pendingAction=null;
+  const formIds=['optimization-automation-form','optimization-targets-form','optimization-calm-form'];
+  let pendingAction=null,pendingCalm=null;
+  const cancel=()=>{pendingCalm=null};
+  const requireWritable=()=>{
+    const writer=ctx?.writerStatus||ctx?.slotInspection?.writer;
+    if(ctx?.readonly||writer?.active&&!writer.mine)throw Error('Thẻ này đang ở chế độ chỉ xem. Chuyển quyền điều khiển để thay đổi Thiên Cơ.');
+  };
   const requireCharacter=()=>{const c=get();if(!c)throw Error('Hãy chọn nhân vật trước.');return c};
   const apply=async(id,fn)=>{
     if(get()?.id!==id)throw Error('Nhân vật đã thay đổi. Hãy mở lại thao tác.');
@@ -54,8 +64,16 @@ export function optimizationControls({ctx,get,mutate,refresh,notify,show,close,e
     if(kind==='journalPage'||kind==='logPage'){
       ctx[kind==='journalPage'?'journalPage':'logPage']=integer(id,1,10000,'Trang');refresh();return true;
     }
+    if(kind==='calmCancel'){cancel();close();return true;}
     const c=requireCharacter();
+    if(kind==='calmSetup'){
+      requireWritable();pendingAction=null;
+      const settings=automationSettings(c),token=crypto.randomUUID();
+      pendingCalm={characterId:c.id,token,settings,signature:JSON.stringify(settings)};
+      show(calmSetupDialog(c,token,ctx),'optimization-calm');return true;
+    }
     if(kind==='configure'){
+      cancel();
       pendingAction={characterId:c.id,actionId:id};show(automationActionDialog(c,id),'optimization');return true;
     }
     if(kind==='master'){
@@ -95,6 +113,28 @@ export function optimizationControls({ctx,get,mutate,refresh,notify,show,close,e
   }
   function submit(form) {
     const c=requireCharacter(),characterId=c.id,data=new FormData(form);
+    if(form.id==='optimization-calm-form'){
+      const pending=pendingCalm;
+      if(!pending||pending.token!==form.dataset.optCalmToken)throw Error('Xác nhận đã hết hiệu lực. Hãy mở lại thiết lập tĩnh tâm.');
+      pendingCalm=null;requireWritable();
+      if(pending.characterId!==characterId)throw Error('Nhân vật đã thay đổi. Hãy mở lại thiết lập tĩnh tâm.');
+      if(JSON.stringify(automationSettings(c))!==pending.signature)throw Error('Cấu hình Thiên Cơ đã thay đổi. Hãy xem lại trước khi xác nhận.');
+      let used=false;
+      return async()=>{
+        if(used)throw Error('Xác nhận đã hết hiệu lực. Hãy mở lại thiết lập tĩnh tâm.');
+        used=true;requireWritable();
+        await apply(pending.characterId,(v,t)=>{
+          requireWritable();
+          if(JSON.stringify(automationSettings(v))!==pending.signature)throw Error('Cấu hình Thiên Cơ đã thay đổi. Hãy xem lại trước khi xác nhận.');
+          configureAutomation(v,{enabled:true,strategy:'custom',weights:pending.settings.weights},t);
+          for(const [id,settings] of Object.entries(pending.settings.actions)){
+            const enabled=id==='AUTO-03';
+            if(settings.enabled!==enabled)setAutomationAction(v,id,enabled,undefined,t);
+          }
+        });
+        close();notify('Đã bật tự tĩnh tâm theo mục tiêu đã lưu. Mỗi lượt cần đủ 30 giây.');
+      };
+    }
     if(form.id==='optimization-automation-form'){
       const budget={periodLimit:money(data.get('periodLimit'),'Ngân sách'),reserveStones:money(data.get('reserveStones'),'Linh thạch giữ lại'),reservePercent:integer(data.get('reservePercent'),0,100,'Tỷ lệ dự trữ'),itemLimit:integer(data.get('itemLimit'),0,999,'Hạn mức vật phẩm'),protectBreakthrough:data.has('protectBreakthrough'),itemReserve:parseItemReserves(data.get('itemReserve'))};
       const patch={budget,offline:data.has('offline')};
@@ -132,5 +172,5 @@ export function optimizationControls({ctx,get,mutate,refresh,notify,show,close,e
     const applyMode=()=>{ctx.performance=value;if(setPerformance)setPerformance(value);else if(typeof document!=='undefined')document.documentElement.dataset.performance=value;refresh();notify('Đã đổi chất lượng hiển thị.');};
     if(enqueue)enqueue(applyMode);else applyMode();return true;
   }
-  return {handle,formIds,submit,change,input(){return false}};
+  return {handle,formIds,submit,change,cancel,input(){return false}};
 }

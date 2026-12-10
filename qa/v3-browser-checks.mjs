@@ -7,7 +7,7 @@ export async function runV3BrowserChecks(browser,base='http://127.0.0.1:4177'){
  page.on('pageerror',e=>errors.push(e.message));
  async function selectedWriter(id){
   await page.waitForFunction(async id=>{
-   if(document.documentElement.dataset.gate!=='open'||document.documentElement.dataset.readonly!=='false'||document.querySelector('.profile strong')?.textContent!=='Khảo nghiệm V3')return false;
+   if(document.documentElement.dataset.gate!=='open'||document.documentElement.dataset.readonly!=='false'||document.querySelector('[data-view-loading]')||document.querySelector('.profile strong')?.textContent!=='Khảo nghiệm V3')return false;
    const s=await import('./game/storage.js'),selected=s.pref('active');
    if(!selected||id&&selected!==id)return false;
    const writer=await s.writerStatus(selected);

@@ -1,5 +1,18 @@
 # Tu Tiên Phi Thăng
 
+## Nhánh V0.5.0-alpha.1 — Khai Tông Lập Phái
+
+Nhánh triển khai `feature/ttpt-v050-khai-tong` kế thừa nền v0.4.5 tại `d9f616bf8f4e0e194be50a07e3d31320a0481d41`, cùng các sửa lỗi an toàn và QA liên quan đến `f5ab31f3d4daf5a0b128e315d124af488b5e701e`. Tính năng mới: ba tông môn NPC; thân phận và điểm đóng góp; nhiệm vụ theo hoạt động thật; bổng lộc, kho và bí tịch; sáng lập tại Kim Đan; ba công trình và tối đa chín đệ tử. Bản lưu giữ saveVersion 8, phần tông môn tùy chọn, các bản nguyên gốc/chính/dự phòng và cơ chế chỉ một tab có quyền ghi.
+
+**Trạng thái:** đã triển khai tính năng, đang nghiệm thu trên CI; Gate F chưa đạt mục tiêu khởi động và bộ nhớ, nên chưa phát hành v0.5.0 lên Beta. Không coi phần mô tả phát hành v0.4.4 bên dưới là nghiệm thu nhánh này. Beta được quan sát khi tiếp quản vẫn phục vụ v0.4.4; xem [CHECKPOINT](CHECKPOINT.json) và [đặc tả v0.5.0](docs/SPEC_TTPT_V050_R1.md) để biết trạng thái hiện tại. [Các phát hiện QA](docs/V050_QA_FINDINGS.md) ghi cả vấn đề đã giải quyết và phần còn chặn phát hành.
+
+CI `v050-integrated-qa.yml` kiểm tra logic, Tông môn, các hệ thống cũ trên Chromium, storage/UI OPT, 60 kịch bản OPT trong 1.095 ngày mô phỏng, ma trận ngoại tuyến, khả năng bảo toàn dữ liệu và các phép đo hiệu năng. Bước xác minh artifact yêu cầu đủ các trường hợp và cùng source SHA. Workflow chỉ kiểm thử.
+
+[Phương án bảo toàn](docs/V050_RECOVERY_PLAN.md) tạo một artifact riêng chỉ đọc và xuất dữ liệu; không thay thế gameplay bằng bản cũ không tương thích. `npm run build` vẫn dùng mã nguồn được duy trì trong `dist/`; prototype bundling không nằm trong bản ứng viên.
+
+### Hồ sơ phát hành tiền nhiệm
+
+
 ## V0.4.4-alpha.1 · Vạn Pháp Đồng Tu — Phàm Giới Thiên
 
 Nhánh phát triển hiện hành: **development/consolidated-source**. Bản này triển khai đề xuất **TTPT-EXP-002-R2**, kế thừa EXP-001 V2, UX-002 và bộ kiểm thử Gate H từ nguồn đã xác minh. Không sử dụng V0.4.3 làm nền. Phạm vi chỉ Phàm Giới; phiên bản bản lưu là **8**.

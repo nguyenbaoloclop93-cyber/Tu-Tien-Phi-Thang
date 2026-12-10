@@ -1,6 +1,6 @@
 import {OPT_VERSION,AUTO_CATALOG,STRATEGIES,DOMICILE_BUILDINGS,ENCOUNTER_KINDS,AUTOMATION_INTERVAL,JOURNAL_LIMIT,DAY_MS,DAY_OFFSET,ESSENTIAL_ITEMS} from './catalog.js';
 import {realmOf} from '../expansion/catalog.js';
-import {encounterOffers,towerDefinition} from './deterministic.js';
+import {encounterOffers,legacyEncounterOffers,towerDefinition} from './deterministic.js';
 export const dict=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 export const integer=(n,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max;
 export const decimal=x=>typeof x==='string'&&/^(0|[1-9]\d{0,499})$/.test(x);
@@ -23,6 +23,17 @@ export function newOptimization(c,now=c.lastAt){
 }
 export function ensureOptimization(c,now=c.lastAt){if(c.optimization===undefined)c.optimization=newOptimization(c,now);return c.optimization}
 export const snapshotOptimization=(c,now=c.lastAt)=>c.optimization||newOptimization(c,now);
+// The old daily seed included the slot UUID. Bind that identity before import
+// changes it, only after all three stored offers match the old deterministic set.
+// Never infer a source UUID or regenerate offers/claims from a mismatching save.
+export function migrateLegacyEncounters(c){
+ const e=c.optimization?.encounters;
+ if(!dict(e)||e.legacySeed!==undefined||!integer(e.day,0,100000001)||!Array.isArray(e.offers)||e.offers.length!==3||typeof c.id!=='string'||c.id.length<1||c.id.length>100)return false;
+ const matches=rows=>rows.every((row,i)=>dict(e.offers[i])&&['id','index','kind'].every(k=>row[k]===e.offers[i][k]));
+ if(matches(encounterOffers(c,e.day))||!matches(legacyEncounterOffers(c,e.day)))return false;
+ e.legacySeed={day:e.day,sourceId:c.id};
+ return true;
+}
 function validWeights(w){return dict(w)&&Object.keys(w).length===5&&[...categories,'reserve'].every(k=>integer(w[k],0,100))&&Object.values(w).reduce((a,b)=>a+b,0)===100}
 function validMap(m,max=999999999){return dict(m)&&Object.keys(m).length<=100&&Object.entries(m).every(([k,v])=>text(k,80)&&k.length>0&&!['__proto__','prototype','constructor'].includes(k)&&integer(v,0,max))}
 export function validActionOptions(id,options){
@@ -49,6 +60,7 @@ export function validOptimization(c){
   if(!dict(l)||!integer(l.day,0,100000001)||!ledgerDecimal(l.opening)||!decimal(l.spent)||!dict(l.byCategory)||Object.keys(l.byCategory).length!==4||!categories.every(k=>decimal(l.byCategory[k]))||categories.reduce((v,k)=>v+BigInt(l.byCategory[k]),0n)!==BigInt(l.spent)||!validMap(l.items)||!validMap(l.counts)||Object.keys(l.counts).some(k=>!own(AUTO_CATALOG,k))||!integer(l.farmBattles,0,10000))return false;
   if(!dict(o.domicile.levels)||Object.keys(o.domicile.levels).length!==4||!Object.keys(DOMICILE_BUILDINGS).every(k=>integer(o.domicile.levels[k],0,Math.min(10,Math.max(1,realmOf(c)+1))))||!integer(o.domicile.harvestDay,-1,100000001))return false;
   const e=o.encounters;if(!integer(e.day,-1,100000001)||!Array.isArray(e.offers)||![0,3].includes(e.offers.length)||e.day<0&&e.offers.length||e.day>=0&&e.offers.length!==3)return false;
+  if(e.legacySeed!==undefined){const s=e.legacySeed;if(!dict(s)||Object.keys(s).length!==2||!integer(s.day,0,e.day)||typeof s.sourceId!=='string'||s.sourceId.length<1||s.sourceId.length>100)return false}
   if(!e.offers.every((v,i)=>dict(v)&&v.index===i&&own(ENCOUNTER_KINDS,v.kind)&&v.id===e.day+':'+i&&typeof v.claimed==='boolean'&&(v.claimed?['accept','decline'].includes(v.choice):v.choice===null))||new Set(e.offers.map(x=>x.kind)).size!==e.offers.length)return false;
   if(e.day>=0&&!encounterOffers(c,e.day).every((row,i)=>row.kind===e.offers[i].kind))return false;
   const t=o.tower;if(!integer(t.cleared,0,Math.min(100,(realmOf(c)+1)*10)))return false;

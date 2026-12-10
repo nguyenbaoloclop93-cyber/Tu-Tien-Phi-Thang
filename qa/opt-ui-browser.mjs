@@ -9,9 +9,11 @@ export async function runOptUiBrowser(browser,base='http://127.0.0.1:4177') {
   const a=await context.newPage();
   const watch=page=>page.on('pageerror',error=>errors.push(error.message));watch(a);
   const check=(condition,message)=>{if(!condition)throw Error(message);checks.push(message)};
-  const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.gate==='open'&&document.querySelector('.pagehead h1'));
+  // A title is visible while a lazy route is loading. Wait for the actual view
+  // before measuring the unchanged viewport/action workload below.
+  const ready=page=>page.waitForFunction(()=>document.documentElement.dataset.gate==='open'&&document.querySelector('.pagehead h1')&&!document.querySelector('[data-view-loading]'));
   const read=(page,id)=>page.evaluate(async id=>(await import('./game/storage.js')).rawSlot(id),id);
-  const changeRoute=async(page,route)=>{await page.evaluate(route=>{location.hash=route},route);await page.waitForFunction(route=>location.hash==='#'+route&&document.querySelector('.pagehead h1')?.textContent===window.qaNavLabels[route],route)};
+  const changeRoute=async(page,route)=>{await page.evaluate(route=>{location.hash=route},route);await page.waitForFunction(route=>location.hash==='#'+route&&document.querySelector('.pagehead h1')?.textContent===window.qaNavLabels[route]&&!document.querySelector('[data-view-loading]'),route)};
   const labels=async page=>page.evaluate(async()=>{window.qaNavLabels=Object.fromEntries(Object.entries((await import('./ui/views.js')).navs).map(([key,[label]])=>[key,label]));return window.qaNavLabels});
   async function closeReports(page) {
     for(let i=0;i<5;i++){

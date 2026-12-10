@@ -14,8 +14,9 @@ import {newJourney} from './adventure.js';
 import {validAdventure,validBattle} from './validate-adventure.js';
 import {VERSION, SAVE_VERSION, STAGES, ROOTS, ORIGINS, QUALITIES, AVATARS, GENDERS, TALENTS, BODIES, DIFFICULTIES, CUSTOM, ITEMS, MONSTERS, LOGS, RULES} from './data.js';
 import {stats} from './engine.js';
-import {validOptimization} from './optimization/state.js';
+import {validOptimization,migrateLegacyEncounters} from './optimization/state.js';
 import {OPT_VERSION} from './optimization/catalog.js';
+import {validSect,SECT_VERSION} from './sect/state.js';
 import {WRITER_LEASE_MS, WriterConflict, RevisionConflict, leaseStatus, makeLease, assertWriter, extendLease, retireLease, canResumeLease} from './save-session.js';
 export {WRITER_LEASE_MS, WriterConflict, RevisionConflict} from './save-session.js';
 const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -54,11 +55,14 @@ migrations.set(6,c=>({...c,saveVersion:7,carry:c.carry*100}));
 // V8 adds independent loadouts; legacy readers must refuse rather than discard them.
 migrations.set(7,c=>{const next={...c,saveVersion:8,expansion:newExpansion(c)};adoptLegacyCompanion(next);return next});
 export class NewerSave extends Error {}
+const encounterSeedMigrated=(raw,c)=>raw?.optimization?.encounters?.legacySeed===undefined&&c.optimization?.encounters?.legacySeed!==undefined;
 export function readSave(raw) {
   if (!obj(raw) || !int(raw.saveVersion, 0))throw Error('Bản lưu thiếu phiên bản dữ liệu.');
   if (raw.saveVersion > SAVE_VERSION)throw new NewerSave('Bản lưu thuộc phiên bản mới hơn. Hãy mở bằng phiên bản game tương thích.');
   if (obj(raw.optimization) && int(raw.optimization.version, 1) && raw.optimization.version > OPT_VERSION)
     throw new NewerSave('Dữ liệu tự động hóa thuộc phiên bản mới hơn. Hãy mở bằng phiên bản game tương thích.');
+  if (obj(raw.sect) && int(raw.sect.version, 1) && raw.sect.version > SECT_VERSION)
+    throw new NewerSave('Dữ liệu tông môn thuộc phiên bản mới hơn. Hãy mở bằng phiên bản game tương thích.');
   if(raw.saveVersion<7&&!int(raw.carry,0,999))throw Error('Phần lẻ tu vi của bản lưu cũ không hợp lệ.');
   let c = structuredClone(raw);
   while (c.saveVersion < SAVE_VERSION) {
@@ -71,6 +75,7 @@ export function readSave(raw) {
     c.gameVersion = VERSION;
   }
   if (raw.saveVersion < SAVE_VERSION)c.gameVersion=VERSION;
+  migrateLegacyEncounters(c);
   const ok = (c.legacyStatFloor === undefined || c.legacyStatFloor === 40 && c.stage === 40) &&
     (c.autoRetryAt === undefined || int(c.autoRetryAt, 0)) && obj(c) && str(c.gameVersion, 1, 30) && str(c.id, 1, 100) && str(c.name, 1, 26) && c.name.trim().length > 0 && str(c.seed, 1, 80) && GENDERS.includes(c.gender) && has(AVATARS, c.avatar) && has(ORIGINS, c.origin) && has(ROOTS, c.root) && has(BODIES, c.body) && has(TALENTS, c.talent) && has(DIFFICULTIES, c.difficulty) && has(QUALITIES, c.quality)
   && obj(c.custom) && Object.entries(CUSTOM).every(([k, [, lo, hi]]) => number(c.custom[k], lo, hi)) && int(c.rng, 0, 4294967295) && int(c.createdAt, 0) && int(c.lastAt, 0) && int(c.worldMs, 0) && int(c.stage, 0, STAGES.length - 1)
@@ -80,7 +85,7 @@ export function readSave(raw) {
   const limits={minGrade:[1,5],stoneReserve:[0,999999999],pillReserve:[0,999999999],qiReserve:[0,Number.MAX_SAFE_INTEGER],maxRetries:[1,100],stopRank:[0,600]};
   const validPlan=c.breakPlan===undefined || (obj(c.breakPlan) && Object.entries(c.breakPlan).every(([k,v])=>
     ['autoMinor','autoPhase','autoMajor','optionalPill'].includes(k) ? typeof v==='boolean' : Object.hasOwn(limits,k) && int(v,...limits[k])));
-  if (!validOfflineRun(c.offlineRun) || !validPlan || !ok || !validAdventure(c) || !validDao(c) || !validTrades(c) || !validExpansion(c) || !validOptimization(c) || c.hp > stats(c).hp || c.journey.mp>stats(c).mana)throw Error('Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.');
+  if (!validOfflineRun(c.offlineRun) || !validPlan || !ok || !validAdventure(c) || !validDao(c) || !validTrades(c) || !validExpansion(c) || !validOptimization(c) || !validSect(c) || c.hp > stats(c).hp || c.journey.mp>stats(c).mana)throw Error('Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.');
   if (c.battle !== null) {
     const b = c.battle;
     if(b?.model===2){if(!validBattle(b,c)||!validDaoFight(b))throw Error('Trạng thái chiến đấu không hợp lệ.');return c}
@@ -303,7 +308,7 @@ export async function addSlot(c) {
   const checked = readSave(c);
   await trans(['characters', 'preserved'], 'readwrite', tx => {
     tx.objectStore('characters').add({id: checked.id, current: checked, backup: structuredClone(checked), revision: 1});
-    if (c.saveVersion !== SAVE_VERSION) preserve(tx, checked.id, {id: c.id, current: c, backup: structuredClone(c)}, 'migration');
+    if (c.saveVersion !== SAVE_VERSION || encounterSeedMigrated(c,checked)) preserve(tx, checked.id, {id: c.id, current: c, backup: structuredClone(c)}, 'migration');
   });
   return checked;
 }
@@ -322,7 +327,7 @@ export async function editSlot(id, change, options = {}) {
             if (receipt) { done({c, value: structuredClone(receipt.value), recovered, duplicate: true, revision: revisionOf(row)}); return; }
             checkRevision(row, expectedRevision);
             const before = structuredClone(c);
-            const originalPreserved = recovered || row.current.saveVersion !== SAVE_VERSION;
+            const originalPreserved = recovered || row.current.saveVersion !== SAVE_VERSION || encounterSeedMigrated(row.current,c);
             if (originalPreserved)
               preserve(tx, id, row, recovered ? 'automatic-recovery' : 'migration');
             syncCollections(c, c.lastAt);
@@ -341,6 +346,8 @@ export async function editSlot(id, change, options = {}) {
             const checked = readSave(c), revision = nextRevision(row);
             if (!originalPreserved && before.optimization === undefined && checked.optimization !== undefined)
               preserve(tx, id, row, 'optimization-v1-upgrade');
+            if (!originalPreserved && before.sect === undefined && checked.sect !== undefined)
+              preserve(tx, id, row, 'sect-v1-upgrade');
             os.put({...row, id, current: checked, backup: before, revision});
             if (operationId !== undefined) tx.objectStore('receipts').add({id: [id, operationId], slot: id, operationId, at: now(), revision, value: resultValue});
             done({c: checked, value: resultValue, recovered, revision, duplicate: false});
@@ -447,7 +454,7 @@ export function previewImport(raw) {
   const selected = isSlot ? selectCopy(original) : {c: readSave(original), recovered: false};
   const source = isSlot ? selected.recovered ? 'backup' : 'current' : 'character';
   const fromVersion = isSlot ? original[source]?.saveVersion : original.saveVersion;
-  return {character: selected.c, source, recovered: selected.recovered, migrated: fromVersion !== SAVE_VERSION,
+  return {character: selected.c, source, recovered: selected.recovered, migrated: fromVersion !== SAVE_VERSION || encounterSeedMigrated(isSlot?original[source]:original,selected.c),
     fromVersion, toVersion: SAVE_VERSION, bytes: bytesOf(original)};
 }
 export function importCopy(raw) {
