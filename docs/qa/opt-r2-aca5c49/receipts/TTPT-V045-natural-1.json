@@ -1,0 +1,119 @@
+{
+  "status": "DOWNLOADED_AND_SAFELY_EXTRACTED",
+  "run_id": 48461291780,
+  "expected_source_commit": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+  "retrieved_at": "2026-12-10T03:07:23.699654+00:00",
+  "artifact": {
+    "id": 16361192969,
+    "name": "TTPT-V045-natural-1",
+    "size_in_bytes": 52225,
+    "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16361192969",
+    "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16361192969/zip",
+    "expired": false,
+    "created_at": "2026-12-10T03:07:13Z",
+    "expires_at": "2027-01-09T03:07:12Z",
+    "updated_at": "2026-12-10T03:07:13Z",
+    "digest": "sha256:fed3553403656fc6123a5b963a815d1a1d0d4f9ae55539ba5539e45c7bda59c7",
+    "workflow_run": {
+      "id": 48461291780,
+      "repository_id": 1489586827,
+      "head_repository_id": 1489586827,
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "head_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    }
+  },
+  "download_tool_receipt": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "file_uri": {
+        "file_id": "file_0000000001bc8209bbf8c1074a048668",
+        "mime_type": "application/zip",
+        "file_name": "TTPT-V045-natural-1.zip"
+      },
+      "artifact_id": 16361192969,
+      "file_name": "TTPT-V045-natural-1.zip",
+      "mime_type": "application/zip",
+      "structuredContent": {
+        "file_uri": {
+          "file_id": "file_0000000001bc8209bbf8c1074a048668",
+          "mime_type": "application/zip",
+          "file_name": "TTPT-V045-natural-1.zip"
+        },
+        "file_id": "file_0000000001bc8209bbf8c1074a048668",
+        "file_name": "TTPT-V045-natural-1.zip",
+        "mime_type": "application/zip",
+        "artifact_id": 16361192969
+      }
+    },
+    "isError": false
+  },
+  "archive": {
+    "file": "artifact.zip",
+    "bytes": 52225,
+    "sha256": "fed3553403656fc6123a5b963a815d1a1d0d4f9ae55539ba5539e45c7bda59c7",
+    "github_digest_verified": true
+  },
+  "files": [
+    {
+      "path": "natural-shard-1-cases/case-001.json",
+      "bytes": 29880,
+      "sha256": "1b587c47ef926ca5325509d282b6656bad506ecdc718b692c51543306acb9fc6"
+    },
+    {
+      "path": "natural-shard-1-cases/case-007.json",
+      "bytes": 30469,
+      "sha256": "31596d2821f87980875012568d8c4c1b14514ab69b9c8de74cb7ccd58e9a3f33"
+    },
+    {
+      "path": "natural-shard-1-cases/case-013.json",
+      "bytes": 29794,
+      "sha256": "27667702a8b3dfbf86b58604b774c6a3bf2a371c6098e4942fe0c1b448301cee"
+    },
+    {
+      "path": "natural-shard-1-cases/case-019.json",
+      "bytes": 30353,
+      "sha256": "870daf59d0e3a62bd0b9c23745e64fa3c12db2a4912a31504800a9c177252a6d"
+    },
+    {
+      "path": "natural-shard-1-cases/case-025.json",
+      "bytes": 29705,
+      "sha256": "72948eb2fc22331bc5f4d091e909674cb1bcf4f48a9e4c971bee2798baf99d87"
+    },
+    {
+      "path": "natural-shard-1-cases/case-031.json",
+      "bytes": 29947,
+      "sha256": "bdb14ba31dd9c549eaa4d19cd9cd960c506acc8ab65155aa210998cf1d5a0009"
+    },
+    {
+      "path": "natural-shard-1-cases/case-037.json",
+      "bytes": 29709,
+      "sha256": "c213d11944e1e92c7f52ebc04b00c99f81f5df0eb1d187667686cab3c7483f31"
+    },
+    {
+      "path": "natural-shard-1-cases/case-043.json",
+      "bytes": 30033,
+      "sha256": "4699244a20fcfc867a8d095e9339bfab122ed9cc410933f061d2eec1e3672c6f"
+    },
+    {
+      "path": "natural-shard-1-cases/case-049.json",
+      "bytes": 29651,
+      "sha256": "fccbeb6ba7a856926ed0184d80f749bd6919a43d87a5540b53c1488e6040dcc2"
+    },
+    {
+      "path": "natural-shard-1-cases/case-055.json",
+      "bytes": 30265,
+      "sha256": "69f02a20e15b57d25f5eb1397fb80d29718eb03e3035e3bbdda48af5ecbbc04e"
+    },
+    {
+      "path": "natural-shard-1.json",
+      "bytes": 349968,
+      "sha256": "25a1aa7af260d13b9632d7673ff4a82d175ccab970540ca43d64b3c5e0a6dc09"
+    }
+  ],
+  "signed_urls_omitted": true
+}

@@ -1,0 +1,628 @@
+{
+  "status": "PASS",
+  "checks": [
+    "Schema 2→3 closes old connections and preserves current, backup and unknown fields exactly.",
+    "A V0.4.4 schema-2 client cannot reopen the upgraded database to bypass fencing.",
+    "Invalid, throwing and async actions abort atomically without modifying either copy.",
+    "Concurrent repeated settlement IDs credit exact BigInt once and retain the previous valid backup.",
+    "Atomic edits retain unknown envelope metadata.",
+    "Injected quota failure after the current/backup write rolls back all writes and receipts; a later retry succeeds once.",
+    "Only the active writer can mutate; another tab can inspect and export every copy and receipt.",
+    "Explicit takeover fences stale writes and stale heartbeats transactionally, even with BroadcastChannel disabled.",
+    "A stale tab remains fenced after the new writer releases; it cannot fall back to unleased writes.",
+    "Explicit reacquisition obtains a fresh epoch and edits the latest committed character.",
+    "A crashed or expired session is reclaimable without takeover, while its old token remains fenced.",
+    "Recovery previews detect corruption, preserve the exact rejected original, restore two valid copies and reject stale revisions.",
+    "A future save refuses edits and recovery downgrade while raw export remains available.",
+    "Legacy migration preserves its original pair exactly once; import previews then creates an independent slot with the complete original retained.",
+    "Additive OPT migration keeps save8, preserves the original pair once and rolls back both archive and save on quota failure.",
+    "Imported JSON text is retained verbatim and its original can recover only the independently created import slot.",
+    "Complete export includes recovery originals and successful idempotence receipts.",
+    "At least 100 distinct persisted validation, decimal boundary and legacy recovery scenarios preserve atomicity.",
+    "20,000 strict IndexedDB commits with 16 concurrent callers retain exact totals, revisions, backup and 200 idempotent replays.",
+    "Database version changes close connections, block old writes and retain read-only raw export through the newer schema.",
+    "A live owner prepares its handoff synchronously without changing the character.",
+    "A normal new tab refuses even a copied valid handoff proof and consumes that copied marker.",
+    "Same-tab reload atomically rotates owner, nonce and epoch while preserving the entire save.",
+    "The old document token is fenced after reload and the resumed writer edits the latest record.",
+    "A handoff prepared before another tab takes over cannot reclaim the lease; export remains available.",
+    "A reload with no synchronous handoff never silently takes a still-active lease.",
+    "Standalone rollback reader preserves unknown future saves without loading a game engine or requesting a schema change.",
+    "Rollback reads only readonly transactions and exports exact preserved originals and receipts, including old stores without indexes.",
+    "A different account sees no slots, and reading an absent account store creates no database.",
+    "The compatible reader refuses list, raw-read and export of a legacy store claimed by a different verified account.",
+    "Recovery UI lists raw names as text and never executes imported markup.",
+    "Verified recovery.html downloads the complete future/corrupt-safe raw envelope without changing any character field.",
+    "A failed current access check closes the recovery screen and clears displayed character information.",
+    "Standalone recovery UI completes without unhandled JavaScript errors.",
+    "Storage browser checks complete without unhandled JavaScript errors."
+  ],
+  "jsErrors": [],
+  "matrix": {
+    "status": "PASS",
+    "count": 134,
+    "invalidCases": 115,
+    "decimalCases": 11,
+    "migrationCases": 8,
+    "cases": [
+      {
+        "name": "Atomic rejection: avatar invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: avatar invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: avatar invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: gender invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: gender invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: gender invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: origin invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: origin invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: origin invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: root invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: root invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: root invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: body invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: body invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: body invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: talent invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: talent invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: talent invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: difficulty invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: difficulty invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: difficulty invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: quality invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: quality invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: quality invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: createdAt invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: createdAt invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: createdAt invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: lastAt invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: lastAt invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: lastAt invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: worldMs invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: worldMs invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: worldMs invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: wins invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: wins invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: wins invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: failures invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: failures invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: failures invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: rng invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: rng invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: rng invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: id invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: saveVersion invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: saveVersion invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: saveVersion invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: name invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: name invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: name invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: seed invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: seed invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: seed invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: qi invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: qi invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: qi invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: qi invalid 3",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: qi invalid 4",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: qi invalid 5",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: qi invalid 6",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: qi invalid 7",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: qi invalid 8",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: stones invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: stones invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: stones invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: stones invalid 3",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: stones invalid 4",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: stones invalid 5",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: stones invalid 6",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: stones invalid 7",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: stones invalid 8",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: carry invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: carry invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: carry invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: hp invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: hp invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: threshold invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: threshold invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: threshold invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: healCarry invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: healCarry invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: healCarry invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: training invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: training invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: autoBreak invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: autoBreak invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: clockWarn invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: clockWarn invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: stage invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: stage invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: realmLevel invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: realmLevel invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: inventory.herb invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: inventory.herb invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: inventory.herb invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.serial invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.serial invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.mp invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.mp invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.mpCarry invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.mpCarry invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.fights invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.fights invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.earned invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.rewardQi invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.bestRarity invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: journey.bestPlus invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: breakPlan invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: breakPlan invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: breakPlan invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: optimization.automation.enabled invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: optimization.automation.enabled invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: optimization.version invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: logs invalid 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: logs invalid 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Atomic rejection: logs invalid 2",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact decimal boundary 1 digits / 0",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact decimal boundary 1 digits / 1",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact decimal boundary 16 digits / 9",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact decimal boundary 20 digits / 9",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact decimal boundary 50 digits / 9",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact decimal boundary 99 digits / 9",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact decimal boundary 100 digits / 9",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact decimal boundary 101 digits / 9",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact decimal boundary 300 digits / 9",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact decimal boundary 499 digits / 9",
+        "status": "PASS"
+      },
+      {
+        "name": "Exact decimal boundary 500 digits / 9",
+        "status": "PASS"
+      },
+      {
+        "name": "Legacy 010 migration with valid current",
+        "status": "PASS"
+      },
+      {
+        "name": "Legacy 010 migration with corrupt current",
+        "status": "PASS"
+      },
+      {
+        "name": "Legacy 020 migration with valid current",
+        "status": "PASS"
+      },
+      {
+        "name": "Legacy 020 migration with corrupt current",
+        "status": "PASS"
+      },
+      {
+        "name": "Legacy 030 migration with valid current",
+        "status": "PASS"
+      },
+      {
+        "name": "Legacy 030 migration with corrupt current",
+        "status": "PASS"
+      },
+      {
+        "name": "Legacy 040 migration with valid current",
+        "status": "PASS"
+      },
+      {
+        "name": "Legacy 040 migration with corrupt current",
+        "status": "PASS"
+      }
+    ]
+  },
+  "stress": {
+    "status": "PASS",
+    "transactions": 20000,
+    "committed": 20000,
+    "concurrency": 16,
+    "replayedWithoutMutation": 200,
+    "uniqueReceipts": 20000,
+    "startRevision": 1,
+    "endRevision": 20001,
+    "initial": "900719925474099312345678901234567890",
+    "expectedCredit": "79997",
+    "final": "900719925474099312345678901234647887",
+    "backup": "900719925474099312345678901234647886",
+    "lastDelta": 1,
+    "elapsedMs": 46993,
+    "totalMs": 48048,
+    "transactionMs": {
+      "p50": 34.29999999998836,
+      "p95": 56.89999999999418,
+      "max": 237.39999999999418
+    }
+  },
+  "handoff": [
+    "A live owner prepares its handoff synchronously without changing the character.",
+    "A normal new tab refuses even a copied valid handoff proof and consumes that copied marker.",
+    "Same-tab reload atomically rotates owner, nonce and epoch while preserving the entire save.",
+    "The old document token is fenced after reload and the resumed writer edits the latest record.",
+    "A handoff prepared before another tab takes over cannot reclaim the lease; export remains available.",
+    "A reload with no synchronous handoff never silently takes a still-active lease."
+  ],
+  "recovery": [
+    "Standalone rollback reader preserves unknown future saves without loading a game engine or requesting a schema change.",
+    "Rollback reads only readonly transactions and exports exact preserved originals and receipts, including old stores without indexes.",
+    "A different account sees no slots, and reading an absent account store creates no database.",
+    "The compatible reader refuses list, raw-read and export of a legacy store claimed by a different verified account.",
+    "Recovery UI lists raw names as text and never executes imported markup.",
+    "Verified recovery.html downloads the complete future/corrupt-safe raw envelope without changing any character field.",
+    "A failed current access check closes the recovery screen and clears displayed character information.",
+    "Standalone recovery UI completes without unhandled JavaScript errors."
+  ],
+  "syntheticOnly": true,
+  "broadcastChannelDisabled": true
+}

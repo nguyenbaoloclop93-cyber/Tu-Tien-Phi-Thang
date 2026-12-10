@@ -1,0 +1,285 @@
+{
+  "verificationStatus": "VERIFIED",
+  "outcome": "BROWSER_E2E_PASS_PERFORMANCE_GATE_HOLD",
+  "verifiedAt": "2026-12-10T03:09:41.192819+00:00",
+  "sourceCommit": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+  "sourceTreeFromRootFreeze": "5a7b5fea9ee0f856b6e4ea4db7c4b1f6b08ee5ba",
+  "baselineCommit": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+  "provenance": {
+    "runId": 48461291780,
+    "runAttempt": 1,
+    "jobId": 148862032165,
+    "runUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
+    "jobConclusion": "failure",
+    "artifactId": 16361671496,
+    "artifactBytes": 8193923,
+    "artifactDigest": "sha256:c1e1ef373b0710bb5352c7c14ded67ac192ec4b699fa62e751cdaa778895de5a",
+    "originalMembers": 39,
+    "allMemberSizesAndHashesRechecked": true,
+    "signedUrlsOmitted": true,
+    "jobLogSha256": "4b1da3c9cb6f49b92436bf4dfa5095bd16e760c961b6cc1665702b242ca554af",
+    "candidateAndBaselineCheckoutHashesPresentInLog": true
+  },
+  "browser": "158.0.8127.88",
+  "node": "v24.22.3",
+  "syntheticOnly": true,
+  "e2e": {
+    "status": "PASS",
+    "completedChecks": 277,
+    "errors": [],
+    "suites": [
+      {
+        "name": "legacy application and IndexedDB",
+        "status": "PASS",
+        "checks": 55,
+        "elapsedMs": 61213
+      },
+      {
+        "name": "V3 compatibility",
+        "status": "PASS",
+        "checks": 6,
+        "elapsedMs": 4201
+      },
+      {
+        "name": "Qi precision",
+        "status": "PASS",
+        "checks": 4,
+        "elapsedMs": 1364
+      },
+      {
+        "name": "UX002 application",
+        "status": "PASS",
+        "checks": 7,
+        "elapsedMs": 14571
+      },
+      {
+        "name": "Gate H migration and network outage",
+        "status": "PASS",
+        "checks": 9,
+        "elapsedMs": 3353
+      },
+      {
+        "name": "OPT safe PWA replacement with open tabs",
+        "status": "PASS",
+        "checks": 9,
+        "elapsedMs": 2087
+      },
+      {
+        "name": "EXP002 gameplay",
+        "status": "PASS",
+        "checks": 14,
+        "elapsedMs": 10894
+      },
+      {
+        "name": "OPT Thiên Đạo UI 2.0",
+        "status": "PASS",
+        "checks": 129,
+        "elapsedMs": 17797
+      },
+      {
+        "name": "OPT measured interaction reduction",
+        "status": "PASS",
+        "checks": 9,
+        "elapsedMs": 20243
+      },
+      {
+        "name": "OPT storage, 20k commits, handoff and recovery",
+        "status": "PASS",
+        "checks": 35,
+        "elapsedMs": 52726
+      }
+    ],
+    "note": "The 134 storage cases and 20,000 commits are nested coverage, not added again to the 277 workflow assertions."
+  },
+  "storage": {
+    "status": "PASS",
+    "checks": 35,
+    "matrix": {
+      "status": "PASS",
+      "count": 134,
+      "invalidCases": 115,
+      "decimalCases": 11,
+      "migrationCases": 8
+    },
+    "stress": {
+      "status": "PASS",
+      "transactions": 20000,
+      "committed": 20000,
+      "concurrency": 16,
+      "replayedWithoutMutation": 200,
+      "uniqueReceipts": 20000,
+      "startRevision": 1,
+      "endRevision": 20001,
+      "initial": "900719925474099312345678901234567890",
+      "expectedCredit": "79997",
+      "final": "900719925474099312345678901234647887",
+      "backup": "900719925474099312345678901234647886",
+      "lastDelta": 1,
+      "elapsedMs": 46993,
+      "totalMs": 48048,
+      "transactionMs": {
+        "p50": 34.29999999998836,
+        "p95": 56.89999999999418,
+        "max": 237.39999999999418
+      }
+    },
+    "handoffChecks": 6,
+    "recoveryChecks": 8,
+    "broadcastChannelDisabled": true
+  },
+  "pwa": {
+    "status": "PASS",
+    "checks": 9,
+    "sourceSha256": "60c61d155684d9155a0d6e2f8152f1edd70a30418f68f7e3ab7777a5355b3166",
+    "matchesLocalFrozenWorkerBytes": true,
+    "scope": "synthetic-service-worker-only"
+  },
+  "ui": {
+    "checks": 129,
+    "routes": 26,
+    "viewports": [
+      320,
+      390,
+      768,
+      1366
+    ],
+    "applicationMultiTab": {
+      "takeover": true,
+      "oldWriterFenced": true,
+      "readonlyExport": true,
+      "reloadPreserved": true,
+      "importPreview": true,
+      "newIdPreservedOriginal": true
+    },
+    "importIds": {
+      "source": "ace3a1f5-22fa-4db6-9257-0875f2fe90c2",
+      "created": "aa6d59ad-1282-4f0e-b7e3-165a9eb2c04f",
+      "current": "aa6d59ad-1282-4f0e-b7e3-165a9eb2c04f",
+      "original": "ace3a1f5-22fa-4db6-9257-0875f2fe90c2",
+      "count": 2
+    }
+  },
+  "interaction": {
+    "claimCommands": 31,
+    "manualClicks": 90,
+    "manualSearchInputs": 29,
+    "automaticFirstSetupClicks": 7,
+    "automaticFirstSetupInputs": 0,
+    "clockSteps": 30,
+    "simulatedStepMs": 5000,
+    "actualClickReductionPercent": 92.222,
+    "actualInteractionReductionPercent": 94.118,
+    "conservativeManualLowerBoundClicks": 32,
+    "conservativeReductionPercent": 78.125,
+    "firstSetupMapping": {
+      "navigation": 1,
+      "defaultActionToggles": 4,
+      "savePolicy": 1,
+      "masterToggle": 1
+    },
+    "repeatedPresetEnableClicks": 1,
+    "final": {
+      "stones": "999588",
+      "inventoryHash": "3babdea4e4e5b08d611908733d4fddac2bf19da2c74c683fc55f7e101d2e9a51",
+      "receiptHash": "e497c8671b261ed04ebc19fb45308032c084557f197ccaf6264f8a853fce2d4e",
+      "receiptCount": 31
+    },
+    "caveat": "Measured visible controls for this collection workload only. Search input events are counted separately; setup and actual dialog opening/closing are included. No general time-saving or all-gameplay percentage claim."
+  },
+  "performance": {
+    "status": "HOLD",
+    "metrics": [
+      {
+        "id": "coldBoot",
+        "label": "Cold application ready",
+        "before": 1761.100000000035,
+        "after": 1460.0999999999767,
+        "unit": "ms",
+        "targetReduction": 0.3,
+        "reduction": 0.17091590483223684,
+        "status": "HOLD"
+      },
+      {
+        "id": "offline",
+        "label": "Eight-hour deterministic offline cultivation",
+        "before": 1.7207250000000158,
+        "after": 0.5083030000000122,
+        "unit": "ms",
+        "targetReduction": 0.4,
+        "reduction": 0.7045995147394224,
+        "status": "PASS"
+      },
+      {
+        "id": "heavyScreen",
+        "label": "Heavy log screen processing",
+        "before": 11.310274839999993,
+        "after": 2.334906679999999,
+        "unit": "ms",
+        "targetReduction": 0.4,
+        "reduction": 0.7935588026789275,
+        "status": "PASS"
+      },
+      {
+        "id": "memory",
+        "label": "Whole retained JavaScript heap after explicit GC",
+        "before": 4150084,
+        "after": 3939684,
+        "unit": "bytes",
+        "targetReduction": 0.2,
+        "reduction": 0.050697769009012794,
+        "status": "HOLD"
+      },
+      {
+        "id": "redundantWrites",
+        "label": "Character autosave writes during eleven idle seconds",
+        "before": 9,
+        "after": 2,
+        "unit": "character writes",
+        "targetReduction": 0.5,
+        "reduction": 0.7777777777777778,
+        "status": "PASS"
+      },
+      {
+        "id": "clicks",
+        "label": "Collection workload including first-time automation setup",
+        "before": 90,
+        "after": 7,
+        "unit": "visible clicks",
+        "targetReduction": 0.6,
+        "reduction": 0.9222222222222223,
+        "status": "PASS"
+      }
+    ],
+    "blockedMetrics": [
+      "coldBoot",
+      "memory"
+    ],
+    "protocol": {
+      "latencyMs": 40,
+      "downloadMbps": 10,
+      "cpuSlowdown": 4,
+      "viewport": "390x844",
+      "samples": 7,
+      "coldHttpCache": true,
+      "serviceWorkers": "blocked",
+      "heap": "CDP after explicit GC, log page 180 stored entries"
+    },
+    "coreSamplesPerMetric": 10,
+    "exactOfflineOracle": {
+      "qi": "67232892",
+      "carry": 0,
+      "worldMs": 28800000,
+      "rng": 2751654144
+    },
+    "domNodeReductionInformationalOnly": 0.5166830225711482,
+    "limits": [
+      "Chromium emulation; no physical Android/iOS or Safari/Firefox claim",
+      "Heap is the whole measured JavaScript heap, not DOM node count or peak allocation",
+      "The idle write metric counts character data writes; lease metadata is separate",
+      "Click reduction is specific to the disclosed collection workload; search inputs recorded separately",
+      "The offline baseline comparison has manager disabled in both versions; the separate 24-action soak has no absent-feature baseline"
+    ]
+  },
+  "releaseDecision": "Gate F remains HOLD; E2E PASS alone does not authorize Gate G/I or Beta deployment.",
+  "mutations": "Only evidence files were created; candidate runtime, harness and thresholds were not changed."
+}

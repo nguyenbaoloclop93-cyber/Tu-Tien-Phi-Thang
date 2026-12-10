@@ -1,0 +1,286 @@
+{
+  "status": "RECORDED_HISTORICAL_CANDIDATE",
+  "sourceCommit": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+  "sourceTree": "5a7b5fea9ee0f856b6e4ea4db7c4b1f6b08ee5ba",
+  "sourceBranch": "feature/ttpt-opt-001-v045",
+  "sourceArchiveInnerSha256": "7e443a5ae19a13411593a62193a12198d16965d4c74bb0aabfc345753cd80083",
+  "sourceArtifactOuterSha256": "ff8a5669edc3faa46ef3c619e895b47e0285c20b8df3801745162e66872d09f7",
+  "sourceArchiveMembers": 290,
+  "scope": "Historical aca5c49 checkpoint. Independent performance research is not incorporated or accepted by this record.",
+  "createdAt": "2026-12-10T10:18:40+07:00",
+  "priorCheckpoint": {
+    "sourceCommit": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+    "unchangedArchivePath": "docs/checkpoints/OPT_R2_5CBEE68_CI_HOLD.json",
+    "sha256": "99fc4ff1ee706a9355ace4a64c8d466d1db3672f35c5d2071131a01c57f33b41",
+    "bytePreserved": true
+  },
+  "checkpointSha256": "1b351a04f68e005cadc791f0c43f164a20c64771049c9d8824eca1e9b63277b7",
+  "configManifestSha256": "9cc992351758d5e311afd897a3d0e152b416f33a41cf0b551da6fa6814f48bba",
+  "mirrors": [
+    {
+      "sourceEvidencePath": "economy-run-identity-final.json",
+      "mirroredPath": "economy-run-identity-final.json",
+      "bytes": 523,
+      "sha256": "586e15cadd2a7b337291df6c9e8fa17de48aa8ae90b9564b3942e9e1819a7714"
+    },
+    {
+      "sourceEvidencePath": "economy-job-verification.json",
+      "mirroredPath": "economy-job-verification.json",
+      "bytes": 13496,
+      "sha256": "5737e721f2f1cbf82e06b0a5e3fd5a872da11f8554407c09918bed6e95695435"
+    },
+    {
+      "sourceEvidencePath": "economy-verification.json",
+      "mirroredPath": "economy-verification.json",
+      "bytes": 15980,
+      "sha256": "578ac18b8a0a559859ec3915c6bcaa083022dfb8436b182cdf8913fb941e1aa2"
+    },
+    {
+      "sourceEvidencePath": "economy-verifier-receipt.json",
+      "mirroredPath": "economy-verifier-receipt.json",
+      "bytes": 849,
+      "sha256": "29fc86043a9834a5dedf9f2c578c9114b7840d0ed59e1d08067234fafb882459"
+    },
+    {
+      "sourceEvidencePath": "economy-artifacts-manifest.json",
+      "mirroredPath": "economy-artifacts-manifest.json",
+      "bytes": 7659,
+      "sha256": "3850b6e26bc0ef508ed215cf4f4f4b5512ef96552eab0161a804f920c562499b"
+    },
+    {
+      "sourceEvidencePath": "natural-analysis-ci.json",
+      "mirroredPath": "natural-analysis-ci.json",
+      "bytes": 93906,
+      "sha256": "885e36efe856aa5f1f186502d63023ffa36d14ea341acc5b16647fda1279fcd5"
+    },
+    {
+      "sourceEvidencePath": "natural-analysis-ci.md",
+      "mirroredPath": "natural-analysis-ci.md",
+      "bytes": 6223,
+      "sha256": "c097862dd8695a45c6a2b9b5e27f832232cea9d7ef9b69b29e55d4873dc49cfd"
+    },
+    {
+      "sourceEvidencePath": "state-parity-f5ab31f-to-aca5c49.json",
+      "mirroredPath": "state-parity-f5ab31f-to-aca5c49.json",
+      "bytes": 52570,
+      "sha256": "9758af163f47f1a04cebd90f4877c300103ced3c64970ea79a40e87bc458231f"
+    },
+    {
+      "sourceEvidencePath": "protected-state.json",
+      "mirroredPath": "protected-state.json",
+      "bytes": 1154,
+      "sha256": "ab555c73339d0e6d86be47311180447715f3eb79e18061ed114c0431004f1ea2"
+    },
+    {
+      "sourceEvidencePath": "browser/artifact-receipt.json",
+      "mirroredPath": "browser/artifact-receipt.json",
+      "bytes": 7426,
+      "sha256": "cbec9441a80fb9e0823115dc4fe711d81773cf1d40d0b3c16c7634f40257050b"
+    },
+    {
+      "sourceEvidencePath": "browser/browser.json",
+      "mirroredPath": "browser/browser.json",
+      "bytes": 23720,
+      "sha256": "7fa3f4e42b3b0e88ec39744365bd41d1a8d91dcf02c6266e2a250c5a28792169"
+    },
+    {
+      "sourceEvidencePath": "browser/exp002-browser.json",
+      "mirroredPath": "browser/exp002-browser.json",
+      "bytes": 6581,
+      "sha256": "76fbf2d4f8f5cdf6fc59549943349fd982fb6ece9dc8f3e1346651b140c23af0"
+    },
+    {
+      "sourceEvidencePath": "browser/gateh-browser.json",
+      "mirroredPath": "browser/gateh-browser.json",
+      "bytes": 4213,
+      "sha256": "d7a99b98ec6fb1209897ea72f429ef37cc2d102662cdaa5572a0cec963a52211"
+    },
+    {
+      "sourceEvidencePath": "browser/job.json",
+      "mirroredPath": "browser/job.json",
+      "bytes": 4727,
+      "sha256": "ddd10b53b600f56616dff6e50c60c9e6b17ef274023e15de6d86d61b63715f47"
+    },
+    {
+      "sourceEvidencePath": "browser/opt-browser-performance.json",
+      "mirroredPath": "browser/opt-browser-performance.json",
+      "bytes": 3301,
+      "sha256": "1755fea5218d5e2c7c35838c0e915b2b1b3c8dfbf4486cffa8af9ecebcd58e70"
+    },
+    {
+      "sourceEvidencePath": "browser/opt-core-baseline.json",
+      "mirroredPath": "browser/opt-core-baseline.json",
+      "bytes": 983,
+      "sha256": "feec7e3ff3200ff02b5b29ce140ad1e5bce6572d633b38f97a9a39f957ec2468"
+    },
+    {
+      "sourceEvidencePath": "browser/opt-core-candidate.json",
+      "mirroredPath": "browser/opt-core-candidate.json",
+      "bytes": 963,
+      "sha256": "443f133d0b91b385a9fe0e1615b027320fdb04661677e1a286a86ae1da0e329e"
+    },
+    {
+      "sourceEvidencePath": "browser/opt-interaction-browser.json",
+      "mirroredPath": "browser/opt-interaction-browser.json",
+      "bytes": 22777,
+      "sha256": "64c24f7f2a8cf0b332cbcdc142e698ce6b2d3c9fb0cc1a2aa97dcd7780bdd4ac"
+    },
+    {
+      "sourceEvidencePath": "browser/opt-performance-gate.json",
+      "mirroredPath": "browser/opt-performance-gate.json",
+      "bytes": 2734,
+      "sha256": "b51b016a5fd97370a2f6179f97d8b2211842a1637093b0216cf4541b7db49e44"
+    },
+    {
+      "sourceEvidencePath": "browser/opt-pwa-update.json",
+      "mirroredPath": "browser/opt-pwa-update.json",
+      "bytes": 762,
+      "sha256": "b88513c473b0d7fbb516c4a420372f2d544f78bc24e41f4d998ab43df312b4b0"
+    },
+    {
+      "sourceEvidencePath": "browser/opt-recovery-browser.json",
+      "mirroredPath": "browser/opt-recovery-browser.json",
+      "bytes": 957,
+      "sha256": "c7f4542e0859f404bf1ba0920d7c86ab10be3f038ddb5f9fbcf6e6d15e686a22"
+    },
+    {
+      "sourceEvidencePath": "browser/opt-storage-browser.json",
+      "mirroredPath": "browser/opt-storage-browser.json",
+      "bytes": 19221,
+      "sha256": "487cd46052e91222d5fe9f4368a96c2ae8b522d14e805b3a998ddbbaf5356af8"
+    },
+    {
+      "sourceEvidencePath": "browser/opt-storage-handoff.json",
+      "mirroredPath": "browser/opt-storage-handoff.json",
+      "bytes": 646,
+      "sha256": "5a3be92acd4d6598be232b24277f52960da6e23545b6505568955ca38b9bbf21"
+    },
+    {
+      "sourceEvidencePath": "browser/opt-ui-browser.json",
+      "mirroredPath": "browser/opt-ui-browser.json",
+      "bytes": 20075,
+      "sha256": "5d7c251af0a03e0f8e460a3ebbd17c25be6dc577521862d88b7d4fcf59bbad68"
+    },
+    {
+      "sourceEvidencePath": "browser/qi-browser.json",
+      "mirroredPath": "browser/qi-browser.json",
+      "bytes": 356,
+      "sha256": "aae42c43faf971637783410e582fb57fa55d75ce05c1aa670d563b62644c1bda"
+    },
+    {
+      "sourceEvidencePath": "browser/ux002-browser.json",
+      "mirroredPath": "browser/ux002-browser.json",
+      "bytes": 671,
+      "sha256": "0f50264d0e4f1af4c79de8a2601010912c06ea51077cf15ba58d565cea9efa7e"
+    },
+    {
+      "sourceEvidencePath": "browser/verification-summary.json",
+      "mirroredPath": "browser/verification-summary.json",
+      "bytes": 8659,
+      "sha256": "807b72f517db7bb52a7163fc325fed3d2c0dc65020f25d3488f039d5ccd1e6ce"
+    },
+    {
+      "sourceEvidencePath": "regression/artifact-receipt.json",
+      "mirroredPath": "regression/artifact-receipt.json",
+      "bytes": 773,
+      "sha256": "5b06e9ce3a09a45ae811da6b0d089f6673bd3638d9214806e539a3e3ee5fd398"
+    },
+    {
+      "sourceEvidencePath": "regression/verification-summary.json",
+      "mirroredPath": "regression/verification-summary.json",
+      "bytes": 877,
+      "sha256": "32689191872ae331d42b00c045097a02abdc14aabfac6918964c36544376123e"
+    },
+    {
+      "sourceEvidencePath": "regression/natural-summary.json",
+      "mirroredPath": "regression/natural-summary.json",
+      "bytes": 1479,
+      "sha256": "ab916c39e53f875227ad94ebad1c323ebb7cdfbe8262db7150b50a35af6dbaf4"
+    },
+    {
+      "sourceEvidencePath": "regression/natural-long-summary.json",
+      "mirroredPath": "regression/natural-long-summary.json",
+      "bytes": 1354,
+      "sha256": "1583e3b01fc27021a36f113eff8047335827b5018135672b5c914dabcd059a1e"
+    },
+    {
+      "sourceEvidencePath": "regression/natural-long.json",
+      "mirroredPath": "regression/natural-long.json",
+      "bytes": 2469,
+      "sha256": "16ff39e28d6cf4c28798f993774e4fdd7470fdccbdaeeb56b2a385c04596e300"
+    },
+    {
+      "sourceEvidencePath": "source/artifact-receipt.json",
+      "mirroredPath": "source/artifact-receipt.json",
+      "bytes": 764,
+      "sha256": "23b434064eb91349519ac9536ed9e84e730dafeeb2514e81e50ef50b94b4f422"
+    },
+    {
+      "sourceEvidencePath": "source/source-verification.json",
+      "mirroredPath": "source/source-verification.json",
+      "bytes": 542,
+      "sha256": "4a96902780d9b141b2c0901408b60023ed9de5a34ac2d7dad093c89992531dad"
+    },
+    {
+      "sourceEvidencePath": "economy/TTPT-V045-natural-0/artifact-receipt.json",
+      "mirroredPath": "receipts/TTPT-V045-natural-0.json",
+      "bytes": 4023,
+      "sha256": "3dbe1d9ff241f10d419e783dbcbf46251131b555873eadb5fb63ecc132420e83"
+    },
+    {
+      "sourceEvidencePath": "economy/TTPT-V045-natural-1/artifact-receipt.json",
+      "mirroredPath": "receipts/TTPT-V045-natural-1.json",
+      "bytes": 4023,
+      "sha256": "9c2f27c9b953ee283e128a1bd59fa88f4e5baa6cedd4a5b5525cb63262326879"
+    },
+    {
+      "sourceEvidencePath": "economy/TTPT-V045-natural-2/artifact-receipt.json",
+      "mirroredPath": "receipts/TTPT-V045-natural-2.json",
+      "bytes": 4023,
+      "sha256": "492a6c717dad8815e0f9fd219b3788ea6295306b6daebdb203b27360fa7411ba"
+    },
+    {
+      "sourceEvidencePath": "economy/TTPT-V045-natural-3/artifact-receipt.json",
+      "mirroredPath": "receipts/TTPT-V045-natural-3.json",
+      "bytes": 4023,
+      "sha256": "36f67675226f266ed1f68a50c8de4e598133b551aa96fd96d5006a1cfde27756"
+    },
+    {
+      "sourceEvidencePath": "economy/TTPT-V045-natural-4/artifact-receipt.json",
+      "mirroredPath": "receipts/TTPT-V045-natural-4.json",
+      "bytes": 4023,
+      "sha256": "2ae7e00223c733c9f678f112934b12b4c160c97eb52fdcf207e4c220a8ef9803"
+    },
+    {
+      "sourceEvidencePath": "economy/TTPT-V045-natural-5/artifact-receipt.json",
+      "mirroredPath": "receipts/TTPT-V045-natural-5.json",
+      "bytes": 4023,
+      "sha256": "836b1936bd1ffbac0bdc3d20637a862a572e5a1281532a7db6f5bbb9456ab723"
+    },
+    {
+      "sourceEvidencePath": "economy/TTPT-V045-offline-automation/artifact-receipt.json",
+      "mirroredPath": "receipts/TTPT-V045-offline-automation.json",
+      "bytes": 2356,
+      "sha256": "aebcc0ea10235c2f323245d65ed38ab3da48136715117927454c7c3e17946b3c"
+    },
+    {
+      "sourceEvidencePath": "aggregate/TTPT-V045-economy-verification/artifact-receipt.json",
+      "mirroredPath": "receipts/TTPT-V045-economy-verification.json",
+      "bytes": 2377,
+      "sha256": "476e4e2c15d7f58c9ed178786c3bd3a737c7893975b37c1693594328004c2a38"
+    },
+    {
+      "sourceEvidencePath": "aggregate/TTPT-V045-economy-verification/opt-ci-economy-verification.json",
+      "mirroredPath": "economy-aggregate-verification.json",
+      "bytes": 15986,
+      "sha256": "a9018f078694efeb498d92b1ba2ec1a7c46d62ffc4f1410372597afc073bd4cb"
+    },
+    {
+      "sourceEvidencePath": "economy/TTPT-V045-offline-automation/opt-offline-soak.json",
+      "mirroredPath": "offline/opt-offline-soak.json",
+      "bytes": 83729,
+      "sha256": "bf7e513f8ca142e1636a60b183eacee42e9e8d5bca50188898789e3116888b3a"
+    }
+  ],
+  "note": "Mirrored files preserve exact original bytes. Paths and absolute artifactRoot values within copied receipts describe the verified download workspace; ZIPs and complete large scenario artifacts remain available at the linked GitHub artifact pages. The repository mirror contains summaries, hashes, selected raw JSON and receipt metadata, not a duplicate source checkout."
+}

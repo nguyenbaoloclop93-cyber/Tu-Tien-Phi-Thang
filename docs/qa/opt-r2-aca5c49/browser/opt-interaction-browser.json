@@ -1,0 +1,715 @@
+{
+  "status": "PASS",
+  "scope": "SYNTHETIC_ONLY",
+  "errors": [],
+  "checks": [
+    "manual: manager begins disabled.",
+    "manual: actual safe action defaults retained.",
+    "Manual arm claims every earned discovery and milestone through visible controls.",
+    "automatic: manager begins disabled.",
+    "automatic: actual safe action defaults retained.",
+    "Automatic arm starts with the same pending rewards and no claimed receipts.",
+    "Actual app scheduler completes every pending reward while retaining the writer lease.",
+    "Manual and automatic results have identical money, inventory and unique receipt arrays.",
+    "Even the conservative one-navigation-plus-claims lower bound exceeds60% reduction including first setup."
+  ],
+  "traces": {
+    "manual": [
+      {
+        "kind": "click",
+        "selector": "[data-nav=\"codex\"]",
+        "description": "Navigate to codex"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Thanh Vân Thôn",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:area%3Avillage\"]",
+        "description": "Open area:village"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:area%3Avillage\"]",
+        "description": "Claim area:village"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Thanh Vân Kiếm",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:artifact%3Aartifact_sword_1\"]",
+        "description": "Open artifact:artifact_sword_1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:artifact%3Aartifact_sword_1\"]",
+        "description": "Claim artifact:artifact_sword_1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Sơn Linh Lộc",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:beast%3Abeast_exclusive_1\"]",
+        "description": "Open beast:beast_exclusive_1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:beast%3Abeast_exclusive_1\"]",
+        "description": "Claim beast:beast_exclusive_1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Dẫn Khí Quyết",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:book%3Asword1\"]",
+        "description": "Open book:sword1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:book%3Asword1\"]",
+        "description": "Claim book:sword1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Phàm Hỏa Than Tùng",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:flame%3AhearthFire\"]",
+        "description": "Open flame:hearthFire"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:flame%3AhearthFire\"]",
+        "description": "Claim flame:hearthFire"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Thanh Vân Chiến Trận",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:formation%3Aformation_combat_1\"]",
+        "description": "Open formation:formation_combat_1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:formation%3Aformation_combat_1\"]",
+        "description": "Claim formation:formation_combat_1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Lô Gốm Thanh Vân",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:furnace%3AclayFurnace\"]",
+        "description": "Open furnace:clayFurnace"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:furnace%3AclayFurnace\"]",
+        "description": "Claim furnace:clayFurnace"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Kiếm Trúc",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:gear%3AkiemTruc\"]",
+        "description": "Open gear:kiemTruc"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:gear%3AkiemTruc\"]",
+        "description": "Claim gear:kiemTruc"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Tụ Khí Đan",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:item%3Aessence\"]",
+        "description": "Open item:essence"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:item%3Aessence\"]",
+        "description": "Claim item:essence"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Trận Văn Mặc",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:item%3AformationInk\"]",
+        "description": "Open item:formationInk"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:item%3AformationInk\"]",
+        "description": "Claim item:formationInk"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Dung Hợp Phù",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:item%3AfusionSeal\"]",
+        "description": "Open item:fusionSeal"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:item%3AfusionSeal\"]",
+        "description": "Claim item:fusionSeal"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Linh thảo",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:item%3Aherb\"]",
+        "description": "Open item:herb"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:item%3Aherb\"]",
+        "description": "Claim item:herb"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Hồi Xuân Thảo",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:item%3Aherb04_hoi_xuan\"]",
+        "description": "Open item:herb04_hoi_xuan"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:item%3Aherb04_hoi_xuan\"]",
+        "description": "Claim item:herb04_hoi_xuan"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Hồi Xuân Đan",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:item%3AhpPill\"]",
+        "description": "Open item:hpPill"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:item%3AhpPill\"]",
+        "description": "Claim item:hpPill"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Cường Hóa Thạch",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:item%3Amat01\"]",
+        "description": "Open item:mat01"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:item%3Amat01\"]",
+        "description": "Claim item:mat01"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Hồi Linh Đan",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:item%3AmpPill\"]",
+        "description": "Open item:mpPill"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:item%3AmpPill\"]",
+        "description": "Claim item:mpPill"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Khôi Lỗi Tâm Hạch",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:item%3ApuppetCore\"]",
+        "description": "Open item:puppetCore"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:item%3ApuppetCore\"]",
+        "description": "Claim item:puppetCore"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Tinh Luyện Sa",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:item%3ArefineDust\"]",
+        "description": "Open item:refineDust"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:item%3ArefineDust\"]",
+        "description": "Claim item:refineDust"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Linh Tủy",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:item%3AspiritEssence\"]",
+        "description": "Open item:spiritEssence"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:item%3AspiritEssence\"]",
+        "description": "Claim item:spiritEssence"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Phàm Thể",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:physique%3Apham\"]",
+        "description": "Open physique:pham"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:physique%3Apham\"]",
+        "description": "Claim physique:pham"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Thanh Đồng Hộ Pháp",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:puppet%3Apuppet_1\"]",
+        "description": "Open puppet:puppet_1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:puppet%3Apuppet_1\"]",
+        "description": "Claim puppet:puppet_1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Phàm Nhân",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:realm%3A0\"]",
+        "description": "Open realm:0"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:realm%3A0\"]",
+        "description": "Claim realm:0"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Luyện Thể",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:realm%3A1\"]",
+        "description": "Open realm:1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:realm%3A1\"]",
+        "description": "Claim realm:1"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Luyện Khí",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:realm%3A2\"]",
+        "description": "Open realm:2"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:realm%3A2\"]",
+        "description": "Claim realm:2"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Trúc Cơ",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:realm%3A3\"]",
+        "description": "Open realm:3"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:realm%3A3\"]",
+        "description": "Claim realm:3"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Xuân Hồi",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:skill%3Amend\"]",
+        "description": "Open skill:mend"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:skill%3Amend\"]",
+        "description": "Claim skill:mend"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Hộ Tâm",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:skill%3Ashield\"]",
+        "description": "Open skill:shield"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:skill%3Ashield\"]",
+        "description": "Claim skill:shield"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Trảm Phong",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:skill%3Aslash\"]",
+        "description": "Open skill:slash"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:skill%3Aslash\"]",
+        "description": "Claim skill:slash"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "fill",
+        "selector": "[data-collection=\"search\"]",
+        "value": "Độc Vân",
+        "description": "Find earned discovery"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionItem:skill%3Avenom\"]",
+        "description": "Open skill:venom"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"collectionClaim:skill%3Avenom\"]",
+        "description": "Claim skill:venom"
+      },
+      {
+        "kind": "click",
+        "selector": "#modal[open] [data-act=\"close\"]",
+        "description": "Close discovery dialog"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionMilestone:10\"]",
+        "description": "Claim milestone 10"
+      },
+      {
+        "kind": "click",
+        "selector": "main [data-act=\"collectionMilestone:25\"]",
+        "description": "Claim milestone 25"
+      }
+    ],
+    "automatic": [
+      {
+        "kind": "click",
+        "selector": "[data-nav=\"automation\"]",
+        "description": "Navigate to automation"
+      },
+      {
+        "kind": "click",
+        "selector": "[data-act=\"o:toggle:AUTO-01:0\"]",
+        "description": "Disable unrelated default AUTO-01"
+      },
+      {
+        "kind": "click",
+        "selector": "[data-act=\"o:toggle:AUTO-11:0\"]",
+        "description": "Disable unrelated default AUTO-11"
+      },
+      {
+        "kind": "click",
+        "selector": "[data-act=\"o:toggle:AUTO-12:0\"]",
+        "description": "Disable unrelated default AUTO-12"
+      },
+      {
+        "kind": "click",
+        "selector": "[data-act=\"o:toggle:AUTO-13:0\"]",
+        "description": "Disable unrelated default AUTO-13"
+      },
+      {
+        "kind": "click",
+        "selector": "#optimization-automation-form button[type=\"submit\"]",
+        "description": "Save first-setup budget and offline policy"
+      },
+      {
+        "kind": "click",
+        "selector": "[data-act=\"o:master:1\"]",
+        "description": "Enable configured automation"
+      }
+    ]
+  },
+  "initial": {
+    "id": "synthetic-opt-interaction",
+    "stones": "999495",
+    "inventoryHash": "5841053c510aa415f80eb9d8da0c33c4aa45f6e96c68c28c29516e0e8a266bf2",
+    "defaultActions": 5,
+    "grants": "Disclosed synthetic realm3/level10 fixture and initial resources; no grants or direct mutations after addSlot."
+  },
+  "measurement": {
+    "claimCommands": 31,
+    "manualClicks": 90,
+    "manualSearchInputs": 29,
+    "automaticFirstSetupClicks": 7,
+    "automaticFirstSetupInputs": 0,
+    "clockSteps": 30,
+    "simulatedStepMs": 5000,
+    "actualClickReductionPercent": 92.222,
+    "actualInteractionReductionPercent": 94.118,
+    "conservativeManualLowerBoundClicks": 32,
+    "conservativeReductionPercent": 78.125,
+    "firstSetupMapping": {
+      "navigation": 1,
+      "defaultActionToggles": 4,
+      "savePolicy": 1,
+      "masterToggle": 1
+    },
+    "repeatedPresetEnableClicks": 1,
+    "final": {
+      "stones": "999588",
+      "inventoryHash": "3babdea4e4e5b08d611908733d4fddac2bf19da2c74c683fc55f7e101d2e9a51",
+      "receiptHash": "e497c8671b261ed04ebc19fb45308032c084557f197ccaf6264f8a853fce2d4e",
+      "receiptCount": 31
+    },
+    "caveat": "Measured visible controls for this collection workload only. Search input events are counted separately; setup and actual dialog opening/closing are included. No general time-saving or all-gameplay percentage claim."
+  }
+}

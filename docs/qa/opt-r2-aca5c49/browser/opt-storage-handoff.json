@@ -1,0 +1,12 @@
+{
+  "status": "PASS",
+  "checks": [
+    "A live owner prepares its handoff synchronously without changing the character.",
+    "A normal new tab refuses even a copied valid handoff proof and consumes that copied marker.",
+    "Same-tab reload atomically rotates owner, nonce and epoch while preserving the entire save.",
+    "The old document token is fenced after reload and the resumed writer edits the latest record.",
+    "A handoff prepared before another tab takes over cannot reclaim the lease; export remains available.",
+    "A reload with no synchronous handoff never silently takes a still-active lease."
+  ],
+  "syntheticOnly": true
+}

@@ -1,0 +1,93 @@
+{
+  "spec": "TTPT-OPT-001-R2",
+  "gate": "F",
+  "status": "HOLD",
+  "sourceCommit": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+  "baselineVersion": "0.4.4-alpha.1",
+  "candidateVersion": "0.4.5-beta.1",
+  "syntheticOnly": true,
+  "metrics": [
+    {
+      "id": "coldBoot",
+      "label": "Cold application ready",
+      "before": 1761.100000000035,
+      "after": 1460.0999999999767,
+      "unit": "ms",
+      "targetReduction": 0.3,
+      "reduction": 0.17091590483223684,
+      "status": "HOLD"
+    },
+    {
+      "id": "offline",
+      "label": "Eight-hour deterministic offline cultivation",
+      "before": 1.7207250000000158,
+      "after": 0.5083030000000122,
+      "unit": "ms",
+      "targetReduction": 0.4,
+      "reduction": 0.7045995147394224,
+      "status": "PASS"
+    },
+    {
+      "id": "heavyScreen",
+      "label": "Heavy log screen processing",
+      "before": 11.310274839999993,
+      "after": 2.334906679999999,
+      "unit": "ms",
+      "targetReduction": 0.4,
+      "reduction": 0.7935588026789275,
+      "status": "PASS"
+    },
+    {
+      "id": "memory",
+      "label": "Whole retained JavaScript heap after explicit GC",
+      "before": 4150084,
+      "after": 3939684,
+      "unit": "bytes",
+      "targetReduction": 0.2,
+      "reduction": 0.050697769009012794,
+      "status": "HOLD"
+    },
+    {
+      "id": "redundantWrites",
+      "label": "Character autosave writes during eleven idle seconds",
+      "before": 9,
+      "after": 2,
+      "unit": "character writes",
+      "targetReduction": 0.5,
+      "reduction": 0.7777777777777778,
+      "status": "PASS"
+    },
+    {
+      "id": "clicks",
+      "label": "Collection workload including first-time automation setup",
+      "before": 90,
+      "after": 7,
+      "unit": "visible clicks",
+      "targetReduction": 0.6,
+      "reduction": 0.9222222222222223,
+      "status": "PASS"
+    }
+  ],
+  "protocol": {
+    "latencyMs": 40,
+    "downloadMbps": 10,
+    "cpuSlowdown": 4,
+    "viewport": "390x844",
+    "samples": 7,
+    "coldHttpCache": true,
+    "serviceWorkers": "blocked",
+    "heap": "CDP after explicit GC, log page 180 stored entries"
+  },
+  "browser": "158.0.8127.88",
+  "limits": [
+    "Chromium emulation; no physical Android/iOS or Safari/Firefox claim",
+    "Heap is the whole measured JavaScript heap, not DOM node count or peak allocation",
+    "The idle write metric counts character data writes; lease metadata is separate",
+    "Click reduction is specific to the disclosed collection workload; search inputs recorded separately",
+    "The offline baseline comparison has manager disabled in both versions; the separate 24-action soak has no absent-feature baseline"
+  ],
+  "blockedMetrics": [
+    "coldBoot",
+    "memory"
+  ]
+}

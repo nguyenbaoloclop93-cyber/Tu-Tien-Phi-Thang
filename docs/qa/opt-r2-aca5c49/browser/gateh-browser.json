@@ -1,0 +1,169 @@
+{
+  "environment": "Real headless Chromium on Linux with emulated mobile viewport; NOT physical Android",
+  "stableSourceZipSha256": "fc6b51cd2fd76083ffdba1941a1c096d70936515962d2a9a05a0bc2778748fd0",
+  "navigation": [
+    {
+      "action": "first load",
+      "wallMs": 397
+    }
+  ],
+  "tabs": [
+    {
+      "width": 320,
+      "tab": "cultivate",
+      "title": "Tu luyện",
+      "wallMs": 67
+    },
+    {
+      "width": 320,
+      "tab": "dao",
+      "title": "Tu đạo",
+      "wallMs": 51
+    },
+    {
+      "width": 320,
+      "tab": "combat",
+      "title": "Chiến đấu",
+      "wallMs": 65
+    },
+    {
+      "width": 320,
+      "tab": "bag",
+      "title": "Túi đồ",
+      "wallMs": 39
+    },
+    {
+      "width": 320,
+      "tab": "professions",
+      "title": "Bách Nghệ",
+      "wallMs": 34
+    },
+    {
+      "width": 390,
+      "tab": "cultivate",
+      "title": "Tu luyện",
+      "wallMs": 30
+    },
+    {
+      "width": 390,
+      "tab": "dao",
+      "title": "Tu đạo",
+      "wallMs": 39
+    },
+    {
+      "width": 390,
+      "tab": "combat",
+      "title": "Chiến đấu",
+      "wallMs": 31
+    },
+    {
+      "width": 390,
+      "tab": "bag",
+      "title": "Túi đồ",
+      "wallMs": 48
+    },
+    {
+      "width": 390,
+      "tab": "professions",
+      "title": "Bách Nghệ",
+      "wallMs": 28
+    },
+    {
+      "width": 768,
+      "tab": "cultivate",
+      "title": "Tu luyện",
+      "wallMs": 42
+    },
+    {
+      "width": 768,
+      "tab": "dao",
+      "title": "Tu đạo",
+      "wallMs": 45
+    },
+    {
+      "width": 768,
+      "tab": "combat",
+      "title": "Chiến đấu",
+      "wallMs": 44
+    },
+    {
+      "width": 768,
+      "tab": "bag",
+      "title": "Túi đồ",
+      "wallMs": 51
+    },
+    {
+      "width": 768,
+      "tab": "professions",
+      "title": "Bách Nghệ",
+      "wallMs": 33
+    },
+    {
+      "width": 1366,
+      "tab": "cultivate",
+      "title": "Tu luyện",
+      "wallMs": 46
+    },
+    {
+      "width": 1366,
+      "tab": "dao",
+      "title": "Tu đạo",
+      "wallMs": 49
+    },
+    {
+      "width": 1366,
+      "tab": "combat",
+      "title": "Chiến đấu",
+      "wallMs": 45
+    },
+    {
+      "width": 1366,
+      "tab": "bag",
+      "title": "Túi đồ",
+      "wallMs": 42
+    },
+    {
+      "width": 1366,
+      "tab": "professions",
+      "title": "Bách Nghệ",
+      "wallMs": 33
+    }
+  ],
+  "offlinePolicy": "network required for fresh launch",
+  "offlineResult": {
+    "mode": "client network emulation",
+    "httpStatus": 200,
+    "fromServiceWorker": true,
+    "gate": "unavailable",
+    "message": "Cần kết nối mạng để xác minh đăng nhập. Nhân vật đã lưu vẫn nằm trên thiết bị này.",
+    "mainVisible": false
+  },
+  "previewOutage": {
+    "stopped": true,
+    "networkError": "ECONNREFUSED"
+  },
+  "serviceWorkerFallback": {
+    "mode": "preview transport unavailable; client online",
+    "httpStatus": 503,
+    "fromServiceWorker": true,
+    "gate": null,
+    "message": "Tu Tiên Phi ThăngCần kết nối mạng để xác minh đăng nhập và mở game.Tiến trình đã lưu vẫn nằm trên thiết bị này.Thử lại",
+    "mainVisible": false
+  },
+  "previewRestart": {
+    "running": true
+  },
+  "status": "PASS",
+  "checks": [
+    "Gate H: service worker caches ascension, Dao-heart and EXP001 Qi modules.",
+    "Gate H: import preserves exact large Qi, money, progress and converts legacy carry once.",
+    "Gate H: import creates distinct slots; future-schema insertion is rejected atomically.",
+    "Gate H: editSlot preserves the exact original current/backup pair once before migration.",
+    "Gate H: selected migrated character and backup persist across reload.",
+    "Gate H: selected legacy character renders five real routes at 320/390/768/1366px without overflow.",
+    "Gate H: client offline fresh launch blocks authentication and playable UI, including a network-delivered shell.",
+    "Gate H: stopping the actual preview transport returns a Service Worker 503, connectivity explanation and no playable UI.",
+    "Gate H: reconnect preserves the selected legacy character and exact resources."
+  ],
+  "jsErrors": []
+}

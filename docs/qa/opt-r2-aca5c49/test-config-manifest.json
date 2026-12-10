@@ -1,0 +1,2256 @@
+{
+  "schema": "ttpt-test-config-manifest-v1",
+  "sourceCommit": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+  "sourceTree": "5a7b5fea9ee0f856b6e4ea4db7c4b1f6b08ee5ba",
+  "archive": {
+    "name": "TTPT_V045_SOURCE.zip",
+    "sha256": "7e443a5ae19a13411593a62193a12198d16965d4c74bb0aabfc345753cd80083",
+    "bytes": 1798593,
+    "trackedFiles": 290
+  },
+  "runtimeSha256": "ed51c22e55a1b0aea1bec3a3378aee2b356580af1eca8b86654283f954121277",
+  "method": "Each configSha256 is SHA-256 of UTF-8 canonical JSON {command,parameters,files}; keys sorted recursively, compact separators, ensure_ascii=false. files is a path-sorted list of {path,bytes,sha256}. Source bytes are read from the exact CI inner source ZIP, not the current working tree. Reconstruct list entries from fileCatalog. Digests describe the disclosed executed configuration; they are not new test runs.",
+  "groups": {
+    "node": {
+      "configSha256": "ac9ba4516f2a7f397bd664de4e3f10e74378a91977fed21ba72b44af98894970",
+      "command": "npm test",
+      "parameters": {
+        "testGlob": "tests/*.test.js",
+        "syntheticOnly": true
+      },
+      "files": [
+        ".github/workflows/player-beta-ci.yml",
+        "dist/access-check.json",
+        "dist/adventure.css",
+        "dist/app.js",
+        "dist/assets/crystal.webp",
+        "dist/assets/dao-library.webp",
+        "dist/assets/font-license.txt",
+        "dist/assets/icon-192.png",
+        "dist/assets/icon-512.png",
+        "dist/assets/pouch.webp",
+        "dist/assets/swords.webp",
+        "dist/assets/thanh-van-son.webp",
+        "dist/assets/thanh-van-thon.webp",
+        "dist/assets/ui-bold.woff",
+        "dist/assets/ui.woff",
+        "dist/dao.css",
+        "dist/expansion.css",
+        "dist/game/adventure.js",
+        "dist/game/arts.js",
+        "dist/game/ascension-trials.js",
+        "dist/game/bag.js",
+        "dist/game/breakthrough-rules.js",
+        "dist/game/combat.js",
+        "dist/game/dao-config.js",
+        "dist/game/dao-play.js",
+        "dist/game/dao-rules.js",
+        "dist/game/dao-state.js",
+        "dist/game/dao-time.js",
+        "dist/game/data.js",
+        "dist/game/encounters.js",
+        "dist/game/engine.js",
+        "dist/game/equipment.js",
+        "dist/game/expansion/artifacts.js",
+        "dist/game/expansion/catalog.js",
+        "dist/game/expansion/codex.js",
+        "dist/game/expansion/companion-catalog.js",
+        "dist/game/expansion/companions.js",
+        "dist/game/expansion/gear.js",
+        "dist/game/expansion/quests.js",
+        "dist/game/expansion/sources.js",
+        "dist/game/expansion/state.js",
+        "dist/game/expansion/synergy.js",
+        "dist/game/expansion/validate.js",
+        "dist/game/heart-trials.js",
+        "dist/game/hunt.js",
+        "dist/game/items.js",
+        "dist/game/novice-progression.js",
+        "dist/game/optimization/automation.js",
+        "dist/game/optimization/budget.js",
+        "dist/game/optimization/catalog.js",
+        "dist/game/optimization/deterministic.js",
+        "dist/game/optimization/domicile.js",
+        "dist/game/optimization/events.js",
+        "dist/game/optimization/index.js",
+        "dist/game/optimization/state.js",
+        "dist/game/optimization/tower.js",
+        "dist/game/qi-ledger.js",
+        "dist/game/realm-level.js",
+        "dist/game/rollback-storage.js",
+        "dist/game/save-session.js",
+        "dist/game/scrolls.js",
+        "dist/game/settle.js",
+        "dist/game/stats.js",
+        "dist/game/storage.js",
+        "dist/game/trades/artisan.js",
+        "dist/game/trades/catalog.js",
+        "dist/game/trades/commands.js",
+        "dist/game/trades/effects.js",
+        "dist/game/trades/land.js",
+        "dist/game/trades/market.js",
+        "dist/game/trades/materials.js",
+        "dist/game/trades/merchants.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/remedies.js",
+        "dist/game/trades/sigils.js",
+        "dist/game/trades/state.js",
+        "dist/game/trades/supplies.js",
+        "dist/game/trades/time.js",
+        "dist/game/trades/validate.js",
+        "dist/game/traits.js",
+        "dist/game/turns.js",
+        "dist/game/validate-adventure.js",
+        "dist/game/validate-dao.js",
+        "dist/game/world.js",
+        "dist/index.html",
+        "dist/manifest.webmanifest",
+        "dist/optimization.css",
+        "dist/recovery.css",
+        "dist/recovery.html",
+        "dist/recovery.js",
+        "dist/scope.js",
+        "dist/session.js",
+        "dist/start.js",
+        "dist/style.css",
+        "dist/sw.js",
+        "dist/trades.css",
+        "dist/ui/adventure-actions.js",
+        "dist/ui/adventure-views.js",
+        "dist/ui/bag-view.js",
+        "dist/ui/character-view.js",
+        "dist/ui/collection-actions.js",
+        "dist/ui/collection-views.js",
+        "dist/ui/companion-actions.js",
+        "dist/ui/companion-views.js",
+        "dist/ui/cultivate-view.js",
+        "dist/ui/dao-actions.js",
+        "dist/ui/dao-labels.js",
+        "dist/ui/dao-views.js",
+        "dist/ui/expansion-actions.js",
+        "dist/ui/expansion-views.js",
+        "dist/ui/guide.js",
+        "dist/ui/helpers.js",
+        "dist/ui/icons.js",
+        "dist/ui/item-label.js",
+        "dist/ui/log-view.js",
+        "dist/ui/optimization-actions.js",
+        "dist/ui/optimization-views.js",
+        "dist/ui/overview-sections.js",
+        "dist/ui/overview-view.js",
+        "dist/ui/ownership-view.js",
+        "dist/ui/page-loader.js",
+        "dist/ui/realm-view.js",
+        "dist/ui/session-views.js",
+        "dist/ui/settings-view.js",
+        "dist/ui/shell.js",
+        "dist/ui/state.js",
+        "dist/ui/trade-actions.js",
+        "dist/ui/trade-views.js",
+        "dist/ui/views.js",
+        "package-lock.json",
+        "package.json",
+        "tests/adventure.test.js",
+        "tests/ascension-v3.test.js",
+        "tests/bag.test.js",
+        "tests/breakthrough-rules.test.js",
+        "tests/browser.html",
+        "tests/compatibility.test.js",
+        "tests/core-breakthrough-v3.test.js",
+        "tests/dao-integration.test.js",
+        "tests/dao-migration.test.js",
+        "tests/dao.test.js",
+        "tests/economy-failures.test.js",
+        "tests/economy.test.js",
+        "tests/engine.test.js",
+        "tests/exp002-adversarial.test.js",
+        "tests/exp002-collection.test.js",
+        "tests/exp002-combat.test.js",
+        "tests/exp002-companions.test.js",
+        "tests/exp002-cultivation.test.js",
+        "tests/exp002-gear.test.js",
+        "tests/fixtures/opt-cultivation-baseline.json",
+        "tests/fixtures/v0.1.0.json",
+        "tests/fixtures/v0.2.0-settled.json",
+        "tests/fixtures/v0.2.0.json",
+        "tests/fixtures/v0.3.0.json",
+        "tests/fixtures/v0.4.0-from-stable-build.json",
+        "tests/fixtures/v0.4.0.json",
+        "tests/g4-crafting.test.js",
+        "tests/g4-gates.test.js",
+        "tests/g5-settlement.test.js",
+        "tests/g6-combat.test.js",
+        "tests/g7-ui.test.js",
+        "tests/g8-offline-validation.test.js",
+        "tests/gateh-real-stable040.test.js",
+        "tests/heart-trials-v3.test.js",
+        "tests/hunt.test.js",
+        "tests/identity.test.js",
+        "tests/opt-automation.test.js",
+        "tests/opt-catalog-count.test.js",
+        "tests/opt-ci-verifier.test.js",
+        "tests/opt-engine.test.js",
+        "tests/opt-gameplay.test.js",
+        "tests/opt-performance-parity.test.js",
+        "tests/opt-storage.test.js",
+        "tests/opt-ui.test.js",
+        "tests/production.test.js",
+        "tests/profession-migration.test.js",
+        "tests/qa-page-state-wait.test.js",
+        "tests/qi-accumulation-v2.test.js",
+        "tests/rc041.test.js",
+        "tests/realm-level.test.js",
+        "tests/release-balance.test.js",
+        "tests/remediation.test.js",
+        "tests/session.test.js",
+        "tests/squad.test.js",
+        "tests/turns.test.js",
+        "tests/ux002-farm-metrics.test.js",
+        "tests/ux002-xianlu.test.js",
+        "tests/v3-ui-migration.test.js"
+      ]
+    },
+    "build": {
+      "configSha256": "5f046d057ffe314d71352df01044f2b7b2e51b53fb691b5dd24940b8185d7acd",
+      "command": "npm run build; git archive --format=zip --output=release/TTPT_V045_SOURCE.zip HEAD",
+      "parameters": {
+        "assets": 127,
+        "trackedArchiveFiles": 290
+      },
+      "files": [
+        ".github/workflows/player-beta-ci.yml",
+        "dist/access-check.json",
+        "dist/adventure.css",
+        "dist/app.js",
+        "dist/assets/crystal.webp",
+        "dist/assets/dao-library.webp",
+        "dist/assets/font-license.txt",
+        "dist/assets/icon-192.png",
+        "dist/assets/icon-512.png",
+        "dist/assets/pouch.webp",
+        "dist/assets/swords.webp",
+        "dist/assets/thanh-van-son.webp",
+        "dist/assets/thanh-van-thon.webp",
+        "dist/assets/ui-bold.woff",
+        "dist/assets/ui.woff",
+        "dist/dao.css",
+        "dist/expansion.css",
+        "dist/game/adventure.js",
+        "dist/game/arts.js",
+        "dist/game/ascension-trials.js",
+        "dist/game/bag.js",
+        "dist/game/breakthrough-rules.js",
+        "dist/game/combat.js",
+        "dist/game/dao-config.js",
+        "dist/game/dao-play.js",
+        "dist/game/dao-rules.js",
+        "dist/game/dao-state.js",
+        "dist/game/dao-time.js",
+        "dist/game/data.js",
+        "dist/game/encounters.js",
+        "dist/game/engine.js",
+        "dist/game/equipment.js",
+        "dist/game/expansion/artifacts.js",
+        "dist/game/expansion/catalog.js",
+        "dist/game/expansion/codex.js",
+        "dist/game/expansion/companion-catalog.js",
+        "dist/game/expansion/companions.js",
+        "dist/game/expansion/gear.js",
+        "dist/game/expansion/quests.js",
+        "dist/game/expansion/sources.js",
+        "dist/game/expansion/state.js",
+        "dist/game/expansion/synergy.js",
+        "dist/game/expansion/validate.js",
+        "dist/game/heart-trials.js",
+        "dist/game/hunt.js",
+        "dist/game/items.js",
+        "dist/game/novice-progression.js",
+        "dist/game/optimization/automation.js",
+        "dist/game/optimization/budget.js",
+        "dist/game/optimization/catalog.js",
+        "dist/game/optimization/deterministic.js",
+        "dist/game/optimization/domicile.js",
+        "dist/game/optimization/events.js",
+        "dist/game/optimization/index.js",
+        "dist/game/optimization/state.js",
+        "dist/game/optimization/tower.js",
+        "dist/game/qi-ledger.js",
+        "dist/game/realm-level.js",
+        "dist/game/rollback-storage.js",
+        "dist/game/save-session.js",
+        "dist/game/scrolls.js",
+        "dist/game/settle.js",
+        "dist/game/stats.js",
+        "dist/game/storage.js",
+        "dist/game/trades/artisan.js",
+        "dist/game/trades/catalog.js",
+        "dist/game/trades/commands.js",
+        "dist/game/trades/effects.js",
+        "dist/game/trades/land.js",
+        "dist/game/trades/market.js",
+        "dist/game/trades/materials.js",
+        "dist/game/trades/merchants.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/remedies.js",
+        "dist/game/trades/sigils.js",
+        "dist/game/trades/state.js",
+        "dist/game/trades/supplies.js",
+        "dist/game/trades/time.js",
+        "dist/game/trades/validate.js",
+        "dist/game/traits.js",
+        "dist/game/turns.js",
+        "dist/game/validate-adventure.js",
+        "dist/game/validate-dao.js",
+        "dist/game/world.js",
+        "dist/index.html",
+        "dist/manifest.webmanifest",
+        "dist/optimization.css",
+        "dist/recovery.css",
+        "dist/recovery.html",
+        "dist/recovery.js",
+        "dist/scope.js",
+        "dist/session.js",
+        "dist/start.js",
+        "dist/style.css",
+        "dist/sw.js",
+        "dist/trades.css",
+        "dist/ui/adventure-actions.js",
+        "dist/ui/adventure-views.js",
+        "dist/ui/bag-view.js",
+        "dist/ui/character-view.js",
+        "dist/ui/collection-actions.js",
+        "dist/ui/collection-views.js",
+        "dist/ui/companion-actions.js",
+        "dist/ui/companion-views.js",
+        "dist/ui/cultivate-view.js",
+        "dist/ui/dao-actions.js",
+        "dist/ui/dao-labels.js",
+        "dist/ui/dao-views.js",
+        "dist/ui/expansion-actions.js",
+        "dist/ui/expansion-views.js",
+        "dist/ui/guide.js",
+        "dist/ui/helpers.js",
+        "dist/ui/icons.js",
+        "dist/ui/item-label.js",
+        "dist/ui/log-view.js",
+        "dist/ui/optimization-actions.js",
+        "dist/ui/optimization-views.js",
+        "dist/ui/overview-sections.js",
+        "dist/ui/overview-view.js",
+        "dist/ui/ownership-view.js",
+        "dist/ui/page-loader.js",
+        "dist/ui/realm-view.js",
+        "dist/ui/session-views.js",
+        "dist/ui/settings-view.js",
+        "dist/ui/shell.js",
+        "dist/ui/state.js",
+        "dist/ui/trade-actions.js",
+        "dist/ui/trade-views.js",
+        "dist/ui/views.js",
+        "package-lock.json",
+        "package.json",
+        "scripts/build.mjs"
+      ]
+    },
+    "legacy-economy": {
+      "configSha256": "23cabdc004221ff623d75ce231ebe681bc04ec24c7870e00944be80f6c84849a",
+      "command": "node qa/g8-natural-economy.mjs; node qa/g8-natural-long.mjs; node qa/exp002-natural-economy.mjs",
+      "parameters": {
+        "guided365": 20,
+        "guided1095": 2,
+        "expansion365": 6,
+        "injectedFixture": false
+      },
+      "files": [
+        ".github/workflows/player-beta-ci.yml",
+        "dist/access-check.json",
+        "dist/adventure.css",
+        "dist/app.js",
+        "dist/assets/crystal.webp",
+        "dist/assets/dao-library.webp",
+        "dist/assets/font-license.txt",
+        "dist/assets/icon-192.png",
+        "dist/assets/icon-512.png",
+        "dist/assets/pouch.webp",
+        "dist/assets/swords.webp",
+        "dist/assets/thanh-van-son.webp",
+        "dist/assets/thanh-van-thon.webp",
+        "dist/assets/ui-bold.woff",
+        "dist/assets/ui.woff",
+        "dist/dao.css",
+        "dist/expansion.css",
+        "dist/game/adventure.js",
+        "dist/game/arts.js",
+        "dist/game/ascension-trials.js",
+        "dist/game/bag.js",
+        "dist/game/breakthrough-rules.js",
+        "dist/game/combat.js",
+        "dist/game/dao-config.js",
+        "dist/game/dao-play.js",
+        "dist/game/dao-rules.js",
+        "dist/game/dao-state.js",
+        "dist/game/dao-time.js",
+        "dist/game/data.js",
+        "dist/game/encounters.js",
+        "dist/game/engine.js",
+        "dist/game/equipment.js",
+        "dist/game/expansion/artifacts.js",
+        "dist/game/expansion/catalog.js",
+        "dist/game/expansion/codex.js",
+        "dist/game/expansion/companion-catalog.js",
+        "dist/game/expansion/companions.js",
+        "dist/game/expansion/gear.js",
+        "dist/game/expansion/quests.js",
+        "dist/game/expansion/sources.js",
+        "dist/game/expansion/state.js",
+        "dist/game/expansion/synergy.js",
+        "dist/game/expansion/validate.js",
+        "dist/game/heart-trials.js",
+        "dist/game/hunt.js",
+        "dist/game/items.js",
+        "dist/game/novice-progression.js",
+        "dist/game/optimization/automation.js",
+        "dist/game/optimization/budget.js",
+        "dist/game/optimization/catalog.js",
+        "dist/game/optimization/deterministic.js",
+        "dist/game/optimization/domicile.js",
+        "dist/game/optimization/events.js",
+        "dist/game/optimization/index.js",
+        "dist/game/optimization/state.js",
+        "dist/game/optimization/tower.js",
+        "dist/game/qi-ledger.js",
+        "dist/game/realm-level.js",
+        "dist/game/rollback-storage.js",
+        "dist/game/save-session.js",
+        "dist/game/scrolls.js",
+        "dist/game/settle.js",
+        "dist/game/stats.js",
+        "dist/game/storage.js",
+        "dist/game/trades/artisan.js",
+        "dist/game/trades/catalog.js",
+        "dist/game/trades/commands.js",
+        "dist/game/trades/effects.js",
+        "dist/game/trades/land.js",
+        "dist/game/trades/market.js",
+        "dist/game/trades/materials.js",
+        "dist/game/trades/merchants.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/remedies.js",
+        "dist/game/trades/sigils.js",
+        "dist/game/trades/state.js",
+        "dist/game/trades/supplies.js",
+        "dist/game/trades/time.js",
+        "dist/game/trades/validate.js",
+        "dist/game/traits.js",
+        "dist/game/turns.js",
+        "dist/game/validate-adventure.js",
+        "dist/game/validate-dao.js",
+        "dist/game/world.js",
+        "dist/index.html",
+        "dist/manifest.webmanifest",
+        "dist/optimization.css",
+        "dist/recovery.css",
+        "dist/recovery.html",
+        "dist/recovery.js",
+        "dist/scope.js",
+        "dist/session.js",
+        "dist/start.js",
+        "dist/style.css",
+        "dist/sw.js",
+        "dist/trades.css",
+        "dist/ui/adventure-actions.js",
+        "dist/ui/adventure-views.js",
+        "dist/ui/bag-view.js",
+        "dist/ui/character-view.js",
+        "dist/ui/collection-actions.js",
+        "dist/ui/collection-views.js",
+        "dist/ui/companion-actions.js",
+        "dist/ui/companion-views.js",
+        "dist/ui/cultivate-view.js",
+        "dist/ui/dao-actions.js",
+        "dist/ui/dao-labels.js",
+        "dist/ui/dao-views.js",
+        "dist/ui/expansion-actions.js",
+        "dist/ui/expansion-views.js",
+        "dist/ui/guide.js",
+        "dist/ui/helpers.js",
+        "dist/ui/icons.js",
+        "dist/ui/item-label.js",
+        "dist/ui/log-view.js",
+        "dist/ui/optimization-actions.js",
+        "dist/ui/optimization-views.js",
+        "dist/ui/overview-sections.js",
+        "dist/ui/overview-view.js",
+        "dist/ui/ownership-view.js",
+        "dist/ui/page-loader.js",
+        "dist/ui/realm-view.js",
+        "dist/ui/session-views.js",
+        "dist/ui/settings-view.js",
+        "dist/ui/shell.js",
+        "dist/ui/state.js",
+        "dist/ui/trade-actions.js",
+        "dist/ui/trade-views.js",
+        "dist/ui/views.js",
+        "package-lock.json",
+        "package.json",
+        "qa/exp002-natural-economy.mjs",
+        "qa/g8-natural-economy.mjs",
+        "qa/g8-natural-long.mjs"
+      ]
+    },
+    "synthetic-power": {
+      "configSha256": "05a78be1f62a54e95eaa05f61c57e2e2905b84fb473229169c699ba25d23ba2a",
+      "command": "node qa/exp002-balance.mjs",
+      "parameters": {
+        "pairs": 2400,
+        "bossFights": 30,
+        "injectedFixtures": true
+      },
+      "files": [
+        ".github/workflows/player-beta-ci.yml",
+        "dist/access-check.json",
+        "dist/adventure.css",
+        "dist/app.js",
+        "dist/assets/crystal.webp",
+        "dist/assets/dao-library.webp",
+        "dist/assets/font-license.txt",
+        "dist/assets/icon-192.png",
+        "dist/assets/icon-512.png",
+        "dist/assets/pouch.webp",
+        "dist/assets/swords.webp",
+        "dist/assets/thanh-van-son.webp",
+        "dist/assets/thanh-van-thon.webp",
+        "dist/assets/ui-bold.woff",
+        "dist/assets/ui.woff",
+        "dist/dao.css",
+        "dist/expansion.css",
+        "dist/game/adventure.js",
+        "dist/game/arts.js",
+        "dist/game/ascension-trials.js",
+        "dist/game/bag.js",
+        "dist/game/breakthrough-rules.js",
+        "dist/game/combat.js",
+        "dist/game/dao-config.js",
+        "dist/game/dao-play.js",
+        "dist/game/dao-rules.js",
+        "dist/game/dao-state.js",
+        "dist/game/dao-time.js",
+        "dist/game/data.js",
+        "dist/game/encounters.js",
+        "dist/game/engine.js",
+        "dist/game/equipment.js",
+        "dist/game/expansion/artifacts.js",
+        "dist/game/expansion/catalog.js",
+        "dist/game/expansion/codex.js",
+        "dist/game/expansion/companion-catalog.js",
+        "dist/game/expansion/companions.js",
+        "dist/game/expansion/gear.js",
+        "dist/game/expansion/quests.js",
+        "dist/game/expansion/sources.js",
+        "dist/game/expansion/state.js",
+        "dist/game/expansion/synergy.js",
+        "dist/game/expansion/validate.js",
+        "dist/game/heart-trials.js",
+        "dist/game/hunt.js",
+        "dist/game/items.js",
+        "dist/game/novice-progression.js",
+        "dist/game/optimization/automation.js",
+        "dist/game/optimization/budget.js",
+        "dist/game/optimization/catalog.js",
+        "dist/game/optimization/deterministic.js",
+        "dist/game/optimization/domicile.js",
+        "dist/game/optimization/events.js",
+        "dist/game/optimization/index.js",
+        "dist/game/optimization/state.js",
+        "dist/game/optimization/tower.js",
+        "dist/game/qi-ledger.js",
+        "dist/game/realm-level.js",
+        "dist/game/rollback-storage.js",
+        "dist/game/save-session.js",
+        "dist/game/scrolls.js",
+        "dist/game/settle.js",
+        "dist/game/stats.js",
+        "dist/game/storage.js",
+        "dist/game/trades/artisan.js",
+        "dist/game/trades/catalog.js",
+        "dist/game/trades/commands.js",
+        "dist/game/trades/effects.js",
+        "dist/game/trades/land.js",
+        "dist/game/trades/market.js",
+        "dist/game/trades/materials.js",
+        "dist/game/trades/merchants.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/remedies.js",
+        "dist/game/trades/sigils.js",
+        "dist/game/trades/state.js",
+        "dist/game/trades/supplies.js",
+        "dist/game/trades/time.js",
+        "dist/game/trades/validate.js",
+        "dist/game/traits.js",
+        "dist/game/turns.js",
+        "dist/game/validate-adventure.js",
+        "dist/game/validate-dao.js",
+        "dist/game/world.js",
+        "dist/index.html",
+        "dist/manifest.webmanifest",
+        "dist/optimization.css",
+        "dist/recovery.css",
+        "dist/recovery.html",
+        "dist/recovery.js",
+        "dist/scope.js",
+        "dist/session.js",
+        "dist/start.js",
+        "dist/style.css",
+        "dist/sw.js",
+        "dist/trades.css",
+        "dist/ui/adventure-actions.js",
+        "dist/ui/adventure-views.js",
+        "dist/ui/bag-view.js",
+        "dist/ui/character-view.js",
+        "dist/ui/collection-actions.js",
+        "dist/ui/collection-views.js",
+        "dist/ui/companion-actions.js",
+        "dist/ui/companion-views.js",
+        "dist/ui/cultivate-view.js",
+        "dist/ui/dao-actions.js",
+        "dist/ui/dao-labels.js",
+        "dist/ui/dao-views.js",
+        "dist/ui/expansion-actions.js",
+        "dist/ui/expansion-views.js",
+        "dist/ui/guide.js",
+        "dist/ui/helpers.js",
+        "dist/ui/icons.js",
+        "dist/ui/item-label.js",
+        "dist/ui/log-view.js",
+        "dist/ui/optimization-actions.js",
+        "dist/ui/optimization-views.js",
+        "dist/ui/overview-sections.js",
+        "dist/ui/overview-view.js",
+        "dist/ui/ownership-view.js",
+        "dist/ui/page-loader.js",
+        "dist/ui/realm-view.js",
+        "dist/ui/session-views.js",
+        "dist/ui/settings-view.js",
+        "dist/ui/shell.js",
+        "dist/ui/state.js",
+        "dist/ui/trade-actions.js",
+        "dist/ui/trade-views.js",
+        "dist/ui/views.js",
+        "package-lock.json",
+        "package.json",
+        "qa/exp002-balance.mjs"
+      ]
+    },
+    "natural-r2": {
+      "configSha256": "21f8aec2ad0fd44c88e009ba7eb64d3adde17509db507fe31bffb63c1a417f9f",
+      "command": "node qa/opt-natural-economy.mjs",
+      "parameters": {
+        "TTPT_OPT_NATURAL_START_INDEX": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "TTPT_OPT_NATURAL_STRIDE": "6",
+        "TTPT_OPT_NATURAL_WORKERS": "1",
+        "TTPT_OPT_NATURAL_DAYS": "1095",
+        "TTPT_OPT_NATURAL_CADENCE": "1",
+        "TTPT_OPT_NATURAL_LIMIT": "60",
+        "checkpoints": [
+          1,
+          7,
+          30,
+          90,
+          180,
+          365,
+          730,
+          1095
+        ],
+        "activeSessionMs": 60000,
+        "automationOffline": false
+      },
+      "files": [
+        ".github/workflows/player-beta-ci.yml",
+        "dist/access-check.json",
+        "dist/adventure.css",
+        "dist/app.js",
+        "dist/assets/crystal.webp",
+        "dist/assets/dao-library.webp",
+        "dist/assets/font-license.txt",
+        "dist/assets/icon-192.png",
+        "dist/assets/icon-512.png",
+        "dist/assets/pouch.webp",
+        "dist/assets/swords.webp",
+        "dist/assets/thanh-van-son.webp",
+        "dist/assets/thanh-van-thon.webp",
+        "dist/assets/ui-bold.woff",
+        "dist/assets/ui.woff",
+        "dist/dao.css",
+        "dist/expansion.css",
+        "dist/game/adventure.js",
+        "dist/game/arts.js",
+        "dist/game/ascension-trials.js",
+        "dist/game/bag.js",
+        "dist/game/breakthrough-rules.js",
+        "dist/game/combat.js",
+        "dist/game/dao-config.js",
+        "dist/game/dao-play.js",
+        "dist/game/dao-rules.js",
+        "dist/game/dao-state.js",
+        "dist/game/dao-time.js",
+        "dist/game/data.js",
+        "dist/game/encounters.js",
+        "dist/game/engine.js",
+        "dist/game/equipment.js",
+        "dist/game/expansion/artifacts.js",
+        "dist/game/expansion/catalog.js",
+        "dist/game/expansion/codex.js",
+        "dist/game/expansion/companion-catalog.js",
+        "dist/game/expansion/companions.js",
+        "dist/game/expansion/gear.js",
+        "dist/game/expansion/quests.js",
+        "dist/game/expansion/sources.js",
+        "dist/game/expansion/state.js",
+        "dist/game/expansion/synergy.js",
+        "dist/game/expansion/validate.js",
+        "dist/game/heart-trials.js",
+        "dist/game/hunt.js",
+        "dist/game/items.js",
+        "dist/game/novice-progression.js",
+        "dist/game/optimization/automation.js",
+        "dist/game/optimization/budget.js",
+        "dist/game/optimization/catalog.js",
+        "dist/game/optimization/deterministic.js",
+        "dist/game/optimization/domicile.js",
+        "dist/game/optimization/events.js",
+        "dist/game/optimization/index.js",
+        "dist/game/optimization/state.js",
+        "dist/game/optimization/tower.js",
+        "dist/game/qi-ledger.js",
+        "dist/game/realm-level.js",
+        "dist/game/rollback-storage.js",
+        "dist/game/save-session.js",
+        "dist/game/scrolls.js",
+        "dist/game/settle.js",
+        "dist/game/stats.js",
+        "dist/game/storage.js",
+        "dist/game/trades/artisan.js",
+        "dist/game/trades/catalog.js",
+        "dist/game/trades/commands.js",
+        "dist/game/trades/effects.js",
+        "dist/game/trades/land.js",
+        "dist/game/trades/market.js",
+        "dist/game/trades/materials.js",
+        "dist/game/trades/merchants.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/remedies.js",
+        "dist/game/trades/sigils.js",
+        "dist/game/trades/state.js",
+        "dist/game/trades/supplies.js",
+        "dist/game/trades/time.js",
+        "dist/game/trades/validate.js",
+        "dist/game/traits.js",
+        "dist/game/turns.js",
+        "dist/game/validate-adventure.js",
+        "dist/game/validate-dao.js",
+        "dist/game/world.js",
+        "dist/index.html",
+        "dist/manifest.webmanifest",
+        "dist/optimization.css",
+        "dist/recovery.css",
+        "dist/recovery.html",
+        "dist/recovery.js",
+        "dist/scope.js",
+        "dist/session.js",
+        "dist/start.js",
+        "dist/style.css",
+        "dist/sw.js",
+        "dist/trades.css",
+        "dist/ui/adventure-actions.js",
+        "dist/ui/adventure-views.js",
+        "dist/ui/bag-view.js",
+        "dist/ui/character-view.js",
+        "dist/ui/collection-actions.js",
+        "dist/ui/collection-views.js",
+        "dist/ui/companion-actions.js",
+        "dist/ui/companion-views.js",
+        "dist/ui/cultivate-view.js",
+        "dist/ui/dao-actions.js",
+        "dist/ui/dao-labels.js",
+        "dist/ui/dao-views.js",
+        "dist/ui/expansion-actions.js",
+        "dist/ui/expansion-views.js",
+        "dist/ui/guide.js",
+        "dist/ui/helpers.js",
+        "dist/ui/icons.js",
+        "dist/ui/item-label.js",
+        "dist/ui/log-view.js",
+        "dist/ui/optimization-actions.js",
+        "dist/ui/optimization-views.js",
+        "dist/ui/overview-sections.js",
+        "dist/ui/overview-view.js",
+        "dist/ui/ownership-view.js",
+        "dist/ui/page-loader.js",
+        "dist/ui/realm-view.js",
+        "dist/ui/session-views.js",
+        "dist/ui/settings-view.js",
+        "dist/ui/shell.js",
+        "dist/ui/state.js",
+        "dist/ui/trade-actions.js",
+        "dist/ui/trade-views.js",
+        "dist/ui/views.js",
+        "package-lock.json",
+        "package.json",
+        "qa/opt-natural-economy.mjs"
+      ]
+    },
+    "offline-r2": {
+      "configSha256": "6f367d71ad3fbe2c0f69c1e9c0da521bcef476789d9d67998322bcfae29475d1",
+      "command": "node qa/opt-offline-soak.mjs",
+      "parameters": {
+        "strategies": [
+          "cultivation",
+          "combat",
+          "hoard",
+          "companion",
+          "balanced",
+          "custom"
+        ],
+        "fixtures": [
+          "fresh",
+          "mid"
+        ],
+        "capHours": [
+          8,
+          12
+        ],
+        "absenceHours": 48,
+        "sliceMinutes": 5,
+        "enabledActions": 24,
+        "automationEnabled": true,
+        "automationOffline": true
+      },
+      "files": [
+        ".github/workflows/player-beta-ci.yml",
+        "dist/access-check.json",
+        "dist/adventure.css",
+        "dist/app.js",
+        "dist/assets/crystal.webp",
+        "dist/assets/dao-library.webp",
+        "dist/assets/font-license.txt",
+        "dist/assets/icon-192.png",
+        "dist/assets/icon-512.png",
+        "dist/assets/pouch.webp",
+        "dist/assets/swords.webp",
+        "dist/assets/thanh-van-son.webp",
+        "dist/assets/thanh-van-thon.webp",
+        "dist/assets/ui-bold.woff",
+        "dist/assets/ui.woff",
+        "dist/dao.css",
+        "dist/expansion.css",
+        "dist/game/adventure.js",
+        "dist/game/arts.js",
+        "dist/game/ascension-trials.js",
+        "dist/game/bag.js",
+        "dist/game/breakthrough-rules.js",
+        "dist/game/combat.js",
+        "dist/game/dao-config.js",
+        "dist/game/dao-play.js",
+        "dist/game/dao-rules.js",
+        "dist/game/dao-state.js",
+        "dist/game/dao-time.js",
+        "dist/game/data.js",
+        "dist/game/encounters.js",
+        "dist/game/engine.js",
+        "dist/game/equipment.js",
+        "dist/game/expansion/artifacts.js",
+        "dist/game/expansion/catalog.js",
+        "dist/game/expansion/codex.js",
+        "dist/game/expansion/companion-catalog.js",
+        "dist/game/expansion/companions.js",
+        "dist/game/expansion/gear.js",
+        "dist/game/expansion/quests.js",
+        "dist/game/expansion/sources.js",
+        "dist/game/expansion/state.js",
+        "dist/game/expansion/synergy.js",
+        "dist/game/expansion/validate.js",
+        "dist/game/heart-trials.js",
+        "dist/game/hunt.js",
+        "dist/game/items.js",
+        "dist/game/novice-progression.js",
+        "dist/game/optimization/automation.js",
+        "dist/game/optimization/budget.js",
+        "dist/game/optimization/catalog.js",
+        "dist/game/optimization/deterministic.js",
+        "dist/game/optimization/domicile.js",
+        "dist/game/optimization/events.js",
+        "dist/game/optimization/index.js",
+        "dist/game/optimization/state.js",
+        "dist/game/optimization/tower.js",
+        "dist/game/qi-ledger.js",
+        "dist/game/realm-level.js",
+        "dist/game/rollback-storage.js",
+        "dist/game/save-session.js",
+        "dist/game/scrolls.js",
+        "dist/game/settle.js",
+        "dist/game/stats.js",
+        "dist/game/storage.js",
+        "dist/game/trades/artisan.js",
+        "dist/game/trades/catalog.js",
+        "dist/game/trades/commands.js",
+        "dist/game/trades/effects.js",
+        "dist/game/trades/land.js",
+        "dist/game/trades/market.js",
+        "dist/game/trades/materials.js",
+        "dist/game/trades/merchants.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/remedies.js",
+        "dist/game/trades/sigils.js",
+        "dist/game/trades/state.js",
+        "dist/game/trades/supplies.js",
+        "dist/game/trades/time.js",
+        "dist/game/trades/validate.js",
+        "dist/game/traits.js",
+        "dist/game/turns.js",
+        "dist/game/validate-adventure.js",
+        "dist/game/validate-dao.js",
+        "dist/game/world.js",
+        "dist/index.html",
+        "dist/manifest.webmanifest",
+        "dist/optimization.css",
+        "dist/recovery.css",
+        "dist/recovery.html",
+        "dist/recovery.js",
+        "dist/scope.js",
+        "dist/session.js",
+        "dist/start.js",
+        "dist/style.css",
+        "dist/sw.js",
+        "dist/trades.css",
+        "dist/ui/adventure-actions.js",
+        "dist/ui/adventure-views.js",
+        "dist/ui/bag-view.js",
+        "dist/ui/character-view.js",
+        "dist/ui/collection-actions.js",
+        "dist/ui/collection-views.js",
+        "dist/ui/companion-actions.js",
+        "dist/ui/companion-views.js",
+        "dist/ui/cultivate-view.js",
+        "dist/ui/dao-actions.js",
+        "dist/ui/dao-labels.js",
+        "dist/ui/dao-views.js",
+        "dist/ui/expansion-actions.js",
+        "dist/ui/expansion-views.js",
+        "dist/ui/guide.js",
+        "dist/ui/helpers.js",
+        "dist/ui/icons.js",
+        "dist/ui/item-label.js",
+        "dist/ui/log-view.js",
+        "dist/ui/optimization-actions.js",
+        "dist/ui/optimization-views.js",
+        "dist/ui/overview-sections.js",
+        "dist/ui/overview-view.js",
+        "dist/ui/ownership-view.js",
+        "dist/ui/page-loader.js",
+        "dist/ui/realm-view.js",
+        "dist/ui/session-views.js",
+        "dist/ui/settings-view.js",
+        "dist/ui/shell.js",
+        "dist/ui/state.js",
+        "dist/ui/trade-actions.js",
+        "dist/ui/trade-views.js",
+        "dist/ui/views.js",
+        "package-lock.json",
+        "package.json",
+        "qa/opt-offline-soak.mjs"
+      ]
+    },
+    "artifact-consistency": {
+      "configSha256": "b9fdfc411a5f1bf373a595b1ce6fde7bfde882242ef34e5c10e9d2b7821d3b88",
+      "command": "node qa/verify-opt-ci.mjs qa-ci-input \"$GITHUB_SHA\"",
+      "parameters": {
+        "naturalCases": 60,
+        "offlineCases": 24,
+        "filesRead": 67,
+        "expectedSourceCommit": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+      },
+      "files": [
+        ".github/workflows/player-beta-ci.yml",
+        "package-lock.json",
+        "package.json",
+        "qa/verify-opt-ci.mjs"
+      ]
+    },
+    "browser-ci": {
+      "configSha256": "4b95365fd22ef77b7a02688d6ca1077c5e7772b219775d0bb6408b1358715f14",
+      "command": "node qa/g8-browser-runner.mjs",
+      "parameters": {
+        "browser": "Chromium158.0.8127.88",
+        "playwrightCore": "1.56.1",
+        "storageMatrix": 134,
+        "strictCommittedTransactions": 20000,
+        "syntheticOnly": true
+      },
+      "files": [
+        ".github/workflows/player-beta-ci.yml",
+        "dist/access-check.json",
+        "dist/adventure.css",
+        "dist/app.js",
+        "dist/assets/crystal.webp",
+        "dist/assets/dao-library.webp",
+        "dist/assets/font-license.txt",
+        "dist/assets/icon-192.png",
+        "dist/assets/icon-512.png",
+        "dist/assets/pouch.webp",
+        "dist/assets/swords.webp",
+        "dist/assets/thanh-van-son.webp",
+        "dist/assets/thanh-van-thon.webp",
+        "dist/assets/ui-bold.woff",
+        "dist/assets/ui.woff",
+        "dist/dao.css",
+        "dist/expansion.css",
+        "dist/game/adventure.js",
+        "dist/game/arts.js",
+        "dist/game/ascension-trials.js",
+        "dist/game/bag.js",
+        "dist/game/breakthrough-rules.js",
+        "dist/game/combat.js",
+        "dist/game/dao-config.js",
+        "dist/game/dao-play.js",
+        "dist/game/dao-rules.js",
+        "dist/game/dao-state.js",
+        "dist/game/dao-time.js",
+        "dist/game/data.js",
+        "dist/game/encounters.js",
+        "dist/game/engine.js",
+        "dist/game/equipment.js",
+        "dist/game/expansion/artifacts.js",
+        "dist/game/expansion/catalog.js",
+        "dist/game/expansion/codex.js",
+        "dist/game/expansion/companion-catalog.js",
+        "dist/game/expansion/companions.js",
+        "dist/game/expansion/gear.js",
+        "dist/game/expansion/quests.js",
+        "dist/game/expansion/sources.js",
+        "dist/game/expansion/state.js",
+        "dist/game/expansion/synergy.js",
+        "dist/game/expansion/validate.js",
+        "dist/game/heart-trials.js",
+        "dist/game/hunt.js",
+        "dist/game/items.js",
+        "dist/game/novice-progression.js",
+        "dist/game/optimization/automation.js",
+        "dist/game/optimization/budget.js",
+        "dist/game/optimization/catalog.js",
+        "dist/game/optimization/deterministic.js",
+        "dist/game/optimization/domicile.js",
+        "dist/game/optimization/events.js",
+        "dist/game/optimization/index.js",
+        "dist/game/optimization/state.js",
+        "dist/game/optimization/tower.js",
+        "dist/game/qi-ledger.js",
+        "dist/game/realm-level.js",
+        "dist/game/rollback-storage.js",
+        "dist/game/save-session.js",
+        "dist/game/scrolls.js",
+        "dist/game/settle.js",
+        "dist/game/stats.js",
+        "dist/game/storage.js",
+        "dist/game/trades/artisan.js",
+        "dist/game/trades/catalog.js",
+        "dist/game/trades/commands.js",
+        "dist/game/trades/effects.js",
+        "dist/game/trades/land.js",
+        "dist/game/trades/market.js",
+        "dist/game/trades/materials.js",
+        "dist/game/trades/merchants.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/remedies.js",
+        "dist/game/trades/sigils.js",
+        "dist/game/trades/state.js",
+        "dist/game/trades/supplies.js",
+        "dist/game/trades/time.js",
+        "dist/game/trades/validate.js",
+        "dist/game/traits.js",
+        "dist/game/turns.js",
+        "dist/game/validate-adventure.js",
+        "dist/game/validate-dao.js",
+        "dist/game/world.js",
+        "dist/index.html",
+        "dist/manifest.webmanifest",
+        "dist/optimization.css",
+        "dist/recovery.css",
+        "dist/recovery.html",
+        "dist/recovery.js",
+        "dist/scope.js",
+        "dist/session.js",
+        "dist/start.js",
+        "dist/style.css",
+        "dist/sw.js",
+        "dist/trades.css",
+        "dist/ui/adventure-actions.js",
+        "dist/ui/adventure-views.js",
+        "dist/ui/bag-view.js",
+        "dist/ui/character-view.js",
+        "dist/ui/collection-actions.js",
+        "dist/ui/collection-views.js",
+        "dist/ui/companion-actions.js",
+        "dist/ui/companion-views.js",
+        "dist/ui/cultivate-view.js",
+        "dist/ui/dao-actions.js",
+        "dist/ui/dao-labels.js",
+        "dist/ui/dao-views.js",
+        "dist/ui/expansion-actions.js",
+        "dist/ui/expansion-views.js",
+        "dist/ui/guide.js",
+        "dist/ui/helpers.js",
+        "dist/ui/icons.js",
+        "dist/ui/item-label.js",
+        "dist/ui/log-view.js",
+        "dist/ui/optimization-actions.js",
+        "dist/ui/optimization-views.js",
+        "dist/ui/overview-sections.js",
+        "dist/ui/overview-view.js",
+        "dist/ui/ownership-view.js",
+        "dist/ui/page-loader.js",
+        "dist/ui/realm-view.js",
+        "dist/ui/session-views.js",
+        "dist/ui/settings-view.js",
+        "dist/ui/shell.js",
+        "dist/ui/state.js",
+        "dist/ui/trade-actions.js",
+        "dist/ui/trade-views.js",
+        "dist/ui/views.js",
+        "package-lock.json",
+        "package.json",
+        "qa/exp002-balance.mjs",
+        "qa/exp002-browser-checks.mjs",
+        "qa/exp002-natural-economy.mjs",
+        "qa/g8-browser-runner.mjs",
+        "qa/g8-natural-economy.mjs",
+        "qa/g8-natural-long.mjs",
+        "qa/gateh-browser.mjs",
+        "qa/opt-browser-performance.mjs",
+        "qa/opt-core-performance.mjs",
+        "qa/opt-interaction-browser.mjs",
+        "qa/opt-natural-economy.mjs",
+        "qa/opt-offline-soak.mjs",
+        "qa/opt-performance-gate.mjs",
+        "qa/opt-pwa-update.mjs",
+        "qa/opt-storage-browser.mjs",
+        "qa/opt-ui-browser.mjs",
+        "qa/qi-browser-checks.mjs",
+        "qa/ux002-browser-checks.mjs",
+        "qa/v3-browser-checks.mjs",
+        "qa/verify-opt-ci.mjs",
+        "qa/wait-for-page-state.mjs",
+        "scripts/preview.mjs",
+        "tests/adventure.test.js",
+        "tests/ascension-v3.test.js",
+        "tests/bag.test.js",
+        "tests/breakthrough-rules.test.js",
+        "tests/browser.html",
+        "tests/compatibility.test.js",
+        "tests/core-breakthrough-v3.test.js",
+        "tests/dao-integration.test.js",
+        "tests/dao-migration.test.js",
+        "tests/dao.test.js",
+        "tests/economy-failures.test.js",
+        "tests/economy.test.js",
+        "tests/engine.test.js",
+        "tests/exp002-adversarial.test.js",
+        "tests/exp002-collection.test.js",
+        "tests/exp002-combat.test.js",
+        "tests/exp002-companions.test.js",
+        "tests/exp002-cultivation.test.js",
+        "tests/exp002-gear.test.js",
+        "tests/fixtures/opt-cultivation-baseline.json",
+        "tests/fixtures/v0.1.0.json",
+        "tests/fixtures/v0.2.0-settled.json",
+        "tests/fixtures/v0.2.0.json",
+        "tests/fixtures/v0.3.0.json",
+        "tests/fixtures/v0.4.0-from-stable-build.json",
+        "tests/fixtures/v0.4.0.json",
+        "tests/g4-crafting.test.js",
+        "tests/g4-gates.test.js",
+        "tests/g5-settlement.test.js",
+        "tests/g6-combat.test.js",
+        "tests/g7-ui.test.js",
+        "tests/g8-offline-validation.test.js",
+        "tests/gateh-real-stable040.test.js",
+        "tests/heart-trials-v3.test.js",
+        "tests/hunt.test.js",
+        "tests/identity.test.js",
+        "tests/opt-automation.test.js",
+        "tests/opt-catalog-count.test.js",
+        "tests/opt-ci-verifier.test.js",
+        "tests/opt-engine.test.js",
+        "tests/opt-gameplay.test.js",
+        "tests/opt-performance-parity.test.js",
+        "tests/opt-storage.test.js",
+        "tests/opt-ui.test.js",
+        "tests/production.test.js",
+        "tests/profession-migration.test.js",
+        "tests/qa-page-state-wait.test.js",
+        "tests/qi-accumulation-v2.test.js",
+        "tests/rc041.test.js",
+        "tests/realm-level.test.js",
+        "tests/release-balance.test.js",
+        "tests/remediation.test.js",
+        "tests/session.test.js",
+        "tests/squad.test.js",
+        "tests/turns.test.js",
+        "tests/ux002-farm-metrics.test.js",
+        "tests/ux002-xianlu.test.js",
+        "tests/v3-ui-migration.test.js"
+      ]
+    },
+    "performance-ci": {
+      "configSha256": "3e4e17a923447cfdf74e43b33c6b8e9276c1580c777a5eb925d061a3dc559289",
+      "command": "node qa/opt-core-performance.mjs .qa-baseline-v044 qa/results/opt-core-baseline.json; node qa/opt-core-performance.mjs . qa/results/opt-core-candidate.json; node qa/opt-browser-performance.mjs .qa-baseline-v044; node qa/opt-performance-gate.mjs",
+      "parameters": {
+        "baselineCommit": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+        "protocol": {
+          "latencyMs": 40,
+          "downloadMbps": 10,
+          "cpuSlowdown": 4,
+          "viewport": "390x844",
+          "samples": 7,
+          "coldHttpCache": true,
+          "serviceWorkers": "blocked",
+          "heap": "CDP after explicit GC, log page 180 stored entries"
+        },
+        "targets": {
+          "coldBoot": 0.3,
+          "offline": 0.4,
+          "heavyScreen": 0.4,
+          "memory": 0.2,
+          "redundantWrites": 0.5,
+          "clicks": 0.6
+        },
+        "coreSamplesPerMetric": 10,
+        "interactionIncludesFirstSetup": true
+      },
+      "files": [
+        ".github/workflows/player-beta-ci.yml",
+        "dist/access-check.json",
+        "dist/adventure.css",
+        "dist/app.js",
+        "dist/assets/crystal.webp",
+        "dist/assets/dao-library.webp",
+        "dist/assets/font-license.txt",
+        "dist/assets/icon-192.png",
+        "dist/assets/icon-512.png",
+        "dist/assets/pouch.webp",
+        "dist/assets/swords.webp",
+        "dist/assets/thanh-van-son.webp",
+        "dist/assets/thanh-van-thon.webp",
+        "dist/assets/ui-bold.woff",
+        "dist/assets/ui.woff",
+        "dist/dao.css",
+        "dist/expansion.css",
+        "dist/game/adventure.js",
+        "dist/game/arts.js",
+        "dist/game/ascension-trials.js",
+        "dist/game/bag.js",
+        "dist/game/breakthrough-rules.js",
+        "dist/game/combat.js",
+        "dist/game/dao-config.js",
+        "dist/game/dao-play.js",
+        "dist/game/dao-rules.js",
+        "dist/game/dao-state.js",
+        "dist/game/dao-time.js",
+        "dist/game/data.js",
+        "dist/game/encounters.js",
+        "dist/game/engine.js",
+        "dist/game/equipment.js",
+        "dist/game/expansion/artifacts.js",
+        "dist/game/expansion/catalog.js",
+        "dist/game/expansion/codex.js",
+        "dist/game/expansion/companion-catalog.js",
+        "dist/game/expansion/companions.js",
+        "dist/game/expansion/gear.js",
+        "dist/game/expansion/quests.js",
+        "dist/game/expansion/sources.js",
+        "dist/game/expansion/state.js",
+        "dist/game/expansion/synergy.js",
+        "dist/game/expansion/validate.js",
+        "dist/game/heart-trials.js",
+        "dist/game/hunt.js",
+        "dist/game/items.js",
+        "dist/game/novice-progression.js",
+        "dist/game/optimization/automation.js",
+        "dist/game/optimization/budget.js",
+        "dist/game/optimization/catalog.js",
+        "dist/game/optimization/deterministic.js",
+        "dist/game/optimization/domicile.js",
+        "dist/game/optimization/events.js",
+        "dist/game/optimization/index.js",
+        "dist/game/optimization/state.js",
+        "dist/game/optimization/tower.js",
+        "dist/game/qi-ledger.js",
+        "dist/game/realm-level.js",
+        "dist/game/rollback-storage.js",
+        "dist/game/save-session.js",
+        "dist/game/scrolls.js",
+        "dist/game/settle.js",
+        "dist/game/stats.js",
+        "dist/game/storage.js",
+        "dist/game/trades/artisan.js",
+        "dist/game/trades/catalog.js",
+        "dist/game/trades/commands.js",
+        "dist/game/trades/effects.js",
+        "dist/game/trades/land.js",
+        "dist/game/trades/market.js",
+        "dist/game/trades/materials.js",
+        "dist/game/trades/merchants.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/remedies.js",
+        "dist/game/trades/sigils.js",
+        "dist/game/trades/state.js",
+        "dist/game/trades/supplies.js",
+        "dist/game/trades/time.js",
+        "dist/game/trades/validate.js",
+        "dist/game/traits.js",
+        "dist/game/turns.js",
+        "dist/game/validate-adventure.js",
+        "dist/game/validate-dao.js",
+        "dist/game/world.js",
+        "dist/index.html",
+        "dist/manifest.webmanifest",
+        "dist/optimization.css",
+        "dist/recovery.css",
+        "dist/recovery.html",
+        "dist/recovery.js",
+        "dist/scope.js",
+        "dist/session.js",
+        "dist/start.js",
+        "dist/style.css",
+        "dist/sw.js",
+        "dist/trades.css",
+        "dist/ui/adventure-actions.js",
+        "dist/ui/adventure-views.js",
+        "dist/ui/bag-view.js",
+        "dist/ui/character-view.js",
+        "dist/ui/collection-actions.js",
+        "dist/ui/collection-views.js",
+        "dist/ui/companion-actions.js",
+        "dist/ui/companion-views.js",
+        "dist/ui/cultivate-view.js",
+        "dist/ui/dao-actions.js",
+        "dist/ui/dao-labels.js",
+        "dist/ui/dao-views.js",
+        "dist/ui/expansion-actions.js",
+        "dist/ui/expansion-views.js",
+        "dist/ui/guide.js",
+        "dist/ui/helpers.js",
+        "dist/ui/icons.js",
+        "dist/ui/item-label.js",
+        "dist/ui/log-view.js",
+        "dist/ui/optimization-actions.js",
+        "dist/ui/optimization-views.js",
+        "dist/ui/overview-sections.js",
+        "dist/ui/overview-view.js",
+        "dist/ui/ownership-view.js",
+        "dist/ui/page-loader.js",
+        "dist/ui/realm-view.js",
+        "dist/ui/session-views.js",
+        "dist/ui/settings-view.js",
+        "dist/ui/shell.js",
+        "dist/ui/state.js",
+        "dist/ui/trade-actions.js",
+        "dist/ui/trade-views.js",
+        "dist/ui/views.js",
+        "package-lock.json",
+        "package.json",
+        "qa/exp002-balance.mjs",
+        "qa/exp002-browser-checks.mjs",
+        "qa/exp002-natural-economy.mjs",
+        "qa/g8-browser-runner.mjs",
+        "qa/g8-natural-economy.mjs",
+        "qa/g8-natural-long.mjs",
+        "qa/gateh-browser.mjs",
+        "qa/opt-browser-performance.mjs",
+        "qa/opt-core-performance.mjs",
+        "qa/opt-interaction-browser.mjs",
+        "qa/opt-natural-economy.mjs",
+        "qa/opt-offline-soak.mjs",
+        "qa/opt-performance-gate.mjs",
+        "qa/opt-pwa-update.mjs",
+        "qa/opt-storage-browser.mjs",
+        "qa/opt-ui-browser.mjs",
+        "qa/qi-browser-checks.mjs",
+        "qa/ux002-browser-checks.mjs",
+        "qa/v3-browser-checks.mjs",
+        "qa/verify-opt-ci.mjs",
+        "qa/wait-for-page-state.mjs",
+        "scripts/preview.mjs"
+      ]
+    },
+    "ci-workflow": {
+      "configSha256": "5a2608465805d0b7df1ce37d5111f7213387ce1ba3036c7bc783a0da0deb3fe1",
+      "command": "GitHub Actions player-beta-ci.yml push workflow",
+      "parameters": {
+        "expectedJobs": 10,
+        "deploymentSteps": 0
+      },
+      "files": [
+        ".github/workflows/player-beta-ci.yml",
+        "package-lock.json",
+        "package.json"
+      ]
+    }
+  },
+  "fileCatalog": {
+    ".github/workflows/player-beta-ci.yml": {
+      "bytes": 7271,
+      "sha256": "f5fb9ec2bac9991c2029e0c1a63a5d3712e1aa0ccfb9261ab3c6e571dbd3901b"
+    },
+    "dist/access-check.json": {
+      "bytes": 118,
+      "sha256": "165a0e0a9e3dd400f86bbe16d6d6059b6e9ae9b3bfaf73c00647a5872c1c40f7"
+    },
+    "dist/adventure.css": {
+      "bytes": 11406,
+      "sha256": "336401c2aeb0031cbdb21519685552741c99f2a9499b01aa01046d1841e87052"
+    },
+    "dist/app.js": {
+      "bytes": 37110,
+      "sha256": "f03e3e950ff71aad64c3ae0a88b9bb52db560ef28fd80a7f0d07a4ed55be6e99"
+    },
+    "dist/assets/crystal.webp": {
+      "bytes": 43800,
+      "sha256": "45bf0d3298863927d6ee1ab2b19c876e3b390305cf8121b98ceeb3e49ffa4d4f"
+    },
+    "dist/assets/dao-library.webp": {
+      "bytes": 75658,
+      "sha256": "49dc801c37886b290078425d586400862d63f4aff7e256521b26a134d5e9779d"
+    },
+    "dist/assets/font-license.txt": {
+      "bytes": 5208,
+      "sha256": "075f91382875da1c4b491f1facf2586f55448705133264d98ce15cab6211b125"
+    },
+    "dist/assets/icon-192.png": {
+      "bytes": 12747,
+      "sha256": "8d6dff3779347886ce4c821f6dd0179ed41298bb0c335f7ea563a8a3c6f1748b"
+    },
+    "dist/assets/icon-512.png": {
+      "bytes": 16720,
+      "sha256": "9b55a16eb5c48ea0f4cd0bfd5fd0843d3db6344b9d534a14a43d65aa9efa2c6a"
+    },
+    "dist/assets/pouch.webp": {
+      "bytes": 46076,
+      "sha256": "c42a6dcbae3ac654b7334f86a85b08e1cd2329c87b97bf157e5947697cca146f"
+    },
+    "dist/assets/swords.webp": {
+      "bytes": 35560,
+      "sha256": "4d246a39eb0907b0f76e6fe861752a28f5bad15275c70e0556e700184a6efdb6"
+    },
+    "dist/assets/thanh-van-son.webp": {
+      "bytes": 300688,
+      "sha256": "59c1fdf4a9760d258db8315b9cda0b770093d12b0fff826065c1764a3822e01b"
+    },
+    "dist/assets/thanh-van-thon.webp": {
+      "bytes": 275624,
+      "sha256": "7a6a98cdd1ed8843eef3bcf3ea124f514a05f35d79c8a10c8946495d010ee50c"
+    },
+    "dist/assets/ui-bold.woff": {
+      "bytes": 75748,
+      "sha256": "5723ed6dea66b5c5a88ebcf2ecf8f5c2cc6676cd1d819d389560ba12cdbee089"
+    },
+    "dist/assets/ui.woff": {
+      "bytes": 75764,
+      "sha256": "e2ec05e5cab95e3197b560ff0e50207419e14cefa1852c90f4d34030f9a45b8d"
+    },
+    "dist/dao.css": {
+      "bytes": 4764,
+      "sha256": "f491e9798cc3725022b11bfedaff13705acab93538b8c7d24a19205ae920e9f3"
+    },
+    "dist/expansion.css": {
+      "bytes": 3586,
+      "sha256": "9f5ffcd2ffaa174f9767b8068ce8b20b6ca3b87779901b18198016c00535b5b6"
+    },
+    "dist/game/adventure.js": {
+      "bytes": 4666,
+      "sha256": "2183f30c434619e3f4861edb61fe58231104fb8feaa698b4c94a6127017a3ca3"
+    },
+    "dist/game/arts.js": {
+      "bytes": 11345,
+      "sha256": "b64258fce1ae95d4f65dc038d3443b7105df49b894846d0eb3934ea9493b5df2"
+    },
+    "dist/game/ascension-trials.js": {
+      "bytes": 5511,
+      "sha256": "3f5039c90b72e3e59ec71588bf7216025866d2142e7b4296da3fc74b586fc24a"
+    },
+    "dist/game/bag.js": {
+      "bytes": 6291,
+      "sha256": "5edac9660eaf7c5b0bd0d596a7ceae025dec0b4975cb7eb07b269ccf644b0409"
+    },
+    "dist/game/breakthrough-rules.js": {
+      "bytes": 3840,
+      "sha256": "22da3bf0fee4d7c9bfd191057b481cbf473dc67b4eaed32c960d10073a17f4f7"
+    },
+    "dist/game/combat.js": {
+      "bytes": 31366,
+      "sha256": "20d65ed2b1dd4d964afbe2bffe4953bd3f3228788e1ea01b23b22aa4a2bd659d"
+    },
+    "dist/game/dao-config.js": {
+      "bytes": 8485,
+      "sha256": "45ec60a664904356b2e951702531f6c63e603d39118be04e0bed43c2cf2afae6"
+    },
+    "dist/game/dao-play.js": {
+      "bytes": 15899,
+      "sha256": "93a886ef7c9874de754d0fb557d31bed4b543f76e0894cf0970bc2f560fe4c84"
+    },
+    "dist/game/dao-rules.js": {
+      "bytes": 5267,
+      "sha256": "0f2fe95310c5cd885293c33f6f05489592d1d0ec5ffce521373d4a457f2e911b"
+    },
+    "dist/game/dao-state.js": {
+      "bytes": 1594,
+      "sha256": "3ede7a09f51223e0ba176d812cc69ddb5c8e7b579f632fd3a7a2f2a5ae1e8df0"
+    },
+    "dist/game/dao-time.js": {
+      "bytes": 5849,
+      "sha256": "85929ad009e87dca63c26093926f0fd435ce7a3822487e5ce820e9e63a02192a"
+    },
+    "dist/game/data.js": {
+      "bytes": 6296,
+      "sha256": "31d80910fe5343f2b75b087879a3745f071245c64e0f470090e4cc5565952690"
+    },
+    "dist/game/encounters.js": {
+      "bytes": 4668,
+      "sha256": "454e695c200cd75b19cb26b7bd6b7c91f52535d20bc1ffb2c7da060fee191e5c"
+    },
+    "dist/game/engine.js": {
+      "bytes": 24585,
+      "sha256": "63228b676dfbb76e5024d497fe35ba9f569aceef5695c3f4ae6bc0997da884cc"
+    },
+    "dist/game/equipment.js": {
+      "bytes": 8843,
+      "sha256": "556724d3704e608c6021156dd522c3fb1a117a5a97edac4ccf4aa07c6e5a176a"
+    },
+    "dist/game/expansion/artifacts.js": {
+      "bytes": 4893,
+      "sha256": "01a104d78bcc03b4712ce6f699cd4a77108e8e26d376ab306929b0a8df12d5a8"
+    },
+    "dist/game/expansion/catalog.js": {
+      "bytes": 5199,
+      "sha256": "95f6e7daf0fbba15fb1ad25ed0bef3f5afbbe4609bc2a7c096ecc677a820bf60"
+    },
+    "dist/game/expansion/codex.js": {
+      "bytes": 5771,
+      "sha256": "44576c54bb6831c5645415c5039360249edd4e101dcf0e2f237c9d959b305e6a"
+    },
+    "dist/game/expansion/companion-catalog.js": {
+      "bytes": 3778,
+      "sha256": "4759ac2d96a35886de5f54ce0f077c18725510a404a9a27628bc58eaf6b6f359"
+    },
+    "dist/game/expansion/companions.js": {
+      "bytes": 20778,
+      "sha256": "c92b7627564cf124eddd18e306aba462bd0cfc9f9cdd0e776763d2568c9291ee"
+    },
+    "dist/game/expansion/gear.js": {
+      "bytes": 8404,
+      "sha256": "97dcd0584373fa0c9292d55bfbd4330238183d070159795e959738f1c3385204"
+    },
+    "dist/game/expansion/quests.js": {
+      "bytes": 8129,
+      "sha256": "9c69af66466b21e388f1349dd0501fb5666d605cc3f6eccdc92ae768f6d11277"
+    },
+    "dist/game/expansion/sources.js": {
+      "bytes": 15581,
+      "sha256": "fcc3bb082164190810a3e005f9a6728527c0814c20c464080832c45755ed1a21"
+    },
+    "dist/game/expansion/state.js": {
+      "bytes": 2295,
+      "sha256": "778b38d782dabee80359cc7f1cd9f5b9f3827efa3c1326c4fd970520856346d9"
+    },
+    "dist/game/expansion/synergy.js": {
+      "bytes": 12049,
+      "sha256": "199bd94c4e616178cc7e6fe51a1d7cd26a6f78049d20dd932b08ed42bc69d74d"
+    },
+    "dist/game/expansion/validate.js": {
+      "bytes": 1337,
+      "sha256": "8752b1c9a7f489d03d2563e9ec45b1b2bb39344e39389d84fc5f84baa2389ae4"
+    },
+    "dist/game/heart-trials.js": {
+      "bytes": 6858,
+      "sha256": "a91ddf279814693f9309101354bf6893a1eeb8922abe47d82d9d5e59d2448aba"
+    },
+    "dist/game/hunt.js": {
+      "bytes": 2282,
+      "sha256": "08760ab743270a839a7e6fcce158222c78fab0bdacf9ba2d6710e9922c097006"
+    },
+    "dist/game/items.js": {
+      "bytes": 17416,
+      "sha256": "44de0aac0d559e0371605c80c08ab6429181c1fd2d2b733cfdc87ff623721b6b"
+    },
+    "dist/game/novice-progression.js": {
+      "bytes": 1541,
+      "sha256": "9629f9e6c90b1e440d79b540ae610bc2ac8794776e0d99536a1153d3a814397f"
+    },
+    "dist/game/optimization/automation.js": {
+      "bytes": 13650,
+      "sha256": "882e08013404e8a16c96293e39fe0424101d9ad609400eabd0e64730f15484e5"
+    },
+    "dist/game/optimization/budget.js": {
+      "bytes": 5255,
+      "sha256": "6082aff88435c730b65989a7cdc5da71e51ceda3e43712219f1896680141eae1"
+    },
+    "dist/game/optimization/catalog.js": {
+      "bytes": 6906,
+      "sha256": "3c0bef7f989bac528b5caa0f9bc66a444df6d5b192c6ec3e6b06def0b570108c"
+    },
+    "dist/game/optimization/deterministic.js": {
+      "bytes": 1229,
+      "sha256": "b6cef65aa72ba8f168f5601c793e1f669347845f620ff34f97fff71ca8c4f509"
+    },
+    "dist/game/optimization/domicile.js": {
+      "bytes": 2812,
+      "sha256": "41e0ac302b7f8e2c6185d53085bc86a04b7b21bf5bbd19a632e7ef8993bbda40"
+    },
+    "dist/game/optimization/events.js": {
+      "bytes": 3119,
+      "sha256": "3a9b31c2127efe194f951348cabba22074b7746bc3153ffb1ebb240348108451"
+    },
+    "dist/game/optimization/index.js": {
+      "bytes": 638,
+      "sha256": "21dd9558201a080ab65d1e8df988c24481b51137d8ea140f3cfccbeced40cd43"
+    },
+    "dist/game/optimization/state.js": {
+      "bytes": 12140,
+      "sha256": "c04fcff1f46804a1783eea62690d0b4edbd2795baf78156a9fd4d7718f7828ed"
+    },
+    "dist/game/optimization/tower.js": {
+      "bytes": 3744,
+      "sha256": "ca05e5e5eca9d1c808b0c6f9e3f1731ebf16ce247259bb0efb32576ff36c4c76"
+    },
+    "dist/game/qi-ledger.js": {
+      "bytes": 1335,
+      "sha256": "352e445ac7b7fc3a382f280257c58dd30b5c97b9c9893f519e449a7ef5dda1d7"
+    },
+    "dist/game/realm-level.js": {
+      "bytes": 3155,
+      "sha256": "3e9949b8226c520719b4ffaf221a0cfa9e86a363f476a6ace34187530e776d4d"
+    },
+    "dist/game/rollback-storage.js": {
+      "bytes": 4491,
+      "sha256": "6910c6c01449b572c09e544387c264c3575469d096d8dfc900780c5b2ef89bbf"
+    },
+    "dist/game/save-session.js": {
+      "bytes": 4878,
+      "sha256": "a50edd89d2883ce8ae9b331f97d3b45815db3ad9e315c4c0d935cc8c2e1577bb"
+    },
+    "dist/game/scrolls.js": {
+      "bytes": 27144,
+      "sha256": "51f780e148ed72949745b254eadda74aeca4d714091be557208615a416d720ec"
+    },
+    "dist/game/settle.js": {
+      "bytes": 2531,
+      "sha256": "900991243beb1517c737f386d16bbaacd1f0edd6b2fa51ee4c992cf8d18fa755"
+    },
+    "dist/game/stats.js": {
+      "bytes": 3652,
+      "sha256": "bc97ffc16b02dc9aa38e98fc1cfe4b7319b0686440374960563bc20ff3a2f078"
+    },
+    "dist/game/storage.js": {
+      "bytes": 32344,
+      "sha256": "9a7007d9933feed40a5eca926c54d949c061f8a528d91fdd6347b196b39d9cf0"
+    },
+    "dist/game/trades/artisan.js": {
+      "bytes": 4176,
+      "sha256": "3a1a313ed4f5b78330013f28e7045ed19af9b1f169ce2f01b663bc8cf4e7c3ce"
+    },
+    "dist/game/trades/catalog.js": {
+      "bytes": 1553,
+      "sha256": "c4a157061b049d9c75935e8ec511d42dd62243567d15cc16dba9d7fe915aba73"
+    },
+    "dist/game/trades/commands.js": {
+      "bytes": 3175,
+      "sha256": "6a01955d8df8130ee96f4aaef835f045a3b299727cb0b33c1ba404721abedc0e"
+    },
+    "dist/game/trades/effects.js": {
+      "bytes": 4626,
+      "sha256": "f3c5dc24ed7eaab4db081255c2042d7ec1e7f7ecead6dac0d3f3dbb2270928c5"
+    },
+    "dist/game/trades/land.js": {
+      "bytes": 9478,
+      "sha256": "7a97429e95f7950e8d5476b1a0e2292011bc893a170d4177c417554935f46419"
+    },
+    "dist/game/trades/market.js": {
+      "bytes": 7505,
+      "sha256": "00f1d335f6d8808ae3adf6696b7b482d590fde3ca7987e9a083fca0041ec9b5f"
+    },
+    "dist/game/trades/materials.js": {
+      "bytes": 14235,
+      "sha256": "66e0b0534babcaa088cfd82e00d40eda76a99a21177d226693f123ab68cf9589"
+    },
+    "dist/game/trades/merchants.js": {
+      "bytes": 8525,
+      "sha256": "4e5737cfed8c9f0c3e188885d371832736d53ab999bb8d569b156afab55fa9c4"
+    },
+    "dist/game/trades/production.js": {
+      "bytes": 10153,
+      "sha256": "2bd80d9c6b568a6a65b1bf3841e3664295ccdbf28a944d20570d114dcb80aca1"
+    },
+    "dist/game/trades/remedies.js": {
+      "bytes": 5013,
+      "sha256": "d9b881a947f06bf3c841738885fb80f47615ab83f81dd7472b6ca30d31a44d28"
+    },
+    "dist/game/trades/sigils.js": {
+      "bytes": 8001,
+      "sha256": "c9f775e72de96aa2e8b5ca4acc9f85718e933d8a95418acefe103aebb86cdc0b"
+    },
+    "dist/game/trades/state.js": {
+      "bytes": 5053,
+      "sha256": "f46d7965d422c5cc39816dd8d0b0fe9c8d4e060b479bf4a74826dbacf9b89da9"
+    },
+    "dist/game/trades/supplies.js": {
+      "bytes": 1784,
+      "sha256": "17ecd8f8663383db0e55000a11937b7485609626d496fe69cf3c53aacf2290b3"
+    },
+    "dist/game/trades/time.js": {
+      "bytes": 5256,
+      "sha256": "1c94b0649bcb41cb72da82a616da4d8fe67ad4d9ec670c6f06034b862bfa6da9"
+    },
+    "dist/game/trades/validate.js": {
+      "bytes": 7189,
+      "sha256": "ffd34751d04ab3ce6418bbf2373789fbb39ae59d7f5a42691bfa2a7286ba2d5b"
+    },
+    "dist/game/traits.js": {
+      "bytes": 20408,
+      "sha256": "0d73275a0c567747311b79e1a0e80ab3c21291cf141210ba5f293543e01979f6"
+    },
+    "dist/game/turns.js": {
+      "bytes": 857,
+      "sha256": "3d5a93beef5f2414334acb582c868eb53416c6bacc9382ca6a95ba852bb1d15b"
+    },
+    "dist/game/validate-adventure.js": {
+      "bytes": 6996,
+      "sha256": "c026d9749be585dd443d014a387a0abe40b6bd2b0e71fa8d4f986c4330ecf2c4"
+    },
+    "dist/game/validate-dao.js": {
+      "bytes": 5986,
+      "sha256": "8c26e6e9f134b34aba25372b5dda2c6367d7f2f35ae89f3221834d439487ff71"
+    },
+    "dist/game/world.js": {
+      "bytes": 22342,
+      "sha256": "e6d41652f37cdbc0865d040952efb9257efe270dda877ee007383e7397a607ea"
+    },
+    "dist/index.html": {
+      "bytes": 6171,
+      "sha256": "e0647dad36445b8dd8abea562d1c59d90fd783bd2f5d9f2dd9bb812bf5cc21e9"
+    },
+    "dist/manifest.webmanifest": {
+      "bytes": 600,
+      "sha256": "23c83606b2ad9324ef98593e7ebb867dfb806ed09128993e35b5ad65da9e0270"
+    },
+    "dist/optimization.css": {
+      "bytes": 30503,
+      "sha256": "b85cd694f0626911f8cf0a1dd868fad579e9a040316d14a15d14f600bb8081b9"
+    },
+    "dist/recovery.css": {
+      "bytes": 1991,
+      "sha256": "7bd965d77e0f484507acec418e32a41ccd14c4ecfdf40cc81dcefbf46f284946"
+    },
+    "dist/recovery.html": {
+      "bytes": 2003,
+      "sha256": "491aded3d08f944cdd9135d1018c2b2f685994402ad5c3003d5a8dbf307b38d7"
+    },
+    "dist/recovery.js": {
+      "bytes": 4140,
+      "sha256": "a42b0ab735d3efa9a53506cfe598d40e750145c688db8bd2d96f5159e38346b1"
+    },
+    "dist/scope.js": {
+      "bytes": 740,
+      "sha256": "928e0e1bdc677b33292f9e2e891157f345a62be015fd26301671b65f6053da86"
+    },
+    "dist/session.js": {
+      "bytes": 1004,
+      "sha256": "484688601d68383c44070b3ca783c6f6891d3bdc02bf50c32a1e923c66c2d145"
+    },
+    "dist/start.js": {
+      "bytes": 1370,
+      "sha256": "0e0f4fb73195899978cc09448441a7ae72529f675ed2ffc2f8821f5e49a570eb"
+    },
+    "dist/style.css": {
+      "bytes": 27156,
+      "sha256": "9325194b72a8fe1916671ffbb596900daf36433614b623450bf192728cbbeba1"
+    },
+    "dist/sw.js": {
+      "bytes": 5851,
+      "sha256": "60c61d155684d9155a0d6e2f8152f1edd70a30418f68f7e3ab7777a5355b3166"
+    },
+    "dist/trades.css": {
+      "bytes": 2327,
+      "sha256": "9dd0dd61ce316e049329fd93b152688f831131f2d3d9d34df012bbbfdc242137"
+    },
+    "dist/ui/adventure-actions.js": {
+      "bytes": 14518,
+      "sha256": "8d680288d1ab1f5040beaabf7d6a37c99323be65204ff038afc84406c6f02f84"
+    },
+    "dist/ui/adventure-views.js": {
+      "bytes": 27683,
+      "sha256": "f5a153916e4543b19419c6be473a4f9cdde7a07faceededc480ab0706f92f62a"
+    },
+    "dist/ui/bag-view.js": {
+      "bytes": 6202,
+      "sha256": "c540c8d9914c576552b1e417987cf88db3d530f9554d711c34e623b553309a39"
+    },
+    "dist/ui/character-view.js": {
+      "bytes": 2525,
+      "sha256": "a8c4bfe7236ee765556aeda0a9b5d0182228a6d93dd5d9d8479887aeb88fca21"
+    },
+    "dist/ui/collection-actions.js": {
+      "bytes": 4222,
+      "sha256": "5ece79bd295ec829f59f54836c57413cbd35c5876886d612d6e099ca4ba50220"
+    },
+    "dist/ui/collection-views.js": {
+      "bytes": 7730,
+      "sha256": "cd2e5c6d99a73ebeed4f3ee3df1a9f0c5c2f0e5700425201509fbe71906cd8f0"
+    },
+    "dist/ui/companion-actions.js": {
+      "bytes": 3633,
+      "sha256": "d9dfa174c2d10dc261699f53e366624e9fe7174d6d11eebc273d0e1acb152b4a"
+    },
+    "dist/ui/companion-views.js": {
+      "bytes": 8786,
+      "sha256": "5207ec9e6325256b213fdb4431bc67333abf65e29735ba37c1aa95c6540fe502"
+    },
+    "dist/ui/cultivate-view.js": {
+      "bytes": 7609,
+      "sha256": "cbd8d7253dbc52d28ea2bbeb1a9c01bf7ac3a8788fb3167d09065fc1af261a17"
+    },
+    "dist/ui/dao-actions.js": {
+      "bytes": 7244,
+      "sha256": "1b4df21aee47c48d6e62818eeaa86ac7c677de3742de7823a567a8f9650a7fb9"
+    },
+    "dist/ui/dao-labels.js": {
+      "bytes": 232,
+      "sha256": "5f656a0e15bcb8e4e041d246f4b93295be10a64fc4d709612655ca7a030a8638"
+    },
+    "dist/ui/dao-views.js": {
+      "bytes": 27188,
+      "sha256": "de7fc4be3dcb3d072fb2bd85eefc51a372506f892652ee7ed06e350d99a14b90"
+    },
+    "dist/ui/expansion-actions.js": {
+      "bytes": 8967,
+      "sha256": "2773f0bec1d125ef76c3ec7bf554fb7db54ddc5628da1e5ba8abb53b59f4296c"
+    },
+    "dist/ui/expansion-views.js": {
+      "bytes": 13877,
+      "sha256": "905833492049c332fcf50b3dac64da8f31be937289380c28f5a5e31e606a7d14"
+    },
+    "dist/ui/guide.js": {
+      "bytes": 2723,
+      "sha256": "2857b6d034a964c2329ba3e9e2805df35e9b353ece0cfdc795349dfbc9a5ad5e"
+    },
+    "dist/ui/helpers.js": {
+      "bytes": 3926,
+      "sha256": "fe76c614e1f1559118830419d6fcf4c6481d99ce5587cfc31412679df9990439"
+    },
+    "dist/ui/icons.js": {
+      "bytes": 4441,
+      "sha256": "e670267f8d827e1a70cf71c6e1d2dbba610deb07d0e3272e23f3693d5cb06412"
+    },
+    "dist/ui/item-label.js": {
+      "bytes": 1559,
+      "sha256": "cc83fcc900b47f9e1154ad5b4cceac851be20abeb8a00e6533b79094f33dcac9"
+    },
+    "dist/ui/log-view.js": {
+      "bytes": 1677,
+      "sha256": "fc0cee843c07ab937b41885bc50614525241974e5f73ec8fcf76cc7fafd8a01c"
+    },
+    "dist/ui/optimization-actions.js": {
+      "bytes": 8667,
+      "sha256": "317598471edd8bf2e8e8a08a1375dcf60cfdb03c5c9cd44f608dac51ed3e3394"
+    },
+    "dist/ui/optimization-views.js": {
+      "bytes": 34460,
+      "sha256": "819b47e2b9649a50d83a817407db9d306586ef69366681368e8fd84605e01a01"
+    },
+    "dist/ui/overview-sections.js": {
+      "bytes": 4833,
+      "sha256": "a8394a1e4880989781b9c8df08a68d24c05d237d627a5c7637d253ba7510ccd1"
+    },
+    "dist/ui/overview-view.js": {
+      "bytes": 3355,
+      "sha256": "731a1a37eef0e67cc96223aee12503f4d110b69d6051235e0a18f51d2705c18b"
+    },
+    "dist/ui/ownership-view.js": {
+      "bytes": 944,
+      "sha256": "22b17f65f9c69d3a118b30810b282976df2993cbfa7347ff2fb1aa542f1253af"
+    },
+    "dist/ui/page-loader.js": {
+      "bytes": 4482,
+      "sha256": "8a37cd0cfeb6c316297a6f7f45e49763c8e5baf69c83d1fd3748d38748e1b0dd"
+    },
+    "dist/ui/realm-view.js": {
+      "bytes": 930,
+      "sha256": "aa8f2b4049a6c9db8e63bcb92d616026493d12ce7b28edbd4eecc03fb95658fd"
+    },
+    "dist/ui/session-views.js": {
+      "bytes": 4617,
+      "sha256": "b769fd5293bd5d50ed3483b5d528a8cd93a6cb3441d75ac38fa9e8bbc7e4d860"
+    },
+    "dist/ui/settings-view.js": {
+      "bytes": 2202,
+      "sha256": "5dbf54fa8ceb78e91904f7f263dc5b424962e85e358dcabad01a7a7b26d8f51f"
+    },
+    "dist/ui/shell.js": {
+      "bytes": 6364,
+      "sha256": "f0dd96c6c124595f9133c5bb17061c2817b851eb59f3edf2863aff6e84ba0940"
+    },
+    "dist/ui/state.js": {
+      "bytes": 396,
+      "sha256": "cedf31d2f29eb968308477ddb265899d7325c5a7999373517f48c8f622a57233"
+    },
+    "dist/ui/trade-actions.js": {
+      "bytes": 2825,
+      "sha256": "17e5bfea3d4d927f79e8dc37be858a18232772b7302150341a9d525f8c28189c"
+    },
+    "dist/ui/trade-views.js": {
+      "bytes": 17190,
+      "sha256": "c49ff9e4e1b3cb0d03ccd3cd4e9eb443dba67346fe4650b910d816d43f2fb56f"
+    },
+    "dist/ui/views.js": {
+      "bytes": 2670,
+      "sha256": "b593046054b8921a800910eb67b5b07bd5cc288b5e8ff6f4a3d645ce6bd7d604"
+    },
+    "package-lock.json": {
+      "bytes": 211,
+      "sha256": "3f63f9df9e87c222a1daaba0749cc5becaed7e685ffba1284dedea499b81db7f"
+    },
+    "package.json": {
+      "bytes": 242,
+      "sha256": "b47ed84c6ed923a5ffac70682b5a7dade739db8a7710f0384f71f8a876e32b9d"
+    },
+    "qa/exp002-balance.mjs": {
+      "bytes": 11773,
+      "sha256": "0eab8c474c85bf2543eaee65ae7ccf85669f3b28bd6e19c6f055d0f645bfd1a3"
+    },
+    "qa/exp002-browser-checks.mjs": {
+      "bytes": 25032,
+      "sha256": "9e7d4eee4e4c4fa40afca3b7ce975cc0150905718de7f2f003cbaadf71e7faba"
+    },
+    "qa/exp002-natural-economy.mjs": {
+      "bytes": 18579,
+      "sha256": "a10290967cccfb01e54d7c30beaac712a096015e4d16943e321c1f3a7d3a2687"
+    },
+    "qa/g8-browser-runner.mjs": {
+      "bytes": 7889,
+      "sha256": "c4d5672ee47749a32e2988b59f1fc04c0baad7b21fe142227d5067e3209c373e"
+    },
+    "qa/g8-natural-economy.mjs": {
+      "bytes": 5045,
+      "sha256": "2afd7585f87a685ddcd5e4ef8a0d61b7140b1a4a2c4df73b4df9f0620243bc5c"
+    },
+    "qa/g8-natural-long.mjs": {
+      "bytes": 5235,
+      "sha256": "663cf6c63d9c66c99fd49edf3662daaf00ec59992303a8b835d89a2d2eaa28aa"
+    },
+    "qa/gateh-browser.mjs": {
+      "bytes": 11479,
+      "sha256": "17f1acaa7b0a817a25ba305dabb2f82bf8adb4c6b1ba2672444b45ade82ee871"
+    },
+    "qa/opt-browser-performance.mjs": {
+      "bytes": 5173,
+      "sha256": "1e8cdec9aaf77c45b9df58862198a176988d9e315768c8961bb87b4f869921f1"
+    },
+    "qa/opt-core-performance.mjs": {
+      "bytes": 2160,
+      "sha256": "aa2128a89850fabb83ebd720b1781434cc9191dc6b68cc05787dd0f793966368"
+    },
+    "qa/opt-interaction-browser.mjs": {
+      "bytes": 11515,
+      "sha256": "7b29caa8aee48f84e7574ab2739c4e3318b89962d0f3acf605fd0589720067b3"
+    },
+    "qa/opt-natural-economy.mjs": {
+      "bytes": 16073,
+      "sha256": "581b05fda8a1d878787544a2c5767204121630d6227a0239ed753088803a9a07"
+    },
+    "qa/opt-offline-soak.mjs": {
+      "bytes": 23603,
+      "sha256": "5ce4d933a2cfd5bfd419d9b4100e56aa394a55a2b70e6f05cbc6aa9ad8bd7d77"
+    },
+    "qa/opt-performance-gate.mjs": {
+      "bytes": 3515,
+      "sha256": "48158591152929a0537af1edb594e00222cfc1ac2d84d098e3647e965af90f93"
+    },
+    "qa/opt-pwa-update.mjs": {
+      "bytes": 7165,
+      "sha256": "987803099df99246805ef7c3fa5d8ee995ad997f131862d79616e0618861cd5d"
+    },
+    "qa/opt-storage-browser.mjs": {
+      "bytes": 37674,
+      "sha256": "b3b6393fd53c01e4d5b759c0e8052eb0a898a0dc325cfb79c5585392a618d1c6"
+    },
+    "qa/opt-ui-browser.mjs": {
+      "bytes": 16496,
+      "sha256": "2f9e99b3a6f8ad4fb2d4b52eac386b4de4c450e13fd7e9c34f88d7a86d8219d1"
+    },
+    "qa/qi-browser-checks.mjs": {
+      "bytes": 4139,
+      "sha256": "7660a14b55d1e4de9470411ef49b7e530b7050281763f14d4f688c7bdb198623"
+    },
+    "qa/ux002-browser-checks.mjs": {
+      "bytes": 10355,
+      "sha256": "3155061f742241b002fe02ad07f541478d6d554c113e246964edd7285680d2b2"
+    },
+    "qa/v3-browser-checks.mjs": {
+      "bytes": 9685,
+      "sha256": "225d22f24b881681483797de1a81e82634166dc44492816e7f46733f0e8e5adc"
+    },
+    "qa/verify-opt-ci.mjs": {
+      "bytes": 15563,
+      "sha256": "2be2a1b1a34606eed3023ed1bcf94626e03a5ad08e92e064b90c7d0b3bd2c0aa"
+    },
+    "qa/wait-for-page-state.mjs": {
+      "bytes": 1867,
+      "sha256": "159d4ea26c1e882c7cc5ce29f208b78206c1f6602b66c03c6b53d9817b847d6e"
+    },
+    "scripts/build.mjs": {
+      "bytes": 4215,
+      "sha256": "f649c7ac39c776084dd1d9eb75aeb55b119c8f5c2a88a0df32f4d7fce556043c"
+    },
+    "scripts/preview.mjs": {
+      "bytes": 1777,
+      "sha256": "8095c74cf55ef71a21091771824b862a391f8795b21b78b165fbdb2744d8a86f"
+    },
+    "tests/adventure.test.js": {
+      "bytes": 13161,
+      "sha256": "3c9fd0b312c612bd61ffdbf48bf0cf66c9b965c3bd530f7b936484190ddd3f61"
+    },
+    "tests/ascension-v3.test.js": {
+      "bytes": 2588,
+      "sha256": "4490cf159d30af43a317351453191f6310a96c23efcb61b161b0a5acb3d8aa0c"
+    },
+    "tests/bag.test.js": {
+      "bytes": 2033,
+      "sha256": "1a914d562f5b67d2fae6fb13249277ce0c117040de56d5d834521703bb6bebbe"
+    },
+    "tests/breakthrough-rules.test.js": {
+      "bytes": 2221,
+      "sha256": "0d1a5bfc745f3e5928bb21fbccf952a93ec9bd13bac0ecd904d60dff7667eb35"
+    },
+    "tests/browser.html": {
+      "bytes": 31644,
+      "sha256": "366e99f7256825b04da286e442335adfe44c16f596edadaba6750478a1d790a3"
+    },
+    "tests/compatibility.test.js": {
+      "bytes": 1586,
+      "sha256": "18ad3cb56c83542f61329bfd81533a19ba8cd5d6217799bc4058e71506dae482"
+    },
+    "tests/core-breakthrough-v3.test.js": {
+      "bytes": 2487,
+      "sha256": "9239a5841ea403b37770cb25771e3e35e85b50f4e1acece515c102ad3c103a17"
+    },
+    "tests/dao-integration.test.js": {
+      "bytes": 9318,
+      "sha256": "59659d8bb19259e7f394e6242ff6f6363d5c3c18ea4c8f385b1c001d80beb288"
+    },
+    "tests/dao-migration.test.js": {
+      "bytes": 1625,
+      "sha256": "a6986cd39c6072ec6455fd45d2b87abc96d0b7a3d633be09525d3e9f615bae07"
+    },
+    "tests/dao.test.js": {
+      "bytes": 8377,
+      "sha256": "3a5745bbe1fbbf997f9c00d205dc5099e61f18ead42223c3109e2ab329117da7"
+    },
+    "tests/economy-failures.test.js": {
+      "bytes": 5175,
+      "sha256": "0445609a95ed6f8cec304aece3ba63d8938343d145b8bbd429cdaf0e17c90d3f"
+    },
+    "tests/economy.test.js": {
+      "bytes": 5766,
+      "sha256": "243c4ec18effac6a87f028cf800f3c0e0371ae7329f3a9fa4e29062dffffe1b9"
+    },
+    "tests/engine.test.js": {
+      "bytes": 13276,
+      "sha256": "95d6c86d6945ad4edad79364fedb0bed891a473f026fe1d59c4ddeb32578da25"
+    },
+    "tests/exp002-adversarial.test.js": {
+      "bytes": 6168,
+      "sha256": "22b7997ac71889997acc29fc37b7125257f8600ebedeee23750412504b7ffd0b"
+    },
+    "tests/exp002-collection.test.js": {
+      "bytes": 9576,
+      "sha256": "d338e30381875c5a28e31bf84d2c4ced7c8adc4a36af2e274f958f469e66d3dd"
+    },
+    "tests/exp002-combat.test.js": {
+      "bytes": 10573,
+      "sha256": "37613729b3a7a670dd988d9b2d948a6d9bd9ab220f001adcc800ebbf0e685fc3"
+    },
+    "tests/exp002-companions.test.js": {
+      "bytes": 11683,
+      "sha256": "b0680fd327235c07e341a664e7d7eae1214dfd261068d0d79509c79f4fde16b1"
+    },
+    "tests/exp002-cultivation.test.js": {
+      "bytes": 7185,
+      "sha256": "23160c893556412517b0770654cbe1326e79e9e15c9ccb176adb6893dfed86e2"
+    },
+    "tests/exp002-gear.test.js": {
+      "bytes": 9276,
+      "sha256": "343bee430de50ba81b31c2fbeb7eec3b7c31d849612181a7c5bbc1e12f97ad8a"
+    },
+    "tests/fixtures/opt-cultivation-baseline.json": {
+      "bytes": 30905,
+      "sha256": "6adf7f894c0dc74a65440e6f2000b6e62d1e29f0c3d6838cc0b4470b908c524d"
+    },
+    "tests/fixtures/v0.1.0.json": {
+      "bytes": 1322,
+      "sha256": "6b5db03e25a090508faf3590c765f93b3afa9962b91cfdefdac4c2f7792d1625"
+    },
+    "tests/fixtures/v0.2.0-settled.json": {
+      "bytes": 2641,
+      "sha256": "2a642797be213e93cd78695da31f60a07bce05bfe8afbd91f6ed346aad7e1147"
+    },
+    "tests/fixtures/v0.2.0.json": {
+      "bytes": 4839,
+      "sha256": "c5404e4fcf75de828f500e02cc1ecb82d7b0bd24a4a77c4ef42ef95c77cc14c3"
+    },
+    "tests/fixtures/v0.3.0.json": {
+      "bytes": 5796,
+      "sha256": "7f3c5c86f34496dd44c89495f86f9a9349f92579f2fb0995133ab108810322e7"
+    },
+    "tests/fixtures/v0.4.0-from-stable-build.json": {
+      "bytes": 76215,
+      "sha256": "cfbecab8dffffe65bdb1d9d43c6d23fb297a7a5b690733d6ba435b7d2b7b5863"
+    },
+    "tests/fixtures/v0.4.0.json": {
+      "bytes": 10133,
+      "sha256": "9ba7d82eacabd19b1358f04b47e6a933d4270543335c92b41003ec066e705acf"
+    },
+    "tests/g4-crafting.test.js": {
+      "bytes": 2678,
+      "sha256": "71618c9d9d1ff97612640de7c8be295837d2085a7e34d45f745b1e96c837d200"
+    },
+    "tests/g4-gates.test.js": {
+      "bytes": 1411,
+      "sha256": "8c9a6cadeaedbd2d5a92428ae6b42bf287db5d15f55a446c957253d765119b5b"
+    },
+    "tests/g5-settlement.test.js": {
+      "bytes": 3409,
+      "sha256": "1c5ea4389467f62f1da866972a5b6f1541820c382e537bbfa62ac97fb62d161c"
+    },
+    "tests/g6-combat.test.js": {
+      "bytes": 2690,
+      "sha256": "074b114b9dc7da34b0eb5045157926d29e4eb939c1b48d01e82704b49d0dc667"
+    },
+    "tests/g7-ui.test.js": {
+      "bytes": 1489,
+      "sha256": "886d91363af69b5c71325e9a94c0f382980ce1ad60ce38e59f7db11b4721a7f5"
+    },
+    "tests/g8-offline-validation.test.js": {
+      "bytes": 1844,
+      "sha256": "c1a95db2b07a32e6c86c1d3a0b0409c45fc3bb58dc6e471617d546ba7bc7f4df"
+    },
+    "tests/gateh-real-stable040.test.js": {
+      "bytes": 5816,
+      "sha256": "aca818e139743723967df5d7a830b8ce0e9043e5fee44df44ce9a04e0da6c1fd"
+    },
+    "tests/heart-trials-v3.test.js": {
+      "bytes": 2736,
+      "sha256": "e82ec6239f355b8476a175ab927e5a6255412904e63bdc329e19d2e3576d14c7"
+    },
+    "tests/hunt.test.js": {
+      "bytes": 3013,
+      "sha256": "15b28591fef567b94fd0389fabc163f3f742d93b9be56df89eccb863bd0bb4fd"
+    },
+    "tests/identity.test.js": {
+      "bytes": 1193,
+      "sha256": "4bbd543ef5a8cb78001e7ee496e8b4e324c9554f24d21c8eaa6b189abfac998b"
+    },
+    "tests/opt-automation.test.js": {
+      "bytes": 27560,
+      "sha256": "71397095e62c8850d5f7d57d69285758d1362747a01a911595e9a13ee4fe606a"
+    },
+    "tests/opt-catalog-count.test.js": {
+      "bytes": 2140,
+      "sha256": "61ab2bbf6577105a06178409a75019b40fafabc4e9c3201eb20347c9807bc287"
+    },
+    "tests/opt-ci-verifier.test.js": {
+      "bytes": 10178,
+      "sha256": "5985431aa30ee118934b7323e2adfba79b8ea78af68616d6b57c54452dc00578"
+    },
+    "tests/opt-engine.test.js": {
+      "bytes": 2704,
+      "sha256": "c685d12e017e0ca8aa3a8c2fd50a17d63246956ba20c4f28a47ba58e1c3ef2fa"
+    },
+    "tests/opt-gameplay.test.js": {
+      "bytes": 21430,
+      "sha256": "df6eb483b39f6581fba39477d0912a5de55cdda47e54032049145f8fcba66066"
+    },
+    "tests/opt-performance-parity.test.js": {
+      "bytes": 8243,
+      "sha256": "f3c2540c0104fcf3608bad395d02bb3bde19d0f6bf3c6ccb43d60a7a0fe07fa5"
+    },
+    "tests/opt-storage.test.js": {
+      "bytes": 8020,
+      "sha256": "f5918759cb148325467f15641140bf41b3adcc2bedb5979ea908438cd01013dc"
+    },
+    "tests/opt-ui.test.js": {
+      "bytes": 16840,
+      "sha256": "c08dfcfec2350260501eb80cd517e60f4fb52e688d4ecacbd4f08df2b64c59c4"
+    },
+    "tests/production.test.js": {
+      "bytes": 2012,
+      "sha256": "6f209725821ad4d29a5867de7d121c4e96fe96e24eb14da0e25a989ed295ebde"
+    },
+    "tests/profession-migration.test.js": {
+      "bytes": 1291,
+      "sha256": "daef50bcabfa80d0ee5ed43379979717cf771d77daaf91773293be4abe2b2cfe"
+    },
+    "tests/qa-page-state-wait.test.js": {
+      "bytes": 2022,
+      "sha256": "1f83435d70879b6bd7f9c04d77677a9dd91d84827ab3d2a0739d8fd2263418a7"
+    },
+    "tests/qi-accumulation-v2.test.js": {
+      "bytes": 6376,
+      "sha256": "4ec67b84bf06e30fcc76f873dafbb39e73c4393b51f1d7269c21a3d040075616"
+    },
+    "tests/rc041.test.js": {
+      "bytes": 2905,
+      "sha256": "5b308002d17cc9daef3a937a857f1689ccb64e49a92943951bb0635eec5219fd"
+    },
+    "tests/realm-level.test.js": {
+      "bytes": 2148,
+      "sha256": "252314b6b1dc78bc2e6b095167981a92a57f9749abf4e2348cb01a7b9a2f242a"
+    },
+    "tests/release-balance.test.js": {
+      "bytes": 1094,
+      "sha256": "54c927dc914b91386c1baf695301eba8d988b2d091be4bd416240b915fc3aa4f"
+    },
+    "tests/remediation.test.js": {
+      "bytes": 3435,
+      "sha256": "4e76fbfbae146b84f938585b2dc7480babfdbd72cd9eb52ba99b78ea2d8438a9"
+    },
+    "tests/session.test.js": {
+      "bytes": 1379,
+      "sha256": "59b6d4b31c65016db049df60c71eae44763540dcaca29c00c9496703c2fb45c8"
+    },
+    "tests/squad.test.js": {
+      "bytes": 2206,
+      "sha256": "d7a2395d2fc7b07c6c6a99e57ad9211a105a0f4a599db64d58341331a0125b74"
+    },
+    "tests/turns.test.js": {
+      "bytes": 1168,
+      "sha256": "beaccaae9480c754c56d889f8b7f985f6b5e8130dcf80d4df188a043d2ec951b"
+    },
+    "tests/ux002-farm-metrics.test.js": {
+      "bytes": 2228,
+      "sha256": "b92e425b4aa3395c43defbc4b967b5fca815146e9cdd328e93876ec728c7fa6b"
+    },
+    "tests/ux002-xianlu.test.js": {
+      "bytes": 13400,
+      "sha256": "0787e3967af5ca40fe25add65e72907fc1f151a3e06db286b9a40060ff6f8439"
+    },
+    "tests/v3-ui-migration.test.js": {
+      "bytes": 2767,
+      "sha256": "69b777db2d5e05c1068c5eaaf9957d97fb156d87c249273d1a85542e81fc2b6f"
+    }
+  }
+}

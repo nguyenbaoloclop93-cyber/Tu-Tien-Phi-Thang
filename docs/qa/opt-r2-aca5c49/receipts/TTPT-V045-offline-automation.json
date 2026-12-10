@@ -1,0 +1,69 @@
+{
+  "status": "DOWNLOADED_AND_SAFELY_EXTRACTED",
+  "run_id": 48461291780,
+  "expected_source_commit": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+  "retrieved_at": "2026-12-10T03:06:17.091947+00:00",
+  "artifact": {
+    "id": 16362006281,
+    "name": "TTPT-V045-offline-automation",
+    "size_in_bytes": 9055,
+    "url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16362006281",
+    "archive_download_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/artifacts/16362006281/zip",
+    "expired": false,
+    "created_at": "2026-12-10T03:05:47Z",
+    "expires_at": "2027-01-09T03:05:47Z",
+    "updated_at": "2026-12-10T03:05:47Z",
+    "digest": "sha256:ebffb850a9075ba6b4ed96f3090008ae477f1e9bd50278a5ab36330092d4af27",
+    "workflow_run": {
+      "id": 48461291780,
+      "repository_id": 1489586827,
+      "head_repository_id": 1489586827,
+      "head_branch": "feature/ttpt-opt-001-v045",
+      "head_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    }
+  },
+  "download_tool_receipt": {
+    "content": [
+      {
+        "type": "text",
+        "text": "Action completed."
+      }
+    ],
+    "structuredContent": {
+      "file_uri": {
+        "file_id": "file_00000000f2ac82099396f8072f3d2457",
+        "mime_type": "application/zip",
+        "file_name": "TTPT-V045-offline-automation.zip"
+      },
+      "artifact_id": 16362006281,
+      "file_name": "TTPT-V045-offline-automation.zip",
+      "mime_type": "application/zip",
+      "structuredContent": {
+        "file_uri": {
+          "file_id": "file_00000000f2ac82099396f8072f3d2457",
+          "mime_type": "application/zip",
+          "file_name": "TTPT-V045-offline-automation.zip"
+        },
+        "file_id": "file_00000000f2ac82099396f8072f3d2457",
+        "file_name": "TTPT-V045-offline-automation.zip",
+        "mime_type": "application/zip",
+        "artifact_id": 16362006281
+      }
+    },
+    "isError": false
+  },
+  "archive": {
+    "file": "artifact.zip",
+    "bytes": 9055,
+    "sha256": "ebffb850a9075ba6b4ed96f3090008ae477f1e9bd50278a5ab36330092d4af27",
+    "github_digest_verified": true
+  },
+  "files": [
+    {
+      "path": "opt-offline-soak.json",
+      "bytes": 83729,
+      "sha256": "bf7e513f8ca142e1636a60b183eacee42e9e8d5bca50188898789e3116888b3a"
+    }
+  ],
+  "signed_urls_omitted": true
+}

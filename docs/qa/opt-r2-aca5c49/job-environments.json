@@ -1,0 +1,565 @@
+{
+  "sourceCommit": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+  "runId": 48461291780,
+  "method": "Selected Node/image/command excerpts read from exact-run GitHub job logs. Economy raw logs are not mirrored; use the linked job. Regression/browser decoded-log hashes are added from verified local copies.",
+  "jobs": [
+    {
+      "jobId": 148862032165,
+      "name": "browser",
+      "node": "v24.22.3",
+      "logSha256": "4b1da3c9cb6f49b92436bf4dfa5095bd16e760c961b6cc1665702b242ca554af",
+      "firstLogAt": "2026-12-10T03:02:48.9533819Z",
+      "sourceShaPresent": true,
+      "jobUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148862032165",
+      "excerpts": [
+        {
+          "line": 4,
+          "text": "2026-12-10T03:02:48.9571122Z Version: 20261111.635"
+        },
+        {
+          "line": 17,
+          "text": "2026-12-10T03:02:48.9585608Z Image: ubuntu-26.04"
+        },
+        {
+          "line": 18,
+          "text": "2026-12-10T03:02:48.9586431Z Version: 20261129.15.1"
+        },
+        {
+          "line": 34,
+          "text": "2026-12-10T03:02:49.7647647Z Complete job name: browser-qa"
+        },
+        {
+          "line": 93,
+          "text": "2026-12-10T03:02:50.4113487Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aca5c493591d68cd2e981982ad82fedf5ad86c3e:refs/remotes/origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 95,
+          "text": "2026-12-10T03:02:50.9350337Z  * [new ref]         aca5c493591d68cd2e981982ad82fedf5ad86c3e -> origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 107,
+          "text": "2026-12-10T03:02:50.9822288Z aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+        },
+        {
+          "line": 129,
+          "text": "2026-12-10T03:02:51.8678342Z node: v24.22.3"
+        },
+        {
+          "line": 233,
+          "text": "2026-12-10T03:02:52.8761175Z ##[group]Run npm ci"
+        },
+        {
+          "line": 256,
+          "text": "2026-12-10T03:02:54.7479682Z ##[group]Run node qa/g8-browser-runner.mjs"
+        },
+        {
+          "line": 283,
+          "text": "2026-12-10T03:06:17.3889735Z ##[group]Run node qa/opt-core-performance.mjs .qa-baseline-v044 qa/results/opt-core-baseline.json"
+        },
+        {
+          "line": 294,
+          "text": "2026-12-10T03:07:33.9325220Z ##[group]Run node qa/opt-performance-gate.mjs"
+        },
+        {
+          "line": 300,
+          "text": "2026-12-10T03:07:33.9789353Z {\"spec\":\"TTPT-OPT-001-R2\",\"gate\":\"F\",\"status\":\"HOLD\",\"sourceCommit\":\"aca5c493591d68cd2e981982ad82fedf5ad86c3e\",\"baselineVersion\":\"0.4.4-alpha.1\",\"candidateVersion\":\"0.4.5-beta.1\",\"syntheticOnly\":true,\"metrics\":[{\"id\":\"coldBoot\",\"label\":\"Cold application ready\",\"before\":1761.100000000035,\"after\":1460.0999999999767,\"unit\":\"ms\",\"targetReduction\":0.3,\"reduction\":0.17091590483223684,\"status\":\"HOLD\"},{\"id\":\"offline\",\"label\":\"Eight-hour deterministic offline cultivation\",\"before\":1.7207250000000158,\"after\":0.5083030000000122,\"unit\":\"ms\",\"targetReduction\":0.4,\"reduction\":0.7045995147394224,\"status\":\"PASS\"},{\"id\":\"heavyScreen\",\"label\":\"Heavy log screen processing\",\"before\":11.310274839999993,\"after\":2.334906679999999,\"unit\":\"ms\",\"targetReduction\":0.4,\"reduction\":0.7935588026789275,\"status\":\"PASS\"},{\"id\":\"memory\",\"label\":\"Whole retained JavaScript heap after explicit GC\",\"before\":4150084,\"after\":3939684,\"unit\":\"bytes\",\"targetReduction\":0.2,\"reduction\":0.050697769009012794,\"status\":\"HOLD\"},{\"id\":\"redundantWrites\",\"label\":\"Character autosave writes during eleven idle seconds\",\"before\":9,\"after\":2,\"unit\":\"character writes\",\"targetReduction\":0.5,\"reduction\":0.7777777777777778,\"status\":\"PASS\"},{\"id\":\"clicks\",\"label\":\"Collection workload including first-time automation setup\",\"before\":90,\"after\":7,\"unit\":\"visible clicks\",\"targetReduction\":0.6,\"reduction\":0.9222222222222223,\"status\":\"PASS\"}],\"protocol\":{\"latencyMs\":40,\"downloadMbps\":10,\"cpuSlowdown\":4,\"viewport\":\"390x844\",\"samples\":7,\"coldHttpCache\":true,\"serviceWorkers\":\"blocked\",\"heap\":\"CDP after explicit GC, log page 180 stored entries\"},\"browser\":\"158.0.8127.88\",\"limits\":[\"Chromium emulation; no physical Android/iOS or Safari/Firefox claim\",\"Heap is the whole measured JavaScript heap, not DOM node count or peak allocation\",\"The idle write metric counts character data writes; lease metadata is separate\",\"Click reduction is specific to the disclosed collection workload; search inputs recorded separately\",\"The offline baseline comparison has manager disabled in both versions; the separate 24-action soak has no absent-feature baseline\"],\"blockedMetrics\":[\"coldBoot\",\"memory\"]}"
+        }
+      ]
+    },
+    {
+      "jobId": 148862032420,
+      "name": "Natural daily R2 shard 3",
+      "node": "v24.22.3",
+      "firstLogAt": "2026-12-10T03:02:48.3042277Z",
+      "sourceShaPresent": true,
+      "jobUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148862032420",
+      "excerpts": [
+        {
+          "line": 4,
+          "text": "2026-12-10T03:02:48.3130704Z Version: 20261111.635"
+        },
+        {
+          "line": 17,
+          "text": "2026-12-10T03:02:48.3162825Z Image: ubuntu-26.04"
+        },
+        {
+          "line": 18,
+          "text": "2026-12-10T03:02:48.3163592Z Version: 20261129.15.1"
+        },
+        {
+          "line": 34,
+          "text": "2026-12-10T03:02:49.3046408Z Complete job name: Natural daily R2 shard 3"
+        },
+        {
+          "line": 93,
+          "text": "2026-12-10T03:02:49.8758777Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aca5c493591d68cd2e981982ad82fedf5ad86c3e:refs/remotes/origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 95,
+          "text": "2026-12-10T03:02:50.3891996Z  * [new ref]         aca5c493591d68cd2e981982ad82fedf5ad86c3e -> origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 107,
+          "text": "2026-12-10T03:02:50.4854943Z aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+        },
+        {
+          "line": 129,
+          "text": "2026-12-10T03:02:51.4115766Z node: v24.22.3"
+        },
+        {
+          "line": 133,
+          "text": "2026-12-10T03:02:51.4323012Z ##[group]Run npm ci"
+        },
+        {
+          "line": 141,
+          "text": "2026-12-10T03:02:52.6935753Z ##[group]Run node qa/opt-natural-economy.mjs"
+        },
+        {
+          "line": 163,
+          "text": "2026-12-10T03:10:55.1523765Z {\"kind\":\"NATURAL_NO_GRANTS\",\"runs\":10,\"failed\":0,\"requestedCaseIndices\":[3,9,15,21,27,33,39,45,51,57],\"startIndex\":3,\"stride\":6,\"workers\":1,\"sourceCommit\":\"aca5c493591d68cd2e981982ad82fedf5ad86c3e\",\"runtimeSha256\":\"ed51c22e55a1b0aea1bec3a3378aee2b356580af1eca8b86654283f954121277\",\"runtimeUnchanged\":true,\"days\":1095,\"activeCadence\":1,\"checkpoints\":[1,7,30,90,180,365,730,1095],\"durationMs\":482327,\"difficulties\":[\"easy\",\"normal\",\"hard\",\"inverse\",\"destiny\"],\"strategies\":[\"combat\",\"balanced\"],\"builds\":[\"defender\",\"cultivator\"],\"method\":\"Five difficulties × six presets × two seeds; four starting builds rotated across the60-scenario full matrix. Every simulated day settles difficulty-capped passive offline time.60-second active automation sessions run on days1–7, every1days and the declared checkpoints, with public preparation/gather/management commands. Automation offline opt-out is intentional; this is not a24/7 automation soak. No direct progression or resource grants. Offline economy retains80% efficiency.\",\"passCriteria\":\"All scenarios reach the requested simulated day; no negative/nonfinite resources, invalid state, duplicate settlement or save roundtrip loss. Reaching maximum realm is observed, not forced or claimed as a required outcome.\"}"
+        }
+      ]
+    },
+    {
+      "jobId": 148862032563,
+      "name": "Natural daily R2 shard 0",
+      "node": "v24.22.3",
+      "firstLogAt": "2026-12-10T03:02:49.1297881Z",
+      "sourceShaPresent": true,
+      "jobUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148862032563",
+      "excerpts": [
+        {
+          "line": 4,
+          "text": "2026-12-10T03:02:49.1374689Z Version: 20261111.635"
+        },
+        {
+          "line": 17,
+          "text": "2026-12-10T03:02:49.1411941Z Image: ubuntu-26.04"
+        },
+        {
+          "line": 18,
+          "text": "2026-12-10T03:02:49.1413438Z Version: 20261129.15.1"
+        },
+        {
+          "line": 34,
+          "text": "2026-12-10T03:02:50.1371267Z Complete job name: Natural daily R2 shard 0"
+        },
+        {
+          "line": 93,
+          "text": "2026-12-10T03:02:50.7219944Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aca5c493591d68cd2e981982ad82fedf5ad86c3e:refs/remotes/origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 95,
+          "text": "2026-12-10T03:02:51.2469074Z  * [new ref]         aca5c493591d68cd2e981982ad82fedf5ad86c3e -> origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 107,
+          "text": "2026-12-10T03:02:51.2952363Z aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+        },
+        {
+          "line": 129,
+          "text": "2026-12-10T03:02:52.3346967Z node: v24.22.3"
+        },
+        {
+          "line": 133,
+          "text": "2026-12-10T03:02:52.3501874Z ##[group]Run npm ci"
+        },
+        {
+          "line": 141,
+          "text": "2026-12-10T03:02:53.0839148Z ##[group]Run node qa/opt-natural-economy.mjs"
+        },
+        {
+          "line": 163,
+          "text": "2026-12-10T03:11:06.7666580Z {\"kind\":\"NATURAL_NO_GRANTS\",\"runs\":10,\"failed\":0,\"requestedCaseIndices\":[0,6,12,18,24,30,36,42,48,54],\"startIndex\":0,\"stride\":6,\"workers\":1,\"sourceCommit\":\"aca5c493591d68cd2e981982ad82fedf5ad86c3e\",\"runtimeSha256\":\"ed51c22e55a1b0aea1bec3a3378aee2b356580af1eca8b86654283f954121277\",\"runtimeUnchanged\":true,\"days\":1095,\"activeCadence\":1,\"checkpoints\":[1,7,30,90,180,365,730,1095],\"durationMs\":493536,\"difficulties\":[\"easy\",\"normal\",\"hard\",\"inverse\",\"destiny\"],\"strategies\":[\"cultivation\",\"companion\"],\"builds\":[\"guardian\",\"merchant\"],\"method\":\"Five difficulties × six presets × two seeds; four starting builds rotated across the60-scenario full matrix. Every simulated day settles difficulty-capped passive offline time.60-second active automation sessions run on days1–7, every1days and the declared checkpoints, with public preparation/gather/management commands. Automation offline opt-out is intentional; this is not a24/7 automation soak. No direct progression or resource grants. Offline economy retains80% efficiency.\",\"passCriteria\":\"All scenarios reach the requested simulated day; no negative/nonfinite resources, invalid state, duplicate settlement or save roundtrip loss. Reaching maximum realm is observed, not forced or claimed as a required outcome.\"}"
+        }
+      ]
+    },
+    {
+      "jobId": 148862032592,
+      "name": "regression",
+      "node": "v24.23.0",
+      "logSha256": "28298e30a0f0de00cf5a9c0c8f7fc121459cf6405699f9688c305a61803fe537",
+      "firstLogAt": "2026-12-10T03:02:49.2631883Z",
+      "sourceShaPresent": true,
+      "jobUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148862032592",
+      "excerpts": [
+        {
+          "line": 4,
+          "text": "2026-12-10T03:02:49.2660570Z Version: 20261207.648"
+        },
+        {
+          "line": 17,
+          "text": "2026-12-10T03:02:49.2670571Z Image: ubuntu-26.04"
+        },
+        {
+          "line": 18,
+          "text": "2026-12-10T03:02:49.2671161Z Version: 20261207.23.1"
+        },
+        {
+          "line": 34,
+          "text": "2026-12-10T03:02:50.1983361Z Complete job name: regression"
+        },
+        {
+          "line": 93,
+          "text": "2026-12-10T03:02:50.7955087Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aca5c493591d68cd2e981982ad82fedf5ad86c3e:refs/remotes/origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 95,
+          "text": "2026-12-10T03:02:51.3601093Z  * [new ref]         aca5c493591d68cd2e981982ad82fedf5ad86c3e -> origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 107,
+          "text": "2026-12-10T03:02:51.3964413Z aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+        },
+        {
+          "line": 129,
+          "text": "2026-12-10T03:02:52.3595005Z node: v24.23.0"
+        },
+        {
+          "line": 133,
+          "text": "2026-12-10T03:02:52.3871890Z ##[group]Run npm ci"
+        },
+        {
+          "line": 141,
+          "text": "2026-12-10T03:02:53.1205481Z ##[group]Run npm test"
+        },
+        {
+          "line": 759,
+          "text": "2026-12-10T03:03:12.4794354Z ##[group]Run npm run build"
+        },
+        {
+          "line": 800,
+          "text": "2026-12-10T03:03:14.8880901Z ##[group]Run node qa/g8-natural-economy.mjs"
+        },
+        {
+          "line": 825,
+          "text": "2026-12-10T03:03:34.1859003Z ##[group]Run node qa/g8-natural-long.mjs"
+        },
+        {
+          "line": 832,
+          "text": "2026-12-10T03:03:39.1798873Z ##[group]Run node qa/exp002-natural-economy.mjs"
+        },
+        {
+          "line": 843,
+          "text": "2026-12-10T03:04:53.8002070Z ##[group]Run node qa/exp002-balance.mjs"
+        }
+      ]
+    },
+    {
+      "jobId": 148862032639,
+      "name": "offline-automation",
+      "node": "v24.22.3",
+      "firstLogAt": "2026-12-10T03:02:48.9519744Z",
+      "sourceShaPresent": true,
+      "jobUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148862032639",
+      "excerpts": [
+        {
+          "line": 4,
+          "text": "2026-12-10T03:02:48.9599916Z Version: 20261111.635"
+        },
+        {
+          "line": 17,
+          "text": "2026-12-10T03:02:48.9632908Z Image: ubuntu-26.04"
+        },
+        {
+          "line": 18,
+          "text": "2026-12-10T03:02:48.9633644Z Version: 20261129.15.1"
+        },
+        {
+          "line": 34,
+          "text": "2026-12-10T03:02:50.1253973Z Complete job name: offline-automation"
+        },
+        {
+          "line": 93,
+          "text": "2026-12-10T03:02:50.7048159Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aca5c493591d68cd2e981982ad82fedf5ad86c3e:refs/remotes/origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 95,
+          "text": "2026-12-10T03:02:51.1769280Z  * [new ref]         aca5c493591d68cd2e981982ad82fedf5ad86c3e -> origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 107,
+          "text": "2026-12-10T03:02:51.2146712Z aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+        },
+        {
+          "line": 129,
+          "text": "2026-12-10T03:02:52.0418287Z node: v24.22.3"
+        },
+        {
+          "line": 133,
+          "text": "2026-12-10T03:02:52.0586222Z ##[group]Run npm ci"
+        },
+        {
+          "line": 141,
+          "text": "2026-12-10T03:02:53.6154587Z ##[group]Run node qa/opt-offline-soak.mjs"
+        },
+        {
+          "line": 169,
+          "text": "2026-12-10T03:05:47.1331200Z {\"status\":\"PASS\",\"scope\":\"SYNTHETIC_ONLY\",\"method\":\"Accelerated production offline scheduler with manager+offline enabled and all24 actions selected. Six strategies × fresh/mid fixtures × normal8h/easy12h. One48h absence; five-minute durable slices compared to one capped pass. Two mid/custom crash-resume cases.\",\"completeMatrix\":true,\"requestedCases\":24,\"completedCases\":24,\"sourceCommit\":\"aca5c493591d68cd2e981982ad82fedf5ad86c3e\",\"runtimeSha256\":\"ed51c22e55a1b0aea1bec3a3378aee2b356580af1eca8b86654283f954121277\",\"runtimeUnchanged\":true,\"runtime\":{\"node\":\"v24.22.3\",\"platform\":\"linux\",\"arch\":\"x64\",\"gcExposed\":false},\"capHours\":[8,12],\"strategies\":[\"cultivation\",\"combat\",\"hoard\",\"companion\",\"balanced\",\"custom\"],\"fixtures\":[\"fresh\",\"mid\"],\"automationEnabled\":true,\"automationOffline\":true,\"durationMs\":173161.7,\"validationChecks\":2880,\"caveats\":[\"Mid fixtures have disclosed initial progression/resources; fresh fixtures have no resource grants.\",\"Engine equality uses an in-memory transactional adapter, not IDB performance. Actual strict IDB commits are covered by opt-storage-browser.\",\"Memory is sampled at commit boundaries and process endpoints; it is not an exact peak, isolated retained-heap measurement, mobile browser result or wall-clock soak.\",\"Only display logs are excluded from state equality because settlement produces one aggregate message. Gameplay, budgets, journal, daily totals, RNG and receipt state must match.\",\"Offline efficiency remains the production80% rule; no equality against online rewards is claimed.\"]}"
+        }
+      ]
+    },
+    {
+      "jobId": 148862032642,
+      "name": "Natural daily R2 shard 2",
+      "node": "v24.22.3",
+      "firstLogAt": "2026-12-10T03:02:48.8906228Z",
+      "sourceShaPresent": true,
+      "jobUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148862032642",
+      "excerpts": [
+        {
+          "line": 4,
+          "text": "2026-12-10T03:02:48.8958901Z Version: 20261111.635"
+        },
+        {
+          "line": 17,
+          "text": "2026-12-10T03:02:48.8995799Z Image: ubuntu-26.04"
+        },
+        {
+          "line": 18,
+          "text": "2026-12-10T03:02:48.8997329Z Version: 20261129.15.1"
+        },
+        {
+          "line": 34,
+          "text": "2026-12-10T03:02:49.8101308Z Complete job name: Natural daily R2 shard 2"
+        },
+        {
+          "line": 93,
+          "text": "2026-12-10T03:02:50.4528082Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aca5c493591d68cd2e981982ad82fedf5ad86c3e:refs/remotes/origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 95,
+          "text": "2026-12-10T03:02:51.1759604Z  * [new ref]         aca5c493591d68cd2e981982ad82fedf5ad86c3e -> origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 107,
+          "text": "2026-12-10T03:02:51.2182342Z aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+        },
+        {
+          "line": 129,
+          "text": "2026-12-10T03:02:52.2155999Z node: v24.22.3"
+        },
+        {
+          "line": 133,
+          "text": "2026-12-10T03:02:52.2368209Z ##[group]Run npm ci"
+        },
+        {
+          "line": 141,
+          "text": "2026-12-10T03:02:53.0222981Z ##[group]Run node qa/opt-natural-economy.mjs"
+        },
+        {
+          "line": 163,
+          "text": "2026-12-10T03:12:51.8075533Z {\"kind\":\"NATURAL_NO_GRANTS\",\"runs\":10,\"failed\":0,\"requestedCaseIndices\":[2,8,14,20,26,32,38,44,50,56],\"startIndex\":2,\"stride\":6,\"workers\":1,\"sourceCommit\":\"aca5c493591d68cd2e981982ad82fedf5ad86c3e\",\"runtimeSha256\":\"ed51c22e55a1b0aea1bec3a3378aee2b356580af1eca8b86654283f954121277\",\"runtimeUnchanged\":true,\"days\":1095,\"activeCadence\":1,\"checkpoints\":[1,7,30,90,180,365,730,1095],\"durationMs\":598648,\"difficulties\":[\"easy\",\"normal\",\"hard\",\"inverse\",\"destiny\"],\"strategies\":[\"combat\",\"balanced\"],\"builds\":[\"merchant\",\"guardian\"],\"method\":\"Five difficulties × six presets × two seeds; four starting builds rotated across the60-scenario full matrix. Every simulated day settles difficulty-capped passive offline time.60-second active automation sessions run on days1–7, every1days and the declared checkpoints, with public preparation/gather/management commands. Automation offline opt-out is intentional; this is not a24/7 automation soak. No direct progression or resource grants. Offline economy retains80% efficiency.\",\"passCriteria\":\"All scenarios reach the requested simulated day; no negative/nonfinite resources, invalid state, duplicate settlement or save roundtrip loss. Reaching maximum realm is observed, not forced or claimed as a required outcome.\"}"
+        }
+      ]
+    },
+    {
+      "jobId": 148862032657,
+      "name": "Natural daily R2 shard 5",
+      "node": "v24.22.3",
+      "firstLogAt": "2026-12-10T03:02:49.2105017Z",
+      "sourceShaPresent": true,
+      "jobUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148862032657",
+      "excerpts": [
+        {
+          "line": 4,
+          "text": "2026-12-10T03:02:49.2134247Z Version: 20261111.635"
+        },
+        {
+          "line": 17,
+          "text": "2026-12-10T03:02:49.2143440Z Image: ubuntu-26.04"
+        },
+        {
+          "line": 18,
+          "text": "2026-12-10T03:02:49.2143988Z Version: 20261129.15.1"
+        },
+        {
+          "line": 34,
+          "text": "2026-12-10T03:02:52.0655873Z Complete job name: Natural daily R2 shard 5"
+        },
+        {
+          "line": 93,
+          "text": "2026-12-10T03:02:56.5657940Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aca5c493591d68cd2e981982ad82fedf5ad86c3e:refs/remotes/origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 95,
+          "text": "2026-12-10T03:02:57.2574489Z  * [new ref]         aca5c493591d68cd2e981982ad82fedf5ad86c3e -> origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 107,
+          "text": "2026-12-10T03:02:57.2984633Z aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+        },
+        {
+          "line": 129,
+          "text": "2026-12-10T03:03:02.2118824Z node: v24.22.3"
+        },
+        {
+          "line": 133,
+          "text": "2026-12-10T03:03:02.2236460Z ##[group]Run npm ci"
+        },
+        {
+          "line": 141,
+          "text": "2026-12-10T03:03:03.7089739Z ##[group]Run node qa/opt-natural-economy.mjs"
+        },
+        {
+          "line": 163,
+          "text": "2026-12-10T03:08:45.7873881Z {\"kind\":\"NATURAL_NO_GRANTS\",\"runs\":10,\"failed\":0,\"requestedCaseIndices\":[5,11,17,23,29,35,41,47,53,59],\"startIndex\":5,\"stride\":6,\"workers\":1,\"sourceCommit\":\"aca5c493591d68cd2e981982ad82fedf5ad86c3e\",\"runtimeSha256\":\"ed51c22e55a1b0aea1bec3a3378aee2b356580af1eca8b86654283f954121277\",\"runtimeUnchanged\":true,\"days\":1095,\"activeCadence\":1,\"checkpoints\":[1,7,30,90,180,365,730,1095],\"durationMs\":341988,\"difficulties\":[\"easy\",\"normal\",\"hard\",\"inverse\",\"destiny\"],\"strategies\":[\"hoard\",\"custom\"],\"builds\":[\"cultivator\",\"defender\"],\"method\":\"Five difficulties × six presets × two seeds; four starting builds rotated across the60-scenario full matrix. Every simulated day settles difficulty-capped passive offline time.60-second active automation sessions run on days1–7, every1days and the declared checkpoints, with public preparation/gather/management commands. Automation offline opt-out is intentional; this is not a24/7 automation soak. No direct progression or resource grants. Offline economy retains80% efficiency.\",\"passCriteria\":\"All scenarios reach the requested simulated day; no negative/nonfinite resources, invalid state, duplicate settlement or save roundtrip loss. Reaching maximum realm is observed, not forced or claimed as a required outcome.\"}"
+        }
+      ]
+    },
+    {
+      "jobId": 148862032698,
+      "name": "Natural daily R2 shard 1",
+      "node": "v24.22.3",
+      "firstLogAt": "2026-12-10T03:02:48.8957489Z",
+      "sourceShaPresent": true,
+      "jobUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148862032698",
+      "excerpts": [
+        {
+          "line": 4,
+          "text": "2026-12-10T03:02:48.8979877Z Version: 20261111.635"
+        },
+        {
+          "line": 17,
+          "text": "2026-12-10T03:02:48.8988075Z Image: ubuntu-26.04"
+        },
+        {
+          "line": 18,
+          "text": "2026-12-10T03:02:48.8988971Z Version: 20261129.15.1"
+        },
+        {
+          "line": 34,
+          "text": "2026-12-10T03:02:49.8298305Z Complete job name: Natural daily R2 shard 1"
+        },
+        {
+          "line": 93,
+          "text": "2026-12-10T03:02:50.2344678Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aca5c493591d68cd2e981982ad82fedf5ad86c3e:refs/remotes/origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 95,
+          "text": "2026-12-10T03:02:51.0714197Z  * [new ref]         aca5c493591d68cd2e981982ad82fedf5ad86c3e -> origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 107,
+          "text": "2026-12-10T03:02:51.1044391Z aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+        },
+        {
+          "line": 129,
+          "text": "2026-12-10T03:02:51.5901339Z node: v24.22.3"
+        },
+        {
+          "line": 133,
+          "text": "2026-12-10T03:02:51.6050063Z ##[group]Run npm ci"
+        },
+        {
+          "line": 141,
+          "text": "2026-12-10T03:02:52.0733298Z ##[group]Run node qa/opt-natural-economy.mjs"
+        },
+        {
+          "line": 163,
+          "text": "2026-12-10T03:07:12.4980869Z {\"kind\":\"NATURAL_NO_GRANTS\",\"runs\":10,\"failed\":0,\"requestedCaseIndices\":[1,7,13,19,25,31,37,43,49,55],\"startIndex\":1,\"stride\":6,\"workers\":1,\"sourceCommit\":\"aca5c493591d68cd2e981982ad82fedf5ad86c3e\",\"runtimeSha256\":\"ed51c22e55a1b0aea1bec3a3378aee2b356580af1eca8b86654283f954121277\",\"runtimeUnchanged\":true,\"days\":1095,\"activeCadence\":1,\"checkpoints\":[1,7,30,90,180,365,730,1095],\"durationMs\":260346,\"difficulties\":[\"easy\",\"normal\",\"hard\",\"inverse\",\"destiny\"],\"strategies\":[\"cultivation\",\"companion\"],\"builds\":[\"cultivator\",\"defender\"],\"method\":\"Five difficulties × six presets × two seeds; four starting builds rotated across the60-scenario full matrix. Every simulated day settles difficulty-capped passive offline time.60-second active automation sessions run on days1–7, every1days and the declared checkpoints, with public preparation/gather/management commands. Automation offline opt-out is intentional; this is not a24/7 automation soak. No direct progression or resource grants. Offline economy retains80% efficiency.\",\"passCriteria\":\"All scenarios reach the requested simulated day; no negative/nonfinite resources, invalid state, duplicate settlement or save roundtrip loss. Reaching maximum realm is observed, not forced or claimed as a required outcome.\"}"
+        }
+      ]
+    },
+    {
+      "jobId": 148862032819,
+      "name": "Natural daily R2 shard 4",
+      "node": "v24.22.3",
+      "firstLogAt": "2026-12-10T03:02:48.8794048Z",
+      "sourceShaPresent": true,
+      "jobUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148862032819",
+      "excerpts": [
+        {
+          "line": 4,
+          "text": "2026-12-10T03:02:48.8852903Z Version: 20261111.635"
+        },
+        {
+          "line": 17,
+          "text": "2026-12-10T03:02:48.8890159Z Image: ubuntu-26.04"
+        },
+        {
+          "line": 18,
+          "text": "2026-12-10T03:02:48.8891132Z Version: 20261129.15.1"
+        },
+        {
+          "line": 34,
+          "text": "2026-12-10T03:02:49.5804750Z Complete job name: Natural daily R2 shard 4"
+        },
+        {
+          "line": 93,
+          "text": "2026-12-10T03:02:50.2331349Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aca5c493591d68cd2e981982ad82fedf5ad86c3e:refs/remotes/origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 95,
+          "text": "2026-12-10T03:02:50.5860780Z  * [new ref]         aca5c493591d68cd2e981982ad82fedf5ad86c3e -> origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 107,
+          "text": "2026-12-10T03:02:50.6599687Z aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+        },
+        {
+          "line": 129,
+          "text": "2026-12-10T03:02:51.6430817Z node: v24.22.3"
+        },
+        {
+          "line": 133,
+          "text": "2026-12-10T03:02:51.6595800Z ##[group]Run npm ci"
+        },
+        {
+          "line": 141,
+          "text": "2026-12-10T03:02:52.4151781Z ##[group]Run node qa/opt-natural-economy.mjs"
+        },
+        {
+          "line": 163,
+          "text": "2026-12-10T03:10:08.8726861Z {\"kind\":\"NATURAL_NO_GRANTS\",\"runs\":10,\"failed\":0,\"requestedCaseIndices\":[4,10,16,22,28,34,40,46,52,58],\"startIndex\":4,\"stride\":6,\"workers\":1,\"sourceCommit\":\"aca5c493591d68cd2e981982ad82fedf5ad86c3e\",\"runtimeSha256\":\"ed51c22e55a1b0aea1bec3a3378aee2b356580af1eca8b86654283f954121277\",\"runtimeUnchanged\":true,\"days\":1095,\"activeCadence\":1,\"checkpoints\":[1,7,30,90,180,365,730,1095],\"durationMs\":436321,\"difficulties\":[\"easy\",\"normal\",\"hard\",\"inverse\",\"destiny\"],\"strategies\":[\"hoard\",\"custom\"],\"builds\":[\"guardian\",\"merchant\"],\"method\":\"Five difficulties × six presets × two seeds; four starting builds rotated across the60-scenario full matrix. Every simulated day settles difficulty-capped passive offline time.60-second active automation sessions run on days1–7, every1days and the declared checkpoints, with public preparation/gather/management commands. Automation offline opt-out is intentional; this is not a24/7 automation soak. No direct progression or resource grants. Offline economy retains80% efficiency.\",\"passCriteria\":\"All scenarios reach the requested simulated day; no negative/nonfinite resources, invalid state, duplicate settlement or save roundtrip loss. Reaching maximum realm is observed, not forced or claimed as a required outcome.\"}"
+        }
+      ]
+    },
+    {
+      "jobId": 148866494770,
+      "name": "Verify exact-SHA economy artifact coverage",
+      "node": "v24.22.3",
+      "firstLogAt": "2026-12-10T03:13:00.0908754Z",
+      "sourceShaPresent": true,
+      "jobUrl": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148866494770",
+      "excerpts": [
+        {
+          "line": 4,
+          "text": "2026-12-10T03:13:00.0960562Z Version: 20261111.635"
+        },
+        {
+          "line": 17,
+          "text": "2026-12-10T03:13:00.0982453Z Image: ubuntu-26.04"
+        },
+        {
+          "line": 18,
+          "text": "2026-12-10T03:13:00.0983214Z Version: 20261129.15.1"
+        },
+        {
+          "line": 35,
+          "text": "2026-12-10T03:13:01.3665547Z Complete job name: Verify exact-SHA economy artifact coverage"
+        },
+        {
+          "line": 94,
+          "text": "2026-12-10T03:13:02.0082792Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +aca5c493591d68cd2e981982ad82fedf5ad86c3e:refs/remotes/origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 96,
+          "text": "2026-12-10T03:13:02.5059992Z  * [new ref]         aca5c493591d68cd2e981982ad82fedf5ad86c3e -> origin/feature/ttpt-opt-001-v045"
+        },
+        {
+          "line": 108,
+          "text": "2026-12-10T03:13:02.6035728Z aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+        },
+        {
+          "line": 130,
+          "text": "2026-12-10T03:13:03.3941965Z node: v24.22.3"
+        },
+        {
+          "line": 208,
+          "text": "2026-12-10T03:13:04.8182754Z   \"expectedSourceCommit\": \"aca5c493591d68cd2e981982ad82fedf5ad86c3e\","
+        }
+      ]
+    }
+  ]
+}

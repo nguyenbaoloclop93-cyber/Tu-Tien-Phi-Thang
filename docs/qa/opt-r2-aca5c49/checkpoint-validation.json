@@ -1,0 +1,83 @@
+{
+  "outcome": "STRUCTURE_VALID_RELEASE_BLOCKED",
+  "sourceCommit": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+  "validatedAt": "2026-12-10T10:21:14.355182+07:00",
+  "validatorPath": "/home/agent/.codex/skills/remote-skills/skill-6b1963ee5db88191a058fb6c4dbd3e11/scripts/validate_checkpoint.py",
+  "validatorSha256": "1a4eab51bf79a504ed2fbe913dd126880978461446db3a5cea16c2205ebf8ea0",
+  "checkpointSha256": "1b351a04f68e005cadc791f0c43f164a20c64771049c9d8824eca1e9b63277b7",
+  "structureStatus": "PASS",
+  "releasePreflightStatus": "EXPECTED_FAIL",
+  "releaseApprovedByValidator": false,
+  "requiredGates": {
+    "A": "PASS",
+    "B": "PASS",
+    "C": "PASS",
+    "D": "PASS",
+    "E": "PASS",
+    "F": "NEEDS_REWORK",
+    "G": "NEEDS_REWORK",
+    "H": "BLOCKED",
+    "I": "NOT_STARTED"
+  },
+  "configGroupHashesRecomputed": 10,
+  "configSourceFilesRechecked": 212,
+  "byteIdenticalEvidenceMirrors": 44,
+  "priorCheckpointBytePreserved": true,
+  "runs": [
+    {
+      "checkpoint": "CHECKPOINT.json",
+      "mode": "structure",
+      "command": [
+        "python",
+        "/home/agent/.codex/skills/remote-skills/skill-6b1963ee5db88191a058fb6c4dbd3e11/scripts/validate_checkpoint.py",
+        "CHECKPOINT.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "CHECKPOINT STRUCTURALLY VALID\nOffline consistency only: this is not CI, live deployment, authorization, or release attestation.\n",
+      "stderr": ""
+    },
+    {
+      "checkpoint": "CHECKPOINT.json",
+      "mode": "release",
+      "command": [
+        "python",
+        "/home/agent/.codex/skills/remote-skills/skill-6b1963ee5db88191a058fb6c4dbd3e11/scripts/validate_checkpoint.py",
+        "CHECKPOINT.json",
+        "--release"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stdout": "",
+      "stderr": "INVALID CHECKPOINT:\n- release: all required tests must PASS\n- release: required tests must have zero failures\n- release: all required tests must PASS\n- release: required tests must have zero failures\n- release: required tests must record passed > 0; zero-over-zero is not passing QA evidence\n- release: gate F must be required and PASS\n- release: gate G must be required and PASS\n- release: requires a preview or beta deployment; stable release is outside this policy\n- release: requires deployment.status READY\n- release: deployment.source_sha must match source_sha\n- release: requires deployment.verified_at for recorded URL verification\n- release: requires a verified HTTPS deployment URL\n"
+    },
+    {
+      "checkpoint": "docs/checkpoints/OPT_R2_ACA5C49_CI_HOLD.json",
+      "mode": "structure",
+      "command": [
+        "python",
+        "/home/agent/.codex/skills/remote-skills/skill-6b1963ee5db88191a058fb6c4dbd3e11/scripts/validate_checkpoint.py",
+        "docs/checkpoints/OPT_R2_ACA5C49_CI_HOLD.json"
+      ],
+      "exitCode": 0,
+      "expectedExitCode": 0,
+      "stdout": "CHECKPOINT STRUCTURALLY VALID\nOffline consistency only: this is not CI, live deployment, authorization, or release attestation.\n",
+      "stderr": ""
+    },
+    {
+      "checkpoint": "docs/checkpoints/OPT_R2_ACA5C49_CI_HOLD.json",
+      "mode": "release",
+      "command": [
+        "python",
+        "/home/agent/.codex/skills/remote-skills/skill-6b1963ee5db88191a058fb6c4dbd3e11/scripts/validate_checkpoint.py",
+        "docs/checkpoints/OPT_R2_ACA5C49_CI_HOLD.json",
+        "--release"
+      ],
+      "exitCode": 1,
+      "expectedExitCode": 1,
+      "stdout": "",
+      "stderr": "INVALID CHECKPOINT:\n- release: all required tests must PASS\n- release: required tests must have zero failures\n- release: all required tests must PASS\n- release: required tests must have zero failures\n- release: required tests must record passed > 0; zero-over-zero is not passing QA evidence\n- release: gate F must be required and PASS\n- release: gate G must be required and PASS\n- release: requires a preview or beta deployment; stable release is outside this policy\n- release: requires deployment.status READY\n- release: deployment.source_sha must match source_sha\n- release: requires deployment.verified_at for recorded URL verification\n- release: requires a verified HTTPS deployment URL\n"
+    }
+  ],
+  "limitation": "Validator checks recorded structure and consistency only. Actual CI/source/artifact verification is documented separately; expected release failure must not be reported as release PASS."
+}

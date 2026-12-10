@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "runId": 48461291780,
+  "sourceCommit": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+  "exitCode": 0,
+  "command": "node qa/verify-opt-ci.mjs /workspace/scratch/30d329b8d775/evidence/ci-aca5c49/economy aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+  "verifierCodeSha256": "2be2a1b1a34606eed3023ed1bcf94626e03a5ad08e92e064b90c7d0b3bd2c0aa",
+  "localResultSha256": "578ac18b8a0a559859ec3915c6bcaa083022dfb8436b182cdf8913fb941e1aa2",
+  "ciAggregateResultSha256": "a9018f078694efeb498d92b1ba2ec1a7c46d62ffc4f1410372597afc073bd4cb",
+  "ciAndLocalResultsEqualExceptArtifactRoot": true,
+  "localRuntimeSha256": "ed51c22e55a1b0aea1bec3a3378aee2b356580af1eca8b86654283f954121277",
+  "naturalCases": 60,
+  "offlineCases": 24,
+  "filesVerified": 67,
+  "scope": "Economy evidence only; overall workflow conclusion is recorded separately."
+}

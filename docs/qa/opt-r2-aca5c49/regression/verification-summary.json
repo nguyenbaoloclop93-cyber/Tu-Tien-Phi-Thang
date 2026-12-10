@@ -1,0 +1,38 @@
+{
+  "status": "PASS",
+  "sourceCommit": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+  "runId": 48461291780,
+  "jobId": 148862032592,
+  "node": "v24.23.0",
+  "nodeTests": {
+    "passed": 576,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "durationMs": 19181.475452
+  },
+  "build": {
+    "assets": 127,
+    "status": "PASS"
+  },
+  "guidedNatural": {
+    "scenarios365": 20,
+    "scenarios1095": 2,
+    "failed": 0,
+    "finalTrialsCompletedIn1095": 2
+  },
+  "expansionNatural": {
+    "scenarios365": 6,
+    "activeMinutesPerDay": 10,
+    "failed": 0
+  },
+  "syntheticPower": {
+    "pairs": 2400,
+    "bossFights": 30,
+    "injectedFixtures": true,
+    "passed": true
+  },
+  "jobLogSHA256": "28298e30a0f0de00cf5a9c0c8f7fc121459cf6405699f9688c305a61803fe537",
+  "byteIdenticalTrackedSource": 290,
+  "separateBrowserPerformanceGate": "HOLD; no overall CI PASS claim"
+}

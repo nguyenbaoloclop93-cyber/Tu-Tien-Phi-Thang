@@ -9,7 +9,7 @@
     "release_authorized": true
   },
   "source_branch": "feature/ttpt-opt-001-v045",
-  "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+  "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
   "base_sha": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
   "gate": "F",
   "gates": {
@@ -17,230 +17,257 @@
       "status": "PASS",
       "required": true,
       "evidence": [
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/5cbee68b82de77b65604c0722cd1744a5eb8ea7d/docs/APPROVED_SPEC_TTPT_OPT_001_R2.md"
+        "docs/qa/opt-r2-aca5c49/protected-state.json",
+        "docs/qa/opt-r2-aca5c49/source/source-verification.json",
+        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780"
       ],
-      "reason": "Đã xác minh consolidated source, SHA/tree, archive, checkpoint nền và Beta hiện hành."
+      "reason": "Đã đối chiếu consolidated-source 4db4f86f, SHA/tree candidate, archive và quyền R2. Main, consolidated và Beta cũ giữ nguyên; không tạo deployment."
     },
     "B": {
       "status": "PASS",
       "required": true,
       "evidence": [
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/5cbee68b82de77b65604c0722cd1744a5eb8ea7d/docs/APPROVED_SPEC_TTPT_OPT_001_R2.md"
+        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148862032592",
+        "docs/qa/opt-r2-aca5c49/regression/verification-summary.json"
       ],
-      "reason": "CI đúng SHA:571 Node tests đạt; build và archive đã đối chiếu273 file."
+      "reason": "576 Node test đạt trên đúng aca5c49. Đã triển khai logic của 15 nhóm, 24 AUTO và 6 chiến lược; mục tiêu hiệu năng tiếp tục được đánh giá riêng ở Gate F."
     },
     "C": {
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "required": true,
       "evidence": [
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/5cbee68b82de77b65604c0722cd1744a5eb8ea7d/docs/APPROVED_SPEC_TTPT_OPT_001_R2.md"
+        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16361671496",
+        "docs/qa/opt-r2-aca5c49/browser/browser.json",
+        "docs/qa/opt-r2-aca5c49/source/source-verification.json"
       ],
-      "reason": "UI tích hợp local277 checks đạt trên67 runtime files khớp; CI cần chạy lại sau sửa race của fixture V3."
+      "reason": "277 browser workflow check đạt, gồm 26 route × 4 viewport. Build có 127 assets; 290 file trong source archive khớp. UI/engine/save/automation được tích hợp và thao tác thực."
     },
     "D": {
-      "status": "IN_PROGRESS",
+      "status": "PASS",
       "required": true,
       "evidence": [
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/qa/opt-r2-5cbee68/local-diagnosis.json"
+        "docs/qa/opt-r2-aca5c49/browser/opt-storage-browser.json",
+        "docs/qa/opt-r2-aca5c49/browser/opt-storage-handoff.json",
+        "docs/qa/opt-r2-aca5c49/browser/opt-recovery-browser.json"
       ],
-      "reason": "Local storage134 cases,20000 commits và recovery/handoff đạt; chờ xác nhận lại trong CI hoàn chỉnh."
+      "reason": "134 ca storage và 20000 strict commit thực với 16 concurrent caller, 200 replay không đổi dữ liệu. Handoff 6 và recovery 8 thuộc 35 storage workflow check đã nằm trong tổng 277 browser check."
     },
     "E": {
       "status": "PASS",
       "required": true,
       "evidence": [
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/5cbee68b82de77b65604c0722cd1744a5eb8ea7d/docs/APPROVED_SPEC_TTPT_OPT_001_R2.md"
+        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362352043",
+        "docs/qa/opt-r2-aca5c49/economy-verification.json",
+        "docs/qa/opt-r2-aca5c49/natural-analysis-ci.md"
       ],
-      "reason": "60 natural ×1095 ngày và24 offline đạt invariants; công bố riêng giới hạn pacing,17 AUTO thực thi và0 khôi lỗi trong workload1phút/ngày."
+      "reason": "60 natural case × 1095 ngày và 24 offline case đạt invariants, đúng source/runtime. Giữ rõ giới hạn pacing/coverage; 28 simulation legacy và 2400 cặp/30 trận Boss synthetic được ghi riêng."
     },
     "F": {
       "status": "NEEDS_REWORK",
       "required": true,
       "evidence": [
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/5cbee68b82de77b65604c0722cd1744a5eb8ea7d/docs/APPROVED_SPEC_TTPT_OPT_001_R2.md"
+        "docs/qa/opt-r2-aca5c49/browser/opt-performance-gate.json",
+        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16361671496"
       ],
-      "reason": "Các phép đo local chưa đạt cold boot30% và retained JS heap20%; CI performance chưa chạy vì harness V3 lỗi."
+      "reason": "Browser/PWA/UI đạt. Đã đo đủ 6 metric hiệu năng: 4 đạt, 2 chưa đạt. Cold boot giảm 17,09% so với mục tiêu 30%; retained heap giảm 5,07% so với mục tiêu 20%. Không miễn mục tiêu bắt buộc."
     },
     "G": {
       "status": "NEEDS_REWORK",
       "required": true,
       "evidence": [
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
-        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/5cbee68b82de77b65604c0722cd1744a5eb8ea7d/docs/APPROVED_SPEC_TTPT_OPT_001_R2.md"
+        "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
+        "docs/qa/opt-r2-aca5c49/browser/job.json",
+        "docs/qa/opt-r2-aca5c49/economy-run-identity-final.json"
       ],
-      "reason": "CI run48456407290 kết thúc failure do race setupQA V3; sửa đã qua8 focused runs và277 local checks, cần CI candidate mới."
+      "reason": "Workflow 48461291780 trên aca5c49 kết thúc failure do enforce performance. 277 browser check đã PASS; QA async P1 đã giải quyết, không có P0/P1 mở được biết trong phạm vi kiểm. Chưa đạt điều kiện CI toàn bộ PASS."
     },
     "H": {
-      "status": "NOT_STARTED",
+      "status": "BLOCKED",
       "required": true,
-      "evidence": [],
-      "reason": "Chờ toàn bộ A–G PASS; chưa tạo Preview hoặc deployment mới."
+      "evidence": [
+        "docs/qa/opt-r2-aca5c49/protected-state.json"
+      ],
+      "reason": "Chờ F/G PASS và toàn bộ điều kiện A–G. Chưa tạo Preview hoặc phát hành Beta mới cho aca5c49."
     },
     "I": {
       "status": "NOT_STARTED",
       "required": true,
-      "evidence": [],
-      "reason": "Chưa phát hànhV045; Beta hiện hữu vẫn V044e8d5584."
+      "evidence": [
+        "docs/qa/opt-r2-aca5c49/protected-state.json"
+      ],
+      "reason": "Chưa có deployment V0.4.5 để kiểm hậu phát hành; Beta hiện hữu vẫn e8d5584. Smoke local hoặc suite có tên Gate H không tạo bằng chứng Gate H/I release PASS."
     }
   },
   "tests": [
     {
       "id": "node",
-      "name": "Core and regression Node tests",
+      "name": "576 Node tests; no failures, skipped or cancelled tests",
       "kind": "unit",
       "required": true,
       "status": "PASS",
-      "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
       "command": "npm test",
-      "environment": "GitHub Actions ubuntu-26.04 20261129.15; Node 24.22.3; synthetic only",
-      "config_sha256": "3f63f9df9e87c222a1daaba0749cc5becaed7e685ffba1284dedea499b81db7f",
-      "run_at": "2026-12-10T02:34:56+00:00",
-      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290/job/148845486960",
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
-      "passed": 571,
+      "environment": "GitHub Actions ubuntu-26.04 image 20261207.23.1; Node v24.23.0; synthetic only",
+      "config_sha256": "ac9ba4516f2a7f397bd664de4e3f10e74378a91977fed21ba72b44af98894970",
+      "run_at": "2026-12-10T03:02:49.2631883Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/job/148862032592",
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
+      "passed": 576,
       "failed": 0,
       "skipped": 0
     },
     {
       "id": "build",
-      "name": "Build and archived source integrity",
+      "name": "Build: 127 assets; archive: 290 byte-identical tracked files; one combined verification",
       "kind": "build",
       "required": true,
       "status": "PASS",
-      "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
-      "command": "npm run build; git archive HEAD",
-      "environment": "GitHub Actions ubuntu-26.04 20261129.15; Node 24.22.3; synthetic only",
-      "config_sha256": "f649c7ac39c776084dd1d9eb75aeb55b119c8f5c2a88a0df32f4d7fce556043c",
-      "run_at": "2026-12-10T02:34:56+00:00",
-      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290/artifacts/16359337503",
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+      "command": "npm run build; git archive --format=zip --output=release/TTPT_V045_SOURCE.zip HEAD",
+      "environment": "GitHub Actions ubuntu-26.04 image 20261207.23.1; Node v24.23.0; synthetic only",
+      "config_sha256": "5f046d057ffe314d71352df01044f2b7b2e51b53fb691b5dd24940b8185d7acd",
+      "run_at": "2026-12-10T03:02:49.2631883Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16360454896",
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
       "passed": 1,
       "failed": 0,
       "skipped": 0
     },
     {
       "id": "legacy-economy",
-      "name": "20 guided 365-day, two 1095-day, six expansion natural cases",
+      "name": "20 guided 365-day + 2 guided 1095-day + 6 expansion 365-day simulations",
       "kind": "simulation",
       "required": true,
       "status": "PASS",
-      "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
       "command": "node qa/g8-natural-economy.mjs; node qa/g8-natural-long.mjs; node qa/exp002-natural-economy.mjs",
-      "environment": "GitHub Actions ubuntu-26.04 20261129.15; Node 24.22.3; synthetic only",
-      "config_sha256": "a10290967cccfb01e54d7c30beaac712a096015e4d16943e321c1f3a7d3a2687",
-      "run_at": "2026-12-10T02:34:56+00:00",
-      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290/artifacts/16358364501",
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
+      "environment": "GitHub Actions ubuntu-26.04 image 20261207.23.1; Node v24.23.0; synthetic only",
+      "config_sha256": "23cabdc004221ff623d75ce231ebe681bc04ec24c7870e00944be80f6c84849a",
+      "run_at": "2026-12-10T03:02:49.2631883Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362125682",
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
       "passed": 28,
       "failed": 0,
       "skipped": 0
     },
     {
       "id": "synthetic-power",
-      "name": "2400 companion pairs and 30 Boss fights; injected fixtures",
+      "name": "2400 companion pairs and 30 Boss fights; injected synthetic fixtures",
       "kind": "balance",
       "required": true,
       "status": "PASS",
-      "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
       "command": "node qa/exp002-balance.mjs",
-      "environment": "GitHub Actions ubuntu-26.04 20261129.15; Node 24.22.3; synthetic only",
-      "config_sha256": "0eab8c474c85bf2543eaee65ae7ccf85669f3b28bd6e19c6f055d0f645bfd1a3",
-      "run_at": "2026-12-10T02:34:56+00:00",
-      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290/artifacts/16358364501",
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
+      "environment": "GitHub Actions ubuntu-26.04 image 20261207.23.1; Node v24.23.0; synthetic only",
+      "config_sha256": "05a78be1f62a54e95eaa05f61c57e2e2905b84fb473229169c699ba25d23ba2a",
+      "run_at": "2026-12-10T03:02:49.2631883Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362125682",
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
       "passed": 2430,
       "failed": 0,
       "skipped": 0
     },
     {
       "id": "natural-r2",
-      "name": "60 natural cases, 1095 days, eight checkpoints",
+      "name": "60 natural cases × 1095 days, daily cadence, eight checkpoints",
       "kind": "simulation",
       "required": true,
       "status": "PASS",
-      "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
-      "command": "node qa/opt-natural-economy.mjs (6 shards, stride6, cadence1)",
-      "environment": "GitHub Actions ubuntu-26.04 20261129.15; Node 24.22.3; synthetic only",
-      "config_sha256": "581b05fda8a1d878787544a2c5767204121630d6227a0239ed753088803a9a07",
-      "run_at": "2026-12-10T02:34:56+00:00",
-      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+      "command": "node qa/opt-natural-economy.mjs",
+      "environment": "GitHub Actions ubuntu-26.04 image 20261129.15.1; Node v24.22.3; synthetic only",
+      "config_sha256": "21f8aec2ad0fd44c88e009ba7eb64d3adde17509db507fe31bffb63c1a417f9f",
+      "run_at": "2026-12-10T03:02:49.1297881Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362352043",
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
       "passed": 60,
       "failed": 0,
       "skipped": 0
     },
     {
       "id": "offline-r2",
-      "name": "24 offline cases, capped 8/12h, two crash resumes",
+      "name": "24 offline cases, caps 8/12h and two crash-resume subsets",
       "kind": "integration",
       "required": true,
       "status": "PASS",
-      "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
       "command": "node qa/opt-offline-soak.mjs",
-      "environment": "GitHub Actions ubuntu-26.04 20261129.15; Node 24.22.3; synthetic only",
-      "config_sha256": "5ce4d933a2cfd5bfd419d9b4100e56aa394a55a2b70e6f05cbc6aa9ad8bd7d77",
-      "run_at": "2026-12-10T02:34:56+00:00",
-      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290/artifacts/16359720462",
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
+      "environment": "GitHub Actions ubuntu-26.04 image 20261129.15.1; Node v24.22.3; synthetic only",
+      "config_sha256": "6f367d71ad3fbe2c0f69c1e9c0da521bcef476789d9d67998322bcfae29475d1",
+      "run_at": "2026-12-10T03:02:48.9519744Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362006281",
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
       "passed": 24,
       "failed": 0,
       "skipped": 0
     },
     {
       "id": "artifact-consistency",
-      "name": "67-file exact-SHA economy evidence verifier",
+      "name": "One exact-SHA aggregation verdict over 67 files; local/CI agree",
       "kind": "artifact",
       "required": true,
       "status": "PASS",
-      "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
-      "command": "node qa/verify-opt-ci.mjs <downloaded-economy> 5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
-      "environment": "GitHub Actions ubuntu-26.04 20261129.15; Node 24.22.3; synthetic only",
-      "config_sha256": "2be2a1b1a34606eed3023ed1bcf94626e03a5ad08e92e064b90c7d0b3bd2c0aa",
-      "run_at": "2026-12-10T02:34:56+00:00",
-      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/qa/opt-r2-5cbee68/economy-verification.json",
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+      "command": "node qa/verify-opt-ci.mjs qa-ci-input \"$GITHUB_SHA\"",
+      "environment": "GitHub Actions ubuntu-26.04 image 20261129.15.1; Node v24.22.3; synthetic only",
+      "config_sha256": "b9fdfc411a5f1bf373a595b1ce6fde7bfde882242ef34e5c10e9d2b7821d3b88",
+      "run_at": "2026-12-10T03:13:00.0908754Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362352043",
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
       "passed": 1,
       "failed": 0,
       "skipped": 0
     },
     {
       "id": "browser-ci",
-      "name": "CI Chromium: 55 legacy checks completed, V3 harness timeout",
+      "name": "277 workflow assertions; 134 storage cases and 20000 commits are nested coverage, not additional browser checks",
       "kind": "browser",
       "required": true,
-      "status": "FAIL",
-      "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+      "status": "PASS",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
       "command": "node qa/g8-browser-runner.mjs",
-      "environment": "GitHub Actions ubuntu-26.04 20261129.15; Node 24.22.3; synthetic only",
-      "config_sha256": "ebf2b8d93eecd934f01a83a40ec7bbb0ec8cbd3304633a2b92bc40ff41c1bee8",
-      "run_at": "2026-12-10T02:34:56+00:00",
-      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290/artifacts/16360110556",
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
-      "passed": 55,
-      "failed": 1,
+      "environment": "GitHub Actions ubuntu-26.04 image 20261129.15.1; Node v24.22.3; Chromium 158.0.8127.88 with emulation; synthetic only",
+      "config_sha256": "4b95365fd22ef77b7a02688d6ca1077c5e7772b219775d0bb6408b1358715f14",
+      "run_at": "2026-12-10T03:02:48.9533819Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16361671496",
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
+      "passed": 277,
+      "failed": 0,
       "skipped": 0
     },
     {
       "id": "performance-ci",
-      "name": "R2 performance thresholds; not executed after E2E failure",
+      "name": "Six independent R2 targets: four PASS and two HOLD; required gate fails",
       "kind": "performance",
       "required": true,
-      "status": "NOT_VERIFIED",
-      "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
-      "command": "node qa/opt-performance-gate.mjs",
-      "environment": "CI step skipped after V3 harness failure; local controlled measurements remain below cold boot and memory targets",
-      "config_sha256": "48158591152929a0537af1edb594e00222cfc1ac2d84d098e3647e965af90f93",
-      "run_at": null,
-      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290",
+      "status": "FAIL",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+      "command": "node qa/opt-core-performance.mjs .qa-baseline-v044 qa/results/opt-core-baseline.json; node qa/opt-core-performance.mjs . qa/results/opt-core-candidate.json; node qa/opt-browser-performance.mjs .qa-baseline-v044; node qa/opt-performance-gate.mjs",
+      "environment": "GitHub Actions ubuntu-26.04 image 20261129.15.1; Node v24.22.3; Chromium 158.0.8127.88 with emulation; synthetic only",
+      "config_sha256": "3e4e17a923447cfdf74e43b33c6b8e9276c1580c777a5eb925d061a3dc559289",
+      "run_at": "2026-12-10T03:02:48.9533819Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16361671496",
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
+      "passed": 4,
+      "failed": 2,
+      "skipped": 0
+    },
+    {
+      "id": "ci-workflow",
+      "name": "Overall exact-SHA workflow failure; browser E2E passed but performance enforcement failed",
+      "kind": "pipeline",
+      "required": true,
+      "status": "FAIL",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+      "command": "GitHub Actions player-beta-ci.yml push workflow",
+      "environment": "GitHub Actions ubuntu-26.04; regression Node v24.23.0; browser, six natural shards, offline and aggregate Node v24.22.3; runner image versions recorded per job; synthetic only",
+      "config_sha256": "5a2608465805d0b7df1ce37d5111f7213387ce1ba3036c7bc783a0da0deb3fe1",
+      "run_at": "2026-12-10T03:02:44Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
+      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780",
       "passed": 0,
-      "failed": 0,
-      "skipped": 1
+      "failed": 1,
+      "skipped": 0
     }
   ],
   "deployment": {
@@ -264,59 +291,132 @@
   "save": {
     "observed_version": 8,
     "target_version": 8,
-    "migration_policy": "Giữ saveVersion8; optimization.version1 tùy chọn. IDBschema3 additive, giữ nguyên raw originals/unknown fields. Không downgrade hoặc xóa dữ liệu khi rollback.",
-    "backup_ref": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/5cbee68b82de77b65604c0722cd1744a5eb8ea7d/docs/RECOVERY_OPT_STORAGE.md"
+    "migration_policy": "Giữ saveVersion 8, optimization.version 1 tùy chọn; IndexedDB schema 3 additive. Current/backup/revision/receipts/preserved atomic; giữ unknown keys và raw originals. Không hạ schema hoặc xóa DB khi rollback; dùng compatible read-only recovery reader.",
+    "backup_ref": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/aca5c493591d68cd2e981982ad82fedf5ad86c3e/docs/RECOVERY_OPT_STORAGE.md"
   },
   "risks": [
     {
       "id": "PERF-COLD-HEAP",
       "severity": "P2",
       "status": "OPEN",
-      "description": "Release-blocking GateF: cold boot và retained JS heap chưa đạt30%/20%. Không thay metric/threshold."
+      "description": "Chặn phát hành tại Gate F: cold boot giảm 17,0915904832% < 30%; whole retained JS heap giảm 5,0697769009% < 20%. Giữ nguyên metric, baseline và threshold."
+    },
+    {
+      "id": "QA-ASYNC-WAIT",
+      "severity": "P1",
+      "status": "RESOLVED",
+      "description": "Harness hiểu Promise<false> là truthy đã được sửa bằng awaited polling và document/account/writer guard. CI aca5c49 đạt 277 browser check, gồm đủ 6 V3 và 9 PWA. Không sửa runtime để che lỗi QA."
     },
     {
       "id": "QA-V3-RACE",
       "severity": "P2",
       "status": "RESOLVED",
-      "description": "Race fixture đã tái hiện và sửa chỉ trongQA;8 focused runs+277 local checks đạt; CI mới vẫn bắt buộc."
+      "description": "Fixture V3 dùng writer đã chọn và handoff khi reload; CI đúng aca5c49 xác nhận toàn bộ V3 đạt, thay bằng chứng local lịch sử."
     },
     {
       "id": "NATURAL-PACING",
       "severity": "P2",
       "status": "OPEN",
-      "description": "Trong workload60giây/ngày,57/60 dừng dưới ngưỡng đột phá50%,0/60 cókhôi lỗi; không tuyên bố cân bằng toàn bộ endgame."
+      "description": "Workload 60 giây automation/ngày cộng chuẩn bị qua public API: 57/60 ca còn dưới chance 50%, 0/60 có khôi lỗi, 17 AUTO có thực thi. Chưa chứng minh cân bằng mọi lối chơi/endgame hoặc đường khôi lỗi tự nhiên."
     },
     {
       "id": "PHYSICAL-DEVICES",
       "severity": "P3",
       "status": "OPEN",
-      "description": "Chưa kiểm Android/iOS vật lý hoặc Safari/Firefox; không đồng nhất Chromium emulation với thiết bị thật."
+      "description": "Android/iOS vật lý và Safari/Firefox chưa được kiểm trực tiếp. Chromium emulation không đại diện cho bằng chứng thiết bị thật."
     },
     {
       "id": "DRIVE-MIRROR",
       "severity": "P3",
       "status": "OPEN",
-      "description": "Auto-review từ chối Drive upload vì chưa xác nhận đích tiết lộ metadata riêng tư; không retry, checkpoint ởGit được chủ dự án cho phép."
+      "description": "Mirror Drive chưa cập nhật sau lần automatic approval review từ chối trước đó; không retry trong checkpoint này. Hồ sơ được chuẩn bị để commit vào Git theo quyền hiện có."
     }
   ],
   "artifacts": [
     {
-      "id": "CI-SOURCE-ARTIFACT-5CBEE68",
-      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48456407290/artifacts/16359337503",
-      "sha256": "3e3484aa5e347f8d8ed16c7558d354107033b27d4e1a56b48aa16ba6ae407ce9",
-      "source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d"
+      "id": "ACA5C49-SOURCE-OUTER-16360454896",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16360454896",
+      "sha256": "ff8a5669edc3faa46ef3c619e895b47e0285c20b8df3801745162e66872d09f7",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    },
+    {
+      "id": "ACA5C49-REGRESSION-OUTER-16362125682",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362125682",
+      "sha256": "2ee69aba270801d60ca63fb5c60ef93ff8f76ec521e30076dc1e83bcc9ab8035",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    },
+    {
+      "id": "ACA5C49-BROWSER-OUTER-16361671496",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16361671496",
+      "sha256": "c1e1ef373b0710bb5352c7c14ded67ac192ec4b699fa62e751cdaa778895de5a",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    },
+    {
+      "id": "ACA5C49-INNER-SOURCE-ZIP-TTPT_V045_SOURCE.zip",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16360454896",
+      "sha256": "7e443a5ae19a13411593a62193a12198d16965d4c74bb0aabfc345753cd80083",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    },
+    {
+      "id": "ACA5C49-TTPT-V045-natural-0-16362500354",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362500354",
+      "sha256": "944b1a79522508e6c4cc9f987fb0c6685b8dca766b105899b49a8ab3cbeb092c",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    },
+    {
+      "id": "ACA5C49-TTPT-V045-natural-1-16361192969",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16361192969",
+      "sha256": "fed3553403656fc6123a5b963a815d1a1d0d4f9ae55539ba5539e45c7bda59c7",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    },
+    {
+      "id": "ACA5C49-TTPT-V045-natural-2-16362546656",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362546656",
+      "sha256": "eb73d5003c65b3f9dba586ed831a790f5ed745e8e82a5e12276c69b8318b0440",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    },
+    {
+      "id": "ACA5C49-TTPT-V045-natural-3-16361619215",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16361619215",
+      "sha256": "61335230bbedfe6de0c18642e9a87130a68b82a7ef1ea6cbbe294187e37276a2",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    },
+    {
+      "id": "ACA5C49-TTPT-V045-natural-4-16362505613",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362505613",
+      "sha256": "6ca21a56f21385e19d75c5beb4ba6beea92661ebc1aabc8b38e7ae3d6c202698",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    },
+    {
+      "id": "ACA5C49-TTPT-V045-natural-5-16361996013",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16361996013",
+      "sha256": "c0056a8167af360753bb95d47e8e86c1d2c92944205edb9838e85eb08fd88b23",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    },
+    {
+      "id": "ACA5C49-TTPT-V045-offline-automation-16362006281",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362006281",
+      "sha256": "ebffb850a9075ba6b4ed96f3090008ae477f1e9bd50278a5ab36330092d4af27",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
+    },
+    {
+      "id": "ACA5C49-TTPT-V045-economy-verification-16362352043",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48461291780/artifacts/16362352043",
+      "sha256": "2e7802e1c22ebe2f162485638dc7eed034db07094f266b8da1c5e715dc110d2a",
+      "source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e"
     }
   ],
   "next_actions": [
-    "Commit bản sửaQA V3, thống kê tổngbrowser và count-only codex optimization.",
-    "Chạy CI candidate mới; xác minh đầy đủsourceSHA,60natural,24offline,browser/storage vàperformance.",
-    "Chỉ đi GateH/I sau toàn bộgatebắtbuộcPASS; main/STABLE/Beta hiện hành giữ nguyên."
+    "Tiếp tục nghiên cứu cold boot và whole retained JS heap trong phạm vi đã duyệt; nghiên cứu catalog hiện thời chưa thuộc candidate aca5c49 và chưa được nhận vào checkpoint này.",
+    "Chỉ chấp nhận tối ưu sau khi giữ nguyên semantics, bảo toàn dữ liệu và đạt phép đo theo cùng baseline/protocol; không đổi targets để vượt gate.",
+    "Đóng băng SOURCE_SHA mới nếu có thay đổi được nhận; chạy lại các gate bị tác động và CI bắt buộc đúng SHA, giữ evidence aca5c49 như checkpoint lịch sử.",
+    "Chỉ đi Gate H/I sau mọi gate bắt buộc PASS và không còn P0/P1; hiện chưa tạo Preview/Beta mới, không merge main hoặc ghi đè STABLE."
   ],
-  "updated_at": "2026-12-10T09:41:33+07:00",
+  "updated_at": "2026-12-10T10:18:40+07:00",
   "observations": {
-    "observed_head_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
-    "checkpoint_source_sha": "4010e1b5295f6a778fc00b49f79925abd5d8127e",
+    "observed_head_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+    "checkpoint_source_sha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
     "beta_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-    "observed_at": "2026-12-10T09:41:33+07:00"
+    "observed_at": "2026-12-10T10:07:30+07:00"
   }
 }
