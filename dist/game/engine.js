@@ -215,6 +215,19 @@ function cultivationMultiplier(c,second){
  lastCultivationSeed=c.seed;lastCultivationSecond=second;lastCultivationRealm=realm;
  return lastCultivationRoll=hash<chance/100*4294967296?100+bonus:100;
 }
+// Count every seeded roll using only 32-bit arithmetic. The caller bounds
+// each segment before a high-word change and keeps integer totals exact.
+function cultivationCriticalCount(mixedSeed,low,count,threshold){
+  let hits=0;
+  for(let i=0;i<count;i++,low=(low+1)|0){
+    let hash=(mixedSeed^Math.imul(low,0x9e3779b1))>>>0;
+    hash=Math.imul(hash^(hash>>>16),0x7feb352d);
+    hash=Math.imul(hash^(hash>>>15),0x846ca68b);
+    hash=(hash^(hash>>>16))>>>0;
+    if(hash<threshold)hits++;
+  }
+  return hits;
+}
 // Exact bulk path: sum the original seeded per-second roll, but defer
 // expensive BigInt transactions until the end. No approximation or new RNG.
 function bulkCultivation(c,ms,offline,now) {
@@ -223,17 +236,16 @@ function bulkCultivation(c,ms,offline,now) {
   let t=start,weighted=0,total=0n;
   if(t%1000){const part=Math.min(end-t,1000-t%1000);weighted+=part*cultivationMultiplier(c,Math.floor(t/1000));t+=part;}
   const seconds=Math.floor((end-t)/1000);
-  const first=Math.floor(t/1000),seed=seedNumber(c.seed),crit=cultivationCriticalInfo(c),threshold=crit.chance/100*4294967296;
-  // Integer accumulation removes one BigInt allocation and realm lookup per
-  // second while retaining every original seeded roll, including 2^32 wrap.
-  for(let i=0;i<seconds;i++){
-    const second=first+i,lo=second|0,hi=Math.floor(second/4294967296);
-    let hash=(seed^Math.imul(lo,0x9e3779b1)^Math.imul(hi,0x85ebca6b))>>>0;
-    hash=Math.imul(hash^(hash>>>16),0x7feb352d);
-    hash=Math.imul(hash^(hash>>>15),0x846ca68b);
-    hash=(hash^(hash>>>16))>>>0;
-    weighted+=1000*(hash<threshold?100+crit.bonus:100);
-    if(i%1000000===999999){total+=BigInt(weighted);weighted=0;}
+  let first=Math.floor(t/1000),remaining=seconds;
+  const seed=seedNumber(c.seed),crit=cultivationCriticalInfo(c),threshold=crit.chance/100*4294967296;
+  // At most 2e11 weighted units per segment, below the exact-integer limit.
+  // Splitting at 2^32 seconds preserves the original low/high-word hash.
+  while(remaining>0){
+    const count=Math.min(remaining,1000000,4294967296-(first>>>0));
+    const mixedSeed=seed^Math.imul(Math.floor(first/4294967296),0x85ebca6b);
+    const hits=cultivationCriticalCount(mixedSeed,first|0,count,threshold);
+    total+=BigInt(count*100000+hits*crit.bonus*1000);
+    first+=count;remaining-=count;
   }
   t+=seconds*1000;
   if(t<end)weighted+=(end-t)*cultivationMultiplier(c,Math.floor(t/1000));
