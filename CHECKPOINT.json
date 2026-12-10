@@ -1,105 +1,65 @@
 {
   "schema": "ttpt-checkpoint-v1",
   "project": "Tu Tien Phi Thang",
-  "spec_id": "TTPT-EXP-002-R2",
-  "version": "0.4.4-alpha.1",
+  "spec_id": "TTPT-OPT-001-R2",
+  "version": "0.4.5-beta.1",
   "save_version": 8,
-  "approved_scope": "beta_after_qa",
-  "source_branch": "development/consolidated-source",
-  "source_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-  "source_state": "Immutable exact-SHA release source; CI success, Preview verified, Beta READY and13 unauthenticated HTTP assets match source bytes",
-  "gate": "I",
-  "gate_status": "PASS",
-  "tests": [
+  "approved_scope": "all_OPT01_15_Auto24_Strategies6_UI20_GatesA_I",
+  "source_branch": "feature/ttpt-opt-001-v045",
+  "source_sha": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
+  "source_tree": "8b13283176297d0f3b243f452556585bee6a66df",
+  "base_sha": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
+  "gate": "B",
+  "gate_status": "IN_PROGRESS",
+  "status": "IMPLEMENTING",
+  "gates": [
     {
-      "name": "node",
+      "gate": "A",
       "status": "PASS",
-      "passed": 264,
-      "failed": 0,
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391",
-      "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165"
+      "evidence": "docs/APPROVED_SPEC_TTPT_OPT_001_R2.md"
     },
     {
-      "name": "build",
-      "status": "PASS",
-      "passed": 1,
-      "failed": 0,
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391",
-      "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165"
+      "gate": "B",
+      "status": "IN_PROGRESS",
+      "evidence": null
     },
     {
-      "name": "chromium",
-      "status": "PASS",
-      "passed": 92,
-      "failed": 0,
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391",
-      "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165"
+      "gate": "C",
+      "status": "PENDING",
+      "evidence": null
     },
     {
-      "name": "natural-365-days",
-      "status": "PASS",
-      "passed": 20,
-      "failed": 0,
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391",
-      "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165"
+      "gate": "D",
+      "status": "PENDING",
+      "evidence": null
     },
     {
-      "name": "natural-1095-days",
-      "status": "PASS",
-      "passed": 2,
-      "failed": 0,
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391",
-      "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165"
+      "gate": "E",
+      "status": "PENDING",
+      "evidence": null
     },
     {
-      "name": "R2-natural-365-days",
-      "status": "PASS",
-      "passed": 6,
-      "failed": 0,
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391",
-      "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165"
+      "gate": "F",
+      "status": "PENDING",
+      "evidence": null
     },
     {
-      "name": "injected-companion-pairs",
-      "status": "PASS",
-      "passed": 2400,
-      "failed": 0,
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391",
-      "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165"
+      "gate": "G",
+      "status": "PENDING",
+      "evidence": null
     },
     {
-      "name": "injected-boss-battles",
-      "status": "PASS",
-      "passed": 30,
-      "failed": 0,
-      "ci_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391",
-      "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165"
+      "gate": "H",
+      "status": "PENDING",
+      "evidence": null
     },
     {
-      "name": "preview-live-ui",
-      "status": "PASS",
-      "passed": 10,
-      "failed": 0,
-      "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-      "evidence": "preview-browser-smoke.json"
-    },
-    {
-      "name": "beta-public-assets",
-      "status": "PASS",
-      "passed": 13,
-      "failed": 0,
-      "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-      "evidence": "beta-public-assets.json"
-    },
-    {
-      "name": "beta-public-browser",
-      "status": "PASS",
-      "passed": 1,
-      "failed": 0,
-      "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-      "evidence": "beta-browser-smoke.json"
+      "gate": "I",
+      "status": "PENDING",
+      "evidence": null
     }
   ],
+  "tests": [],
   "deployment": {
     "target": "production",
     "project_id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
@@ -114,128 +74,6 @@
     "source": "redeploy from verified Preview ID; withLatestCommit=false; production rebuilt and verified",
     "alias_verified": true
   },
-  "gates": [
-    {
-      "gate": "A",
-      "status": "PASS",
-      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391"
-    },
-    {
-      "gate": "B",
-      "status": "PASS",
-      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391"
-    },
-    {
-      "gate": "C",
-      "status": "PASS",
-      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391"
-    },
-    {
-      "gate": "D",
-      "status": "PASS",
-      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391"
-    },
-    {
-      "gate": "E",
-      "status": "PASS",
-      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391"
-    },
-    {
-      "gate": "F",
-      "status": "PASS",
-      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391"
-    },
-    {
-      "gate": "G",
-      "status": "PASS",
-      "evidence": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391"
-    },
-    {
-      "gate": "H",
-      "status": "PASS",
-      "evidence": "Verified Preview dpl_Csd8313jaftgGAofupULBNczE39M exacte8d5584;10 live UI groups PASS; production created from Preview after user authorization"
-    },
-    {
-      "gate": "I",
-      "status": "PASS",
-      "evidence": "Beta dpl_wgYwiU1x4SZ5tRCpnzsALxMpy3ut READY; alias matches;13 unauthenticated HTTP200/exactbytes; publicbrowserPASS; scopedlogs0error/fatal; checkpoint"
-    }
-  ],
-  "risks": [
-    "Physical Android/iOS, Safari/Firefox, long-run device FPS/RAM/battery not verified",
-    "Client-side save system; not server-authoritative anti-cheat or proven multi-device account sync",
-    "Rollback code reader7 cannot load save8; retain save8 and preserved originals; never destructive downgrade",
-    "An already open PWA may display the previous cached shell until one online reload; verified without storage clearing",
-    "No matching server errors in the short observed window does not guarantee all clients error-free"
-  ],
-  "artifacts": [
-    {
-      "name": "Consolidated private checkpoints",
-      "url": "https://drive.google.com/drive/folders/1vErDAu419vT_tYtGgMtwiN5EyxjGDzpY"
-    },
-    {
-      "name": "Verified source before cleanup",
-      "id": "1SHWNw0J-KYxSnDIr81m2hLwS0RC9SrwQ",
-      "sha256": "62e766950c7b85bfa8f55e1a383a210aaecb2b5174c0831d2524db5675dc49b2"
-    },
-    {
-      "name": "Exact-SHA CI evidence",
-      "id": "1lCBfQEn9URDM7aWiHOG5rXXkYiOHNP9A",
-      "sha256": "11f83176c2015170948d2d510508f013c1be0cea795573e337ad506e6ead6b56"
-    },
-    {
-      "name": "Final source",
-      "url": "https://drive.google.com/file/d/1DLbF9KwwhrUu7IXZcqUCtAvs_lu0HiPK/view",
-      "id": "1DLbF9KwwhrUu7IXZcqUCtAvs_lu0HiPK",
-      "sha256": "f251f8ddc8e6527bb88df0fa327fd286d3f408fe4c09cc442ba752c241a7b34a"
-    },
-    {
-      "name": "TTPT_V044_FINAL_QA_e8d5584.zip",
-      "id": "1LLKw0Qfua6Un0aV3WxbTO_P_2kc56XY0",
-      "url": "https://drive.google.com/file/d/1LLKw0Qfua6Un0aV3WxbTO_P_2kc56XY0/view?usp=drivesdk",
-      "sha256": "f471a9b74eb0f6f09501fbf7cc7546b026428c2dd33a73b1c5e7f9895f2ce3b8"
-    },
-    {
-      "name": "TTPT_V044_NGHIEM_THU_20261210.md",
-      "id": "1Abc939jbdwpgzcUFQvB0gYp5wFuf51up",
-      "url": "https://docs.google.com/document/d/1Abc939jbdwpgzcUFQvB0gYp5wFuf51up/edit?usp=drivesdk&ouid=111712437498666404276&rtpof=true&sd=true",
-      "sha256": "bc409e88af50b64dd0275eafd218e369cf10b6ea72cb673f1d2abd17c2934e05"
-    },
-    {
-      "id": "1xmM-G0JA7kRtHuSqGZLzjLD5CVTKtVhh",
-      "url": "https://docs.google.com/document/d/1xmM-G0JA7kRtHuSqGZLzjLD5CVTKtVhh/edit?usp=drivesdk&ouid=111712437498666404276&rtpof=true&sd=true",
-      "name": "TTPT_V044_RELEASE_20261210.md",
-      "sha256": "1b0a0fcdf87e45537158409627a3e55c61eb74194a6dfc68d669ca62c16ec568",
-      "size": 14895
-    },
-    {
-      "id": "1gRIi7uBrQCbEuznTkX3yEXANuigd1Px6",
-      "url": "https://drive.google.com/file/d/1gRIi7uBrQCbEuznTkX3yEXANuigd1Px6/view?usp=drivesdk",
-      "name": "TTPT_V044_RELEASE_EVIDENCE_20261210.zip",
-      "sha256": "bea23cdb8b08c927e7846f44388bc7dfd5318e834900e573e1610c40daefd049",
-      "size": 3252773
-    }
-  ],
-  "next_actions": [],
-  "updated_at": "2026-12-10T01:33:10.538016+07:00",
-  "source_tree": "ea9af03dfbe30be7637a23394344c64fae5670d3",
-  "base_sha": "caddce14d41f2504c23c9812c8611a7399cf057c",
-  "status": "BETA_RELEASED",
-  "ci": {
-    "id": 48371212391,
-    "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48371212391",
-    "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-    "status": "completed",
-    "conclusion": "success"
-  },
-  "cleanup": {
-    "trashed": 25,
-    "pending": 0,
-    "permanent_delete": false,
-    "receipts": "docs/CLEANUP_RECEIPTS_20261210.json",
-    "audit": "docs/CLEANUP_MANIFEST_20261210.json"
-  },
-  "runtime_verified_predecessor": "c9375589179c48ddd91b2ad1264652018a3be13b",
   "current_beta": {
     "url": "https://tu-tien-phi-thang-beta.vercel.app/",
     "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
@@ -243,77 +81,16 @@
     "version": "0.4.4-alpha.1",
     "status": "READY"
   },
-  "physical_device_qa": "NOT_VERIFIED",
-  "quality_status": "QA_PASS_WITH_LIMITATIONS",
-  "release_source_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-  "release_name": "Vạn Pháp Đồng Tu — Phàm Giới Thiên",
-  "release_channel": "beta",
-  "authorization": {
-    "scope": "Preview and Beta to complete Gates H–I",
-    "explicit_user_text": "Cho phép Preview và Beta để hoàn tất Gate H–I; giữ nguyên STABLE, main, dữ liệu người chơi và giới hạn chi phí.",
-    "supersedes": "Prior no-deploy restriction for this release only",
-    "no_new_paid_services": true
-  },
-  "preview": {
-    "id": "dpl_Csd8313jaftgGAofupULBNczE39M",
-    "url": "https://tu-tien-phi-thang-beta-dafyxd7yn-tu-tien-phi-thang.vercel.app/",
-    "sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-    "status": "READY",
-    "browser_smoke": "PASS",
-    "synthetic_only": true,
-    "http_checks": 13,
-    "exact_asset_hashes": 12,
-    "index_source_prefix_match": true,
-    "index_difference": "Only Vercel Preview feedback toolbar script appended"
-  },
-  "post_release": {
-    "https_assets": {
-      "status": "PASS",
-      "passed": 13,
-      "total": 13,
-      "exact_hashes": 13,
-      "checked_at": "2026-12-10T01:30:08.803554+07:00",
-      "no_authentication_sent": true,
-      "file": "beta-public-assets.json"
-    },
-    "public_browser": {
-      "source_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-      "deployment_id": "dpl_wgYwiU1x4SZ5tRCpnzsALxMpy3ut",
-      "url": "https://tu-tien-phi-thang-beta.vercel.app/",
-      "status": "PASS",
-      "observed": "V0.4.4-alpha.1 Vạn Pháp Đồng Tu, new VAN PHAP navigation visible; guest/no character",
-      "pwa_update": {
-        "initial_cached_version": "0.4.2-beta.1",
-        "after_one_reload": "0.4.4-alpha.1",
-        "storage_cleared": false,
-        "service_worker_unregistered": false
-      },
-      "player_data_modified_by_qa": false,
-      "console": {
-        "error_records": 2,
-        "extension_errors_excluded": 2,
-        "non_extension_errors": 0
-      },
-      "physical_device": false
-    },
-    "runtime_logs": {
-      "deployment_id": "dpl_wgYwiU1x4SZ5tRCpnzsALxMpy3ut",
-      "levels": [
-        "error",
-        "fatal"
-      ],
-      "from": "2026-12-09T18:15:31.851Z",
-      "to": "2026-12-09T18:30:31.851Z",
-      "result": "No logs found for the specified criteria.",
-      "limitation": "Short observed server-log window; does not prove all browser clients error-free."
-    }
-  },
-  "rollback": {
-    "deployment_id": "dpl_HytgNojn1EmcbedpWoRKigUx7sxs",
-    "source_sha": "705001944bda91bcf81da02585a3b5bf220b6f30",
-    "save_version": 7,
-    "warning": "Reader7 cannot read save8; retain save8/preserved data. No destructive downgrade."
-  },
+  "risks": [
+    "Physical-device QA not yet verified",
+    "Performance and compatibility gates pending; Beta must not be released until gates pass"
+  ],
+  "next_actions": [
+    "Implement gameplay, storage and UI",
+    "Run exact-source QA and balance",
+    "Create verified Preview, then Beta only after all release criteria pass"
+  ],
+  "updated_at": "2026-12-10T08:36:11.603894+07:00",
   "preserved": {
     "main_sha": "f755eec6d586f13d57df3da1265fd49afa946d04",
     "main_changed": false,
@@ -324,15 +101,17 @@
     "beta_origin_changed": false,
     "git_auto_deploy_enabled": false
   },
-  "cost": {
-    "plan": "hobby",
-    "existing_project": true,
-    "new_services": false
+  "authorization": {
+    "explicit_user_text": "PHÊ DUYỆT TTPT-OPT-001-R2 – V0.4.5 Căn Cơ Vững Đạo. @Tu Tiên DevOps tự động thực hiện các tiến trình cho đến Gate I",
+    "preview_and_beta": true,
+    "no_new_paid_services": true,
+    "synthetic_only": true
   },
-  "checkpoint_policy": {
-    "runtime": "Keep release source e8d55847901d47d1b8a22caa79dd65c05a338165 immutable; any receipt commit changes documentation only",
-    "archive": "Persist release evidence privately; earlier no-deploy checkpoint remains historical",
-    "version_label": "Runtime remains0.4.4-alpha.1 on beta channel; no untested version-only code change",
-    "evidence_snapshot": "Archive contains the checkpoint before adding its own artifact ID/hash; this standalone checkpoint is the final release receipt."
-  }
+  "artifacts": [
+    {
+      "name": "Verified V044 source",
+      "id": "1DLbF9KwwhrUu7IXZcqUCtAvs_lu0HiPK",
+      "sha256": "f251f8ddc8e6527bb88df0fa327fd286d3f408fe4c09cc442ba752c241a7b34a"
+    }
+  ]
 }
