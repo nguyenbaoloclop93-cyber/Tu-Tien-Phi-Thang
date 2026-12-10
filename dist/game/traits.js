@@ -168,8 +168,26 @@ export const MERIDIANS = catalog([
   ['yinWei','Âm Duy Mạch',9,4,{rate:.018,insight:.006},'Liên kết các âm kinh cho thổ nạp đều và tâm trí an định.'],
   ['yangWei','Dương Duy Mạch',9,4,{mana:.018,elemental:.008},'Nối dương kinh với tứ chi để dẫn pháp lực đến đầu ngón tay.'],
   ['yinQiao','Âm Kiều Mạch',13,4,{hp:.015,statusResist:.009},'Giữ trục chân trong vững trước biến động của khí huyết.'],
-  ['yangQiao','Dương Kiều Mạch',13,4,{speed:.018,dodge:.006},'Mở khí lộ ở chân ngoài, giúp đổi bộ nhanh và né đòn.']
-], (id, name, stage, max, bonus, desc) => ({id, name, stage, max, bonus, desc}));
+  ['yangQiao','Dương Kiều Mạch',13,4,{speed:.018,dodge:.006},'Mở khí lộ ở chân ngoài, giúp đổi bộ nhanh và né đòn.'],
+  ['main_lung','Thủ Thái Âm Phế Kinh',1,3,{hp:.008,rate:.006},'Điều tức mở đầu vòng mười hai chính kinh.',null],
+  ['main_largeIntestine','Thủ Dương Minh Đại Trường Kinh',1,3,{def:.008,statusResist:.003},'Dẫn trọc khí ra khỏi vòng vận công.','main_lung'],
+  ['main_stomach','Túc Dương Minh Vị Kinh',5,3,{hp:.01,pillPower:.005},'Tích dưỡng khí huyết để tiếp nhận dược lực.','main_largeIntestine'],
+  ['main_spleen','Túc Thái Âm Tỳ Kinh',5,3,{rate:.008,def:.006},'Chuyển tinh khí qua kinh lạc và giữ thân vững.','main_stomach'],
+  ['main_heart','Thủ Thiếu Âm Tâm Kinh',9,3,{mana:.01,statusResist:.004},'Giữ linh đài tỉnh táo trước ngoại tà.','main_spleen'],
+  ['main_smallIntestine','Thủ Thái Dương Tiểu Trường Kinh',9,3,{atk:.008,pierce:.003},'Phân thanh trọc thành kình lực xuyên thấu.','main_heart'],
+  ['main_bladder','Túc Thái Dương Bàng Quang Kinh',13,3,{def:.01,resist:.003},'Dẫn khí dọc lưng để phân tán chấn lực.','main_smallIntestine'],
+  ['main_kidney','Túc Thiếu Âm Thận Kinh',13,3,{mana:.012,hp:.006},'Giữ tinh nguyên bền trong những trận dài.','main_bladder'],
+  ['main_pericardium','Thủ Quyết Âm Tâm Bào Kinh',17,3,{statusResist:.006,insight:.004},'Bảo vệ thần niệm khi tham ngộ hoặc giao chiến.','main_kidney'],
+  ['main_tripleBurner','Thủ Thiếu Dương Tam Tiêu Kinh',17,3,{speed:.01,elemental:.004},'Nối ba tiêu để pháp lực lưu chuyển mau hơn.','main_pericardium'],
+  ['main_gallbladder','Túc Thiếu Dương Đởm Kinh',21,3,{crit:.004,atk:.008},'Quyết đoán chọn thời điểm phát lực.','main_tripleBurner'],
+  ['main_liver','Túc Quyết Âm Can Kinh',21,3,{rate:.008,dodge:.003},'Khép vòng chính kinh, điều hòa khí tức và thân pháp.','main_gallbladder']
+], (id, name, stage, max, bonus, desc, previous=null) => ({id, name, stage, max, bonus, desc, previous,kind:id.startsWith('main_')?'primary':'extraordinary'}));
+
+export const PRIMARY_MERIDIAN_IDS=Object.freeze(Object.keys(MERIDIANS).filter(id=>MERIDIANS[id].kind==='primary'));
+export const EXTRAORDINARY_MERIDIAN_IDS=Object.freeze(Object.keys(MERIDIANS).filter(id=>MERIDIANS[id].kind==='extraordinary'));
+export function meridianDepth(id){
+ return Math.max(0,PRIMARY_MERIDIAN_IDS.indexOf(id));
+}
 
 export const INHERITANCES = catalog([
   ['sword','Thanh Vân Kiếm Tôn','mountain',5,8,false,{pierce:.012},

@@ -21,7 +21,9 @@ function make(stage=25){
 }
 function learn(c,id){if(!c.dao.library[id]?.learned){grantBook(c,id);perform(c,'learn',id)}}
 test('content counts, unique effects, reachable sources and skill links',()=>{
- for(const [data,n] of [[PATHS,10],[SCROLLS,100],[ARTS,60],[ELEMENTS,15],[PHYSIQUES,18],[GIFTS,40],[NODES,48],[MERIDIANS,8],[INHERITANCES,10],[DAO_GOODS,23],[DAO_MILESTONES,16]])assert.equal(Object.keys(data).length,n);
+ // MASTER-R14 retains eight extraordinary routes and adds twelve primary
+ // routes. The remaining legacy catalog sizes and IDs stay unchanged.
+ for(const [data,n] of [[PATHS,10],[SCROLLS,100],[ARTS,60],[ELEMENTS,15],[PHYSIQUES,18],[GIFTS,40],[NODES,48],[MERIDIANS,20],[INHERITANCES,10],[DAO_GOODS,23],[DAO_MILESTONES,16]])assert.equal(Object.keys(data).length,n);
  assert.equal(Object.keys(bookForArt).length,60);for(const b of Object.values(SCROLLS)){assert(PATHS[b.path]&&ELEMENTS[b.element]);if(b.spell)assert(ARTS[b.spell])}
  assert.equal(new Set(Object.values(SCROLLS).map(b=>JSON.stringify(b.bonus))).size,100);
  for(const a of Object.values(INHERITANCES))assert(AREAS[a.area]);

@@ -1,3 +1,6 @@
+import {masterControls} from './ui/master-views.js';
+import {acquireWriter,releaseWriter,onStorageEvent,prepareWriterHandoff,WriterConflict,previewImport,importSlot} from './game/storage.js';
+import {reconcileStory} from './game/master/story.js';
 import {settleSlot} from './game/settle.js';
 import {playbackRate} from './game/turns.js';
 import {bagDefaults} from './game/bag.js';
@@ -37,6 +40,7 @@ const ctx = {
 };
 let character = null, slots = [], page = route(), issue = '', draft = null, step = 1, busy = Promise.resolve(), toastTimer = 0, report = null, screen = '';
 let liveKey = '', displayed = '', nextLineAt = 0;
+let pendingImport=null;
 function paintBattleLine() {
   const pane = page === 'combat' && document.querySelector('[data-battle-line]');
   const fight = character?.battle;
@@ -58,6 +62,7 @@ function paintBattleLine() {
     pane.animate([{opacity:.58},{opacity:1}], {duration:190});
   }
 }
+const masterUI=masterControls({get:()=>character,mutate,refresh,show,close,notify,enqueue});
 const tradeUI=tradeControls({ctx,get:()=>character,show,close,mutate,refresh,notify,enqueue});
 const daoUI=daoControls({ctx,get:()=>character,show,close,mutate,refresh,go,notify,enqueue});
 const systemsUI=systemsControls({ctx,mutate,refresh,notify});
@@ -79,6 +84,7 @@ function notify(msg) {
   toastTimer = setTimeout(() => toast.textContent = '', 4200)
 }
 function error(e) {
+  if(e instanceof WriterConflict&&character){issue=e.message;show(dialogHead('Quyền lưu đã thay đổi')+'<p>'+esc(e.message)+'</p>'+action('takeover:'+character.id,'Tiếp tục ở thẻ này','play','btn primary')+action('export','Xuất JSON','download'),'writer');return;}
   const msg = e?.name === 'QuotaExceededError'?'Bộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.': (e?.message || 'Không thể hoàn tất thao tác.');
   if (modal.open) {
     let el = modal.querySelector('.dialogerror');
@@ -159,6 +165,7 @@ function show(html, name) {
   modal.scrollTop = 0
 }
 function close() {
+  pendingImport=null;
   if (modal.open)modal.close();
   screen = ''
 }
@@ -214,8 +221,10 @@ async function mutate(fn, offline = false) {
   if (r.value.harvest)report = r.value.harvest;
   return r.value.result
 }
-async function selectSlot(id) {
-  const r = await settleSlot(editSlot,id,Date.now(),true);
+async function selectSlot(id, takeover=false) {
+  if(character?.id&&character.id!==id)await releaseWriter(character.id);
+  await acquireWriter(id,{takeover});
+  const r = await settleSlot(editSlot,id,Date.now(),true,c=>reconcileStory(c));
   remember(r);
   setPref('active', id);
   issue = '';
@@ -265,6 +274,7 @@ async function doAct(command) {
     link.href='/signout-with-chatgpt?return_to=%2F';link.target='_top';
     document.body.append(link);link.click();link.remove();return;
   }
+  if(await masterUI.handle(command))return;
   if(await daoUI.handle(command))return;
   if(await systemsUI.handle(command))return;
   if(await companionsUI.handle(command))return;
@@ -307,10 +317,10 @@ async function doAct(command) {
     await slotDialog();
     return
   }
+  if(a==='takeover'){close();await selectSlot(id,true);return;}
   if (a === 'choose') {
     close();
-    await selectSlot(id);
-    goAfterSelection();
+    try{await selectSlot(id);goAfterSelection();}catch(e){if(e instanceof WriterConflict){show(dialogHead('Nhân vật đang ở thẻ khác')+'<p>'+esc(e.message)+'</p>'+action('takeover:'+id,'Tiếp tục ở thẻ này','play','btn primary')+action('raw:'+id,'Xuất bản gốc','download'),'writer');return;}throw e;}
     return
   }
   if (a === 'open-cult') {
@@ -321,6 +331,13 @@ async function doAct(command) {
     fileInput.value = '';
     fileInput.click();
     return
+  }
+  if(a==='import-confirm'){
+    const raw=pendingImport;if(!raw)throw Error('Bản xem trước đã đóng. Hãy chọn lại tệp.');
+    pendingImport=null;
+    const imported=await importSlot(raw);
+    close();await selectSlot(imported.id);goAfterSelection();
+    notify('Đã nhập thành một ô nhân vật mới và giữ bản gốc.');return;
   }
   if (a === 'raw') {
     download(await rawSlot(id), 'tu-tien-ban-goc.json');
@@ -393,6 +410,7 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => {
   e.preventDefault();
   const form = e.target;
+  if(masterUI.submit(form))return;
   if(daoUI.submit(form))return;
   if(expansion.formIds.includes(form.id)){const run=expansion.submit(form);const button=form.querySelector('[type=submit]');if(button)button.disabled=true;enqueue(async()=>{try{await run()}finally{if(button)button.disabled=false}});return}
   if (form.id === 'createform') {
@@ -414,14 +432,17 @@ document.addEventListener('submit', e => {
     const data = structuredClone(draft);
     enqueue(async() => {
       try {
-        const c = await addSlot(createCharacter(data));
+        const created = createCharacter(data);
+        reconcileStory(created, created.lastAt);
+        const c = await addSlot(created);
+        await acquireWriter(c.id);
         ctx.dao=newDaoScreen();character = c;
         setPref('active', c.id);
         issue = '';
         report = null;
         close();
         goAfterSelection();
-        notify('Đã nhập đạo và bắt đầu tu luyện tại Thanh Vân Sơn.')
+        notify('Đã nhập đạo và bắt đầu tu luyện tại Thanh Vân Thôn.')
       } finally {
         submit.disabled = false
       }
@@ -485,17 +506,18 @@ fileInput.addEventListener('change', () => {
   if (!f)return;
   enqueue(async() => {
     if (f.size > 4000000)throw Error('Tệp quá lớn. Giới hạn nhập là 4 MB.');
-    const c = importCopy(JSON.parse(await f.text()));
-    await addSlot(c);
-    close();
-    await selectSlot(c.id);
-    goAfterSelection();
-    notify('Đã nhập thành một ô nhân vật mới.')
+    const raw=await f.text(),preview=previewImport(raw),c=preview.character;
+    pendingImport=raw;
+    show(dialogHead('Xem trước bản lưu')+details([
+      ['Nhân vật',esc(c.name)],['Cảnh giới',esc(STAGES[c.stage].name)],
+      ['Tu vi',qiN(c.qi)],['Linh thạch',formatN(c.stones)],
+      ['Dữ liệu',preview.recovered?'Dùng bản dự phòng còn đọc được':preview.migrated?'Cập nhật định dạng và giữ nguyên bản gốc':'Đã tương thích']
+    ])+'<p>Tạo một ô nhân vật mới. Các nhân vật hiện có được giữ nguyên.</p><div class="dialogactions">'+action('import-confirm','Nhập nhân vật','upload','btn primary')+action('close','Hủy')+'</div>','importPreview');
   })
 });
 let ticking = false;
 function tick(offline = false) {
-  if (!sessionOpen() || !character || ticking)return;
+  if (!sessionOpen() || !character || ticking || issue.startsWith('Nhân vật đang') || issue.startsWith('Quyền ghi'))return;
   ticking = true;
   enqueue(async() => {
     try {
@@ -517,6 +539,7 @@ function tick(offline = false) {
 let checkpoint=null;
 function saveBeforeLeaving(){
   if(!character||checkpoint||document.documentElement.dataset.gate==='signin')return;
+  prepareWriterHandoff(character.id);
   checkpoint=enqueue(()=>mutate()).finally(()=>{checkpoint=null});
 }
 document.addEventListener('visibilitychange',()=>{
@@ -529,6 +552,7 @@ window.addEventListener('beforeinstallprompt', e => {
   ctx.install = e;
   if (page === 'settings')render()
 });
+onStorageEvent(e=>{if(['writer-lost','versionchange'].includes(e.type)&&(!e.id||e.id===character?.id)){issue=e.message||'Quyền ghi đã chuyển sang thẻ khác. Hãy chọn lại nhân vật để tiếp tục.';if(!document.hidden)render();}});
 function offlineStatus(s) {
   ctx.offline = s;
   if (page === 'settings' && !document.querySelector('#difficultyform :focus'))render()

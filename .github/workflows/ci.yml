@@ -22,7 +22,11 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Node regression
         run: npm test
+      - name: Syntax and import closure
+        run: npm run lint
       - name: Build production bundle
         run: npm run build
       - name: Check build output
         run: test -s dist/server/index.js
+      - name: Build standalone Preview
+        run: npm run build:preview

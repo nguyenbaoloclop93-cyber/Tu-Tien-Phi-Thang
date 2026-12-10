@@ -4,17 +4,24 @@ import {stats} from '../stats.js';
 import {GEAR,GOODS} from '../items.js';
 import {difficulty} from '../data.js';
 import {makeGear,availableGear} from '../equipment.js';
-import {SUPPLIES,WILD,catalog,HERBS,ORES,REFINED,TREASURES,PILLS,FURNACES,FLAMES,FORMATIONS,TALISMANS,TOOLS,one} from './catalog.js';
+import {SUPPLIES,WILD,catalog,HERBS,ORES,REFINED,TREASURES,PILLS,FURNACES,FLAMES,FORMATIONS,TALISMANS,TOOLS,one,CULTIVATION_PILL_PRODUCTS} from './catalog.js';
 import {JOBS,rank,sample,requireGame as need,profession,awardXP,count,take,give,unit,spend,credit,integer,record} from './state.js';
 const recipes=[];
 function add(id,job,x,ingredients,type='stack'){
- const stage=Math.max(JOBS[job][1],x.stage,...Object.keys(ingredients).map(k=>catalog[k]?.stage||0));
+ const stage=Math.max(job==='alchemy'?5:JOBS[job][1],x.stage,...Object.keys(ingredients).map(k=>catalog[k]?.stage||0));
  const tier=Math.min(6,Math.floor(stage/6));
  recipes.push({id,job,name:x.name,stage,rank:Math.max(0,tier-1),tool:Math.max(1,tier-2),input:ingredients,type,output:x.id,fee:2+tier*2,mp:1+tier,ms:4500+stage*450,chance:96-tier*3,xp:6+tier*5,source:stage<6?'Sư phụ':['Bí tịch','Thương hội','Săn quái','Boss','Truyền thừa','Thành tựu','Cơ duyên'][Math.floor(sample(id)*7)]});
 }
 const select=(list,stage,i)=>{const eligible=list.filter(x=>x.stage<=stage);return eligible[i%eligible.length]||list[0]};
 for(const [i,x] of REFINED.entries())add('refine_'+x.id,'smith',x,{[select(ORES,x.stage,i).id]:2,[select(HERBS,x.stage,i).id]:1});
 for(const [i,x] of PILLS.entries())add('brew_'+x.id,'alchemy',x,{[HERBS[x.herb].id]:2,[ORES[x.mineral].id]:1});
+for(const x of CULTIVATION_PILL_PRODUCTS){
+ const tier=Math.min(6,Math.floor(x.stage/6));
+ recipes.push({id:'brew_'+x.id,job:'alchemy',name:x.name,stage:x.stage,rank:Math.max(0,tier-1),tool:Math.max(1,tier-2),
+  input:x.input,type:'stack',output:x.id,fee:Math.ceil(x.inputValue*.1),mp:1+tier,
+  ms:({fixed_exp:60000,time_rate:90000,crit_rate:120000})[x.effectType]*(1+.5*(x.realm-1)),
+  chance:96-tier*3,xp:6+tier*5,source:'Sư phụ'});
+}
 for(const [i,x] of Object.values(GEAR).entries())add('forge_'+x.id,'smith',x,{[select(REFINED,x.stage,i).id]:2,[select(ORES,x.stage,i+1).id]:2},'gear');
 for(const [job,list] of [['formation',FORMATIONS],['talisman',TALISMANS]])for(const [i,x] of list.entries())add('inscribe_'+x.id,job,x,{[select(REFINED,x.stage,i).id]:1,[select(HERBS,x.stage,i+2).id]:2});
 for(const [i,x] of TOOLS.entries())add('tool_'+x.job,'smith',{...x,id:x.job,stage:JOBS[x.job][1]},{[ORES[0].id]:2,[select(REFINED,JOBS[x.job][1],i).id]:1},'tool');

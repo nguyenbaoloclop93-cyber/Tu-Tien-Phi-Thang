@@ -1,3 +1,4 @@
+import {take} from './trades/state.js';
 import {GEAR,GOODS,EQUIP_SLOTS} from './items.js';
 import {STAGES,ITEMS,qiN} from './data.js';
 import {stats,power} from './stats.js';
@@ -13,7 +14,12 @@ export const SECTS={
  vanDuoc:{id:'vanDuoc',name:'Vạn Dược Linh Cốc',desc:'Hấp thu địa mạch linh tuyền, tăng Tốc độ tu luyện và Sinh mệnh.',focus:'Tu luyện · Sinh mệnh',bonuses:{rate:.05,hp:.035}},
  huyenVu:{id:'huyenVu',name:'Huyền Vũ Thần Tông',desc:'Trọng thủ bất động, gia tăng Phòng ngự và Giảm thương.',focus:'Phòng ngự · Kháng',bonuses:{def:.05,resist:.01}},
  thienCo:{id:'thienCo',name:'Thiên Cơ Tinh Các',desc:'Diễn toán thiên cơ, tăng Tốc độ, Chính xác và Ngộ đạo.',focus:'Tốc độ · Tu luyện',bonuses:{speed:.04,rate:.035,accuracy:.01}},
- linhTieu:{id:'linhTieu',name:'Linh Tiêu Đạo Điện',desc:'Tam hoa tụ đỉnh, cân bằng toàn diện chiến lực và linh lực.',focus:'Toàn diện',bonuses:{hp:.025,atk:.025,def:.025,rate:.03}}
+ linhTieu:{id:'linhTieu',name:'Linh Tiêu Đạo Điện',desc:'Tam hoa tụ đỉnh, cân bằng toàn diện chiến lực và linh lực.',focus:'Toàn diện',bonuses:{hp:.025,atk:.025,def:.025,rate:.03}},
+ master_frost:{id:'master_frost',name:'Huyền Băng Đạo Viện',minStage:5,desc:'Giữ linh hải bền và chống nhiễu loạn khi giao chiến.',focus:'Linh lực · Kháng hiệu ứng',bonuses:{mana:.045,statusResist:.012}},
+ master_shadow:{id:'master_shadow',name:'U Ảnh Hồn Tông',minStage:9,desc:'Lấy huyết khí từ đòn đánh để duy trì sức chiến đấu.',focus:'Hút máu · Sinh mệnh',bonuses:{hp:.03,leech:.008}},
+ master_thunder:{id:'master_thunder',name:'Lôi Vân Các',minStage:9,desc:'Bộ pháp nhanh để né tránh và giữ nhịp tấn công.',focus:'Tốc độ · Né tránh',bonuses:{speed:.04,dodge:.008}},
+ master_forge:{id:'master_forge',name:'Bách Luyện Sơn',minStage:13,desc:'Luyện kình lực vào giáp và binh khí, bền bỉ phá tuyến trước.',focus:'Phòng ngự · Xuyên giáp',bonuses:{def:.04,pierce:.01}},
+ master_star:{id:'master_star',name:'Tinh Hà Pháp Tông',minStage:17,desc:'Kết hợp linh lực sâu với độ chính xác để đánh trận dài.',focus:'Linh lực · Chính xác',bonuses:{mana:.035,accuracy:.015}}
 };
 export const SECT_RANKS=['Đệ tử Ngoại môn','Đệ tử Nội môn','Chân truyền Đệ tử','Hộ pháp Chấp sự','Trưởng lão','Thái Thượng Trưởng Lão'];
 
@@ -78,6 +84,14 @@ export function getSystems(c){
 export function ensureSystems(c){
  if(!c.systems)c.systems=newSystems();
  return c.systems;
+}
+
+export const spiritSoul=c=>c.systems?.spirit?.soul??100;
+export function spendSpiritSoul(c,amount=10){
+ const sp=c.systems?.spirit;
+ if(!sp?.active||!sp.unlocked?.[sp.active]||!int(amount,1,100)||!int(sp.soul??100,amount,100))return false;
+ sp.soul=(sp.soul??100)-amount;
+ return true;
 }
 
 export function resonanceInfo(c){
@@ -166,6 +180,11 @@ export function systemsBonuses(c){
   if(b.crit)out.crit+=b.crit*r;
   if(b.resist)out.resist+=b.resist*r;
   if(b.accuracy)out.accuracy+=b.accuracy*r;
+  if(b.mana)out.manaMul+=b.mana*r;
+  if(b.statusResist)out.statusResist+=b.statusResist*r;
+  if(b.leech)out.leech=(out.leech||0)+b.leech*r;
+  if(b.pierce)out.pierce+=b.pierce*r;
+  if(b.dodge)out.dodge+=b.dodge*r;
  }
  if(s.tribulation.level>0){
   const lv=s.tribulation.level;
@@ -214,6 +233,17 @@ export function expeditionLeft(c){
 }
 
 export function tickSystems(c,ms,now=c.lastAt){
+ if(!Number.isSafeInteger(ms)||ms<=0)return;
+ const spirit=c.systems?.spirit;
+ if(c.training&&spirit?.active&&spirit.unlocked[spirit.active]){
+  const soul=spirit.soul??100;
+  if(soul<100){
+   const total=BigInt(spirit.soulCarry||0)+BigInt(ms);
+   const gain=total/1000n,room=BigInt(100-soul);
+   spirit.soul=soul+Number(gain<room?gain:room);
+   spirit.soulCarry=spirit.soul===100?0:Number(total%1000n);
+  }else if(spirit.soulCarry)spirit.soulCarry=0;
+ }
  const exp=c.systems?.expedition;
  if(!exp?.active||ms<=0)return;
  exp.active.left=Math.max(0,exp.active.left-ms);
@@ -262,6 +292,7 @@ export function performSystem(c,op,arg='',now=Date.now()){
   }
   case 'sectJoin':{
    if(!own(SECTS,arg))throw Error('Tông môn không hợp lệ.');
+   if(c.stage<(SECTS[arg].minStage||0))throw Error('Cần '+STAGES[SECTS[arg].minStage].title+' để gia nhập.');
    if(s.sect.id===arg)throw Error('Đang gia nhập tông môn này.');
    if(s.sect.id){
     const fee=20+s.sect.rank*15;
@@ -370,15 +401,16 @@ export function performSystem(c,op,arg='',now=Date.now()){
    const stones=ch.baseCost*(lv+1);
    const mats=lv>=3?lv-2:0;
    if(BigInt(c.stones)<BigInt(stones))throw Error('Cần '+stones+' linh thạch.');
-   if(mats>0&&(c.inventory.mat01||0)<mats)throw Error('Cần '+mats+' Cường Hóa Thạch.');
+   if(mats>0&&((c.inventory.mat01||0)<mats||c.journey.locked.mat01))throw Error('Cần '+mats+' Cường Hóa Thạch.');
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   if(mats>0)c.inventory.mat01-=mats;
+   if(mats>0)take(c,'mat01',mats);
    s.cave.chambers[arg]=lv+1;
    const msg='Nâng cấp '+ch.name+' lên Cấp '+(lv+1)+'.';
    log(c,'system',msg,now);
    return msg;
   }
   case 'spiritUnlock':{
+   if(c.battle)throw Error('Hãy kết thúc trận trước khi thay đổi Chiến Linh.');
    const sp=SPIRITS[arg];if(!sp)throw Error('Chiến Linh không hợp lệ.');
    if(s.spirit.unlocked[arg])throw Error('Đã mở khóa Chiến Linh này.');
    if(BigInt(c.stones)<BigInt(sp.cost))throw Error('Cần '+sp.cost+' linh thạch.');
@@ -391,6 +423,7 @@ export function performSystem(c,op,arg='',now=Date.now()){
    return msg;
   }
   case 'spiritEquip':{
+   if(c.battle)throw Error('Hãy kết thúc trận trước khi thay đổi Chiến Linh.');
    if(!own(SPIRITS,arg)||!s.spirit.unlocked[arg])throw Error('Chưa mở khóa Chiến Linh này.');
    s.spirit.active=s.spirit.active===arg?null:arg;
    const msg=s.spirit.active?'Xuất chiến '+SPIRITS[arg].name+'.':'Thu hồi Chiến Linh.';
@@ -398,6 +431,7 @@ export function performSystem(c,op,arg='',now=Date.now()){
    return msg;
   }
   case 'spiritUpgrade':{
+   if(c.battle)throw Error('Hãy kết thúc trận trước khi bồi dưỡng Chiến Linh.');
    const sp=SPIRITS[arg];if(!sp||!s.spirit.unlocked[arg])throw Error('Chưa sở hữu Chiến Linh này.');
    const lv=s.spirit.levels[arg]||1;
    if(lv>=10)throw Error('Chiến Linh đã đạt cấp tối đa (Cấp 10).');
@@ -409,14 +443,24 @@ export function performSystem(c,op,arg='',now=Date.now()){
    log(c,'system',msg,now);
    return msg;
   }
+  case 'spiritReplenish':{
+   const sp=s.spirit;
+   if(!sp.active||!sp.unlocked[sp.active])throw Error('Hãy xuất chiến một Chiến Linh trước.');
+   if((sp.soul??100)>=100)throw Error('Hồn lực đã đầy.');
+   if((c.inventory.soulCrystal||0)<1||c.journey.locked.soulCrystal)throw Error('Cần một Hồn Tinh chưa khóa.');
+   take(c,'soulCrystal',1);
+   const gain=Math.min(50,100-(sp.soul??100));sp.soul=(sp.soul??100)+gain;
+   if(sp.soul===100)sp.soulCarry=0;
+   const msg='Bồi dưỡng Chiến Linh · +'+gain+' hồn lực.';log(c,'system',msg,now);return msg;
+  }
   case 'marrowCleanse':{
    if(s.marrow.rank>=12)throw Error('Tẩy Tủy đã đạt Thần Cốt Viên Mãn (Bậc 12).');
    const stones=20+s.marrow.rank*18;
    const herbs=2+s.marrow.rank;
    if(BigInt(c.stones)<BigInt(stones))throw Error('Cần '+stones+' linh thạch.');
-   if((c.inventory.herb||0)<herbs)throw Error('Cần '+herbs+' Linh thảo.');
+   if((c.inventory.herb||0)<herbs||c.journey.locked.herb)throw Error('Cần '+herbs+' Linh thảo.');
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.herb-=herbs;
+   take(c,'herb',herbs);
    s.marrow.rank++;
    const msg='Tẩy Tủy Cải Tạo thành công · Bậc '+s.marrow.rank+'.';
    log(c,'cultivation',msg,now);
@@ -426,9 +470,9 @@ export function performSystem(c,op,arg='',now=Date.now()){
    if(s.marrow.purity>=100)throw Error('Độ tinh khiết Linh căn đã đạt 100%.');
    const stones=18+Math.floor(s.marrow.purity/5)*8;
    if(BigInt(c.stones)<BigInt(stones))throw Error('Cần '+stones+' linh thạch.');
-   if((c.inventory.essence||0)<1)throw Error('Cần 1 Tụ Khí Đan.');
+   if((c.inventory.essence||0)<1||c.journey.locked.essence)throw Error('Cần 1 Tụ Khí Đan.');
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.essence-=1;
+   take(c,'essence',1);
    s.marrow.purity=Math.min(100,s.marrow.purity+5);
    const msg='Tinh luyện Linh căn lên '+s.marrow.purity+'%.';
    log(c,'cultivation',msg,now);
@@ -486,6 +530,8 @@ export function validSystems(s){
  const tr=s.tribulation;if(!obj(tr)||!int(tr.level,0,30)||!int(tr.exp,0,100))return false;
  const cv=s.cave;if(!obj(cv)||!obj(cv.chambers)||!Object.keys(CAVE_CHAMBERS).every(k=>int(cv.chambers[k],0,CAVE_CHAMBERS[k].max)))return false;
  const sp=s.spirit;if(!obj(sp)||(sp.active!==null&&!own(SPIRITS,sp.active))||!obj(sp.unlocked)||!obj(sp.levels))return false;
+ if(sp.soul!==undefined&&!int(sp.soul,0,100)||sp.soulCarry!==undefined&&!int(sp.soulCarry,0,999))return false;
+ if(sp.active!==null&&(!sp.unlocked[sp.active]||!int(sp.levels[sp.active],1,10)))return false;
  for(const [k,v] of Object.entries(sp.unlocked))if(!own(SPIRITS,k)||typeof v!=='boolean')return false;
  for(const [k,v] of Object.entries(sp.levels))if(!own(SPIRITS,k)||!int(v,1,10))return false;
  const mr=s.marrow;if(!obj(mr)||!int(mr.rank,0,12)||!int(mr.purity,0,100))return false;

@@ -1,6 +1,6 @@
 import {
  SECTS,SECT_RANKS,EXPEDITIONS,CAVE_CHAMBERS,SPIRITS,TITLES,SEALS,
- getSystems,resonanceInfo,systemsBonuses,towerFoePower
+ getSystems,resonanceInfo,systemsBonuses,towerFoePower,spiritSoul
 } from '../game/systems.js';
 import {STAGES,ITEMS,formatN,fmt,pct} from '../game/data.js';
 import {GOODS} from '../game/items.js';
@@ -156,7 +156,7 @@ function renderTab(c,s,tab){
   }
   case 'spirit':{
    return '<section class="panel"><div class="panelhead"><span class="leading">'+ico('swords')+'<h2>Chiến Linh Hợp Kích</h2></span>'+pill(s.spirit.active?SPIRITS[s.spirit.active].name:'Chưa xuất chiến','swords','gold')+'</div><p>Chiến Linh không chỉ gia tăng thuộc tính vĩnh viễn mà còn trực tiếp xuất hiện <b>Hợp Kích mỗi 4 lượt đánh của bạn</b> ngay trong trận đấu!</p></section>'+
-    '<div class="cardgrid spaced">'+Object.values(SPIRITS).map(sp=>{
+    '<p>Hồn lực '+spiritSoul(c)+' / 100 · Mỗi hợp kích dùng 10 hồn lực.</p>'+action('sys:spiritReplenish','Bổ sung 50 hồn lực (1 Hồn Tinh)','sparkle','btn secondary',dis(!s.spirit.active||spiritSoul(c)>=100))+'<div class="cardgrid spaced">'+Object.values(SPIRITS).map(sp=>{
      const unlocked=!!s.spirit.unlocked[sp.id],lv=s.spirit.levels[sp.id]||1,active=s.spirit.active===sp.id,upCost=45*lv;
      return '<article class="panel"><h3>'+sp.name+'</h3>'+pill(active?'Đang xuất chiến':unlocked?'Cấp '+lv:'Chưa triệu hồi','sparkle',active?'gold':unlocked?'jade':'blue')+'<p>'+sp.desc+'</p>'+
       details([['Hệ số Hợp Kích',Math.round((sp.mul+(lv-1)*.08)*100)+'% ATK'],['Gia tăng thụ động',unlocked?'+'+fmt((.04+lv*.018)*100)+'% ATK · +'+fmt((.03+lv*.015)*100)+'% HP/DEF':'Chưa kích hoạt']])+

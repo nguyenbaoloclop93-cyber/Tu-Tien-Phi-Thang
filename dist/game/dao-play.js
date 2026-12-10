@@ -1,3 +1,4 @@
+import {take} from './trades/state.js';
 import {AREAS} from './world.js';
 import {STAGES} from './data.js';
 import {PATHS,DAO_SLOTS,CONDITIONS,FOUNDATION_MODES,ELEMENTS,AUTO,LIMITS,DAO_MILESTONES} from './dao-config.js';
@@ -65,7 +66,16 @@ export function offer(c,op,id='',arg=''){
  case 'gift':requireThat(gift&&(d.gifts[id]||0)<gift.max,'Thiên phú đã đạt giới hạn.');room(c,d.gifts[id]?gift.stage:gift.awaken);cost(12+gift.grade*5,{giftEssence:gift.cost+(d.gifts[id]||0)});o.outcome='Thức tỉnh hoặc nâng '+gift.name+' thêm một cấp.';break;
  case 'node':requireThat(node&&(d.nodes[id]||0)<node.max,'Nút đã đạt giới hạn.');room(c,node.stage);requireThat(!node.previous||d.nodes[node.previous]>0,'Hãy mở nút liền trước.');o.points=node.cost;requireThat(d.points>=o.points,'Thiếu điểm thiên phú.');o.outcome='Tăng một cấp '+node.name+'.';break;
  case 'reset':requireThat(Object.keys(d.nodes).length,'Chưa đầu tư điểm.');cost(15);o.outcome='Hoàn lại toàn bộ điểm đã đầu tư vào cây.';break;
- case 'channel':requireThat(channel&&(d.channels[id]||0)<channel.max,'Kinh mạch đã viên mãn.');room(c,Math.max(1,channel.stage));cost(5+4*(d.channels[id]||0),{channelEssence:1,...(d.preparation.channel?{}:{channelPill:1})});o.outcome='Mở tầng '+((d.channels[id]||0)+1)+' '+channel.name+'.';break;
+ case 'channel':{
+  requireThat(channel&&(d.channels[id]||0)<channel.max,'Kinh mạch đã viên mãn.');
+  room(c,Math.max(1,channel.stage));
+  // Existing eight extraordinary meridians retain their independent gates.
+  // The new primary route has a fixed DAG and cannot be skipped by AUTO.
+  requireThat(!channel.previous||(d.channels[channel.previous]||0)>0,'Hãy khai thông '+(MERIDIANS[channel.previous]?.name||'kinh mạch trước')+'.');
+  const depth=channel.kind==='primary'?Object.values(MERIDIANS).filter(x=>x.kind==='primary').findIndex(x=>x.id===id):0;
+  cost(5+4*(d.channels[id]||0)+2*depth,{channelEssence:1+Math.floor(depth/3),...(d.preparation.channel?{}:{channelPill:1})});
+  o.outcome='Mở tầng '+((d.channels[id]||0)+1)+' '+channel.name+'.';break;
+ }
  case 'base':room(c,9);requireThat(d.foundation<5,'Căn cơ đã vô khuyết.');cost(15*d.foundation,{mindStone:1,...(d.preparation.base?{}:{basePill:1})});o.outcome='Căn cơ tăng một bậc.';break;
  case 'mode':requireThat(own(FOUNDATION_MODES,id),'Lựa chọn không hợp lệ.');if(id!=='quick')room(c,9);break;
  case 'calm':requireThat(d.demons>0||d.resolve<100,'Đạo tâm đã viên mãn.');o.outcome='Tĩnh tâm 30 giây, giảm 10 tâm ma và tăng đạo tâm.';requireThat(!d.study,'Đang bế quan.');break;
@@ -99,7 +109,7 @@ export function offer(c,op,id='',arg=''){
 export function perform(c,op,id='',arg='',t=c.lastAt){
  const d=c.dao,s=d.library[id],o=offer(c,op,id,arg);
  requireThat(!o.condition,o.condition);requireThat(canPay(c,o),'Thiếu linh thạch hoặc vật liệu chưa khóa.');
- d.insight-=o.insight;c.stones=String(BigInt(c.stones)-BigInt(o.stones));for(const [k,n] of Object.entries(o.items))c.inventory[k]-=n;
+ d.insight-=o.insight;c.stones=String(BigInt(c.stones)-BigInt(o.stones));for(const [k,n] of Object.entries(o.items))take(c,k,n);
  const ok=o.chance===100||rng(c)*100<o.chance;
  if(op==='root')delete d.preparation.root;
  if(op==='physique'){delete d.preparation.body;delete d.preparation.marrow}

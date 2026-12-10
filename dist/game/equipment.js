@@ -21,7 +21,8 @@ export const findGear=(c,id)=>c.journey.gear.find(g=>g.uid===id);
 export const wornSlot=(c,uid)=>Object.keys(c.journey?.equipped||{}).find(k=>c.journey.equipped[k]===uid)||null;
 export const worn=(c,g)=>!!g&&Object.values(c.journey?.equipped||{}).includes(g.uid);
 export const availableGear=c=>BALANCE.gearLimit-c.journey.gear.length;
-export const cleanGear=(c,g)=>!!g&&!favorite(c,g.uid)&&!g.locked&&!worn(c,g)&&!g.protected&&c.trades?.relic?.uid!==g.uid;
+export const presetGear=(c,uid)=>!!c.dao?.builds?.some(b=>Object.values(b.gear||{}).includes(uid));
+export const cleanGear=(c,g)=>!!g&&!favorite(c,g.uid)&&!g.locked&&!worn(c,g)&&!g.protected&&!presetGear(c,g.uid)&&c.trades?.relic?.uid!==g.uid;
 export function gearValues(g,plus=g.plus,refine=(g.refine||0)){
  const data=GEAR[g.base];
  const qScale=BALANCE.qualityScale[g.rarity]||1;
@@ -81,10 +82,13 @@ export function quickEquip(c,minQuality=0,slot='all'){
  for(const k of categories){
   const targetKeys=EQUIP_SLOTS[slot]&&slot!==k?[slot]:slotsOf(k);
   const used=new Set(Object.values(c.journey.equipped));
-  const candidates=c.journey.gear.filter(g=>GEAR[g.base].slot===k&&g.rarity>=minQuality&&GEAR[g.base].stage<=c.stage&&!used.has(g.uid)).sort((a,b)=>score(b)-score(a));
+  const candidates=c.journey.gear.filter(g=>GEAR[g.base].slot===k&&g.rarity>=minQuality&&GEAR[g.base].stage<=c.stage&&!used.has(g.uid)&&cleanGear(c,g)).sort((a,b)=>score(b)-score(a)||a.uid.localeCompare(b.uid));
   let idx=0;
   for(const slotKey of targetKeys){if(!c.journey.equipped[slotKey]&&candidates[idx])equip(c,candidates[idx++].uid,false,slotKey)}
-  const occupied=targetKeys.filter(slotKey=>c.journey.equipped[slotKey]).sort((a,b)=>{
+  const occupied=targetKeys.filter(slotKey=>{
+   const old=findGear(c,c.journey.equipped[slotKey]);
+   return old&&!old.locked&&!old.protected&&!favorite(c,old.uid)&&!presetGear(c,old.uid);
+  }).sort((a,b)=>{
    const ga=findGear(c,c.journey.equipped[a]),gb=findGear(c,c.journey.equipped[b]);
    return (ga?score(ga):-1)-(gb?score(gb):-1);
   });
@@ -94,6 +98,36 @@ export function quickEquip(c,minQuality=0,slot='all'){
    if(!old||score(cand)>score(old)){equip(c,cand.uid,false,slotKey);idx++}
   }
  }
+}
+
+export function enhancementTransferInfo(c,sourceUid,targetUid){
+ const source=findGear(c,sourceUid),target=findGear(c,targetUid);
+ const out={sourceUid,targetUid,sourcePlus:source?.plus??0,targetPlus:target?.plus??0,stones:0,cost:{},condition:''};
+ if(c.battle)out.condition='Chỉ chuyển cường hóa ngoài trận.';
+ else if(!source||!target||sourceUid===targetUid)out.condition='Chọn hai trang bị khác nhau đang sở hữu.';
+ else if(!cleanGear(c,source))out.condition='Trang bị nguồn đang mặc, đã bảo vệ hoặc thuộc bộ trang bị lưu sẵn.';
+ else if(target.locked||target.protected||favorite(c,target.uid)||presetGear(c,target.uid)||c.trades?.relic?.uid===target.uid)out.condition='Trang bị đích đang được bảo vệ.';
+ else if(GEAR[source.base].slot!==GEAR[target.base].slot)out.condition='Hai trang bị phải cùng loại ô của nhân vật.';
+ else if(GEAR[target.base].stage>c.stage)out.condition='Chưa đủ cảnh giới sử dụng trang bị đích.';
+ else if(!Number.isInteger(source.plus)||source.plus<1||source.plus>BALANCE.maxPlus||source.plus<=target.plus)out.condition='Nguồn phải có cường hóa cao hơn đích và không quá +50.';
+ else if(target.rarity<source.rarity)out.condition='Phẩm chất đích phải bằng hoặc cao hơn nguồn.';
+ if(!out.condition){out.stones=10*source.plus;out.cost={mat01:Math.max(1,Math.ceil(source.plus/5))};}
+ return out;
+}
+
+// A manual transfer moves the enhancement; it never copies it or destroys an
+// item. The caller persists this state together with its action receipt.
+export function transferEnhancement(c,sourceUid,targetUid,expected=null,t=Date.now()){
+ const a=enhancementTransferInfo(c,sourceUid,targetUid);
+ if(a.condition)throw Error(a.condition);
+ if(expected&&(expected.sourcePlus!==a.sourcePlus||expected.targetPlus!==a.targetPlus))throw Error('Trang bị đã thay đổi, hãy xem lại chuyển cường hóa.');
+ if(BigInt(c.stones)<BigInt(a.stones)||(c.inventory.mat01||0)<a.cost.mat01||protectedStack(c,'mat01'))throw Error('Thiếu linh thạch hoặc Cường Hóa Thạch khả dụng.');
+ const source=findGear(c,sourceUid),target=findGear(c,targetUid);
+ c.stones=String(BigInt(c.stones)-BigInt(a.stones));take(c,'mat01',a.cost.mat01);
+ target.plus=source.plus;source.plus=0;
+ c.journey.bestPlus=Math.max(c.journey.bestPlus,target.plus);
+ log(c,'enhance','Chuyển cường hóa +'+target.plus+' sang '+GEAR[target.base].name+'; trang bị nguồn trở về +0.',t);
+ return {from:sourceUid,to:targetUid,plus:target.plus,stones:a.stones,cost:a.cost};
 }
 export const salvageYield=g=>1+g.rarity*2+Math.floor(g.level/8)+Math.floor(g.plus/3)+Math.floor((g.refine||0)/2)+(GEAR[g.base].slot==='relic'?2:0);
 export const saleValue=g=>Math.max(1,Math.round(GEAR[g.base].price*(1+g.rarity*.3+g.plus*.1+(g.refine||0)*.08)));
@@ -123,9 +157,9 @@ export function enhance(c,uid,expected,t=Date.now()){
  const g=findGear(c,uid);
  if(c.battle||!g||g.plus!==expected||g.plus>=BALANCE.maxPlus)throw Error('Trang bị đã thay đổi, đạt tối đa (+50) hoặc đang chiến đấu.');
  const a=upgradeInfo(c,g);
- if(BigInt(c.stones)<BigInt(a.stones)||Object.entries(a.cost).some(([k,n])=>(c.inventory[k]||0)<n||c.journey.locked[k]))throw Error('Chưa đủ linh thạch hoặc nguyên liệu khả dụng.');
+ if(BigInt(c.stones)<BigInt(a.stones)||Object.entries(a.cost).some(([k,n])=>(c.inventory[k]||0)<n||protectedStack(c,k)))throw Error('Chưa đủ linh thạch hoặc nguyên liệu khả dụng.');
  c.stones=String(BigInt(c.stones)-BigInt(a.stones));
- for(const [k,n] of Object.entries(a.cost))c.inventory[k]-=n;
+ for(const [k,n] of Object.entries(a.cost))take(c,k,n);
  const ok=rng(c)<a.chance;
  if(ok){g.plus++;c.journey.bestPlus=Math.max(c.journey.bestPlus,g.plus)}
  log(c,'enhance',GEAR[g.base].name+' · '+(ok?'Cường hóa thành công lên +'+g.plus:'Cường hóa thất bại, giữ nguyên +'+g.plus)+'.',t);
@@ -136,15 +170,15 @@ export function enhanceQuick(c,uid,steps=10,t=Date.now()){
  const g=findGear(c,uid);
  if(c.battle||!g)throw Error('Không thể cường hóa nhanh lúc này.');
  const from=g.plus;
- const maxSteps=Math.max(1,Math.min(BALANCE.maxPlus-from,Math.trunc(Number(steps)||1)));
- if(!maxSteps)throw Error('Trang bị đã đạt cường hóa tối đa (+50).');
+ if(from>=BALANCE.maxPlus)throw Error('Trang bị đã đạt cường hóa tối đa (+50).');
+ const maxSteps=Math.max(1,Math.min(100,Math.trunc(Number(steps)||1)));
  let attempts=0,gained=0;
  for(let i=0;i<maxSteps&&g.plus<BALANCE.maxPlus;i++){
   const a=upgradeInfo(c,g);
-  if(BigInt(c.stones)<BigInt(a.stones)||Object.entries(a.cost).some(([k,n])=>(c.inventory[k]||0)<n||c.journey.locked[k]))break;
+  if(BigInt(c.stones)<BigInt(a.stones)||Object.entries(a.cost).some(([k,n])=>(c.inventory[k]||0)<n||protectedStack(c,k)))break;
   attempts++;
   c.stones=String(BigInt(c.stones)-BigInt(a.stones));
-  for(const [k,n] of Object.entries(a.cost))c.inventory[k]-=n;
+  for(const [k,n] of Object.entries(a.cost))take(c,k,n);
   if(rng(c)<a.chance){g.plus++;gained++;c.journey.bestPlus=Math.max(c.journey.bestPlus,g.plus)}
  }
  if(!attempts)throw Error('Không đủ linh thạch hoặc nguyên liệu cho lần cường hóa đầu tiên.');
@@ -166,9 +200,9 @@ export function refineGear(c,uid,t=Date.now()){
  const g=findGear(c,uid);
  if(c.battle||!g||(g.refine||0)>=BALANCE.maxRefine)throw Error('Không thể tinh luyện (tối đa 25★ hoặc đang chiến đấu).');
  const a=refineInfo(c,g);
- if(BigInt(c.stones)<BigInt(a.stones)||Object.entries(a.cost).some(([k,n])=>(c.inventory[k]||0)<n||c.journey.locked[k]))throw Error('Chưa đủ linh thạch hoặc nguyên liệu tinh luyện.');
+ if(BigInt(c.stones)<BigInt(a.stones)||Object.entries(a.cost).some(([k,n])=>(c.inventory[k]||0)<n||protectedStack(c,k)))throw Error('Chưa đủ linh thạch hoặc nguyên liệu tinh luyện.');
  c.stones=String(BigInt(c.stones)-BigInt(a.stones));
- for(const [k,n] of Object.entries(a.cost))c.inventory[k]-=n;
+ for(const [k,n] of Object.entries(a.cost))take(c,k,n);
  const ok=rng(c)<a.chance;
  if(ok)g.refine=(g.refine||0)+1;
  log(c,'enhance',GEAR[g.base].name+' · '+(ok?'Tinh luyện đạt '+(g.refine||0)+'★':'Tinh luyện thất bại, giữ nguyên '+(g.refine||0)+'★')+'.',t);
@@ -179,15 +213,15 @@ export function refineQuick(c,uid,steps=5,t=Date.now()){
  const g=findGear(c,uid);
  if(c.battle||!g)throw Error('Không thể tinh luyện nhanh lúc này.');
  const from=g.refine||0;
- const maxSteps=Math.max(1,Math.min(BALANCE.maxRefine-from,Math.trunc(Number(steps)||1)));
- if(!maxSteps)throw Error('Trang bị đã đạt tinh luyện tối đa (25★).');
+ if(from>=BALANCE.maxRefine)throw Error('Trang bị đã đạt tinh luyện tối đa (25★).');
+ const maxSteps=Math.max(1,Math.min(100,Math.trunc(Number(steps)||1)));
  let attempts=0,gained=0;
  for(let i=0;i<maxSteps&&(g.refine||0)<BALANCE.maxRefine;i++){
   const a=refineInfo(c,g);
-  if(BigInt(c.stones)<BigInt(a.stones)||Object.entries(a.cost).some(([k,n])=>(c.inventory[k]||0)<n||c.journey.locked[k]))break;
+  if(BigInt(c.stones)<BigInt(a.stones)||Object.entries(a.cost).some(([k,n])=>(c.inventory[k]||0)<n||protectedStack(c,k)))break;
   attempts++;
   c.stones=String(BigInt(c.stones)-BigInt(a.stones));
-  for(const [k,n] of Object.entries(a.cost))c.inventory[k]-=n;
+  for(const [k,n] of Object.entries(a.cost))take(c,k,n);
   if(rng(c)<a.chance){g.refine=(g.refine||0)+1;gained++}
  }
  if(!attempts)throw Error('Không đủ tài nguyên để tinh luyện.');
@@ -208,9 +242,9 @@ export function temperGear(c,uid,lockKey=null,t=Date.now()){
  const a=temperInfo(c,g);
  const lockFee=lockKey&&Object.hasOwn(g.affix,lockKey)?10:0;
  const totalStones=a.stones+lockFee;
- if(BigInt(c.stones)<BigInt(totalStones)||(c.inventory.mat01||0)<a.cost.mat01||c.journey.locked.mat01)throw Error('Chưa đủ linh thạch hoặc Cường Hóa Thạch để tẩy luyện.');
+ if(BigInt(c.stones)<BigInt(totalStones)||(c.inventory.mat01||0)<a.cost.mat01||protectedStack(c,'mat01'))throw Error('Chưa đủ linh thạch hoặc Cường Hóa Thạch để tẩy luyện.');
  c.stones=String(BigInt(c.stones)-BigInt(totalStones));
- c.inventory.mat01-=a.cost.mat01;
+ take(c,'mat01',a.cost.mat01);
  const nextAffix={};
  if(lockKey&&Object.hasOwn(g.affix,lockKey))nextAffix[lockKey]=g.affix[lockKey];
  const targetCount=Math.max(1,a.count);
@@ -235,7 +269,7 @@ export function temperQuick(c,uid,wantStat='',attempts=5,t=Date.now()){
  let runs=0,matched=false;
  for(let i=0;i<nMax;i++){
   const a=temperInfo(c,g);
-  if(BigInt(c.stones)<BigInt(a.stones)||(c.inventory.mat01||0)<a.cost.mat01||c.journey.locked.mat01)break;
+  if(BigInt(c.stones)<BigInt(a.stones)||(c.inventory.mat01||0)<a.cost.mat01||protectedStack(c,'mat01'))break;
   temperGear(c,uid,null,t);
   runs++;
   if(wantStat&&Object.hasOwn(g.affix,wantStat)){matched=true;break}
@@ -253,9 +287,9 @@ export function socketGem(c,uid,slotIdx,gemId,tier=1,t=Date.now()){
  const g=findGear(c,uid);
  if(c.battle||!g||!GEMS[gemId]||!Number.isInteger(slotIdx)||slotIdx<0||slotIdx>2||!Number.isInteger(tier)||tier<1||tier>5)throw Error('Thông số khảm ngọc không hợp lệ.');
  const cost=socketCost(tier);
- if(BigInt(c.stones)<BigInt(cost.stones)||(c.inventory.mat01||0)<cost.mat01||c.journey.locked.mat01)throw Error('Cần '+cost.stones+' LT và '+cost.mat01+' Cường Hóa Thạch.');
+ if(BigInt(c.stones)<BigInt(cost.stones)||(c.inventory.mat01||0)<cost.mat01||protectedStack(c,'mat01'))throw Error('Cần '+cost.stones+' LT và '+cost.mat01+' Cường Hóa Thạch.');
  c.stones=String(BigInt(c.stones)-BigInt(cost.stones));
- c.inventory.mat01-=cost.mat01;
+ take(c,'mat01',cost.mat01);
  if(!Array.isArray(g.gems))g.gems=[];
  while(g.gems.length<=slotIdx)g.gems.push(null);
  g.gems[slotIdx]={id:gemId,tier};
@@ -270,9 +304,9 @@ export function upgradeSocketGem(c,uid,slotIdx,t=Date.now()){
  const gm=g.gems[slotIdx];
  if(gm.tier>=5)throw Error('Ngọc đã đạt Cấp 5 tối đa.');
  const cost=socketCost(gm.tier+1);
- if(BigInt(c.stones)<BigInt(cost.stones)||(c.inventory.mat01||0)<cost.mat01||c.journey.locked.mat01)throw Error('Cần '+cost.stones+' LT và '+cost.mat01+' Cường Hóa Thạch.');
+ if(BigInt(c.stones)<BigInt(cost.stones)||(c.inventory.mat01||0)<cost.mat01||protectedStack(c,'mat01'))throw Error('Cần '+cost.stones+' LT và '+cost.mat01+' Cường Hóa Thạch.');
  c.stones=String(BigInt(c.stones)-BigInt(cost.stones));
- c.inventory.mat01-=cost.mat01;
+ take(c,'mat01',cost.mat01);
  gm.tier++;
  log(c,'gear',GEAR[g.base].name+' · Nâng '+GEMS[gm.id].name+' lên Cấp '+gm.tier+'.',t);
  return gm.tier;
@@ -298,7 +332,7 @@ export function quickSocketAll(c,t=Date.now()){
   const curLen=g.gems?.length||0;
   for(let idx=curLen;idx<3;idx++){
    const cost=socketCost(1);
-   if(BigInt(c.stones)<BigInt(cost.stones)||(c.inventory.mat01||0)<cost.mat01||c.journey.locked.mat01)break;
+   if(BigInt(c.stones)<BigInt(cost.stones)||(c.inventory.mat01||0)<cost.mat01||protectedStack(c,'mat01'))break;
    socketGem(c,uid,idx,list[idx%list.length],1,t);
    count++;
   }
@@ -322,9 +356,9 @@ export function fuseGear(c,mainUid,sacUids,t=Date.now()){
  const mainSlot=GEAR[main.base].slot;
  if(sacs.some(g=>!g||!cleanGear(c,g)||GEAR[g.base].slot!==mainSlot||g.rarity!==main.rarity))throw Error('2 trang bị nguyên liệu phải cùng loại ('+SLOTS[mainSlot]+'), cùng phẩm chất ('+RARITIES[main.rarity]+') và không đang mặc/khóa.');
  const info=fuseInfo(c,main);
- if(BigInt(c.stones)<BigInt(info.stones)||Object.entries(info.cost).some(([k,n])=>(c.inventory[k]||0)<n||c.journey.locked[k]))throw Error('Chưa đủ linh thạch hoặc nguyên liệu dung hợp.');
+ if(BigInt(c.stones)<BigInt(info.stones)||Object.entries(info.cost).some(([k,n])=>(c.inventory[k]||0)<n||protectedStack(c,k)))throw Error('Chưa đủ linh thạch hoặc nguyên liệu dung hợp.');
  c.stones=String(BigInt(c.stones)-BigInt(info.stones));
- for(const [k,n] of Object.entries(info.cost))c.inventory[k]-=n;
+ for(const [k,n] of Object.entries(info.cost))take(c,k,n);
  main.rarity++;
  main.plus=Math.max(main.plus,...sacs.map(s=>s.plus));
  const maxRefine=Math.max(main.refine||0,...sacs.map(s=>s.refine||0));
@@ -356,7 +390,7 @@ export function quickFuseAll(c,maxTargetRarity=5,t=Date.now()){
     list.sort((a,b)=>score(b)-score(a));
     const main=list[0],sacs=[list[list.length-1].uid,list[list.length-2].uid];
     const info=fuseInfo(c,main);
-    if(BigInt(c.stones)<BigInt(info.stones)||Object.entries(info.cost).some(([k,n])=>(c.inventory[k]||0)<n||c.journey.locked[k]))continue;
+    if(BigInt(c.stones)<BigInt(info.stones)||Object.entries(info.cost).some(([k,n])=>(c.inventory[k]||0)<n||protectedStack(c,k)))continue;
     fuseGear(c,main.uid,sacs,t);
     fused++;
     progressed=true;

@@ -1,3 +1,4 @@
+import {battlePackCap} from './master/battle-unlocks.js';
 export const huntModes={normal:'Săn thường',elite:'Tinh anh',boss:'Boss',material:'Nguyên liệu',stones:'Linh thạch',safe:'An toàn',challenge:'Thử thách',adaptive:'Thích ứng'};
 export const huntDefaults={mode:'normal',size:1,minHp:25,minMp:0,reserve:0,minWin:0,minutes:0,killGoal:0,stoneGoal:0,itemGoal:0,item:''};
 export function haltHunt(c){
@@ -15,8 +16,7 @@ export function estimatedWin(c,hero,e,n){
  return Math.round(100*race*race/(1+race*race));
 }
 export function pickHunt(c,hero,area,pool,policy,foe,roll){
- const realm=c.stage?Math.floor((c.stage-1)/4)+1:0;
- const n=Math.max(1,Math.min(10,Math.max(2,1+realm),policy.size));
+ const n=Math.max(1,Math.min(battlePackCap(c),policy.size));
  const ranked=pool.map(e=>({e,chance:estimatedWin(c,hero,foe(e.id),n)})).filter(({chance})=>chance>=policy.minWin);
  const eligible=ranked.filter(({e})=>{
   if(policy.mode==='boss')return ['boss','hidden'].includes(e.rank);

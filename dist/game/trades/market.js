@@ -34,7 +34,7 @@ export function trade(c,guild,id,n,selling=false,expected=null){
   take(c,id,n);credit(c,total);record(c,'sale',catalog[id].name,total);
   if(crafted){if(m.favor?.day!==q.day)m.favor={day:q.day,ids:[]};if(m.favor.ids.length<5&&!m.favor.ids.includes(id)){m.favor.ids.push(id);m.rep=Math.min(9999,m.rep+1)}}
  }
- else{need(offerList(c,guild).some(x=>x.id===id)&&q.stock>=n,'Thương hội đã hết hàng.');spend(c,q.cost*n);give(c,id,n);const old=m.stock[q.key];m.stock[q.key]={day:q.day,used:(old?.day===q.day?old.used:0)+n};record(c,'purchase',catalog[id].name,-q.cost*n)}
+ else{need(offerList(c,guild).some(x=>x.id===id)&&q.stock>=n,'Thương hội đã hết hàng.');spend(c,q.cost*n);give(c,id,n,catalog[id].marketGrade??null);const old=m.stock[q.key];m.stock[q.key]={day:q.day,used:(old?.day===q.day?old.used:0)+n};record(c,'purchase',catalog[id].name,-q.cost*n)}
  count(c,'trade');
 }
 export function openOrders(c,guild){return ORDERS.filter(o=>o.guild===guild&&groups[o.category][o.index]?.stage<=c.stage&&c.stage>=one(GUILDS,guild).stage)}
@@ -75,7 +75,7 @@ export function listAuction(c,id,n,price){const x=catalog[id],p=c.trades;need(!p
 }
 export function settleAuctions(c){for(const a of c.trades.market.auctions)if(a.status==='OPEN'&&a.until<=c.trades.clock)a.status=(a.type==='buy'?a.escrow>=a.ceiling:a.ceiling>=a.minimum)?'WON':'LOST'}
 export function claimAuction(c,id){const m=c.trades.market,a=m.auctions.find(x=>x.id===id);need(a&&['WON','LOST'].includes(a.status),'Phiên đấu chưa kết thúc hoặc đã nhận.');const won=a.status==='WON';
- if(a.type==='buy'){if(won)give(c,a.item,1);else{credit(c,a.escrow);record(c,'refund',catalog[a.item].name,a.escrow)}}
+ if(a.type==='buy'){if(won)give(c,a.item,1,catalog[a.item].marketGrade??null);else{credit(c,a.escrow);record(c,'refund',catalog[a.item].name,a.escrow)}}
  else if(won){credit(c,a.minimum);record(c,'auction',catalog[a.item].name,a.minimum)}
  else a.grades.forEach((q,i)=>give(c,a.item,1,q,a.marks[i]));
  if(won){count(c,'auction');m.rep=Math.min(9999,m.rep+1)}a.status='CLAIMED';

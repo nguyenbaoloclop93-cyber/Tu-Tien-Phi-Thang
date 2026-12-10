@@ -1,17 +1,18 @@
+import {reconcileStory} from '../game/master/story.js';
 import {huntModes} from '../game/hunt.js';
-import {packCap,priorities} from '../game/encounters.js';
+import {battlePackCap,priorities} from '../game/encounters.js';
 import {playbackRate,playbackOptions} from '../game/turns.js';
 import {bagDefaults,bagRows,sellLots,markItem,favorite,protectedStack} from '../game/bag.js';
 import {GOODS,GEAR,SLOTS,RARITIES} from '../game/items.js';
 import {AREAS,ENEMIES} from '../game/world.js';
 import {BALANCE,STRATEGIES,skillList,claim,log} from '../game/adventure.js';
 import {visit,startFarm,stopFarm,consume} from '../game/combat.js';
-import {findGear,cleanGear,salvageYield,saleValue,shopPrice,buy,dispose,sellStack,quickEquip,equip,unequipSlot,unequipAll,enhance} from '../game/equipment.js';
+import {findGear,cleanGear,salvageYield,saleValue,shopPrice,buy,dispose,sellStack,quickEquip,equip,unequipSlot,unequipAll,enhance,enhancementTransferInfo,transferEnhancement} from '../game/equipment.js';
 import {trackMission} from '../game/missions.js';
 import {normalizeVitals} from '../game/stats.js';
 import {preservedSlots,setPref} from '../game/storage.js';
 import {esc,action,details,dialogHead} from './views.js';
-import {changesView,itemDialog,slotPickDialog,upgradeDialog,tacticDialog,farmDialog,bagRecords} from './adventure-views.js';
+import {changesView,itemDialog,slotPickDialog,upgradeDialog,tacticDialog,farmDialog,bagRecords,enhancementTransferTargets,enhancementTransferDialog} from './adventure-views.js';
 const btn=(name)=>'<button type="submit" class="btn primary">'+name+'</button>';
 const num=(d,k,lo,hi)=>{const n=Number(d.get(k));if(!Number.isInteger(n)||n<lo||n>hi)throw Error('Giá trị '+k+' nằm ngoài giới hạn.');return n};
 export function adventureControls(api){
@@ -34,7 +35,7 @@ export function adventureControls(api){
  async function handle(a,id){const c=get();if(a==='changes'){show(dialogHead('Nhật ký cập nhật')+changesView(),'changes');return true}
  if(a==='open-field'){go('combat');return true}
  if(!c)return false;
- if(a==='visit'){await mutate((v,t)=>visit(v,id,t));ctx.enemy=null;go('combat');return true}
+ if(a==='visit'){await mutate((v,t)=>{visit(v,id,t);reconcileStory(v,t)});ctx.enemy=null;go('combat');return true}
  if(a==='replay'){replay=structuredClone(c.journey.lastFight);if(!replay)throw Error('Chưa có trận đã kết thúc.');show(dialogHead('Xem lại trận đấu',ENEMIES[replay.id].name)+'<div id="replayframe" class="replayframe"></div><p class="btrack" id="replaytime"></p><div class="replaytools"><label>Tốc độ hiển thị <select id="replayrate">'+playbackOptions(c,ctx.speed)+'</select></label>'+action('playReplay','Phát lại','play')+'</div>','replay');runReplay();return true}
  if(a==='pauseFeed'){ctx.paused=!ctx.paused;refresh();return true}
  if(a==='playReplay'){runReplay();return true}
@@ -70,6 +71,8 @@ export function adventureControls(api){
   return true;
  }
  if(a==='enhance'){const g=findGear(c,id);if(!g||g.plus>=BALANCE.maxPlus)throw Error('Trang bị đã đạt giới hạn (+50).');prepare('enhance',upgradeDialog(c,g)+'<form id="enhanceform">'+btn('Xác nhận cường hóa')+'</form>',{item:id,plus:g.plus});return true}
+ if(a==='transferOpen'){show(enhancementTransferTargets(c,id),'transferTargets');return true}
+ if(a==='transferQuote'){const [sourceUid,targetUid]=id.split(':'),quote=enhancementTransferInfo(c,sourceUid,targetUid);if(quote.condition)throw Error(quote.condition);prepare('transferEnhancement',enhancementTransferDialog(c,quote)+'<form id="transferEnhancementForm">'+btn('Xác nhận chuyển cường hóa')+'</form>',{quote});return true}
  if(a==='selectVisible'){const items=bagRecords(c,ctx);const all=items.length&&items.every(x=>ctx.selected.has(x.key));for(const x of items)all?ctx.selected.delete(x.key):ctx.selected.add(x.key);render();return true}
  if(a==='batchSell'||a==='batchSalvage'||a==='salvageOne'){bulk(c,a==='salvageOne'?[id]:[...ctx.selected],a==='batchSell'?'sell':'salvage');return true}
  if(a==='sellOne'||a==='purchase'){if(a==='sellOne'&&findGear(c,id))bulk(c,[id],'sell');else quantities(c,id,a==='purchase'?'buy':'sell');return true}
@@ -77,23 +80,24 @@ export function adventureControls(api){
  if(a==='backups'){const records=await preservedSlots(c.id);show(dialogHead('Bản sao cập nhật','Xuất bản gốc. Nhập lại JSON để phục hồi vào ô nhân vật riêng.')+(records.length?records.map(b=>'<div class="slot"><div><b>'+new Date(b.at).toLocaleString('vi-VN')+'</b><small>V'+esc(b.record.current?.gameVersion||'?')+'</small></div>'+action('backupFile:'+b.id,'Xuất JSON','download')+'</div>').join(''):'<p class="muted">Ô nhân vật này chưa trải qua chuyển đổi hoặc phục hồi.</p>'),'backups');return true}
  if(a==='backupFile'){const b=(await preservedSlots(c.id)).find(x=>x.id===id);if(!b)throw Error('Bản sao không còn khả dụng.');download(b.record.current,'tu-tien-ban-truoc-cap-nhat.json');return true}
  return false}
- const formIds=['tacticform','farmform','quantityform','enhanceform','bulkform','quickform'];
+ const formIds=['tacticform','farmform','quantityform','enhanceform','transferEnhancementForm','bulkform','quickform'];
  async function submit(id,d,p){let message='Đã lưu thiết lập.';
  await actionWithReceipt(p,(c,t)=>{const j=c.journey;
   if(id==='tacticform'){const tactic=d.get('tactic'),priority=skillList(c).map((_,i)=>d.get('pr'+i));if(!Object.hasOwn(STRATEGIES,tactic)||new Set(priority).size!==priority.length||priority.some(k=>!skillList(c).includes(k)))throw Error('Mỗi kỹ năng cần một vị trí ưu tiên riêng.');j.tactic=tactic;j.strategy={priority,hp:num(d,'hp',0,100),mp:num(d,'mp',0,100),retreat:num(d,'retreat',0,100),maxPills:num(d,'maxPills',0,20),guard:num(d,'guard',0,100)}}
   if(id==='farmform'){const f=j.farm;const mode=d.get('mode'),area=d.get('area'),item=d.get('item');
    if(!Object.hasOwn(huntModes,mode)||!Object.hasOwn(AREAS,area)||!Object.hasOwn(GOODS,item))throw Error('Thiết lập săn không hợp lệ.');
    if(area!==j.area)visit(c,area,t);
-   f.policy={mode,item,size:num(d,'size',1,10),minHp:num(d,'minHp',0,100),minMp:num(d,'minMp',0,100),reserve:num(d,'reserve',0,9999),minWin:num(d,'minWin',0,100),minutes:num(d,'minutes',0,525600),killGoal:num(d,'killGoal',0,100000),stoneGoal:num(d,'stoneGoal',0,999999999),itemGoal:num(d,'itemGoal',0,99999999)};
+   f.policy={mode,item,size:num(d,'size',1,battlePackCap(c)),minHp:num(d,'minHp',0,100),minMp:num(d,'minMp',0,100),reserve:num(d,'reserve',0,9999),minWin:num(d,'minWin',0,100),minutes:num(d,'minutes',0,525600),killGoal:num(d,'killGoal',0,100000),stoneGoal:num(d,'stoneGoal',0,999999999),itemGoal:num(d,'itemGoal',0,99999999)};
    Object.assign(f,{max:num(d,'max',1,BALANCE.maxHunts),losses:num(d,'losses',1,10),sell:num(d,'sell',-1,2),salvage:num(d,'salvage',-1,2),rest:d.has('rest'),needPills:d.has('needPills')});if(f.active&&f.session.battles>=f.max)stopFarm(c,'Đủ số trận đã đặt',t)}
   if(id==='quantityform'){const n=num(d,'count',1,p.max);if(p.mode==='buy')buy(c,p.item,n,t);else sellStack(c,p.item,n,t);message='Đã hoàn tất giao dịch.'}
   if(id==='enhanceform'){message=enhance(c,p.item,p.plus,t)?'Cường hóa thành công!':'Cường hóa thất bại. Trang bị giữ nguyên cấp.';trackMission(c,'forge',1,t)}
+  if(id==='transferEnhancementForm'){if(p.name!=='transferEnhancement'||!p.quote)throw Error('Hãy mở lại cửa sổ chuyển cường hóa.');const moved=transferEnhancement(c,p.quote.sourceUid,p.quote.targetUid,p.quote,t);message='Đã chuyển +'+moved.plus+' cường hóa. Trang bị nguồn trở về +0.'}
   if(id==='bulkform'){const gs=p.entries.filter(x=>x.gear);if(gs.some(x=>{const g=findGear(c,x.id);return !cleanGear(c,g)||(p.mode==='sell'?saleValue(g):salvageYield(g))!==x.amount}))throw Error('Danh sách trang bị đã thay đổi. Hãy kiểm tra lại.');if(gs.length)dispose(c,gs.map(x=>x.id),p.mode,t);const lots=p.entries.filter(x=>!x.gear);if(lots.length){const received=sellLots(c,lots);log(c,'trade','Bán '+lots.length+' lô vật phẩm · +'+received+' linh thạch.',t)}ctx.selected.clear();message='Đã xử lý danh sách đã xác nhận.'}
   if(id==='quickform'){const slot=d.get('slot');if(slot!=='all'&&!Object.hasOwn(SLOTS,slot))throw Error('Ô không hợp lệ.');quickEquip(c,num(d,'minQuality',0,5),slot);message='Đã cập nhật bộ trang bị.'}
  });close();render();notify(message)}
  function remember(){setPref('bag041',JSON.stringify(Object.fromEntries(Object.entries(bagDefaults).map(([k,v])=>[k,ctx[k]??v]))))}
  return {handle,formIds,submit:(form)=>{const id=form.id,p=pending,d=new FormData(form);return ()=>submit(id,d,p)},change(input){
-  if(['packSize','targetPriority'].includes(input.dataset.choice)){const k=input.dataset.choice,value=input.value;api.enqueue(async()=>{await mutate(c=>{if(c.battle)throw Error('Hãy đợi trận kết thúc.');if(k==='packSize')c.journey[k]=Math.min(packCap(AREAS[c.journey.area].realm),Math.max(1,Math.trunc(Number(value))||1));else if(Object.hasOwn(priorities,value))c.journey[k]=value});refresh()});return true}
+  if(['packSize','targetPriority'].includes(input.dataset.choice)){const k=input.dataset.choice,value=input.value;api.enqueue(async()=>{await mutate(c=>{if(c.battle)throw Error('Hãy đợi trận kết thúc.');if(k==='packSize')c.journey[k]=Math.min(battlePackCap(c),Math.max(1,Math.trunc(Number(value))||1));else if(Object.hasOwn(priorities,value))c.journey[k]=value});refresh()});return true}
   if(input.dataset.bag||input.dataset.flag){if(input.dataset.bag)ctx[input.dataset.bag]=input.value;else{const flags=new Set((ctx.flags||'').split(',').filter(Boolean));if(input.checked)flags.add(input.dataset.flag);else flags.delete(input.dataset.flag);ctx.flags=[...flags].join(',')}ctx.bagPage=1;remember();refresh();return true}
   if(input.id==='replayrate'){ctx.speed=playbackRate(get(),input.value);setPref('speed',ctx.speed);runReplay(false);return true}
   if(input.dataset.pick){input.checked?ctx.selected.add(input.dataset.pick):ctx.selected.delete(input.dataset.pick);return true}

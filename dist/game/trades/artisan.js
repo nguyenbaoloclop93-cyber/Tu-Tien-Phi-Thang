@@ -1,9 +1,13 @@
 import {GEAR} from '../items.js';
 import {findGear,worn,cleanGear} from '../equipment.js';
-import {assignedCompanion,gearRealm} from '../expansion/gear.js';
+import {STAGES} from '../data.js';
 import {catalog,FURNACES,FLAMES,ORES,REFINED,one} from './catalog.js';
 import {spend,give,take,profession,count,awardXP,sample,requireGame as need} from './state.js';
 const gemStats={kim:'atk',moc:'regen',thuy:'mana',hoa:'crit',tho:'def'};
+const gearRealm=g=>STAGES[GEAR[g.base]?.stage]?.realm??0;
+// Historical expansion slots remain protected without activating a second companion engine.
+const assignedCompanion=(c,uid)=>Object.values(c.expansion?.companions||{}).some(owner=>
+ owner&&typeof owner==='object'&&Object.values(owner.equipped||{}).includes(uid));
 export function craftedStats(g){const a=g.artisan;if(!a)return {};
  const out={};if(a.gem){const key=gemStats[catalog[a.gem].element];out[key]=(key==='crit'?.004:key==='regen'?.15:1)*(a.gemLevel||1)}
  if(a.seal)out.statusResist=.004*a.seal;return out;

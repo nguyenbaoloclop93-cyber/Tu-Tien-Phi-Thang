@@ -42,7 +42,7 @@ export function boundary(c,offline){
  if(z&&!(z.mode==='active'&&(c.dao.study||p.mine)))left.push(z.left);
  if(p.mine?.left)left.push(p.mine.left);
  if(p.array?.active)left.push(p.array.fuel);
- if(p.poison>0||p.auto.enabled||p.relic||tradeBonus(c,'calm')||tradeBonus(c,'soul')||tradeBonus(c,'mana'))left.push(60000-p.clock%60000);
+ if(p.poison>0||p.auto.enabled||c.cultivationPills?.auto.enabled||p.relic||tradeBonus(c,'calm')||tradeBonus(c,'soul')||tradeBonus(c,'mana'))left.push(60000-p.clock%60000);
  for(const b of Object.values(p.boosts))if(b.until>p.clock)left.push(b.until-p.clock);
  return left.length?Math.max(1,Math.ceil((Math.min(...left)*5-(p.carry||0))/weight(offline))):Infinity;
 }

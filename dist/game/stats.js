@@ -1,4 +1,5 @@
 import {statPosition,referenceRate} from './realm-level.js';
+import {applyCharacterModifiers} from './master/modifiers.js';
 import {effects} from './trades/effects.js';
 import {combined} from './dao-rules.js';
 import {STAGES,ROOTS,TALENTS,ORIGINS,QUALITIES,RULES,difficulty} from './data.js';
@@ -27,7 +28,7 @@ export function innate(c) {
   };
 }
 
-export function stats(c){
+export function stats(c,at=c.lastAt){
  const s=innate(c),bonus=allBonuses(c);
  const v={accuracy:.96,dodge:.04,pierce:.015,resist:.02,leech:0,regen:0,statusResist:.06,elemental:.055,critDamage:1.6,...s};
  for(const [k,n] of Object.entries(bonus)){if(k==='rate')v.rate*=1+n;else if(k in v)v[k]+=n}
@@ -46,11 +47,12 @@ export function stats(c){
  const mul=(k)=>(sys[k]||0)+(comp[k]||0)+(syn[k]||0)+(cod[k]||0);
  v.hp*=1+mul('hpMul');v.atk*=1+mul('atkMul');v.def*=1+mul('defMul');v.mana*=1+mul('manaMul');v.speed*=1+mul('speedMul');v.rate*=1+mul('rateMul');
  v.crit+=mul('crit');v.critDamage+=mul('critDamage');v.pierce+=mul('pierce');v.resist+=mul('resist');v.statusResist+=mul('statusResist');v.dodge+=mul('dodge');v.accuracy+=mul('accuracy');v.regen+=mul('regen');v.elemental+=mul('elemental');v.leech+=mul('leech');
+ Object.assign(v,applyCharacterModifiers(c,v,{now:at}));
  const totalRateBonus=mul('rateMul');
  if(c.stage>0){const reference=referenceRate(Math.max(c.legacyStatFloor || 0,statPosition(c.stage,c.realmLevel)));v.rate=clip(v.rate,reference*.4,reference*(2.25+Math.min(6,totalRateBonus)))}
  for(const k of ['hp','mana','atk','def','speed'])v[k]=Math.max(1,Math.round(v[k]));
  for(const [k,lo,hi] of [['accuracy',.55,1.35],['dodge',0,.55],['crit',0,.75],['critDamage',1.1,3.5],['pierce',0,.75],['resist',0,.7],['leech',0,.25],['statusResist',0,.8],['elemental',0,.65]])v[k]=clip(v[k],lo,hi);
  return v;
 }
-export function normalizeVitals(c){const s=stats(c);c.hp=Math.min(c.hp,s.hp);c.journey.mp=Math.min(c.journey.mp,s.mana)}
+export function normalizeVitals(c,at=c.lastAt){const s=stats(c,at);c.hp=Math.min(c.hp,s.hp);c.journey.mp=Math.min(c.journey.mp,s.mana)}
 export function power(s){return Math.round(s.atk*5+s.def*2+s.hp*.28+s.speed*2+s.mana*.1+(s.crit+s.pierce+s.resist)*55)}

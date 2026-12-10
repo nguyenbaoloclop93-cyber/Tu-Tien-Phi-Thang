@@ -24,15 +24,17 @@ export function breakthroughRules(c, premium, minGrade = 1) {
     Object.entries(grades).reduce((sum,[q,n])=>sum+(Number(q)>=minGrade ? n : 0),0);
   const base = major ? realmBase[realm] : phaseBase[realm] * ([1,.95,.9,.8,.7][c.realmLevel/10-1] || 1);
   const learned = Object.values(c.dao.slots).filter(id=>c.dao.library[id]?.learned);
-  const build = Math.min(20, Math.min(5,Math.max(0,c.dao.foundation-1)*1.5) +
+  const foundationBonus = Math.min(5,Math.max(0,c.dao.foundation-1)*1.5);
+  const mindBonus = Math.min(3,c.dao.mind/30);
+  const build = Math.min(20, foundationBonus +
     Math.min(4,new Set(learned).size) + Math.min(4,c.dao.awake) +
     Math.min(4,Object.values(c.dao.gifts).reduce((sum,lv)=>sum+lv,0)) +
-    Math.min(3,c.dao.mind/30) + premium + (c.body==='linh'?5:0));
+    mindBonus + premium + (c.body==='linh'?5:0));
   const penalty = Math.min(15,c.dao.demons*.09*studyFactors(c).demon + Math.floor(c.trades.poison/12));
   const boost = c.trades.boosts.break;
   const pill = grade ? grade*5 : boost?.until>c.trades.clock ? Math.min(25,boost.power) : 0;
   const pity = Math.min(20,c.failures*2);
-  const components = {base,build,pill,difficulty:difficulty(c).chance,penalty,pity};
+  const components = {base,build,foundationBonus,mindBonus,pill,difficulty:difficulty(c).chance,penalty,pity};
   return {id,name:PILLS.find(x=>x.id===id)?.name,grade,loose,usable,required,components,
     loss:(losses[c.difficulty] ?? difficulty(c).loss)*(c.dao.foundationMode==='steady'?.5:1),
     chance:!realm ? 100 : required && !grade ? 0 : c.failures>=10 ? 100 : Math.max(5,Math.min(95,base+build+pill+difficulty(c).chance-penalty+pity))};
@@ -52,4 +54,15 @@ export function autoPermitted(c,info) {
   if (!(c.realmLevel===60 || !c.stage ? rules.autoMajor : rules.autoPhase)) return false;
   return c.failures <= rules.maxRetries && BigInt(c.stones)-BigInt(info.cost)>=BigInt(rules.stoneReserve)
     && (!info.grade || (info.grade>=rules.minGrade && info.usable>rules.pillReserve));
+}
+
+// The guide reads the same factors as breakthroughRules; display never grants stats.
+export function breakthroughGuide(c){
+ const d=c.dao,p=c.trades,r=breakthroughRules(c,0,c.breakPlan?.minGrade??1);
+ return {
+  foundation:{value:d.foundation,max:5,bonus:Math.min(5,Math.max(0,d.foundation-1)*1.5),tip:'Bồi dưỡng căn cơ qua tĩnh tâm và công pháp; cộng tối đa 5 điểm phần trăm.'},
+  mind:{value:d.mind,resolve:d.resolve,bonus:Math.min(3,d.mind/30),tip:'Đạo tâm đóng góp tối đa 3 điểm phần trăm vào nhóm bồi dưỡng. Kiên định hỗ trợ rèn luyện.'},
+  demon:{value:d.demons,poison:p.poison,penalty:r.components.penalty,tip:'Giảm tâm ma bằng tĩnh tâm; đan độc giảm theo thời gian và đan giải độc.'},
+  gatePill:{id:r.id,name:r.name,usable:r.usable,tip:r.id?'Đan phải đủ phẩm chất và được mở khóa để vượt ải.':'Bước này không bắt buộc dùng đan vượt ải.'}
+ };
 }

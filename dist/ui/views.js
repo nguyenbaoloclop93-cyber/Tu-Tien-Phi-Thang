@@ -1,3 +1,5 @@
+import {masterHeader,masterPanel} from './master-views.js';
+import {cultivationPillFrame} from '../game/master/pills.js';
 import {ranked,itemText} from './item-label.js';
 import {autoDefaults,breakthroughGuide} from '../game/breakthrough-rules.js';
 import {levelTitle, REALM_PHASES} from '../game/realm-level.js';
@@ -21,7 +23,7 @@ export const navs = {
   cultivate: ['Tu luyện', 'lotus'],
   combat: ['Chiến đấu', 'swords'],
   bag: ['Túi đồ', 'bag'], professions:['Bách Nghệ','layers'],market:['Thương hội','gem'],
-  world:['Bản đồ','compass'], equipment:['Trang bị','shield'], forge:['Lò Rèn Thần Khí','hammer'], shop:['Thương nhân','gem'], codex:['Đồ Giám & NV','codex'], achievements:['Thành tựu','star'],
+  world:['Sơn Hà','compass'], equipment:['Trang bị','shield'], forge:['Lò Rèn Thần Khí','hammer'], shop:['Thương nhân','gem'], codex:['Đồ Giám & NV','codex'], achievements:['Thành tựu','star'],
   realms: ['Cảnh giới', 'mountain'],
   log: ['Nhật ký', 'scroll'],
   settings: ['Cài đặt', 'settings']
@@ -55,7 +57,7 @@ export function topbar(page, c, light) {
   return '<div class="topbar"><div class="crumb"><span class="mobilebrand">' + brand() + '</span>' + ico('pagoda', 18) + '<span>Đạo quán</span><span class="slash">/</span><b>' + navs[page][0] + '</b></div><div class="toolrow"><span class="localstatus"><i></i>Chơi đơn</span><span class="tooldivider"></span><button class="roundbtn" data-act="theme" aria-label="Đổi giao diện ' + (light?'tối': 'sáng') + '" title="Đổi giao diện">' + ico(light?'moon': 'sun', 18) + '</button><button class="roundbtn" data-nav="settings" aria-label="Cài đặt" title="Cài đặt">' + ico('settings', 18) + '</button></div></div>'
 }
 export function mobileNav(page) {
-  return '<nav class="mobile-nav" aria-label="Điều hướng di động">' + ['overview', 'cultivate', 'combat', 'bag', 'more'].map(id => '<button class="' + (page === id || id === 'more' && !['overview', 'cultivate', 'combat', 'bag'].includes(page)?'active': '') + '" ' + (id === 'more'?'data-act="more"': 'data-nav="' + id + '"') + '>' + ico(navs[id]?.[1] || 'menu', 20) + '<span>' + (navs[id]?.[0] || 'Thêm') + '</span></button>').join('') + '</nav>'
+  return '<nav class="mobile-nav" aria-label="Điều hướng di động">' + ['cultivate','combat','world','professions','more'].map(id => '<button class="' + (page === id || id === 'more' && !['cultivate','combat','world','professions'].includes(page)?'active': '') + '" ' + (id === 'more'?'data-act="more"': 'data-nav="' + id + '"') + '>' + ico(navs[id]?.[1] || 'menu', 20) + '<span>' + (navs[id]?.[0] || 'Menu') + '</span></button>').join('') + '</nav>'
 }
 const secHead = (t, id, caption) => '<div class="sectionhead"><h2>' + t + '</h2>' + (id?link(id, caption): '') + '</div>';
 function hero(c) {
@@ -81,8 +83,8 @@ export function duration(ms) {
   return n >= 3600?Math.floor(n / 3600) + ' giờ ' + Math.floor(n % 3600 / 60) + ' phút': n >= 60?Math.floor(n / 60) + ' phút ' + (n % 60) + ' giây': n + ' giây'
 }
 function logRows(arr, full = false) {
-  const color = {system: 'blue', combat: 'gold', cultivation: 'jade', bag: 'purple', breakthrough: 'gold'};
-  return arr.map(l => '<div class="logrow"><i class="eventdot ' + color[l.type] + '"></i><div><small>' + LOGS[l.type] + '</small><p>' + itemText(l.text) + '</p></div><time>' + (full?new Date(l.at).toLocaleDateString('vi-VN') + ' ': '') + timeStr(l.at) + '</time></div>').join('') || '<p class="muted empty">Chưa có hoạt động thuộc mục này.</p>'
+  const color = {system: 'blue', combat: 'gold', cultivation: 'jade', bag: 'purple', breakthrough: 'gold', boss: 'gold', item: 'purple', gear: 'blue', enhance: 'gold', trade: 'jade', offline: 'blue'};
+  return arr.map(l => '<div class="logrow"><i class="eventdot ' + (color[l.type] || 'blue') + '"></i><div><small>' + (LOGS[l.type] || 'Hoạt động') + '</small><p>' + itemText(l.text) + '</p></div><time>' + (full?new Date(l.at).toLocaleDateString('vi-VN') + ' ': '') + timeStr(l.at) + '</time></div>').join('') || '<p class="muted empty">Chưa có hoạt động thuộc mục này.</p>'
 }
 function recent(c, ctx) {
   const arr = c?c.logs: ctx.sessionLogs;
@@ -105,14 +107,15 @@ function character(c) {
     ['Công kích', s.atk, 'swords', 'gold'],
     ['Phòng ngự', s.def, 'shield', 'jade'],
     ['Tốc độ', s.speed, 'compass', 'jade'],
+    ['Bạo kích', pct(s.crit), 'sword', 'red']
+  ].map(a => smallStat(...a)).join('') + '</div><details class="spaced"><summary>Chỉ số và thông tin bổ sung</summary><div class="statgrid">' + [
     ['Thể lực', s.stamina, 'flame', 'gold'],
     ['Thần thức', s.spirit, 'sparkle', 'purple'],
-    ['Bạo kích', pct(s.crit), 'sword', 'red'],
     ['Tuổi / thọ nguyên', s.age + ' / ' + s.life, 'clock', 'gold'],
     ['Tu vi', qiN(c.qi), 'lotus', 'jade'],
     ['Tốc độ tu luyện', fmt(s.rate) + '/s', 'leaf', 'jade'],
     ['Chính xác',pct(s.accuracy),'compass','jade'],['Né tránh',pct(s.dodge),'leaf','blue'],['Sát thương bạo kích',pct(s.critDamage),'swords','gold'],['Xuyên giáp',pct(s.pierce),'sword','gold'],['Kháng sát thương',pct(s.resist),'shield','jade'],['Hút máu',pct(s.leech),'heart','red'],['Hồi phục',fmt(s.regen)+'/s','leaf','jade'],['Kháng hiệu ứng',pct(s.statusResist),'shield','purple'],['Sát thương nguyên tố',pct(s.elemental),'flame','red'],['Giới tính', esc(c.gender), 'user', 'blue']
-  ].map(a => smallStat(...a)).join('') + '</div></section><section class="panel spaced"><h2>Căn cơ tiên đạo</h2>' + details([
+  ].map(a => smallStat(...a)).join('') + '</div></details></section><section class="panel spaced"><h2>Căn cơ tiên đạo</h2>' + details([
     ['Linh căn', ROOTS[c.root].name + ' · ' + QUALITIES[c.quality].name + ' · ' + ROOTS[c.root].desc],
     ['Thiên phú', TALENTS[c.talent].name + ' · ' + TALENTS[c.talent].desc],
     ['Thể chất', BODIES[c.body].name + ' · ' + BODIES[c.body].desc],
@@ -125,10 +128,10 @@ export function details(rows) {
 }
 function cultivation(c) {
   if (!c)return guest('Bắt đầu tu luyện', 'Chọn linh căn và thiên phú để bắt đầu tích lũy tu vi theo thời gian thực.', 'lotus');
-  const a = advanceInfo(c), s = stats(c);
+  const a = advanceInfo(c), s = stats(c), pillFrame=cultivationPillFrame(c);
   const curQi = BigInt(c.qi), overflow = curQi > a.need ? curQi - a.need : 0n;
   const pctMeter = a.need > 0n ? (curQi >= a.need ? 100 : Number(curQi * 10000n / a.need) / 100) : 100;
-  return '<div class="twogrid"><section class="panel focuspanel jade"><span class="eyebrow">THANH VÂN SƠN</span><img class="focusart" src="./assets/crystal.webp" alt=""><h2>Tĩnh tọa</h2><p>' + (c.training?'Tự luyện liên tục theo thời gian thực xuyên suốt khi chiến đấu, săn quái, bế quan, sản xuất và ngoại tuyến. Tu vi vượt mức được cộng dồn.': 'Tĩnh tâm để hấp thu linh khí thiên địa.') + '</p>' + pill((c.training?'Đang tu luyện': 'Đang nghỉ'), 'lotus') + '<div class="metricrow"><span>Tu vi</span><b>' + qiN(c.qi) + ' / ' + qiN(a.need) + (overflow > 0n ? ' (dư +' + qiN(overflow) + ')' : '') + '</b></div>' + meter(pctMeter, 100) + '<div class="metricrow"><span>Tốc độ</span><b>+' + fmt(s.rate) + ' tu vi/giây</b></div><div class="metricrow"><span>Bạo kích tu vi</span><b>10% mỗi giây · ×2</b></div>' + action('train', c.training?'Tạm dừng': 'Bắt đầu tu luyện', c.training?'pause': 'play', 'btn primary wide') + '</section><section class="panel"><div class="panelhead"><span class="leading">' + ico('mountain') + '<h2>Đột phá</h2></span></div><h3>' + levelTitle(c) + '</h3>' + details([
+  return '<div class="twogrid"><section class="panel focuspanel jade"><span class="eyebrow">THANH VÂN SƠN</span><img class="focusart" src="./assets/crystal.webp" alt=""><h2>Tĩnh tọa</h2><p>' + (c.training?'Tự luyện liên tục theo thời gian thực xuyên suốt khi chiến đấu, săn quái, bế quan, sản xuất và ngoại tuyến. Tu vi vượt mức được cộng dồn.': 'Tĩnh tâm để hấp thu linh khí thiên địa.') + '</p>' + pill((c.training?'Đang tu luyện': 'Đang nghỉ'), 'lotus') + '<div class="metricrow"><span>Tu vi</span><b>' + qiN(c.qi) + ' / ' + qiN(a.need) + (overflow > 0n ? ' (dư +' + qiN(overflow) + ')' : '') + '</b></div>' + meter(pctMeter, 100) + '<div class="metricrow"><span>Tốc độ</span><b>+' + fmt(s.rate*(1+pillFrame.rateBps/10000)) + ' tu vi/giây</b></div><div class="metricrow"><span>Bạo kích tu vi</span><b>'+fmt(pillFrame.critChanceBps/100)+'% mỗi giây · ×'+fmt(pillFrame.critMultBps/10000)+'</b></div>' + action('train', c.training?'Tạm dừng': 'Bắt đầu tu luyện', c.training?'pause': 'play', 'btn primary wide') + '</section><section class="panel"><div class="panelhead"><span class="leading">' + ico('mountain') + '<h2>Đột phá</h2></span></div><h3>' + levelTitle(c) + '</h3>' + details([
     ['Cảnh giới tiếp theo', a.final?'Đã đạt đỉnh Phàm Giới': levelTitle(a.next)],
     ['Tỷ lệ thành công', a.final?'—': fmt(a.chance) + '%'],
     ...(!a.minor && !a.final && c.stage ? [['Cơ sở / bồi dưỡng / đan', [a.components.base,a.components.build,a.components.pill].map(fmt).join(' / ')],['Độ khó / phạt / bảo hiểm',[a.components.difficulty,-a.components.penalty,a.components.pity].map(fmt).join(' / ')]] : []),
@@ -140,7 +143,7 @@ function cultivation(c) {
 }
 function breakthroughGuideCard(c) {
   const g = breakthroughGuide(c);
-  return '<section class="panel spaced"><div class="panelhead"><span class="leading">' + ico('compass', 19) + '<h2>Hướng dẫn Căn cơ · Đạo tâm & Đột phá</h2></span>' + pill('Tối đa +18% từ Căn cơ & Đạo tâm', 'sparkle', 'jade') + '</div>' +
+  return '<section class="panel spaced"><div class="panelhead"><span class="leading">' + ico('compass', 19) + '<h2>Hướng dẫn Căn cơ · Đạo tâm & Đột phá</h2></span>' + pill('Tối đa +8 điểm % từ Căn cơ & Đạo tâm', 'sparkle', 'jade') + '</div>' +
     '<div class="sys-list">' +
     '<div class="sys-row ' + (g.foundation.bonus > 0 ? 'done' : '') + '"><div><b>Căn cơ Đạo pháp: Bậc ' + g.foundation.value + '/' + g.foundation.max + ' (+' + g.foundation.bonus + '%)</b><small>' + esc(g.foundation.tip) + '</small></div><button class="btn secondary" data-nav="dao">Đến Tu đạo</button></div>' +
     '<div class="sys-row ' + (g.mind.bonus > 0 ? 'done' : '') + '"><div><b>Đạo tâm (' + g.mind.value + '/100) · Kiên định (' + g.mind.resolve + ') (+' + g.mind.bonus + '%)</b><small>' + esc(g.mind.tip) + '</small></div><button class="btn secondary" data-nav="dao">Rèn Đạo tâm</button></div>' +
@@ -170,11 +173,11 @@ function settings(c, ctx) {
   return '<div class="twogrid"><section class="panel"><h2>Trải nghiệm</h2><div class="settingline"><div><b>Giao diện sáng</b><small>Đổi tông màu của đạo quán.</small></div><input type="checkbox" data-act="theme" aria-label="Giao diện sáng" ' + (ctx.light?'checked': '') + '></div><div class="settingline"><div><b>Giảm chuyển động</b><small>Tắt hiệu ứng chuyển tiếp.</small></div><input type="checkbox" data-act="motion" aria-label="Giảm chuyển động" ' + (ctx.motion?'checked': '') + '></div><h3 class="below">Chơi ngoại tuyến</h3><p>' + esc(ctx.offline) + '</p>' + (ctx.install?action('install', 'Cài đặt game', 'download'): '') + '</section><section class="panel"><h2>Dữ liệu nhân vật</h2><p>Tiến trình tự lưu trên trình duyệt này. Xuất tệp JSON để giữ một bản sao hoặc chuyển sang thiết bị khác.</p><div class="rowbuttons">' + action('slots', 'Ô nhân vật', 'user') + action('import', 'Nhập JSON', 'upload') + action('signout',c?'Lưu và đăng xuất':'Đăng xuất ChatGPT','user') + (c?action('export', 'Xuất JSON', 'download') + action('save', 'Lưu ngay', 'check')+action('backups','Bản sao cập nhật','layers'): '') + '</div></section></div><section class="panel spaced"><div class="panelhead"><h2>Độ khó</h2>'+action('changes','Nhật ký cập nhật','scroll')+'</div>' + (c?'<form id="difficultyform"><label>Chế độ<select name="difficulty">' + options(DIFFICULTIES, c.difficulty) + '</select></label><div id="customarea">' + (c.difficulty === 'custom'?customFields(c.custom, 'custom_'): '') + '</div><p class="muted">Cấu hình áp dụng cho nhân vật hiện tại từ thời điểm lưu.</p><button class="btn primary" type="submit">Lưu độ khó</button></form>': '<p>Chọn độ khó khi tạo nhân vật. Bạn có thể thay đổi trong lúc chơi.</p>' + action('create', 'Tạo nhân vật', 'plus')) + '</section>'
 }
 export function content(page, c, ctx) {
-  if(page==='dao')return pageHead(page,c)+daoView(c,ctx);
+  if(page==='dao')return pageHead(page,c)+masterHeader(c,page)+daoView(c,ctx);
   const newPages={systems:systemsView,companions:companionsView,forge:forgeView,codex:codexView,professions:(c,ctx)=>tradeView(c,ctx),market:(c,ctx)=>tradeView(c,ctx,true),combat:combatView,bag:bagView,world:worldView,equipment:equipmentView,shop:shopView,achievements:achievementView};
-  if(newPages[page])return pageHead(page,c)+(c||page==='world'?newPages[page](c,ctx)+(page==='achievements'?daoAwards(c)+achievementTrades(c):''):guest(navs[page][0], 'Tạo hoặc chọn nhân vật để sử dụng '+navs[page][0].toLocaleLowerCase('vi')+'.',navs[page][1]));
+  if(newPages[page])return pageHead(page,c)+masterHeader(c,page)+(c||page==='world'?newPages[page](c,ctx)+masterPanel(c,page)+(page==='achievements'?daoAwards(c)+achievementTrades(c):''):guest(navs[page][0], 'Tạo hoặc chọn nhân vật để sử dụng '+navs[page][0].toLocaleLowerCase('vi')+'.',navs[page][1]));
   const v = {overview, character, cultivate: cultivation,realms, log: logs, settings};
-  return pageHead(page, c) + v[page](c, ctx) + (page==='character'&&c?daoHeader(c)+statSources(c):page==='settings'&&c?.difficulty==='custom'?advancedForm(c):'')
+  return pageHead(page, c)+masterHeader(c,page) + v[page](c, ctx)+masterPanel(c,page) + (page==='character'&&c?daoHeader(c)+statSources(c):page==='settings'&&c?.difficulty==='custom'?advancedForm(c):'')
 }
 export function dialogHead(title, sub = '') {
   return '<div class="dialoghead"><div><h2>' + title + '</h2>' + (sub?'<p>' + sub + '</p>': '') + '</div><button data-act="close" class="roundbtn" aria-label="Đóng">' + ico('x', 18) + '</button></div>'

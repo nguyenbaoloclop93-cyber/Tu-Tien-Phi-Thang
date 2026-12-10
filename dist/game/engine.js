@@ -1,3 +1,7 @@
+import {nextMasterAuto,tickMasterAuto} from './master/actions.js';
+import {nextModifierBoundary} from './master/modifiers.js';
+import {cultivationPillFrame,cultivationPillIncome,cultivationPillTimeToTarget,tickCultivationPills,syncCultivationPills,autoCultivationPill,useCultivationPill} from './master/pills.js';
+import {CULTIVATION_PILL_BY_ID} from './master/pill-catalog.js';
 import {breakthroughRules,spendGatePill,autoPermitted} from './breakthrough-rules.js';
 import {cultivationTarget} from './realm-level.js';
 import {tradeBonus} from './trades/effects.js';
@@ -33,6 +37,7 @@ export function createCharacter(o, now = Date.now()) {
   const seed = o.seed.trim() || crypto.randomUUID().slice(0, 8);
   const c = {
     saveVersion: SAVE_VERSION,
+    masterRuntime:{version:1,carryScale:100000},
     gameVersion: VERSION,
     id: crypto.randomUUID(),
     name: o.name.trim(),
@@ -78,7 +83,7 @@ export function createCharacter(o, now = Date.now()) {
   const roll = random(c);
   c.quality = roll < .2?'thuong': roll < .75?'trung': 'ha';
   c.hp = stats(c).hp;
-  log(c, 'system', 'Khởi tạo nhân vật. Đặt chân đến Thanh Vân Sơn.', now);
+  log(c, 'system', 'Khởi tạo nhân vật. Đặt chân đến Thanh Vân Thôn.', now);
   return c;
 }
 export function advanceInfo(c, minGrade = 1) {
@@ -100,9 +105,9 @@ export function advanceInfo(c, minGrade = 1) {
     ready: (minor||mode!=='perfect'||d.perfectStage===c.stage)&&!!next && (!rules.required || rules.grade>0) && BigInt(c.qi) >= cultivationTarget(c) && BigInt(c.stones) >= BigInt(cost)
   }
 }
-function syncBattleBreakthrough(c){
+function syncBattleBreakthrough(c,at){
   if(c.battle?.model===2){
-    c.battle.p.s=stats(c);
+    c.battle.p.s=stats(c,at);
     c.battle.p.hp=c.hp;
     c.battle.p.mp=c.journey.mp;
     if(c.battle.daoCombat)c.battle.daoCombat.enabled=c.stage>=5;
@@ -113,14 +118,15 @@ export function breakthrough(c, now = Date.now(), minGrade = 1) {
   if (!a.prepared)throw Error('Hoàn tất một phiên ngộ đạo ở cảnh giới này để chuẩn bị đột phá hoàn mỹ.');
   if (!a.ready)throw Error('Chưa đủ điều kiện đột phá.');
   if (a.minor) {
-    const before = stats(c);
+    const before = stats(c,now);
     Object.assign(c, a.next);
-    const after = stats(c);
+    syncCultivationPills(c);
+    const after = stats(c,now);
     c.hp = Math.min(after.hp, c.hp + after.hp - before.hp);
     c.journey.mp = Math.min(after.mana, c.journey.mp + after.mana - before.mana);
     c.qi = String(BigInt(c.qi) - a.need);
     c.failures = 0;
-    syncBattleBreakthrough(c);
+    syncBattleBreakthrough(c,now);
     log(c, 'cultivation', levelTitle(c), now);
     return true;
   }
@@ -130,16 +136,17 @@ export function breakthrough(c, now = Date.now(), minGrade = 1) {
   if (random(c) * 100 < a.chance) {
     const previousStage = c.stage;
     Object.assign(c, a.next);
+    syncCultivationPills(c);
     realmCredit(c);
     if(c.dao.foundationMode==='perfect')c.dao.foundation=Math.min(5,c.dao.foundation+1);
     if(c.dao.foundationMode==='steady')c.dao.resolve=Math.min(100,c.dao.resolve+2);
     const area=Object.values(AREAS).find(a=>a.stage===c.stage);
     if(area && previousStage !== c.stage)log(c,'system','Đã mở khu vực '+area.name+'.',now);
-    c.journey.mp=stats(c).mana;
+    c.journey.mp=stats(c,now).mana;
     c.qi = String(BigInt(c.qi) - a.need);
     c.failures = 0;
-    c.hp = stats(c).hp;
-    syncBattleBreakthrough(c);
+    c.hp = stats(c,now).hp;
+    syncBattleBreakthrough(c,now);
     trackMission(c, 'breakthrough', 1, now);
     log(c, 'breakthrough', 'Đột phá thành công · ' + levelTitle(c), now);
     return true
@@ -156,64 +163,41 @@ export function setTraining(c, now) {
   c.training = !c.training;
   log(c, 'cultivation', c.training?'Đã bật tu luyện.': 'Tạm dừng tu luyện.', now)
 }
-function cultivationMultiplier(seed, second) {
+function cultivationRoll(seed, second) {
   const hash = seedNumber(seed + '/' + second);
   const mixed = Math.imul(hash ^ (hash >>> 16), 0x85ebca6b);
-  return ((mixed ^ (mixed >>> 13)) >>> 0) < 0.1 * 4294967296 ? 2 : 1;
+  return ((mixed ^ (mixed >>> 13)) >>> 0) / 4294967296;
 }
 function cultivate(c, ms, offline, now, allowBreak = true) {
   if (!c.training || !ms)return 0n;
-  let gain = 0n, baseRate = 0;
-  // The seed and wall-clock second also reproduce a partial second after reload.
-  while (ms > 0) {
-    const target = cultivationTarget(c);
-    const curQi = BigInt(c.qi);
-    const minGrade = c.breakPlan?.minGrade ?? 1;
-    const info = allowBreak && c.autoBreak ? advanceInfo(c, minGrade) : null;
-    const canAuto = !!(info && autoPermitted(c, info));
-    if (curQi >= target && canAuto) {
-      const attempt = now - ms;
-      if (c.autoRetryAt > attempt) {
-        let wait = Math.min(ms, c.autoRetryAt - attempt);
-        while (wait > 0) {
-          if (!baseRate)baseRate = Math.max(1, Math.round(stats(c).rate * (offline ? RULES.offlineEfficiency : 1) * 1000));
-          const start = now - ms;
-          const scale = BigInt(baseRate * cultivationMultiplier(c.seed, Math.floor(start / 1000)));
-          const part = Math.min(wait, 1000 - start % 1000);
-          const raw = BigInt(part) * scale + BigInt(c.carry);
-          const got = raw / 1000n;
-          c.carry = Number(raw % 1000n);
-          c.qi = String(BigInt(c.qi) + got);
-          gain += got;
-          ms -= part;
-          wait -= part;
-        }
-        if (ms <= 0) break;
-      }
-      if (breakthrough(c, now - ms, minGrade)) delete c.autoRetryAt;
-      else c.autoRetryAt = now - ms + 1000;
-      baseRate = 0;
+  let gain=0n,baseRate=0,rateUntil=0;
+  while(ms>0){
+    const at=now-ms;
+    if(at%1000===0){const applied=autoCultivationPill(c,'cult/'+Math.floor(at/1000));if(applied?.ok&&!applied.replayed){gain+=BigInt(applied.gain||0);baseRate=0;}}
+    const target=cultivationTarget(c),curQi=BigInt(c.qi),minGrade=c.breakPlan?.minGrade??1;
+    const info=allowBreak&&c.autoBreak?advanceInfo(c,minGrade):null;
+    const canAuto=!!(info&&autoPermitted(c,info));
+    if(curQi>=target&&canAuto&&!(c.autoRetryAt>at)){
+      if(breakthrough(c,at,minGrade))delete c.autoRetryAt;else c.autoRetryAt=at+1000;
+      baseRate=0;
       continue;
     }
-    if (!baseRate)baseRate = Math.max(1, Math.round(stats(c).rate * (offline ? RULES.offlineEfficiency : 1) * 1000));
-    const start = now - ms;
-    const scale = BigInt(baseRate * cultivationMultiplier(c.seed, Math.floor(start / 1000)));
-    const carry = BigInt(c.carry);
-    let part = Math.min(ms, 1000 - start % 1000);
-    if (curQi < target && canAuto) {
-      const left = target - curQi;
-      const untilCap = Number((left * 1000n - carry + scale - 1n) / scale);
-      part = Math.min(part, Math.max(1, untilCap));
+    if(!baseRate||at>=rateUntil){
+      baseRate=Math.max(1,Math.round(stats(c,at).rate*(offline?RULES.offlineEfficiency:1)*1000));
+      rateUntil=at+nextModifierBoundary(c,at);
     }
-    const raw = BigInt(part) * scale + carry;
-    const got = raw / 1000n;
-    c.carry = Number(raw % 1000n);
-    c.qi = String(curQi + got);
-    gain += got;
-    ms -= part;
+    const roll=cultivationRoll(c.seed,Math.floor(at/1000)),frame=cultivationPillFrame(c,roll);
+    let part=Math.min(ms,1000-at%1000,frame.nextBoundaryMs,rateUntil-at);
+    if(c.autoRetryAt>at&&canAuto)part=Math.min(part,c.autoRetryAt-at);
+    if(curQi<target&&canAuto)part=Math.min(part,cultivationPillTimeToTarget(c,baseRate,target-curQi,roll));
+    if(!Number.isSafeInteger(part)||part<1)throw Error('Nhịp tu luyện không hợp lệ.');
+    const got=cultivationPillIncome(c,baseRate,part,roll);
+    c.qi=String(BigInt(c.qi)+got);gain+=got;
+    tickCultivationPills(c,part);ms-=part;
   }
   return gain;
 }
+
 function round(c, now) {
   const b = c.battle, s = stats(c), m = MONSTERS[b.id];
   b.round++;
@@ -274,15 +258,15 @@ export function advance(c, now = Date.now(), offline = false, reportSlice = fals
   const beforeDao=offline?{insight:c.dao.insight,uses:c.dao.uses,points:c.dao.points,base:c.dao.foundation,xp:Object.values(c.dao.library).reduce((sum,b)=>sum+b.xp,0),channels:Object.values(c.dao.channels).reduce((sum,n)=>sum+n,0)}:null;
   const wasHunting=j.farm.active || !!c.battle?.farming;
   let battles=0, pills=0, drops=0, spent=0n;
-  function restVitals(part){
+  function restVitals(part,at){
     const healEvery=c.body==='pham'?Math.floor(RULES.healMs*.75):RULES.healMs;
-    const hpTime=c.healCarry+part,mpTime=j.mpCarry+part,s=stats(c),manaInterval=Math.max(800,Math.round(1250/(1+tradeBonus(c,'mana')*.01)));
+    const hpTime=c.healCarry+part,mpTime=j.mpCarry+part,s=stats(c,at),manaInterval=Math.max(800,Math.round(1250/(1+tradeBonus(c,'mana')*.01)));
     c.hp=Math.min(s.hp,c.hp+Math.floor(hpTime/healEvery));
     j.mp=Math.min(s.mana,j.mp+Math.floor(mpTime/manaInterval));
     c.healCarry=hpTime%healEvery;j.mpCarry=mpTime%manaInterval;
   }
   while(rest>0){
-    const t=now-rest,f=j.farm;let window=Math.min(rest,boundary(c,offline),expeditionLeft(c));let part;
+    const t=now-rest,f=j.farm;tickMasterAuto(c,t,offline);let window=Math.min(rest,boundary(c,offline),expeditionLeft(c),nextMasterAuto(c,t),nextModifierBoundary(c,t));let part;
     if(f.active&&f.policy?.minutes){const left=f.policy.minutes*60000-f.session.elapsed;if(left<=0){stopFarm(c,'Đủ thời lượng săn',t);if(c.battle?.farming)retreat(c,t);continue}window=Math.min(window,left)}
     if(c.battle?.model===2){
       const battle=c.battle, oldPills=battle.pills;
@@ -315,11 +299,11 @@ export function advance(c, now = Date.now(), offline = false, reportSlice = fals
       if(j.farm.wait<=0){farmEncounter(c,t);continue}
       part=Math.min(window,j.farm.wait,c.dao.study?.left??autoNext(c));
       gain+=cultivate(c,part,offline,t+part,true);
-      j.farm.wait-=part;c.dao.inspiration=Math.max(0,c.dao.inspiration-part);j.farm.session.elapsed+=part;restVitals(part);
+      j.farm.wait-=part;c.dao.inspiration=Math.max(0,c.dao.inspiration-part);j.farm.session.elapsed+=part;restVitals(part,t+part);
       tickIdleDao(c,part,t+part);
     }else{
       part=Math.min(window,c.dao.study?.left??autoNext(c));
-      restVitals(part);
+      restVitals(part,t+part);
       gain+=cultivate(c,part,offline,t+part,true);
       c.dao.inspiration=Math.max(0,c.dao.inspiration-part);
       tickIdleDao(c,part,t+part);
@@ -353,5 +337,6 @@ export function advance(c, now = Date.now(), offline = false, reportSlice = fals
 }
 export function useItem(c,id,sell=false,now=Date.now()){
   if(sell)return sellStack(c,id,1,now);
+  if(Object.hasOwn(CULTIVATION_PILL_BY_ID,id)){const grade=[0,1,2,3,4,5].find(g=>(c.trades.qualities[id]?.[g]||0)>0);const result=useCultivationPill(c,id,grade,{transactionId:crypto.randomUUID(),expectedRevision:c.cultivationPills?.revision??0});if(!result.ok)throw Error(result.message);return result;}
   return consume(c,id,now);
 }

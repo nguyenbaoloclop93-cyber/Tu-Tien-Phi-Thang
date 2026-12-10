@@ -46,7 +46,7 @@ export function sources(c){
  for(const [id,lv] of Object.entries(d.gifts))add(GIFTS[id].name,GIFTS[id].bonus,lv);
  for(const [id,lv] of Object.entries(d.nodes))add(NODES[id].name,NODES[id].bonus,lv);
  for(const [id,lv] of Object.entries(d.channels))add(MERIDIANS[id].name,MERIDIANS[id].bonus,lv);
- if(Object.values(d.channels).filter(n=>n>=3).length===8)add('Chu Thiên Viên Mãn',{rate:.09,mana:.12,insight:.06});
+ if(['ren','du','chong','dai','yinWei','yangWei','yinQiao','yangQiao'].every(id=>(d.channels[id]||0)>=3))add('Chu Thiên Viên Mãn',{rate:.09,mana:.12,insight:.06});
  for(const id of new Set(Object.values(d.slots))){
   const book=SCROLLS[id];if(book&&d.library[id]?.learned)add(book.name,book.bonus,growthBonus(c,book));
  }

@@ -1,0 +1,25 @@
+{
+  "kind": "BROWSER_QA",
+  "base": "http://127.0.0.1:3000",
+  "startedAt": "2026-12-10T16:18:30.209Z",
+  "syntheticOnly": true,
+  "sourceDefinition": "Sorted dist relative paths and bytes, excluding server/, .openai/ and qa-* at every level; path + NUL + bytes + NUL.",
+  "checks": [],
+  "errors": [],
+  "network": [],
+  "limitations": [
+    "Playwright package is installed; no usable Chromium binary. Browser, viewport, UI interactions and PWA were not executed."
+  ],
+  "sourceStart": {
+    "sha256": "3296f85733ce54eebe44b0fe2c99d09bac8966acab9c0725ae03bed36fe1cc06",
+    "files": 102
+  },
+  "status": "BLOCKED_BROWSER_RUNTIME",
+  "blocker": "browserType.launch: Executable doesn't exist at /home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell\n╔════════════════════════════════════════════════════════════╗\n║ Looks like Playwright was just installed or updated.       ║",
+  "environmentEvidence": "docs/master-v32/BROWSER_ENVIRONMENT.json",
+  "sourceEnd": {
+    "sha256": "3296f85733ce54eebe44b0fe2c99d09bac8966acab9c0725ae03bed36fe1cc06",
+    "files": 102
+  },
+  "finishedAt": "2026-12-10T16:18:30.865Z"
+}

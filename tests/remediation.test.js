@@ -18,7 +18,7 @@ test('GAP-01: 600 levels increase rate and preserve all 41 legacy stat anchors',
     const s=stats(at(r,l));if(prev){assert(s.rate>prev.rate);for(const k of ['hp','atk','def','mana','speed'])assert(s[k]>=prev[k])}
     prev=s;
   }
-  const old=at(10,31);old.gameVersion='0.4.1-rc.1';old.hp=stats(at(10,60)).hp;
+  const old=at(10,31);old.saveVersion=5;delete old.masterRuntime;old.gameVersion='0.4.1-rc.1';old.hp=stats(at(10,60)).hp;
   const upgraded=readSave(old);assert.equal(upgraded.hp,old.hp);assert.equal(stats(upgraded).hp,old.hp);
   assert.deepEqual(readSave(upgraded),upgraded);
 });

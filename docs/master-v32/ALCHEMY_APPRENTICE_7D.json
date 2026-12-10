@@ -1,0 +1,4688 @@
+{
+  "schemaVersion": 1,
+  "profile": "apprentice_prepare_before_auto",
+  "policyVersion": 2,
+  "seed": "master-apprentice-20261210",
+  "days": 7,
+  "sourceDigestStart": "ddd098bfbfb2bb990b8ac3f0796a668d98e3fa3c3216473f263380809b97ea86",
+  "sourceDigestEnd": "ddd098bfbfb2bb990b8ac3f0796a668d98e3fa3c3216473f263380809b97ea86",
+  "node": "v24.24.0",
+  "initial": {
+    "stones": "12",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "stage": 0,
+    "realmLevel": 0
+  },
+  "configuration": {
+    "resourceInjection": false,
+    "firstAutoStopRank": 11,
+    "maxDailyBatches": 6,
+    "maxDailyPreparationMinutes": 30,
+    "offlineCapHours": 8,
+    "rarePillsUsed": false,
+    "requiredGatePriority": true,
+    "maxGateFundraisingHunts": 4
+  },
+  "counts": {
+    "craftedNewPills": 13,
+    "usedNewPills": 6,
+    "failedBatches": 0,
+    "lowerTierPractice": 6
+  },
+  "pillLedger": {
+    "crafted": 13,
+    "consumed": 6,
+    "sold": 6,
+    "retained": 1,
+    "inventory": {
+      "pill_time_rate_luyen_khi": {
+        "quantity": 1,
+        "grades": {
+          "5": 1
+        }
+      }
+    }
+  },
+  "firstUse": {
+    "day": 1,
+    "at": 815476,
+    "stage": 2,
+    "realmLevel": 11,
+    "id": "pill_time_rate_luyen_the",
+    "grade": 3
+  },
+  "milestones": [
+    {
+      "day": 1,
+      "calendarHours": 24,
+      "effectiveHours": 8.226521111111111,
+      "stage": 4,
+      "realm": 1,
+      "realmLevel": 40,
+      "stones": "3",
+      "qi": "174260917",
+      "wins": 5,
+      "alchemyXP": 6,
+      "alchemyRank": 0,
+      "alchemyTool": 2,
+      "craftedNewPills": 1,
+      "usedNewPills": 1,
+      "lowerTierPractice": 0,
+      "failedBatches": 0,
+      "poison": 0
+    },
+    {
+      "day": 2,
+      "calendarHours": 48,
+      "effectiveHours": 16.261140833333332,
+      "stage": 6,
+      "realm": 2,
+      "realmLevel": 20,
+      "stones": "5",
+      "qi": "463037228",
+      "wins": 10,
+      "alchemyXP": 12,
+      "alchemyRank": 0,
+      "alchemyTool": 2,
+      "craftedNewPills": 2,
+      "usedNewPills": 2,
+      "lowerTierPractice": 0,
+      "failedBatches": 0,
+      "poison": 0
+    },
+    {
+      "day": 3,
+      "calendarHours": 72,
+      "effectiveHours": 24.349608055555557,
+      "stage": 7,
+      "realm": 2,
+      "realmLevel": 30,
+      "stones": "5",
+      "qi": "898732111",
+      "wins": 15,
+      "alchemyXP": 34,
+      "alchemyRank": 0,
+      "alchemyTool": 2,
+      "craftedNewPills": 4,
+      "usedNewPills": 3,
+      "lowerTierPractice": 0,
+      "failedBatches": 0,
+      "poison": 0
+    },
+    {
+      "day": 4,
+      "calendarHours": 96,
+      "effectiveHours": 32.39606388888889,
+      "stage": 8,
+      "realm": 2,
+      "realmLevel": 40,
+      "stones": "10",
+      "qi": "1356135383",
+      "wins": 20,
+      "alchemyXP": 45,
+      "alchemyRank": 1,
+      "alchemyTool": 2,
+      "craftedNewPills": 5,
+      "usedNewPills": 4,
+      "lowerTierPractice": 0,
+      "failedBatches": 0,
+      "poison": 0
+    },
+    {
+      "day": 5,
+      "calendarHours": 120,
+      "effectiveHours": 40.438266666666664,
+      "stage": 8,
+      "realm": 2,
+      "realmLevel": 50,
+      "stones": "13",
+      "qi": "1845072705",
+      "wins": 25,
+      "alchemyXP": 51,
+      "alchemyRank": 1,
+      "alchemyTool": 2,
+      "craftedNewPills": 6,
+      "usedNewPills": 5,
+      "lowerTierPractice": 0,
+      "failedBatches": 0,
+      "poison": 0
+    },
+    {
+      "day": 6,
+      "calendarHours": 144,
+      "effectiveHours": 48.48321111111111,
+      "stage": 8,
+      "realm": 2,
+      "realmLevel": 60,
+      "stones": "18",
+      "qi": "2354454752",
+      "wins": 30,
+      "alchemyXP": 57,
+      "alchemyRank": 1,
+      "alchemyTool": 2,
+      "craftedNewPills": 7,
+      "usedNewPills": 6,
+      "lowerTierPractice": 0,
+      "failedBatches": 0,
+      "poison": 0
+    },
+    {
+      "day": 7,
+      "calendarHours": 168,
+      "effectiveHours": 56.72995111111111,
+      "stage": 12,
+      "realm": 3,
+      "realmLevel": 50,
+      "stones": "21",
+      "qi": "1575608427",
+      "wins": 40,
+      "alchemyXP": 93,
+      "alchemyRank": 1,
+      "alchemyTool": 3,
+      "craftedNewPills": 13,
+      "usedNewPills": 6,
+      "lowerTierPractice": 6,
+      "failedBatches": 0,
+      "poison": 0
+    }
+  ],
+  "sources": {
+    "initialStones": "12",
+    "positiveWalletNet": "476",
+    "negativeWalletNet": "467"
+  },
+  "blocked": [],
+  "events": [
+    {
+      "event": 1,
+      "at": 30000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "85152",
+      "stage": 0,
+      "realmLevel": 0
+    },
+    {
+      "event": 2,
+      "at": 60000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4522",
+      "stage": 1,
+      "realmLevel": 1
+    },
+    {
+      "event": 3,
+      "at": 90000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "-75346",
+      "stage": 1,
+      "realmLevel": 2
+    },
+    {
+      "event": 4,
+      "at": 120000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "115203",
+      "stage": 1,
+      "realmLevel": 2
+    },
+    {
+      "event": 5,
+      "at": 150000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "-77885",
+      "stage": 1,
+      "realmLevel": 3
+    },
+    {
+      "event": 6,
+      "at": 180000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "118107",
+      "stage": 1,
+      "realmLevel": 3
+    },
+    {
+      "event": 7,
+      "at": 210000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "-87842",
+      "stage": 1,
+      "realmLevel": 4
+    },
+    {
+      "event": 8,
+      "at": 240000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "113708",
+      "stage": 1,
+      "realmLevel": 4
+    },
+    {
+      "event": 9,
+      "at": 270000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "-106230",
+      "stage": 1,
+      "realmLevel": 5
+    },
+    {
+      "event": 10,
+      "at": 300000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "127840",
+      "stage": 1,
+      "realmLevel": 5
+    },
+    {
+      "event": 11,
+      "at": 330000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "-110158",
+      "stage": 1,
+      "realmLevel": 6
+    },
+    {
+      "event": 12,
+      "at": 360000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "123328",
+      "stage": 1,
+      "realmLevel": 6
+    },
+    {
+      "event": 13,
+      "at": 390000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "-126272",
+      "stage": 1,
+      "realmLevel": 7
+    },
+    {
+      "event": 14,
+      "at": 420000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "118500",
+      "stage": 1,
+      "realmLevel": 7
+    },
+    {
+      "event": 15,
+      "at": 450000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "-147752",
+      "stage": 1,
+      "realmLevel": 8
+    },
+    {
+      "event": 16,
+      "at": 480000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "133617",
+      "stage": 1,
+      "realmLevel": 8
+    },
+    {
+      "event": 17,
+      "at": 510000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "-153730",
+      "stage": 1,
+      "realmLevel": 9
+    },
+    {
+      "event": 18,
+      "at": 540000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "136950",
+      "stage": 1,
+      "realmLevel": 9
+    },
+    {
+      "event": 19,
+      "at": 570000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "-155768",
+      "stage": 1,
+      "realmLevel": 10
+    },
+    {
+      "event": 20,
+      "at": 600000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "127620",
+      "stage": 1,
+      "realmLevel": 10
+    },
+    {
+      "event": 21,
+      "at": 630000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "136128",
+      "stage": 1,
+      "realmLevel": 10
+    },
+    {
+      "event": 22,
+      "at": 660000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "144636",
+      "stage": 1,
+      "realmLevel": 10
+    },
+    {
+      "event": 23,
+      "at": 690000,
+      "kind": "time",
+      "ms": 30000,
+      "offline": false,
+      "walletDelta": "-6",
+      "itemDelta": {},
+      "qiDelta": "-347579",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 24,
+      "at": 690000,
+      "kind": "learn_job",
+      "job": "alchemy",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 25,
+      "at": 690000,
+      "kind": "learn_job",
+      "job": "garden",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 26,
+      "at": 690000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 27,
+      "at": 690000,
+      "kind": "obtain_recipe",
+      "id": "brew_pill_time_rate_luyen_the",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 28,
+      "at": 690000,
+      "kind": "learn_recipe",
+      "id": "brew_pill_time_rate_luyen_the",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 29,
+      "at": 690000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 30,
+      "at": 690000,
+      "kind": "visit_for_fees",
+      "area": "village",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 31,
+      "at": 690000,
+      "kind": "hunt_for_fees",
+      "maxFights": 5,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 32,
+      "at": 691000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 33,
+      "at": 692000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mat01": 2
+      },
+      "qiDelta": "14360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 34,
+      "at": 693000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 35,
+      "at": 694000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 36,
+      "at": 695000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 37,
+      "at": 696000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 38,
+      "at": 697000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "herb": 1
+      },
+      "qiDelta": "18720",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 39,
+      "at": 698000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 40,
+      "at": 699000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 41,
+      "at": 700000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 42,
+      "at": 701000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "bodyEssence": 1
+      },
+      "qiDelta": "19720",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 43,
+      "at": 702000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 44,
+      "at": 703000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 45,
+      "at": 704000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 46,
+      "at": 705000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "herb": 2,
+        "artPage": 1
+      },
+      "qiDelta": "14360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 47,
+      "at": 706000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "8720",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 48,
+      "at": 707000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 49,
+      "at": 708000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 50,
+      "at": 709000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "4360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 51,
+      "at": 710000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {},
+      "qiDelta": "12360",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 52,
+      "at": 710000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 53,
+      "at": 710000,
+      "kind": "sell_owned_drops",
+      "count": 1,
+      "walletDelta": "5",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 54,
+      "at": 710000,
+      "kind": "claim_achievement",
+      "id": "first",
+      "walletDelta": "6",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 55,
+      "at": 710000,
+      "kind": "visit_herbs",
+      "area": "forest",
+      "id": "herb04_lo_chau",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 56,
+      "at": 710000,
+      "kind": "gather",
+      "id": "herb04_lo_chau",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 57,
+      "at": 716019,
+      "kind": "time",
+      "ms": 6019,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_lo_chau": 2
+      },
+      "qiDelta": "26242",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 58,
+      "at": 716019,
+      "kind": "gather",
+      "id": "herb04_lo_chau",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 59,
+      "at": 722038,
+      "kind": "time",
+      "ms": 6019,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_lo_chau": 3
+      },
+      "qiDelta": "26243",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 60,
+      "at": 722038,
+      "kind": "gather",
+      "id": "herb04_thiet_diep",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 61,
+      "at": 728519,
+      "kind": "time",
+      "ms": 6481,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thiet_diep": 2
+      },
+      "qiDelta": "39240",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 62,
+      "at": 728519,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_the",
+      "fee": 6,
+      "input": {
+        "herb04_lo_chau": 4,
+        "herb04_thiet_diep": 2
+      },
+      "walletDelta": "-6",
+      "itemDelta": {
+        "herb04_lo_chau": -4,
+        "herb04_thiet_diep": -2
+      },
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 63,
+      "at": 815476,
+      "kind": "time",
+      "ms": 86957,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "424830",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 64,
+      "at": 815476,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_the",
+      "batch": "job4",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 3,
+          "bonus": false,
+          "mark": 8,
+          "refund": false
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_the": 1
+      },
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 66,
+      "at": 815476,
+      "kind": "use_same_realm_pill",
+      "id": "pill_time_rate_luyen_the",
+      "grade": 3,
+      "realm": 1,
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_the": -1
+      },
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 67,
+      "at": 815476,
+      "kind": "upgrade_alchemy_tool",
+      "from": 1,
+      "walletDelta": "-10",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 2,
+      "realmLevel": 11
+    },
+    {
+      "event": 68,
+      "at": 86400000,
+      "kind": "offline_day",
+      "elapsed": 85584524,
+      "walletDelta": "-28",
+      "itemDelta": {},
+      "qiDelta": "173498333",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 69,
+      "at": 86400000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 70,
+      "at": 86400000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 71,
+      "at": 86400000,
+      "kind": "visit_for_fees",
+      "area": "village",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 72,
+      "at": 86400000,
+      "kind": "hunt_for_fees",
+      "maxFights": 5,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 73,
+      "at": 86401000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 74,
+      "at": 86402000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mat01": 2
+      },
+      "qiDelta": "16692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 75,
+      "at": 86403000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 76,
+      "at": 86404000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "15384",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 77,
+      "at": 86405000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 78,
+      "at": 86406000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "hpPill": 1
+      },
+      "qiDelta": "18692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 79,
+      "at": 86407000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 80,
+      "at": 86408000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 81,
+      "at": 86409000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "15384",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 82,
+      "at": 86410000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mat01": 2,
+        "artPage": 1
+      },
+      "qiDelta": "15692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 83,
+      "at": 86411000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 84,
+      "at": 86412000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 85,
+      "at": 86413000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 86,
+      "at": 86414000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 87,
+      "at": 86415000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 88,
+      "at": 86416000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 89,
+      "at": 86417000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 90,
+      "at": 86418000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mpPill": 1
+      },
+      "qiDelta": "17692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 91,
+      "at": 86419000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 92,
+      "at": 86420000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 93,
+      "at": 86421000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "7692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 94,
+      "at": 86422000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mat01": 2,
+        "mat02": 1
+      },
+      "qiDelta": "15692",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 95,
+      "at": 86422000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 96,
+      "at": 86422000,
+      "kind": "sell_owned_drops",
+      "count": 1,
+      "walletDelta": "5",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 97,
+      "at": 86422000,
+      "kind": "claim_achievement",
+      "id": "hunt10",
+      "walletDelta": "18",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 98,
+      "at": 86422000,
+      "kind": "visit_herbs",
+      "area": "forest",
+      "id": "herb04_lo_chau",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 99,
+      "at": 86422000,
+      "kind": "gather",
+      "id": "herb04_lo_chau",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 100,
+      "at": 86428019,
+      "kind": "time",
+      "ms": 6019,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_lo_chau": 2
+      },
+      "qiDelta": "46298",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 101,
+      "at": 86428019,
+      "kind": "gather",
+      "id": "herb04_lo_chau",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 102,
+      "at": 86434038,
+      "kind": "time",
+      "ms": 6019,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_lo_chau": 2
+      },
+      "qiDelta": "46299",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 103,
+      "at": 86434038,
+      "kind": "gather",
+      "id": "herb04_thiet_diep",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 104,
+      "at": 86440519,
+      "kind": "time",
+      "ms": 6481,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thiet_diep": 2
+      },
+      "qiDelta": "49851",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 105,
+      "at": 86440519,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_the",
+      "fee": 6,
+      "input": {
+        "herb04_lo_chau": 4,
+        "herb04_thiet_diep": 2
+      },
+      "walletDelta": "-6",
+      "itemDelta": {
+        "herb04_lo_chau": -4,
+        "herb04_thiet_diep": -2
+      },
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 106,
+      "at": 86524631,
+      "kind": "time",
+      "ms": 84112,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "723910",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 107,
+      "at": 86524631,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_the",
+      "batch": "job8",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 1,
+          "bonus": true,
+          "mark": 6,
+          "refund": false
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_the": 1,
+        "herb04_hoi_xuan": 1
+      },
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 109,
+      "at": 86524631,
+      "kind": "use_same_realm_pill",
+      "id": "pill_time_rate_luyen_the",
+      "grade": 1,
+      "realm": 1,
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_the": -1
+      },
+      "qiDelta": "0",
+      "stage": 4,
+      "realmLevel": 40
+    },
+    {
+      "event": 110,
+      "at": 172800000,
+      "kind": "offline_day",
+      "elapsed": 86275369,
+      "walletDelta": "-45",
+      "itemDelta": {},
+      "qiDelta": "287679345",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 111,
+      "at": 172800000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 112,
+      "at": 172800000,
+      "kind": "obtain_recipe",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 113,
+      "at": 172800000,
+      "kind": "learn_recipe",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 114,
+      "at": 172800000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 115,
+      "at": 172800000,
+      "kind": "visit_for_fees",
+      "area": "village",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 116,
+      "at": 172800000,
+      "kind": "hunt_for_fees",
+      "maxFights": 5,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 117,
+      "at": 172801000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 118,
+      "at": 172802000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mpPill": 1
+      },
+      "qiDelta": "39230",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 119,
+      "at": 172803000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 120,
+      "at": 172804000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 121,
+      "at": 172805000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 122,
+      "at": 172806000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mat01": 2,
+        "mat02": 1
+      },
+      "qiDelta": "22615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 123,
+      "at": 172807000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 124,
+      "at": 172808000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 125,
+      "at": 172809000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 126,
+      "at": 172810000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "7",
+      "itemDelta": {
+        "mat01": 2
+      },
+      "qiDelta": "23615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 127,
+      "at": 172811000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 128,
+      "at": 172812000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "29230",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 129,
+      "at": 172813000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 130,
+      "at": 172814000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "hpPill": 1
+      },
+      "qiDelta": "25615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 131,
+      "at": 172815000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 132,
+      "at": 172816000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 133,
+      "at": 172817000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "14615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 134,
+      "at": 172818000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mat01": 2
+      },
+      "qiDelta": "23615",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 135,
+      "at": 172818000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 136,
+      "at": 172818000,
+      "kind": "sell_owned_drops",
+      "count": 1,
+      "walletDelta": "5",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 137,
+      "at": 172818000,
+      "kind": "visit_herbs",
+      "area": "mountain",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 138,
+      "at": 172818000,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 139,
+      "at": 172825870,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 3
+      },
+      "qiDelta": "129635",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 140,
+      "at": 172825870,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 141,
+      "at": 172833740,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "129635",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 142,
+      "at": 172833740,
+      "kind": "gather",
+      "id": "herb04_kim_chi",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 143,
+      "at": 172842073,
+      "kind": "time",
+      "ms": 8333,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_kim_chi": 3
+      },
+      "qiDelta": "121787",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 144,
+      "at": 172842073,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "fee": 11,
+      "input": {
+        "herb04_thanh_tam": 4,
+        "herb04_kim_chi": 2
+      },
+      "walletDelta": "-11",
+      "itemDelta": {
+        "herb04_thanh_tam": -4,
+        "herb04_kim_chi": -2
+      },
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 145,
+      "at": 172968241,
+      "kind": "time",
+      "ms": 126168,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "2019326",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 146,
+      "at": 172968241,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "batch": "job12",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 5,
+          "bonus": false,
+          "mark": 6,
+          "refund": false
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": 1
+      },
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 147,
+      "at": 172968241,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 148,
+      "at": 172976111,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "144250",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 149,
+      "at": 172976111,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 150,
+      "at": 172983981,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "129635",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 151,
+      "at": 172983981,
+      "kind": "gather",
+      "id": "herb04_kim_chi",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 152,
+      "at": 172992314,
+      "kind": "time",
+      "ms": 8333,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_kim_chi": 2
+      },
+      "qiDelta": "151017",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 153,
+      "at": 172992314,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "fee": 11,
+      "input": {
+        "herb04_thanh_tam": 4,
+        "herb04_kim_chi": 2
+      },
+      "walletDelta": "-11",
+      "itemDelta": {
+        "herb04_thanh_tam": -4,
+        "herb04_kim_chi": -2
+      },
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 154,
+      "at": 173118482,
+      "kind": "time",
+      "ms": 126168,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "2063170",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 155,
+      "at": 173118482,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "batch": "job16",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 2,
+          "bonus": false,
+          "mark": 4,
+          "refund": false
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": 1
+      },
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 157,
+      "at": 173118482,
+      "kind": "use_same_realm_pill",
+      "id": "pill_time_rate_luyen_khi",
+      "grade": 2,
+      "realm": 2,
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": -1
+      },
+      "qiDelta": "0",
+      "stage": 6,
+      "realmLevel": 20
+    },
+    {
+      "event": 158,
+      "at": 259200000,
+      "kind": "offline_day",
+      "elapsed": 86081518,
+      "walletDelta": "-14",
+      "itemDelta": {},
+      "qiDelta": "430467128",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 159,
+      "at": 259200000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 160,
+      "at": 259200000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 161,
+      "at": 259200000,
+      "kind": "visit_for_fees",
+      "area": "village",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 162,
+      "at": 259200000,
+      "kind": "hunt_for_fees",
+      "maxFights": 5,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 163,
+      "at": 259201000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 164,
+      "at": 259202000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 165,
+      "at": 259203000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mat01": 1
+      },
+      "qiDelta": "48416",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 166,
+      "at": 259204000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 167,
+      "at": 259205000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 168,
+      "at": 259206000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {},
+      "qiDelta": "29708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 169,
+      "at": 259207000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 170,
+      "at": 259208000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 171,
+      "at": 259209000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 172,
+      "at": 259210000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mpPill": 1
+      },
+      "qiDelta": "28708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 173,
+      "at": 259211000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 174,
+      "at": 259212000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 175,
+      "at": 259213000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 176,
+      "at": 259214000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "7",
+      "itemDelta": {
+        "herb": 1
+      },
+      "qiDelta": "29708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 177,
+      "at": 259215000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 178,
+      "at": 259216000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "18708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 179,
+      "at": 259217000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "herb": 2
+      },
+      "qiDelta": "27708",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 180,
+      "at": 259217000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 181,
+      "at": 259217000,
+      "kind": "visit_herbs",
+      "area": "mountain",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 182,
+      "at": 259217000,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 183,
+      "at": 259224870,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "148704",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 184,
+      "at": 259224870,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 185,
+      "at": 259232740,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "167598",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 186,
+      "at": 259232740,
+      "kind": "gather",
+      "id": "herb04_kim_chi",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 187,
+      "at": 259241073,
+      "kind": "time",
+      "ms": 8333,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_kim_chi": 2
+      },
+      "qiDelta": "158832",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 188,
+      "at": 259241073,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "fee": 11,
+      "input": {
+        "herb04_thanh_tam": 4,
+        "herb04_kim_chi": 2
+      },
+      "walletDelta": "-11",
+      "itemDelta": {
+        "herb04_thanh_tam": -4,
+        "herb04_kim_chi": -2
+      },
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 189,
+      "at": 259367241,
+      "kind": "time",
+      "ms": 126168,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "2552620",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 190,
+      "at": 259367241,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "batch": "job20",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 1,
+          "bonus": false,
+          "mark": 5,
+          "refund": false
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": 1
+      },
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 192,
+      "at": 259367241,
+      "kind": "use_same_realm_pill",
+      "id": "pill_time_rate_luyen_khi",
+      "grade": 1,
+      "realm": 2,
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": -1
+      },
+      "qiDelta": "0",
+      "stage": 7,
+      "realmLevel": 30
+    },
+    {
+      "event": 193,
+      "at": 345600000,
+      "kind": "offline_day",
+      "elapsed": 86232759,
+      "walletDelta": "-15",
+      "itemDelta": {},
+      "qiDelta": "453986774",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 194,
+      "at": 345600000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 195,
+      "at": 345600000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 196,
+      "at": 345600000,
+      "kind": "visit_for_fees",
+      "area": "village",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 197,
+      "at": 345600000,
+      "kind": "hunt_for_fees",
+      "maxFights": 5,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 198,
+      "at": 345601000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "hpPill": 1
+      },
+      "qiDelta": "30856",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 199,
+      "at": 345602000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "20856",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 200,
+      "at": 345603000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "20856",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 201,
+      "at": 345604000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "20856",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 202,
+      "at": 345605000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "7",
+      "itemDelta": {
+        "mat01": 1
+      },
+      "qiDelta": "29856",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 203,
+      "at": 345606000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "20856",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 204,
+      "at": 345607000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "20856",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 205,
+      "at": 345608000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {},
+      "qiDelta": "50712",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 206,
+      "at": 345609000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "20856",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 207,
+      "at": 345610000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "20856",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 208,
+      "at": 345611000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "herb": 2,
+        "artPage": 1,
+        "mat02": 1
+      },
+      "qiDelta": "31856",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 209,
+      "at": 345612000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "41712",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 210,
+      "at": 345613000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "herb": 1,
+        "hpPill": 1
+      },
+      "qiDelta": "30856",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 211,
+      "at": 345613000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 212,
+      "at": 345613000,
+      "kind": "visit_herbs",
+      "area": "mountain",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 213,
+      "at": 345613000,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 214,
+      "at": 345620870,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 3,
+        "tre04_ngoc_tuy": 1
+      },
+      "qiDelta": "164136",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 215,
+      "at": 345620870,
+      "kind": "gather",
+      "id": "herb04_kim_chi",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 216,
+      "at": 345629203,
+      "kind": "time",
+      "ms": 8333,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_kim_chi": 2
+      },
+      "qiDelta": "236361",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 217,
+      "at": 345629203,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "fee": 11,
+      "input": {
+        "herb04_thanh_tam": 4,
+        "herb04_kim_chi": 2
+      },
+      "walletDelta": "-11",
+      "itemDelta": {
+        "herb04_thanh_tam": -4,
+        "herb04_kim_chi": -2
+      },
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 218,
+      "at": 345751930,
+      "kind": "time",
+      "ms": 122727,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "2893291",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 219,
+      "at": 345751930,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "batch": "job23",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 2,
+          "bonus": false,
+          "mark": 1,
+          "refund": true
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": 1
+      },
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 221,
+      "at": 345751930,
+      "kind": "use_same_realm_pill",
+      "id": "pill_time_rate_luyen_khi",
+      "grade": 2,
+      "realm": 2,
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": -1
+      },
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 40
+    },
+    {
+      "event": 222,
+      "at": 432000000,
+      "kind": "offline_day",
+      "elapsed": 86248070,
+      "walletDelta": "-17",
+      "itemDelta": {},
+      "qiDelta": "485281694",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 223,
+      "at": 432000000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 224,
+      "at": 432000000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 225,
+      "at": 432000000,
+      "kind": "visit_for_fees",
+      "area": "village",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 226,
+      "at": 432000000,
+      "kind": "hunt_for_fees",
+      "maxFights": 5,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 227,
+      "at": 432001000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "22645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 228,
+      "at": 432002000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "7",
+      "itemDelta": {},
+      "qiDelta": "32645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 229,
+      "at": 432003000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "22645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 230,
+      "at": 432004000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "22645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 231,
+      "at": 432005000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mat01": 1
+      },
+      "qiDelta": "32645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 232,
+      "at": 432006000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "22645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 233,
+      "at": 432007000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "22645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 234,
+      "at": 432008000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "22645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 235,
+      "at": 432009000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "7",
+      "itemDelta": {},
+      "qiDelta": "33645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 236,
+      "at": 432010000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "22645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 237,
+      "at": 432011000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "22645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 238,
+      "at": 432012000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {},
+      "qiDelta": "32645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 239,
+      "at": 432013000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "22645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 240,
+      "at": 432014000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "22645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 241,
+      "at": 432015000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "7",
+      "itemDelta": {
+        "herb": 2,
+        "essence": 1,
+        "mat01": 2
+      },
+      "qiDelta": "33645",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 242,
+      "at": 432015000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 243,
+      "at": 432015000,
+      "kind": "visit_herbs",
+      "area": "mountain",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 244,
+      "at": 432015000,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 245,
+      "at": 432022870,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "246151",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 246,
+      "at": 432022870,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 247,
+      "at": 432030740,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "200861",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 248,
+      "at": 432030740,
+      "kind": "gather",
+      "id": "herb04_kim_chi",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 249,
+      "at": 432039073,
+      "kind": "time",
+      "ms": 8333,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_kim_chi": 3
+      },
+      "qiDelta": "211346",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 250,
+      "at": 432039073,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "fee": 11,
+      "input": {
+        "herb04_thanh_tam": 4,
+        "herb04_kim_chi": 2
+      },
+      "walletDelta": "-11",
+      "itemDelta": {
+        "herb04_thanh_tam": -4,
+        "herb04_kim_chi": -2
+      },
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 251,
+      "at": 432161800,
+      "kind": "time",
+      "ms": 122727,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "3028248",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 252,
+      "at": 432161800,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "batch": "job27",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 1,
+          "bonus": false,
+          "mark": 5,
+          "refund": false
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": 1
+      },
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 254,
+      "at": 432161800,
+      "kind": "use_same_realm_pill",
+      "id": "pill_time_rate_luyen_khi",
+      "grade": 1,
+      "realm": 2,
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": -1
+      },
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 50
+    },
+    {
+      "event": 255,
+      "at": 518400000,
+      "kind": "offline_day",
+      "elapsed": 86238200,
+      "walletDelta": "-17",
+      "itemDelta": {},
+      "qiDelta": "505303766",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 256,
+      "at": 518400000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 257,
+      "at": 518400000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 258,
+      "at": 518400000,
+      "kind": "visit_for_fees",
+      "area": "village",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 259,
+      "at": 518400000,
+      "kind": "hunt_for_fees",
+      "maxFights": 5,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 260,
+      "at": 518401000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "herb": 2,
+        "mat02": 1
+      },
+      "qiDelta": "35587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 261,
+      "at": 518402000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 262,
+      "at": 518403000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 263,
+      "at": 518404000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 264,
+      "at": 518405000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "7",
+      "itemDelta": {
+        "essence": 1
+      },
+      "qiDelta": "33587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 265,
+      "at": 518406000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 266,
+      "at": 518407000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 267,
+      "at": 518408000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 268,
+      "at": 518409000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {},
+      "qiDelta": "32587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 269,
+      "at": 518410000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 270,
+      "at": 518411000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 271,
+      "at": 518412000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 272,
+      "at": 518413000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "7",
+      "itemDelta": {
+        "herb": 2,
+        "mat01": 2
+      },
+      "qiDelta": "32587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 273,
+      "at": 518414000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 274,
+      "at": 518415000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 275,
+      "at": 518416000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {},
+      "qiDelta": "32587",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 276,
+      "at": 518416000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 277,
+      "at": 518416000,
+      "kind": "buy_required_gate_first",
+      "id": "foundationGatePill",
+      "walletDelta": "-24",
+      "itemDelta": {
+        "foundationGatePill": 1
+      },
+      "qiDelta": "0",
+      "stage": 8,
+      "realmLevel": 60
+    },
+    {
+      "event": 278,
+      "at": 518416000,
+      "kind": "required_breakthrough_first",
+      "id": "foundationGatePill",
+      "walletDelta": "-17",
+      "itemDelta": {
+        "foundationGatePill": -1
+      },
+      "qiDelta": "-26923913",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 279,
+      "at": 518416000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 280,
+      "at": 518416000,
+      "kind": "visit_for_fees",
+      "area": "village",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 281,
+      "at": 518416000,
+      "kind": "hunt_for_fees",
+      "maxFights": 5,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 282,
+      "at": 518417000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "herb": 1,
+        "giftEssence": 1
+      },
+      "qiDelta": "35790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 283,
+      "at": 518418000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 284,
+      "at": 518419000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 285,
+      "at": 518420000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 286,
+      "at": 518421000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "mat01": 1
+      },
+      "qiDelta": "33790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 287,
+      "at": 518422000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 288,
+      "at": 518423000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 289,
+      "at": 518424000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {},
+      "qiDelta": "32790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 290,
+      "at": 518425000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 291,
+      "at": 518426000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 292,
+      "at": 518427000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 293,
+      "at": 518428000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 294,
+      "at": 518429000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "7",
+      "itemDelta": {
+        "essence": 1,
+        "mat01": 2,
+        "mat04": 1
+      },
+      "qiDelta": "33790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 295,
+      "at": 518430000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 296,
+      "at": 518431000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "24790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 297,
+      "at": 518432000,
+      "kind": "time",
+      "ms": 1000,
+      "offline": false,
+      "walletDelta": "6",
+      "itemDelta": {
+        "herb": 2
+      },
+      "qiDelta": "32790",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 298,
+      "at": 518432000,
+      "kind": "equip_owned",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 299,
+      "at": 518432000,
+      "kind": "visit_herbs",
+      "area": "mountain",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 300,
+      "at": 518432000,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 301,
+      "at": 518439870,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "195097",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 302,
+      "at": 518439870,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 303,
+      "at": 518447740,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "219888",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 304,
+      "at": 518447740,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "fee": 11,
+      "input": {
+        "herb04_thanh_tam": 4,
+        "herb04_kim_chi": 2
+      },
+      "walletDelta": "-11",
+      "itemDelta": {
+        "herb04_thanh_tam": -4,
+        "herb04_kim_chi": -2
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 305,
+      "at": 518570467,
+      "kind": "time",
+      "ms": 122727,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "3215932",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 306,
+      "at": 518570467,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "batch": "job30",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 1,
+          "bonus": false,
+          "mark": 3,
+          "refund": false
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": 1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 307,
+      "at": 518570467,
+      "kind": "sell_old_realm_pill",
+      "id": "pill_time_rate_luyen_khi",
+      "realm": 2,
+      "walletDelta": "27",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": -1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 308,
+      "at": 518570467,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 309,
+      "at": 518578337,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 3,
+        "tre04_ngoc_tuy": 1
+      },
+      "qiDelta": "195097",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 310,
+      "at": 518578337,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 311,
+      "at": 518586207,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 3
+      },
+      "qiDelta": "195097",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 312,
+      "at": 518586207,
+      "kind": "gather",
+      "id": "herb04_kim_chi",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 313,
+      "at": 518594540,
+      "kind": "time",
+      "ms": 8333,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_kim_chi": 3
+      },
+      "qiDelta": "206576",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 314,
+      "at": 518594540,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "fee": 11,
+      "input": {
+        "herb04_thanh_tam": 4,
+        "herb04_kim_chi": 2
+      },
+      "walletDelta": "-11",
+      "itemDelta": {
+        "herb04_thanh_tam": -4,
+        "herb04_kim_chi": -2
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 315,
+      "at": 518717267,
+      "kind": "time",
+      "ms": 122727,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "3339882",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 316,
+      "at": 518717267,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "batch": "job34",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 1,
+          "bonus": false,
+          "mark": 1,
+          "refund": false
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": 1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 317,
+      "at": 518717267,
+      "kind": "sell_old_realm_pill",
+      "id": "pill_time_rate_luyen_khi",
+      "realm": 2,
+      "walletDelta": "27",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": -1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 318,
+      "at": 518717267,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 319,
+      "at": 518725137,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 3
+      },
+      "qiDelta": "195097",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 320,
+      "at": 518725137,
+      "kind": "gather",
+      "id": "herb04_kim_chi",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 321,
+      "at": 518733470,
+      "kind": "time",
+      "ms": 8333,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_kim_chi": 2
+      },
+      "qiDelta": "231365",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 322,
+      "at": 518733470,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "fee": 11,
+      "input": {
+        "herb04_thanh_tam": 4,
+        "herb04_kim_chi": 2
+      },
+      "walletDelta": "-11",
+      "itemDelta": {
+        "herb04_thanh_tam": -4,
+        "herb04_kim_chi": -2
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 323,
+      "at": 518856197,
+      "kind": "time",
+      "ms": 122727,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "3315093",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 324,
+      "at": 518856197,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "batch": "job37",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 1,
+          "bonus": false,
+          "mark": 5,
+          "refund": false
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": 1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 325,
+      "at": 518856197,
+      "kind": "sell_old_realm_pill",
+      "id": "pill_time_rate_luyen_khi",
+      "realm": 2,
+      "walletDelta": "33",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": -1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 326,
+      "at": 518856197,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 327,
+      "at": 518864067,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "246338",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 328,
+      "at": 518864067,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 329,
+      "at": 518871937,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "218226",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 330,
+      "at": 518871937,
+      "kind": "gather",
+      "id": "herb04_kim_chi",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 331,
+      "at": 518880270,
+      "kind": "time",
+      "ms": 8333,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_kim_chi": 3
+      },
+      "qiDelta": "206575",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 332,
+      "at": 518880270,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "fee": 11,
+      "input": {
+        "herb04_thanh_tam": 4,
+        "herb04_kim_chi": 2
+      },
+      "walletDelta": "-11",
+      "itemDelta": {
+        "herb04_thanh_tam": -4,
+        "herb04_kim_chi": -2
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 333,
+      "at": 519002997,
+      "kind": "time",
+      "ms": 122727,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "3290303",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 334,
+      "at": 519002997,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "batch": "job41",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 2,
+          "bonus": false,
+          "mark": 5,
+          "refund": true
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": 1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 335,
+      "at": 519002997,
+      "kind": "sell_old_realm_pill",
+      "id": "pill_time_rate_luyen_khi",
+      "realm": 2,
+      "walletDelta": "35",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": -1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 336,
+      "at": 519002997,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 337,
+      "at": 519010867,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "195097",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 338,
+      "at": 519010867,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 339,
+      "at": 519018737,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "195097",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 340,
+      "at": 519018737,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "fee": 11,
+      "input": {
+        "herb04_thanh_tam": 4,
+        "herb04_kim_chi": 2
+      },
+      "walletDelta": "-11",
+      "itemDelta": {
+        "herb04_thanh_tam": -4,
+        "herb04_kim_chi": -2
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 341,
+      "at": 519141464,
+      "kind": "time",
+      "ms": 122727,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "3290302",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 342,
+      "at": 519141464,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "batch": "job44",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 1,
+          "bonus": false,
+          "mark": 0,
+          "refund": false
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": 1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 343,
+      "at": 519141464,
+      "kind": "sell_old_realm_pill",
+      "id": "pill_time_rate_luyen_khi",
+      "realm": 2,
+      "walletDelta": "33",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": -1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 344,
+      "at": 519141464,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 345,
+      "at": 519149334,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 2
+      },
+      "qiDelta": "195098",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 346,
+      "at": 519149334,
+      "kind": "gather",
+      "id": "herb04_thanh_tam",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 347,
+      "at": 519157204,
+      "kind": "time",
+      "ms": 7870,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_thanh_tam": 3
+      },
+      "qiDelta": "195097",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 348,
+      "at": 519157204,
+      "kind": "gather",
+      "id": "herb04_kim_chi",
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 349,
+      "at": 519165537,
+      "kind": "time",
+      "ms": 8333,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {
+        "herb04_kim_chi": 2
+      },
+      "qiDelta": "231365",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 350,
+      "at": 519165537,
+      "kind": "queue_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "fee": 11,
+      "input": {
+        "herb04_thanh_tam": 4,
+        "herb04_kim_chi": 2
+      },
+      "walletDelta": "-11",
+      "itemDelta": {
+        "herb04_thanh_tam": -4,
+        "herb04_kim_chi": -2
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 351,
+      "at": 519288264,
+      "kind": "time",
+      "ms": 122727,
+      "offline": false,
+      "walletDelta": "0",
+      "itemDelta": {},
+      "qiDelta": "3290302",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 352,
+      "at": 519288264,
+      "kind": "claim_pill",
+      "id": "brew_pill_time_rate_luyen_khi",
+      "batch": "job48",
+      "outcomes": [
+        {
+          "ok": true,
+          "q": 1,
+          "bonus": false,
+          "mark": 7,
+          "refund": false
+        }
+      ],
+      "walletDelta": "0",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": 1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 353,
+      "at": 519288264,
+      "kind": "sell_old_realm_pill",
+      "id": "pill_time_rate_luyen_khi",
+      "realm": 2,
+      "walletDelta": "33",
+      "itemDelta": {
+        "pill_time_rate_luyen_khi": -1
+      },
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 354,
+      "at": 519288264,
+      "kind": "upgrade_alchemy_tool",
+      "from": 2,
+      "walletDelta": "-40",
+      "itemDelta": {},
+      "qiDelta": "0",
+      "stage": 9,
+      "realmLevel": 1
+    },
+    {
+      "event": 355,
+      "at": 604800000,
+      "kind": "offline_day",
+      "elapsed": 85511736,
+      "walletDelta": "-101",
+      "itemDelta": {},
+      "qiDelta": "-775664368",
+      "stage": 12,
+      "realmLevel": 50
+    }
+  ],
+  "wallSeconds": 1.1928332419999998,
+  "pacing35Percent": "NOT_VERIFIED: supply and profession training policy only, no matched progression baseline."
+}

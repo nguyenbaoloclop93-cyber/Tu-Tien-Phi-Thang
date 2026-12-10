@@ -1,3 +1,4 @@
+import {take} from './trades/state.js';
 import {STAGES,REALMS} from './data.js';
 import {log,addQi} from './adventure.js';
 
@@ -72,7 +73,7 @@ const RAW_BEASTS=[
 ];
 
 export const BEAST_SPECIES=Object.freeze(Object.fromEntries(RAW_BEASTS.map(([id,name,realm,exclusive,element,icon,desc,base,skills])=>[
- id,{id,name,realm,minStage:REALM_MIN_STAGE[realm]||0,exclusive,element,icon,desc,base,skills,cost:Math.round(45*Math.pow(1.45,realm)*(exclusive?1.35:1))}
+ id,{id,name,realm,minStage:REALM_MIN_STAGE[realm]||0,unlockRealm:STAGES[REALM_MIN_STAGE[realm]||0].realm,realmLabel:REALMS[STAGES[REALM_MIN_STAGE[realm]||0].realm],exclusive,element,icon,desc,base,skills,cost:Math.round(45*Math.pow(1.45,realm)*(exclusive?1.35:1))}
 ])));
 
 // 16 Puppets: higher unlock threshold (stage >= 9, Trúc Cơ+) and ~1.8x-2.2x stronger than Linh Thú!
@@ -237,7 +238,7 @@ export function companionsBonuses(c){
    out.resist+=.008+(pp.skills?.[1]||1)*.004;
   }
  }
- if(comp.activeFormation&&BATTLE_FORMATIONS[comp.activeFormation]){
+ if(comp.activeFormation&&BATTLE_FORMATIONS[comp.activeFormation]&&comp.formations?.[comp.activeFormation]>0){
   const fm=BATTLE_FORMATIONS[comp.activeFormation];
   const lv=comp.formations?.[comp.activeFormation]||1;
   const mult=1+(lv-1)*.22;
@@ -260,22 +261,47 @@ export function companionsBonuses(c){
 
 export function tickCompanions(c,ms){
  const comp=c.companions;
- if(!comp||ms<=0||!c.training)return;
- const sec=ms/1000;
+ if(!comp||!Number.isSafeInteger(ms)||ms<=0||!c.training)return;
  if(comp.activePet&&comp.pets?.[comp.activePet]){
   const p=comp.pets[comp.activePet];
   if(p.level<60){
-   const gain=Math.max(0,Math.floor(sec*(4+c.stage*1.5+(p.realm||0)*3)));
-   if(gain>0)p.qi=Math.min(999999999,p.qi+gain);
+   // Half-qi per second is represented in integer 1/2000 units. A sequence
+   // of small ticks therefore produces the same gain as one offline batch.
+   const total=BigInt(p.qiCarry||0)+BigInt(ms)*BigInt(8+c.stage*3+(p.realm||0)*6);
+   const gain=total/2000n,room=BigInt(Math.max(0,999999999-p.qi));
+   p.qi+=Number(gain<room?gain:room);
+   p.qiCarry=p.qi===999999999?0:Number(total%2000n);
   }
  }
  if(comp.activePuppet&&comp.puppets?.[comp.activePuppet]){
   const pp=comp.puppets[comp.activePuppet];
-  if(pp.energy<1000)pp.energy=Math.min(1000,pp.energy+Math.max(1,Math.floor(sec*2)));
+  if(pp.energy<1000){
+   const total=BigInt(pp.energyCarry||0)+BigInt(ms)*2n;
+   const gain=total/1000n,room=BigInt(1000-pp.energy);
+   pp.energy+=Number(gain<room?gain:room);
+   pp.energyCarry=pp.energy===1000?0:Number(total%1000n);
+  }else pp.energyCarry=0;
+ }
+}
+
+// Combat owns the trigger clock; the companion module owns its energy debit.
+// Passive support remains available when the active skill cannot be paid.
+export function spendPuppetEnergy(c,amount=5){
+ const comp=c.companions,pp=comp?.puppets?.[comp.activePuppet];
+ if(!pp||!Number.isSafeInteger(amount)||amount<=0||!int(pp.energy,amount,1000)||!int(pp.durability??1000,1,1000))return false;
+ pp.energy-=amount;
+ pp.durability=(pp.durability??1000)-1;
+ return true;
+}
+
+function companionMaterials(c,items){
+ for(const [id,n] of Object.entries(items)){
+  if(c.journey?.locked?.[id]||(c.inventory[id]||0)<n)throw Error('Nguyên liệu đang khóa hoặc không đủ: '+id+'.');
  }
 }
 
 export function performCompanion(c,op,arg='',now=Date.now()){
+ if(c.battle)throw Error('Hãy kết thúc trận trước khi thay đổi đồng hành.');
  const comp=ensureCompanions(c);
  const parts=String(arg).split(':');
  const id=parts[0];
@@ -330,8 +356,9 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const cores=1+Math.floor(p.realm/2);
    if(BigInt(c.stones)<BigInt(stones))throw Error('Cần '+stones+' linh thạch.');
    if((c.inventory.beastCore||0)<cores)throw Error('Cần '+cores+' Yêu đan.');
+   companionMaterials(c,{beastCore:cores});
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.beastCore-=cores;
+   take(c,'beastCore',cores);
    p.realm++;
    const msg=BEAST_SPECIES[id].name+' đột phá cảnh giới '+REALMS[p.realm]+'!';
    log(c,'breakthrough',msg,now);
@@ -343,8 +370,9 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const stones=90*(p.rarity+1);
    const cores=1+p.rarity;
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.beastCore||0)<cores)throw Error('Cần '+stones+' LT và '+cores+' Yêu đan.');
+   companionMaterials(c,{beastCore:cores});
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.beastCore-=cores;
+   take(c,'beastCore',cores);
    p.rarity++;
    const msg=BEAST_SPECIES[id].name+' tiến hóa phẩm chất bậc '+p.rarity+'!';
    log(c,'system',msg,now);
@@ -369,8 +397,9 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const stones=18+slot.lv*12;
    const mats=1+Math.floor(slot.lv/3);
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
+   companionMaterials(c,{mat01:mats});
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   take(c,'mat01',mats);
    slot.lv++;
    if(slot.lv%5===0&&slot.r<9)slot.r++;
    const msg='Cường hóa '+PET_SLOTS[sub]+' của '+BEAST_SPECIES[id].name+' lên +'+slot.lv+'.';
@@ -383,8 +412,9 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    if(c.stage<sp.minStage)throw Error('Cần đạt '+STAGES[sp.minStage].title+' để mở khóa Khôi Lỗi.');
    const mats=5+Math.floor(sp.minStage/2);
    if(BigInt(c.stones)<BigInt(sp.cost)||(c.inventory.mat01||0)<mats)throw Error('Cần '+sp.cost+' LT và '+mats+' Cường Hóa Thạch.');
+   companionMaterials(c,{mat01:mats});
    c.stones=String(BigInt(c.stones)-BigInt(sp.cost));
-   c.inventory.mat01-=mats;
+   take(c,'mat01',mats);
    comp.puppets[id]={
     id,rarity:1,tier:0,level:1,energy:100,
     skills:[1,1,1],
@@ -402,14 +432,38 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    log(c,'system',msg,now);
    return msg;
   }
+  case 'puppetRecharge':{
+   const pp=comp.puppets[id];if(!pp)throw Error('Chưa sở hữu khôi lỗi.');
+   if(pp.energy>=1000)throw Error('Năng lượng khôi lỗi đã đầy.');
+   if(BigInt(c.stones)<20n)throw Error('Cần 20 linh thạch.');
+   companionMaterials(c,{mat01:1});
+   c.stones=String(BigInt(c.stones)-20n);take(c,'mat01',1);
+   const gain=Math.min(200,1000-pp.energy);pp.energy+=gain;
+   if(pp.energy===1000)pp.energyCarry=0;
+   const msg='Nạp '+gain+' năng lượng cho '+PUPPET_SPECIES[id].name+'.';
+   log(c,'system',msg,now);return msg;
+  }
+  case 'puppetRepair':{
+   const pp=comp.puppets[id];if(!pp)throw Error('Chưa sở hữu khôi lỗi.');
+   const missing=1000-(pp.durability??1000);
+   if(missing<=0)throw Error('Khôi lỗi chưa cần sửa chữa.');
+   const mats=Math.ceil(missing/100),stones=10*mats;
+   if(BigInt(c.stones)<BigInt(stones))throw Error('Cần '+stones+' linh thạch.');
+   companionMaterials(c,{mat01:mats});
+   c.stones=String(BigInt(c.stones)-BigInt(stones));take(c,'mat01',mats);
+   pp.durability=1000;
+   const msg='Sửa chữa hoàn toàn '+PUPPET_SPECIES[id].name+'.';
+   log(c,'system',msg,now);return msg;
+  }
   case 'puppetTrain':{
    const pp=comp.puppets[id];if(!pp)throw Error('Chưa sở hữu khôi lỗi.');
    if(pp.level>=60)throw Error('Khôi lỗi đã đạt Cấp 60 tối đa.');
    const stones=Math.round(28*(1+pp.level*.25)*(1+pp.tier*.45));
    const mats=1+Math.floor(pp.level/8);
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
+   companionMaterials(c,{mat01:mats});
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   take(c,'mat01',mats);
    pp.level++;
    pp.energy=Math.min(1000,pp.energy+30);
    const msg=PUPPET_SPECIES[id].name+' nâng cấp lên Cấp '+pp.level+'.';
@@ -422,8 +476,9 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const stones=140*(pp.tier+1);
    const mats=4+pp.tier*2;
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
+   companionMaterials(c,{mat01:mats});
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   take(c,'mat01',mats);
    pp.tier++;
    const msg=PUPPET_SPECIES[id].name+' tiến giai Bậc '+pp.tier+'!';
    log(c,'breakthrough',msg,now);
@@ -435,8 +490,9 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const stones=160*(pp.rarity+1);
    const mat20=1+Math.floor(pp.rarity/2);
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat20||0)<mat20)throw Error('Cần '+stones+' LT và '+mat20+' Huyền Tinh.');
+   companionMaterials(c,{mat20});
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat20-=mat20;
+   take(c,'mat20',mat20);
    pp.rarity++;
    const msg=PUPPET_SPECIES[id].name+' tinh luyện phẩm chất bậc '+pp.rarity+'!';
    log(c,'system',msg,now);
@@ -461,8 +517,9 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const stones=26+slot.lv*16;
    const mats=2+Math.floor(slot.lv/2);
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
+   companionMaterials(c,{mat01:mats});
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   take(c,'mat01',mats);
    slot.lv++;
    if(slot.lv%5===0&&slot.r<9)slot.r++;
    const msg='Cường hóa '+PUPPET_SLOTS[sub]+' của '+PUPPET_SPECIES[id].name+' lên +'+slot.lv+'.';
@@ -495,8 +552,9 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const stones=Math.round(fm.cost*(.8+lv*.45));
    const mats=lv;
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
+   companionMaterials(c,{mat01:mats});
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   take(c,'mat01',mats);
    comp.formations[id]=lv+1;
    const msg='Nâng cấp '+fm.name+' lên Cấp '+(lv+1)+'.';
    log(c,'system',msg,now);
@@ -526,8 +584,9 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    if(st.level>=30)throw Error('Pháp bảo đã đạt Tầng 30 tối đa.');
    const stones=35+st.level*18,mats=1+Math.floor(st.level/3);
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
+   companionMaterials(c,{mat01:mats});
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   take(c,'mat01',mats);
    st.level++;
    st.bond=Math.min(100,st.bond+3);
    const msg='Ôn dưỡng '+NATAL_ARTIFACTS[id].name+' lên Tầng '+st.level+'.';
@@ -539,8 +598,9 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    if(st.awaken>=5)throw Error('Đã thức tỉnh Khí Linh Tối Thượng (Bậc 5).');
    const stones=180*st.awaken,ess=st.awaken;
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.essence||0)<ess)throw Error('Cần '+stones+' LT và '+ess+' Tụ Khí Đan.');
+   companionMaterials(c,{essence:ess});
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.essence-=ess;
+   take(c,'essence',ess);
    st.awaken++;
    st.bond=Math.min(100,st.bond+10);
    const msg='Thức tỉnh Khí Linh '+NATAL_ARTIFACTS[id].name+' Bậc '+st.awaken+'!';
@@ -560,11 +620,14 @@ export function validCompanions(comp){
  if(!obj(comp.pets)||!obj(comp.puppets)||!obj(comp.formations)||!obj(comp.artifacts))return false;
  for(const [id,p] of Object.entries(comp.pets)){
   if(!own(BEAST_SPECIES,id)||!obj(p)||p.id!==id||!int(p.rarity,0,9)||!int(p.realm,0,10)||!int(p.level,1,60)||!int(p.qi,0,999999999))return false;
+  if(p.qiCarry!==undefined&&!int(p.qiCarry,0,1999))return false;
   if(!Array.isArray(p.skills)||p.skills.length!==3||!p.skills.every(v=>int(v,1,10)))return false;
   if(!obj(p.gear)||!Object.keys(PET_SLOTS).every(k=>obj(p.gear[k])&&int(p.gear[k].lv,0,50)&&int(p.gear[k].r,0,9)))return false;
  }
  for(const [id,pp] of Object.entries(comp.puppets)){
   if(!own(PUPPET_SPECIES,id)||!obj(pp)||pp.id!==id||!int(pp.rarity,0,9)||!int(pp.tier,0,10)||!int(pp.level,1,60)||!int(pp.energy,0,1000))return false;
+  if(pp.energyCarry!==undefined&&!int(pp.energyCarry,0,999))return false;
+  if(pp.durability!==undefined&&!int(pp.durability,0,1000))return false;
   if(!Array.isArray(pp.skills)||pp.skills.length!==3||!pp.skills.every(v=>int(v,1,10)))return false;
   if(!obj(pp.parts)||!Object.keys(PUPPET_SLOTS).every(k=>obj(pp.parts[k])&&int(pp.parts[k].lv,0,50)&&int(pp.parts[k].r,0,9)))return false;
  }

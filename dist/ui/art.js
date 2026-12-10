@@ -1,12 +1,12 @@
 import {ico} from './icons.js';
 
 export const ART_BANNERS = {
-  pet: './assets/pet-beast.jpg',
-  puppet: './assets/puppet-guardian.jpg',
-  formation: './assets/formation-array.jpg',
-  artifact: './assets/natal-artifact.jpg',
-  forge: './assets/forge-hall.jpg',
-  codex: './assets/codex-scroll.jpg'
+  pet: './assets/thanh-van-son.webp',
+  puppet: './assets/swords.webp',
+  formation: './assets/dao-library.webp',
+  artifact: './assets/crystal.webp',
+  forge: './assets/swords.webp',
+  codex: './assets/dao-library.webp'
 };
 
 const PALETTE = [
@@ -62,7 +62,7 @@ export function renderArt(icon = 'sparkle', rarity = 0, size = 44, badge = '') {
 export function bannerCard(kind, title, subtitle, pillHtml = '') {
   const src = ART_BANNERS[kind] || ART_BANNERS.forge;
   return '<section class="art-banner">' +
-    '<img class="art-banner-img" src="' + src + '" alt="">' +
+    '<img loading="lazy" decoding="async" class="art-banner-img" src="' + src + '" alt="">' +
     '<div class="art-banner-shade"></div>' +
     '<div class="art-banner-body"><div><h2>' + title + '</h2><p>' + subtitle + '</p></div>' + (pillHtml ? '<div class="art-banner-pill">' + pillHtml + '</div>' : '') + '</div>' +
     '</section>';

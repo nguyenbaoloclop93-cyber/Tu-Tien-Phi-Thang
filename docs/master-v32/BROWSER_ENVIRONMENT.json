@@ -1,0 +1,17 @@
+{
+  "status": "BLOCKED_BROWSER_RUNTIME",
+  "defaultExecutableMissing": "/home/agent/.cache/ms-playwright/chromium_headless_shell-1234/chrome-headless-shell-linux64/chrome-headless-shell",
+  "systemWrapper": "/usr/bin/chromium",
+  "systemWrapperTargetMissing": "/usr/lib/chromium/chromium",
+  "standardInstallAttempt": {
+    "command": "playwright install chromium --only-shell",
+    "url": "https://cdn.playwright.dev/builds/cft/151.0.7922.34/linux64/chrome-headless-shell-linux64.zip",
+    "httpStatus": 403,
+    "message": "Site Unavailable; Unable to access this site.",
+    "exitCode": 1
+  },
+  "nodeDomLibrariesAvailable": false,
+  "nodeRenderReport": "UI_RENDER_QA.json",
+  "browserChecksExecuted": 0,
+  "boundary": "Node HTML import/render/HTTP checks do not establish DOM layout, viewport overflow, browser controls, console, IndexedDB, or PWA behavior."
+}

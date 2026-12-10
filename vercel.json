@@ -1,0 +1,10 @@
+{
+  "version": 2,
+  "buildCommand": "npm run build:preview",
+  "installCommand": "npm ci --ignore-scripts",
+  "outputDirectory": "preview-dist",
+  "headers": [
+    {"source": "/access-check.json", "headers": [{"key": "Cache-Control", "value": "no-store"}]},
+    {"source": "/sw.js", "headers": [{"key": "Cache-Control", "value": "no-cache"}]}
+  ]
+}

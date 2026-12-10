@@ -1,5 +1,5 @@
 export const JOBS={
- alchemy:['Luyện Đan',5],smith:['Luyện Khí',5],formation:['Trận Pháp',9],talisman:['Phù Lục',5],
+ alchemy:['Luyện Đan',1],smith:['Luyện Khí',5],formation:['Trận Pháp',9],talisman:['Phù Lục',5],
  garden:['Linh Thực',1],beast:['Ngự Thú',9],appraise:['Giám Bảo',9],divine:['Thiên Cơ',13]
 };
 export const RANKS=['Học Đồ','Sơ cấp','Trung cấp','Cao cấp','Đại Sư','Tông Sư','Đại Tông Sư'];

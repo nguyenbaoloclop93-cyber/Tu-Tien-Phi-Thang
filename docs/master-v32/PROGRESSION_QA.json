@@ -1,0 +1,42 @@
+{
+  "baselineSha": "7db9ea91d49ef0a222690a77093af7d716eb280b",
+  "source": "integration working tree; final source SHA assigned by root",
+  "status": "RUNTIME_IMPLEMENTED_PARTIAL_CATALOG",
+  "command": "node --test tests/master-progression.test.js tests/dao.test.js tests/bag.test.js",
+  "runtime": "Node v24.24.0",
+  "tests": 34,
+  "passed": 34,
+  "failed": 0,
+  "skipped": 0,
+  "laneTests": 20,
+  "activeStoryQuests": 44,
+  "storyChapters": 11,
+  "storyMaxLifetimeRewardStones": 2450,
+  "meridians": {
+    "legacy": 8,
+    "primary": 12
+  },
+  "sects": {
+    "legacy": 5,
+    "new": 5
+  },
+  "preservedBeastIds": 44,
+  "browser": "BLOCKED_BROWSER_RUNTIME; see BROWSER_QA.json",
+  "CI": "NOT_RUN_BY_LANE",
+  "remaining": [
+    "full gear/skill/side quest/trial/NPC catalog targets",
+    "long-term economy and natural progression balance",
+    "UI browser verification of new controls",
+    "final exact-SHA CI and Preview"
+  ],
+  "supplementaryRun": {
+    "command": "node --test tests/master-equipment-ui.test.js tests/master-progression.test.js tests/v049-expansion.test.js",
+    "tests": 31,
+    "passed": 31,
+    "failed": 0,
+    "skipped": 0,
+    "newEquipmentTests": 6,
+    "note": "Overlaps initial run; do not add totals."
+  },
+  "nodeUiRender": "50 checks passed; see UI_RENDER_QA.json for source hash and limits"
+}

@@ -4,6 +4,7 @@ import {resonanceInfo} from './systems.js';
 import {getCompanions} from './companions.js';
 import {evaluateSynergies} from './synergy.js';
 import {codexSummary} from './codex.js';
+import {reconcileStory,validStory} from './master/story.js';
 
 const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
 const int=(v,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=lo&&v<=hi;
@@ -49,7 +50,7 @@ export const WEEKLY_CHESTS=Object.freeze([
 ]);
 
 export const MAIN_QUESTS=Object.freeze([
- {id:'mq_1', name:'Bước Đầu Nhập Đạo',     desc:'Đạt Luyện Khí tầng 1 (Cảnh giới 1+) và thắng 1 trận.',  check:c=>c.stage>=1&&c.wins>=1, stones:30, mat01:3, nav:'cultivate'},
+ {id:'mq_1', name:'Bước Đầu Nhập Đạo',     desc:'Đạt Luyện Thể trở lên và thắng 1 trận.',             check:c=>c.stage>=1&&c.wins>=1, stones:30, mat01:3, nav:'cultivate'},
  {id:'mq_2', name:'Trang Bị Toàn Thân',    desc:'Mặc ít nhất 12 ô trang bị khác nhau.',                check:c=>Object.keys(c.journey?.equipped||{}).length>=12, stones:60, mat01:6, nav:'equipment'},
  {id:'mq_3', name:'Thu Phục Linh Thú',     desc:'Thu phục 1 Linh Thú đồng hành.',                     check:c=>Object.keys(getCompanions(c).pets||{}).length>=1, stones:80, mat01:8, nav:'companions'},
  {id:'mq_4', name:'Bày Trận Xuất Chinh',   desc:'Mở khóa 1 Trận Pháp chiến đấu.',                     check:c=>Object.keys(getCompanions(c).formations||{}).length>=1, stones:90, mat01:8, nav:'companions'},
@@ -98,6 +99,7 @@ export function trackMission(c,event,amount=1,now=Date.now()){
  const m=ensureMissions(c,now);
  m.daily.progress[event]=Math.min(999999,(m.daily.progress[event]||0)+amount);
  m.weekly.progress[event]=Math.min(999999,(m.weekly.progress[event]||0)+amount);
+ if(event==='wins')reconcileStory(c,now);
 }
 
 export function claimDailyMission(c,id,now=Date.now()){
@@ -176,6 +178,7 @@ export function claimExtraAch(c,id,now=Date.now()){
 
 export function validMissions(m){
  if(!obj(m)||typeof m.day!=='string'||typeof m.week!=='string')return false;
+ if(m.story!==undefined&&!validStory(m.story))return false;
  for(const bucket of [m.daily,m.weekly]){
   if(!obj(bucket)||!int(bucket.activity,0,10000)||!obj(bucket.progress)||!obj(bucket.claimed)||!obj(bucket.chests))return false;
   if(!Object.values(bucket.progress).every(v=>int(v,0,9999999)))return false;

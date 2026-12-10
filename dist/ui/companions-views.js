@@ -151,7 +151,7 @@ function renderCompTab(c, comp, syns, tab) {
           '<div class="comp-stats"><span>HP ' + formatN(ps.hp) + '</span><span>ATK ' + formatN(ps.atk) + '</span><span>DEF ' + formatN(ps.def) + '</span><span>SPD ' + ps.speed + '</span></div>' +
           '<div class="rowbuttons spaced">' +
           action('comp:puppetDeploy:' + sp.id, isActive ? 'Đang xuất chiến' : 'Xuất chiến', 'swords', isActive ? 'btn amber' : 'btn primary') +
-          action('comp:puppetTrain:' + sp.id, 'Nâng cấp (' + trStones + ' LT, ' + trMats + ' Đá)', 'hammer', 'btn secondary', dis(pp.level >= 60 || BigInt(c.stones) < BigInt(trStones) || (c.inventory.mat01 || 0) < trMats)) +
+          '<span>Năng lượng '+pp.energy+' / 1000 · Độ bền '+(pp.durability??1000)+' / 1000</span>'+action('comp:puppetRecharge:'+sp.id,'Nạp 200 năng lượng (20 LT, 1 Đá)','gem','btn secondary',dis(pp.energy>=1000))+action('comp:puppetRepair:'+sp.id,'Sửa chữa','hammer','btn secondary',dis((pp.durability??1000)>=1000))+action('comp:puppetTrain:' + sp.id, 'Nâng cấp (' + trStones + ' LT, ' + trMats + ' Đá)', 'hammer', 'btn secondary', dis(pp.level >= 60 || BigInt(c.stones) < BigInt(trStones) || (c.inventory.mat01 || 0) < trMats)) +
           action('comp:puppetTier:' + sp.id, 'Tiến giai (' + tierStones + ' LT, ' + tierMats + ' Đá)', 'sparkle', 'btn secondary', dis(pp.tier >= 10 || BigInt(c.stones) < BigInt(tierStones) || (c.inventory.mat01 || 0) < tierMats)) +
           action('comp:puppetRarity:' + sp.id, 'Nâng phẩm (' + rarStones + ' LT, ' + rarMat20 + ' HT)', 'crown', 'btn secondary', dis(pp.rarity >= 9 || BigInt(c.stones) < BigInt(rarStones) || (c.inventory.mat20 || 0) < rarMat20)) +
           '</div>' +

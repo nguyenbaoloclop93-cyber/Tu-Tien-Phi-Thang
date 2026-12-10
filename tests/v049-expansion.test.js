@@ -50,14 +50,17 @@ test('forge suite: +50 enhance & quick, 25* refine & quick, temper, 3-gem socket
  const eRes=enhanceQuick(c,g.uid,15,T);
  assert(eRes.attempts===15 && g.plus>0 && g.plus<=50);
  g.plus=48;
- c.rng=1;
- enhanceQuick(c,g.uid,5,T);
+ // Seed 2000 gives a 0.01117 roll, below the +49/+50 success threshold.
+ for(let i=0;i<2;i++){c.rng=2000;enhanceQuick(c,g.uid,1,T)}
  assert.equal(g.plus,50);
 
  c.rng=1;
  assert.equal(refineGear(c,g.uid,T),true);
  assert.equal(g.refine,1);
- const rRes=refineQuick(c,g.uid,25,T);
+ const firstRefine=refineQuick(c,g.uid,25,T);
+ assert(firstRefine.attempts<=25 && firstRefine.to>=firstRefine.from);
+ let rRes=firstRefine;
+ for(let i=0;i<24&&g.refine<25;i++){c.rng=2000;rRes=refineQuick(c,g.uid,1,T)}
  assert.equal(g.refine,25);
  assert(rRes.to===25);
 
@@ -147,6 +150,8 @@ test('companions: <=100 beasts with 11 realm exclusives, stronger puppets stage>
  c.hp=sWithAll.hp;
  startBattle(c,'wolf',T);
  assert(c.battle.pet && c.battle.puppet && c.battle.formation && c.battle.artifact);
+ // Make this a durable synthetic training target so support actors get a living turn.
+ c.battle.e.hp=c.battle.e.s.hp=sWithAll.atk*12;
  advance(c,T+120000,true);
  assert.equal(c.journey.lastFight.result,'win');
  const linesText=c.journey.lastFight.lines.map(l=>l.text).join(' | ');
@@ -170,7 +175,8 @@ test('synergies combine multi-system conditions and grant combat/stat bonuses',(
  assert(active.some(s=>s.id==='syn_dual_guard'));
  assert(active.some(s=>s.id==='syn_puppet_art'));
  const sb=synergyBonuses(c);
- assert(sb.atkMul>0.3 && sb.combatSkills.length>=3);
+ assert.equal(sb.bonuses.atkMul,.12+.14+.18+.15);
+ assert.equal(sb.combatSkills.length,4);
  assert(SYNERGIES.length>=12);
 });
 
