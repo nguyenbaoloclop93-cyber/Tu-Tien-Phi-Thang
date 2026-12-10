@@ -1,0 +1,24 @@
+{
+  "status": "PASS",
+  "kind": "QA_HARNESS_REGRESSION",
+  "syntheticOnly": true,
+  "sourceCommit": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+  "playwright": "1.56.1",
+  "node": "v24.23.0",
+  "checks": [
+    "Pinned Playwright demonstrates premature resolution of an async false predicate.",
+    "Awaited polling continues through two false results and preserves the predicate argument.",
+    "A delayed browser condition is actually true before the helper resolves.",
+    "Predicate runtime errors propagate immediately without being retried or swallowed.",
+    "An async predicate that remains false fails with a bounded timeout.",
+    "The timeout also bounds a browser predicate that never settles.",
+    "An explicit zero timeout retains unbounded-wait semantics until a real true result.",
+    "An explicit polling interval is observed between awaited false results."
+  ],
+  "upstream": {
+    "resolvedValue": false,
+    "calls": 1
+  },
+  "browser": "158.0.8127.107",
+  "helperSha256": "ed6ac018cd8a2b05b5418ec2ea8f18ec319a4b716f7a2092d3e0eb1046f23110"
+}

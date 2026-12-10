@@ -1,0 +1,40 @@
+{
+  "sourceCommit": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+  "syntheticOnly": true,
+  "status": "PASS",
+  "node": "v24.23.0",
+  "suites": [
+    {
+      "id": "opt-ui",
+      "status": "PASS",
+      "checks": 133,
+      "durationMs": 20201
+    },
+    {
+      "id": "opt-storage",
+      "status": "PASS",
+      "checks": 35,
+      "durationMs": 58209
+    },
+    {
+      "id": "opt-interaction",
+      "status": "PASS",
+      "checks": 9,
+      "durationMs": 20909
+    },
+    {
+      "id": "opt-pwa-update",
+      "status": "PASS",
+      "checks": 9,
+      "durationMs": 2003
+    }
+  ],
+  "browser": "158.0.8127.107",
+  "harness": {
+    "id": "async-predicate-polling",
+    "status": "PASS",
+    "checks": 8,
+    "playwright": "1.56.1",
+    "durationMs": 5472
+  }
+}

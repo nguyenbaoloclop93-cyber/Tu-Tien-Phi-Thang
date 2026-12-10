@@ -1,0 +1,35 @@
+{
+  "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+  "runtime_identical_to": "51e18433ce1133161c857c9fceeb9bfa6931fe79",
+  "reviewed_scopes": [
+    "Sect state/action/storage/UI and natural-economy driver",
+    "Legacy encounter compatibility and atomic migration",
+    "Lazy page/controller loading and confirmation binding",
+    "Recovery build and read-only same-origin rehearsal",
+    "QA async-predicate helper and all 20 converted call sites",
+    "Release packaging separation and live Beta/main identity"
+  ],
+  "critical_findings_open": 0,
+  "known_release_blockers": [
+    "Cold boot and retained JS heap do not meet Gate F targets",
+    "Preview/Beta and a compatible recovery deployment have not been created"
+  ],
+  "qa_helper": {
+    "sha256": "ed6ac018cd8a2b05b5418ec2ea8f18ec319a4b716f7a2092d3e0eb1046f23110",
+    "independent_review": "No new P0/P1/P2 found in cleanup, argument/order preservation and remaining synchronous wait sites.",
+    "exact_source_ci_proof_checks": 8,
+    "local_only_proof_relabelled_as_ci": false
+  },
+  "performance_review": {
+    "runtime_hash_scope": "dist-all-files-path-size-content-v1",
+    "candidate_hash": "865a02f05f3bbb9005032556040a9bed3af110cbc7fcfd689af0703b59a43b4d",
+    "new_narrow_optimization_sufficient_for_targets": false,
+    "reason": "Avoidable count allocation and date formatter costs were addressed; no retained duplicate-state leak near missing heap budget was found. Deeper command/validation/timer dependency separation needs new implementation and parity evidence."
+  },
+  "limitations": [
+    "Bounded reviews and synthetic tests do not prove absence of every defect.",
+    "No physical Android/iOS or Safari/Firefox acceptance was performed.",
+    "An enabled action counter is not evidence that every action executed in the combined offline matrix."
+  ],
+  "recorded_at": "2026-12-10T03:22:41.564610+00:00"
+}

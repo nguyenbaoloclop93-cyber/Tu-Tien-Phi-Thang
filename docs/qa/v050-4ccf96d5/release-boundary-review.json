@@ -1,0 +1,33 @@
+{
+  "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+  "observed_at": "2026-12-10T03:17:01Z",
+  "scope": "Read-only review of release packaging boundaries and live target metadata. No deployment, alias, credentials or player data mutation.",
+  "new_p0_p1_p2_findings": [],
+  "known_blockers": [
+    "Gate F boot and JS heap targets",
+    "Preview/Beta packaging and verified compatible recovery deployment not yet performed"
+  ],
+  "beta": {
+    "url": "https://tu-tien-phi-thang-beta.vercel.app/",
+    "deployment_id": "dpl_wgYwiU1x4SZ5tRCpnzsALxMpy3ut",
+    "source_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+    "status": "READY",
+    "provider_target": "production",
+    "candidate_deployments_found": 0,
+    "public_access_contract": {
+      "site": "tu-tien-phi-thang",
+      "scope": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+      "legacy": false
+    }
+  },
+  "main_sha": "f755eec6d586f13d57df3da1265fd49afa946d04",
+  "packaging": {
+    "sites_static_access_fixture_excluded": true,
+    "sites_verified_adapter_retained": true,
+    "beta_contract_must_be_explicit": true,
+    "git_auto_deployment": false,
+    "recovery_mode": "readonly-recovery",
+    "gameplay_restored": false,
+    "recovery_deployment_id": null
+  }
+}

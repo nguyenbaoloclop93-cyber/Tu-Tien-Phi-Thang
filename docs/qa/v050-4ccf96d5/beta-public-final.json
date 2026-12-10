@@ -1,0 +1,56 @@
+{
+  "checked_at": "2026-12-10T03:30:32.512702+00:00",
+  "url": "https://tu-tien-phi-thang-beta.vercel.app",
+  "responses": {
+    "/": {
+      "status": 200,
+      "bytes": 1687,
+      "sha256": "8b54065d1d2ec5ae25c7ce2caf0e14ddd3ae51cc3c143778e8e99fe4ba6b28a2",
+      "content_type": "text/html; charset=utf-8",
+      "observed_version_044": true
+    },
+    "/manifest.webmanifest": {
+      "status": 200,
+      "bytes": 603,
+      "sha256": "f138dfb2e48f3126e4731a17922345a89f41d06355a43c339d7e5db9543b005f",
+      "content_type": "application/manifest+json; charset=utf-8",
+      "json": {
+        "id": "./",
+        "name": "Tu Ti\u00ean Phi Th\u0103ng \u2013 Ngh\u1ecbch Thi\u00ean Tu \u0110\u1ea1o",
+        "short_name": "Tu Ti\u00ean",
+        "description": "Tu luy\u1ec7n t\u1ef1 \u0111\u1ed9ng v\u00e0 kh\u00e1m ph\u00e1 Ph\u00e0m Gi\u1edbi.",
+        "lang": "vi",
+        "start_url": "./",
+        "scope": "./",
+        "display": "standalone",
+        "background_color": "#0c1113",
+        "theme_color": "#0c1113",
+        "icons": [
+          {
+            "src": "./assets/icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "any"
+          },
+          {
+            "src": "./assets/icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "any maskable"
+          }
+        ]
+      }
+    },
+    "/access-check.json": {
+      "status": 200,
+      "bytes": 118,
+      "sha256": "165a0e0a9e3dd400f86bbe16d6d6059b6e9ae9b3bfaf73c00647a5872c1c40f7",
+      "content_type": "application/json; charset=utf-8",
+      "json": {
+        "site": "tu-tien-phi-thang",
+        "scope": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+        "legacy": false
+      }
+    }
+  }
+}

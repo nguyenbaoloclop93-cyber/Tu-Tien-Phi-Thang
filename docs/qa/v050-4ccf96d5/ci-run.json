@@ -1,0 +1,1481 @@
+{
+  "run": {
+    "id": 48462834195,
+    "name": "V050 integrated QA (no deployment)",
+    "head_branch": "feature/ttpt-v050-khai-tong",
+    "head_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+    "path": ".github/workflows/v050-integrated-qa.yml",
+    "event": "push",
+    "status": "completed",
+    "conclusion": "failure",
+    "run_attempt": 1,
+    "created_at": "2026-12-10T03:14:37Z",
+    "updated_at": "2026-12-10T03:28:51Z",
+    "run_started_at": "2026-12-10T03:14:37Z",
+    "html_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195"
+  },
+  "jobs": [
+    {
+      "id": 148867397863,
+      "name": "inherited-performance",
+      "status": "completed",
+      "conclusion": "failure",
+      "started_at": "2026-12-10T03:14:59Z",
+      "completed_at": "2026-12-10T03:17:19Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867397863",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run npm install --no-save --package-lock=false playwright-core@1.56.1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Measure baseline core on its explicit source commit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Run node qa/opt-core-performance.mjs . qa/results/v050-core-performance.json",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Same-workload browser baseline and candidate",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Ten genuine calming sessions with all setup clicks included",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Run node qa/v050-performance-gate.mjs",
+          "status": "completed",
+          "conclusion": "failure"
+        },
+        {
+          "number": 13,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 24,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "skipped"
+        },
+        {
+          "number": 25,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 26,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 27,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398226,
+      "name": "browser (lazy-ui-browser)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:14:59Z",
+      "completed_at": "2026-12-10T03:15:24Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398226",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run npm install --no-save --package-lock=false playwright-core@1.56.1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Synthetic Chromium suite",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398303,
+      "name": "inherited-offline-automation",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:14:59Z",
+      "completed_at": "2026-12-10T03:18:24Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398303",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "All 24 actions, six strategies and actual offline caps",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398369,
+      "name": "inherited-opt-long (1)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:15:00Z",
+      "completed_at": "2026-12-10T03:20:35Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398369",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Full 1095-day daily-active OPT matrix shard",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398388,
+      "name": "inherited-opt-long (2)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:14:59Z",
+      "completed_at": "2026-12-10T03:21:33Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398388",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Full 1095-day daily-active OPT matrix shard",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398467,
+      "name": "inherited-opt-long (5)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:21:36Z",
+      "completed_at": "2026-12-10T03:28:38Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398467",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Full 1095-day daily-active OPT matrix shard",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398533,
+      "name": "browser (opt-encounter-compat-browser)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:15:00Z",
+      "completed_at": "2026-12-10T03:15:19Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398533",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run npm install --no-save --package-lock=false playwright-core@1.56.1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Synthetic Chromium suite",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398556,
+      "name": "browser (g8-browser-runner)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:15:00Z",
+      "completed_at": "2026-12-10T03:16:50Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398556",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run npm install --no-save --package-lock=false playwright-core@1.56.1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Synthetic Chromium suite",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398557,
+      "name": "inherited-opt-long (0)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:15:00Z",
+      "completed_at": "2026-12-10T03:19:20Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398557",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Full 1095-day daily-active OPT matrix shard",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398568,
+      "name": "browser (v050-recovery-browser)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:15:00Z",
+      "completed_at": "2026-12-10T03:15:48Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398568",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run npm install --no-save --package-lock=false playwright-core@1.56.1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Synthetic Chromium suite",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398576,
+      "name": "inherited-opt-long (3)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:19:23Z",
+      "completed_at": "2026-12-10T03:25:43Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398576",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Full 1095-day daily-active OPT matrix shard",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398634,
+      "name": "browser (v050-opt-browser-runner)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:15:00Z",
+      "completed_at": "2026-12-10T03:17:12Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398634",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run npm install --no-save --package-lock=false playwright-core@1.56.1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Synthetic Chromium suite",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398748,
+      "name": "regression",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:15:00Z",
+      "completed_at": "2026-12-10T03:15:28Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398748",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run npm test",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Require reproducible maintained runtime assets",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Package source identified by actual tested commit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 18,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398798,
+      "name": "browser (sect-browser)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:15:00Z",
+      "completed_at": "2026-12-10T03:15:34Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398798",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run npm install --no-save --package-lock=false playwright-core@1.56.1",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run npm run build",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Synthetic Chromium suite",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 16,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 17,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398843,
+      "name": "natural-sect-and-existing",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:15:00Z",
+      "completed_at": "2026-12-10T03:20:20Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398843",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run node qa/sect-natural-economy.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run node qa/g8-natural-economy.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Run node qa/g8-natural-long.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 8,
+          "name": "Run node qa/exp002-natural-economy.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 9,
+          "name": "Run node qa/exp002-balance.mjs",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 10,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 19,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 20,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 21,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148867398974,
+      "name": "inherited-opt-long (4)",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:20:38Z",
+      "completed_at": "2026-12-10T03:27:04Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398974",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run npm ci",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Full 1095-day daily-active OPT matrix shard",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 11,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 12,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    },
+    {
+      "id": 148873433762,
+      "name": "verify-economy-evidence",
+      "status": "completed",
+      "conclusion": "success",
+      "started_at": "2026-12-10T03:28:41Z",
+      "completed_at": "2026-12-10T03:28:50Z",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148873433762",
+      "steps": [
+        {
+          "number": 1,
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 2,
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 3,
+          "name": "Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 4,
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 5,
+          "name": "Run actions/download-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 6,
+          "name": "Verify all 60 natural cases and 24 offline cases against this commit",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 7,
+          "name": "Run actions/upload-artifact@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 13,
+          "name": "Post Run actions/setup-node@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 14,
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "number": 15,
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ]
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16363560184,
+      "name": "v050-opt-long-4-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 52179,
+      "digest": "sha256:7bcfc617ede2815fff6fb992fb04c4af2f872c2b777493c2f556090ea894cd6a",
+      "created_at": "2026-12-10T03:27:02Z",
+      "expires_at": "2027-01-09T03:26:59Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16363560184"
+    },
+    {
+      "id": 16363205943,
+      "name": "v050-opt-long-3-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 53610,
+      "digest": "sha256:822429cd00c814024caf70f4530c404d42bace27052b9639dd775074440170d1",
+      "created_at": "2026-12-10T03:25:41Z",
+      "expires_at": "2027-01-09T03:25:40Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16363205943"
+    },
+    {
+      "id": 16363195124,
+      "name": "v050-opt-long-0-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 52046,
+      "digest": "sha256:ee1da10172f23cd98aeac982fb72a7d3e5e7beec494784e169adf00289ecc04d",
+      "created_at": "2026-12-10T03:19:18Z",
+      "expires_at": "2027-01-09T03:19:17Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16363195124"
+    },
+    {
+      "id": 16363045388,
+      "name": "v050-v050-recovery-browser-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 2737,
+      "digest": "sha256:013e2e4fa9a21f36e360e967d8f98161da71ea33bb031fe647d98b1ebbb047e8",
+      "created_at": "2026-12-10T03:15:45Z",
+      "expires_at": "2027-01-09T03:15:45Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16363045388"
+    },
+    {
+      "id": 16362754144,
+      "name": "v050-opt-long-5-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 52230,
+      "digest": "sha256:dd3594730bafdd2fbc0824b6c2484b432d18ba4ae6d29d580a64d381f494eee5",
+      "created_at": "2026-12-10T03:28:34Z",
+      "expires_at": "2027-01-09T03:28:33Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362754144"
+    },
+    {
+      "id": 16362577344,
+      "name": "v050-economy-verification-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 4414,
+      "digest": "sha256:716ae34cc897e5c9fd1f66602047cedc040d84eb8f1a1799e38d9c271bd49948",
+      "created_at": "2026-12-10T03:28:47Z",
+      "expires_at": "2027-01-09T03:28:47Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362577344"
+    },
+    {
+      "id": 16362438076,
+      "name": "v050-offline-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 9068,
+      "digest": "sha256:4195374e1aad2e83aeebc8be5a7d97bca56f0f472ac99061f54b8603e04a0cf5",
+      "created_at": "2026-12-10T03:18:21Z",
+      "expires_at": "2027-01-09T03:18:20Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362438076"
+    },
+    {
+      "id": 16362244081,
+      "name": "v050-opt-long-2-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 53327,
+      "digest": "sha256:3c81bcefb89355ed6756d5779acbf9fd392c52b69153ea79c6be15a380c8efbd",
+      "created_at": "2026-12-10T03:21:31Z",
+      "expires_at": "2027-01-09T03:21:30Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362244081"
+    },
+    {
+      "id": 16362242803,
+      "name": "v050-source-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 1887435,
+      "digest": "sha256:0b4a3a43768f413ebecfb6136957edad516f8983747cfe5f33a6c4fc6f2c6f06",
+      "created_at": "2026-12-10T03:15:26Z",
+      "expires_at": "2027-01-09T03:15:25Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362242803"
+    },
+    {
+      "id": 16362227339,
+      "name": "v050-economy-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 93090,
+      "digest": "sha256:fbe8560febfa6c524aaa5c4a314beb309811d61c3fa5764b56ecf869995c3631",
+      "created_at": "2026-12-10T03:20:17Z",
+      "expires_at": "2027-01-09T03:20:16Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362227339"
+    },
+    {
+      "id": 16362226907,
+      "name": "v050-v050-opt-browser-runner-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 4796149,
+      "digest": "sha256:b527963ebdfd0e929980b52ab4858af29941024223fb765a3f998fb8cac9ff98",
+      "created_at": "2026-12-10T03:17:10Z",
+      "expires_at": "2027-01-09T03:17:09Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362226907"
+    },
+    {
+      "id": 16362191097,
+      "name": "v050-opt-encounter-compat-browser-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 812,
+      "digest": "sha256:777cbaed2016076e68ee371c2818e686be73e45e36a77f9242d9dd53381aa101",
+      "created_at": "2026-12-10T03:15:17Z",
+      "expires_at": "2027-01-09T03:15:16Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362191097"
+    },
+    {
+      "id": 16362187473,
+      "name": "v050-opt-long-1-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 52205,
+      "digest": "sha256:877d948d8a0b302b997bcfa84ecfa4baa718d1f3f2f80de4c9ffb83fa17fff88",
+      "created_at": "2026-12-10T03:20:32Z",
+      "expires_at": "2027-01-09T03:20:32Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362187473"
+    },
+    {
+      "id": 16362141666,
+      "name": "v050-lazy-ui-browser-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 588,
+      "digest": "sha256:2d324ba9b369d9df12f11b5b1a82dedc186ac628500301bb44608fece13d4cb8",
+      "created_at": "2026-12-10T03:15:22Z",
+      "expires_at": "2027-01-09T03:15:21Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362141666"
+    },
+    {
+      "id": 16361194335,
+      "name": "v050-g8-browser-runner-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 1792794,
+      "digest": "sha256:90719d3ea9149afa8f9b12759104448f9a2d4e3a413925c802e11295364a800a",
+      "created_at": "2026-12-10T03:16:48Z",
+      "expires_at": "2027-01-09T03:16:47Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16361194335"
+    },
+    {
+      "id": 16360944837,
+      "name": "v050-performance-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 2414465,
+      "digest": "sha256:ff4540fe461fd47f1c6fdc9a3f0f0f209717529ff0b44607f281a928fbc0fb39",
+      "created_at": "2026-12-10T03:17:17Z",
+      "expires_at": "2027-01-09T03:17:16Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16360944837"
+    },
+    {
+      "id": 16360894664,
+      "name": "v050-sect-browser-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "bytes": 1567042,
+      "digest": "sha256:e4d503f8cb210ca25b249cd55a4bbc08ee57e78e83bec0af4b42a1afb753b3bd",
+      "created_at": "2026-12-10T03:15:32Z",
+      "expires_at": "2027-01-09T03:15:31Z",
+      "expired": false,
+      "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16360894664"
+    }
+  ]
+}

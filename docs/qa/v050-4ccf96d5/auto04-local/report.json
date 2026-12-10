@@ -1,0 +1,1187 @@
+{
+  "status": "PASS",
+  "scope": "LOCAL_SUPPLEMENTAL_SYNTHETIC_AUTO04_OFFLINE",
+  "ciExecuted": false,
+  "naturalProgression": false,
+  "sourceCommit": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+  "sourceBinding": {
+    "method": "Exact runtime digests matched to downloaded and SHA256-verified source4cc CI artifacts",
+    "ciRun": 48462834195,
+    "gameEvidence": "/workspace/scratch/927fb3e4f088/ci-readonly-48462834195/16362191097/opt-encounter-compat-browser.json",
+    "runtimeEvidence": "/workspace/scratch/927fb3e4f088/ci-readonly-48462834195/16360894664/sect-browser.json",
+    "expectedGameRuntimeSha256": "3821daa11e51128de05703ae3379e75128a115e0e8641da7943b1972912e89ee",
+    "expectedRuntimeSha256": "28197d27a29c47375d9e66811488c2854d4305c99993ecde884a68e1d73f2437",
+    "gameHashScope": "dist/game .js, localeCompare paths + NUL + file bytes",
+    "runtimeHashScope": "dist .js/.css/.html/.webmanifest, localeCompare paths + NUL + file bytes"
+  },
+  "runtimeRoot": "/workspace/scratch/927fb3e4f088/ttpt-v050",
+  "scriptSha256": "34a83ba4898378668479e15cf0716477c75e677daae8ee73e4c67014d8a60182",
+  "node": "v24.22.3",
+  "config": {
+    "start": 1767661200000,
+    "absenceMs": 900000,
+    "fineSliceMs": 17000,
+    "target": 3,
+    "realm": 3,
+    "foundation": 1,
+    "resolve": 0,
+    "mind": 0
+  },
+  "configSha256": "c96cdb409316852c025ad72612b270c5bc444aa48399e0e0097ed1302458ddaa",
+  "cases": [
+    {
+      "status": "PASS",
+      "id": "one-shot",
+      "checks": [
+        "Initial synthetic fixture passes a lossless JSON/readSave roundtrip.",
+        "Only master and AUTO-04 are enabled; all 23 other OPT actions are disabled.",
+        "Legacy Dao automation, active study and cultivation are absent from the sealed fixture.",
+        "The fixture explicitly verifies the next foundation realm requirement.",
+        "Production offline settlement credits the exact 15-minute interval.",
+        "No disabled OPT action executes.",
+        "The free foundation practice preserves wallet, Qi, inventory and budget spending.",
+        "Settlement finishes without a pending practice or durable offline aggregate.",
+        "AUTO-04 executes through the real offline scheduler and reaches its configured foundation target.",
+        "Every counted AUTO-04 practice completes through the existing 30-second Dao-time activity.",
+        "Direct advance timestamp replay returns no reward and leaves the complete character unchanged.",
+        "Direct advance rejects backward time without changing rewards, progression, RNG or automation state.",
+        "Persisted settleSlot replay returns no harvest and cannot duplicate an AUTO-04 reward.",
+        "Persisted settleSlot backward time changes only the intended clock warning/log, never reward state."
+      ],
+      "trace": [
+        {
+          "lastAt": 1767662100000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 2
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 3
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 4
+        }
+      ],
+      "primaryCommits": 1,
+      "readSaveRoundtrips": 3,
+      "harvest": {
+        "dao": {
+          "insight": 0,
+          "uses": 0,
+          "points": 0,
+          "base": 2,
+          "xp": 0,
+          "channels": 0
+        },
+        "elapsed": 900000,
+        "ms": 900000,
+        "gain": "0",
+        "stones": "0",
+        "loot": [],
+        "wins": 0,
+        "battles": 0,
+        "pills": 0,
+        "earned": "0",
+        "spent": "0",
+        "drops": 0,
+        "reason": ""
+      },
+      "trainingInfo": {
+        "complete": false,
+        "current": 1,
+        "target": 2,
+        "realm": 1,
+        "realmReady": true,
+        "resolve": 8,
+        "mind": 4,
+        "ready": false,
+        "sessions": 4,
+        "seconds": 120,
+        "source": {
+          "tab": "dao",
+          "section": "channels",
+          "action": "calm",
+          "label": "Tĩnh tâm 30 giây — miễn phí"
+        }
+      },
+      "summary": {
+        "foundation": 3,
+        "resolve": 20,
+        "mind": 20,
+        "action04Count": 10,
+        "otherActionExecutions": 0,
+        "spent": "0",
+        "clock": 1767662100000,
+        "nextAt": 1767662105000,
+        "reason": "Căn cơ đã đạt mục tiêu"
+      },
+      "initialSha256": "71cb61fd67e2975f6005259aa2f5562361f0fdfb8d8739b026a9b3c31b144942",
+      "finalSha256": "b9a20db0036f79ca1603a9480f49733d1d9800f29e712e2c20e25ac5d03c9800",
+      "errors": []
+    },
+    {
+      "status": "PASS",
+      "id": "fine-slices",
+      "checks": [
+        "Initial synthetic fixture passes a lossless JSON/readSave roundtrip.",
+        "Only master and AUTO-04 are enabled; all 23 other OPT actions are disabled.",
+        "Legacy Dao automation, active study and cultivation are absent from the sealed fixture.",
+        "The fixture explicitly verifies the next foundation realm requirement.",
+        "Production offline settlement credits the exact 15-minute interval.",
+        "No disabled OPT action executes.",
+        "The free foundation practice preserves wallet, Qi, inventory and budget spending.",
+        "Settlement finishes without a pending practice or durable offline aggregate.",
+        "AUTO-04 executes through the real offline scheduler and reaches its configured foundation target.",
+        "Every counted AUTO-04 practice completes through the existing 30-second Dao-time activity.",
+        "The fine-sliced path saves and restores a practice while its timer is still running.",
+        "Direct advance timestamp replay returns no reward and leaves the complete character unchanged.",
+        "Direct advance rejects backward time without changing rewards, progression, RNG or automation state.",
+        "Persisted settleSlot replay returns no harvest and cannot duplicate an AUTO-04 reward.",
+        "Persisted settleSlot backward time changes only the intended clock warning/log, never reward state."
+      ],
+      "trace": [
+        {
+          "lastAt": 1767661217000,
+          "foundation": 1,
+          "resolve": 0,
+          "mind": 0,
+          "studyLeft": 13000,
+          "action04Count": 1,
+          "offlineReceipt": false,
+          "revision": 2
+        },
+        {
+          "lastAt": 1767661234000,
+          "foundation": 1,
+          "resolve": 2,
+          "mind": 2,
+          "studyLeft": 26000,
+          "action04Count": 2,
+          "offlineReceipt": false,
+          "revision": 3
+        },
+        {
+          "lastAt": 1767661251000,
+          "foundation": 1,
+          "resolve": 2,
+          "mind": 2,
+          "studyLeft": 9000,
+          "action04Count": 2,
+          "offlineReceipt": false,
+          "revision": 4
+        },
+        {
+          "lastAt": 1767661268000,
+          "foundation": 1,
+          "resolve": 4,
+          "mind": 4,
+          "studyLeft": 22000,
+          "action04Count": 3,
+          "offlineReceipt": false,
+          "revision": 5
+        },
+        {
+          "lastAt": 1767661285000,
+          "foundation": 1,
+          "resolve": 4,
+          "mind": 4,
+          "studyLeft": 5000,
+          "action04Count": 3,
+          "offlineReceipt": false,
+          "revision": 6
+        },
+        {
+          "lastAt": 1767661302000,
+          "foundation": 1,
+          "resolve": 6,
+          "mind": 6,
+          "studyLeft": 18000,
+          "action04Count": 4,
+          "offlineReceipt": false,
+          "revision": 7
+        },
+        {
+          "lastAt": 1767661319000,
+          "foundation": 1,
+          "resolve": 6,
+          "mind": 6,
+          "studyLeft": 1000,
+          "action04Count": 4,
+          "offlineReceipt": false,
+          "revision": 8
+        },
+        {
+          "lastAt": 1767661336000,
+          "foundation": 2,
+          "resolve": 8,
+          "mind": 8,
+          "studyLeft": 14000,
+          "action04Count": 5,
+          "offlineReceipt": false,
+          "revision": 9
+        },
+        {
+          "lastAt": 1767661353000,
+          "foundation": 2,
+          "resolve": 10,
+          "mind": 10,
+          "studyLeft": 27000,
+          "action04Count": 6,
+          "offlineReceipt": false,
+          "revision": 10
+        },
+        {
+          "lastAt": 1767661370000,
+          "foundation": 2,
+          "resolve": 10,
+          "mind": 10,
+          "studyLeft": 10000,
+          "action04Count": 6,
+          "offlineReceipt": false,
+          "revision": 11
+        },
+        {
+          "lastAt": 1767661387000,
+          "foundation": 2,
+          "resolve": 12,
+          "mind": 12,
+          "studyLeft": 23000,
+          "action04Count": 7,
+          "offlineReceipt": false,
+          "revision": 12
+        },
+        {
+          "lastAt": 1767661404000,
+          "foundation": 2,
+          "resolve": 12,
+          "mind": 12,
+          "studyLeft": 6000,
+          "action04Count": 7,
+          "offlineReceipt": false,
+          "revision": 13
+        },
+        {
+          "lastAt": 1767661421000,
+          "foundation": 2,
+          "resolve": 14,
+          "mind": 14,
+          "studyLeft": 19000,
+          "action04Count": 8,
+          "offlineReceipt": false,
+          "revision": 14
+        },
+        {
+          "lastAt": 1767661438000,
+          "foundation": 2,
+          "resolve": 14,
+          "mind": 14,
+          "studyLeft": 2000,
+          "action04Count": 8,
+          "offlineReceipt": false,
+          "revision": 15
+        },
+        {
+          "lastAt": 1767661455000,
+          "foundation": 2,
+          "resolve": 16,
+          "mind": 16,
+          "studyLeft": 15000,
+          "action04Count": 9,
+          "offlineReceipt": false,
+          "revision": 16
+        },
+        {
+          "lastAt": 1767661472000,
+          "foundation": 2,
+          "resolve": 18,
+          "mind": 18,
+          "studyLeft": 28000,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 17
+        },
+        {
+          "lastAt": 1767661489000,
+          "foundation": 2,
+          "resolve": 18,
+          "mind": 18,
+          "studyLeft": 11000,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 18
+        },
+        {
+          "lastAt": 1767661506000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 19
+        },
+        {
+          "lastAt": 1767661523000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 20
+        },
+        {
+          "lastAt": 1767661540000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 21
+        },
+        {
+          "lastAt": 1767661557000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 22
+        },
+        {
+          "lastAt": 1767661574000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 23
+        },
+        {
+          "lastAt": 1767661591000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 24
+        },
+        {
+          "lastAt": 1767661608000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 25
+        },
+        {
+          "lastAt": 1767661625000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 26
+        },
+        {
+          "lastAt": 1767661642000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 27
+        },
+        {
+          "lastAt": 1767661659000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 28
+        },
+        {
+          "lastAt": 1767661676000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 29
+        },
+        {
+          "lastAt": 1767661693000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 30
+        },
+        {
+          "lastAt": 1767661710000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 31
+        },
+        {
+          "lastAt": 1767661727000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 32
+        },
+        {
+          "lastAt": 1767661744000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 33
+        },
+        {
+          "lastAt": 1767661761000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 34
+        },
+        {
+          "lastAt": 1767661778000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 35
+        },
+        {
+          "lastAt": 1767661795000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 36
+        },
+        {
+          "lastAt": 1767661812000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 37
+        },
+        {
+          "lastAt": 1767661829000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 38
+        },
+        {
+          "lastAt": 1767661846000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 39
+        },
+        {
+          "lastAt": 1767661863000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 40
+        },
+        {
+          "lastAt": 1767661880000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 41
+        },
+        {
+          "lastAt": 1767661897000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 42
+        },
+        {
+          "lastAt": 1767661914000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 43
+        },
+        {
+          "lastAt": 1767661931000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 44
+        },
+        {
+          "lastAt": 1767661948000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 45
+        },
+        {
+          "lastAt": 1767661965000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 46
+        },
+        {
+          "lastAt": 1767661982000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 47
+        },
+        {
+          "lastAt": 1767661999000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 48
+        },
+        {
+          "lastAt": 1767662016000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 49
+        },
+        {
+          "lastAt": 1767662033000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 50
+        },
+        {
+          "lastAt": 1767662050000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 51
+        },
+        {
+          "lastAt": 1767662067000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 52
+        },
+        {
+          "lastAt": 1767662084000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 53
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 54
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 55
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 56
+        }
+      ],
+      "primaryCommits": 53,
+      "readSaveRoundtrips": 55,
+      "harvest": {
+        "dao": {
+          "insight": 0,
+          "uses": 0,
+          "points": 0,
+          "base": 0,
+          "xp": 0,
+          "channels": 0
+        },
+        "elapsed": 16000,
+        "ms": 16000,
+        "gain": "0",
+        "stones": "0",
+        "loot": [],
+        "wins": 0,
+        "battles": 0,
+        "pills": 0,
+        "earned": "0",
+        "spent": "0",
+        "drops": 0,
+        "reason": ""
+      },
+      "trainingInfo": {
+        "complete": false,
+        "current": 1,
+        "target": 2,
+        "realm": 1,
+        "realmReady": true,
+        "resolve": 8,
+        "mind": 4,
+        "ready": false,
+        "sessions": 4,
+        "seconds": 120,
+        "source": {
+          "tab": "dao",
+          "section": "channels",
+          "action": "calm",
+          "label": "Tĩnh tâm 30 giây — miễn phí"
+        }
+      },
+      "summary": {
+        "foundation": 3,
+        "resolve": 20,
+        "mind": 20,
+        "action04Count": 10,
+        "otherActionExecutions": 0,
+        "spent": "0",
+        "clock": 1767662100000,
+        "nextAt": 1767662105000,
+        "reason": "Căn cơ đã đạt mục tiêu"
+      },
+      "initialSha256": "71cb61fd67e2975f6005259aa2f5562361f0fdfb8d8739b026a9b3c31b144942",
+      "finalSha256": "b9a20db0036f79ca1603a9480f49733d1d9800f29e712e2c20e25ac5d03c9800",
+      "errors": []
+    },
+    {
+      "status": "PASS",
+      "id": "production-settle",
+      "checks": [
+        "Initial synthetic fixture passes a lossless JSON/readSave roundtrip.",
+        "Only master and AUTO-04 are enabled; all 23 other OPT actions are disabled.",
+        "Legacy Dao automation, active study and cultivation are absent from the sealed fixture.",
+        "The fixture explicitly verifies the next foundation realm requirement.",
+        "Production offline settlement credits the exact 15-minute interval.",
+        "No disabled OPT action executes.",
+        "The free foundation practice preserves wallet, Qi, inventory and budget spending.",
+        "Settlement finishes without a pending practice or durable offline aggregate.",
+        "AUTO-04 executes through the real offline scheduler and reaches its configured foundation target.",
+        "Every counted AUTO-04 practice completes through the existing 30-second Dao-time activity.",
+        "Production settleSlot uses three genuine five-minute IndexedDB commits.",
+        "Direct advance timestamp replay returns no reward and leaves the complete character unchanged.",
+        "Direct advance rejects backward time without changing rewards, progression, RNG or automation state.",
+        "Persisted settleSlot replay returns no harvest and cannot duplicate an AUTO-04 reward.",
+        "Persisted settleSlot backward time changes only the intended clock warning/log, never reward state."
+      ],
+      "trace": [
+        {
+          "lastAt": 1767661500000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": true,
+          "revision": 2
+        },
+        {
+          "lastAt": 1767661800000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": true,
+          "revision": 3
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 4
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 5
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 3,
+          "resolve": 20,
+          "mind": 20,
+          "studyLeft": null,
+          "action04Count": 10,
+          "offlineReceipt": false,
+          "revision": 6
+        }
+      ],
+      "primaryCommits": 3,
+      "readSaveRoundtrips": 5,
+      "harvest": {
+        "dao": {
+          "insight": 0,
+          "uses": 0,
+          "points": 0,
+          "base": 2,
+          "xp": 0,
+          "channels": 0
+        },
+        "elapsed": 900000,
+        "ms": 900000,
+        "gain": "0",
+        "stones": "0",
+        "loot": [],
+        "wins": 0,
+        "battles": 0,
+        "pills": 0,
+        "earned": "0",
+        "spent": "0",
+        "drops": 0,
+        "reason": ""
+      },
+      "trainingInfo": {
+        "complete": false,
+        "current": 1,
+        "target": 2,
+        "realm": 1,
+        "realmReady": true,
+        "resolve": 8,
+        "mind": 4,
+        "ready": false,
+        "sessions": 4,
+        "seconds": 120,
+        "source": {
+          "tab": "dao",
+          "section": "channels",
+          "action": "calm",
+          "label": "Tĩnh tâm 30 giây — miễn phí"
+        }
+      },
+      "summary": {
+        "foundation": 3,
+        "resolve": 20,
+        "mind": 20,
+        "action04Count": 10,
+        "otherActionExecutions": 0,
+        "spent": "0",
+        "clock": 1767662100000,
+        "nextAt": 1767662105000,
+        "reason": "Căn cơ đã đạt mục tiêu"
+      },
+      "initialSha256": "71cb61fd67e2975f6005259aa2f5562361f0fdfb8d8739b026a9b3c31b144942",
+      "finalSha256": "62e667482ef8fe58e646148ac494da635fec1f7c6234e3112de6731a1d8def16",
+      "errors": []
+    },
+    {
+      "status": "PASS",
+      "id": "offline-opt-out",
+      "checks": [
+        "Initial synthetic fixture passes a lossless JSON/readSave roundtrip.",
+        "Only master and AUTO-04 are enabled; all 23 other OPT actions are disabled.",
+        "Legacy Dao automation, active study and cultivation are absent from the sealed fixture.",
+        "The fixture explicitly verifies the next foundation realm requirement.",
+        "Production offline settlement credits the exact 15-minute interval.",
+        "No disabled OPT action executes.",
+        "The free foundation practice preserves wallet, Qi, inventory and budget spending.",
+        "Settlement finishes without a pending practice or durable offline aggregate.",
+        "Offline opt-out prevents AUTO-04 and every foundation/heart reward.",
+        "Production settleSlot uses three genuine five-minute IndexedDB commits.",
+        "Direct advance timestamp replay returns no reward and leaves the complete character unchanged.",
+        "Direct advance rejects backward time without changing rewards, progression, RNG or automation state.",
+        "Persisted settleSlot replay returns no harvest and cannot duplicate an AUTO-04 reward.",
+        "Persisted settleSlot backward time changes only the intended clock warning/log, never reward state."
+      ],
+      "trace": [
+        {
+          "lastAt": 1767661500000,
+          "foundation": 1,
+          "resolve": 0,
+          "mind": 0,
+          "studyLeft": null,
+          "action04Count": 0,
+          "offlineReceipt": true,
+          "revision": 2
+        },
+        {
+          "lastAt": 1767661800000,
+          "foundation": 1,
+          "resolve": 0,
+          "mind": 0,
+          "studyLeft": null,
+          "action04Count": 0,
+          "offlineReceipt": true,
+          "revision": 3
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 1,
+          "resolve": 0,
+          "mind": 0,
+          "studyLeft": null,
+          "action04Count": 0,
+          "offlineReceipt": false,
+          "revision": 4
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 1,
+          "resolve": 0,
+          "mind": 0,
+          "studyLeft": null,
+          "action04Count": 0,
+          "offlineReceipt": false,
+          "revision": 5
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 1,
+          "resolve": 0,
+          "mind": 0,
+          "studyLeft": null,
+          "action04Count": 0,
+          "offlineReceipt": false,
+          "revision": 6
+        }
+      ],
+      "primaryCommits": 3,
+      "readSaveRoundtrips": 5,
+      "harvest": {
+        "dao": {
+          "insight": 0,
+          "uses": 0,
+          "points": 0,
+          "base": 0,
+          "xp": 0,
+          "channels": 0
+        },
+        "elapsed": 900000,
+        "ms": 900000,
+        "gain": "0",
+        "stones": "0",
+        "loot": [],
+        "wins": 0,
+        "battles": 0,
+        "pills": 0,
+        "earned": "0",
+        "spent": "0",
+        "drops": 0,
+        "reason": ""
+      },
+      "trainingInfo": {
+        "complete": false,
+        "current": 1,
+        "target": 2,
+        "realm": 1,
+        "realmReady": true,
+        "resolve": 8,
+        "mind": 4,
+        "ready": false,
+        "sessions": 4,
+        "seconds": 120,
+        "source": {
+          "tab": "dao",
+          "section": "channels",
+          "action": "calm",
+          "label": "Tĩnh tâm 30 giây — miễn phí"
+        }
+      },
+      "summary": {
+        "foundation": 1,
+        "resolve": 0,
+        "mind": 0,
+        "action04Count": 0,
+        "otherActionExecutions": 0,
+        "spent": "0",
+        "clock": 1767661200000,
+        "nextAt": 1767661200000,
+        "reason": "Chờ chu kỳ kế tiếp"
+      },
+      "initialSha256": "e6561c53d573aa80d69f5954946bdc3f0d5688fc794722df7a2205472d414bb6",
+      "finalSha256": "0cc5711339bea9984f5d63b3af464640be8f98aec619e99f6efdcd4d4faebfe7",
+      "errors": []
+    },
+    {
+      "status": "PASS",
+      "id": "insufficient-realm",
+      "checks": [
+        "Initial synthetic fixture passes a lossless JSON/readSave roundtrip.",
+        "Only master and AUTO-04 are enabled; all 23 other OPT actions are disabled.",
+        "Legacy Dao automation, active study and cultivation are absent from the sealed fixture.",
+        "The fixture explicitly verifies the next foundation realm requirement.",
+        "Production offline settlement credits the exact 15-minute interval.",
+        "No disabled OPT action executes.",
+        "The free foundation practice preserves wallet, Qi, inventory and budget spending.",
+        "Settlement finishes without a pending practice or durable offline aggregate.",
+        "Insufficient realm blocks AUTO-04 with the production reason and grants no practice reward.",
+        "Production settleSlot uses three genuine five-minute IndexedDB commits.",
+        "Direct advance timestamp replay returns no reward and leaves the complete character unchanged.",
+        "Direct advance rejects backward time without changing rewards, progression, RNG or automation state.",
+        "Persisted settleSlot replay returns no harvest and cannot duplicate an AUTO-04 reward.",
+        "Persisted settleSlot backward time changes only the intended clock warning/log, never reward state."
+      ],
+      "trace": [
+        {
+          "lastAt": 1767661500000,
+          "foundation": 1,
+          "resolve": 0,
+          "mind": 0,
+          "studyLeft": null,
+          "action04Count": 0,
+          "offlineReceipt": true,
+          "revision": 2
+        },
+        {
+          "lastAt": 1767661800000,
+          "foundation": 1,
+          "resolve": 0,
+          "mind": 0,
+          "studyLeft": null,
+          "action04Count": 0,
+          "offlineReceipt": true,
+          "revision": 3
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 1,
+          "resolve": 0,
+          "mind": 0,
+          "studyLeft": null,
+          "action04Count": 0,
+          "offlineReceipt": false,
+          "revision": 4
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 1,
+          "resolve": 0,
+          "mind": 0,
+          "studyLeft": null,
+          "action04Count": 0,
+          "offlineReceipt": false,
+          "revision": 5
+        },
+        {
+          "lastAt": 1767662100000,
+          "foundation": 1,
+          "resolve": 0,
+          "mind": 0,
+          "studyLeft": null,
+          "action04Count": 0,
+          "offlineReceipt": false,
+          "revision": 6
+        }
+      ],
+      "primaryCommits": 3,
+      "readSaveRoundtrips": 5,
+      "harvest": {
+        "dao": {
+          "insight": 0,
+          "uses": 0,
+          "points": 0,
+          "base": 0,
+          "xp": 0,
+          "channels": 0
+        },
+        "elapsed": 900000,
+        "ms": 900000,
+        "gain": "0",
+        "stones": "0",
+        "loot": [],
+        "wins": 0,
+        "battles": 0,
+        "pills": 0,
+        "earned": "0",
+        "spent": "0",
+        "drops": 0,
+        "reason": ""
+      },
+      "trainingInfo": {
+        "complete": false,
+        "current": 1,
+        "target": 2,
+        "realm": 1,
+        "realmReady": false,
+        "resolve": 8,
+        "mind": 4,
+        "ready": false,
+        "sessions": 4,
+        "seconds": 120,
+        "source": {
+          "tab": "dao",
+          "section": "channels",
+          "action": "calm",
+          "label": "Tĩnh tâm 30 giây — miễn phí"
+        }
+      },
+      "summary": {
+        "foundation": 1,
+        "resolve": 0,
+        "mind": 0,
+        "action04Count": 0,
+        "otherActionExecutions": 0,
+        "spent": "0",
+        "clock": 1767662100000,
+        "nextAt": 1767662105000,
+        "reason": "Cần cảnh giới để rèn căn cơ tiếp"
+      },
+      "initialSha256": "29ed10e69b2bb4c79fa0a09594028f9c7a1b30ab42cf4f53540625506fd78bee",
+      "finalSha256": "37c1afb8443e19c5382cf16eed32637e146204aeb37f3c90c205ea612daa9761",
+      "errors": []
+    }
+  ],
+  "checks": [
+    "Runtime bytes match the actual source4cc CI evidence before execution.",
+    "One-shot and 17-second save/readSave slicing have exact full-character parity, excluding presentation logs only.",
+    "Production settleSlot five-minute commits match one-shot gameplay, budgets, journal, RNG and clocks exactly.",
+    "Game and full runtime hashes are unchanged after every scenario.",
+    "The supplemental proof script is unchanged during execution."
+  ],
+  "command": "CHROME_PATH=/tmp/chromium node /workspace/scratch/927fb3e4f088/v050-auto04-proof/auto04-offline-proof.mjs /workspace/scratch/927fb3e4f088/ttpt-v050 /workspace/scratch/927fb3e4f088/playwright-1.56.1/package/index.mjs",
+  "limitations": [
+    "Local supplemental proof executed after CI source4cc; the original 24-action matrix and CI results are not relabeled.",
+    "Prepared synthetic realm/foundation/heart-state fixture; no claim of natural player progression or economy balance.",
+    "Tests AUTO-04 in isolation over a 15-minute absence, below the existing offline cap; no cross-action priority, full-cap or long-soak claim.",
+    "The static localhost transport serves unchanged runtime bytes. The game UI is not initialized; production engine, storage and settlement modules run directly in isolated real Chromium IndexedDB contexts.",
+    "Full character parity excludes presentation logs only. Backward-time checks additionally permit the intended clockWarn flag; all reward/progress/automation state must remain unchanged."
+  ],
+  "gameRuntimeSha256Before": "3821daa11e51128de05703ae3379e75128a115e0e8641da7943b1972912e89ee",
+  "runtimeSha256Before": "28197d27a29c47375d9e66811488c2854d4305c99993ecde884a68e1d73f2437",
+  "playwright": "1.56.1",
+  "browser": "158.0.8127.0",
+  "parity": {
+    "oneShot": "f90d91e8b23e762b3e7f868f9d5d93589b5264c10c0b02c6653ca53daaec8130",
+    "fineSlices": "f90d91e8b23e762b3e7f868f9d5d93589b5264c10c0b02c6653ca53daaec8130",
+    "productionSettle": "f90d91e8b23e762b3e7f868f9d5d93589b5264c10c0b02c6653ca53daaec8130",
+    "excludedFields": [
+      "logs"
+    ]
+  },
+  "gameRuntimeSha256After": "3821daa11e51128de05703ae3379e75128a115e0e8641da7943b1972912e89ee",
+  "runtimeSha256After": "28197d27a29c47375d9e66811488c2854d4305c99993ecde884a68e1d73f2437",
+  "scriptSha256After": "34a83ba4898378668479e15cf0716477c75e677daae8ee73e4c67014d8a60182",
+  "totalChecks": 77,
+  "finishedAt": "2026-12-10T03:24:32.372Z"
+}

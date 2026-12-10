@@ -1,0 +1,10 @@
+{
+  "source_sha": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+  "workflow": {
+    "path": ".github/workflows/v050-integrated-qa.yml",
+    "sha256": "a007e2fab9a69b1c99c156e28a9a641cba627559a9c8427770bda4765c2f979e"
+  },
+  "definition": "For test records without a producer-specific configuration hash, config_sha256 records the SHA-256 of the exact tested workflow file. The source SHA also binds each command, harness and fixture. Producer-specific performance hashes retain their original documented scopes.",
+  "source_verification": "All 311 source archive files match the immutable remote Git tree by blob SHA.",
+  "artifact_mutation_policy": "Original downloaded JSON reports are preserved; summaries distinguish job/checkout provenance from fields recorded by each report."
+}

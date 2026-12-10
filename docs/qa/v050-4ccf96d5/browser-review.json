@@ -1,0 +1,202 @@
+{
+  "runId": 48462834195,
+  "sourceCommit": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+  "status": "PASS",
+  "scope": "Six browser jobs only; other CI gates are reviewed separately.",
+  "jobs": [
+    {
+      "id": 148867398226,
+      "name": "browser (lazy-ui-browser)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398226",
+      "artifactId": 16362141666,
+      "gameplayChecks": 7,
+      "harnessChecks": 0,
+      "browserVersion": null,
+      "nodeVersion": null,
+      "reportSourceCommit": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "primaryEvidence": "lazy-ui-browser.json",
+      "browserVersionNote": "Not recorded by this report; no version inferred from another runner."
+    },
+    {
+      "id": 148867398533,
+      "name": "browser (opt-encounter-compat-browser)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398533",
+      "artifactId": 16362191097,
+      "gameplayChecks": 12,
+      "harnessChecks": 0,
+      "browserVersion": "158.0.8127.88",
+      "nodeVersion": null,
+      "reportSourceCommit": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "primaryEvidence": "opt-encounter-compat-browser.json"
+    },
+    {
+      "id": 148867398556,
+      "name": "browser (g8-browser-runner)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398556",
+      "artifactId": 16361194335,
+      "gameplayChecks": 95,
+      "harnessChecks": 0,
+      "browserVersion": "158.0.8127.88",
+      "nodeVersion": "v24.22.3",
+      "reportSourceCommit": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "primaryEvidence": "browser.json"
+    },
+    {
+      "id": 148867398568,
+      "name": "browser (v050-recovery-browser)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398568",
+      "artifactId": 16363045388,
+      "gameplayChecks": 41,
+      "harnessChecks": 0,
+      "browserVersion": "158.0.8127.88",
+      "nodeVersion": null,
+      "reportSourceCommit": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "primaryEvidence": "v050-recovery-browser.json"
+    },
+    {
+      "id": 148867398634,
+      "name": "browser (v050-opt-browser-runner)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398634",
+      "artifactId": 16362226907,
+      "gameplayChecks": 186,
+      "harnessChecks": 8,
+      "browserVersion": "158.0.8127.107",
+      "nodeVersion": "v24.23.0",
+      "reportSourceCommit": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "primaryEvidence": "v050-inherited-opt-browser.json"
+    },
+    {
+      "id": 148867398798,
+      "name": "browser (sect-browser)",
+      "status": "completed",
+      "conclusion": "success",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/job/148867398798",
+      "artifactId": 16360894664,
+      "gameplayChecks": 51,
+      "harnessChecks": 0,
+      "browserVersion": "158.0.8127.88",
+      "nodeVersion": null,
+      "reportSourceCommit": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "primaryEvidence": "sect-browser.json"
+    }
+  ],
+  "artifacts": [
+    {
+      "id": 16363045388,
+      "name": "v050-v050-recovery-browser-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "digest": "sha256:013e2e4fa9a21f36e360e967d8f98161da71ea33bb031fe647d98b1ebbb047e8",
+      "source": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "sha256Verified": true,
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16363045388",
+      "evidenceFiles": [
+        "recovery-access-fixture.json",
+        "v050-recovery-browser.json"
+      ]
+    },
+    {
+      "id": 16362191097,
+      "name": "v050-opt-encounter-compat-browser-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "digest": "sha256:777cbaed2016076e68ee371c2818e686be73e45e36a77f9242d9dd53381aa101",
+      "source": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "sha256Verified": true,
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362191097",
+      "evidenceFiles": [
+        "opt-encounter-compat-browser.json"
+      ]
+    },
+    {
+      "id": 16362141666,
+      "name": "v050-lazy-ui-browser-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "digest": "sha256:2d324ba9b369d9df12f11b5b1a82dedc186ac628500301bb44608fece13d4cb8",
+      "source": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "sha256Verified": true,
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362141666",
+      "evidenceFiles": [
+        "lazy-ui-browser.json"
+      ]
+    },
+    {
+      "id": 16360894664,
+      "name": "v050-sect-browser-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "digest": "sha256:e4d503f8cb210ca25b249cd55a4bbc08ee57e78e83bec0af4b42a1afb753b3bd",
+      "source": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "sha256Verified": true,
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16360894664",
+      "evidenceFiles": [
+        "sect-browser.json",
+        "sect-pwa-browser.json"
+      ]
+    },
+    {
+      "id": 16362226907,
+      "name": "v050-v050-opt-browser-runner-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "digest": "sha256:b527963ebdfd0e929980b52ab4858af29941024223fb765a3f998fb8cac9ff98",
+      "source": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "sha256Verified": true,
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16362226907",
+      "evidenceFiles": [
+        "browser-async-wait-proof.json",
+        "opt-interaction-browser.json",
+        "opt-pwa-update.json",
+        "opt-recovery-browser.json",
+        "opt-storage-browser.json",
+        "opt-storage-handoff.json",
+        "opt-ui-browser.json",
+        "v050-inherited-opt-browser.json"
+      ]
+    },
+    {
+      "id": 16361194335,
+      "name": "v050-g8-browser-runner-4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "digest": "sha256:90719d3ea9149afa8f9b12759104448f9a2d4e3a413925c802e11295364a800a",
+      "source": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "sha256Verified": true,
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48462834195/artifacts/16361194335",
+      "evidenceFiles": [
+        "browser.json",
+        "exp002-browser.json",
+        "gateh-browser.json",
+        "qi-browser.json",
+        "ux002-browser.json"
+      ]
+    }
+  ],
+  "gameplayChecks": {
+    "g8": 95,
+    "opt": 186,
+    "sect": 51,
+    "lazy": 7,
+    "encounter": 12,
+    "recovery": 41,
+    "total": 392
+  },
+  "harness": {
+    "status": "PASS",
+    "checks": 8,
+    "playwright": "1.56.1",
+    "helperSha256": "ed6ac018cd8a2b05b5418ec2ea8f18ec319a4b716f7a2092d3e0eb1046f23110",
+    "separateFromGameplay": true,
+    "browserVersion": "158.0.8127.107",
+    "nodeVersion": "v24.23.0",
+    "evidenceFile": "browser-async-wait-proof.json",
+    "aggregateEvidenceFile": "v050-inherited-opt-browser.json",
+    "upstreamReproduction": {
+      "resolvedValue": false,
+      "calls": 1
+    }
+  },
+  "failures": 0,
+  "skippedSuites": 0,
+  "sourceFilesChanged": false,
+  "rerunsRequested": false
+}
