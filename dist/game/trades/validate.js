@@ -1,9 +1,9 @@
-import {SCROLLS} from '../scrolls.js';
-import {RECIPES} from './production.js';
+import {SCROLLS} from '../scrolls-store.js';
+import {RECIPES} from './production-core.js';
 import {JOBS,COUNTERS,dict,integer as int,owns} from './state.js';
-import {catalog,HERBS,REFINED,PETS,FURNACES,FLAMES,FORMATIONS,TALISMANS,CLUES,ORDERS,TROPHIES,one,GUILDS} from './catalog.js';
-import {GEAR} from '../items.js';
-import {AREAS} from '../world.js';
+import {catalog,HERBS,REFINED,PETS,FURNACES,FLAMES,FORMATIONS,TALISMANS,CLUES,ORDERS,TROPHIES,one,GUILDS} from './catalog-store.js';
+import {GEAR} from '../items-store.js';
+import {AREAS} from '../world-store.js';
 import {AUTOMATIONS} from './time.js';
 const bool=x=>typeof x==='boolean',text=(x,n=160)=>typeof x==='string'&&x.length<=n;
 const map=(x,fn,max=1000)=>dict(x)&&Object.keys(x).length<=max&&Object.entries(x).every(([k,v])=>!['__proto__','constructor','prototype'].includes(k)&&fn(k,v));

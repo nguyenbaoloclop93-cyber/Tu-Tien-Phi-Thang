@@ -1,5 +1,5 @@
 import {ENCOUNTER_KINDS} from './catalog.js';
-import {AREAS,ENEMIES} from '../world.js';
+import {AREAS,ENEMIES} from '../world-store.js';
 export function stableHash(value){let h=2166136261;for(const ch of String(value)){h^=ch.codePointAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function offersFromSeed(value,day){
  const kinds=Object.keys(ENCOUNTER_KINDS),seed=stableHash(value),start=seed%kinds.length,step=seed&1?1:5;

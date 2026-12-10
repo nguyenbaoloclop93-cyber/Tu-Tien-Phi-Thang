@@ -1,10 +1,10 @@
-import {ARTIFACTS,FORMATIONS,SETS,ELEMENTS,ELEMENT_NAMES} from './catalog.js';
-import {BEASTS,PUPPETS} from './companion-catalog.js';
+import {ARTIFACTS,FORMATIONS,SETS,ELEMENTS,ELEMENT_NAMES} from './catalog-core.js';
+import {BEASTS,PUPPETS} from './companion-core.js';
 import {gearSet,gemInfo} from './gear.js';
 import {formationBonus,explorationBonus} from './artifacts.js';
 import {expansion,requirePeace,credit,countExpansion,discover} from './state.js';
 import {rng} from '../adventure.js';
-import {realmOf} from './catalog.js';
+import {realmOf} from './catalog-core.js';
 
 const elementStat={kim:'atk',moc:'hp',thuy:'mana',hoa:'atk',tho:'def'};
 const elementPath={kim:'sword',moc:'beast',thuy:'soul',hoa:'spell',tho:'body'};

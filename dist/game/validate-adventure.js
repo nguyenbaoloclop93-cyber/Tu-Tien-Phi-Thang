@@ -1,12 +1,12 @@
 import {validCombatExpansion} from './expansion/synergy.js';
 import {validBattleAllies} from './expansion/companions.js';
-import {slotOpen} from './expansion/catalog.js';
+import {slotOpen} from './expansion/catalog-core.js';
 import {validGearExtras} from './expansion/gear.js';
 import {huntModes} from './hunt.js';
 import {packCap,legacyPackCap,roles,priorities} from './encounters.js';
-import {ARTS} from './arts.js';
-import {GEAR,GOODS,SLOTS} from './items.js';
-import {AREAS,ENEMIES} from './world.js';
+import {ARTS} from './arts-store.js';
+import {GEAR,GOODS,SLOTS} from './items-store.js';
+import {AREAS,ENEMIES} from './world-store.js';
 import {BALANCE,SKILLS,EFFECTS,STRATEGIES,achievements,skillList} from './adventure.js';
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const num=(v,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isFinite(v)&&v>=lo&&v<=hi;

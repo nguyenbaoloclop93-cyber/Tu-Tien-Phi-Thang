@@ -1,11 +1,11 @@
-import {BEASTS,PUPPETS,BEAST_SLOTS,PUPPET_SLOTS,COMPANION_SKILLS,COMPANION_STRATEGIES} from './companion-catalog.js';
+import {BEASTS,PUPPETS,BEAST_SLOTS,PUPPET_SLOTS,COMPANION_SKILLS,COMPANION_STRATEGIES} from './companion-core.js';
 import {expansion,requirePeace,debit,credit,discover,countExpansion} from './state.js';
-import {realmOf} from './catalog.js';
-import {GEAR} from '../items.js';
+import {realmOf} from './catalog-core.js';
+import {GEAR} from '../items-store.js';
 import {findGear,gearValues} from '../equipment.js';
 import {stageForLevel} from '../realm-level.js';
 import {actionDelay} from '../turns.js';
-import {AREAS,ENEMIES} from '../world.js';
+import {AREAS,ENEMIES} from '../world-store.js';
 import {rng} from '../adventure.js';
 
 const int=(n,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max;

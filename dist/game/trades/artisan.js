@@ -1,7 +1,7 @@
-import {GEAR} from '../items.js';
+import {GEAR} from '../items-store.js';
 import {findGear,worn,cleanGear} from '../equipment.js';
 import {assignedCompanion,gearRealm} from '../expansion/gear.js';
-import {catalog,FURNACES,FLAMES,ORES,REFINED,one} from './catalog.js';
+import {catalog,FURNACES,FLAMES,ORES,REFINED,one} from './catalog-store.js';
 import {spend,give,take,profession,count,awardXP,sample,requireGame as need} from './state.js';
 const gemStats={kim:'atk',moc:'regen',thuy:'mana',hoa:'crit',tho:'def'};
 export function craftedStats(g){const a=g.artisan;if(!a)return {};

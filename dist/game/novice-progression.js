@@ -1,6 +1,6 @@
 // TTPT-UX-002: the first ten Luyen The levels use accessible materials only.
-import {AREAS,ENEMIES} from './world.js';
-import {GOODS} from './items.js';
+import {AREAS,ENEMIES} from './world-store.js';
+import {GOODS} from './items-store.js';
 
 export const isNoviceGate=c=>c.stage===0 || (c.stage===1 && c.realmLevel>=1 && c.realmLevel<10);
 export function noviceRequirements(c){

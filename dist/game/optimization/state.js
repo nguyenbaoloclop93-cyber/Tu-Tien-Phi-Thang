@@ -1,5 +1,5 @@
 import {OPT_VERSION,AUTO_CATALOG,STRATEGIES,DOMICILE_BUILDINGS,ENCOUNTER_KINDS,AUTOMATION_INTERVAL,JOURNAL_LIMIT,DAY_MS,DAY_OFFSET,ESSENTIAL_ITEMS} from './catalog.js';
-import {realmOf} from '../expansion/catalog.js';
+import {realmOf} from '../expansion/catalog-core.js';
 import {encounterOffers,legacyEncounterOffers,towerDefinition} from './deterministic.js';
 export const dict=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 export const integer=(n,min=0,max=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=min&&n<=max;

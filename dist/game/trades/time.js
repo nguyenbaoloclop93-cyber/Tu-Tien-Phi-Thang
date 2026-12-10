@@ -1,6 +1,6 @@
 import {count,awardXP,rank,integer,requireGame as need} from './state.js';
-import {RECIPES,currentJob,stepJob,queueAction,preview,enqueueJob} from './production.js';
-import {HERBS,catalog} from './catalog.js';
+import {RECIPES,currentJob,stepJob,queueAction,preview,enqueueJob} from './production-core.js';
+import {HERBS,catalog} from './catalog-store.js';
 import {deposits,startGather,finishGather,plant,fieldAction,formation} from './land.js';
 import {offerList,trade,quote,settleAuctions,openOrders,deliver,orderQuote} from './market.js';
 import {tradeBonus} from './effects.js';

@@ -1,4 +1,4 @@
-import {ARTIFACTS,ARTIFACT_ROLES,FORMATIONS,realmOf} from './catalog.js';
+import {ARTIFACTS,ARTIFACT_ROLES,FORMATIONS,realmOf} from './catalog-core.js';
 import {expansion,debit,requirePeace,countExpansion,discover} from './state.js';
 export function acquireArtifact(c,id){requirePeace(c);const spec=ARTIFACTS[id],e=expansion(c);if(!spec||realmOf(c)<spec.realm||e.artifacts.owned[id])throw Error('Pháp bảo chưa mở hoặc đã sở hữu.');debit(c,spec.price,{spiritEssence:2+spec.realm});e.artifacts.owned[id]={level:1,refine:0,awakening:0,spirit:0};discover(c,'artifact:'+id);countExpansion(c,'artifact');}
 export function assignArtifact(c,role,id){requirePeace(c);const a=expansion(c).artifacts;if(!Object.hasOwn(ARTIFACT_ROLES,role)||id!==null&&!a.owned[id])throw Error('Pháp bảo hoặc vai trò không hợp lệ.');if(id!==null&&Object.entries(a.slots).some(([r,v])=>r!==role&&v===id))throw Error('Một pháp bảo chỉ được dùng trong một ô.');a.slots[role]=id;}

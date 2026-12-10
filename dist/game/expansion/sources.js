@@ -1,15 +1,15 @@
 // Truthful source index built from the same catalogs used by gameplay.
-import {GOODS,GEAR} from '../items.js';
-import {ENEMIES,AREAS} from '../world.js';
+import {GOODS,GEAR} from '../items-store.js';
+import {ENEMIES,AREAS} from '../world-store.js';
 import {REALMS,STAGES} from '../data.js';
-import {RECIPES} from '../trades/production.js';
-import {catalog as TRADE_CATALOG,HERBS,ORES,WILD,TREASURES,GUILDS,FURNACES,FLAMES,TOOLS} from '../trades/catalog.js';
+import {RECIPES} from '../trades/production-core.js';
+import {catalog as TRADE_CATALOG,HERBS,ORES,WILD,TREASURES,GUILDS,FURNACES,FLAMES,TOOLS} from '../trades/catalog-store.js';
 import {offerList} from '../trades/market.js';
-import {SCROLLS} from '../scrolls.js';
-import {ARTS} from '../arts.js';
-import {PHYSIQUES,GIFTS,MERIDIANS,INHERITANCES} from '../traits.js';
-import {ARTIFACTS,FORMATIONS,EXPANSION_GOODS,realmOf} from './catalog.js';
-import {BEASTS,PUPPETS} from './companion-catalog.js';
+import {SCROLLS} from '../scrolls-store.js';
+import {ARTS} from '../arts-store.js';
+import {PHYSIQUES,GIFTS,MERIDIANS,INHERITANCES} from '../traits-store.js';
+import {ARTIFACTS,FORMATIONS,EXPANSION_GOODS,realmOf} from './catalog-core.js';
+import {BEASTS,PUPPETS} from './companion-core.js';
 import {SYNERGIES} from './synergy.js';
 import {SKILLS} from '../adventure.js';
 import {JOBS} from '../trades/state.js';
@@ -24,11 +24,12 @@ const stageForRealm=r=>r?1+(r-1)*4:0;
 const goods=()=>({...GOODS,...EXPANSION_GOODS});
 // A lightweight key index keeps validation and collection synchronization from
 // retaining a second copy of every display descriptor on every game screen.
+const itemKeys=()=>[...new Set([...Object.keys(GOODS),...Object.keys(EXPANSION_GOODS)])];
 const tables=()=>({item:goods(),gear:GEAR,monster:ENEMIES,artifact:ARTIFACTS,beast:BEASTS,puppet:PUPPETS,formation:FORMATIONS,book:SCROLLS,art:ARTS,physique:PHYSIQUES,gift:GIFTS,meridian:MERIDIANS,inheritance:INHERITANCES,realm:Object.fromEntries(REALMS.map((name,id)=>[id,{id,name}])),area:AREAS,recipe:RECIPES,synergy:SYNERGIES,skill:SKILLS,furnace:Object.fromEntries(FURNACES.map(x=>[x.id,x])),flame:Object.fromEntries(FLAMES.map(x=>[x.id,x])),tool:Object.fromEntries(TOOLS.map(x=>[x.job,x]))});
 let collectionKeys,collectionCount;
 // Validation needs the catalogue size, not a retained array of every display
 // key. Count the same merged namespaces and build that array only on demand.
-export function codexKeyCount(){return collectionCount??=Object.values(tables()).reduce((sum,entries)=>sum+Object.keys(entries).length,0)}
+export function codexKeyCount(){return collectionCount??=itemKeys().length+Object.keys(GEAR).length+Object.keys(ENEMIES).length+Object.keys(ARTIFACTS).length+Object.keys(BEASTS).length+Object.keys(PUPPETS).length+Object.keys(FORMATIONS).length+Object.keys(SCROLLS).length+Object.keys(ARTS).length+Object.keys(PHYSIQUES).length+Object.keys(GIFTS).length+Object.keys(MERIDIANS).length+Object.keys(INHERITANCES).length+REALMS.length+Object.keys(AREAS).length+Object.keys(RECIPES).length+Object.keys(SYNERGIES).length+Object.keys(SKILLS).length+new Set(FURNACES.map(x=>x.id)).size+new Set(FLAMES.map(x=>x.id)).size+new Set(TOOLS.map(x=>x.job)).size}
 export function codexKeys(){return collectionKeys??=Object.freeze(Object.entries(tables()).flatMap(([kind,entries])=>Object.keys(entries).map(id=>kind+':'+id)))}
 export function hasCodexKey(key){
  if(typeof key!=='string')return false;

@@ -1,6 +1,6 @@
-import {GEAR, GOODS, SLOTS} from './items.js';
-import {catalog} from './trades/catalog.js';
-import {RECIPES} from './trades/production.js';
+import {GEAR, GOODS, SLOTS} from './items-store.js';
+import {catalog,GATE_OUTPUT_IDS} from './trades/catalog-store.js';
+import {RECIPES} from './trades/production-core.js';
 import {score, saleValue, worn} from './equipment.js';
 import {STAGES} from './data.js';
 
@@ -8,7 +8,7 @@ const folded = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu,'
 const compare = new Intl.Collator('vi',{numeric:true}).compare;
 export const bagDefaults = {search:'',cat:'all',sub:'',rarity:'',grade:'',realm:'',element:'',flags:'',source:'',minLevel:'',maxLevel:'',order:'recent',second:'name',direction:'desc',layout:'list'};
 export const sortFields = {recent:'Thời điểm nhận',name:'Tên',q:'Phẩm cấp',grade:'Phẩm chất',level:'Cấp',n:'Số lượng',value:'Giá bán',power:'Sức mạnh',plus:'Cường hóa',realm:'Cảnh giới',element:'Ngũ hành',sub:'Phân loại',source:'Nguồn',favorite:'Yêu thích',locked:'Khóa',used:'Đang mặc',usable:'Dùng được'};
-const gateOutputs = new Set(Object.values(catalog).filter(x=>x.kind==='break'||x.id==='bodyPill').map(x=>x.id));
+const gateOutputs = new Set(GATE_OUTPUT_IDS);
 let required;
 function requirements(){if(required)return required;required=new Set(gateOutputs);
 for(let size=-1;size!==required.size;){

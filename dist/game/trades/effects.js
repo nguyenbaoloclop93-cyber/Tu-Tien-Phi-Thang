@@ -1,7 +1,7 @@
 import {formationBonus} from '../expansion/artifacts.js';
 import {gainQi,MAX_QI} from '../qi-ledger.js';
 import {cultivationTarget} from '../realm-level.js';
-import {catalog,one,PETS,FORMATIONS,TALISMANS} from './catalog.js';
+import {catalog,one,PETS,FORMATIONS,TALISMANS} from './catalog-store.js';
 import {STAGES,difficulty} from '../data.js';
 import {requireGame as need,take,integer,nextMark,trimMarks} from './state.js';
 export function tradeBonus(c,kind){

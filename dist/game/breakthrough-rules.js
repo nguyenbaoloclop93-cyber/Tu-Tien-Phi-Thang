@@ -1,7 +1,7 @@
 import {STAGES,difficulty} from './data.js';
 import {remainingQi} from './qi-ledger.js';
 import {cultivationTarget} from './realm-level.js';
-import {PILLS} from './trades/remedies.js';
+import {PILLS} from './trades/remedies-store.js';
 import {studyFactors} from './dao-rules.js';
 import {take} from './trades/state.js';
 
@@ -33,7 +33,7 @@ export function breakthroughRules(c, premium, minGrade = 1) {
   const pill = grade ? grade*5 : boost?.until>c.trades.clock ? Math.min(25,boost.power) : 0;
   const pity = Math.min(20,c.failures*2);
   const components = {base,build,pill,difficulty:difficulty(c).chance,penalty,pity};
-  return {id,name:PILLS.find(x=>x.id===id)?.name,grade,loose,usable,required,components,
+  return {id,name:id?PILLS.find(x=>x.id===id)?.name:undefined,grade,loose,usable,required,components,
     loss:(losses[c.difficulty] ?? difficulty(c).loss)*(c.dao.foundationMode==='steady'?.5:1),
     chance:!realm ? 100 : required && !grade ? 0 : c.failures>=10 ? 100 : Math.max(5,Math.min(95,base+build+pill+difficulty(c).chance-penalty+pity))};
 }
