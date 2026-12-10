@@ -1,5 +1,5 @@
 import {expansion,countExpansion,credit} from './state.js';
-import {codexCatalog,CODEX_CATEGORIES,codexKeys,hasCodexKey,codexCategoryKeys} from './sources.js';
+import {codexCatalog,CODEX_CATEGORIES,codexKeyCount,hasCodexKey,codexCategoryKeys} from './sources.js';
 import {syncQuests,validQuests} from './quests.js';
 import {realmOf} from './catalog.js';
 import {activeSynergies} from './synergy.js';
@@ -78,7 +78,7 @@ export function validCollections(e){
  if(!obj(d)||!obj(d.seen)||!obj(d.research)||!Array.isArray(d.claimed)||new Set(d.claimed).size!==d.claimed.length)return false;
  if(Object.entries(d.seen).some(([key,v])=>!hasCodexKey(key)||v!==true))return false;
  if(Object.entries(d.research).some(([key,v])=>!hasCodexKey(key)||!d.seen[key]||!Number.isSafeInteger(v)||v<1||v>3))return false;
- if(d.claimed.length>codexKeys().length+CODEX_MILESTONES.length||d.claimed.some(key=>!hasCodexKey(key)&&!CODEX_MILESTONES.some(n=>key==='milestone:'+n)))return false;
+ if(d.claimed.length>codexKeyCount()+CODEX_MILESTONES.length||d.claimed.some(key=>!hasCodexKey(key)&&!CODEX_MILESTONES.some(n=>key==='milestone:'+n)))return false;
  return validQuests(e.quests);
 }
 export {CODEX_CATEGORIES};

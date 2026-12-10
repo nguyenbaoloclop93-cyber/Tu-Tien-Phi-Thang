@@ -1,0 +1,527 @@
+{
+  "status": "PASS",
+  "kind": "OPT_CI_ARTIFACT_VERIFICATION",
+  "expectedSourceCommit": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+  "artifactRoot": "/workspace/scratch/30d329b8d775/evidence/ci-5cbee68/economy",
+  "natural": {
+    "shards": [
+      {
+        "file": "TTPT-V045-natural-0/natural-shard-0.json",
+        "status": "PASS",
+        "caseIndices": [
+          0,
+          6,
+          12,
+          18,
+          24,
+          30,
+          36,
+          42,
+          48,
+          54
+        ],
+        "shard": 0
+      },
+      {
+        "file": "TTPT-V045-natural-1/natural-shard-1.json",
+        "status": "PASS",
+        "caseIndices": [
+          1,
+          7,
+          13,
+          19,
+          25,
+          31,
+          37,
+          43,
+          49,
+          55
+        ],
+        "shard": 1
+      },
+      {
+        "file": "TTPT-V045-natural-2/natural-shard-2.json",
+        "status": "PASS",
+        "caseIndices": [
+          2,
+          8,
+          14,
+          20,
+          26,
+          32,
+          38,
+          44,
+          50,
+          56
+        ],
+        "shard": 2
+      },
+      {
+        "file": "TTPT-V045-natural-3/natural-shard-3.json",
+        "status": "PASS",
+        "caseIndices": [
+          3,
+          9,
+          15,
+          21,
+          27,
+          33,
+          39,
+          45,
+          51,
+          57
+        ],
+        "shard": 3
+      },
+      {
+        "file": "TTPT-V045-natural-4/natural-shard-4.json",
+        "status": "PASS",
+        "caseIndices": [
+          4,
+          10,
+          16,
+          22,
+          28,
+          34,
+          40,
+          46,
+          52,
+          58
+        ],
+        "shard": 4
+      },
+      {
+        "file": "TTPT-V045-natural-5/natural-shard-5.json",
+        "status": "PASS",
+        "caseIndices": [
+          5,
+          11,
+          17,
+          23,
+          29,
+          35,
+          41,
+          47,
+          53,
+          59
+        ],
+        "shard": 5
+      }
+    ],
+    "caseCount": 60,
+    "caseIndices": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25,
+      26,
+      27,
+      28,
+      29,
+      30,
+      31,
+      32,
+      33,
+      34,
+      35,
+      36,
+      37,
+      38,
+      39,
+      40,
+      41,
+      42,
+      43,
+      44,
+      45,
+      46,
+      47,
+      48,
+      49,
+      50,
+      51,
+      52,
+      53,
+      54,
+      55,
+      56,
+      57,
+      58,
+      59
+    ]
+  },
+  "offline": {
+    "status": "PASS",
+    "file": "TTPT-V045-offline-automation/opt-offline-soak.json",
+    "cases": 24,
+    "validations": 2880,
+    "crashResumes": 2,
+    "capHours": [
+      8,
+      12
+    ]
+  },
+  "runtimeSha256": "1073ef8566aa8945145e45fb8cbae148a4660f151ba442deb82d7593a8caa1ea",
+  "filesRead": [
+    {
+      "file": "TTPT-V045-natural-0/natural-shard-0-cases/case-000.json",
+      "bytes": 30136,
+      "sha256": "c1dab2f9c0cda14a33f63239bfae265fddd7e37c964d288d91f78b33bfd1753b"
+    },
+    {
+      "file": "TTPT-V045-natural-0/natural-shard-0-cases/case-006.json",
+      "bytes": 30282,
+      "sha256": "d644f96dcf2a92bebf293dd5b5e389ce509cdbe96c702f274ca20b838bdfb4d2"
+    },
+    {
+      "file": "TTPT-V045-natural-0/natural-shard-0-cases/case-012.json",
+      "bytes": 29889,
+      "sha256": "ad9ea7bebe6349f54b06ef8254c89cbfd90429f8d225c737728c3f68d5643390"
+    },
+    {
+      "file": "TTPT-V045-natural-0/natural-shard-0-cases/case-018.json",
+      "bytes": 30251,
+      "sha256": "4f9f241e0cf3f42d03d738f44a701aa42ad934c058b7a46856d1e395a73c70c0"
+    },
+    {
+      "file": "TTPT-V045-natural-0/natural-shard-0-cases/case-024.json",
+      "bytes": 29707,
+      "sha256": "3c6c841eeeaa0e889f3dc5d12d63ce8b4c7e79408a37f5bfbeb6368828b660ac"
+    },
+    {
+      "file": "TTPT-V045-natural-0/natural-shard-0-cases/case-030.json",
+      "bytes": 30063,
+      "sha256": "442456a8c1abec69baed5a8c81ace67f63e75ba5f004455914b0ebeb4491fbe7"
+    },
+    {
+      "file": "TTPT-V045-natural-0/natural-shard-0-cases/case-036.json",
+      "bytes": 29703,
+      "sha256": "92d49a3aa8b97290585bac533c9540bfad7aee3dc521fb2a07dfed40fda7afc8"
+    },
+    {
+      "file": "TTPT-V045-natural-0/natural-shard-0-cases/case-042.json",
+      "bytes": 30108,
+      "sha256": "0f1c32fe8a938e9df8a32db0b106c9fc36c71d78824f42862e7d11b34e290338"
+    },
+    {
+      "file": "TTPT-V045-natural-0/natural-shard-0-cases/case-048.json",
+      "bytes": 29765,
+      "sha256": "0c18401f455e5efbb1e84d4cd6e44c0910ba640de11c60a2589eca08ba7f0271"
+    },
+    {
+      "file": "TTPT-V045-natural-0/natural-shard-0-cases/case-054.json",
+      "bytes": 30063,
+      "sha256": "121f832511ed77c6647c62f8a7dc916ff6bf9a5e7c8152e4bfcfa2e6b0319fc3"
+    },
+    {
+      "file": "TTPT-V045-natural-0/natural-shard-0.json",
+      "bytes": 350175,
+      "sha256": "a523851fd7af840e65ca36d4d13783770f51b65369fdea21d71d2f98fba06e5c"
+    },
+    {
+      "file": "TTPT-V045-natural-1/natural-shard-1-cases/case-001.json",
+      "bytes": 29880,
+      "sha256": "8e91ddf121381cfee1dc1a23a274347869b1c4ebdef5536f9cc9079330d45a50"
+    },
+    {
+      "file": "TTPT-V045-natural-1/natural-shard-1-cases/case-007.json",
+      "bytes": 30469,
+      "sha256": "08e22b6512a5dde1449d07d8b38925b5e9204eb96003bd00fa83d00207f20d34"
+    },
+    {
+      "file": "TTPT-V045-natural-1/natural-shard-1-cases/case-013.json",
+      "bytes": 29794,
+      "sha256": "c40cdf7aa8649de9e79c35174b44b6e9dc8f55d153118b64f2380dfd91f297c5"
+    },
+    {
+      "file": "TTPT-V045-natural-1/natural-shard-1-cases/case-019.json",
+      "bytes": 30353,
+      "sha256": "7d612414dffbcb204e916755cba826645d734bfc5a4c10d51d4b11d7f82051dc"
+    },
+    {
+      "file": "TTPT-V045-natural-1/natural-shard-1-cases/case-025.json",
+      "bytes": 29705,
+      "sha256": "e9ffc0951113b370f092dd1d8613cab6f34c103f86a9a5b86d6e996dd10c6cb0"
+    },
+    {
+      "file": "TTPT-V045-natural-1/natural-shard-1-cases/case-031.json",
+      "bytes": 29947,
+      "sha256": "720451f00d4d98a8628f5440b4c75482e16d4302126b7fb7128c07196800c510"
+    },
+    {
+      "file": "TTPT-V045-natural-1/natural-shard-1-cases/case-037.json",
+      "bytes": 29709,
+      "sha256": "230530738cf93b01105755b1140d2ead96cf1d04eeb112dd1a03e5f210991048"
+    },
+    {
+      "file": "TTPT-V045-natural-1/natural-shard-1-cases/case-043.json",
+      "bytes": 30033,
+      "sha256": "3abfe7d4e184b50a6a5f7c51552feb936fecd62e83a701c180735897559d40e1"
+    },
+    {
+      "file": "TTPT-V045-natural-1/natural-shard-1-cases/case-049.json",
+      "bytes": 29651,
+      "sha256": "4ed7c9047a19ba3c0998c4519e44585350a52f51f7214a4adf9d6779abf45dd6"
+    },
+    {
+      "file": "TTPT-V045-natural-1/natural-shard-1-cases/case-055.json",
+      "bytes": 30265,
+      "sha256": "8410cc55fd3381d9a299b71e6a15a690971df5274292bfdf0daa5e80dfbe8645"
+    },
+    {
+      "file": "TTPT-V045-natural-1/natural-shard-1.json",
+      "bytes": 349968,
+      "sha256": "b67e88a40501549be79be7a3699fc89f64f0ff39274aa13f343c7fbb6baef2fa"
+    },
+    {
+      "file": "TTPT-V045-natural-2/natural-shard-2-cases/case-002.json",
+      "bytes": 30202,
+      "sha256": "c32e4386f2712361822f59a0973f406feac2d0553be20ab8720a914b633d0e30"
+    },
+    {
+      "file": "TTPT-V045-natural-2/natural-shard-2-cases/case-008.json",
+      "bytes": 30633,
+      "sha256": "2568eb4014a2830a210d895e2622e186044e9350d0b10333ae0545bab8055365"
+    },
+    {
+      "file": "TTPT-V045-natural-2/natural-shard-2-cases/case-014.json",
+      "bytes": 29932,
+      "sha256": "eb0de6ddd416c8300d94061a5f948078d540caef90fea6d104dd489085e56895"
+    },
+    {
+      "file": "TTPT-V045-natural-2/natural-shard-2-cases/case-020.json",
+      "bytes": 30675,
+      "sha256": "0a9831ef8648fd39e310d350083405a45981b7ab730db19a77f48533ea8a2db6"
+    },
+    {
+      "file": "TTPT-V045-natural-2/natural-shard-2-cases/case-026.json",
+      "bytes": 30027,
+      "sha256": "f7f6950cccfbd464828f2f962130a93d25788c9d039bb8b284eebb26526bbce4"
+    },
+    {
+      "file": "TTPT-V045-natural-2/natural-shard-2-cases/case-032.json",
+      "bytes": 30427,
+      "sha256": "ce8297801791d9b1e197e85da846b01e34c6c7eb316aa776b9b84969860d5ee4"
+    },
+    {
+      "file": "TTPT-V045-natural-2/natural-shard-2-cases/case-038.json",
+      "bytes": 30111,
+      "sha256": "3f5b752b26766e40689b81832b0a40e5e02f0dff1e24f6e860e6e743f1836ea6"
+    },
+    {
+      "file": "TTPT-V045-natural-2/natural-shard-2-cases/case-044.json",
+      "bytes": 30482,
+      "sha256": "9e1125691212ec83c6e830d3619d83eb621fa33bd8c6273157ef56579dce1ea9"
+    },
+    {
+      "file": "TTPT-V045-natural-2/natural-shard-2-cases/case-050.json",
+      "bytes": 30045,
+      "sha256": "e70a9bd4489572d13649f89e54d3ca6174be6a3d4aebeb3f762afa1ece6c24f8"
+    },
+    {
+      "file": "TTPT-V045-natural-2/natural-shard-2-cases/case-056.json",
+      "bytes": 30650,
+      "sha256": "f0589735e3091d5ca450b1183280b634fad6ec0e331485ae5a846ee58b10ab4c"
+    },
+    {
+      "file": "TTPT-V045-natural-2/natural-shard-2.json",
+      "bytes": 353470,
+      "sha256": "3ac6e4000e3479fe8b7ab3a3762421086c763621949fbea388f9e24b5c27481b"
+    },
+    {
+      "file": "TTPT-V045-natural-3/natural-shard-3-cases/case-003.json",
+      "bytes": 30095,
+      "sha256": "dad188fc94cde45fd36d15520ffce1d4f6d1ca02c539f8913b2b66960c720631"
+    },
+    {
+      "file": "TTPT-V045-natural-3/natural-shard-3-cases/case-009.json",
+      "bytes": 30386,
+      "sha256": "3e0dba9b7e7a74e6116dec729d3021c086455c936e12b3cc440d30224fd5a84c"
+    },
+    {
+      "file": "TTPT-V045-natural-3/natural-shard-3-cases/case-015.json",
+      "bytes": 30208,
+      "sha256": "2ede65aab27fa73d72816995ee23f7e8723aec92281abea20994f826abfb491c"
+    },
+    {
+      "file": "TTPT-V045-natural-3/natural-shard-3-cases/case-021.json",
+      "bytes": 30817,
+      "sha256": "dd5daba06281d13d84ea38d08e2c745e04fa17ff428cb383d975132a506b48f2"
+    },
+    {
+      "file": "TTPT-V045-natural-3/natural-shard-3-cases/case-027.json",
+      "bytes": 30071,
+      "sha256": "e76b5bde99bd3439c6ed8c1974b645d3d032b5eb160a8382db689543cedfdc3f"
+    },
+    {
+      "file": "TTPT-V045-natural-3/natural-shard-3-cases/case-033.json",
+      "bytes": 30476,
+      "sha256": "90c36ab2332d1cf04d5573887721321c2e98c1ad1ce1649be291012f6219dcaa"
+    },
+    {
+      "file": "TTPT-V045-natural-3/natural-shard-3-cases/case-039.json",
+      "bytes": 30175,
+      "sha256": "d4e49ed403c4c2df331e3cf8cc0bb9377a3cb5abbf3d850b6da5589363d8d361"
+    },
+    {
+      "file": "TTPT-V045-natural-3/natural-shard-3-cases/case-045.json",
+      "bytes": 30345,
+      "sha256": "35b4f603fb6d0c82514c165061d510bdaf409af5107fca84bce5712a4f0336a5"
+    },
+    {
+      "file": "TTPT-V045-natural-3/natural-shard-3-cases/case-051.json",
+      "bytes": 30004,
+      "sha256": "d28346c62b710eb840d81da76256b53e762f45b050d6327888f070fabceef2f5"
+    },
+    {
+      "file": "TTPT-V045-natural-3/natural-shard-3-cases/case-057.json",
+      "bytes": 30273,
+      "sha256": "27f2866c37794bad28a254ed842ef75497b9efee480390682bd754bdf931102e"
+    },
+    {
+      "file": "TTPT-V045-natural-3/natural-shard-3.json",
+      "bytes": 353118,
+      "sha256": "ff433d05c7cfcb3cdb742b661b44800ded653219476908fc33d79ddb4bd07cab"
+    },
+    {
+      "file": "TTPT-V045-natural-4/natural-shard-4-cases/case-004.json",
+      "bytes": 30314,
+      "sha256": "bfc8c8cae121e191b97a725abd8c55be743a45b454e863934fe87215cffcc7e0"
+    },
+    {
+      "file": "TTPT-V045-natural-4/natural-shard-4-cases/case-010.json",
+      "bytes": 30430,
+      "sha256": "1799e556027c12347d8237e93acbf5cca295ffb9feadec146fdcebf45e3b9ea2"
+    },
+    {
+      "file": "TTPT-V045-natural-4/natural-shard-4-cases/case-016.json",
+      "bytes": 30162,
+      "sha256": "3131c134cfad167bd60f7fabc27d4a41474c95c5feac429efce6f841fc1ac986"
+    },
+    {
+      "file": "TTPT-V045-natural-4/natural-shard-4-cases/case-022.json",
+      "bytes": 30293,
+      "sha256": "50d4a614414b929d65ae3136302a5afa57c8688abaf98432fb949706cd86c2c0"
+    },
+    {
+      "file": "TTPT-V045-natural-4/natural-shard-4-cases/case-028.json",
+      "bytes": 30039,
+      "sha256": "053ee5590ca26a02554ac468aa795efac600aea99e898a13f70074efc8026e23"
+    },
+    {
+      "file": "TTPT-V045-natural-4/natural-shard-4-cases/case-034.json",
+      "bytes": 30467,
+      "sha256": "f8f205737bc8f1745bc24bd3f92d82c2439a754b3fefd9d9b1a98c2a4fcd2ed5"
+    },
+    {
+      "file": "TTPT-V045-natural-4/natural-shard-4-cases/case-040.json",
+      "bytes": 30011,
+      "sha256": "7faac18daf831a12a48e2ff808a60200b6a4283b639a5b7e2be9b066fe530064"
+    },
+    {
+      "file": "TTPT-V045-natural-4/natural-shard-4-cases/case-046.json",
+      "bytes": 30448,
+      "sha256": "28e44872a8d7b70a5016bdeb7981277268b17858a1dbd11e45c9b97ba06101e6"
+    },
+    {
+      "file": "TTPT-V045-natural-4/natural-shard-4-cases/case-052.json",
+      "bytes": 29934,
+      "sha256": "3798acf17f14ab8f25710af1a88a3a50d0774e580c7c3c77e7a2d900bdfc6b70"
+    },
+    {
+      "file": "TTPT-V045-natural-4/natural-shard-4-cases/case-058.json",
+      "bytes": 30491,
+      "sha256": "02a481a73ba8e12fcde2cb662f26e7f36f83dd2639024d9bd147a59fb3531953"
+    },
+    {
+      "file": "TTPT-V045-natural-4/natural-shard-4.json",
+      "bytes": 353001,
+      "sha256": "e0dc2c055221abdf41ddda36516d7b544f42ec1a4ddaf40623c523839540f2b4"
+    },
+    {
+      "file": "TTPT-V045-natural-5/natural-shard-5-cases/case-005.json",
+      "bytes": 30134,
+      "sha256": "9b9f70c8a1745dda31e5f8918f846afde90fd76dc44aa1951baf35be051c5128"
+    },
+    {
+      "file": "TTPT-V045-natural-5/natural-shard-5-cases/case-011.json",
+      "bytes": 30464,
+      "sha256": "a74bc76a0d40ee1e62205c571c6b4a9945d2304ed659b4b9704b69ac0f636902"
+    },
+    {
+      "file": "TTPT-V045-natural-5/natural-shard-5-cases/case-017.json",
+      "bytes": 29801,
+      "sha256": "3ebcda216e3ea8683cec80b7990a405e3c6489b14d6283c1d346f56860a6eb33"
+    },
+    {
+      "file": "TTPT-V045-natural-5/natural-shard-5-cases/case-023.json",
+      "bytes": 30251,
+      "sha256": "6f72d3f294bf88e817ffab4196f7a070461b3d16435ceb1ab19f913eb20f4727"
+    },
+    {
+      "file": "TTPT-V045-natural-5/natural-shard-5-cases/case-029.json",
+      "bytes": 29836,
+      "sha256": "2a85a52be1281064ac81ac2304b202dcb3d21b984e79efbd4d8f3572c51831ff"
+    },
+    {
+      "file": "TTPT-V045-natural-5/natural-shard-5-cases/case-035.json",
+      "bytes": 30280,
+      "sha256": "4300b1be251090902fdc04c5d49f6bcb74045ff7f70b12b2b95f56dc64f2453d"
+    },
+    {
+      "file": "TTPT-V045-natural-5/natural-shard-5-cases/case-041.json",
+      "bytes": 29846,
+      "sha256": "581559769b0a12e4c6ca8c5244380065d3c7e05c8320fe39156341e3bcc30017"
+    },
+    {
+      "file": "TTPT-V045-natural-5/natural-shard-5-cases/case-047.json",
+      "bytes": 30339,
+      "sha256": "4081ecd3757d8a4751c1e66c4f8b34faa9247dd0d0d5296f443e075e071818b2"
+    },
+    {
+      "file": "TTPT-V045-natural-5/natural-shard-5-cases/case-053.json",
+      "bytes": 29981,
+      "sha256": "17cbba099da963fb6e94655ed5773f561d1d67c6254bc99ff1fd433d95f16340"
+    },
+    {
+      "file": "TTPT-V045-natural-5/natural-shard-5-cases/case-059.json",
+      "bytes": 30411,
+      "sha256": "ac8d4dec884f293ab0180261226c8c671c53c4f67f13c4ddabce37360decc34b"
+    },
+    {
+      "file": "TTPT-V045-natural-5/natural-shard-5.json",
+      "bytes": 351657,
+      "sha256": "33389a5a277a36d9018c185a6a78b27edf4ec54460812462736e2f26c29969c7"
+    },
+    {
+      "file": "TTPT-V045-offline-automation/opt-offline-soak.json",
+      "bytes": 83732,
+      "sha256": "037e792f84f66be186918baaae30eec65807f27f03afa70ad372ccb2736d34c7"
+    }
+  ],
+  "errors": [],
+  "scope": "Six natural shards plus their 60 case files, and one complete offline matrix; no other artifact contents are read.",
+  "limitation": "This verifier establishes artifact consistency, not GitHub run authenticity or completion of unrelated release gates."
+}

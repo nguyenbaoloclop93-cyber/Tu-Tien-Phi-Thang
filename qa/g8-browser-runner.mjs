@@ -61,6 +61,7 @@ try{
  const binary=process.env.CHROME_PATH;
  if(!binary)throw Error('Set CHROME_PATH to installed Chrome/Chromium');
  browser=await chromium.launch({headless:true,executablePath:binary,args:['--no-sandbox','--disable-dev-shm-usage']});
+ summary.browser=await browser.version();summary.node=process.version;
  const context=await browser.newContext({viewport:{width:1440,height:900},serviceWorkers:'allow'});
  const page=await context.newPage(),peer=await context.newPage();
  page.on('pageerror',e=>summary.errors.push(String(e)));
@@ -106,6 +107,9 @@ try{
  if(summary.status!=='PASS')throw Error('Browser harness did not pass: '+summary.result);
 } catch(e){summary.reason=String(e.stack||e);if(summary.status==='BLOCKED')summary.status='FAIL'}
 finally{
+ summary.legacyResult=summary.result;
+ summary.completedChecks=summary.checks.length;
+ summary.result=summary.status==='PASS'?'Đạt '+summary.completedChecks+' kiểm tra trình duyệt.':'Hoàn thành '+summary.completedChecks+' kiểm tra; bộ kiểm thử chưa đạt.';
  await writeFile(DIR+'/browser.json',JSON.stringify(summary,null,2));
  if(browser)await browser.close().catch(()=>{});
  await stopPreview().catch(e=>{console.error('Local preview cleanup failed:',String(e));process.exitCode=1});

@@ -1,4 +1,4 @@
-const CACHE = "tu-tien-shell-0.4.5-beta.1-cancovungdao-2b58f2cba3c9";
+const CACHE = "tu-tien-shell-0.4.5-beta.1-cancovungdao-3986245a0a0f";
 const ASSETS = [
   "./adventure.css",
   "./app.js",

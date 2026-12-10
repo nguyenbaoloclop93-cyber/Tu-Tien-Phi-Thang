@@ -1,0 +1,193 @@
+{
+  "status": "FIXED_QA_RACE",
+  "candidateRuntimeCommit": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+  "changedByReviewer": [
+    "qa/v3-browser-checks.mjs"
+  ],
+  "qaSha256": "92220a632cbb5504600c9caa6c3faa214187cf7d1a709d545e8bcd0c77222548",
+  "rootCause": "Fixture inserted a preferred slot while initial app initialization was still selecting. Reload could occur after old page acquired a live lease but before selected-character state was ready to prepare reload handoff. The new page correctly became readonly. The previous test waited only for gate=open and a pre-existing unrelated Chọn label, so it continued mutation clicks without owning the writer.",
+  "before": {
+    "reproductions": [
+      "v3-run2.json",
+      "v3-short4.json"
+    ],
+    "clicks": [
+      {
+        "at": 722.8999999994412,
+        "act": "daoTab:heart",
+        "readonly": "true",
+        "profile": "Khảo nghiệm V3",
+        "toast": ""
+      },
+      {
+        "at": 762.2999999998137,
+        "act": "heartPath:resolve",
+        "readonly": "true",
+        "profile": "Khảo nghiệm V3",
+        "toast": ""
+      },
+      {
+        "at": 816.0999999996275,
+        "act": "heartTrial:fear",
+        "readonly": "true",
+        "profile": "Khảo nghiệm V3",
+        "toast": "Quyền ghi đã chuyển sang thẻ khác. Thẻ này đã dừng lưu; dữ liệu vẫn có thể xuất."
+      }
+    ],
+    "writer": {
+      "active": true,
+      "mine": false,
+      "epoch": 1,
+      "expiresAt": 1796869964858,
+      "owner": "ac202862-0e77-4178-bb47-c9328d1a7ab1"
+    },
+    "toast": "Quyền ghi đã chuyển sang thẻ khác. Thẻ này đã dừng lưu; dữ liệu vẫn có thể xuất.",
+    "persistedHeartPath": null,
+    "persistedInnerTrial": null
+  },
+  "fix": [
+    "Create fixture through actual two-step creator and await exact profile plus live owned writer.",
+    "Prepare synthetic progression through editSlot using the selected tab token, then perform orderly reload and assert owned writer again.",
+    "Wait for persisted heartPath, innerTrial step and first-clear count together with rendered controls before subsequent clicks.",
+    "Wait for persisted ascension stage and rendered next phase after each choice.",
+    "Preserve all six original checks; add failure state JSON and screenshot."
+  ],
+  "takeoverUsed": false,
+  "focusedVerification": {
+    "status": "PASS",
+    "elapsedMs": 38770,
+    "runs": [
+      {
+        "run": 1,
+        "cpuRate": 1,
+        "status": "PASS",
+        "checks": 6,
+        "ms": 3746
+      },
+      {
+        "run": 2,
+        "cpuRate": 1,
+        "status": "PASS",
+        "checks": 6,
+        "ms": 3613
+      },
+      {
+        "run": 3,
+        "cpuRate": 1,
+        "status": "PASS",
+        "checks": 6,
+        "ms": 3670
+      },
+      {
+        "run": 4,
+        "cpuRate": 1,
+        "status": "PASS",
+        "checks": 6,
+        "ms": 3663
+      },
+      {
+        "run": 5,
+        "cpuRate": 1,
+        "status": "PASS",
+        "checks": 6,
+        "ms": 3675
+      },
+      {
+        "run": 6,
+        "cpuRate": 4,
+        "status": "PASS",
+        "checks": 6,
+        "ms": 6260
+      },
+      {
+        "run": 7,
+        "cpuRate": 4,
+        "status": "PASS",
+        "checks": 6,
+        "ms": 7207
+      },
+      {
+        "run": 8,
+        "cpuRate": 4,
+        "status": "PASS",
+        "checks": 6,
+        "ms": 6701
+      }
+    ]
+  },
+  "runtimeEdited": false,
+  "runtimeManifestVerification": {
+    "sourceSha": "5cbee68b82de77b65604c0722cd1744a5eb8ea7d",
+    "files": 67,
+    "mismatches": []
+  },
+  "unifiedVerification": {
+    "status": "PASS",
+    "checks": 277,
+    "errors": [],
+    "suites": [
+      {
+        "name": "legacy application and IndexedDB",
+        "status": "PASS",
+        "checks": 55,
+        "elapsedMs": 60124
+      },
+      {
+        "name": "V3 compatibility",
+        "status": "PASS",
+        "checks": 6,
+        "elapsedMs": 3658
+      },
+      {
+        "name": "Qi precision",
+        "status": "PASS",
+        "checks": 4,
+        "elapsedMs": 469
+      },
+      {
+        "name": "UX002 application",
+        "status": "PASS",
+        "checks": 7,
+        "elapsedMs": 14204
+      },
+      {
+        "name": "Gate H migration and network outage",
+        "status": "PASS",
+        "checks": 9,
+        "elapsedMs": 2951
+      },
+      {
+        "name": "OPT safe PWA replacement with open tabs",
+        "status": "PASS",
+        "checks": 9,
+        "elapsedMs": 1373
+      },
+      {
+        "name": "EXP002 gameplay",
+        "status": "PASS",
+        "checks": 14,
+        "elapsedMs": 16519
+      },
+      {
+        "name": "OPT Thiên Đạo UI 2.0",
+        "status": "PASS",
+        "checks": 129,
+        "elapsedMs": 18733
+      },
+      {
+        "name": "OPT measured interaction reduction",
+        "status": "PASS",
+        "checks": 9,
+        "elapsedMs": 27571
+      },
+      {
+        "name": "OPT storage, 20k commits, handoff and recovery",
+        "status": "PASS",
+        "checks": 35,
+        "elapsedMs": 58461
+      }
+    ],
+    "evidence": "browser.json",
+    "qaSha256": "92220a632cbb5504600c9caa6c3faa214187cf7d1a709d545e8bcd0c77222548"
+  }
+}

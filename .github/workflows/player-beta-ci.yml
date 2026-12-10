@@ -95,7 +95,8 @@ jobs:
       - run: |
           npm ci
           npm install --no-save --package-lock=false playwright-core@1.56.1
-      - name: Real Chromium E2E
+      - name: Resolve Chromium executable
+        id: chromium
         shell: bash
         run: |
           set -euo pipefail
@@ -104,12 +105,18 @@ jobs:
             npx playwright-core install chromium
             CHROME_PATH="$HOME/.cache/ms-playwright/chromium-1194/chrome-linux/chrome"
           fi
-          export CHROME_PATH
-          node qa/g8-browser-runner.mjs
+          echo "CHROME_PATH=$CHROME_PATH" >> "$GITHUB_ENV"
+      - name: Real Chromium E2E
+        run: node qa/g8-browser-runner.mjs
+      - name: Measure R2 performance independently
+        id: performance
+        if: always() && steps.chromium.outcome == 'success'
+        run: |
           node qa/opt-core-performance.mjs .qa-baseline-v044 qa/results/opt-core-baseline.json
           node qa/opt-core-performance.mjs . qa/results/opt-core-candidate.json
           node qa/opt-browser-performance.mjs .qa-baseline-v044
       - name: Enforce R2 performance thresholds
+        if: always() && steps.performance.outcome == 'success'
         run: node qa/opt-performance-gate.mjs
       - name: Upload browser evidence
         if: always()
@@ -118,7 +125,8 @@ jobs:
           name: TTPT-V045-chromium
           path: |
             qa/results/browser.*
-            qa/results/v3-playable.png
+            qa/results/v3-*.json
+            qa/results/v3-*.png
             qa/results/qi-browser.json
             qa/results/ux002-browser.json
             qa/results/ux002-mobile.png
@@ -163,3 +171,36 @@ jobs:
           path: qa/results/natural-shard-*
           retention-days: 30
           if-no-files-found: error
+
+  verify-economy-evidence:
+    name: Verify exact-SHA economy artifact coverage
+    needs: [natural-r2, offline-automation]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: TTPT-V045-natural-*
+          path: qa-ci-input
+      - uses: actions/download-artifact@v4
+        with:
+          name: TTPT-V045-offline-automation
+          path: qa-ci-input/TTPT-V045-offline-automation
+      - name: Require all 60 natural cases and the full 24-case offline matrix
+        shell: bash
+        run: |
+          mkdir -p qa/results
+          node qa/verify-opt-ci.mjs qa-ci-input "$GITHUB_SHA" | tee qa/results/opt-ci-economy-verification.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: TTPT-V045-economy-verification
+          path: qa/results/opt-ci-economy-verification.json
+          if-no-files-found: error
+          retention-days: 30
