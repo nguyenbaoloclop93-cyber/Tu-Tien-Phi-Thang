@@ -1,0 +1,61 @@
+{
+  "schema": "ttpt-cloud-preview-smoke-v1",
+  "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "deployment_id": "dpl_Q88EkuqYNgQBGrjDFnJayoLrN6Ns",
+  "url": "https://tu-tien-phi-thang-beta-6o5mhh4dw-tu-tien-phi-thang.vercel.app/",
+  "browser": "Cloud Chromium normal existing signed-in session",
+  "synthetic_only": true,
+  "initial_state": "Khách vãng lai; Chưa có nhân vật",
+  "character": "QA V045 Gate HI",
+  "seed": "ttpt-v045-gate-hi-preview-20261210",
+  "checks": [
+    {
+      "name": "startup_version",
+      "status": "PASS",
+      "observation": "V0.4.5-beta.1 Căn Cơ Vững Đạo rendered; account access gate open."
+    },
+    {
+      "name": "create_character",
+      "status": "PASS",
+      "observation": "Two-step creation succeeded; character shown; realm Phàm Nhân; initial12linhthạch."
+    },
+    {
+      "name": "five_new_routes",
+      "status": "PASS",
+      "observation": [
+        "Thiên Cơ24functions/6strategies",
+        "Động phủ0/40levels",
+        "Kỳ ngộ3choices",
+        "Vấn Đạo Tháp100floors",
+        "Tu hành kýperiodstats"
+      ]
+    },
+    {
+      "name": "manual_save_health",
+      "status": "PASS",
+      "observation": "Bản lưu hiện tại đọc được; backup Đọc được; saveVersion8;9writes;18.05KB; current tab writer."
+    },
+    {
+      "name": "reload_retention",
+      "status": "PASS",
+      "observation": "Character retained; offline modal3seconds,+8Qi,0currency,0items."
+    },
+    {
+      "name": "pwa_ui_ready",
+      "status": "PASS",
+      "observation": "Đã tải đủ tài nguyên; current open session may continue offline; fresh start requires access verification."
+    },
+    {
+      "name": "game_console_errors",
+      "status": "PASS",
+      "observation": "dev.logs filtered to Preview origin returned[]; unrelated chrome-extension metadata messages observed separately."
+    }
+  ],
+  "status": "PASS_OBSERVED_CHECKS",
+  "limitations": [
+    "Fresh executor browser is SSO-blocked and has no user session; no share/bypass/cookie transfer used.",
+    "This record covers observed UI flow, not full147served-byte hash verification.",
+    "No new live offline network simulation or import/export assertion in this record yet.",
+    "CI/source/build evidence remains linked separately; no claim of zero errors for all users."
+  ]
+}

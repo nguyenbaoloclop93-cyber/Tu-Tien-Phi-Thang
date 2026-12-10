@@ -1,0 +1,123 @@
+{
+  "schema": "ttpt-preview-cua-evidence-v1",
+  "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "deployment_id": "dpl_Q88EkuqYNgQBGrjDFnJayoLrN6Ns",
+  "url": "https://tu-tien-phi-thang-beta-6o5mhh4dw-tu-tien-phi-thang.vercel.app/",
+  "observed_at": "2026-12-10T07:07:29.058Z",
+  "authentication": "Existing signed-in cloud browser; no shared access link or exported credentials.",
+  "asset_measurement": "SHA256 of UTF-8 plain-document text observed through authenticated browser, matched against CI compiled output. Custom pure hash checked against SHA256 abc vector.",
+  "assets": [
+    {
+      "path": "start.js",
+      "bytes": 1599,
+      "sha256": "bcb37f7403c2498d738a2ca82426bbec040b266a31363e45ecd8ffaf92bc59c7"
+    },
+    {
+      "path": "app.js",
+      "bytes": 34438,
+      "sha256": "91e2973b0214edf9f9d6851731a8c0e5e30fd6fa01eb25ff97a97abb61201684"
+    },
+    {
+      "path": "session.js",
+      "bytes": 822,
+      "sha256": "dc35c4e8213cccb4add6fa5ea88c7af0cf3890097c24aa5f2eb3e44f802566e3"
+    },
+    {
+      "path": "scope.js",
+      "bytes": 741,
+      "sha256": "b6e59b7948aa14667397ce011923b0cafef99e49b94696fddedd78c2d7625d1d"
+    },
+    {
+      "path": "access-check.json",
+      "bytes": 118,
+      "sha256": "165a0e0a9e3dd400f86bbe16d6d6059b6e9ae9b3bfaf73c00647a5872c1c40f7"
+    },
+    {
+      "path": "game/storage.js",
+      "bytes": 778,
+      "sha256": "a2e7d4f152f3c0a74e2be4fe9dadc558fa8c7e1d5252ca475eb8afb71e2c9e68"
+    },
+    {
+      "path": "game/eager-core.js",
+      "bytes": 493945,
+      "sha256": "d4b10de1118e7facc3c0451ba383eca21c6cdc50de2aa5d9a961a52552fec440",
+      "method": "SHA256 within read-only DOM scope"
+    },
+    {
+      "path": "game/rollback-storage.js",
+      "bytes": 3899,
+      "sha256": "2ceadb4b76002df62f4baf520d64c9101cc316a74cf046492f8ec58b91a18a29"
+    },
+    {
+      "path": "recovery.js",
+      "bytes": 3903,
+      "sha256": "cdce942e45698c4f212f1f4cea86597578dfd19fd497c8b1173553ee4cb13cfe"
+    },
+    {
+      "path": "ui/page-loader.js",
+      "bytes": 4091,
+      "sha256": "029dc9c5a13b084341d508270e525b7067f37ab866fb0f0bdd461a069ac9ae5d"
+    },
+    {
+      "path": "ui/optimization-views.js",
+      "bytes": 33981,
+      "sha256": "dbb0760c84e1cfba09692725e093f3932eb936009913ce9f7431b96292fc804e"
+    },
+    {
+      "path": "ui/optimization-actions.js",
+      "bytes": 8078,
+      "sha256": "e7c4a911ea3f6ec1ec054cc33d32e7979cceb9787a1659c273597e470a72f7fc"
+    },
+    {
+      "path": "app.css",
+      "bytes": 73550,
+      "sha256": "80bcb6b439856e67189db0e46a66b3a1ab8b3ca92616a760ce0d1e9aa9ba7b06"
+    }
+  ],
+  "ui_checks": [
+    {
+      "name": "version",
+      "status": "PASS",
+      "observation": "V0.4.5-beta.1 Căn Cơ Vững Đạo"
+    },
+    {
+      "name": "automation",
+      "status": "PASS",
+      "observation": "24 actions, six profiles, controls disabled while another tab is writer"
+    },
+    {
+      "name": "save_health",
+      "status": "PASS",
+      "observation": "Synthetic character QA V045 Gate HI; saveVersion 8; current and backup readable; 234 writes observed"
+    },
+    {
+      "name": "pwa_ready",
+      "status": "PASS",
+      "observation": "UI reports all assets loaded and existing open session can continue offline"
+    },
+    {
+      "name": "origin_console",
+      "status": "PASS",
+      "observation": "Only unrelated chrome-extension metadata errors observed, no game origin error in captured window"
+    }
+  ],
+  "limitations": [
+    "13 selected critical text assets checked via browser; direct sw.js document navigation blocked by client policy, not retried or bypassed. Full bundle identity is also attested by build log clientSha256.",
+    "Local browser install succeeded but host denies local Chromium launch; existing authenticated cloud browser used.",
+    "Prior exact-source cloud create/save/reload smoke reused; no physical-device evidence."
+  ],
+  "measurement_resolution": {
+    "path": "game/eager-core.js",
+    "initial_returned_text_measurement": {
+      "path": "game/eager-core.js",
+      "bytes": 223488,
+      "sha256": "f475df31d10009f034194bd57041091fda461816460a390bc0e0fef683bbd176"
+    },
+    "cause": "Browser tool truncates large returned text; full DOM length observed 461618 characters. SHA256 computed inside read-only DOM scope without returning source text.",
+    "resolved": true
+  },
+  "asset_result": {
+    "passed": 13,
+    "failed": 0
+  }
+}

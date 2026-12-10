@@ -5,7 +5,7 @@
   "approved_scope": "beta_after_qa",
   "approval": {
     "source": "current_user_request",
-    "reference": "PHÊ DUYỆT TTPT-OPT-001-R2 – V0.4.5 Căn Cơ Vững Đạo; tiếp tục tự động đến Gate I, Beta chỉ sau đủ release gates và không P0/P1. Bổ sung trong phiên 10/12/2026: xử lý hai mục tiêu khởi động/bộ nhớ; người dùng yêu cầu giảm mốc khởi động từ 30% xuống 20%. Hồ sơ điều chỉnh: docs/qa/opt-r2-boot-heap/acceptance-adjustment-20261210.json.",
+    "reference": "PHÊ DUYỆT TTPT-OPT-001-R2 – V0.4.5 Căn Cơ Vững Đạo; tiếp tục tự động đến Gate I, Beta chỉ sau đủ release gates và không P0/P1. Bổ sung trong phiên 10/12/2026: xử lý hai mục tiêu khởi động/bộ nhớ; người dùng yêu cầu giảm mốc khởi động từ 30% xuống 20%. Hồ sơ điều chỉnh: docs/qa/opt-r2-boot-heap/acceptance-adjustment-20261210.json.; Current user 10/12/2026: @Tu Tiên DevOps Tiến hành các bước cuối cùng và cập nhật trên Beta.",
     "release_authorized": true
   },
   "source_branch": "feature/ttpt-opt-001-v045",
@@ -92,20 +92,22 @@
       "reason": "Workflow 48474147331 trên đúng a69dd2d hoàn tất SUCCESS, cả 10 job đạt; source/runtime/browser manifests thống nhất. Không có P0/P1 mở được biết trong phạm vi đã kiểm."
     },
     "H": {
-      "status": "NOT_STARTED",
+      "status": "IN_PROGRESS",
       "required": true,
       "evidence": [
-        "docs/qa/opt-r2-a69dd2d/protected-state.json"
+        "docs/releases/v0.4.5/preview-live-checks.json",
+        "docs/releases/v0.4.5/prior-cloud-preview-smoke.json",
+        "docs/releases/v0.4.5/preview-build-logs.json",
+        "docs/releases/v0.4.5/recovery-live-checks.json",
+        "docs/releases/v0.4.5/recovery-provider-files.json"
       ],
-      "reason": "A–G đã đạt. Đợt xử lý hai mục tiêu nền kết thúc ở mã nguồn và CI; chưa tạo Preview hoặc phát hành Beta cho a69dd2d. Quyền R2 trước đây được giữ, không yêu cầu phê duyệt lại."
+      "reason": "READY_FOR_BETA: Preview đúng a69dd2d và compiled client CI; 13 tài nguyên trọng yếu SHA256 khớp, live UI/save/PWA đạt theo phạm vi. Recovery chỉ đọc đã có deployment READY, đúng bundle, reader/worker hoạt động. Chưa chuyển alias Beta."
     },
     "I": {
       "status": "NOT_STARTED",
       "required": true,
-      "evidence": [
-        "docs/qa/opt-r2-a69dd2d/protected-state.json"
-      ],
-      "reason": "Chưa có deployment a69dd2d để kiểm hậu phát hành. Beta hiện hữu vẫn e8d5584; suite có tên Gate H trong browser QA không phải bằng chứng release H/I."
+      "evidence": [],
+      "reason": "Chỉ thực hiện sau khi chuyển Beta sang deployment đã nghiệm thu."
     }
   },
   "tests": [
@@ -295,30 +297,97 @@
       "passed": 1,
       "failed": 0,
       "skipped": 0
+    },
+    {
+      "id": "preview-live-assets",
+      "name": "13 exact critical text assets and authenticated live UI",
+      "kind": "browser",
+      "required": true,
+      "status": "PASS",
+      "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "command": "Authenticated Cloud Browser: read-only DOM SHA256 plus UI navigation, data-health inspection",
+      "environment": "Synthetic data only; existing authenticated Cloud Chromium for live checks; unchanged local Chromium recovery matrix reused with exact artifact hash",
+      "config_sha256": "3c63a1792b9d04cfaa61cddf62bb57ecb7a76fe648e682176e71d5ae3bab2352",
+      "run_at": "2026-12-10T14:11:07+07:00",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/preview-live-checks.json",
+      "ci_url": null,
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "recovery-bundle-local",
+      "name": "22 unchanged recovery packaging assertions; DB2/3/4 and 12 UI exports",
+      "kind": "browser",
+      "required": true,
+      "status": "PASS",
+      "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "command": "node evidence/release-a69dd2d/recovery-deployment/smoke-recovery.mjs",
+      "environment": "Synthetic data only; existing authenticated Cloud Chromium for live checks; unchanged local Chromium recovery matrix reused with exact artifact hash",
+      "config_sha256": "93209d7b6591045a36b40a4750b921aaff498cc6163e99261881af4a4f1f723e",
+      "run_at": "2026-12-10T05:11:45.811Z",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/recovery-smoke-results.json",
+      "ci_url": null,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0
+    },
+    {
+      "id": "recovery-live-reader",
+      "name": "4 live protected recovery reader/worker/error observations",
+      "kind": "browser",
+      "required": true,
+      "status": "PASS",
+      "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "command": "Authenticated Cloud Browser: open recovery root and recovery.html; inspect rendered gate/worker identity and logs",
+      "environment": "Synthetic data only; existing authenticated Cloud Chromium for live checks; unchanged local Chromium recovery matrix reused with exact artifact hash",
+      "config_sha256": "22d99828e835e0da4ff7a078e490686c5fa75b143f4060f20a04ac126b9e4b9f",
+      "run_at": "2026-12-10T14:11:07+07:00",
+      "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/recovery-live-checks.json",
+      "ci_url": null,
+      "passed": 4,
+      "failed": 0,
+      "skipped": 0
     }
   ],
   "deployment": {
-    "target": "none",
-    "provider_target": null,
+    "target": "preview",
+    "provider_target": "preview",
     "project_id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
     "team_id": "team_WJHUbpCITz1QXnV9yj41J2Bx",
-    "id": null,
-    "url": null,
-    "source_sha": null,
-    "status": "NOT_STARTED",
-    "verified_at": null,
+    "id": "dpl_Q88EkuqYNgQBGrjDFnJayoLrN6Ns",
+    "url": "https://tu-tien-phi-thang-beta-6o5mhh4dw-tu-tien-phi-thang.vercel.app/",
+    "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "status": "READY",
+    "verified_at": "2026-12-10T14:11:07+07:00",
     "alias_verified": false,
-    "checks": [],
+    "checks": [
+      {
+        "name": "preview-source-build-and-critical-assets",
+        "status": "PASS",
+        "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/preview-live-checks.json"
+      },
+      {
+        "name": "preview-synthetic-ui-save-reload",
+        "status": "PASS",
+        "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/prior-cloud-preview-smoke.json"
+      },
+      {
+        "name": "compatible-readonly-recovery-deployment",
+        "status": "PASS",
+        "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/recovery-live-checks.json"
+      }
+    ],
     "rollback": {
-      "deployment_id": null,
-      "source_sha": null,
-      "save_compatible": false
+      "deployment_id": "dpl_91pJHMeLpQPdDF755Kp8SexZafVN",
+      "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "save_compatible": true
     }
   },
   "save": {
     "observed_version": 8,
     "target_version": 8,
-    "migration_policy": "Giữ saveVersion 8, optimization.version 1 tùy chọn; IndexedDB schema 3 additive. Current/backup/revision/receipts/preserved atomic; giữ unknown keys và raw originals. Không hạ schema hoặc xóa DB khi rollback; dùng compatible read-only recovery reader.",
+    "migration_policy": "Giữ saveVersion 8, optimization.version 1 tùy chọn; IndexedDB schema 3 additive. Current/backup/revision/receipts/preserved atomic; giữ unknown keys và raw originals. Không hạ schema hoặc xóa DB khi rollback; dùng compatible read-only recovery reader. Recovery deployment dpl_91pJHMeLpQPdDF755Kp8SexZafVN là reader chỉ đọc/xuất, bảo toàn DB2/3/4; không phải gameplay rollback. Không quay về engine V044 DB2 sau nâng DB3. Khi kích hoạt recovery, đóng tab gameplay cũ; dùng forward fix tương thích để chơi tiếp.",
     "backup_ref": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/a69dd2daa50a2fb6d41175583e40cd285f788cd6/docs/RECOVERY_OPT_STORAGE.md"
   },
   "risks": [
@@ -369,6 +438,12 @@
       "severity": "P2",
       "status": "RESOLVED",
       "description": "Harness chờ route và tiêu đề trang thật thay vì desktop nav bị ẩn. Giữ mọi assertion; CI a69 đạt310 checks."
+    },
+    {
+      "id": "RECOVERY-READONLY-LIMIT",
+      "severity": "P2",
+      "status": "OPEN",
+      "description": "Fallback is deployed readonly export reader, not resumed gameplay. Close already-running game tabs when activating recovery, then use compatible forward fix. Local DB2/3/4 matrix and live empty-store activation are separate evidence."
     }
   ],
   "artifacts": [
@@ -443,18 +518,23 @@
       "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48474147331/artifacts/16365969605",
       "sha256": "a38bfc359482b8056d2f90897a6458452b655510279bd29121ea027a9d59605d",
       "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+    },
+    {
+      "id": "V045-recovery-manifest",
+      "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/feature/ttpt-opt-001-v045/docs/releases/v0.4.5/recovery-manifest.json",
+      "sha256": "b5d6221d278660839f4407b5938318e4ef0b9676e0f8645b874f8d9bc21e7896",
+      "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
     }
   ],
   "next_actions": [
-    "Hai mục tiêu khởi động/bộ nhớ đã hoàn thành; dùng SOURCE_SHA a69dd2d và compiled client c0b653cd cho bước phát triển/release tiếp theo, không gán lại evidence cho nguồn runtime khác.",
-    "Nếu tiếp tục quy trình phát hành R2 đã được duyệt: thực hiện GateH Preview đúngSHA, synthetic live smoke, rollback compatibility, rồi Beta theo quyền hiện có; GateI chỉ sau deployment và alias được xác minh.",
-    "Giữ main, consolidated-source, STABLE và V0.5.0 độc lập; mọi tích hợp tiếp theo cần đối chiếu base/source/checkpoint. Không lặp kiểm thử còn hiệu lực nếu runtime và cấu hình không đổi."
+    "Promote only dpl_Q88EkuqYNgQBGrjDFnJayoLrN6Ns to existing Beta project after a fresh alias check; source remains a69dd2d.",
+    "Verify alias/source, live HTTP assets, synthetic UI/save/reload/export and runtime observation window; then mark H/I and persist final checkpoint."
   ],
-  "updated_at": "2026-12-10T11:56:23+07:00",
+  "updated_at": "2026-12-10T14:11:07+07:00",
   "observations": {
-    "observed_head_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
-    "checkpoint_source_sha": "aca5c493591d68cd2e981982ad82fedf5ad86c3e",
+    "observed_head_sha": "18e2418c72f60a77af6749cb8e14c17fcd14ba7a",
+    "checkpoint_source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
     "beta_sha": "e8d55847901d47d1b8a22caa79dd65c05a338165",
-    "observed_at": "2026-12-10T04:49:52Z"
+    "observed_at": "2026-12-10T14:11:07+07:00"
   }
 }

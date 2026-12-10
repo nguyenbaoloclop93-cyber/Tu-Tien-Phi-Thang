@@ -1,0 +1,91 @@
+{
+  "schema": "ttpt-readonly-recovery-artifact-v1",
+  "sourceCommit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "inputClientSha256": "c0b653cd9caaadf9110528c03264a476f3f8f36fe30f806e5fac3e92f651ff73",
+  "recoveryIdentity": "468222781999adb5913c4f94ab641499fedae82d813ce7c0e2e177569a08b6e3",
+  "bundleSha256": "2ee8eda996588a113b5318a9b342a66975d3ae98c709502444d11903d487936c",
+  "fileCount": 11,
+  "totalBytes": 34193,
+  "mode": "readonly-recovery",
+  "saveVersion": 8,
+  "databaseVersions": "existing version, no requested upgrade/downgrade",
+  "files": [
+    {
+      "path": "access-check.json",
+      "bytes": 118,
+      "sha256": "165a0e0a9e3dd400f86bbe16d6d6059b6e9ae9b3bfaf73c00647a5872c1c40f7",
+      "sha1": "428581b1492a0788718c927153f04ff19f2cfaab",
+      "origin": "exact-ci-output"
+    },
+    {
+      "path": "assets/icon-192.png",
+      "bytes": 12747,
+      "sha256": "8d6dff3779347886ce4c821f6dd0179ed41298bb0c335f7ea563a8a3c6f1748b",
+      "sha1": "abe819fdd78690e022304cc182f3aa8aadd9930a",
+      "origin": "exact-ci-output"
+    },
+    {
+      "path": "game/rollback-storage.js",
+      "bytes": 3899,
+      "sha256": "2ceadb4b76002df62f4baf520d64c9101cc316a74cf046492f8ec58b91a18a29",
+      "sha1": "aee4c478e1b6362234fca6ab3db9e76b53c8f47c",
+      "origin": "exact-ci-output"
+    },
+    {
+      "path": "index.html",
+      "bytes": 2013,
+      "sha256": "512ebf35b5a09d740cb641493d17ec7a389ce1c7ea5d150844e3396a5b5ef92f",
+      "sha1": "d8cd624e8f8ef1174683a93bb0a08a39fcf80f33",
+      "origin": "ci-recovery-html-with-bootstrap"
+    },
+    {
+      "path": "recovery-bootstrap.js",
+      "bytes": 1971,
+      "sha256": "440085fd0eea3cbe645c989687995959da27b485b415e8f0a86472ca38c86fe7",
+      "sha1": "540ffc71cc4509e5216b78d0f6d6e7bb05bcc571",
+      "origin": "recovery-recipe"
+    },
+    {
+      "path": "recovery.css",
+      "bytes": 1991,
+      "sha256": "7bd965d77e0f484507acec418e32a41ccd14c4ecfdf40cc81dcefbf46f284946",
+      "sha1": "f4bf1a66f0166eea52263ec08b147804f03a6bdb",
+      "origin": "exact-ci-output"
+    },
+    {
+      "path": "recovery.html",
+      "bytes": 2013,
+      "sha256": "512ebf35b5a09d740cb641493d17ec7a389ce1c7ea5d150844e3396a5b5ef92f",
+      "sha1": "d8cd624e8f8ef1174683a93bb0a08a39fcf80f33",
+      "origin": "ci-recovery-html-with-bootstrap"
+    },
+    {
+      "path": "recovery.js",
+      "bytes": 3903,
+      "sha256": "cdce942e45698c4f212f1f4cea86597578dfd19fd497c8b1173553ee4cb13cfe",
+      "sha1": "aba4d6a14e58fd0d7b4e040cab3eb6a8c9ff2fb9",
+      "origin": "exact-ci-output"
+    },
+    {
+      "path": "scope.js",
+      "bytes": 741,
+      "sha256": "b6e59b7948aa14667397ce011923b0cafef99e49b94696fddedd78c2d7625d1d",
+      "sha1": "4e26f2ef4c5d1ace024724a2f34821251fdab72c",
+      "origin": "exact-ci-output"
+    },
+    {
+      "path": "session.js",
+      "bytes": 822,
+      "sha256": "dc35c4e8213cccb4add6fa5ea88c7af0cf3890097c24aa5f2eb3e44f802566e3",
+      "sha1": "9d14f05d585fbd81451721c18deae96e6612cbb8",
+      "origin": "exact-ci-output"
+    },
+    {
+      "path": "sw.js",
+      "bytes": 3975,
+      "sha256": "04ca0b457dd92273518ada1bf5a791af4d215ea43957beddcbdff0e6209d2443",
+      "sha1": "9b9dd848fedf76ca1c7a43aa9951eea0a6e2ce7c",
+      "origin": "recovery-recipe"
+    }
+  ]
+}

@@ -1,0 +1,192 @@
+{
+  "status": "IDENTITY_VERIFIED_WITH_DOCUMENTED_CONFIG_NORMALIZATION",
+  "reviewedAt": "2026-12-10T05:08:36.118590+00:00",
+  "reviewScope": "Read-only independent create-request, Vercel metadata, build-log, source-config and CI identity comparison. No settings changes, deployment, build or tests performed.",
+  "preview": {
+    "id": "dpl_Q88EkuqYNgQBGrjDFnJayoLrN6Ns",
+    "name": "tu-tien-phi-thang-beta",
+    "url": "tu-tien-phi-thang-beta-6o5mhh4dw-tu-tien-phi-thang.vercel.app",
+    "state": "READY",
+    "readyState": "READY",
+    "target": null,
+    "project": {
+      "id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+      "name": "tu-tien-phi-thang-beta",
+      "framework": null
+    },
+    "meta": {
+      "githubCommitRef": "feature/ttpt-opt-001-v045",
+      "githubCommitSha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "githubCommitMessage": "perf(v045): preserve exact cultivation and apply approved 20% boot target\n\nReplace per-second division/modulo with exact bounded critical-hit counting; preserve every seeded roll, partial millisecond and Qi carry. Add 12 immutable V044 boundary cases for canonical and compiled runtime.\n\nFix legac...",
+      "githubRepo": "Tu-Tien-Phi-Thang",
+      "githubOrg": "nguyenbaoloclop93-cyber"
+    },
+    "alias": [
+      "tu-tien-phi-thang-beta-git-feature-ttp-0649b1-tu-tien-phi-thang.vercel.app"
+    ],
+    "createdAt": 1796879132844,
+    "ready": 1796879140472
+  },
+  "sourceIdentity": {
+    "expectedSha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "actualGitMetadataSha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "requestPinnedExactSha": true,
+    "withLatestCommit": false,
+    "cloneLogMatches": true,
+    "sourceIsDocsHead": false,
+    "ciRun": 48474147331,
+    "ciManifestSourceCommit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6"
+  },
+  "build": {
+    "status": "PASS",
+    "clientSha256": "c0b653cd9caaadf9110528c03264a476f3f8f36fe30f806e5fac3e92f651ff73",
+    "clientSha256MatchesCi": true,
+    "publicAssets": 147,
+    "eagerModules": 9,
+    "precacheAssets": 143,
+    "cacheName": "tu-tien-shell-0.4.5-beta.1-cancovungdao-76efb24494f9",
+    "cacheNameMatchesCiWorker": true,
+    "compiler": {
+      "name": "esbuild",
+      "version": "0.28.2",
+      "mode": "private-game-core",
+      "options": {
+        "format": "esm",
+        "target": "esnext",
+        "charset": "utf8",
+        "minifyWhitespace": true,
+        "minifySyntax": false,
+        "minifyIdentifiers": false,
+        "aggregateKeepNames": true,
+        "aggregateMinifyIdentifiers": true,
+        "parser": "acorn@8.15.0"
+      }
+    },
+    "compilerMatchesCi": true,
+    "installCommandObserved": "npm ci --include=dev",
+    "requestedNodeVersion": "24.x",
+    "liveProjectDefaultNodeVersion": "26.x",
+    "actualBuildNodeVersion": "Not printed by the captured build logs or exposed by the deployment response; do not claim an observed patch version.",
+    "npmWarnings": [
+      "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.",
+      "npm warn install-scripts 1 package has install scripts not yet covered by allowScripts:",
+      "npm warn install-scripts   esbuild@0.28.2 (postinstall: node install.js)",
+      "npm warn install-scripts",
+      "npm warn install-scripts Run `npm install-scripts ls` to review, or `npm install-scripts approve <pkg>` to allow.",
+      "npm warn Unknown env config \"cache-dir\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options."
+    ]
+  },
+  "canonicalBuildDifference": {
+    "ciCanonicalSha256": "241433c7b4ea5506a504fd4c4174d9a7fd488b588920a21763f95ee82f58db55",
+    "previewCanonicalSha256": "d0c17b21080c4391c62de306074ba6096afabc65862850d538dd1b609b55a354",
+    "exactReconstructionSha256": "d0c17b21080c4391c62de306074ba6096afabc65862850d538dd1b609b55a354",
+    "explained": true,
+    "changedRecord": "vercel.json",
+    "ciRecord": {
+      "bytes": 129,
+      "sha256": "7369dcbf387206113c05a3954280929b6d3f852194c558f9c4cdbdad208c51a2"
+    },
+    "reconstructedBuildRecord": {
+      "bytes": 107,
+      "sha256": "ef774c361092079b5f46ece802dd29332b1274ade63f2a5b466889222f9cc93e"
+    },
+    "transformation": "Same JSON object serialized compactly with one trailing newline: 129 bytes to 107 bytes.",
+    "configSemanticsUnchanged": true,
+    "gitDeploymentEnabled": false,
+    "buildCommand": "npm run build",
+    "outputDirectory": ".build/runtime/dist",
+    "unchangedSourceRecordsUsedInReconstruction": 222,
+    "evidenceStrength": "Replacing only this record in the CI source table reproduces the observed Preview canonical SHA-256 exactly. This is a cryptographic aggregate reconstruction, not a claim that the remote file was downloaded.",
+    "reconstructedConfig": "/workspace/scratch/7ecfcb52a525/evidence/release-a69dd2d/preview-vercel-config-reconstructed.json"
+  },
+  "sourceFileApi": {
+    "retrievalSucceeded": false,
+    "responses": {
+      "vercel.json": {
+        "status": 404,
+        "code": "not_found",
+        "message": "Vercel API request failed (404: not_found). File not found: vercel.json"
+      },
+      "package.json": {
+        "status": 404,
+        "code": "not_found",
+        "message": "Vercel API request failed (404: not_found). File not found: package.json"
+      },
+      ".build/runtime/build-manifest.json": {
+        "message": "Vercel API request failed (404: not_found). File not found: build-manifest.json",
+        "recovery": "Check the API message, arguments, target team and resource state. Correct the request before retrying.",
+        "remediation": {
+          "action": "correct_request"
+        },
+        "status": 404,
+        "code": "not_found",
+        "operation": "GET /v8/deployments/{id}/files/{fileId}",
+        "requestId": "iad1:sin1:iad1:sfo1::p57wg-1796879263500-7e09587ef84b"
+      },
+      "source-tree": {
+        "message": "Vercel API request failed (404: not_found). File tree not found",
+        "recovery": "Check the API message, arguments, target team and resource state. Correct the request before retrying.",
+        "remediation": {
+          "action": "correct_request"
+        },
+        "status": 404,
+        "code": "not_found",
+        "operation": "GET /v6/deployments/{id}/files",
+        "requestId": "iad1:sin1:iad1:sfo1::8rlnd-1796879237057-0e1a77545104"
+      }
+    },
+    "limitation": "Source tree, vercel.json, package.json and generated build-manifest.json returned 404. No credentials or unrelated source files were requested.",
+    "remoteGeneratedManifestSourceCommit": "Not observed. The source vercel.json buildCommand is npm run build and can override the requested command wrapper; do not assume TTPT_SOURCE_SHA reached the build from the request alone.",
+    "remainingNeed": "No additional source-file download is required to explain the observed canonical difference: exact aggregate reconstruction and actual Git SHA identify it. Keep the manifest-field observation limitation explicit."
+  },
+  "configurationScope": {
+    "projectId": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+    "teamId": "team_WJHUbpCITz1QXnV9yj41J2Bx",
+    "previewOnly": true,
+    "betaAliasUnchanged": {
+      "alias": "tu-tien-phi-thang-beta.vercel.app",
+      "deploymentId": "dpl_wgYwiU1x4SZ5tRCpnzsALxMpy3ut",
+      "projectId": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+      "deployment": {
+        "id": "dpl_wgYwiU1x4SZ5tRCpnzsALxMpy3ut",
+        "url": "tu-tien-phi-thang-beta-q5pkutds8-tu-tien-phi-thang.vercel.app"
+      }
+    },
+    "projectDefaultNodeUnchanged": true,
+    "createProjectSettingsKeys": [
+      "buildCommand",
+      "framework",
+      "installCommand",
+      "nodeVersion",
+      "outputDirectory"
+    ],
+    "autoDeploySettingInFrozenSource": false,
+    "autoDeployEnablingMutationFound": false,
+    "stableTargetInCreateRequest": false,
+    "stableNote": "Request targets only the Vercel Beta project. This review made no Sites/STABLE calls and does not claim a fresh independent STABLE content measurement."
+  },
+  "blockersFromIdentityReview": [],
+  "stillRequiredBeforePromote": [
+    "Root must finish actual Preview public-asset hash checks against all 147 CI assets.",
+    "Synthetic Preview smoke and concrete compatible recovery/rollback verification remain separate Gate H work.",
+    "Re-read the Beta alias immediately before changing traffic; this receipt observes the existing predecessor deployment."
+  ],
+  "receiptFiles": {
+    "preview-create.json": {
+      "bytes": 2738,
+      "sha256": "c6f9bdcddf5d0fe3d835ebaadc2452ff24d1724b68e98eb3a893472cf619c659"
+    },
+    "preview-ready.json": {
+      "bytes": 1689,
+      "sha256": "e8636e0683c6390e215cc4f99fe9223fa5679f06be51286783c5b6efc5db7a4d"
+    },
+    "preview-build-events.json": {
+      "bytes": 11005,
+      "sha256": "5333a92628f6d7771cee4b39cf0ca77363b0e6a4ca13b7d71e5f80515d79642a"
+    },
+    "preview-identity-api-receipt.json": {
+      "bytes": 3463,
+      "sha256": "4c3f3de5a23d5028a9b743cc9891dc396dfea0cdecb62b249fe6e91fe44981f1"
+    }
+  }
+}

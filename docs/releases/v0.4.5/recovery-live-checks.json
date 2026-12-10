@@ -1,0 +1,49 @@
+{
+  "schema": "ttpt-recovery-live-observation-v1",
+  "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "deployment_id": "dpl_91pJHMeLpQPdDF755Kp8SexZafVN",
+  "url": "https://tu-tien-phi-thang-beta-6bsayrik4-tu-tien-phi-thang.vercel.app/",
+  "observed_at": "2026-12-10T07:09:46.593Z",
+  "status": "PASS",
+  "scope": "authenticated-live-empty-store-smoke",
+  "browser": "Existing authenticated Cloud Chromium; no shared link/credential export",
+  "checks": [
+    {
+      "name": "root_reader",
+      "status": "PASS",
+      "observation": "Root opens Giữ trọn hành trình tu đạo; access gate open; readonly notice; no character on isolated origin"
+    },
+    {
+      "name": "recovery_html",
+      "status": "PASS",
+      "observation": "/recovery.html renders same reader; empty store; access gate open"
+    },
+    {
+      "name": "recovery_worker",
+      "status": "PASS",
+      "observation": "DOM recoveryWorker and recoveryArtifact both 468222781999adb5913c4f94ab641499fedae82d813ce7c0e2e177569a08b6e3, set by reviewed bootstrap after active worker confirmation"
+    },
+    {
+      "name": "runtime_origin_errors",
+      "status": "PASS",
+      "observation": "No app-origin errors in browser observation; only unrelated chrome-extension metadata errors"
+    }
+  ],
+  "local_matrix": {
+    "source": "smoke-results.json",
+    "scope": "isolated-localhost-synthetic-only; reused exact-byte evidence",
+    "checks": 22,
+    "databaseVersions": [
+      2,
+      3,
+      4
+    ],
+    "uiExports": 12,
+    "writeAttempts": 0
+  },
+  "limitations": [
+    "No synthetic character was seeded on the protected recovery origin; the live check covers activation/access/empty reader. Schema and exact export matrix is separately reused local evidence.",
+    "Provider get_deployment exposes meta {}, so source derivation is verified with API create receipt and immutable file hashes rather than claiming custom metadata was returned.",
+    "Recovery is read-only export fallback, not gameplay rollback; existing gameplay tabs must be closed when activating it."
+  ]
+}
