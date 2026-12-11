@@ -5,7 +5,7 @@ import {bagDefaults,bagRows,sellLots,markItem,favorite,protectedStack} from '../
 import {GOODS,GEAR,SLOTS,RARITIES} from '../game/items.js';
 import {AREAS,ENEMIES} from '../game/world.js';
 import {BALANCE,STRATEGIES,skillList,claim,log} from '../game/adventure.js';
-import {visit,startFarm,stopFarm,consume,setBattlePaused} from '../game/combat.js';
+import {visit,startFarm,stopFarm,consume,setBattlePaused,setBattleControl,queueBattleAction} from '../game/combat.js';
 import {setCombatDifficulty} from '../game/monster-profiles.js';
 import {bagQuote,claimPendingLoot,enrollBag,expandBag,enrollmentCapacity,MAX_BAG_SPACE} from '../game/bag-space.js';
 import {formatN} from '../game/data.js';
@@ -43,6 +43,12 @@ export function adventureControls(api){
  if(a==='pauseBattle'||a==='resumeBattle'){
   const receipt=c.battle?.receipt;
   await mutate(v=>setBattlePaused(v,receipt,a==='pauseBattle'));
+  refresh();return true;
+ }
+ if(a==='battleControl'||a==='battleAction'){
+  const receipt=c.battle?.receipt;
+  if(a==='battleControl')await mutate(v=>setBattleControl(v,receipt,id==='manual'));
+  else await mutate(v=>queueBattleAction(v,receipt,id));
   refresh();return true;
  }
  if(a==='playReplay'){runReplay();return true}

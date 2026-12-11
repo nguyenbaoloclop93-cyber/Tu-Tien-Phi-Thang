@@ -141,6 +141,19 @@ export function tryMasterAction(c,b,a,dst,enemyDef,hooks,event=null,depth=0){
  if(!list.length)return null;
  return cast(c,b,a,list[0],dst,hooks,depth);
 }
+export function manualMasterOptions(c,b){
+ if(b.masterRules!==2||!b.masterRuntime)return [];
+ const a=b.p;
+ return runtimeSkills(c,b,a,null).filter(s=>!['passive','talent','trigger'].includes(s.category)).map(s=>({
+  key:'master.'+s.id,name:s.nameVi,mana:cost(a,s),ready:usable(b,a,s,null),
+  cooldown:Math.max(0,(a.cd[s.id]||0)-b.elapsed)
+ }));
+}
+export function castManualMaster(c,b,key,target,hooks){
+ const a=b.p;
+ const skill=runtimeSkills(c,b,a,null).find(s=>s.id===key);
+ return usable(b,a,skill,null)?cast(c,b,a,skill,target,hooks):null;
+}
 export function masterAfterHit(c,b,a,dst,hooks,depth=0){
  if(!b.masterRuntime||depth>=4)return;
  if(dst.hp>0)tryMasterAction(c,b,dst,a,null,hooks,'afterHit',depth+1);

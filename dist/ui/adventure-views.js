@@ -24,7 +24,7 @@ import {advanceInfo,breakthroughBusy} from '../game/engine.js';
 import {stats,power,hasLiveBattle} from '../game/stats.js';
 import {BALANCE,SKILLS,EFFECTS,STRATEGIES,skillList,CAT,STAT_NAMES,achievements,achievedValue} from '../game/adventure.js';
 import {gearValues,allBonuses,score,shopPrice,saleValue,salvageYield,upgradeInfo,worn,wornSlot,cleanGear,findGear} from '../game/equipment.js';
-import {areaOpen,gate,foeStats,canPauseBattle,battleDropChance,hasBattleLootRoom} from '../game/combat.js';
+import {areaOpen,gate,foeStats,canPauseBattle,canManualBattle,manualBattleOptions,battleDropChance,hasBattleLootRoom} from '../game/combat.js';
 import {expandedStorage} from '../scope.js';
 import {COMBAT_DIFFICULTIES,MONSTER_QUALITIES,difficultyOpen,qualityWeights} from '../game/monster-profiles.js';
 import {encounterPercent,itemRarityWeights,PITY_LIMIT,rewardDrawPlan} from '../game/encounter-rewards.js';
@@ -105,6 +105,19 @@ function liveBattlePanel(c,locked){
   (m?'<span>Bạo kích '+formatN(m.playerCrits)+' · Né '+formatN(m.playerDodges)+'</span>':'')+'</div>'+
   '<div class="rowbuttons">'+buttons.join('')+btnNav('bag','Mở túi đồ')+'</div></section>';
 }
+function battleControls(c,locked){
+ if(!canManualBattle(c))return '';
+ const b=c.battle,manual=b.manualControl;
+ const mode=action('battleControl:'+(manual?'auto':'manual'),manual?'Bật tự động':'Điều khiển thủ công','swords','btn secondary',disabled(locked));
+ if(!manual)return '<div class="rowbuttons below">'+mode+'</div>';
+ const options=manualBattleOptions(c),queued=options.find(option=>option.key===b.manualCommand);
+ return '<section class="live-battle-tools" aria-label="Điều khiển thủ công"><div class="panelhead"><h3>Điều khiển thủ công</h3>'+mode+'</div>'+
+  '<p>'+esc(queued?'Lượt kế tiếp dùng '+queued.name+'.':'Chọn hành động cho lượt kế tiếp. Đối thủ tiếp tục theo nhịp trận.')+'</p>'+
+  '<div class="rowbuttons">'+options.map(option=>{
+   const cost=option.cooldown?' · '+Math.ceil(option.cooldown/1000)+' giây':option.mana?' · '+formatN(option.mana)+' MP':'';
+   return action('battleAction:'+option.key,esc(option.name+cost),'sword','btn secondary',disabled(locked||!option.ready));
+  }).join('')+'</div></section>';
+}
 const disabled=(flag)=>flag?'disabled':'';
 const select=(id,data,value)=>'<select id="'+id+'" data-choice="'+id+'" aria-label="'+({opponent:'Đối thủ',cat:'Loại vật phẩm',order:'Sắp xếp',storeCat:'Danh mục cửa hàng',speed:'Tốc độ hiển thị'}[id]||id)+'">'+Object.entries(data).map(([k,v])=>'<option value="'+k+'" '+(String(value)===k?'selected':'')+'>'+esc(v)+'</option>').join('')+'</select>';
 const btnNav=(page,label)=>'<button class="btn secondary" data-nav="'+page+'">'+label+'</button>';
@@ -174,6 +187,7 @@ export function combatView(c,ctx){const j=c.journey,b=c.battle,a=AREAS[j.area],s
  '<div class="arena-details"><span>'+ico('clock',15)+' '+time(b?.elapsed??0)+'</span><span>'+ico('compass',15)+' '+STRATEGIES[b?.tactic||j.tactic]+'</span><span>'+ico('sword',15)+' '+(b?.phase===2?'Giai đoạn II':rankName[e.rank])+'</span><label>Tốc độ hiển thị '+'<select id="speed" data-choice="speed">'+playbackOptions(c,ctx.speed)+'</select>'+'</label></div>'+
  (b?.model===2?'<div class="arena-details"><span>Vòng '+turnState(b).round+' · '+turnState(b).actions+' lượt</span><span>Tiếp theo: '+turnState(b).next+'</span><span>Hồi chiêu: '+(turnState(b).cooldowns.map(([id,sec])=>(SKILLS[id]?.name||id)+' '+sec+'s').join(', ')||'Sẵn sàng')+'</span></div>':'')+
  liveBattlePanel(c,locked)+
+ battleControls(c,locked)+
  (b?'<div class="battle-line" '+(b.model===2?'data-battle-line':'')+'>'+esc(b.model===2?(b.lines[0]?.text||b.last):b.last)+'</div>'+row((b.model===2?aBtn('pauseFeed',ctx.paused?'Tiếp tục hiển thị':'Dừng hiển thị',ctx.paused?'play':'pause'):'')+pauseControl(c,locked)+aBtn('retreat','Rút lui','shield')+(f.active?aBtn('farmStop','Dừng săn sau trận','pause'):'')):'<div class="targetline"><label>Chọn đối thủ '+select('opponent',options,e.id)+'</label>'+action('fight:'+e.id,'Xuất chiến','swords','btn primary',disabled(locked||msg||f.active||c.hp<s.hp*.25||!hasBattleLootRoom(c)))+'</div>')+
  '<p class="muted">'+esc(old?'Trận Khởi Nguyên đang tiếp tục theo luật cũ.':msg||e.desc)+'</p>'+(power(ss)>power(s)*1.16?'<p class="risk">Đối thủ có lực chiến dự kiến cao hơn đạo hữu.</p>':'')+
  '<details class="fold"><summary>Kỹ năng và bảng rơi</summary>'+details([['Kỹ năng của đạo hữu',skillList(c).map(k=>SKILLS[k].name+' ('+SKILLS[k].mp+' linh lực)').join(', ')],['Kỹ năng đối thủ',e.skills.map(k=>SKILLS[k].name).join(', ')],['Loại và ngũ hành',e.kind+' · '+ROOTS[e.element].name],['Chiến lợi phẩm',e.loot.map(x=>{const lbl=(GOODS[x.id]?ranked(GOODS[x.id].name,GOODS[x.id].rarity):{gear:'Trang bị',relic:'Pháp bảo',qi:'Tu vi',stones:'Linh thạch'}[x.id])+' '+x.min+(x.max!==x.min?'–'+x.max:'')+' ('+(b?.encounterProfile?encounterPercent(battleDropChance(c,b,x)):pct(x.chance))+')';return GOODS[x.id]?'<button class="textlink" data-act="item:'+x.id+'">'+lbl+'</button>':lbl}).join(', ')],['Tỷ lệ rơi',b?.encounterProfile?'Xác suất mỗi dòng của trận hiện tại. Chỉ nhận chiến lợi phẩm khi thắng.':'Mức cơ sở. Khí vận và độ khó điều chỉnh các phần thưởng ngẫu nhiên.']])+'</details>'+rewardRules(c,b,e,a)+'</section>'+

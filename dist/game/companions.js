@@ -5,6 +5,8 @@ import {petGrowth,puppetEnergyCap,ownerSupportProfile,ownerSupportActive,tickOwn
 import {masterBonus} from './site-master/stat-runtime.js';
 import {debit} from './optimization/resources.js';
 import {hasLiveBattle,refreshBattlePlayer} from './stats.js';
+import {expandedStorage} from '../scope.js';
+import {synergyBonuses} from './synergy.js';
 
 const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
 const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -299,8 +301,8 @@ export function tickCompanions(c,ms){
  }
 }
 
-function performCompanionRaw(c,op,arg='',now=Date.now()){
- if(c.battle&&['petDeploy','puppetDeploy','formDeploy','artDeploy'].includes(op))throw Error('Kết thúc giao chiến trước khi đổi đồng hành.');
+function performCompanionRaw(c,op,arg='',now=Date.now(),committingDeployment=false){
+ if(c.battle&&!committingDeployment&&['petDeploy','puppetDeploy','formDeploy','artDeploy'].includes(op))throw Error('Kết thúc giao chiến trước khi đổi đồng hành.');
  const comp=ensureCompanions(c);
  const parts=String(arg).split(':');
  const id=parts[0];
@@ -572,6 +574,10 @@ function performCompanionRaw(c,op,arg='',now=Date.now()){
 
 export function performCompanion(c,op,arg='',now=Date.now()){
  const id=String(arg).split(':')[0],kind=String(op).startsWith('pet')?'pet':String(op).startsWith('puppet')?'puppet':String(op).startsWith('art')?'artifact':null;
+ if(c.battle&&['petDeploy','puppetDeploy'].includes(op)&&canQueueBattleCompanion(c,kind,id)){
+  c.battle.pendingCompanion={op,id};
+  return 'Đồng hành đổi ở mốc xử lý trận kế tiếp.';
+ }
  const before=companionLedger(c)&&kind?{stones:c.stones,inventory:{...c.inventory},energy:c.companions?.puppets?.[id]?.energy}:null;
  const livePet=hasLiveBattle(c)&&id===c.battle.pet?.id&&id===c.companions?.activePet&&
   ['petTrain','petBreak','petRarity','petSkill','petGear'].includes(op);
@@ -593,6 +599,56 @@ export function performCompanion(c,op,arg='',now=Date.now()){
   refreshBattlePlayer(c,now);
  }
  return result;
+}
+
+const companionFields={pet:'pets',puppet:'puppets'};
+function canQueueBattleCompanion(c,kind,id){
+ const b=c.battle,field=companionFields[kind],owned=c.companions?.[field]?.[id],owner=kind+'/'+id;
+ return expandedStorage()&&hasLiveBattle(c)&&!!b.receipt&&!!owned&&!b.companionRuntime&&!b.progressEvidence&&
+  !b.masterRuntime?.owners?.[kind]&&!c.dao?.masterSkills?.owners?.[owner]&&!c.ownerEquipment?.loadouts?.[owner]&&
+  !c.companions?.master?.[field]?.[id]&&(kind!=='pet'||c.optimization?.companionExpedition?.id!==id);
+}
+
+export function battleCompanion(c,kind,synergy=synergyBonuses(c)){
+ const comp=c.companions,pet=kind==='pet',id=comp?.[pet?'activePet':'activePuppet'];
+ const spec=(pet?BEAST_SPECIES:PUPPET_SPECIES)[id],owned=comp?.[companionFields[kind]]?.[id];
+ if(!spec||!owned)return null;
+ const values=(pet?petStats:puppetStats)(c,id);
+ const boost=pet&&synergy.combatSkills.some(x=>x.id==='syn_pet_form')?1.25:1;
+ const hp=Math.round(values.hp*boost);
+ return {id,name:spec.name,element:spec.element,hp,maxHp:hp,atk:Math.round(values.atk*boost),
+  def:Math.round(values.def*boost),skills:spec.skills,skillLvs:owned.skills};
+}
+
+export function applyBattleCompanion(c,now){
+ const b=c.battle,command=b.pendingCompanion;
+ if(!command)return;
+ delete b.pendingCompanion;
+ const kind=command.op==='petDeploy'?'pet':'puppet';
+ if(!canQueueBattleCompanion(c,kind,command.id))return;
+ const old=b[kind],retained=b.withdrawnCompanions??={};
+ if(old)retained[kind+'/'+old.id]=old.hp;
+ performCompanionRaw(c,command.op,command.id,now,true);
+ const synergy=synergyBonuses(c),next=battleCompanion(c,kind,synergy);
+ if(next){next.hp=Math.min(next.hp,retained[kind+'/'+next.id]??next.hp);b[kind]=next;}
+ else delete b[kind];
+ if(synergy.combatSkills.length)b.synergySkills=synergy.combatSkills;
+ else delete b.synergySkills;
+ refreshBattlePlayer(c,now);
+}
+
+export function validBattleCompanionSwitch(b){
+ const queued=b.pendingCompanion,retained=b.withdrawnCompanions;
+ const keys={pet:BEAST_SPECIES,puppet:PUPPET_SPECIES};
+ if(queued===undefined&&retained===undefined)return true;
+ if(!expandedStorage()||!b.receipt||b.companionRuntime||b.progressEvidence)return false;
+ if(queued!==undefined&&(!obj(queued)||
+  !own(queued.op==='petDeploy'?BEAST_SPECIES:queued.op==='puppetDeploy'?PUPPET_SPECIES:{},queued.id)))return false;
+ return retained===undefined||obj(retained)&&Object.keys(retained).length<=Object.keys(BEAST_SPECIES).length+Object.keys(PUPPET_SPECIES).length&&
+  Object.entries(retained).every(([key,hp])=>{
+   const [kind,id]=key.split('/');
+   return key===kind+'/'+id&&own(keys[kind]??{},id)&&int(hp,0,100000000);
+  });
 }
 
 export function validCompanions(comp){

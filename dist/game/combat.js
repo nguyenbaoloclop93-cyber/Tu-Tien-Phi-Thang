@@ -1,4 +1,4 @@
-import {beginMasterSkills,tryMasterAction,masterAfterHit,masterOwnerActions,masterOwnerManaged,masterSkillPulse} from './site-master/skill-combat.js';
+import {beginMasterSkills,tryMasterAction,manualMasterOptions,castManualMaster,masterAfterHit,masterOwnerActions,masterOwnerManaged,masterSkillPulse} from './site-master/skill-combat.js';
 import {masterDamageProfile,masterEffectProfile,masterActionSpeed,masterPulse,masterDeath,actorMasterStats,MASTER_STATUSES} from './site-master/combat-stats.js';
 import {statBucket,masterBonus,withMasterClock} from './site-master/stat-runtime.js';
 import {recordBattleVictory} from './site-master/battle-unlocks.js';
@@ -25,7 +25,7 @@ import {battleDiscovery,useRitualPill} from './dao-time.js';
 import {STAGES,ROOTS,difficulty} from './data.js';
 import {AREAS,ENEMIES} from './world.js';
 import {SPIRITS} from './systems.js';
-import {BEAST_SPECIES,PUPPET_SPECIES,BATTLE_FORMATIONS,NATAL_ARTIFACTS,petStats,puppetStats} from './companions.js';
+import {BEAST_SPECIES,PUPPET_SPECIES,BATTLE_FORMATIONS,NATAL_ARTIFACTS,battleCompanion,applyBattleCompanion} from './companions.js';
 import {synergyBonuses} from './synergy.js';
 import {syncCodex} from './codex.js';
 import {trackMission} from './missions.js';
@@ -72,17 +72,7 @@ export function startBattle(c,id,t=Date.now(),auto=false,count=c.journey.packSiz
  b.damageSources={basic:0,skills:0,artifact:0,synergy:0,beast:0,puppet:0,dot:0};b.nextP=s.speed>=f.speed?600:900;b.nextE=s.speed>=f.speed?900:600;
  b.daoCombat={path:c.dao.primary,enabled:c.stage>=5,skills:c.dao.auto.arts?c.dao.arts.map(id=>trainedSkill(c,id)):[],hit:false,hitCount:0,pillPower:combined(c).pillPower||0};
  const comp=c.companions,syn=synergyBonuses(c);
- if(comp?.activePet&&comp.pets?.[comp.activePet]){
-  const ps=petStats(c,comp.activePet),sp=BEAST_SPECIES[comp.activePet],p=comp.pets[comp.activePet];
-  if(ps&&sp){
-   const boost=syn.combatSkills.some(x=>x.id==='syn_pet_form')?1.25:1;
-   b.pet={id:sp.id,name:sp.name,element:sp.element,hp:Math.round(ps.hp*boost),maxHp:Math.round(ps.hp*boost),atk:Math.round(ps.atk*boost),def:Math.round(ps.def*boost),skills:sp.skills,skillLvs:p.skills};
-  }
- }
- if(comp?.activePuppet&&comp.puppets?.[comp.activePuppet]){
-  const ps=puppetStats(c,comp.activePuppet),sp=PUPPET_SPECIES[comp.activePuppet],pp=comp.puppets[comp.activePuppet];
-  if(ps&&sp)b.puppet={id:sp.id,name:sp.name,element:sp.element,hp:ps.hp,maxHp:ps.hp,atk:ps.atk,def:ps.def,skills:sp.skills,skillLvs:pp.skills};
- }
+ for(const kind of ['pet','puppet']){const ally=battleCompanion(c,kind,syn);if(ally)b[kind]=ally;}
  if(comp?.activeFormation&&BATTLE_FORMATIONS[comp.activeFormation]){
   const fm=BATTLE_FORMATIONS[comp.activeFormation];
   b.formation={id:fm.id,name:fm.name,lv:comp.formations?.[fm.id]||1,element:fm.element,pulseMul:fm.pulseMul,fx:fm.fx};
@@ -190,34 +180,76 @@ function consumeInternal(c,id,t,auto){const j=c.journey,m=GOODS[id],b=c.battle;
  else{const keys=(kind==='antidote'?['poison']:debuffs).filter(k=>p?.fx[k]);if(!keys.length)throw Error('Chưa có hiệu ứng cần thanh tẩy.');for(const k of keys)delete p.fx[k]}
  if(c.trades&&catalog[id]?.category==='pill')dose(c,catalog[id],grade);c.inventory[id]--;if(c.trades)syncGrades(c);j.pillReady[id]=t+m.cooldown;if(b){b.pills++;noteCombatCue(b,'item');if(b.consumed)b.consumed[id]=(b.consumed[id]||0)+1;if(b.farming){const s=j.farm.session;s.pills++;s.pillValue=(s.pillValue||0)+GOODS[id].price;}record(b,'Dùng '+m.name+'.')}trackMission(c,'pill',1,t);if(!auto)log(c,'item','Dùng '+m.name+'.',t)
 }
-function decide(b,side,c,t,enemyId=b.id,after=null){return withCombatRoot(c,b,{kind:'action',ordinal:(b.actionCount||0)+1,actor:combatActorId(b,b[side])},()=>{decideInternal(b,side,c,t,enemyId);after?.();});}
-function decideInternal(b,side,c,t,enemyId){if(b.masterRules)beginEffectRoot(b);b.actionCount=(b.actionCount||0)+1;const hero=side==='p',a=b[side],d=b[hero?'e':'p'],e=ENEMIES[enemyId],j=c.journey,s=b.strategy;
+function decide(b,side,c,t,enemyId=b.id,after=null){
+ if(side==='p'&&b.manualControl&&!b.manualCommand){
+  if(!b.p.fx.stun&&!b.p.fx.freeze&&b.p.hp/b.p.s.hp*100<=b.strategy.retreat)finish(c,'retreat',t);
+  return;
+ }
+ return withCombatRoot(c,b,{kind:'action',ordinal:(b.actionCount||0)+1,actor:combatActorId(b,b[side])},
+  ()=>{decideInternal(b,side,c,t,enemyId);after?.();});
+}
+function useDaoMove(c,b,a,d,art,values){
+ a.mp-=legacySkillManaCost(art,values,b.masterRules);
+ a.cd[art.id]=b.elapsed+legacySkillCooldown(art,values,b.masterRules);
+ activate(b,a,d,art.id,c.name+' · '+art.source,c.stage,1,art,null,true);
+ if(c.dao.auto.mastery)addXp(c,bookForArt[art.id],2);
+ if(art.source&&art.kind==='ultimate'&&b.daoCombat.path==='demon'){
+  c.dao.demons=Math.min(100,c.dao.demons+1);
+  c.dao.karma=Math.min(1000,c.dao.karma+1);
+ }
+}
+function daoTurnPassives(c,b,a,d,dc){
+ if(dc.path==='body'&&dc.hit&&dc.hitCount%3===0)strike(b,a,d,{name:'Khí huyết phản chấn',mul:.45},{stage:c.stage,first:1},'Thể Tu');
+ if(dc.path==='buddha'&&b.turns%4===3){const bad=debuffs.find(k=>a.fx[k]);if(bad){delete a.fx[bad];record(b,'Phật quang thanh tẩy '+EFFECTS[bad]+'.');}}
+ if(dc.path==='soul'&&b.turns%4===3)applyFx(b,d,'weak','Hồn ấn',1,2500,b.elapsed);
+ if(dc.path==='beast'&&b.turns%4===3&&d.hp>0)strike(b,a,d,{name:'Thú hồn trợ chiến',mul:.55},{stage:c.stage,first:1},'Thú hồn');
+ dc.hit=false;
+}
+function decideInternal(b,side,c,t,enemyId){const hero=side==='p',a=b[side],d=b[hero?'e':'p'],e=ENEMIES[enemyId],j=c.journey,s=b.strategy;
+ const manual=hero&&b.manualControl===true;
+ const command=manual?b.manualCommand:null;
+ if(manual)delete b.manualCommand;
+ if(b.masterRules)beginEffectRoot(b);b.actionCount=(b.actionCount||0)+1;
  if(a.fx.stun||a.fx.freeze){record(b,(hero?c.name:e.name)+' bị khống chế.');return}
  if(hero&&a.hp/a.s.hp*100<=s.retreat){finish(c,'retreat',t);return}
- if(hero&&b.pills<s.maxPills){const want=a.hp<a.s.hp&&a.hp/a.s.hp*100<=s.hp?'hpPill':a.mp<a.s.mana&&a.mp/a.s.mana*100<=s.mp?'mpPill':a.fx.poison?'antidote':a.fx.weak||a.fx.break?'clearPill':b.tactic==='attack'&&!a.fx.power?'ragePill':b.tactic==='defense'&&!a.fx.guard?'guardPill':null;if(want&&c.inventory[want]>(b.farming?(j.farm.policy?.reserve||0):0)&&!j.locked[want]&&(j.pillReady[want]||0)<=t&&!(c.phamGioi?.resources&&resourceCostReason(c,'0',{[want]:1})))consume(c,want,t,true)}
+ if(hero&&!manual&&b.pills<s.maxPills){const want=a.hp<a.s.hp&&a.hp/a.s.hp*100<=s.hp?'hpPill':a.mp<a.s.mana&&a.mp/a.s.mana*100<=s.mp?'mpPill':a.fx.poison?'antidote':a.fx.weak||a.fx.break?'clearPill':b.tactic==='attack'&&!a.fx.power?'ragePill':b.tactic==='defense'&&!a.fx.guard?'guardPill':null;if(want&&c.inventory[want]>(b.farming?(j.farm.policy?.reserve||0):0)&&!j.locked[want]&&(j.pillReady[want]||0)<=t&&!(c.phamGioi?.resources&&resourceCostReason(c,'0',{[want]:1})))consume(c,want,t,true)}
  let list=a.fx.silence?[]:hero?skillList(c):e.skills;const life=a.hp/a.s.hp;
  if(hero){const defense=b.tactic==='defense'? .85:b.tactic==='attack'?.23:b.tactic==='custom'?s.guard/100:.54;
   const attack=list.filter(k=>!SKILLS[k].self).reverse();list=b.tactic==='custom'?(life<=defense?[...s.priority.filter(k=>SKILLS[k].self),...s.priority.filter(k=>!SKILLS[k].self)]:s.priority):life<=defense?['mend','shield',...attack]:attack}
  const dc=b.daoCombat;
- let art=tryMasterAction(c,b,a,d,hero?null:e,masterHooks);
+ let art=manual?null:tryMasterAction(c,b,a,d,hero?null:e,masterHooks);
  const legacyStats=b.masterRules===2?actorMasterStats(b,a):{};
- if(hero&&dc&&!art&&!a.fx.silence){
+ if(hero&&!manual&&dc&&!art&&!a.fx.silence){
   art=dc.skills.find(x=>canUseSkill(a,x,b.elapsed,b.masterRules,legacyStats)&&fitsCondition(x.condition,b,e)&&(!x.passive||dc.hit)&&!(x.self&&a.fx[x.fx]));
-  if(art){
-   a.mp-=legacySkillManaCost(art,legacyStats,b.masterRules);a.cd[art.id]=b.elapsed+legacySkillCooldown(art,legacyStats,b.masterRules);
-   activate(b,a,d,art.id,c.name+' · '+art.source,c.stage,1,art,null,true);
-   if(c.dao.auto.mastery)addXp(c,bookForArt[art.id],2);
-   if(art.source&&art.kind==='ultimate'&&dc.path==='demon'){c.dao.demons=Math.min(100,c.dao.demons+1);c.dao.karma=Math.min(1000,c.dao.karma+1)}
-  }
-  if(dc.path==='body'&&dc.hit&&dc.hitCount%3===0){strike(b,a,d,{name:'Khí huyết phản chấn',mul:.45},{stage:c.stage,first:1},'Thể Tu')}
-  if(dc.path==='buddha'&&b.turns%4===3){const bad=debuffs.find(k=>a.fx[k]);if(bad){delete a.fx[bad];record(b,'Phật quang thanh tẩy '+EFFECTS[bad]+'.')}}
-  if(dc.path==='soul'&&b.turns%4===3)applyFx(b,d,'weak','Hồn ấn',1,2500,b.elapsed);
-  if(dc.path==='beast'&&b.turns%4===3&&d.hp>0)strike(b,a,d,{name:'Thú hồn trợ chiến',mul:.55},{stage:c.stage,first:1},'Thú hồn');
-  dc.hit=false;
+  if(art)useDaoMove(c,b,a,d,art,legacyStats);
+  daoTurnPassives(c,b,a,d,dc);
  }
- const id=!art&&list.find(k=>{const skill=SKILLS[k];return skill&&canUseSkill(a,{...skill,id:k},b.elapsed,b.masterRules,legacyStats)&&!(skill.fx==='regen'&&life>.94)&&!(skill.self&&a.fx[skill.fx])&&!(hero&&b.tactic==='defense'&&!skill.self&&a.mp<12)});
- if(id){a.mp-=legacySkillManaCost(SKILLS[id],legacyStats,b.masterRules);a.cd[id]=b.elapsed+legacySkillCooldown(SKILLS[id],legacyStats,b.masterRules)}
- if(!art&&d.hp>0)activate(b,a,d,id,hero?c.name:e.name,c.stage,hero&&b.turns===0&&c.body==='duong'?1.3:1,null,null,hero);
+ let id;
+ if(manual){
+  const selected=manualBattleOptions(c,e).find(option=>option.key===command);
+  if(!selected?.ready){record(b,'Hành động đã chọn chưa đủ điều kiện.');return;}
+  if(command.startsWith('master.')){
+   art=castManualMaster(c,b,command.slice(7),d,masterHooks);
+   if(!art)return;
+  }else{
+   if(command.startsWith('art.'))art=dc.skills.find(x=>x.id===command.slice(4));
+   if(command.startsWith('skill.'))id=command.slice(6);
+   if(art)useDaoMove(c,b,a,d,art,legacyStats);
+   if(dc&&!a.fx.silence)daoTurnPassives(c,b,a,d,dc);
+   if(!art&&d.hp>0){
+    const skill=SKILLS[id];
+    if(skill){
+     a.mp-=legacySkillManaCost(skill,legacyStats,b.masterRules);
+     a.cd[id]=b.elapsed+legacySkillCooldown(skill,legacyStats,b.masterRules);
+    }
+    activate(b,a,d,id,c.name,c.stage,b.turns===0&&c.body==='duong'?1.3:1,null,null,true);
+   }
+  }
+ }else{
+  id=!art&&list.find(k=>{const skill=SKILLS[k];return skill&&canUseSkill(a,{...skill,id:k},b.elapsed,b.masterRules,legacyStats)&&!(skill.fx==='regen'&&life>.94)&&!(skill.self&&a.fx[skill.fx])&&!(hero&&b.tactic==='defense'&&!skill.self&&a.mp<12)});
+  if(id){a.mp-=legacySkillManaCost(SKILLS[id],legacyStats,b.masterRules);a.cd[id]=b.elapsed+legacySkillCooldown(SKILLS[id],legacyStats,b.masterRules);}
+  if(!art&&d.hp>0)activate(b,a,d,id,hero?c.name:e.name,c.stage,hero&&b.turns===0&&c.body==='duong'?1.3:1,null,null,hero);
+ }
  if(hero&&b.squad&&!b.masterRules){
   const move=art||SKILLS[id],wide=move&&!move.self&&(art?.kind==='ultimate'||['ember','venom','sunder'].includes(id)||move.fx==='burn');
   if(wide){const spread=b.squad.filter(u=>!u.dormant&&u.actor.hp>0&&u.actor!==d).slice(0,art?.kind==='ultimate'?9:id==='venom'?3:2);
@@ -316,7 +348,7 @@ export function canPauseBattle(c){
  const b=c.battle;
  if(!expandedStorage()||b?.model!==2||!b.receipt||b.simulation)return false;
  const challenges=c.phamGioi?.challenges;
- return ![c.optimization?.tower.active,challenges?.active,challenges?.sweep,challenges?.pendingEncounter].some(run=>run?.receipt===b.receipt);
+ return ![c.optimization?.tower?.active,challenges?.active,challenges?.sweep,challenges?.pendingEncounter].some(run=>run?.receipt===b.receipt);
 }
 export function setBattlePaused(c,receipt,paused){
  if(!canPauseBattle(c)||c.battle.receipt!==receipt||typeof paused!=='boolean')throw Error('Trận này không hỗ trợ tạm dừng hoặc đã thay đổi.');
@@ -324,11 +356,41 @@ export function setBattlePaused(c,receipt,paused){
  else delete c.battle.paused;
  return paused;
 }
+export function canManualBattle(c){return canPauseBattle(c)&&!c.battle.farming;}
+export function setBattleControl(c,receipt,manual){
+ if(!canManualBattle(c)||c.battle.receipt!==receipt||typeof manual!=='boolean')throw Error('Trận này không hỗ trợ đổi cách điều khiển.');
+ if(manual)c.battle.manualControl=true;
+ else {delete c.battle.manualControl;delete c.battle.manualCommand;}
+ return manual;
+}
+
+export function manualBattleOptions(c,enemy){
+ if(!canManualBattle(c))return [];
+ const b=c.battle,a=b.p;
+ const e=enemy??ENEMIES[b.squad?.[b.focus]?.id??b.id];
+ const blocked=!!(a.fx.freeze||a.fx.stun);
+ const stats=b.masterRules===2?actorMasterStats(b,a):{};
+ function option(key,skill,condition=true){
+  return {key,name:skill.name,mana:legacySkillManaCost(skill,stats,b.masterRules),
+   ready:!blocked&&!a.fx.silence&&condition&&canUseSkill(a,skill,b.elapsed,b.masterRules,stats)&&!(skill.self&&a.fx[skill.fx]),
+   cooldown:Math.max(0,(a.cd[skill.id]||0)-b.elapsed)};
+ }
+ const normals=skillList(c).map(id=>option('skill.'+id,{...SKILLS[id],id}));
+ const arts=(b.daoCombat?.skills||[]).map(skill=>option('art.'+skill.id,skill,
+  fitsCondition(skill.condition,b,e)&&(!skill.passive||b.daoCombat.hit)));
+ return [{key:'basic',name:'Đánh thường',mana:0,cooldown:0,ready:!blocked},...normals,...arts,...manualMasterOptions(c,b)];
+}
+
+export function queueBattleAction(c,receipt,command){
+ if(!canManualBattle(c)||c.battle.receipt!==receipt||!c.battle.manualControl)throw Error('Hãy bật điều khiển thủ công trong trận hiện tại.');
+ if(!manualBattleOptions(c).find(option=>option.key===command)?.ready)throw Error('Kỹ năng chưa đủ linh lực, còn hồi chiêu hoặc chưa đủ điều kiện.');
+ c.battle.manualCommand=command;
+}
 export function nextBattleEvent(b){return b.paused?Infinity:Math.min(b.nextP,b.nextE,b.nextPulse,BALANCE.timeout)}
 export function refreshMasterBattleStats(c,at){const b=c.battle;if(!b||b.masterRules!==2||!c.master?.modifiers?.some(row=>row.expiry!==undefined))return;const s=stats(c,at,{includeTemporary:true});b.p.s=s;b.p.hp=c.hp=Math.min(b.p.hp,s.hp);b.p.mp=c.journey.mp=Math.min(b.p.mp,s.mana);}
 export function battleSlice(c,ms,t){return c.battle.paused?ms:withMasterClock(c,t+Math.min(ms,Math.max(0,nextBattleEvent(c.battle)-c.battle.elapsed)),()=>battleSliceInternal(c,ms,t));}
 function battleSliceInternal(c,ms,t){const b=c.battle;battleCharacters.set(b,c);refreshMasterBattleStats(c,t);const next=nextBattleEvent(b);const part=Math.min(ms,Math.max(0,next-b.elapsed));b.elapsed+=part;refreshMasterBattleStats(c,t+part);
- if(b.elapsed<next)return part;if(b.squad){squadSlice(c,b,t+part);return part}expire(b.p,b.elapsed);expire(b.e,b.elapsed);if(b.elapsed===b.nextPulse)withCombatRoot(c,b,{kind:'pulse',ordinal:b.nextPulse,actor:'field'},()=>{pulse(b.p,b);pulse(b.e,b);b.nextPulse+=BALANCE.pulse;if(b.masterRuntime){beginEffectRoot(b);masterSkillPulse(c,b,masterHooks)}});
+ if(b.elapsed<next)return part;applyBattleCompanion(c,t+part);if(b.squad){squadSlice(c,b,t+part);return part}expire(b.p,b.elapsed);expire(b.e,b.elapsed);if(b.elapsed===b.nextPulse)withCombatRoot(c,b,{kind:'pulse',ordinal:b.nextPulse,actor:'field'},()=>{pulse(b.p,b);pulse(b.e,b);b.nextPulse+=BALANCE.pulse;if(b.masterRuntime){beginEffectRoot(b);masterSkillPulse(c,b,masterHooks)}});
  c.hp=b.p.hp;c.journey.mp=b.p.mp;
  if(b.p.hp&&b.e.hp&&b.nextP<=b.elapsed){decide(b,'p',c,t+part);if(!c.battle)return part;b.nextP+=actionDelay(b.masterRules>=2?masterActionSpeed(b,b.p):b.p.s.speed)}
  if(b.e.hp&&b.p.hp&&b.nextE<=b.elapsed){decide(b,'e',c,t+part);b.nextE+=actionDelay(b.e.s.speed)}

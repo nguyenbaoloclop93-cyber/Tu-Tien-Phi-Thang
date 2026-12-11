@@ -36,3 +36,10 @@ Rollback mã vận hành là triển khai lại phiên bản trước trên đú
 - Mua tại Thương nhân, Thương hội hoặc đặt lệnh đấu giá kiểm tra chỗ nhận trước khi chi. Khi đang có biên nhận giữ, các bộ tự động và thu thập trả thưởng tạm dừng từ lát thời gian tiếp theo. Tu luyện và hoàn tất trận đang chạy tiếp tục dùng engine hiện có.
 - Kho mở rộng cũ đã vượt giới hạn có thể dùng hoặc bán tài sản để giảm dần. Lần ghi mới không thêm ô vượt mức đã có. Trang bị liên kết với chủ thể được giữ nguyên. Giao dịch mới không thể bảo toàn được liên kết sẽ hủy trọn vẹn trước khi ghi.
 - 19 bài kiểm thử đích qua, gồm giữ phẩm và đan văn, thu hoạch ngoại tuyến, mã cũ khi nhận một phần, bất biến linh thạch và oracle nguồn R22. Nghiệm thu nâng cấp trên cùng origin của Production vẫn phải chạy trước RC.
+- [CI checkpoint giai đoạn 1](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48899242669).
+
+## Giai đoạn 2 · Điều khiển trận và đồng hành
+
+- PARTIAL. Trận thường trong kho mở rộng có thể chọn đánh thường, kỹ năng nền, đạo thuật và kỹ năng Master trong loadout. Hành động nhập hàng đợi một lượt, quyết toán qua engine khi tới lịch. Điều kiện, MP và hồi chiêu được kiểm lại ở mốc thực thi. Kỹ năng phản ứng và các lượt của đối thủ vẫn đi theo lịch.
+- Linh thú và khôi lỗi thường có thể đổi hoặc thu hồi ở mốc xử lý tiếp theo. Đổi qua lại giữ HP đã mất theo từng UID và dùng cùng lịch lượt của trận. Trận có chủ thể Master hoặc bằng chứng tiến trình vẫn giữ quy tắc lớp chủ thể cũ để tránh gán sai công lao hoặc đặt lại hồi chiêu.
+- 21 phép thử đích đạt, gồm thực thi sau reload, giữ điều kiện và timeline, đổi linh thú mà không hồi HP đã mất và oracle R22. Các guard luyện đan/chủ thể nâng cao chưa hoàn tất V2.

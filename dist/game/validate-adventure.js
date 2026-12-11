@@ -16,6 +16,8 @@ import {validCombatDifficulty,validEncounterProfile} from './monster-profiles.js
 import {allHeldLoot,MAX_BAG_SPACE,validBagSpace} from './bag-space.js';
 import {MAX_EXTRA_DRAWS,PITY_LIMIT} from './encounter-rewards.js';
 import {validHuntJournal} from './hunt-journal.js';
+import {expandedStorage} from '../scope.js';
+import {validBattleCompanionSwitch} from './companions.js';
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const num=(v,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isFinite(v)&&v>=lo&&v<=hi;
 const int=(v,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&num(v,lo,hi);
@@ -78,6 +80,13 @@ function validSquad(b,c){
  return b.squad.every((u,i)=>obj(u)&&u.slot===i&&key(ENEMIES,u.id)&&ENEMIES[u.id].area===ENEMIES[b.id].area&&key(roles,u.role)&&actor(u.actor)&&int(u.ready,0,BALANCE.timeout+20000)&&bool(u.dormant)&&bool(u.boss)&&int(u.phase,1,2)&&(!u.actor.hp||u.dormant||u.ready>b.elapsed))&&b.squad[0].id===b.id&&b.squad.some(u=>!u.dormant&&u.actor.hp>0)&&b.nextE===Math.min(...b.squad.filter(u=>!u.dormant&&u.actor.hp).map(u=>u.ready))&&b.squad[b.focus].actor.hp===b.e?.hp;
 }
 export function validBattle(b,c){
+ if(b&&!validBattleCompanionSwitch(b))return false;
+ if(b?.manualControl!==undefined&&(!expandedStorage()||b.manualControl!==true||!b.receipt||b.farming))return false;
+ if(b?.manualCommand!==undefined){
+  if(b.manualControl!==true||typeof b.manualCommand!=='string')return false;
+  const [type,id]=b.manualCommand.split('.');
+  if(b.manualCommand!=='basic'&&(!id||b.manualCommand!==type+'.'+id||!key({art:ARTS,skill:SKILLS,master:MASTER_SKILL_BY_ID}[type]??{},id)))return false;
+ }
  if(b?.rewardPolicy!==undefined&&(!b.encounterProfile||!obj(b.rewardPolicy)||![1,2,3].includes(b.rewardPolicy.version)||!bool(b.rewardPolicy.pityEligible)))return false;
  if(b?.peakHit!==undefined&&!int(b.peakHit,0,b.damageDealt))return false;
  if(b?.encounterProfile!==undefined&&(!validEncounterProfile(b.encounterProfile)||!b.receipt||b.encounterProfile.difficulty!==c.journey.combatDifficulty))return false;
