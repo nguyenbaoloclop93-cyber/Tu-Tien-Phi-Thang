@@ -1,3 +1,0 @@
-G4 PARTIAL CHECKPOINT - IN_DEVELOPMENT, NOT READY_FOR_QA
-Base RC2 G3 SHA256 24833cdf33392456305738f6521b1122e915a042e1aa18324ae9ecb0e3b8f325; base commit ade484ecd1ab83bf6433bf20324eb5547b3e880f.
-Changed seven gate pill ingredient pairs and UI threshold options 95/100 explanation. New test covers 20 required gates, recipe stage, deposit eligibility, shop stock/price at one seed. Baseline 111/111, after patch 112/112, build 73 assets. No Git commit created. RV2-05 partial: actual learning/tool/rank/crafting affordability and natural economy remain unverified. RV2-06 UI browser unverified. G5-G8 pending. No deployment. CURRENT remains G3 until verified promotion. Preserve STABLE.
