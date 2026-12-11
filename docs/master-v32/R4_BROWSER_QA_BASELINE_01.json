@@ -1,0 +1,391 @@
+{
+  "kind": "R4_REAL_BROWSER_QA",
+  "syntheticOnly": true,
+  "startedAt": "2026-12-11T01:22:26.777Z",
+  "sourceStart": {
+    "source": {
+      "sha256": "7e6caa85532bf69190ffa5b26fd9fb9911d97dbe14c9d5c33670240ed3bb8169",
+      "files": 483
+    },
+    "gitHead": "693331cf7b78aaaf4db019cc38bd7ada1a55f5cb",
+    "harnessSHA256": "3b040c43cf589195e27436b3377cfdb297fb63dfb545b77c8c74318772350d5f",
+    "time": "2026-12-11T01:22:26.775Z"
+  },
+  "sourceSHA": "693331cf7b78aaaf4db019cc38bd7ada1a55f5cb",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "origin": "http://127.0.0.1:4173",
+  "runtimePrefix": "/r4-qa-ca1f2d782c9bd410/",
+  "checks": [
+    {
+      "name": "Fresh nonlegacy synthetic identity and current Save V8 / DB3",
+      "status": "PASS",
+      "detail": {
+        "saveVersion": 8,
+        "databaseVersion": 3,
+        "stores": [
+          "characters",
+          "leases",
+          "preserved",
+          "receipts"
+        ]
+      }
+    },
+    {
+      "name": "Twenty concurrent IndexedDB writes retain all credits and backups",
+      "status": "PASS",
+      "detail": {
+        "writes": 20,
+        "revision": 21
+      }
+    },
+    {
+      "name": "Operation receipt rejects duplicate credit and stale revision",
+      "status": "PASS",
+      "detail": {
+        "duplicate": true,
+        "staleRevisionBlocked": true
+      }
+    },
+    {
+      "name": "Quota failure aborts current, backup and operation receipt together",
+      "status": "PASS",
+      "detail": {
+        "simulatedQuota": true,
+        "realTransactionAbort": true,
+        "retryAppliedOnce": true
+      }
+    },
+    {
+      "name": "JSON export/import keeps original slot and unknown fields",
+      "status": "PASS",
+      "detail": {
+        "newIdentity": true,
+        "originalPreserved": true,
+        "sourceTextArchived": true
+      }
+    },
+    {
+      "name": "Supported legacy migration keeps raw input, backup and identity",
+      "status": "PASS",
+      "detail": {
+        "from": 4,
+        "to": 8,
+        "originalArchived": true
+      }
+    },
+    {
+      "name": "Corrupt current recovers backup and future current refuses all writes",
+      "status": "PASS",
+      "detail": {
+        "backupRecovered": true,
+        "futureVersionKept": 999
+      }
+    },
+    {
+      "name": "Two browser documents: live writer, takeover and stale writer fencing",
+      "status": "PASS",
+      "detail": {
+        "separatePeerDocument": true,
+        "firstEpoch": 1,
+        "takeoverEpoch": 2,
+        "staleWriteBlocked": true
+      }
+    },
+    {
+      "name": "Offline settlement in real IndexedDB does not reward the same interval twice",
+      "status": "FAIL",
+      "error": "Assertion failed"
+    },
+    {
+      "name": "R17 current .04 does not end chapter; legacy .04 entitlement survives browser save",
+      "status": "PASS",
+      "detail": {
+        "main": 220,
+        "side": 330,
+        "npcs": 200,
+        "currentEnding": ".20",
+        "legacyEndingPreserved": ".04"
+      }
+    },
+    {
+      "name": "Twenty-opponent battle runs in browser and round-trips Save V8",
+      "status": "PASS",
+      "detail": {
+        "opponents": 20,
+        "victory": true,
+        "saveVersion": 8,
+        "duplicateReward": false,
+        "fixture": "provisioned; not natural progression"
+      }
+    },
+    {
+      "name": "Boot and character creation operate through the game DOM",
+      "status": "PASS",
+      "detail": {
+        "name": "QA UI ca1f",
+        "saveVersion": 8
+      }
+    },
+    {
+      "name": "First story reward is available through UI and is paid exactly once",
+      "status": "PASS",
+      "detail": {
+        "reward": 10,
+        "claimRemoved": true
+      }
+    },
+    {
+      "name": "Reload retains the active synthetic character and claim",
+      "status": "PASS",
+      "detail": {
+        "sameSlot": true
+      }
+    },
+    {
+      "name": "CSS viewport 320 / overview",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "document": 320,
+        "body": 304
+      }
+    },
+    {
+      "name": "CSS viewport 320 / cultivate",
+      "status": "FAIL",
+      "error": "{\"viewport\":305,\"document\":307,\"body\":307}"
+    },
+    {
+      "name": "CSS viewport 320 / combat",
+      "status": "FAIL",
+      "error": "{\"viewport\":305,\"document\":305,\"body\":305}"
+    },
+    {
+      "name": "CSS viewport 320 / world",
+      "status": "FAIL",
+      "error": "{\"viewport\":305,\"document\":305,\"body\":305}"
+    },
+    {
+      "name": "CSS viewport 320 / professions",
+      "status": "FAIL",
+      "error": "{\"viewport\":305,\"document\":305,\"body\":305}"
+    },
+    {
+      "name": "CSS viewport 320 / companions",
+      "status": "FAIL",
+      "error": "{\"viewport\":305,\"document\":310,\"body\":310}"
+    },
+    {
+      "name": "CSS viewport 320 / systems",
+      "status": "FAIL",
+      "error": "{\"viewport\":305,\"document\":305,\"body\":305}"
+    },
+    {
+      "name": "CSS viewport 320 / settings",
+      "status": "FAIL",
+      "error": "{\"viewport\":305,\"document\":305,\"body\":305}"
+    },
+    {
+      "name": "CSS viewport 390 / overview",
+      "status": "FAIL",
+      "error": "{\"viewport\":375,\"document\":375,\"body\":375}"
+    },
+    {
+      "name": "CSS viewport 390 / cultivate",
+      "status": "FAIL",
+      "error": "{\"viewport\":375,\"document\":375,\"body\":375}"
+    },
+    {
+      "name": "CSS viewport 390 / combat",
+      "status": "FAIL",
+      "error": "{\"viewport\":375,\"document\":375,\"body\":375}"
+    },
+    {
+      "name": "CSS viewport 390 / world",
+      "status": "FAIL",
+      "error": "{\"viewport\":375,\"document\":375,\"body\":375}"
+    },
+    {
+      "name": "CSS viewport 390 / professions",
+      "status": "FAIL",
+      "error": "{\"viewport\":375,\"document\":375,\"body\":375}"
+    },
+    {
+      "name": "CSS viewport 390 / companions",
+      "status": "FAIL",
+      "error": "{\"viewport\":375,\"document\":375,\"body\":375}"
+    },
+    {
+      "name": "CSS viewport 390 / systems",
+      "status": "FAIL",
+      "error": "{\"viewport\":375,\"document\":375,\"body\":375}"
+    },
+    {
+      "name": "CSS viewport 390 / settings",
+      "status": "FAIL",
+      "error": "{\"viewport\":375,\"document\":375,\"body\":375}"
+    },
+    {
+      "name": "CSS viewport 768 / overview",
+      "status": "FAIL",
+      "error": "{\"viewport\":753,\"document\":753,\"body\":753}"
+    },
+    {
+      "name": "CSS viewport 768 / cultivate",
+      "status": "FAIL",
+      "error": "{\"viewport\":753,\"document\":753,\"body\":753}"
+    },
+    {
+      "name": "CSS viewport 768 / combat",
+      "status": "FAIL",
+      "error": "{\"viewport\":753,\"document\":753,\"body\":753}"
+    },
+    {
+      "name": "CSS viewport 768 / world",
+      "status": "FAIL",
+      "error": "{\"viewport\":753,\"document\":753,\"body\":753}"
+    },
+    {
+      "name": "CSS viewport 768 / professions",
+      "status": "FAIL",
+      "error": "{\"viewport\":753,\"document\":753,\"body\":753}"
+    },
+    {
+      "name": "CSS viewport 768 / companions",
+      "status": "FAIL",
+      "error": "{\"viewport\":753,\"document\":753,\"body\":753}"
+    },
+    {
+      "name": "CSS viewport 768 / systems",
+      "status": "FAIL",
+      "error": "{\"viewport\":753,\"document\":753,\"body\":753}"
+    },
+    {
+      "name": "CSS viewport 768 / settings",
+      "status": "FAIL",
+      "error": "{\"viewport\":753,\"document\":753,\"body\":753}"
+    },
+    {
+      "name": "CSS viewport 1366 / overview",
+      "status": "FAIL",
+      "error": "{\"viewport\":1351,\"document\":1351,\"body\":1351}"
+    },
+    {
+      "name": "CSS viewport 1366 / cultivate",
+      "status": "FAIL",
+      "error": "{\"viewport\":1351,\"document\":1351,\"body\":1351}"
+    },
+    {
+      "name": "CSS viewport 1366 / combat",
+      "status": "FAIL",
+      "error": "{\"viewport\":1351,\"document\":1351,\"body\":1351}"
+    },
+    {
+      "name": "CSS viewport 1366 / world",
+      "status": "FAIL",
+      "error": "{\"viewport\":1351,\"document\":1351,\"body\":1351}"
+    },
+    {
+      "name": "CSS viewport 1366 / professions",
+      "status": "FAIL",
+      "error": "{\"viewport\":1351,\"document\":1351,\"body\":1351}"
+    },
+    {
+      "name": "CSS viewport 1366 / companions",
+      "status": "FAIL",
+      "error": "{\"viewport\":1351,\"document\":1351,\"body\":1351}"
+    },
+    {
+      "name": "CSS viewport 1366 / systems",
+      "status": "FAIL",
+      "error": "{\"viewport\":1351,\"document\":1351,\"body\":1351}"
+    },
+    {
+      "name": "CSS viewport 1366 / settings",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "document": 1366,
+        "body": 1366
+      }
+    },
+    {
+      "name": "Loaded UI images resolve and have nonzero intrinsic dimensions",
+      "status": "PASS",
+      "detail": {
+        "images": 3
+      }
+    },
+    {
+      "name": "PWA install caches declared assets and excludes identity probe",
+      "status": "PASS",
+      "detail": {
+        "scope": "http://127.0.0.1:4173/r4-qa-ca1f2d782c9bd410/",
+        "cache": "tu-tien-shell-master-a8c4fc154a301e39",
+        "cachedRequests": 480
+      }
+    },
+    {
+      "name": "Simulated origin outage serves cached modules and locks a fresh navigation",
+      "status": "PASS",
+      "detail": {
+        "cachedModuleStatus": 200,
+        "freshNavigationLocked": true,
+        "saveKept": true,
+        "simulation": "server closes only this QA prefix connections; browser navigator.onLine is unchanged"
+      }
+    },
+    {
+      "name": "Browser combat presentation renders all twenty enemy controls at four widths",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "enemyControls": 20,
+          "document": 305
+        },
+        {
+          "width": 390,
+          "enemyControls": 20,
+          "document": 375
+        },
+        {
+          "width": 768,
+          "enemyControls": 20,
+          "document": 753
+        },
+        {
+          "width": 1366,
+          "enemyControls": 20,
+          "document": 1351
+        }
+      ]
+    },
+    {
+      "name": "Every runtime manifest asset returns successfully in the real browser",
+      "status": "PASS",
+      "detail": {
+        "checked": 480
+      }
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Chromium cloud browser; responsive widths use same-origin iframe CSS viewport, not Android/iOS devices.",
+    "Writer peer is a separate top-level browser tab when opened as instructed; the report records the actual route.",
+    "Provisioned fixtures validate contracts, not natural progression or long-term economy balance.",
+    "PWA outage is server-side connection failure limited to the QA prefix; physical airplane-mode, service-worker upgrade across releases and Safari/Firefox are not verified.",
+    "Quota exception is deliberately injected into this dashboard realm; the IndexedDB transaction and rollback are real."
+  ],
+  "finishedAt": "2026-12-11T01:22:33.789Z",
+  "sourceEnd": {
+    "source": {
+      "sha256": "7e6caa85532bf69190ffa5b26fd9fb9911d97dbe14c9d5c33670240ed3bb8169",
+      "files": 483
+    },
+    "gitHead": "693331cf7b78aaaf4db019cc38bd7ada1a55f5cb",
+    "harnessSHA256": "3b040c43cf589195e27436b3377cfdb297fb63dfb545b77c8c74318772350d5f",
+    "time": "2026-12-11T01:22:33.876Z"
+  },
+  "status": "FAIL"
+}

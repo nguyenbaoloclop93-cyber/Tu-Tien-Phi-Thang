@@ -1,0 +1,179 @@
+{
+  "kind": "R4_REAL_BROWSER_QA",
+  "syntheticOnly": true,
+  "startedAt": "2026-12-11T01:23:09.627Z",
+  "sourceStart": {
+    "source": {
+      "sha256": "7e6caa85532bf69190ffa5b26fd9fb9911d97dbe14c9d5c33670240ed3bb8169",
+      "files": 483
+    },
+    "gitHead": "693331cf7b78aaaf4db019cc38bd7ada1a55f5cb",
+    "harnessSHA256": "19f528a9e4113343f028a04a121eecaf79ec2a4bc7f1cc381f497f0b961f6811",
+    "time": "2026-12-11T01:23:09.621Z"
+  },
+  "sourceSHA": "693331cf7b78aaaf4db019cc38bd7ada1a55f5cb",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "origin": "http://127.0.0.1:4173",
+  "runtimePrefix": "/r4-qa-15adfe6ba4367443/",
+  "checks": [
+    {
+      "name": "Fresh nonlegacy synthetic identity and current Save V8 / DB3",
+      "status": "PASS",
+      "detail": {
+        "saveVersion": 8,
+        "databaseVersion": 3,
+        "stores": [
+          "characters",
+          "leases",
+          "preserved",
+          "receipts"
+        ]
+      }
+    },
+    {
+      "name": "Twenty concurrent IndexedDB writes retain all credits and backups",
+      "status": "PASS",
+      "detail": {
+        "writes": 20,
+        "revision": 21
+      }
+    },
+    {
+      "name": "Operation receipt rejects duplicate credit and stale revision",
+      "status": "PASS",
+      "detail": {
+        "duplicate": true,
+        "staleRevisionBlocked": true
+      }
+    },
+    {
+      "name": "Quota failure aborts current, backup and operation receipt together",
+      "status": "PASS",
+      "detail": {
+        "simulatedQuota": true,
+        "realTransactionAbort": true,
+        "retryAppliedOnce": true
+      }
+    },
+    {
+      "name": "JSON export/import keeps original slot and unknown fields",
+      "status": "PASS",
+      "detail": {
+        "newIdentity": true,
+        "originalPreserved": true,
+        "sourceTextArchived": true
+      }
+    },
+    {
+      "name": "Supported legacy migration keeps raw input, backup and identity",
+      "status": "PASS",
+      "detail": {
+        "from": 4,
+        "to": 8,
+        "originalArchived": true
+      }
+    },
+    {
+      "name": "Corrupt current recovers backup and future current refuses all writes",
+      "status": "PASS",
+      "detail": {
+        "backupRecovered": true,
+        "futureVersionKept": 999
+      }
+    },
+    {
+      "name": "Two browser documents: live writer, takeover and stale writer fencing",
+      "status": "PASS",
+      "detail": {
+        "separatePeerDocument": true,
+        "firstEpoch": 1,
+        "takeoverEpoch": 2,
+        "staleWriteBlocked": true
+      }
+    },
+    {
+      "name": "Offline settlement in real IndexedDB does not reward the same interval twice",
+      "status": "FAIL",
+      "error": "Offline log count: [{\"at\":1796952190147,\"type\":\"offline\",\"text\":\"Trở về sau 1 phút · +150 tu vi.\"},{\"at\":1796952130147,\"type\":\"offline\",\"text\":\"Trở về sau 5 phút · +710 tu vi.\"},{\"at\":1796952190147,\"type\":\"offline\",\"text\":\"Trở về sau 6 phút · +861 tu vi.\"}]"
+    },
+    {
+      "name": "R17 current .04 does not end chapter; legacy .04 entitlement survives browser save",
+      "status": "PASS",
+      "detail": {
+        "main": 220,
+        "side": 330,
+        "npcs": 200,
+        "currentEnding": ".20",
+        "legacyEndingPreserved": ".04"
+      }
+    },
+    {
+      "name": "Twenty-opponent battle runs in browser and round-trips Save V8",
+      "status": "PASS",
+      "detail": {
+        "opponents": 20,
+        "victory": true,
+        "saveVersion": 8,
+        "duplicateReward": false,
+        "fixture": "provisioned; not natural progression"
+      }
+    },
+    {
+      "name": "Boot and character creation operate through the game DOM",
+      "status": "FAIL",
+      "error": "Timed out: name form"
+    },
+    {
+      "name": "Browser combat presentation renders all twenty enemy controls at four widths",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "enemyControls": 20,
+          "document": 305
+        },
+        {
+          "width": 390,
+          "enemyControls": 20,
+          "document": 375
+        },
+        {
+          "width": 768,
+          "enemyControls": 20,
+          "document": 753
+        },
+        {
+          "width": 1366,
+          "enemyControls": 20,
+          "document": 1351
+        }
+      ]
+    },
+    {
+      "name": "Every runtime manifest asset returns successfully in the real browser",
+      "status": "PASS",
+      "detail": {
+        "checked": 480
+      }
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Chromium cloud browser; responsive widths use same-origin iframe CSS viewport, not Android/iOS devices.",
+    "Writer peer is a separate top-level browser tab when opened as instructed; the report records the actual route.",
+    "Provisioned fixtures validate contracts, not natural progression or long-term economy balance.",
+    "PWA outage is server-side connection failure limited to the QA prefix; physical airplane-mode, service-worker upgrade across releases and Safari/Firefox are not verified.",
+    "Quota exception is deliberately injected into this dashboard realm; the IndexedDB transaction and rollback are real."
+  ],
+  "finishedAt": "2026-12-11T01:23:22.544Z",
+  "sourceEnd": {
+    "source": {
+      "sha256": "9656f5ba32a0dcc9993511464a01f5857620caec4c1ee6de5428860bf4df21a7",
+      "files": 483
+    },
+    "gitHead": "693331cf7b78aaaf4db019cc38bd7ada1a55f5cb",
+    "harnessSHA256": "19f528a9e4113343f028a04a121eecaf79ec2a4bc7f1cc381f497f0b961f6811",
+    "time": "2026-12-11T01:23:22.638Z"
+  },
+  "status": "STALE_SOURCE_RETRY_REQUIRED"
+}
