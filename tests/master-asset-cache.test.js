@@ -37,11 +37,13 @@ test('service worker lists catalog WebP and verified item SVG files only in the 
  assert.equal(new Set(lazy).size,lazy.length);
  assert.ok(eager.every(p=>!lazy.includes(p)&&!/\.webp$/i.test(p)));
  assert.equal(lazy.filter(p=>p.startsWith('./assets/master/')).length,32);
- assert.equal(lazy.filter(p=>/\.webp$/i.test(p)).length,50);
+ assert.equal(lazy.filter(p=>/\.webp$/i.test(p)).length,52);
  assert.ok(lazy.includes('./assets/npc/te-chung-dao-v1.webp'));
  assert.ok(lazy.includes('./assets/npc/ky-vong-v1.webp'));
  assert.ok(lazy.includes('./assets/npc/tong-an-v1.webp'));
  assert.ok(lazy.includes('./assets/enemies/ascensionkeeper-v1.webp'));
+ assert.ok(lazy.includes('./assets/enemies/hydra-v1.webp'));
+ assert.ok(lazy.includes('./assets/enemies/blackwolfking-v1.webp'));
  assert.ok(lazy.includes('./assets/areas/mieu-co-v1.webp'));
  assert.ok(lazy.includes('./assets/areas/ben-truc-v1.webp'));
  assert.equal(lazy.filter(p=>p.startsWith('./assets/items/')&&p.endsWith('.svg')).length,377);

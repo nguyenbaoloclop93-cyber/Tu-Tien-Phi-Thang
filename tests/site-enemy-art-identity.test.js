@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {ENEMY_PORTRAITS} from '../dist/ui/enemy-portrait-map.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -13,6 +14,7 @@ import {combatView} from '../dist/ui/adventure-views.js';
 import {artForMaster} from '../dist/ui/master-art.js';
 import {ico} from '../dist/ui/icons.js';
 import {enemyArtCharacter,enemyArtBattle,ENEMY_ART_CASES,ENEMY_ART_BOSSES,ENEMY_ART_TIME as T} from './helpers/enemy-art-fixture.js';
+import {assertBlackwolfkingPreservation} from './helpers/blackwolfking-art-contract.js';
 
 const baseline=JSON.parse(fs.readFileSync(new URL('./fixtures/enemy-art-baseline.json',import.meta.url),'utf8'));
 const hash=x=>createHash('sha256').update(typeof x==='string'?x:JSON.stringify(x)).digest('hex');
@@ -48,15 +50,17 @@ test('actual squad focus shows the focused actor name, stage and art instead of 
 });
 
 test('all 300 real enemy details add exact art while preserving every prior title, stat, skill and action byte',()=>{
+ assertBlackwolfkingPreservation();
  assert.equal(baseline.details.length,300);assert.equal(baseline.sourceSHA,'8d8a4bb6a5f874facdd50518735f49f93656770a');
  let images=0;
  for(const row of baseline.details){
   const c=enemyArtBattle(row.id),before=structuredClone(c),html=masterEnemyDetail(c,0);
   assert(html.includes('data-master-enemy-art="'+row.id+'"'));assert(html.includes('width:64px;height:64px'));assert(html.includes(ico(row.glyph,35)));
-  assert.equal(count(html,/<img\b/g),row.imagePath?1:0,row.id);if(row.imagePath){assert(html.includes('src="'+row.imagePath+'"'));images++;}
+  const imagePath=['hydra','blackwolfking'].includes(row.id)?ENEMY_PORTRAITS[row.id].path:row.imagePath;
+  assert.equal(count(html,/<img\b/g),imagePath?1:0,row.id);if(imagePath){assert(html.includes('src="'+imagePath+'"'));images++;}
   assert.equal(hash(priorDetail(html)),row.htmlSHA256,row.id);assert.deepEqual(c,before);assert.deepEqual(readSave(c),c);
  }
- assert.equal(images,4);
+ assert.equal(images,6);
 });
 
 test('single, paired and 20-opponent grids retain controls and state while adding bounded art and accessible labels',()=>{

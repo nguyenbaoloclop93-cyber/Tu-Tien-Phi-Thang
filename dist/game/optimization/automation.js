@@ -18,6 +18,7 @@ import {queueAction} from '../trades/production.js';
 import {domicileHarvestInfo,harvestDomicile} from './domicile.js';
 import {settleTower} from './tower.js';
 import {peaceful} from './resources.js';
+import {remainingQi} from '../qi-ledger.js';
 import {companionCommand,feedCompanion,chargePuppet,startCompanionExpedition,claimCompanionExpedition,companionExpeditionView} from './adapter.js';
 const ready=(operation,stones=0,items={})=>({operation,quote:{stones,items}});
 const blocked=reason=>({reason});
@@ -42,6 +43,10 @@ function candidate(c,id,now,hooks){
   if(typeof hooks.advanceInfo!=='function'||typeof hooks.breakthrough!=='function')return blocked('Thiếu kết nối đột phá');
   const info=hooks.advanceInfo(c,o.minGrade);if(!info.ready)return blocked(info.final?'Đã đạt cảnh giới cuối':'Chưa đủ điều kiện đột phá');
   if(info.chance<o.minChance)return blocked('Chưa đạt cơ hội đã chọn');
+  // The stored reserve uses the same milli-Qi ledger as legacy autoBreak.
+  // Novice gates spend materials only; AUTO-02 retains its own chance/grade
+  // controls instead of inheriting the separate legacy automation toggles.
+  if(!info.novice&&remainingQi(c,info.need)<BigInt(c.breakPlan?.qiReserve??0))return blocked('Giữ tu vi dự phòng');
   const items=Object.fromEntries((info.materials||[]).map(row=>[row.id,row.count]));if(info.id&&info.grade>0&&!info.minor)items[info.id]=(items[info.id]||0)+1;
   return {...ready(z=>{z.autoBreak=false;return hooks.breakthrough(z,now,o.minGrade);},info.novice?0:info.cost,items),breakthrough:true};
  }

@@ -1,4 +1,6 @@
 import test from 'node:test';
+import {assertHydraPreservation} from './helpers/hydra-art-contract.js';
+import {ALTAR_QUEST_TEXT} from '../dist/game/site-master/altar-story-copy.js';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
@@ -7,7 +9,6 @@ import {artForMaster,masterArtThumb,MASTER_ASSET_BINDINGS,MASTER_ASSET_DESCRIPTO
 import {ico} from '../dist/ui/icons.js';
 import {ENEMIES,AREAS} from '../dist/game/world.js';
 import {STORY_QUESTS} from '../dist/game/site-master/story.js';
-import {ALTAR_QUEST_TEXT} from '../dist/game/site-master/altar-story-copy.js';
 import {createCharacter,startBattle,stats} from '../dist/game/engine.js';
 import {migratedLevel} from '../dist/game/realm-level.js';
 import {readSave} from '../dist/game/storage.js';
@@ -19,24 +20,21 @@ const digest=b=>createHash('sha256').update(b).digest('hex');
 const bytes=p=>fs.readFileSync(new URL(p,root));
 
 test('one immutable portrait is bound to the existing final-region story boss without changing its contract',()=>{
- assert.deepEqual(Object.keys(ENEMY_PORTRAITS),[id]);assert(Object.isFrozen(ENEMY_PORTRAITS));assert(Object.isFrozen(ENEMY_PORTRAITS[id]));
+ assertHydraPreservation();assert.deepEqual(Object.keys(ENEMY_PORTRAITS).filter(key=>!['hydra','blackwolfking'].includes(key)),[id]);assert(Object.isFrozen(ENEMY_PORTRAITS));assert(Object.isFrozen(ENEMY_PORTRAITS[id]));
  const enemy=ENEMIES[id],quest=STORY_QUESTS.find(q=>q.id==='v31.quest.10.03');
  assert.equal(enemy.name,'Thiên Kiếp Hóa Thân');assert.equal(enemy.area,'altar');assert.equal(enemy.stage,38);assert.equal(enemy.rank,'boss');assert.equal(enemy.element,'kim');
  assert.equal(AREAS.altar.boss,id);assert.equal(AREAS.altar.realm,10);assert.deepEqual(enemy,manifest.target.enemy);
- assert.equal(quest.targetId,id);assert.equal(quest.event,'bossDefeated');assert.equal(quest.goal,1);assert.equal(quest.rewardStones,84);
- // The later approved narrative overlay adds prose only. Retain the immutable
- // portrait-era contract and compare every other field without rewriting it.
- assert.equal(quest.desc,ALTAR_QUEST_TEXT[quest.id].desc);const {desc,...portraitEraQuest}=quest;assert.deepEqual(portraitEraQuest,manifest.target.quest);
+ assert.equal(quest.targetId,id);assert.equal(quest.event,'bossDefeated');assert.equal(quest.goal,1);assert.equal(quest.rewardStones,84);assert.equal(quest.desc,ALTAR_QUEST_TEXT[quest.id].desc);const {desc,...portraitEraQuest}=quest;assert.deepEqual(portraitEraQuest,manifest.target.quest);
  assert.equal(Object.keys(ENEMIES).length,300);
 });
 
-test('the exact enemy preference keeps its original swords descriptor and all other 299 enemy bindings',()=>{
+test('the final boss retains its swords descriptor with separately verified Hydra and bear additions',()=>{
  const art=artForMaster('enemy',id);assert.equal(art.assetId,'glyph:swords');assert.equal(art.type,'glyph');assert.equal(art.icon,'swords');assert.equal(art.path,'./ui/icons.js');
  assert.deepEqual(art.preferredImage,ENEMY_PORTRAITS[id]);assert.equal(art.preferredImage.path,'./assets/enemies/ascensionkeeper-v1.webp');assert.equal(art.preferredImage.sharing,'exact_enemy');assert.equal(art.preferredImage.shared,false);
  let others=0;
  for(const e of Object.values(ENEMIES)){
   if(e.id===id)continue;others++;const resolved=artForMaster('enemy',e.id),old=MASTER_ASSET_DESCRIPTORS[MASTER_ASSET_BINDINGS.enemy[e.id]];
-  assert.equal(resolved.preferredImage,undefined,e.id);assert.equal(resolved.assetId,old.assetId,e.id);assert.equal(resolved.path,old.path,e.id);
+  if(['hydra','blackwolfking'].includes(e.id))assert.deepEqual(resolved.preferredImage,ENEMY_PORTRAITS[e.id]);else assert.equal(resolved.preferredImage,undefined,e.id);assert.equal(resolved.assetId,old.assetId,e.id);assert.equal(resolved.path,old.path,e.id);
  }
  assert.equal(others,299);
  for(const boss of ['woodking','firedragon'])assert.equal(artForMaster('enemy',boss).sharing,'dedicated_illustration');

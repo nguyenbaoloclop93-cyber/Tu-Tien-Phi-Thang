@@ -1,6 +1,7 @@
 import {ranked,itemText} from './item-label.js';
 import {esc,details} from './views.js';
 import {ico} from './icons.js';
+import {renderItemGlyph} from './art.js';
 import {STAGES,fmt,formatN} from '../game/data.js';
 import {GEAR,GOODS} from '../game/items.js';
 import {AREAS} from '../game/world.js';
@@ -10,13 +11,14 @@ import {RECIPES,preview} from '../game/trades/production.js';
 import {stockNode,deposits,plantAge} from '../game/trades/land.js';
 import {saleTotal,offerList,quote,openOrders,orderQuote,auctionQuote} from '../game/trades/market.js';
 import {AUTOMATIONS} from '../game/trades/time.js';
+import {tradeMaterialLots} from './trade-materials.js';
 export const tradeScreen=()=>({tab:'gather',market:'trade',job:'alchemy',guild:'thanhVan',recipe:null,item:null,gear:null,other:null,gem:REFINED[0].id,seed:HERBS[0].id,pet:PETS[0].id,clue:'resource',sell:null,qty:1,price:12,mode:'auto',order:null,autoDraft:null});
 const status={QUEUED:'Chờ',RUNNING:'Đang làm',PAUSED:'Tạm dừng',COMPLETED:'Đã xong',FAILED:'Thất bại',CANCELLED:'Đã hủy',CLAIMED:'Đã nhận',OPEN:'Đang đấu',WON:'Thắng',LOST:'Không khớp'};
 const names={gather:'Thu thập',jobs:'Nghề nghiệp',craft:'Chế tạo',garden:'Linh điền',mystic:'Kỳ thuật',smith:'Khí đạo',trade:'Giao thương',orders:'Đơn hàng',auctions:'Đấu giá',auto:'Tự động'};
 const sec=ms=>Math.ceil(Math.max(ms,0)/1000)+' giây';
 const panel=(title,inner)=>'<section class="panel artisan-panel"><h2>'+itemText(title)+'</h2>'+inner+'</section>';
 const note=s=>'<p>'+esc(s)+'</p>';
-const row=(title,sub,action='')=>'<div class="artisan-row"><div><strong>'+itemText(title)+'</strong><small>'+itemText(sub)+'</small></div><div class="rowbuttons">'+action+'</div></div>';
+const row=(title,sub,action='',itemId)=>'<div class="artisan-row"><div><strong>'+(itemId?renderItemGlyph(itemId,GOODS[itemId]?.icon,24)+' ':'')+itemText(title)+'</strong><small>'+itemText(sub)+'</small></div><div class="rowbuttons">'+action+'</div></div>';
 export const tradeButton=(label,op,params={},disabled=false)=>'<button class="btn secondary" data-trade="'+esc(JSON.stringify({op,params,label}))+'" '+(disabled?'disabled':'')+'>'+esc(label)+'</button>';
 const button=tradeButton;
 const select=(name,label,list,current)=>'<label class="trade-field">'+esc(label)+'<select data-ts="'+esc(name)+'">'+list.map(x=>'<option value="'+esc(x.id)+'" '+(current===x.id?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>';
@@ -26,7 +28,7 @@ const goods=(c,category)=>Object.values(catalog).filter(x=>x.category===category
 const choice=(list,id)=>one(list,id)||list[0];
 const jobList=Object.entries(JOBS).map(([id,[name]])=>({id,name}));
 function gather(c){const p=c.trades,area=AREAS[c.journey.area],z=p.mine;
- return panel(area.name,note(z?(z.left?'Đang thu thập '+catalog[z.id].name+' · còn '+sec(z.left):'Túi đầy. Hãy dùng hoặc bán bớt hàng để nhận phần đã thu.'):'Chọn một nguồn trong vùng. Mỗi nguồn hồi một lượt sau 90 giây.')+deposits(c).map(x=>row(x.name,x.use+' · '+stockNode(c,x.id)+'/5 lượt',button('Thu thập','gather',{id:x.id},!!z||!stockNode(c,x.id)))).join('')+'<button class="textlink" data-nav="world">Đến bản đồ</button>');}
+ return panel(area.name,note(z?(z.left?'Đang thu thập '+catalog[z.id].name+' · còn '+sec(z.left):'Túi đầy. Hãy dùng hoặc bán bớt hàng để nhận phần đã thu.'):'Chọn một nguồn trong vùng. Mỗi nguồn hồi một lượt sau 90 giây.')+deposits(c).map(x=>row(x.name,x.use+' · '+stockNode(c,x.id)+'/5 lượt',button('Thu thập','gather',{id:x.id},!!z||!stockNode(c,x.id)),x.id)).join('')+'<button class="textlink" data-nav="world">Đến bản đồ</button>');}
 function jobs(c){const p=c.trades;return '<div class="artisan-grid">'+jobList.map(({id,name})=>{const j=p.jobs[id],tool=TOOLS.find(t=>t.job===id);return panel(name,j?note(RANKS[rank(j.xp)]+' · '+j.xp+' XP · '+j.done+' sản phẩm')+note(tool.name+' cấp '+j.tool)+button(p.primary===id?'Nghề chính':'Chọn làm chính','primary',{id},p.primary===id||p.secondary===id)+button(p.secondary===id?'Nghề phụ':'Chọn làm phụ','secondary',{id},p.secondary===id||p.primary===id)+button('Nâng công cụ · '+10*j.tool*j.tool+' LT','tool',{id},j.tool>=9):note('Mở ở '+STAGES[JOBS[id][1]].title)+button('Học nghề','job',{id},c.stage<JOBS[id][1]))}).join('')+'</div>'}
 function craft(c,v){
  const p=c.trades,items=Object.values(RECIPES).filter(r=>r.job===v.job),r=choice(items,v.recipe);
@@ -37,7 +39,7 @@ function craft(c,v){
 }
 function queueView(c){const jobs=c.trades.queue;return panel('Hàng đợi sản xuất',note('Hủy trước khi chạy được hoàn toàn bộ. Mẻ đã bắt đầu tiêu hao nguyên liệu và phí.')+(jobs.length?jobs.map((z,i)=>{const action=(label,arg,off=false)=>button(label,'queueAction',{id:z.id,arg},off);
  let ctr='';if(['QUEUED','RUNNING','PAUSED'].includes(z.status)){ctr+=z.status==='PAUSED'?action('Tiếp tục','resume'):action('Tạm dừng','pause');if(z.status==='QUEUED'&&i>0&&!jobs[i-1].started)ctr+=action('Ưu tiên','up');ctr+=action('Hủy mẻ','cancel')}if(['FAILED','COMPLETED'].includes(z.status))ctr+=action('Nhận kết quả','claim');
- return row(RECIPES[z.recipe].name+' ×'+z.n,status[z.status]+' · '+sec(z.left),ctr)}).join(''):note('Chưa có mẻ sản xuất.')))}
+ return row(RECIPES[z.recipe].name+' ×'+z.n,status[z.status]+' · '+sec(z.left),ctr)+tradeMaterialLots(z)}).join(''):note('Chưa có mẻ sản xuất.')))}
 function garden(c,v){const p=c.trades,j=p.jobs.garden;if(!j)return panel('Linh điền',note('Học Linh Thực ở Luyện Thể để mở ô đất đầu tiên.'));
  const seeds=goods(c,'herb'),seed=choice(seeds,v.seed);return panel('Linh điền',(seed?select('seed','Giống trong túi',seeds,seed.id):note('Thu thập linh dược để lấy giống.'))+p.field.map((f,i)=>row('Ô đất '+(i+1),f?catalog[f.id].name+' · '+plantAge(f)+' năm · '+(f.age>=f.ms?'Có thể thu':sec(f.ms-f.age)):'Chưa gieo',f?button('Tưới · 1 LT','field',{i,arg:'water'},f.water)+button('Bón · 1 Hồi Xuân Thảo','field',{i,arg:'fertilize'},f.fertilizer)+button('Thu hoạch','field',{i,arg:'harvest'},f.age<f.ms):button('Gieo · 2 LT','plant',{id:seed?.id,i},!seed))).join('')+button('Mở ô đất · '+20*p.field.length**2+' LT','field',{arg:'expand'},p.field.length>=6));}
 function mystic(c,v){const p=c.trades,arrays=goods(c,'array'),charms=goods(c,'charm'),pets=PETS.filter(q=>q.stage<=c.stage),pet=choice(pets,v.pet),a=p.array;
@@ -54,7 +56,7 @@ function smith(c,v){const p=c.trades,gears=c.journey.gear.map(g=>({id:g.uid,name
 function commerce(c,v){
  const guild=choice(GUILDS.filter(g=>g.stage<=c.stage),v.guild),p=c.trades,selectGuild=select('guild','Thương hội',GUILDS.filter(g=>g.stage<=c.stage),guild.id);
  const inventory=Object.values(catalog).filter(x=>c.inventory[x.id]>0&&x.stage<=c.stage),s=choice(inventory,v.sell),lot=auctionQuote(c);
- if(v.market==='trade')return panel(guild.name,selectGuild+note(guild.description)+note('Danh tiếng '+p.market.rep+' · Mở bảng hàng mới sau '+sec(600000-p.clock%600000))+number('qty','Số lượng',v.qty,1,20)+offerList(c,guild.id).map(x=>{const q=quote(c,guild.id,x.id);return row(x.name,q.cost+' LT / món · còn '+q.stock,button('Mua','buy',{id:x.id,arg:guild.id,n:v.qty,day:q.day},v.qty>q.stock))}).join(''))+panel('Bán vật phẩm',s?select('sell','Vật phẩm trong túi',inventory,s.id)+note('Bán '+v.qty+' món · '+saleTotal(c,s.id,v.qty,quote(c,guild.id,s.id).bid)+' LT theo phẩm · có '+c.inventory[s.id])+button('Bán '+v.qty+' món','sell',{id:s.id,arg:guild.id,n:v.qty,day:quote(c,guild.id,s.id).day}):note('Chưa có hàng để bán.'));
+ if(v.market==='trade')return panel(guild.name,selectGuild+note(guild.description)+note('Danh tiếng '+p.market.rep+' · Mở bảng hàng mới sau '+sec(600000-p.clock%600000))+number('qty','Số lượng',v.qty,1,20)+offerList(c,guild.id).map(x=>{const q=quote(c,guild.id,x.id);return row(x.name,q.cost+' LT / món · còn '+q.stock,button('Mua','buy',{id:x.id,arg:guild.id,n:v.qty,day:q.day},v.qty>q.stock),x.id)}).join(''))+panel('Bán vật phẩm',s?select('sell','Vật phẩm trong túi',inventory,s.id)+note('Bán '+v.qty+' món · '+saleTotal(c,s.id,v.qty,quote(c,guild.id,s.id).bid)+' LT theo phẩm · có '+c.inventory[s.id])+button('Bán '+v.qty+' món','sell',{id:s.id,arg:guild.id,n:v.qty,day:quote(c,guild.id,s.id).day}):note('Chưa có hàng để bán.'));
  if(v.market==='orders')return panel('Đơn giao hàng',selectGuild+(openOrders(c,guild.id).map(o=>{const q=orderQuote(c,o.id);return row(o.name,o.npc+' · '+q.x.name+' ×'+o.quantity+' · '+(o.quality?QLABEL[o.quality]+' trở lên':'Mọi phẩm')+' · '+q.reward+' LT · còn '+sec(q.until-p.clock),button(p.market.orders[o.id]===q.cycle?'Đã giao':'Giao hàng','deliver',{id:o.id,day:q.cycle},p.market.orders[o.id]===q.cycle))}).join('')||note('Chưa có đơn phù hợp với cảnh giới.')));
  if(v.market==='auctions')return panel('Đấu giá NPC',note('Giá đặt được giữ đến khi quyết toán. Tiền được hoàn nếu thua. Phí đăng bán là 4%, ít nhất 1 LT.')+row(catalog[lot.item].name,'Khởi điểm '+lot.minimum+' LT · còn '+sec(lot.until-p.clock))+number('price','Giá đặt / giá khởi điểm (LT)',v.price,1,10000000)+button('Đặt giá','bid',{id:lot.id,n:v.price},v.price<lot.minimum)+(s?select('sell','Vật phẩm để ký gửi',inventory,s.id)+number('qty','Số lượng đăng bán',v.qty,1,20)+button('Đăng bán','list',{id:s.id,n:v.qty,price:v.price},c.inventory[s.id]<v.qty):''))+panel('Phiên của đạo hữu',p.market.auctions.map(a=>row(catalog[a.item].name+' ×'+a.quantity,(a.type==='buy'?'Giá đã đặt '+a.escrow:'Giá đăng '+a.minimum)+' LT · '+status[a.status]+' · '+sec(a.until-p.clock),button('Quyết toán','auctionClaim',{id:a.id},!['WON','LOST'].includes(a.status)))).join('')||note('Chưa có phiên đấu.'));
  const a=v.autoDraft||p.auto;
@@ -68,6 +70,6 @@ export function tradeView(c,ctx,market=false){const v=ctx.trade,active=market?v.
  let body=market?commerce(c,v):({gather,jobs,craft,garden,mystic,smith})[active](c,v);
  if(market){const p=c.trades,m=p.market,worth=Object.values(catalog).reduce((sum,x)=>sum+BigInt(c.inventory[x.id]||0)*BigInt(GOODS[x.id].price),0n);
  const today=m.history.filter(x=>x.at>=c.lastAt-86400000),net=today.reduce((n,x)=>n+x.amount,0);
- body+='<details class="panel artisan-panel"><summary>Sổ thu chi</summary>'+details([['Tổng thu',formatN(m.income)+' LT'],['Tổng chi',formatN(m.expense)+' LT'],['Ước giá bán tồn kho',formatN(worth)+' LT'],['Thu chi ròng trong 24 giờ · tối đa 64 giao dịch',net+' LT']])+m.history.slice(0,12).map(x=>row(x.detail,new Date(x.at).toLocaleTimeString('vi-VN')+' · '+(x.amount>0?'+':'')+x.amount+' LT')).join('')+'</details>';}
+ body+='<details class="panel artisan-panel"><summary>Sổ thu chi</summary>'+details([['Tổng thu',formatN(m.income)+' LT'],['Tổng chi',formatN(m.expense)+' LT'],['Giá NPC tham chiếu tồn kho',formatN(worth)+' LT'],['Thu chi ròng trong 24 giờ · tối đa 64 giao dịch',net+' LT']])+note('Giá tham chiếu vẫn tính cả vật phẩm được bảo vệ trong danh mục. Vật phẩm chưa có trong danh mục chưa được định giá.')+m.history.slice(0,12).map(x=>row(x.detail,new Date(x.at).toLocaleTimeString('vi-VN')+' · '+(x.amount>0?'+':'')+x.amount+' LT')).join('')+'</details>';}
  return '<div class="artisan-cover '+(market?'market-cover':'')+'"><div><small>PHÀM GIỚI</small><h2>'+(market?'Thanh Vân Thương Hội':'Thiên Tài Địa Bảo')+'</h2><p>'+(market?formatN(c.stones)+' linh thạch · Danh tiếng '+c.trades.market.rep:AREAS[c.journey.area].name+' · '+(c.trades.primary?JOBS[c.trades.primary][0]:'Chưa chọn nghề chính'))+'</p></div></div>'+tabs(market?'market':'tab',nav,active)+body;
 }

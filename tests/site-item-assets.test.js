@@ -9,6 +9,9 @@ import {ITEM_ASSETS} from '../dist/ui/item-asset-map.js';
 import {artForMaster,masterArtThumb,MASTER_ASSET_BINDINGS,MASTER_ASSET_DESCRIPTORS,settleMasterArt,reconcileMasterArt,installMasterArtFallback} from '../dist/ui/master-art.js';
 import {renderArt,renderItemArt,renderItemGlyph,renderCodexArt,bagItemId} from '../dist/ui/art.js';
 import {itemDialog,shopView} from '../dist/ui/adventure-views.js';
+import {tradeScreen,tradeView} from '../dist/ui/trade-views.js';
+import {deposits} from '../dist/game/trades/land.js';
+import {offerList} from '../dist/game/trades/market.js';
 import {bagView} from '../dist/ui/bag-view.js';
 import {forgeView} from '../dist/ui/forge-views.js';
 import {codexItemDialog} from '../dist/ui/codex-views.js';
@@ -110,4 +113,22 @@ test('generic art installs one capture listener pair and handles load/failure wi
  assert.deepEqual(listeners.map(x=>[x[0],x[2]]),[['load',true],['error',true]]);
  img.complete=true;img.naturalWidth=64;listeners[0][1]({target:img});assert.equal(frame.dataset.imageReady,'true');
  listeners[1][1]({target:img});assert.equal(frame.dataset.imageReady,undefined);listeners[0][1]({target:{}});
+});
+
+test('gathering and guild stock pair each listed resource with its own art and command',()=>{
+ const c=make(),before=structuredClone(c),ctx={trade:tradeScreen()};
+ for(const [market,entries,op] of [[false,deposits(c),'gather'],[true,offerList(c,ctx.trade.guild),'buy']]){
+  const rows=tradeView(c,ctx,market).split('<div class="artisan-row">').slice(1);
+  assert(entries.length>0);
+  assert.equal(rows.length,entries.length);
+  for(const [index,entry] of entries.entries()){
+   const html=rows[index];
+   hasArt(html,entry.id);
+   assert(html.includes(entry.name));
+   const action=JSON.parse(html.match(/data-trade="([^"]+)"/)[1].replaceAll('&quot;','"'));
+   assert.equal(action.op,op);
+   assert.equal(action.params.id,entry.id);
+  }
+ }
+ assert.deepEqual(c,before);
 });

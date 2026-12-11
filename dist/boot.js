@@ -1,6 +1,6 @@
 // Finish an application-shell update before importing modules from a saved shell.
 // Character records and account preferences are never changed by this bootstrap.
-const RELEASE = '0.4.27-site-r4-r18';
+const RELEASE = '0.4.27-site-r4-r19';
 
 function workerRelease(worker) {
   if (!worker) return Promise.resolve(null);

@@ -5,6 +5,7 @@ import {roles,priorities} from '../game/encounters.js';
 import {chooseTarget} from '../game/encounters.js';
 import {ico as icon} from './icons.js';
 import {masterArtThumb} from './master-art.js';
+import {bindEnemyDetail,resolveEnemyDetail,enemyDetailUnit,createEnemyDetailSheet} from './enemy-detail-sheet.js';
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const names={active:'Chủ động',passive:'Bị động',trigger:'Kích hoạt',sustain:'Duy trì',talent:'Thiên phú',ultimate:'Tuyệt kỹ',link:'Liên kết',domain:'Lĩnh vực'};
 const button=(act,label,off=false)=>`<button class="btn secondary" data-act="${esc(act)}"${off?' disabled':''}>${esc(label)}</button>`;
@@ -25,9 +26,9 @@ export function masterCombatGrid(c){
 
 export function masterEnemyDetail(c,slot){
  const b=c?.battle;if(!b||b.masterRules!==2||!Number.isInteger(slot))throw Error('Đội hình đã thay đổi.');
- const u=b.squad?.[slot]||(slot===0?{slot:0,id:b.id,actor:b.e,role:ENEMIES[b.id].role||'attack',dormant:false}:null);if(!u)throw Error('Không tìm thấy đối thủ này.');
+ const u=enemyDetailUnit(c,slot);if(!u)throw Error('Không tìm thấy đối thủ này.');
  const e=ENEMIES[u.id],a=u.actor,skills=e.masterSkillIds?.map(id=>MASTER_SKILL_BY_ID[id]?.nameVi)||e.skills;
- return `<div class="dialoghead">${enemyHeading(e)}${close}</div><p>${esc(e.desc)}</p><p>${esc(roles[u.role]?.[0]||'Công kích')} · ${u.dormant?'Đang chờ xuất trận':a.hp?'Đang giao chiến':'Đã bị đánh bại'}</p><dl class="detail-grid"><div><dt>Sinh mệnh</dt><dd>${a.hp} / ${a.s.hp}</dd></div><div><dt>Linh lực</dt><dd>${a.mp} / ${a.s.mana}</dd></div><div><dt>Công kích</dt><dd>${a.s.atk}</dd></div><div><dt>Phòng ngự</dt><dd>${a.s.def}</dd></div><div><dt>Tốc độ</dt><dd>${a.s.speed}</dd></div></dl><p>Kỹ năng: ${skills.map(esc).join(' · ')}</p>${b.squad?button('masterFocus:'+slot,'Ưu tiên đối thủ này',!a.hp||u.dormant):'<p>Đây là đối thủ đang được tập trung.</p>'}`;
+ return `<div class="dialoghead">${enemyHeading(e)}${close}</div><p>${esc(e.desc)}</p><p>${esc(roles[u.role||e.role]?.[0]||'Công kích')} · ${u.dormant?'Đang chờ xuất trận':a.hp?'Đang giao chiến':'Đã bị đánh bại'}</p><dl class="detail-grid"><div><dt>Sinh mệnh</dt><dd>${a.hp} / ${a.s.hp}</dd></div><div><dt>Linh lực</dt><dd>${a.mp} / ${a.s.mana}</dd></div><div><dt>Công kích</dt><dd>${a.s.atk}</dd></div><div><dt>Phòng ngự</dt><dd>${a.s.def}</dd></div><div><dt>Tốc độ</dt><dd>${a.s.speed}</dd></div></dl><p>Kỹ năng: ${skills.map(esc).join(' · ')}</p>${b.squad?button('masterFocus:'+slot,'Ưu tiên đối thủ này',!a.hp||u.dormant):'<p>Đây là đối thủ đang được tập trung.</p>'}`;
 }
 
 export function masterSkillView(c,ctx={}){
@@ -41,15 +42,20 @@ function detail(c,ownerId,id){
  const ops=state?[['equip','Trang bị'],['unequip','Gỡ'],['train','Tu luyện lên cấp'],['level','Lên cấp từ XP'],...['power','economy','cooldown','accuracy','effect'].map(x=>['refine','Tinh tiến '+({power:'uy lực',economy:'tiết kiệm',cooldown:'hồi chiêu',accuracy:'chính xác',effect:'hiệu ứng'}[x]),x]),['variant','Biến chiêu tập trung','focus'],['variant','Biến chiêu lan rộng','spread'],['awaken','Thức tỉnh'],['evolve','Tiến hóa'],...['power','economy','cooldown','effect'].map(x=>['inscribe','Khắc ấn '+x,x])]:[[skill.source.kind==='fusion'?'fuse':'learn',skill.source.kind==='fusion'?'Dung hợp':'Học kỹ năng']];
  return `<div class="dialoghead">${skillHeading(skill,2)}${close}</div><p>${esc(skill.description)}</p><p>${esc(names[skill.category])} · ${skill.targeting.count} mục tiêu · ${skill.resourceCost.flat}+${Math.round(skill.resourceCost.percent*100)}% linh lực · ${(skill.cooldownMs/1000).toFixed(1)} giây hồi.${skill.resourceCost.secondary?' Tiêu hao thêm '+skill.resourceCost.secondary.flat+' '+({stamina:'thể lực',mind:'thần niệm',blood:'huyết khí',earth:'địa khí',bond:'bản mệnh khí'}[skill.resourceCost.secondary.resource])+'.':''}</p>${state?'<p>Cấp '+state.level+' · tinh tiến '+Object.values(state.refinement).reduce((a,b)=>a+b,0)+'/5 · biến chiêu '+esc(state.variant||'chưa chọn')+'</p>':''}${ops.map(([op,label,arg=''])=>{const q=skillQuote(c,ownerId,id,op,arg);return `<div class="panel spaced"><p>${esc(label)} · ${q.stones} linh thạch${Object.entries(q.items).map(([id,n])=>' · '+n+' '+id).join('')}${q.insight?' · '+q.insight+' ngộ đạo':''}</p>${button('masterSkillOp:'+ownerId+':'+id+':'+op+':'+arg,label,!!q.condition)}${q.condition?'<p class="muted">'+esc(q.condition)+'</p>':''}</div>`;}).join('')}`;
 }
-export function masterSkillControls({ctx,get,show,mutate,refresh,notify}){
- return {formIds:['master-skill-filter','master-target'],async handle(command){
+export function masterSkillControls({ctx,get,show,mutate,refresh,notify,enemyDialog={}}){
+ const sheet=createEnemyDetailSheet({get,render:masterEnemyDetail,show,...enemyDialog});
+ async function handle(command,expected){
   const [action,...parts]=command.split(':'),c=get();if(!c)return false;
-  if(action==='masterEnemyDetail'){show(masterEnemyDetail(c,Number(parts[0])),'masterEnemyDetail');return true;}
+  if(action==='masterEnemyDetail'){const slot=Number(parts[0]);sheet.open(slot,expected===undefined?bindEnemyDetail(c,slot):expected);return true;}
   if(action==='masterSkillPage'){ctx.masterSkillPage=Math.max(0,Number(parts[0])||0);refresh();return true;}
   if(action==='masterSkillDetail'){show(detail(c,parts[0],parts[1]),'masterSkill');return true;}
   if(action==='masterSkillOp'){const [owner,id,op,arg='']=parts;await mutate((v,t)=>performSkill(v,owner,id,op,arg,t));refresh();show(detail(get(),owner,id),'masterSkill');notify('Đã cập nhật kỹ năng.');return true;}
   if(action==='masterTarget'){const priority=parts[0];if(!Object.hasOwn(priorities,priority))throw Error('Ưu tiên không hợp lệ.');await mutate(v=>{v.journey.targetPriority=priority;if(v.battle?.squad){v.battle.priority=priority;delete v.battle.manualFocus;}});refresh();return true;}
-  if(action==='masterFocus'){const slot=Number(parts[0]);await mutate(v=>{const b=v.battle,u=b?.squad?.[slot];if(!u||!u.actor.hp||u.dormant)throw Error('Đối thủ này không thể chọn.');b.manualFocus=slot;b.focus=slot;b.e=u.actor;});refresh();return true;}
+  if(action==='masterFocus'){const slot=Number(parts[0]),selection=expected===undefined?sheet.capture(slot):expected,selected=resolveEnemyDetail(c,selection);if(!c.battle?.squad||!selected||!selected.actor.hp||selected.dormant){sheet.sync();throw Error('Đối thủ này không thể chọn.');}await mutate(v=>{const b=v.battle,u=resolveEnemyDetail(v,selection);if(!b?.squad||!u||!u.actor.hp||u.dormant)throw Error('Đối thủ này không thể chọn.');b.manualFocus=u.slot;b.focus=u.slot;b.e=u.actor;});refresh();return true;}
   return false;
- },submit(form){const d=new FormData(form);if(form.id==='master-target'){const priority=String(d.get('priority'));if(!Object.hasOwn(priorities,priority))throw Error('Ưu tiên không hợp lệ.');return async()=>{await mutate(v=>{v.journey.targetPriority=priority;if(v.battle?.squad){v.battle.priority=priority;delete v.battle.manualFocus;}});refresh();};}const owner=String(d.get('owner')),category=String(d.get('category'));if(!ownedSkillOwners(get()).some(x=>x.id===owner)||category!=='all'&&!Object.hasOwn(names,category))throw Error('Bộ lọc không hợp lệ.');return async()=>{ctx.masterSkillOwner=owner;ctx.masterSkillCategory=category;ctx.masterSkillPage=0;refresh();};}};
+ }
+ return {formIds:['master-skill-filter','master-target'],handle,
+  prepare(command){const [action,slot]=command.split(':');if(!['masterEnemyDetail','masterFocus'].includes(action))return null;const selection=action==='masterFocus'?sheet.capture(Number(slot)):bindEnemyDetail(get(),Number(slot));return ()=>handle(command,selection);},
+  syncEnemyDetail:()=>sheet.sync(),closeEnemyDetail:()=>sheet.closed(),discardEnemyDetail:()=>sheet.discard(),
+  submit(form){const d=new FormData(form);if(form.id==='master-target'){const priority=String(d.get('priority'));if(!Object.hasOwn(priorities,priority))throw Error('Ưu tiên không hợp lệ.');return async()=>{await mutate(v=>{v.journey.targetPriority=priority;if(v.battle?.squad){v.battle.priority=priority;delete v.battle.manualFocus;}});refresh();};}const owner=String(d.get('owner')),category=String(d.get('category'));if(!ownedSkillOwners(get()).some(x=>x.id===owner)||category!=='all'&&!Object.hasOwn(names,category))throw Error('Bộ lọc không hợp lệ.');return async()=>{ctx.masterSkillOwner=owner;ctx.masterSkillCategory=category;ctx.masterSkillPage=0;refresh();};}};
 }

@@ -5,6 +5,7 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createCharacter,advanceInfo,stats} from '../dist/game/engine.js';
 import {normalizeVitals} from '../dist/game/stats.js';
+import {BALANCE} from '../dist/game/adventure.js';
 import {readSave} from '../dist/game/storage.js';
 import {settleSlot} from '../dist/game/settle.js';
 import {visit,startBattle,gate,areaOpen} from '../dist/game/combat.js';
@@ -26,7 +27,11 @@ const ROOT=fileURLToPath(new URL('../',import.meta.url));
 const RUNTIME_SOURCE='2f0efcc1f8ad90eb732c00c91eaa30b92f24b4c0';
 const T=Date.UTC(2026,11,11);
 const digest=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
-const initial=seed=>createCharacter({name:'Hành trình tự nhiên',avatar:'son',gender:'Nam',root:'kim',body:'pham',origin:'pham',talent:'kiem',difficulty:'normal',seed},T);
+export const journeyBuilds=Object.freeze({
+  swordsman: Object.freeze({root:'kim',body:'pham',origin:'pham',talent:'kiem',difficulty:'normal'}),
+  scholar: Object.freeze({root:'thuy',body:'linh',origin:'thu',talent:'minh',difficulty:'normal'}),
+  merchant: Object.freeze({root:'tho',body:'duong',origin:'thuong',talent:'duyen',difficulty:'normal'})
+});
 const git=(...args)=>execFileSync('git',args,{cwd:ROOT,encoding:'utf8'}).trim();
 async function provenance(runtimeSourceSha) {
   assert.equal(git('diff','--name-only','HEAD','--','dist'),'','Runtime has uncommitted changes');
@@ -40,11 +45,14 @@ async function provenance(runtimeSourceSha) {
 // Headless source-backed commands and settlement, with a strict in-memory writer.
 // This is not real IndexedDB, native UI, a pacing verdict or full 220 acceptance.
 // Character resources, levels, enemy stats and quest counters are never seeded.
-export async function runNaturalMainProgression({seed='natural-main-01',chapters=1,maxActions=1200,runtimeSourceSha=RUNTIME_SOURCE}={}) {
+export async function runNaturalMainProgression({seed='natural-main-01',chapters=1,maxActions=1200,runtimeSourceSha=RUNTIME_SOURCE,build='swordsman'}={}) {
   assert(Number.isInteger(chapters)&&chapters>=1&&chapters<=11);
   assert(Number.isSafeInteger(maxActions)&&maxActions>0);
   const expectedRuntimeSourceSha=git('rev-parse','--verify',runtimeSourceSha+'^{commit}');
-  const sourceStart=await provenance(expectedRuntimeSourceSha),writer=createNaturalJourneyWriter(initial(seed));
+  assert(Object.hasOwn(journeyBuilds,build),'Unknown journey build');
+  const sourceStart=await provenance(expectedRuntimeSourceSha);
+  const character=createCharacter({name:'Hành trình tự nhiên',avatar:'son',gender:'Nam',...journeyBuilds[build],seed},T);
+  const writer=createNaturalJourneyWriter(character);
   let c=writer.get();
   const origin=structuredClone(c),trace=[],claims=[],failures=[];
   let actionCount=0,stalled=null,executionError=null,activeCultivationCommand=null,tradeSerial=0;
@@ -112,6 +120,12 @@ export async function runNaturalMainProgression({seed='natural-main-01',chapters
   }
   async function rest() {
     if(c.hp<stats(c).hp*.9||c.journey.mp<stats(c).mana*.8)await wait(120000);
+    // High-health builds can need several real settlement intervals after a loss.
+    while(c.hp<Math.ceil(stats(c,c.lastAt,{includeTemporary:true}).hp*BALANCE.lowHP)){
+      const before=c.hp;
+      await wait(120000);
+      assert(c.hp>before,'Rest settlement made no HP progress');
+    }
   }
   async function fight(enemy) {
     await rest();
@@ -238,7 +252,7 @@ export async function runNaturalMainProgression({seed='natural-main-01',chapters
   for(let realm=0;realm<chapters;realm++)if(objectives.filter(q=>q.realm===realm).every(q=>q.kind?c.missions.campaign?.claimed[q.id]:c.missions.story?.claimed[q.id]))assert.equal(storyChapterComplete(c,realm),true);
   const sourceEnd=await provenance(expectedRuntimeSourceSha),sourceStable=JSON.stringify(sourceStart)===JSON.stringify(sourceEnd);
   const status=!sourceStable?'SOURCE_CHANGED':executionError?'ERROR':complete?'PASS':'INCOMPLETE';
-  return {schemaVersion:2,kind:'HEADLESS_NATURAL_MAIN_COMMAND_SETTLEMENT_PATH',status,seed,
+  return {schemaVersion:2,kind:'HEADLESS_NATURAL_MAIN_COMMAND_SETTLEMENT_PATH',status,seed,build,creationOptions:journeyBuilds[build],
     scope:{requestedChapters:chapters,targetMainQuests:objectives.length,maxActions,resourceGrants:0,levelOverrides:0,enemyOverrides:0,questCounterOverrides:0,
       realIndexedDB:false,browser:false,writerLease:false,nativeDom:false,actualCultivationController:trace.some(x=>x.action==='cultivationCommand'),actualTradeCommand:trace.some(x=>x.action==='tradeCommand'),actualSettleSlot:trace.length>0,
       naturalMainObjectivesComplete:complete,full220Acceptance:false,longTermEconomyCertified:false},
@@ -256,9 +270,9 @@ export async function runNaturalMainProgression({seed='natural-main-01',chapters
 
 if(process.argv[1]===fileURLToPath(import.meta.url)) {
   const chapters=Number(process.argv[2]||1),seed=process.argv[3]||'natural-main-01',output=process.argv[4];
-  const report=await runNaturalMainProgression({chapters,seed,maxActions:Number(process.argv[5]||1200),runtimeSourceSha:process.argv[6]||RUNTIME_SOURCE});
+  const report=await runNaturalMainProgression({chapters,seed,maxActions:Number(process.argv[5]||1200),runtimeSourceSha:process.argv[6]||RUNTIME_SOURCE,build:process.argv[7]||'swordsman'});
   if(output)await fs.writeFile(output,JSON.stringify(report,null,2)+'\n');
-  console.log(JSON.stringify({status:report.status,sourceSha:report.sourceSha,runtimeSourceSha:report.runtimeSourceSha,seed,scope:report.scope,
+  console.log(JSON.stringify({status:report.status,sourceSha:report.sourceSha,runtimeSourceSha:report.runtimeSourceSha,seed,build:report.build,scope:report.scope,
     initial:report.initial,final:report.final,claims:report.claims.length,failures:report.failures,stalled:report.stalled,actions:report.trace.length,
     writer:report.writer,sourceStable:report.sourceStable},null,2));
   if(report.status!=='PASS')process.exitCode=['ERROR','SOURCE_CHANGED'].includes(report.status)?1:2;

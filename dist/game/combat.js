@@ -149,7 +149,11 @@ function activate(b,src,dst,id,label,stage,first=1,override=null,source=null,are
  const enhanced=b.masterRuntime?masterEffectProfile(b,src,target,type,strength,effectsDuration[type]*(skill.duration||1)*(skill.self?1:1-target.s.statusResist*.4)):null;
  applyFx(b,target,type,label,enhanced?(['burn','poison','shield','regen'].includes(type)?Math.round(enhanced.value):enhanced.value):strength,enhanced?.life??effectsDuration[type]*(skill.duration||1)*(skill.self?1:1-target.s.statusResist*.4),b.elapsed);if(skill.self)record(b,label+' · '+skill.name+'.');
 }
-export function consume(c,id,t=c.lastAt,auto=false){const b=c.battle;return b&&!auto?withCombatRoot(c,b,{kind:'item',ordinal:(b.pills||0)+1,actor:'character'},()=>consumeInternal(c,id,t,auto)):consumeInternal(c,id,t,auto);}
+export function consume(c,id,t=c.lastAt,auto=false){
+ // Scheduler AUTO use can run outside a decision. Existing nested scopes keep
+ // an in-decision pill in its action root; auto still controls its original log.
+ const b=c.battle;return b?withCombatRoot(c,b,{kind:'item',ordinal:(b.pills||0)+1,actor:'character'},()=>consumeInternal(c,id,t,auto)):consumeInternal(c,id,t,auto);
+}
 function consumeInternal(c,id,t,auto){const j=c.journey,m=GOODS[id],b=c.battle;
  if(b?.model===2&&b.pills>=b.strategy.maxPills)throw Error('Đã đạt giới hạn đan dược của trận.');
  if(!m?.effect||!(c.inventory[id]>0)||j.locked[id]||(j.pillReady[id]||0)>t)throw Error('Vật phẩm chưa thể sử dụng hoặc đang hồi.');if(b&&!b.model)throw Error('Hãy hoàn tất trận Khởi Nguyên.');

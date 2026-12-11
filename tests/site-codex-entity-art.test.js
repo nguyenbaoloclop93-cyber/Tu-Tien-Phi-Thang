@@ -9,6 +9,7 @@ import {normalizeVitals} from '../dist/game/stats.js';
 import {readSave,DATABASE_VERSION} from '../dist/game/storage.js';
 import {codexView,codexItemDialog,codexControls} from '../dist/ui/codex-views.js';
 import {codexArtCharacter,CODEX_ART_TARGETS,CODEX_ART_TIME as T} from './helpers/codex-art-fixture.js';
+import {assertBlackwolfkingPreservation} from './helpers/blackwolfking-art-contract.js';
 
 const baseline=JSON.parse(fs.readFileSync(new URL('./fixtures/codex-art-baseline.json',import.meta.url),'utf8'));
 const digest=x=>createHash('sha256').update(x).digest('hex');
@@ -32,6 +33,7 @@ test('six existing exact entity images reach the codex with their original quali
 });
 
 test('all1637 codex records keep category identity, existing item art and exact glyph fallback for unillustrated entities',()=>{
+ assertBlackwolfkingPreservation();
  const kinds={enemies:'enemy',beasts:'beast',puppets:'puppet'};let count=0,entities=0,itemImages=0;
  for(const [category,meta] of Object.entries(CODEX_CATS))for(const entry of Object.values(codexCatalog(category))){
   count++;const icon=entry.icon||meta.icon,rank=entry.rarity??1,html=renderCodexArt(category,entry,icon,rank,42);
@@ -45,7 +47,7 @@ test('all1637 codex records keep category identity, existing item art and exact 
    assert.equal(oldMarkup(html),renderArt(icon,rank,42));
   }else assert.equal(html,renderArt(icon,rank,42),category+':'+entry.id);
  }
- assert.equal(count,1637);assert.equal(entities,6);assert.equal(itemImages,377);
+ assert.equal(count,1637);assert.equal(entities,8);assert.equal(itemImages,377);
 });
 
 test('unknown or cross-category IDs cannot select another entity image or introduce a path',()=>{

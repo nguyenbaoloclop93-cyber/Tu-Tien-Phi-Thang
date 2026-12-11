@@ -1,7 +1,13 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {loadSideContinuationInput,runNaturalSideContinuation,SIDE_INPUT_SHA256} from '../qa/natural-side-continuation.mjs';
+import {loadSideContinuationInput,runNaturalSideContinuation,SIDE_INPUT_SHA256,SIDE_INPUT_COMPATIBLE_GAME_TREES,assertSideInputGameTree} from '../qa/natural-side-continuation.mjs';
 import {readSave} from '../dist/game/storage.js';
+
+test('side continuation admits only explicitly reviewed gameplay trees',()=>{
+ assert(Object.isFrozen(SIDE_INPUT_COMPATIBLE_GAME_TREES));
+ for(const tree of SIDE_INPUT_COMPATIBLE_GAME_TREES)assert.doesNotThrow(()=>assertSideInputGameTree(tree));
+ for(const tree of ['0'.repeat(40),'e98a60bde0ec4892f59af7270d550bb7a2833f2d','',null,undefined])assert.throws(()=>assertSideInputGameTree(tree),/Unknown gameplay tree/);
+});
 
 test('six side objectives continue the proven main character, debit once and preserve failed transactions',async()=>{
  const original=await loadSideContinuationInput(),report=await runNaturalSideContinuation({limit:6,maxActions:300});

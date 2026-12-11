@@ -1,0 +1,98 @@
+{
+  "source_sha": "4494ec170cf0699e70411c54436bac478e1f9e1d",
+  "branch": "development/site-compatible-resume",
+  "run_id": 48735065287,
+  "job_id": 149813373665,
+  "status": "PASS",
+  "node": "22.23.5",
+  "prior_source": "74b7c483204a5b8cc953e831676b420b88140bf3",
+  "prior_run": 48733868531,
+  "changed_path": "tests/sites-beta-cultivation-parity.test.js",
+  "runtime_unchanged": true,
+  "checks": [
+    {
+      "name": "Set up job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 1
+    },
+    {
+      "name": "Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 2
+    },
+    {
+      "name": "Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 3
+    },
+    {
+      "name": "Install locked dependencies",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 4
+    },
+    {
+      "name": "Check JavaScript syntax and local imports",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 5
+    },
+    {
+      "name": "Node regression",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 6
+    },
+    {
+      "name": "Build production bundle",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 7
+    },
+    {
+      "name": "Check build output",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 8
+    },
+    {
+      "name": "Verify generated Worker bytes and account isolation",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 9
+    },
+    {
+      "name": "Build isolated development Preview",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 10
+    },
+    {
+      "name": "Post Run actions/setup-node@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 19
+    },
+    {
+      "name": "Post Run actions/checkout@v4",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 20
+    },
+    {
+      "name": "Complete job",
+      "status": "completed",
+      "conclusion": "success",
+      "number": 21
+    }
+  ],
+  "node_results": {
+    "passed": 1298,
+    "failed": 0,
+    "skipped": 0
+  },
+  "worker_checks": 8497
+}

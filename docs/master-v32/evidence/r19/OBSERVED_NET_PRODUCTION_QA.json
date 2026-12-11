@@ -1,0 +1,84 @@
+{
+  "schemaVersion": 1,
+  "generatedAtUtc": "2026-12-11T07:29:24.963544+00:00",
+  "specId": "R4-10-20",
+  "batch": "R19 observed net production",
+  "status": "LOCAL_FOCUSED_PASS_BROWSER_INTEGRATION_PENDING",
+  "baseCommit": "23de6b8b84a7fa088382ab82e2cf7d865d9e8e8d",
+  "contract": {
+    "source": "docs/master-v32/evidence/R4_SEMANTIC_01_10_R3.json",
+    "formula": "netProduction=actual outputs-inputs by item per interval; forecast separate from receipt",
+    "acceptance": "preview forecast not credited to inventory"
+  },
+  "reproductionBefore": {
+    "owner": "economyAuditView.totals.itemNet and sources[].itemNet",
+    "events": [
+      {
+        "source": "domicile",
+        "item": "herb",
+        "net": "3"
+      },
+      {
+        "source": "craft",
+        "item": "herb",
+        "net": "-1"
+      }
+    ],
+    "observedNet": "2",
+    "elapsedMs": 3600000,
+    "uiReadItemNet": false,
+    "newTests": 7,
+    "failed": 7
+  },
+  "implementation": {
+    "sourceData": "Existing prospective economy observation only; no new field or receipt",
+    "period": [
+      "audit.startedAt",
+      "audit.lastAt"
+    ],
+    "quantities": "Signed exact integer quantities per item, totals and sources share the displayed observation interval",
+    "display": "Positive +, negative Unicode minus, zero retained when source deltas cancel",
+    "history": "Uses retained cumulative itemNet rather than summing the 160-entry display window",
+    "disabled": "Explains existing opt-in; rendering does not enable observation",
+    "scopeLimits": [
+      "Per-source figures are net inventory transitions, not gross production or gross consumption.",
+      "No currency conversion, forecast credit, invented source or per-hour extrapolation.",
+      "Historical pre-enable activity and unclaimed future output are not reconstructed."
+    ]
+  },
+  "validation": {
+    "command": "node --test tests/observed-net-production.test.js tests/inventory-sale-value.test.js tests/pham-gioi-package-c.test.js",
+    "tests": 40,
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "newTests": 7,
+    "checks": [
+      "Actual observer +3 herb and -1 craft yields displayed +2 with exact start/end markers",
+      "Negative input and offset-to-zero sources display correct signed quantities",
+      "180 events retain +180 after display history evicts to 160 entries",
+      "Reader-valid 90-digit signed counters render without Number coercion",
+      "Repeated render leaves full character, wallet, inventory, RNG and observation metadata unchanged",
+      "Disabled legacy view creates no Pham Gioi fields and retains the R4-15-16 sale panel",
+      "Empty tracked interval invents no items, rate or receipt"
+    ],
+    "syntax": "PASS",
+    "diffCheck": "PASS"
+  },
+  "sourceSha256": {
+    "dist/ui/pham-gioi-package-c.js": "a64c0200a0ebaf0e421949fd2d3f6a497ab0f30ead9890a99849eb6d775ba906",
+    "tests/observed-net-production.test.js": "9798e0cb742c1544eefcdc6fb340ad01a03dc1d63e4cd693dac9e4395bf72c32"
+  },
+  "unchanged": [
+    "All dist/game files",
+    "Save V8 / DB3 / OPT6",
+    "Catalogs, costs, rewards, formulas and RNG",
+    "Existing action/settlement/writer ownership",
+    "main / Beta / STABLE / player data"
+  ],
+  "limitations": [
+    "Node focused fixtures and string rendering only; actual browser/IndexedDB, release build and integrated-SHA CI remain root gates.",
+    "Very large counters use a synthetic reader-valid ledger fixture, not a claim of natural acquisition.",
+    "This bounded view does not certify every proposed R4 abode or production feature."
+  ]
+}

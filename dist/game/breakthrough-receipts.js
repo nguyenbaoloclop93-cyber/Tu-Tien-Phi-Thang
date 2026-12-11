@@ -27,7 +27,10 @@ function inputsValid(inputs,spent){
 }
 const blank=()=>({version:1,revision:0,serial:0,stabilizedSerial:0,prepared:null,receipts:[]});
 function receiptValid(r,state){
- if(!obj(r)||!text(r.ownerId,1,100)||!int(r.serial,1,state.serial)||!int(r.revision,1,state.revision)||!int(txNumber(r.id),1,r.revision)||!time(r.at)||!int(r.minGrade,1,5)||!text(r.signature,1)||!position(r.from)||!position(r.to)||typeof r.success!=='boolean'||!obj(r.spent)||!decimal(r.spent.qi)||!decimal(r.spent.stones)||!items(r.spent.items)||!inputsValid(r.spent.inputs,r.spent.items))return false;
+ // AUTO-02 already accepts minimum selector 6, which excludes every pill
+ // grade. It can still run a gate requiring no pill. Actual input grades and
+ // manual prepared choices remain 1..5; this does not create a sixth grade.
+ if(!obj(r)||!text(r.ownerId,1,100)||!int(r.serial,1,state.serial)||!int(r.revision,1,state.revision)||!int(txNumber(r.id),1,r.revision)||!time(r.at)||!int(r.minGrade,1,r.preparedRevision===null?6:5)||!text(r.signature,1)||!position(r.from)||!position(r.to)||typeof r.success!=='boolean'||!obj(r.spent)||!decimal(r.spent.qi)||!decimal(r.spent.stones)||!items(r.spent.items)||!inputsValid(r.spent.inputs,r.spent.items))return false;
  if(r.preparedRevision!==null&&!int(r.preparedRevision,1,r.revision-1)||txNumber(r.id)!==(r.preparedRevision??r.revision))return false;
  const next=nextLevel({stage:r.from.stage,realmLevel:r.from.level});
  return r.success?!!next&&r.to.stage===next.stage&&r.to.level===next.realmLevel:same(r.from,r.to);
@@ -74,7 +77,7 @@ export function replayBreakthroughReceipt(c,{transactionId,expectedRevision}){
 }
 export function beginBreakthroughReceipt(c,a,{now,minGrade=1,request=null}){
  const s=breakthroughReceiptState(c),revision=nextRevision(s),signature=breakthroughQuoteSignature(c,a,minGrade);
- if(!time(now)||!int(minGrade,1,5))throw Error('Thời điểm hoặc phẩm đan không hợp lệ.');
+ if(!time(now)||!int(minGrade,1,request?5:6))throw Error('Thời điểm hoặc phẩm đan không hợp lệ.');
  let id='break/'+revision,preparedRevision=null;
  if(request){
   const p=s.prepared;

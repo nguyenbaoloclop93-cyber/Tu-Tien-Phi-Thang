@@ -1,0 +1,329 @@
+{
+  "version": 1,
+  "sourceSha": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+  "provenance": "Captured by running actual unchanged pinned source before editing the consume wrapper. All inputs and outputs passed the strict reader. Expected hashes are immutable.",
+  "projection": "Remove only battle.combatEvents and journey.lastFight.combatEvents, after separately checking exact additive item root and serial shift of every retained old root.",
+  "rows": [
+    {
+      "id": "AUTO-06-scheduler-online",
+      "beforeSha256": "5a7ad86f417c962a76673a3bea5f125710aed0e432920d48958efe47476afc6a",
+      "afterSha256": "633cf49b5380d4340c864dd704f03c2800f25e52836fcb85df84cb93368e50ba",
+      "afterBytes": 11095,
+      "legacyAfterSha256": "633cf49b5380d4340c864dd704f03c2800f25e52836fcb85df84cb93368e50ba",
+      "legacyAfterBytes": 11095,
+      "afterJournal": null
+    },
+    {
+      "id": "AUTO-06-engine-online",
+      "beforeSha256": "32f13463d34509151682e58373ac475ed039774edc850fb552c41981f2b42b99",
+      "afterSha256": "1d7415e994c68f66cd2159e995ede79ce7a20b3be69c40b763d92328ae2be8dc",
+      "afterBytes": 12421,
+      "legacyAfterSha256": "153a49f0c94ed519aff2124e4a454cce405551b16f50804181a65b393856c89c",
+      "legacyAfterBytes": 11420,
+      "afterJournal": {
+        "version": 1,
+        "battleId": "qa-combat-events-r16-AUTO-06-engine-online/1/1796983200000",
+        "serial": 3,
+        "sourcePills": 1,
+        "roots": [
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-06-engine-online\",\"qa-combat-events-r16-AUTO-06-engine-online/1/1796983200000\",\"action\",1]",
+            "characterId": "qa-combat-events-r16-AUTO-06-engine-online",
+            "serial": 1,
+            "kind": "action",
+            "ordinal": 1,
+            "actor": "character",
+            "at": 600,
+            "cues": [
+              "strike"
+            ],
+            "casts": []
+          },
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-06-engine-online\",\"qa-combat-events-r16-AUTO-06-engine-online/1/1796983200000\",\"action\",2]",
+            "characterId": "qa-combat-events-r16-AUTO-06-engine-online",
+            "serial": 2,
+            "kind": "action",
+            "ordinal": 2,
+            "actor": "hostile:0",
+            "at": 900,
+            "cues": [
+              "strike"
+            ],
+            "casts": []
+          },
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-06-engine-online\",\"qa-combat-events-r16-AUTO-06-engine-online/1/1796983200000\",\"pulse\",1000]",
+            "characterId": "qa-combat-events-r16-AUTO-06-engine-online",
+            "serial": 3,
+            "kind": "pulse",
+            "ordinal": 1000,
+            "actor": "field",
+            "at": 1000,
+            "cues": [],
+            "casts": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "AUTO-06-scheduler-offline",
+      "beforeSha256": "fad0e548a5647d2e6350963fdceef252e034e9ad9cacd032b9bdf6079a54f3dd",
+      "afterSha256": "eb17d20485d348cfffc71288bfb2e34d03db81c0be38ab1da7d2782bcf1b4ed3",
+      "afterBytes": 11095,
+      "legacyAfterSha256": "eb17d20485d348cfffc71288bfb2e34d03db81c0be38ab1da7d2782bcf1b4ed3",
+      "legacyAfterBytes": 11095,
+      "afterJournal": null
+    },
+    {
+      "id": "AUTO-06-engine-offline",
+      "beforeSha256": "9237e2c6c707f0264ea581dd9c4a6c39be6b0e5018edaf08e7c141cfbf05ca88",
+      "afterSha256": "a511940c9768005aae234144e2fafd68739ff5fc028461e93afd6d58b0d851fd",
+      "afterBytes": 12527,
+      "legacyAfterSha256": "08a730693906b12ad39836f47b6d43d686be005727c932321c54e3c694904474",
+      "legacyAfterBytes": 11507,
+      "afterJournal": {
+        "version": 1,
+        "battleId": "qa-combat-events-r16-AUTO-06-engine-offline/1/1796983200000",
+        "serial": 3,
+        "sourcePills": 1,
+        "roots": [
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-06-engine-offline\",\"qa-combat-events-r16-AUTO-06-engine-offline/1/1796983200000\",\"action\",1]",
+            "characterId": "qa-combat-events-r16-AUTO-06-engine-offline",
+            "serial": 1,
+            "kind": "action",
+            "ordinal": 1,
+            "actor": "character",
+            "at": 600,
+            "cues": [
+              "strike",
+              "status"
+            ],
+            "casts": []
+          },
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-06-engine-offline\",\"qa-combat-events-r16-AUTO-06-engine-offline/1/1796983200000\",\"action\",2]",
+            "characterId": "qa-combat-events-r16-AUTO-06-engine-offline",
+            "serial": 2,
+            "kind": "action",
+            "ordinal": 2,
+            "actor": "hostile:0",
+            "at": 900,
+            "cues": [
+              "strike"
+            ],
+            "casts": []
+          },
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-06-engine-offline\",\"qa-combat-events-r16-AUTO-06-engine-offline/1/1796983200000\",\"pulse\",1000]",
+            "characterId": "qa-combat-events-r16-AUTO-06-engine-offline",
+            "serial": 3,
+            "kind": "pulse",
+            "ordinal": 1000,
+            "actor": "field",
+            "at": 1000,
+            "cues": [],
+            "casts": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "AUTO-07-scheduler-online",
+      "beforeSha256": "210a62ec0af9d7ccef572b4383b5d016acffd7f27128e8ba57cf8cc98239db22",
+      "afterSha256": "1245eaacd7269b504402d0fff7d68078b59393dcf96451585e7465091fa4dcf4",
+      "afterBytes": 11089,
+      "legacyAfterSha256": "1245eaacd7269b504402d0fff7d68078b59393dcf96451585e7465091fa4dcf4",
+      "legacyAfterBytes": 11089,
+      "afterJournal": null
+    },
+    {
+      "id": "AUTO-07-engine-online",
+      "beforeSha256": "79741293148a13113231464b32915425766a5590afc6402d98dcae99116420d2",
+      "afterSha256": "89498bc457d4880492d526ae39e61c0732f23ccf496e1a7a20338a68f8deece4",
+      "afterBytes": 12536,
+      "legacyAfterSha256": "a208b9b52dcbffed5c44f26546f2fc435e13278537af97354ce27f79f5b66e07",
+      "legacyAfterBytes": 11515,
+      "afterJournal": {
+        "version": 1,
+        "battleId": "qa-combat-events-r16-AUTO-07-engine-online/1/1796983200000",
+        "serial": 3,
+        "sourcePills": 1,
+        "roots": [
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-07-engine-online\",\"qa-combat-events-r16-AUTO-07-engine-online/1/1796983200000\",\"action\",1]",
+            "characterId": "qa-combat-events-r16-AUTO-07-engine-online",
+            "serial": 1,
+            "kind": "action",
+            "ordinal": 1,
+            "actor": "character",
+            "at": 600,
+            "cues": [
+              "strike",
+              "critical",
+              "status"
+            ],
+            "casts": []
+          },
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-07-engine-online\",\"qa-combat-events-r16-AUTO-07-engine-online/1/1796983200000\",\"action\",2]",
+            "characterId": "qa-combat-events-r16-AUTO-07-engine-online",
+            "serial": 2,
+            "kind": "action",
+            "ordinal": 2,
+            "actor": "hostile:0",
+            "at": 900,
+            "cues": [
+              "strike"
+            ],
+            "casts": []
+          },
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-07-engine-online\",\"qa-combat-events-r16-AUTO-07-engine-online/1/1796983200000\",\"pulse\",1000]",
+            "characterId": "qa-combat-events-r16-AUTO-07-engine-online",
+            "serial": 3,
+            "kind": "pulse",
+            "ordinal": 1000,
+            "actor": "field",
+            "at": 1000,
+            "cues": [],
+            "casts": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "AUTO-07-scheduler-offline",
+      "beforeSha256": "6a99fc2855a966e0e225f92c5ce2ee2aba0b7f4c297ec0a9900512dd2b2ce4c5",
+      "afterSha256": "99a6010f504572ad002d03634ea9718851e86b0d15252b1323cd0d54a77bbe41",
+      "afterBytes": 11090,
+      "legacyAfterSha256": "99a6010f504572ad002d03634ea9718851e86b0d15252b1323cd0d54a77bbe41",
+      "legacyAfterBytes": 11090,
+      "afterJournal": null
+    },
+    {
+      "id": "AUTO-07-engine-offline",
+      "beforeSha256": "1c0f401bbb53b79490565650fd0a91a508ee515a93f598cccb1c9ff86e100ca4",
+      "afterSha256": "a8fcbaf6f972d964c04e6ca6fbce1d5daa8dffabf8a9bc7c29a8903825afc0ba",
+      "afterBytes": 12526,
+      "legacyAfterSha256": "b3f84e256fbeddb0ab125f27a888daf599b74a12bef11420c0041fc5b0bbb328",
+      "legacyAfterBytes": 11506,
+      "afterJournal": {
+        "version": 1,
+        "battleId": "qa-combat-events-r16-AUTO-07-engine-offline/1/1796983200000",
+        "serial": 3,
+        "sourcePills": 1,
+        "roots": [
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-07-engine-offline\",\"qa-combat-events-r16-AUTO-07-engine-offline/1/1796983200000\",\"action\",1]",
+            "characterId": "qa-combat-events-r16-AUTO-07-engine-offline",
+            "serial": 1,
+            "kind": "action",
+            "ordinal": 1,
+            "actor": "character",
+            "at": 600,
+            "cues": [
+              "strike",
+              "status"
+            ],
+            "casts": []
+          },
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-07-engine-offline\",\"qa-combat-events-r16-AUTO-07-engine-offline/1/1796983200000\",\"action\",2]",
+            "characterId": "qa-combat-events-r16-AUTO-07-engine-offline",
+            "serial": 2,
+            "kind": "action",
+            "ordinal": 2,
+            "actor": "hostile:0",
+            "at": 900,
+            "cues": [
+              "strike"
+            ],
+            "casts": []
+          },
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-07-engine-offline\",\"qa-combat-events-r16-AUTO-07-engine-offline/1/1796983200000\",\"pulse\",1000]",
+            "characterId": "qa-combat-events-r16-AUTO-07-engine-offline",
+            "serial": 3,
+            "kind": "pulse",
+            "ordinal": 1000,
+            "actor": "field",
+            "at": 1000,
+            "cues": [],
+            "casts": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "nested-decision",
+      "beforeSha256": "7c978633596889ded0630731c8c06841c5c2d86f56fc20abea7596ba5f2a0d22",
+      "afterSha256": "02b4ffd7ca5a31ce89ad0a89c82c46c615bb2ce694049881995d26fdc3d79d4b",
+      "afterBytes": 11735,
+      "legacyAfterSha256": "55e457bbdd0a25ce068e914c74700a81be16cda558164dbc4c8a8d0132b800fe",
+      "legacyAfterBytes": 11319,
+      "afterJournal": {
+        "version": 1,
+        "battleId": "qa-combat-events-r16-AUTO-06-nested/1/1796983200000",
+        "serial": 1,
+        "sourcePills": 1,
+        "roots": [
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-06-nested\",\"qa-combat-events-r16-AUTO-06-nested/1/1796983200000\",\"action\",1]",
+            "characterId": "qa-combat-events-r16-AUTO-06-nested",
+            "serial": 1,
+            "kind": "action",
+            "ordinal": 1,
+            "actor": "character",
+            "at": 600,
+            "cues": [
+              "strike",
+              "status",
+              "item"
+            ],
+            "casts": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "manual-item",
+      "beforeSha256": "06f3208536098fa6969d1b1dcb50af0d7d99ab3006e8fadcebbd0db51f73c6d7",
+      "afterSha256": "3800134b86c48fe50b053dd78d961722ffc8cba847bd9db1826ca7849be52428",
+      "afterBytes": 11433,
+      "legacyAfterSha256": "730011359513b0ab23e51c5624de2f1b4a23361bc96e673b8a84b3754651d8d2",
+      "legacyAfterBytes": 11041,
+      "afterJournal": {
+        "version": 1,
+        "battleId": "qa-combat-events-r16-AUTO-06-manual/1/1796983200000",
+        "serial": 1,
+        "sourcePills": 1,
+        "roots": [
+          {
+            "id": "[\"qa-combat-events-r16-AUTO-06-manual\",\"qa-combat-events-r16-AUTO-06-manual/1/1796983200000\",\"item\",1]",
+            "characterId": "qa-combat-events-r16-AUTO-06-manual",
+            "serial": 1,
+            "kind": "item",
+            "ordinal": 1,
+            "actor": "character",
+            "at": 0,
+            "cues": [
+              "item"
+            ],
+            "casts": []
+          }
+        ]
+      }
+    },
+    {
+      "id": "outside-battle",
+      "beforeSha256": "832c80b71c9ca9e43c6d4e27157987ba81ff5ad393fee2e6d33ad1d7da4ac415",
+      "afterSha256": "28a5e6fd3931e3370d3e0c9c9b64335c8ac5499b1d8c408df8da5200cdaae9e8",
+      "afterBytes": 9458,
+      "legacyAfterSha256": "28a5e6fd3931e3370d3e0c9c9b64335c8ac5499b1d8c408df8da5200cdaae9e8",
+      "legacyAfterBytes": 9458,
+      "afterJournal": null
+    }
+  ]
+}

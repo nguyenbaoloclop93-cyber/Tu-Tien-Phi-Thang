@@ -1,0 +1,89 @@
+{
+  "status": "SOURCE_AND_FIXTURE_READY_BROWSER_GATE_NOT_VERIFIED",
+  "source": {
+    "variants": [
+      {
+        "role": "v050-candidate",
+        "sourceCommit": "752fbf90a3311b277dba637ae391ad3c1696ada7",
+        "rootTreeSHA": "842b1dd5e3a1a60e27fbc9281dbd86509a4b39c7",
+        "distTreeSHA": "58bef65f501b2fb1025b314483c33f363ce6a38e",
+        "runtimeSha256": "b7461ddfb7ac63c3ca44a0dba7a505bfa5e8abcdb3fcc9e45e4eb88adae8ef43",
+        "runtimeFiles": 170,
+        "packageVersion": "0.5.0-alpha.1",
+        "exactBytesVerified": true
+      },
+      {
+        "role": "historical-baseline",
+        "sourceCommit": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+        "rootTreeSHA": "ea9af03dfbe30be7637a23394344c64fae5670d3",
+        "distTreeSHA": "a02d49044ae58611c863bf67a9ba98ed376cc81a",
+        "runtimeSha256": "76d95c58fa297e2347f9cfb734539657c2ee9a23db97481659b60f3664b9415e",
+        "runtimeFiles": 97,
+        "packageVersion": "0.4.4-alpha.1",
+        "exactBytesVerified": true
+      }
+    ],
+    "runtimeHashScope": "dist-all-files-path-size-content-v1",
+    "archivedGate": {
+      "sourceCommit": "4ccf96d5e8a4ab217036884f056464a06aff50f4",
+      "baselineSource": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+      "status": "NEEDS_REWORK",
+      "baselineRuntimeMatches": true,
+      "currentDeviceMeasurement": false
+    },
+    "originalHarness": {
+      "coreSha256": "ccf656e7e2dc8e7e08ae1fe53d4bc646d165c5ea98cffb9837062c27b1372d3b",
+      "browserSha256": "e9e63f33b362bd3047bf7fe75e3e1b9fe45f6d96ac9698bfcc68dc87af8fd53c"
+    }
+  },
+  "fixture": {
+    "fixtureSha256": "b327fde7de0f9f42cc1c12e4784bcf8731fda93423efc19b5b0ebb8c5dbe0aec",
+    "fixtureSeed": "perf-browser-fixed",
+    "fixtureAt": 1740000000123,
+    "route": "log",
+    "storedLogs": 180,
+    "runs": [
+      {
+        "directory": "source-e8d558",
+        "saveReadable": true,
+        "saveVersion": 8,
+        "storedLogs": 180,
+        "gameplayProjectionSha256": "d4581c5465e9c5f5ba700b5a9ab2c08fe9a4ca5c49df28607e8d37f8afb8bd7d",
+        "htmlCharacters": 36111,
+        "viewPure": true
+      },
+      {
+        "directory": "source-752",
+        "saveReadable": true,
+        "saveVersion": 8,
+        "storedLogs": 180,
+        "gameplayProjectionSha256": "d4581c5465e9c5f5ba700b5a9ab2c08fe9a4ca5c49df28607e8d37f8afb8bd7d",
+        "htmlCharacters": 11064,
+        "viewPure": true
+      }
+    ],
+    "browserStorageOpened": false,
+    "timingMeasured": false,
+    "scope": "Reader and pure-render readiness only. A browser driver must instantiate the same paired fresh fixture with the approved clock policy; this fixed-time preflight is not a cold-boot measurement."
+  },
+  "requiredBrowserCapabilities": [
+    "Fresh isolated browser context per sample",
+    "390x844 CSS viewport and seven samples for each source",
+    "HTTP cache disabled and service workers blocked",
+    "Network latency40ms, download1250000bytes/s, upload500000bytes/s",
+    "Browser CPU throttling rate4",
+    "Explicit garbage collection followed by Runtime.getHeapUsage",
+    "The same baseline-created fixture and 180 stored logs at route log",
+    "Exact source, runtime, harness and configuration hashes before and after"
+  ],
+  "unavailableInCurrentCUA": [
+    "CPU throttling",
+    "Explicit GC",
+    "CDP retained heap counters"
+  ],
+  "notEstablishedInThisRun": [
+    "Matched fresh-context/cache/network profile control"
+  ],
+  "performanceAcceptance": "NOT_VERIFIED",
+  "browserRun": false
+}

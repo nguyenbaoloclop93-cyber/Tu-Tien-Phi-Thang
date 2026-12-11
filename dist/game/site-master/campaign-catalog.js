@@ -1,14 +1,25 @@
+import {withForestSideQuestText} from './forest-side-story-copy.js';
 import {withVillageQuestText} from './village-story-copy.js';
+import {withVillageSideQuestText} from './village-side-story-copy.js';
 import {withForestQuestText} from './forest-story-copy.js';
 import {withMountainQuestText} from './mountain-story-copy.js';
+import {withMountainSideQuestText} from './mountain-side-story-copy.js';
 import {withValleyQuestText} from './valley-story-copy.js';
+import {withValleySideQuestText} from './valley-side-story-copy.js';
 import {withEmberQuestText} from './ember-story-copy.js';
+import {withEmberSideQuestText} from './ember-side-story-copy.js';
 import {withGlacierQuestText} from './glacier-story-copy.js';
 import {withShadowQuestText} from './shadow-story-copy.js';
 import {withSeaQuestText} from './sea-story-copy.js';
 import {withBattlefieldQuestText} from './battlefield-story-copy.js';
 import {withAbyssQuestText} from './abyss-story-copy.js';
 import {withAltarQuestText} from './altar-story-copy.js';
+import {withGlacierSideQuestText} from './glacier-side-story-copy.js';
+import {withShadowSideQuestText} from './shadow-side-story-copy.js';
+import {withSeaSideQuestText} from './sea-side-story-copy.js';
+import {withBattlefieldSideQuestText} from './battlefield-side-story-copy.js';
+import {withAbyssSideQuestText} from './abyss-side-story-copy.js';
+import {withAltarSideQuestText} from './altar-side-story-copy.js';
 import {AREAS,ENEMIES} from '../world.js';
 import {createNpcCatalog,createTrialCatalog} from './world-catalog.js';
 export const NPCS=createNpcCatalog(AREAS);
@@ -51,6 +62,6 @@ for(const area of Object.values(AREAS).filter(a=>!a.parentId)){
    rewardStones:event==='deliverItems'?5+r:8+r*3+block,repeatPolicy:'once',version:1,status:'active',balanceVersion:1,assetId:`quest:${id}`}));
  }
 }
-export const CAMPAIGN_QUESTS=Object.freeze([...extras,...side].map(q=>Object.freeze(withAltarQuestText(withAbyssQuestText(withBattlefieldQuestText(withSeaQuestText(withShadowQuestText(withGlacierQuestText(withEmberQuestText(withValleyQuestText(withMountainQuestText(withForestQuestText(withVillageQuestText(q))))))))))))));
+export const CAMPAIGN_QUESTS=Object.freeze([...extras,...side].map(withAltarSideQuestText).map(withAbyssSideQuestText).map(withBattlefieldSideQuestText).map(withSeaSideQuestText).map(withShadowSideQuestText).map(withGlacierSideQuestText).map(withEmberSideQuestText).map(withValleySideQuestText).map(withMountainSideQuestText).map(withForestSideQuestText).map(q=>Object.freeze(withAltarQuestText(withAbyssQuestText(withBattlefieldQuestText(withSeaQuestText(withShadowQuestText(withGlacierQuestText(withEmberQuestText(withValleyQuestText(withMountainQuestText(withForestQuestText(withVillageQuestText(withVillageSideQuestText(q)))))))))))))));
 export const CAMPAIGN_BY_ID=Object.freeze(Object.fromEntries(CAMPAIGN_QUESTS.map(x=>[x.id,x])));
 export const CAMPAIGN_COUNTS=Object.freeze({chapters:11,main:44+extras.length,side:side.length,npc:NPCS.length,areas:Object.keys(AREAS).length,trials:WORLD_TRIALS.length});

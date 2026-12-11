@@ -2,14 +2,14 @@
   "schema": 2,
   "project": "Tu Tien Phi Thang",
   "task": "RESUME_MASTER_EXECUTION",
-  "timestamp": "2026-12-11T13:58:42.916151+07:00",
-  "status": "R18_LOCAL_GATES_VERIFIED_FINAL_GITHUB_CI_AND_PREVIEW_PENDING",
+  "timestamp": "2026-12-11T14:50:21.568468+07:00",
+  "status": "R19_CANDIDATE_CI_AND_BROWSER_QUOTA_DIAGNOSIS",
   "global_completion": false,
-  "native_branch": "development/resume-master-r18",
+  "native_branch": "development/resume-master-r19",
   "github_branch": "development/site-compatible-resume",
   "native_base": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
-  "github_predecessor": "240208315a878c18853387952482828ec32c2082",
-  "source_sha": "82803d413aa5dc5a17a9818e722ff5042285fee7",
+  "github_predecessor": "4494ec170cf0699e70411c54436bac478e1f9e1d",
+  "source_sha": "826032d501ce52cdf54d47b6ecbd732d14f2c757",
   "lanes": [
     {
       "task_id": "TTPT-L01",
@@ -23,9 +23,9 @@
       "acceptance": "Maintain real event/skill handlers and deterministic state transitions.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "Canonical gameplay tree cd338606 remains unchanged from verified R15/R16. Deterministic transitions, cap and owner regressions retained; scoped evidence does not certify all400 requirements.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "R19 reused deterministic engine contracts; new UI projections do not write player state. Full400 acceptance remains bounded.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     },
     {
       "task_id": "TTPT-L02",
@@ -40,9 +40,9 @@
       "acceptance": "Preserve Beta cultivation oracle and validated acquisition rules.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "Actual earned main220 command/settlement journey includes570 prepare/attempt/stabilize cycles without grants. R14.1 breakthrough DOM/storage evidence retained. One build and virtual time; no human pacing certificate.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "Retained three earned220-main builds at ca2173d. Fixed only the cross-V8 derived-rate oracle assertion; exact ledger/RNG/state remains required. Native Node22 CI4494ec1 passes1298.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     },
     {
       "task_id": "TTPT-L03",
@@ -59,9 +59,9 @@
       "acceptance": "20-hostile cap, affordability/payment equality, preserved old battles and no duplicate settlement.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "R15 canonical combat journal and R16 audio modules unchanged with explicit hash binding. R18 retains battle/journal regressions; no additional combat policy invented. Final exact-source CI pending.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "Bound enemy detail and queued focus to character/battle receipt/instance; updates committed HP and closes stale sheets. Retained automatic combat item event protections.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     },
     {
       "task_id": "TTPT-L04",
@@ -78,9 +78,9 @@
       "acceptance": "220 main handlers; new .20 endpoints; keep old earned rights and all IDs/receipts.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "Earned canonical progression completed220main +330side,110rewarded trials,200NPC,55positive areas. Browser ran first6side from exactmain220 and verified fullworld save import/export/copy. Full550 was not replayed in browser; human pacing and330authored prose not certified.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "330regional side narratives integrated; independent review confirms gameplay IDs/goals/rewards/prerequisites unchanged. Prior220main/330side/world evidence preserved by exact-source reports.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     },
     {
       "task_id": "TTPT-L05",
@@ -95,9 +95,9 @@
       "acceptance": "AUTO cannot debit favorite or q4/q5 lots; manual actions retain explicit behavior.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "Canonical crafted-lot consumption, reserves, quality/favorite/lock rules retained in1297 regression suite. Actual main220 progression used15trade commands. No new craft policy invented.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "Historical consumed-lot detail and recorded grade weighted mean shown without changing crafting outcome or price. Grade0 and unknown remain distinct; full output-quality redesign remains unspecified.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     },
     {
       "task_id": "TTPT-L06",
@@ -114,9 +114,9 @@
       "acceptance": "Keep1257item IDs,992GEAR,38slots, balances and quantity guards.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "Earned source-accounted stones5904 aftermain ->25928 afterside ->27214 afterworld, with no resource grants or formula changes. Current item IDs/gear/slots retained. Long-term human economy/all-build balance unverified.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "Read-only bag sale estimate uses canonical sale prices and protection predicates; unknown/protected holdings excluded explicitly, wallet and book value unchanged. Observed net item production uses existing cumulative accounting with exact signed quantities, per-source breakdown and the actual recorded interval.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     },
     {
       "task_id": "TTPT-L07",
@@ -132,9 +132,9 @@
       "acceptance": "Equal energy for equal elapsed time across frame partitions, reload and ledger modes.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "Companion energy and lot fixes and real expanded controls retained; game subtree unchanged. Equal elapsed-time regression retained; missing policy is not inferred from unrelated pet/character concepts.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "Prior companion/owner equipment invariants retained; no new companion progression claim in this delta.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     },
     {
       "task_id": "TTPT-L08",
@@ -151,9 +151,9 @@
       "acceptance": "Replay does not grant progress/rewards and offline partitions retain deterministic results.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "Actual canonical settlement/offline owner paths retained. R18 real IDB late receipt abort rolls back current/backup/revision/archive and retries once; operation duplicate invokes no character callback/write. No all-store no-write or actual hidden-tab claim.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "R19 AUTO02 respects existing Qi reserve, scheduled combat items have bounded event roots and no-pill minGrade6 receipts remain valid. Offline protections retained.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     },
     {
       "task_id": "TTPT-L09",
@@ -169,9 +169,9 @@
       "acceptance": "377original SVG hashes/FKs, fallback, old44WebP unchanged, on-demandcache.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "Original377SVG and50WebP unchanged; hashes/FKs retained. Shared portrait/banner policy audited against original asset pack; no requirement to generate239replacement images established. No R17/icon regeneration.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "377original SVG unchanged; 52runtime WebP including two exact catalog portraits. Gathering/guild rows use existing canonical artwork. No regenerated original icons.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     },
     {
       "task_id": "TTPT-L10",
@@ -188,9 +188,9 @@
       "acceptance": "Boot/import/reload, mobile320/375 and widerlayouts, artworkfallback and no state mutations fromviews.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "R18 map pins, seen-NPC notebook and authoritative quest hints implemented.153actualbrowser groups pass including320/375 available viewport bounds. Native UI pins survive reload; notebook pagination/filter and ephemeral reset observed. Views preserve Save and game owners.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "Repeated priority notices group with counts, critical bypasses quiet filters and stays preferred in bounded history; live enemy sheet and inventory estimates pending integrated browser check. Current economy UI distinguishes canonical sale estimates from observed signed item production.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     },
     {
       "task_id": "TTPT-L11",
@@ -206,9 +206,9 @@
       "acceptance": "Save8/DB3/OPT6 retained; archive raw envelope atomically forstory1→2; future fences; no reset.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "Save8/DB3/OPT6 unchanged. Actual IDB import/export/copy preserves550claims/110trials/200NPC/55areas, original historical ownership and raw source archives. Storage rollback/retry/dedup verified on synthetic isolated data; no playerdata accessed.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "Save8/DB3/OPT6 and schema/reader files preserved. New notice counts stay in UI preference queueversion1. Final browser will use isolated synthetic accounts only.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     },
     {
       "task_id": "TTPT-L12",
@@ -234,9 +234,9 @@
       "acceptance": "Exact source/hash/mandatorytests/browser/target permissions and compatible rollback beforepublication.",
       "owner": "root/resume-master",
       "status": "IN_PROGRESS",
-      "evidence_and_remaining": "R18 local1297Node/8497Worker/153browser and native app UI observed.427source chunks imported and1284file base tree verified on GitHub. Final delta/CI and privateR18 Preview pending; original main/Beta/STABLE protected. Full400 acceptance remains false.",
-      "verified_source": "82803d413aa5dc5a17a9818e722ff5042285fee7",
-      "current_candidate_verification": "R18 local:1297Node,8497Worker,153actualbrowser; native app UI observed. Node-to-browser source changes include release metadata/cache and four QA viewport helper corrections; gameplay owners are unchanged. Prior R16 audio reused for identical modules. Final GitHub CI/Preview pending; no full400 certification."
+      "evidence_and_remaining": "R18 Node22 CI repaired and PASS at4494ec1/run48735065287. R19 integrated exact-source Node/build/Worker/browser/CI and Preview pending; official Site/main/STABLE target conflict remains explicit.",
+      "verified_source": null,
+      "current_candidate_verification": "R19 pending final source freeze. Earlier evidence retains original SHA and scope; it is not relabelled as an exact-R19 execution."
     }
   ],
   "backlog": {
@@ -246,7 +246,15 @@
     "ultimate_af": "Exact original full A-F records remain unavailable after prior64-source recovery. Preserve A01.01/.02/.03 evidence; never equate GateA-I,R4A-E or12lanes with UltimateA-F.",
     "crosswalk": "docs/master-v32/evidence/ULTIMATE_AF_CROSSWALK.json",
     "dependency_cycles": "Retained coordination dependencies; do not falsely present as a topologically ordered DAG.",
-    "r18_policy_recovery": "All35 BLOCKED_MISSING_POLICY entries have bounded recovery coverage: prior5 plus R18new30. One of the new30 partially recovers founding cost; none establishes a fully safe runtime batch. Historical semantic400 index is retained unchanged."
+    "r18_policy_recovery": "All35 BLOCKED_MISSING_POLICY entries have bounded recovery coverage: prior5 plus R18new30. One of the new30 partially recovers founding cost; none establishes a fully safe runtime batch. Historical semantic400 index is retained unchanged.",
+    "r19_not_established_reconciliation": "evidence/r19/R19_NOT_ESTABLISHED_41_RECONCILIATION.json",
+    "r19_partial_reconciliation": "evidence/r19/R19_PARTIAL_BACKLOG_RECONCILIATION.json",
+    "r19_semantic24_reconciliation": "evidence/r19/R19_SEMANTIC24_RECONCILIATION.json",
+    "ordinary_design_authorization": "Missing authored design values are not automatically a permission blocker; approved ordinary design work continues in isolated R20 batches.",
+    "active_followups": [
+      "R4-13-14 deterministic wandering NPC schedule in isolated R20 checkout",
+      "R4-15-20 six-profile authored schedule diagnostics at actual1/7/30/90/180/365/730/1095day milestones"
+    ]
   },
   "protected": {
     "saveVersion": 8,
@@ -463,17 +471,56 @@
       "version": 4,
       "deployment_id": "appgdep_6b1b954c9a5481919f143962ef415762",
       "live_authenticated_browser": "NOT_VERIFIED_LOGIN_REQUIRED"
+    },
+    "r19": {
+      "status": "NODE_WORKER_PASS_BROWSER_GATE_FAIL_UNDER_INVESTIGATION",
+      "recovered_source": "ca2173de139373ba7a026e5b7def2340cffde7ce",
+      "recovered_base_node": 1352,
+      "recovered_base_worker": 8679,
+      "current_node": {
+        "passed": 1386,
+        "failed": 0,
+        "skipped": 0,
+        "source": "dfdeef9cc36fa74fb423ae34556c482ebe96d796",
+        "receipt": "evidence/r19/R19_NODE_QA.json"
+      },
+      "current_browser": {
+        "total": 177,
+        "passed": 148,
+        "failed": 29,
+        "status": "FAIL",
+        "source": "826032d501ce52cdf54d47b6ecbd732d14f2c757",
+        "scope": "633866069f85c5cb",
+        "receipt": "evidence/r19/R19_BROWSER_SECOND_ATTEMPT_826032d.json",
+        "cause": "QuotaExceededError from first R14 group onward; diagnostics pending; prior source-bound160 group run157pass3fail preserved."
+      },
+      "current_worker": {
+        "checks": 8692,
+        "status": "PASS",
+        "runtime_sha256": "242a4a1fe4fc04aacd8ecf9e3558f6fca773d916556091eb7529829a607e4749",
+        "receipt": "evidence/r19/R19_WORKER_QA.json"
+      },
+      "github_ci": null,
+      "preview": null,
+      "publication_eligible": false
+    },
+    "r18_ci_repair": {
+      "source": "4494ec170cf0699e70411c54436bac478e1f9e1d",
+      "run": 48735065287,
+      "tests": 1298,
+      "worker_checks": 8497,
+      "status": "PASS",
+      "changes_runtime": false
     }
   },
   "remaining": [
-    "Final exact-candidate GitHub CI and R18 private Preview; evaluate exact-SHA Vercel Preview without production-setting changes.",
-    "Official Site currently uses protected native main/STABLE; reconcile that narrow target conflict only after concrete reviewable Preview and CI.",
-    "Exact original Ultimate A-F full records unavailable after prior recovery; do not invent mappings.",
-    "Missing-policy/version-owner conflicts remain. All35 missing-policy entries have bounded review coverage (prior5 plus new30); zero new fully-safe runtime batches from the latter30.",
-    "Matched R4-20-19 CPU/retained-heap/network/device controls and human pacing/all-build balance remain unverified."
+    "Finish R19 exact-source integrated verification and development mirror CI; update the existing private Preview.",
+    "Official Site is the protected STABLE URL and requires native main; obtain only the narrow publication exception after a concrete verified candidate is reviewable.",
+    "Exact original Ultimate A-F full records remain unavailable; preserve exact A01.01/A01.02/A01.03 evidence without inventing mappings.",
+    "Complete current-source reconciliation of historical400 statuses; retained missing policies and conflicting owner semantics cannot be certified from related features.",
+    "Historical performance measurement, human pacing and all-build economy remain explicitly scoped rather than assumed."
   ],
-  "runtime_sha256": "fceeff7eb267bc9ad311847cd5ce12803d652c58e423ec91d9fbaee917a94de3",
-  "native_development_last_confirmed": "a1dcaa686dac9e8709a405047a8a4d770e2af695",
-  "native_development_last_confirmed_branch": "development/resume-master-r16",
-  "native_r18_push": "PENDING_PROOF_COMMIT"
+  "runtime_sha256": "242a4a1fe4fc04aacd8ecf9e3558f6fca773d916556091eb7529829a607e4749",
+  "native_development_last_confirmed": "b3d0e1cd8a94a65332ddaa77445c779f69507f40",
+  "native_development_last_confirmed_branch": "development/resume-master-r19"
 }

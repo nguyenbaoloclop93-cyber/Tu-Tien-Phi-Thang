@@ -1,4 +1,5 @@
 import {masterSkillControls} from './ui/master-skill-views.js';
+import {restoreEnemyDetailFocus} from './ui/enemy-detail-sheet.js';
 import {reconcileMasterArt} from './ui/master-art.js';
 import {createSkillEffects} from './ui/skill-effects.js';
 import {createBreakthroughEffects} from './ui/breakthrough-effects.js';
@@ -97,7 +98,11 @@ const expansion=adventureControls({ctx,get:()=>character,show,close,mutate,rende
 const optimizationUI=optimizationControls({ctx,get:()=>character,mutate,refresh:()=>refresh(true),notify,show,close,enqueue,go,setPerformance,towerHooks:{startBattle,retreat}});
 const phamGioiUI=phamGioiControls({ctx,get:()=>character,mutate,refresh,notify,show,close,go,source:id=>codexUI.handle('codexItem:goods:'+id),codex:(category,id)=>codexUI.handle('codexItem:'+category+':'+id)});
 const packageUIs=[packageAControls,packageBControls,packageCControls,packageDControls,packageDProgressControls].map(create=>create({ctx,get:()=>character,mutate,refresh,notify,show,close,go,source:id=>codexUI.handle('codexItem:goods:'+id)}));
-packageUIs.push(masterSkillControls({ctx,get:()=>character,show,mutate,refresh,notify}));
+const masterSkillUI=masterSkillControls({ctx,get:()=>character,show,mutate,refresh,notify,enemyDialog:{
+ update:updateEnemyDialog,close,isOpen:()=>modal.open&&screen==='masterEnemyDetail',rememberFocus:()=>document.activeElement,
+ restoreFocus:(selection,origin)=>restoreEnemyDetailFocus({selection,origin,get:()=>character,document,dialog:modal})
+}});
+packageUIs.push(masterSkillUI);
 packageUIs.push(ownerEquipmentControls({ctx,get:()=>character,mutate,refresh,notify}));
 packageUIs.push(campaignControls({ctx,get:()=>character,mutate,refresh,notify,show,close,go}),masterQuickControls({ctx,get:()=>character,mutate,refresh,notify,show,close,go}));
 const siteMasterUI=siteMasterControls({get:()=>character,mutate,refresh,notify,show,isDialogOpen:()=>screen==='siteStory'});
@@ -165,6 +170,7 @@ function render() {
   skillEffects.sync();
   breakthroughEffects.sync();
   combatAudio.sync();
+  masterSkillUI.syncEnemyDetail();
 }
 function patch(el, newEl) {
   if (!el || el.nodeType !== newEl.nodeType || el.nodeName !== newEl.nodeName) {
@@ -216,6 +222,7 @@ function refreshNow(force=false) {
   skillEffects.sync();
   breakthroughEffects.sync();
   combatAudio.sync();
+  masterSkillUI.syncEnemyDetail();
 }
 function go(id) {
   if (!Object.hasOwn(navs, id))return;
@@ -233,17 +240,29 @@ window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0)
 });
 function show(html, name) {
+  if(name!=='masterEnemyDetail')masterSkillUI.discardEnemyDetail();
   screen = name;
   modal.innerHTML = html;
   reconcileMasterArt(modal);
   if (!modal.open)modal.showModal();
   modal.scrollTop = 0
 }
+function updateEnemyDialog(html) {
+  // Patch the existing native modal instead of replacing it, preserving its
+  // focus trap, scroll position and live focused action during battle ticks.
+  const next=modal.cloneNode(false);next.innerHTML=html;patch(modal,next);
+  reconcileMasterArt(modal);
+  if(!modal.contains(document.activeElement)||document.activeElement?.disabled)modal.querySelector('[data-act="close"]')?.focus({preventScroll:true});
+}
 function close() {
+  const enemySheet=screen==='masterEnemyDetail';
   if (modal.open)modal.close();
-  screen = ''
+  screen = '';
+  if(enemySheet)masterSkillUI.closeEnemyDetail();
 }
 modal.addEventListener('close', () => {
+  if(modal.open)return;
+  masterSkillUI.closeEnemyDetail();
   expansion.stopReplay();screen = '';
   if (report)showReport()
 });
@@ -530,6 +549,8 @@ document.addEventListener('click', e => {
   }
   if (b.tagName === 'BUTTON')e.preventDefault();
   const command=b.dataset.act;
+  const enemyCommand=masterSkillUI.prepare(command);
+  if(enemyCommand){enqueueForCharacter(enemyCommand);return;}
   const globalAction=/^(close|theme|motion|more|slots|create|create-back|choose|import|raw|install|signout|changes|open-cult)(:|$)/.test(command);
   if(command==='masterQuickCancel'){ctx.masterCancel=true;notify('Sẽ dừng sau thao tác đang ghi.');return;}
   (globalAction?enqueue:enqueueForCharacter)(()=>doAct(command));

@@ -1,7 +1,7 @@
 {
-  "release_id": "0.4.27-site-r4-r18",
+  "release_id": "0.4.27-site-r4-r19",
   "hash_scope": "Sorted runtime path/bytes/SHA-256 records, excluding release.json and generated Worker",
-  "runtime_sha256": "fceeff7eb267bc9ad311847cd5ce12803d652c58e423ec91d9fbaee917a94de3",
+  "runtime_sha256": "242a4a1fe4fc04aacd8ecf9e3558f6fca773d916556091eb7529829a607e4749",
   "files": [
     {
       "path": "adventure.css",
@@ -10,8 +10,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 38991,
-      "sha256": "ae8de54237aab9d87d9d1288c5750ade0182dc35a16c310f91b7414298b882cd"
+      "bytes": 40214,
+      "sha256": "aa8d021e2550afe0d1932913064b368362ae4260be64f6fa41dc997b175e0ba6"
     },
     {
       "path": "asset-studio.css",
@@ -42,6 +42,16 @@
       "path": "assets/enemies/ascensionkeeper-v1.webp",
       "bytes": 18058,
       "sha256": "c9d2138a2bf8535e8c1df4dd54e234606b337929cc93f7b46f1f8ab6f515eb66"
+    },
+    {
+      "path": "assets/enemies/blackwolfking-v1.webp",
+      "bytes": 16764,
+      "sha256": "788d92708450be5ca78a79a7b513eda051c0b2aed9aeb4d15da9ba5862b547a3"
+    },
+    {
+      "path": "assets/enemies/hydra-v1.webp",
+      "bytes": 23088,
+      "sha256": "9d09f585cc06e23db7087f85326f01705553b9a2ab1d354fba76612cd6c47e76"
     },
     {
       "path": "assets/font-license.txt",
@@ -2181,7 +2191,7 @@
     {
       "path": "boot.js",
       "bytes": 2030,
-      "sha256": "f180f1af2f7429e32e043bc1d826f0d4ed8fef191d727a3ad958a454baef750a"
+      "sha256": "c6d621dcc5fb4dad0576194a059d1130ec2eb175d9139d6c6428d8796e14fdf8"
     },
     {
       "path": "breakthrough-effects.css",
@@ -2215,13 +2225,13 @@
     },
     {
       "path": "game/bag.js",
-      "bytes": 6517,
-      "sha256": "cfae93f43f5f3ffa852706177dc49f0a221431443383d19340494ee96e8fdcce"
+      "bytes": 8116,
+      "sha256": "c20c82089d537ebc198079a6faf572949423117bc1c0279093f1138895904358"
     },
     {
       "path": "game/breakthrough-receipts.js",
-      "bytes": 9016,
-      "sha256": "febc19440825a4914a10cb096e63b267c86cab62f163f39b3e722554da8039c3"
+      "bytes": 9283,
+      "sha256": "53fb799bb4d1be203bb6f52a1e7e46b69699f243c4cd5dfda5eee73ec232f1f5"
     },
     {
       "path": "game/breakthrough-rules.js",
@@ -2240,8 +2250,8 @@
     },
     {
       "path": "game/combat.js",
-      "bytes": 45320,
-      "sha256": "aa4acecb6f9112bb8d694bc0bee81745c34a67d7da44cd976b02c903edadb4cf"
+      "bytes": 45477,
+      "sha256": "2f2f5608ce0ea9f4f39121bd6d303d123fbf2ab14c7ef98b7745a15cbe82a249"
     },
     {
       "path": "game/companions.js",
@@ -2395,8 +2405,8 @@
     },
     {
       "path": "game/optimization/automation.js",
-      "bytes": 18232,
-      "sha256": "68934ab6b93a25aab4d977bba2c5b2884070c513e723730a2acd495c9942c1f3"
+      "bytes": 18626,
+      "sha256": "4407e8d52571f77e49dc8cfdb58f7744bbc600ec2251d4cc0c153b9fc51ccf93"
     },
     {
       "path": "game/optimization/budget.js",
@@ -2564,6 +2574,11 @@
       "sha256": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c"
     },
     {
+      "path": "game/site-master/abyss-side-story-copy.js",
+      "bytes": 8648,
+      "sha256": "882eb17f55289693d2c1ca1a4360bf650bee58fc99fdb1862c810529acb8e65d"
+    },
+    {
       "path": "game/site-master/abyss-story-copy.js",
       "bytes": 5345,
       "sha256": "4772a59db5384d97112302c10632159e324b8a006cbfa640aef03de245ad736e"
@@ -2572,6 +2587,11 @@
       "path": "game/site-master/actions.js",
       "bytes": 15906,
       "sha256": "e7cb0bc438f576a5bb134a271a007721fd79485b29d6673bab25615d24cc3ad3"
+    },
+    {
+      "path": "game/site-master/altar-side-story-copy.js",
+      "bytes": 8762,
+      "sha256": "e1eb21288cc33a81d998b4446b4dfaeb89583e96eae7ab2ec392b862ed404e01"
     },
     {
       "path": "game/site-master/altar-story-copy.js",
@@ -2584,14 +2604,19 @@
       "sha256": "f936d4e93d879c0c4e2ed5e3fbd9b09c28fd4dd6693930d3a2eedeaaec864b49"
     },
     {
+      "path": "game/site-master/battlefield-side-story-copy.js",
+      "bytes": 8951,
+      "sha256": "692bb929d5e5da8e71fd824084bc6081067a9e0317d2824e01e977070fc25f5b"
+    },
+    {
       "path": "game/site-master/battlefield-story-copy.js",
       "bytes": 5396,
       "sha256": "30cd1c40fb19ec7b29aec035a42c1d65fededdc75ab979d845f47bb75162d9d3"
     },
     {
       "path": "game/site-master/campaign-catalog.js",
-      "bytes": 5390,
-      "sha256": "9060c068e746fcb27dbc1989e2059990cf8b606743ce71c9e0ea0f20fd035f6f"
+      "bytes": 6473,
+      "sha256": "40511f8b1e029c4f75c5867b5d67cb77e4ce508f4ecf58d65dae67c56fecba74"
     },
     {
       "path": "game/site-master/campaign.js",
@@ -2619,6 +2644,11 @@
       "sha256": "cd4f5fc097a687293b483ecd6205382570a9f0c4db002dc5ccc7810c3af8a979"
     },
     {
+      "path": "game/site-master/ember-side-story-copy.js",
+      "bytes": 9035,
+      "sha256": "d6e2830996b76ec2e069e1deae387fe09cb2f0a1d822d756a5a383f3b61783b4"
+    },
+    {
       "path": "game/site-master/ember-story-copy.js",
       "bytes": 5145,
       "sha256": "283b940b9db1e1a22619818be2a80ed75bff0668f2e0e3a202ecfd3e13aeb2e2"
@@ -2629,9 +2659,19 @@
       "sha256": "4d3c403c5a8adec0ab5056c6fa4f0da49588b269bd3371028284fbecb35df028"
     },
     {
+      "path": "game/site-master/forest-side-story-copy.js",
+      "bytes": 7745,
+      "sha256": "3504d475bb954d9a3669fde549457d5d5608edeea2fe7f66bcaa4e5d3076003e"
+    },
+    {
       "path": "game/site-master/forest-story-copy.js",
       "bytes": 4931,
       "sha256": "da8ddc6900fbc53e7f7303a7784626bab794b7c514a71f271739a6388e5d9c0c"
+    },
+    {
+      "path": "game/site-master/glacier-side-story-copy.js",
+      "bytes": 8797,
+      "sha256": "b72a5ec025d5ff206dc2f761dc847a96c577b9e34ad87a27d875c438b5b512cf"
     },
     {
       "path": "game/site-master/glacier-story-copy.js",
@@ -2647,6 +2687,11 @@
       "path": "game/site-master/modifiers.js",
       "bytes": 4576,
       "sha256": "b73aa4ca7a4e3282d6b47f259bced8fea8ed8915bef3e341c229ec5b3542dde1"
+    },
+    {
+      "path": "game/site-master/mountain-side-story-copy.js",
+      "bytes": 9030,
+      "sha256": "3a769b1764b84668830e66c6c8a2affac24a608d2e8f6412b7552c40288d7126"
     },
     {
       "path": "game/site-master/mountain-story-copy.js",
@@ -2674,9 +2719,19 @@
       "sha256": "0e34a67c11b08b7aa295e305922a6a42a913706fae0a7a58958525f6fbac6d24"
     },
     {
+      "path": "game/site-master/sea-side-story-copy.js",
+      "bytes": 8867,
+      "sha256": "a9389c75ec4a0ab5b0f03685356b6b3f209c4066e4500bc749e99fa86a7c43aa"
+    },
+    {
       "path": "game/site-master/sea-story-copy.js",
       "bytes": 5288,
       "sha256": "b507c7a392086607f7e5a1458c3e62d83f649451ff65a9d4ec8692f4a60ddeb6"
+    },
+    {
+      "path": "game/site-master/shadow-side-story-copy.js",
+      "bytes": 8836,
+      "sha256": "a8ba1f0536f41d66e393ecf82e3d86bb0d4164d3f114fe3e99dfb88ac573ffc7"
     },
     {
       "path": "game/site-master/shadow-story-copy.js",
@@ -2724,9 +2779,19 @@
       "sha256": "280e02bffd73254af423a9d16b2c28c4de5aee8d006e02b0d1d0189791775460"
     },
     {
+      "path": "game/site-master/valley-side-story-copy.js",
+      "bytes": 8878,
+      "sha256": "fc05e9c8fe6df2f4bfc63d767d1fa3e1104d5798a108c04e299833f12ba3c741"
+    },
+    {
       "path": "game/site-master/valley-story-copy.js",
       "bytes": 5314,
       "sha256": "68c3066f5a89a5e8080bcef19d662af1e1ab1cbb4dd58e325c3491ea37cb7bc7"
+    },
+    {
+      "path": "game/site-master/village-side-story-copy.js",
+      "bytes": 7785,
+      "sha256": "5ee1cf55b44a04a544db35b469045a1b2521bb969b8125b4813a854f0463541e"
     },
     {
       "path": "game/site-master/village-story-copy.js",
@@ -2871,7 +2936,7 @@
     {
       "path": "index.html",
       "bytes": 2312,
-      "sha256": "612f294f76ec1715797091263ad729b2ff5cb78c0651ed1489120eed18769422"
+      "sha256": "4590410f174c76874bd0cde71df5b41e875450f009e0865ae0aa909c4970aa7d"
     },
     {
       "path": "manifest.webmanifest",
@@ -2940,8 +3005,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 26183,
-      "sha256": "f5201d63228b3212a51cc7f0e8ca963b12f77d2a738f40cdaba1b905d5923b17"
+      "bytes": 26877,
+      "sha256": "62003d61e5a095a833f24877c2b58e96bcac78d4fd53da2ac8f5668759b61d7f"
     },
     {
       "path": "trades.css",
@@ -3039,9 +3104,14 @@
       "sha256": "cf8c47e9e8f754086fa34e82a8c155ba48eebd48e571ed67ace8840c5b03405a"
     },
     {
+      "path": "ui/enemy-detail-sheet.js",
+      "bytes": 2632,
+      "sha256": "6aece30decfba2c3dc3eb73fd2b16585e96f26f0bfc369a41fed85b8f1276379"
+    },
+    {
       "path": "ui/enemy-portrait-map.js",
-      "bytes": 340,
-      "sha256": "357523126bc6c534269d0c107e10d6f046a4bb75686389476309c1ee77d19f0d"
+      "bytes": 734,
+      "sha256": "576ef906d674216e4e34f88d93475e6ce16d015648b2b3672b76d96e7526c119"
     },
     {
       "path": "ui/forge-views.js",
@@ -3090,8 +3160,8 @@
     },
     {
       "path": "ui/master-skill-views.js",
-      "bytes": 12296,
-      "sha256": "d607edc8a85ce8faf923b956ce66516c1a2dbd6e09dac5600012f087fc73b3cf"
+      "bytes": 13153,
+      "sha256": "961aada505c74efe696774286fa5afcd5e939f6dee40f6d11c14b9de99e53147"
     },
     {
       "path": "ui/npc-notebook.js",
@@ -3140,8 +3210,8 @@
     },
     {
       "path": "ui/pham-gioi-package-c.js",
-      "bytes": 15029,
-      "sha256": "6e4053857f4b4080077d77756f9fa2afea6d369eb65b6eda090c9b7bdbb4672f"
+      "bytes": 17657,
+      "sha256": "a64c0200a0ebaf0e421949fd2d3f6a497ab0f30ead9890a99849eb6d775ba906"
     },
     {
       "path": "ui/pham-gioi-package-d-progress.js",
@@ -3155,8 +3225,8 @@
     },
     {
       "path": "ui/pham-gioi-package-e.js",
-      "bytes": 22243,
-      "sha256": "4e4c29f78393831c0b48c764e6f00761ca8154abe9da69edbf1f9887e4961eb2"
+      "bytes": 22921,
+      "sha256": "37ffd66e9702f54120b15694850d7229b9f7fd746ab0c3928f594cef08fc50f9"
     },
     {
       "path": "ui/pham-gioi-views.js",
@@ -3199,14 +3269,19 @@
       "sha256": "fd623ecb9965a0ba43e6250eb59822d2afecee361fb627cd89456a26c42bfc46"
     },
     {
+      "path": "ui/trade-materials.js",
+      "bytes": 2235,
+      "sha256": "c1e1ab9560a661e4db2dae87bf42b1106f83e7acad3d5ba14276c4e6ddc20ccf"
+    },
+    {
       "path": "ui/trade-views.js",
-      "bytes": 17750,
-      "sha256": "33f7344b20fc38ee3d2286b4b7af12796a4634c874d53e9db7166a603a91e8ee"
+      "bytes": 18117,
+      "sha256": "a4b1589f472424c1c287e498eae40cc6ea2eed05883fba43c114ed2b84809efd"
     },
     {
       "path": "ui/ui-assistance.js",
-      "bytes": 21737,
-      "sha256": "87fcca75aa6d2b804f4ecdee5048c9a659758bea098dd6e62381ca2705b9368e"
+      "bytes": 22492,
+      "sha256": "5a346bf94a533cd43019788eae419382b24adb17ae3b0fcd8b745a0d9dfd27ba"
     },
     {
       "path": "ui/views.js",

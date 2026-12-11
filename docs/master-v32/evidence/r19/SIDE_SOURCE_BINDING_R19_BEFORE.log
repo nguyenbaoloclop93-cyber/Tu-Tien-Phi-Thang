@@ -1,0 +1,58 @@
+✖ six side objectives continue the proven main character, debit once and preserve failed transactions (260.628468ms)
+✖ a bounded continuation records incomplete work and cannot certify all330 from a partial trace (156.15071ms)
+✖ side trial progression earns intermediate trial prerequisites through the existing controller (188.913832ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1227.294902
+
+✖ failing tests:
+
+test at tests/natural-side-continuation.test.js:6:1
+✖ six side objectives continue the proven main character, debit once and preserve failed transactions (260.628468ms)
+  AssertionError [ERR_ASSERTION]: Unknown gameplay tree for the saved main220 path
+      at runNaturalSideContinuation (file:///workspace/scratch/a24aabd76e75/side-source-binding/qa/natural-side-continuation.mjs:52:2)
+      at async TestContext.<anonymous> (file:///workspace/scratch/a24aabd76e75/side-source-binding/tests/natural-side-continuation.test.js:7:58)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/natural-side-continuation.test.js:18:1
+✖ a bounded continuation records incomplete work and cannot certify all330 from a partial trace (156.15071ms)
+  AssertionError [ERR_ASSERTION]: Unknown gameplay tree for the saved main220 path
+      at runNaturalSideContinuation (file:///workspace/scratch/a24aabd76e75/side-source-binding/qa/natural-side-continuation.mjs:52:2)
+      at async TestContext.<anonymous> (file:///workspace/scratch/a24aabd76e75/side-source-binding/tests/natural-side-continuation.test.js:19:15)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at tests/natural-side-continuation.test.js:27:1
+✖ side trial progression earns intermediate trial prerequisites through the existing controller (188.913832ms)
+  AssertionError [ERR_ASSERTION]: Unknown gameplay tree for the saved main220 path
+      at runNaturalSideContinuation (file:///workspace/scratch/a24aabd76e75/side-source-binding/qa/natural-side-continuation.mjs:52:2)
+      at async TestContext.<anonymous> (file:///workspace/scratch/a24aabd76e75/side-source-binding/tests/natural-side-continuation.test.js:28:15)
+      at async Test.run (node:internal/test_runner/test:1439:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:1004:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

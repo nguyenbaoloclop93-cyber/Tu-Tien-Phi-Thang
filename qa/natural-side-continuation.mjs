@@ -25,6 +25,13 @@ export const SIDE_INPUT_SHA256='61f4f5ce775a2c60f852967333d26fa97c9927b951fe42b6
 // Verified from the original main-path runtime before mirroring. Comparing
 // immutable trees keeps this guard valid in a one-commit CI checkout.
 export const SIDE_INPUT_GAME_TREE_SHA='cd338606a5cf6850285ffe618e7f352b1182565e';
+// Each additional tree is admitted only after a separate source compatibility
+// review. R19 adds only the pure inventorySaleEstimate projection in bag.js;
+// its exact subtraction proof is recorded in SIDE_SOURCE_BINDING_R19_QA.json.
+export const SIDE_INPUT_COMPATIBLE_GAME_TREES=Object.freeze([SIDE_INPUT_GAME_TREE_SHA,'20508b4485fea0f1f51a075802c99476240c9ac3','e98a60bde0ec4892f59af7270d550bb7a2833f2c']);
+export function assertSideInputGameTree(gameTreeSha){
+ assert(SIDE_INPUT_COMPATIBLE_GAME_TREES.includes(gameTreeSha),'Unknown gameplay tree for the saved main220 path');
+}
 const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
 const digest=x=>sha(JSON.stringify(x));
 const git=(...args)=>execFileSync('git',args,{cwd:root,encoding:'utf8'}).trim();
@@ -47,7 +54,8 @@ export async function loadSideContinuationInput(){
 export async function runNaturalSideContinuation({limit=330,maxActions=10000}={}){
  assert(Number.isInteger(limit)&&limit>=1&&limit<=330);assert(Number.isInteger(maxActions)&&maxActions>0);
  const sourceStart=await provenance(),loaded=await loadSideContinuationInput();
- assert.equal(sourceStart.gameTreeSha,loaded.input.gameTreeSha,'Game owners changed since the saved main220 path');
+ // The merged candidate retains the original input fixture and replays it on its own pinned owners.
+ assertSideInputGameTree(sourceStart.gameTreeSha);
  const writer=createNaturalJourneyWriter(loaded.character),origin=writer.get();let c=origin,activeCommand=null,injectAfterChange=false;
  const objectives=CAMPAIGN_QUESTS.filter(q=>q.kind==='side').slice(0,limit),trace=[],claims=[],failures=[],rollback=[],ui={refreshes:0,dialogs:0,notifications:0,navigation:[]};
  let error=null;
