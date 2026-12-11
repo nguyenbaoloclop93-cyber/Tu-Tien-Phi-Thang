@@ -22,17 +22,17 @@
   },
   "syntheticOnly": true,
   "runLease": {
-    "runId": "633866069f85c5cb",
+    "runId": "758365870634ce6f",
     "claimed": true
   },
-  "startedAt": "2026-12-11T07:45:23.205Z",
+  "startedAt": "2026-12-11T08:18:37.924Z",
   "sourceStart": {
     "source": {
       "sha256": "d73b87b607939b813f47a3f6de9654ca954c81bc5213a6c02d9fc32f031216a5",
       "files": 658
     },
-    "gitHead": "826032d501ce52cdf54d47b6ecbd732d14f2c757",
-    "harnessSHA256": "835383846d502c5c314c63998a35bfb16c0db251e630f3c813f9d589a2e1a983",
+    "gitHead": "0e1536b750a285a87280ec203ab8c3b1a4b4e880",
+    "harnessSHA256": "43b1da422704393e3867ede4899bbff81e5e1a633e5f447d348a4ad45edf6330",
     "combatAudioHarnessSHA256": "0c48314e927eeafaabbc418f26aa6b95e23c5edd2c285896c033112aca938e8e",
     "nativeAudioProbeSHA256": "469f36146ff082fd4907a7d9453b0bc90402150e61b51424c1c2716793adcd03",
     "audioHarnessSHA256": "d48b36a988b059ac26815639557b98c47caef91822c159021e9e18ccb56b80ec",
@@ -47,14 +47,18 @@
     "tradeArtHarnessSHA256": "27c437af85da08664c51ca925936dbbedd6fa669750a717f3057034b024f3efa",
     "enemyDetailHarnessSHA256": "a35f7209b340f09a7b93b5e6a50b92b731afe9c699040d04da7456e25cbac5da",
     "contrastHarnessSHA256": "9f2ae7d8951b7a3d357abc4f97d8f7e6f61253959ad617d3c6f088c353aba053",
+    "storageDiagnosticsHarnessSHA256": "aa167e2fbfbedcb0875a3d3015c56e33a3f58f857066782205e3dc42d4e68dc7",
+    "cacheInventoryHarnessSHA256": "38a838a1941273a9722ac19979ad6cbf1af1f06ff89c9d4ecfef9f99d6797a94",
+    "cacheCleanupHarnessSHA256": "592351021fdc0108101228c3fafe9e60e28a03fc2888688968e06c504061d399",
+    "cacheArtifactUIHarnessSHA256": "3dfa5ef0b85516046f879ea0c517f04e87a5c6248c3b834dd653833abf9cc602",
     "naturalMainReportSHA256": "61f4f5ce775a2c60f852967333d26fa97c9927b951fe42b669a63b0ec9786d6b",
     "worldContentReportSHA256": "1a071220d17fdbe7dc9d507f0d5189a4346c4a4537865bc08fd2c5131353271e",
-    "time": "2026-12-11T07:45:23.199Z"
+    "time": "2026-12-11T08:18:37.917Z"
   },
-  "sourceSHA": "826032d501ce52cdf54d47b6ecbd732d14f2c757",
+  "sourceSHA": "0e1536b750a285a87280ec203ab8c3b1a4b4e880",
   "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
   "origin": "http://127.0.0.1:4173",
-  "runtimePrefix": "/site-r4-qa-633866069f85c5cb/",
+  "runtimePrefix": "/site-r4-qa-758365870634ce6f/",
   "checks": [
     {
       "name": "Fresh nonlegacy synthetic identity and current Save V8 / DB3",
@@ -2279,30 +2283,30 @@
         "actualImageRequests": 0,
         "cssFontRequests": [
           {
-            "name": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/assets/ui.woff",
+            "name": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/assets/ui.woff",
             "initiatorType": "css",
-            "startTime": 175,
-            "duration": 20.09999999962747
+            "startTime": 172.40000000037253,
+            "duration": 17.200000001117587
           },
           {
-            "name": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/assets/ui-bold.woff",
+            "name": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/assets/ui-bold.woff",
             "initiatorType": "css",
-            "startTime": 177.2999999988824,
-            "duration": 17.90000000037253
+            "startTime": 174.30000000074506,
+            "duration": 17.40000000037253
           }
         ],
         "assetResourceEntries": [
           {
-            "name": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/assets/ui.woff",
+            "name": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/assets/ui.woff",
             "initiatorType": "css",
-            "startTime": 175,
-            "duration": 20.09999999962747
+            "startTime": 172.40000000037253,
+            "duration": 17.200000001117587
           },
           {
-            "name": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/assets/ui-bold.woff",
+            "name": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/assets/ui-bold.woff",
             "initiatorType": "css",
-            "startTime": 177.2999999988824,
-            "duration": 17.90000000037253
+            "startTime": 174.30000000074506,
+            "duration": 17.40000000037253
           }
         ],
         "fallback": "existing sparkle glyph; unknown detail refused",
@@ -2379,7 +2383,7 @@
       "name": "Boot and character creation operate through the game DOM",
       "status": "PASS",
       "detail": {
-        "name": "QA UI 6338",
+        "name": "QA UI 7583",
         "saveVersion": 8,
         "initialDocumentForgeModuleRequests": 0,
         "resourceTimingSampleCount": 222,
@@ -3756,7 +3760,7 @@
         "wholeSaveEnvelopeUnchanged": true,
         "cacheMutationScope": "Only this fresh QA prefix /ui/forge-views.js was temporarily removed then restored; no identity entry or unrelated cache key changed.",
         "expectedHTTPFailure": {
-          "url": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+          "url": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
           "status": 503,
           "reason": "Intentional QA-only initial dynamic import refusal"
         },
@@ -5050,118 +5054,95 @@
     },
     {
       "name": "Remaining authored main chapters retain actual DB rewards with mobile first-NPC card samples",
-      "status": "PASS",
-      "detail": {
-        "realIndexedDB": true,
-        "chapters": [
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
+        "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
+        "mainHeading": "Túi đồ",
+        "modalOpen": true,
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalActions": [
+          "close",
+          "close"
+        ],
+        "lazyFrames": [
           {
-            "realm": 3,
-            "areaId": "valley",
-            "ids": 20,
-            "rewardStones": 612,
-            "endingId": "master.quest.03.main.20",
-            "mobileWidths": [
-              320,
-              375
-            ],
-            "firstNPCVisitTalkViaController": true,
-            "replayUnchanged": true
+            "title": "Site default lazy forge retry",
+            "loaderState": "ready",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
+            "ready": "true",
+            "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
           {
-            "realm": 4,
-            "areaId": "ember",
-            "ids": 20,
-            "rewardStones": 716,
-            "endingId": "master.quest.04.main.20",
-            "mobileWidths": [
-              320,
-              375
-            ],
-            "firstNPCVisitTalkViaController": true,
-            "replayUnchanged": true
-          },
-          {
-            "realm": 5,
-            "areaId": "glacier",
-            "ids": 20,
-            "rewardStones": 820,
-            "endingId": "master.quest.05.main.20",
-            "mobileWidths": [
-              320,
-              375
-            ],
-            "firstNPCVisitTalkViaController": true,
-            "replayUnchanged": true
-          },
-          {
-            "realm": 6,
-            "areaId": "shadow",
-            "ids": 20,
-            "rewardStones": 924,
-            "endingId": "master.quest.06.main.20",
-            "mobileWidths": [
-              320,
-              375
-            ],
-            "firstNPCVisitTalkViaController": true,
-            "replayUnchanged": true
-          },
-          {
-            "realm": 7,
-            "areaId": "sea",
-            "ids": 20,
-            "rewardStones": 1028,
-            "endingId": "master.quest.07.main.20",
-            "mobileWidths": [
-              320,
-              375
-            ],
-            "firstNPCVisitTalkViaController": true,
-            "replayUnchanged": true
-          },
-          {
-            "realm": 8,
-            "areaId": "battlefield",
-            "ids": 20,
-            "rewardStones": 1132,
-            "endingId": "master.quest.08.main.20",
-            "mobileWidths": [
-              320,
-              375
-            ],
-            "firstNPCVisitTalkViaController": true,
-            "replayUnchanged": true
-          },
-          {
-            "realm": 9,
-            "areaId": "abyss",
-            "ids": 20,
-            "rewardStones": 1236,
-            "endingId": "master.quest.09.main.20",
-            "mobileWidths": [
-              320,
-              375
-            ],
-            "firstNPCVisitTalkViaController": true,
-            "replayUnchanged": true
-          },
-          {
-            "realm": 10,
-            "areaId": "altar",
-            "ids": 20,
-            "rewardStones": 1340,
-            "endingId": "master.quest.10.main.20",
-            "mobileWidths": [
-              320,
-              375
-            ],
-            "firstNPCVisitTalkViaController": true,
-            "replayUnchanged": true
+            "title": "Site lazy forge",
+            "text": "Lò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.100.000 LT Đá CH: 1000 Huyền Tinh: 1000Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcHệ Thống Cộng Hưởng 6 Trục1 / 30 Ô đang mặcCộng hưởng tự động tính trên các trang bị đang mặc trên người across 6 trục độc lập.Tam Thập Tinh Túc (Ô khác nhau)Bậc 0/5 (1 ô)Mốc tiếp: 6 ô · Mốc: 6 / 12 / 18 / 24 / 30 ôBách Luyện Cường HóaBậc 0/5 (0+)Mốc tiếp: 150+ · Mốc: 150 / 300 / 600 / 1000 / 1500+Tinh "
           }
         ],
-        "authoredMainCount": 220,
-        "mobileSample": "Active main.05 NPC card in each of eight chapters at320/375CSS pixels; all160prose entries checked for once-only DOM presence, not every text rectangle.",
-        "fixture": "Prior progress and objective counters provisioned. All160 rewards persist via canonical owners; first NPC visit/talk and16campaign claims per chapter use rendered controls. No natural-progression claim."
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "PASS — 17 real IndexedDB scenarios; 0 failed",
+            "result": "pass",
+            "failures": []
+          }
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "editSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: editSlot\n    at facade.<computed> [as editSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:624:42\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:611:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
@@ -5204,12 +5185,18 @@
       "name": "R14 three-step rendered controls persist exact payments and reject stale or replayed attempts",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5218,7 +5205,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5234,19 +5221,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:41:89)\n    at http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:48:41\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.runR14BreakthroughBrowserGroups (http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:43:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:645:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R14 failed commits and writer takeover roll back preparation, payment and both receipt layers",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5255,7 +5298,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5271,19 +5314,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:41:89)\n    at http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:99:39\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR14BreakthroughBrowserGroups (http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:98:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:645:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R14 automatic attempts at one timestamp keep distinct receipts and exact partitioned save state",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5292,7 +5391,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5308,19 +5407,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:119:153\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR14BreakthroughBrowserGroups (http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:117:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:645:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R14 import preserves receipt metadata and unknown fields while a future primary never falls back",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5329,7 +5484,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5345,19 +5500,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:41:89)\n    at http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:128:35\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR14BreakthroughBrowserGroups (http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:127:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:645:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R14 committed breakthrough glow is bounded, replay-safe and silent under motion or budget suppression",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5366,7 +5577,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5382,19 +5593,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:41:89)\n    at http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:152:115\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.runR14BreakthroughBrowserGroups (http://127.0.0.1:4173/_qa/r14-breakthrough-runner.js:144:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:645:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R15 canonical combat roots and cast owners survive whole or partitioned IndexedDB settlement",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5403,7 +5670,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5419,19 +5686,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/r15-combat-events-runner.js:59:147\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR15CombatEventsBrowserGroups (http://127.0.0.1:4173/_qa/r15-combat-events-runner.js:57:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:648:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R15 a late IndexedDB abort rolls back combat roots and retry commits each storage operation once",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5440,7 +5763,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5456,19 +5779,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r15-combat-events-runner.js:51:131)\n    at http://127.0.0.1:4173/_qa/r15-combat-events-runner.js:72:35\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR15CombatEventsBrowserGroups (http://127.0.0.1:4173/_qa/r15-combat-events-runner.js:71:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:648:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R15 completed fights retain final roots including legacy manual items across IndexedDB reload",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5477,7 +5856,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5493,19 +5872,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r15-combat-events-runner.js:51:131)\n    at http://127.0.0.1:4173/_qa/r15-combat-events-runner.js:86:36\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR15CombatEventsBrowserGroups (http://127.0.0.1:4173/_qa/r15-combat-events-runner.js:83:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:648:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R15 import keeps historical root ownership and future active or completed journals never fall back",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5514,7 +5949,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5530,19 +5965,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r15-combat-events-runner.js:51:131)\n    at http://127.0.0.1:4173/_qa/r15-combat-events-runner.js:103:35\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR15CombatEventsBrowserGroups (http://127.0.0.1:4173/_qa/r15-combat-events-runner.js:102:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:648:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 actual map controls pin current visible areas outside IndexedDB at320 and375 pixels",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5551,7 +6042,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5567,19 +6058,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r18-map-markers-runner.js:17:55)\n    at http://127.0.0.1:4173/_qa/r18-map-markers-runner.js:66:20\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR18MapMarkersBrowserGroups (http://127.0.0.1:4173/_qa/r18-map-markers-runner.js:65:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:651:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 reload import account scope and stale rendered marker commands preserve each character owner",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5588,7 +6135,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5604,19 +6151,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r18-map-markers-runner.js:17:55)\n    at http://127.0.0.1:4173/_qa/r18-map-markers-runner.js:92:24\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR18MapMarkersBrowserGroups (http://127.0.0.1:4173/_qa/r18-map-markers-runner.js:91:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:651:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 invalid hidden or over-limit markers and storage quota failures never become gameplay writes",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5625,7 +6228,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5641,19 +6244,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r18-map-markers-runner.js:17:55)\n    at http://127.0.0.1:4173/_qa/r18-map-markers-runner.js:110:20\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR18MapMarkersBrowserGroups (http://127.0.0.1:4173/_qa/r18-map-markers-runner.js:109:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:651:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 notebook uses actual talk, remains empty before interaction and survives IndexedDB reload",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5662,7 +6321,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5678,19 +6337,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r18-npc-notebook-runner.js:30:88)\n    at http://127.0.0.1:4173/_qa/r18-npc-notebook-runner.js:62:91\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.registerR18NpcNotebookChecks (http://127.0.0.1:4173/_qa/r18-npc-notebook-runner.js:61:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:654:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 all 17 notebook pages remain read-only with sampled 320px and 375px layout",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5699,7 +6414,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5715,19 +6430,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r18-npc-notebook-runner.js:30:88)\n    at http://127.0.0.1:4173/_qa/r18-npc-notebook-runner.js:87:84\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.registerR18NpcNotebookChecks (http://127.0.0.1:4173/_qa/r18-npc-notebook-runner.js:86:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:654:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 stale notebook buttons cannot cross characters or reveal unknown NPCs",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5736,7 +6507,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5752,19 +6523,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r18-npc-notebook-runner.js:30:88)\n    at http://127.0.0.1:4173/_qa/r18-npc-notebook-runner.js:110:81\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.registerR18NpcNotebookChecks (http://127.0.0.1:4173/_qa/r18-npc-notebook-runner.js:109:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:654:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 actual first quest claim removes its lock hint while read-only mobile hints preserve IndexedDB",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5773,7 +6600,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5789,19 +6616,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r18-quest-gates-runner.js:29:86)\n    at http://127.0.0.1:4173/_qa/r18-quest-gates-runner.js:72:101\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.runR18QuestGatesBrowserGroups (http://127.0.0.1:4173/_qa/r18-quest-gates-runner.js:71:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:657:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 canonical twentieth claim clears the exact next-chapter deficit without an extra replay reward",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tục",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5810,7 +6693,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5826,19 +6709,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r18-quest-gates-runner.js:29:86)\n    at http://127.0.0.1:4173/_qa/r18-quest-gates-runner.js:88:104\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.runR18QuestGatesBrowserGroups (http://127.0.0.1:4173/_qa/r18-quest-gates-runner.js:87:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:657:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 legacy chapter rights keep their existing unlock policy during strict read-only mobile rendering",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5847,7 +6786,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5863,19 +6802,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r18-quest-gates-runner.js:29:86)\n    at http://127.0.0.1:4173/_qa/r18-quest-gates-runner.js:106:22\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.runR18QuestGatesBrowserGroups (http://127.0.0.1:4173/_qa/r18-quest-gates-runner.js:102:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:657:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 earned main220 character completes the first six side quests through rendered controls and IndexedDB",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5884,7 +6879,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5900,19 +6895,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "importSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: importSlot\n    at facade.<computed> [as importSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at importEarned (http://127.0.0.1:4173/_qa/r18-side-continuation-runner.js:73:140)\n    at async http://127.0.0.1:4173/_qa/r18-side-continuation-runner.js:123:15\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.runR18SideContinuationBrowserGroups (http://127.0.0.1:4173/_qa/r18-side-continuation-runner.js:122:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:660:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 earned delivery rolls back after queued IndexedDB writes then retries and deduplicates once",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5921,7 +6972,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5937,19 +6988,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "importSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: importSlot\n    at facade.<computed> [as importSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at importEarned (http://127.0.0.1:4173/_qa/r18-side-continuation-runner.js:73:140)\n    at async http://127.0.0.1:4173/_qa/r18-side-continuation-runner.js:137:15\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.runR18SideContinuationBrowserGroups (http://127.0.0.1:4173/_qa/r18-side-continuation-runner.js:136:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:660:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R18 exact headless-earned world save retains550 claims110 trials200 NPCs55 areas through browser import and export",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5958,7 +7065,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -5974,19 +7081,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "importSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: importSlot\n    at facade.<computed> [as importSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at importEarned (http://127.0.0.1:4173/_qa/r18-side-continuation-runner.js:73:140)\n    at async http://127.0.0.1:4173/_qa/r18-side-continuation-runner.js:162:15\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.runR18SideContinuationBrowserGroups (http://127.0.0.1:4173/_qa/r18-side-continuation-runner.js:161:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:660:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R19 mixed production input lots remain exact through rendered controls and real IndexedDB reload",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -5995,7 +7158,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -6011,19 +7174,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r19-trade-art-runner.js:65:30)\n    at http://127.0.0.1:4173/_qa/r19-trade-art-runner.js:100:18\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.runR19TradeArtBrowserGroups (http://127.0.0.1:4173/_qa/r19-trade-art-runner.js:98:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:663:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R19 gathering and guild rows decode their exact resource art with read-only mobile fallback",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -6032,7 +7251,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -6048,19 +7267,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r19-trade-art-runner.js:65:30)\n    at http://127.0.0.1:4173/_qa/r19-trade-art-runner.js:135:140\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR19TradeArtBrowserGroups (http://127.0.0.1:4173/_qa/r19-trade-art-runner.js:134:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:663:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R19 bear and three-headed boss portraits decode at real grid and detail sizes without writing saves",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -6069,7 +7344,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -6085,19 +7360,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at add (http://127.0.0.1:4173/_qa/r19-trade-art-runner.js:65:30)\n    at http://127.0.0.1:4173/_qa/r19-trade-art-runner.js:160:22\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async Module.runR19TradeArtBrowserGroups (http://127.0.0.1:4173/_qa/r19-trade-art-runner.js:155:2)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:663:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R19 repeated notices persist one history row and one visible toast while critical errors bypass quiet preferences",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -6106,7 +7437,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -6122,19 +7453,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/r19-trade-art-runner.js:32:76\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR19NoticeBrowserGroup (http://127.0.0.1:4173/_qa/r19-trade-art-runner.js:30:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:665:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R19 native enemy sheet updates committed HP without reopening or losing focused controls",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -6143,7 +7530,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -6159,19 +7546,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at surface (http://127.0.0.1:4173/_qa/r19-enemy-detail-runner.js:29:32)\n    at http://127.0.0.1:4173/_qa/r19-enemy-detail-runner.js:43:35\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR19EnemyDetailBrowserGroups (http://127.0.0.1:4173/_qa/r19-enemy-detail-runner.js:42:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:668:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R19 native dialog cancel restores the current opener and ended combat returns focus to main",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -6180,7 +7623,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -6196,19 +7639,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at surface (http://127.0.0.1:4173/_qa/r19-enemy-detail-runner.js:29:32)\n    at http://127.0.0.1:4173/_qa/r19-enemy-detail-runner.js:55:35\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR19EnemyDetailBrowserGroups (http://127.0.0.1:4173/_qa/r19-enemy-detail-runner.js:54:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:668:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R19 queued enemy focus rejects replaced battle receipts before mutation and inside the real writer transaction",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -6217,7 +7716,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -6233,19 +7732,75 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at surface (http://127.0.0.1:4173/_qa/r19-enemy-detail-runner.js:29:32)\n    at http://127.0.0.1:4173/_qa/r19-enemy-detail-runner.js:64:35\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR19EnemyDetailBrowserGroups (http://127.0.0.1:4173/_qa/r19-enemy-detail-runner.js:63:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:668:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
       "name": "R19 rendered settings text contrast records composited backgrounds in both existing themes",
       "status": "FAIL",
       "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
       "diagnostic": {
-        "gameURL": "http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/#bag",
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/#bag",
         "gameTitle": "Túi đồ · Tu Tiên Phi Thăng",
         "mainHeading": "Túi đồ",
         "modalOpen": true,
-        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt4 giâyThời gian được tính4 giâyTu vi nhận được+12Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
+        "modalText": "Thu hoạch ngoại tuyếnTiến trình đã được cộng và lưu vào nhân vật.Thời gian vắng mặt1 giâyThời gian được tính1 giâyTu vi nhận được+2Thay đổi linh thạch+0Vật phẩmKhông cóTrận đã kết thúc / trận thắng0 / 0Đan đã dùng0Linh thạch từ chiến đấu0Tiêu hao do bại trận0Lý do dừng—Tiếp tụcBộ nhớ đầy. Hãy xuất JSON để sao lưu nhân vật.",
         "modalActions": [
           "close",
           "close"
@@ -6254,7 +7809,7 @@
           {
             "title": "Site default lazy forge retry",
             "loaderState": "ready",
-            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-633866069f85c5cb/ui/forge-views.js",
+            "probeError": "Failed to fetch dynamically imported module: http://127.0.0.1:4173/site-r4-qa-758365870634ce6f/ui/forge-views.js",
             "ready": "true",
             "text": "Load optional forge modulereadyLò Rèn Thần Khí · Đoán Tạo Bách LuyệnCường hóa tối đa +50 · Tinh luyện tối đa 25★ · Tẩy luyện thuộc tính · Khảm 3 lỗ Ngọc · Dung hợp nâng 10 phẩm chất · Cộng hưởng 6 trục.12 LT Đá CH: 0 Huyền Tinh: 0Cường hóa (+50)Tinh luyện (25★)Tẩy luyệnKhảm ngọc (3 lỗ)Dung hợp phẩmCộng hưởng 6 trụcTúi đồ chưa có trang bị nào. Hãy đến Thương nhân hoặc Bãi săn để nhận trang bị đầu tiên.Đến Thương nhân(async function lazyProbeScript(cfg){\n const status=document.querySelector('#probe-status'),target=document.querySelector('#probe-root');\n try{\n  const session=await import(cfg.base"
           },
@@ -6270,7 +7825,57 @@
             "result": "pass",
             "failures": []
           }
-        ]
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/r19-contrast-runner.js:57:261\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at Module.runR19ContrastBrowserGroup (http://127.0.0.1:4173/_qa/r19-contrast-runner.js:56:8)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:671:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
       }
     },
     {
@@ -6289,7 +7894,7 @@
     "Writer peer is a separate top-level browser tab when opened as instructed; the report records the actual route.",
     "Provisioned fixtures validate contracts, not natural progression or long-term economy balance. The R18 continuation groups separately identify exact headless-earned source characters; only the listed side commands and storage operations occur in this browser run.",
     "PWA outage is server-side connection failure limited to the QA prefix; physical airplane-mode, service-worker upgrade across releases and Safari/Firefox are not verified.",
-    "Quota exception is deliberately injected into this dashboard realm; the IndexedDB transaction and rollback are real."
+    "Named rollback scenarios inject quota exceptions into this dashboard realm; the IndexedDB transaction and rollback are real. Unexpected quota exceptions remain failures and retain read-only diagnostics."
   ],
   "recovery": {
     "baselineSource": "475a853679033a19cd08273302e6623c176a8b37",
@@ -6298,14 +7903,275 @@
     "historicalRawUnavailable": true,
     "reconstructedHarness": true
   },
-  "finishedAt": "2026-12-11T07:46:24.932Z",
+  "storageDiagnostics": {
+    "start": {
+      "label": "suite-start",
+      "at": "2026-12-11T08:18:37.924Z",
+      "origin": "http://127.0.0.1:4173",
+      "estimate": {
+        "status": "ESTIMATED",
+        "usageBytes": 44793448,
+        "quotaBytes": 10782211688,
+        "availableBytes": 10737418240,
+        "usageFraction": 0.004154384025853676,
+        "usageDetails": {
+          "indexedDB": 44402499,
+          "serviceWorkerRegistrations": 390949
+        },
+        "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+      },
+      "localStorage": {
+        "status": "READ_ONLY_AGGREGATE",
+        "entryCount": 102,
+        "measuredEntries": 102,
+        "complete": true,
+        "approximateUTF16Bytes": 92330,
+        "retainedKeys": 0,
+        "retainedValues": 0,
+        "limit": 10000,
+        "note": "String-length estimate, not the browser storage quota accounting."
+      },
+      "prototypeRestoration": [
+        {
+          "name": "IDBObjectStore.add",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "IDBObjectStore.put",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "Storage.setItem",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "Date.now",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        }
+      ],
+      "readOnly": true,
+      "databasesOpened": 0,
+      "cachesOpened": 0,
+      "storageWrites": 0
+    },
+    "firstFailure": {
+      "name": "Remaining authored main chapters retain actual DB rewards with mobile first-NPC card samples",
+      "index": 145,
+      "sample": {
+        "label": "first-check-failure",
+        "at": "2026-12-11T08:19:38.005Z",
+        "origin": "http://127.0.0.1:4173",
+        "estimate": {
+          "status": "ESTIMATED",
+          "usageBytes": 64063521,
+          "quotaBytes": 10801481761,
+          "availableBytes": 10737418240,
+          "usageFraction": 0.005930993767105987,
+          "usageDetails": {
+            "caches": 9027328,
+            "indexedDB": 54618367,
+            "serviceWorkerRegistrations": 417826
+          },
+          "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+        },
+        "localStorage": {
+          "status": "READ_ONLY_AGGREGATE",
+          "entryCount": 107,
+          "measuredEntries": 107,
+          "complete": true,
+          "approximateUTF16Bytes": 95438,
+          "retainedKeys": 0,
+          "retainedValues": 0,
+          "limit": 10000,
+          "note": "String-length estimate, not the browser storage quota accounting."
+        },
+        "prototypeRestoration": [
+          {
+            "name": "IDBObjectStore.add",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "IDBObjectStore.put",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Storage.setItem",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Date.now",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          }
+        ],
+        "readOnly": true,
+        "databasesOpened": 0,
+        "cachesOpened": 0,
+        "storageWrites": 0
+      }
+    },
+    "firstQuotaFailure": {
+      "name": "Remaining authored main chapters retain actual DB rewards with mobile first-NPC card samples",
+      "index": 145,
+      "sample": {
+        "label": "first-unexpected-quota-failure",
+        "at": "2026-12-11T08:19:38.006Z",
+        "origin": "http://127.0.0.1:4173",
+        "estimate": {
+          "status": "ESTIMATED",
+          "usageBytes": 64063521,
+          "quotaBytes": 10801481761,
+          "availableBytes": 10737418240,
+          "usageFraction": 0.005930993767105987,
+          "usageDetails": {
+            "caches": 9027328,
+            "indexedDB": 54618367,
+            "serviceWorkerRegistrations": 417826
+          },
+          "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+        },
+        "localStorage": {
+          "status": "READ_ONLY_AGGREGATE",
+          "entryCount": 107,
+          "measuredEntries": 107,
+          "complete": true,
+          "approximateUTF16Bytes": 95438,
+          "retainedKeys": 0,
+          "retainedValues": 0,
+          "limit": 10000,
+          "note": "String-length estimate, not the browser storage quota accounting."
+        },
+        "prototypeRestoration": [
+          {
+            "name": "IDBObjectStore.add",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "IDBObjectStore.put",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Storage.setItem",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Date.now",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          }
+        ],
+        "readOnly": true,
+        "databasesOpened": 0,
+        "cachesOpened": 0,
+        "storageWrites": 0
+      }
+    },
+    "end": {
+      "label": "suite-end",
+      "at": "2026-12-11T08:19:43.292Z",
+      "origin": "http://127.0.0.1:4173",
+      "estimate": {
+        "status": "ESTIMATED",
+        "usageBytes": 64063521,
+        "quotaBytes": 10801481761,
+        "availableBytes": 10737418240,
+        "usageFraction": 0.005930993767105987,
+        "usageDetails": {
+          "caches": 9027328,
+          "indexedDB": 54618367,
+          "serviceWorkerRegistrations": 417826
+        },
+        "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+      },
+      "localStorage": {
+        "status": "READ_ONLY_AGGREGATE",
+        "entryCount": 107,
+        "measuredEntries": 107,
+        "complete": true,
+        "approximateUTF16Bytes": 95894,
+        "retainedKeys": 0,
+        "retainedValues": 0,
+        "limit": 10000,
+        "note": "String-length estimate, not the browser storage quota accounting."
+      },
+      "prototypeRestoration": [
+        {
+          "name": "IDBObjectStore.add",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "IDBObjectStore.put",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "Storage.setItem",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "Date.now",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        }
+      ],
+      "readOnly": true,
+      "databasesOpened": 0,
+      "cachesOpened": 0,
+      "storageWrites": 0
+    }
+  },
+  "finishedAt": "2026-12-11T08:19:43.292Z",
   "sourceEnd": {
     "source": {
       "sha256": "d73b87b607939b813f47a3f6de9654ca954c81bc5213a6c02d9fc32f031216a5",
       "files": 658
     },
-    "gitHead": "826032d501ce52cdf54d47b6ecbd732d14f2c757",
-    "harnessSHA256": "835383846d502c5c314c63998a35bfb16c0db251e630f3c813f9d589a2e1a983",
+    "gitHead": "0e1536b750a285a87280ec203ab8c3b1a4b4e880",
+    "harnessSHA256": "43b1da422704393e3867ede4899bbff81e5e1a633e5f447d348a4ad45edf6330",
     "combatAudioHarnessSHA256": "0c48314e927eeafaabbc418f26aa6b95e23c5edd2c285896c033112aca938e8e",
     "nativeAudioProbeSHA256": "469f36146ff082fd4907a7d9453b0bc90402150e61b51424c1c2716793adcd03",
     "audioHarnessSHA256": "d48b36a988b059ac26815639557b98c47caef91822c159021e9e18ccb56b80ec",
@@ -6320,9 +8186,13 @@
     "tradeArtHarnessSHA256": "27c437af85da08664c51ca925936dbbedd6fa669750a717f3057034b024f3efa",
     "enemyDetailHarnessSHA256": "a35f7209b340f09a7b93b5e6a50b92b731afe9c699040d04da7456e25cbac5da",
     "contrastHarnessSHA256": "9f2ae7d8951b7a3d357abc4f97d8f7e6f61253959ad617d3c6f088c353aba053",
+    "storageDiagnosticsHarnessSHA256": "aa167e2fbfbedcb0875a3d3015c56e33a3f58f857066782205e3dc42d4e68dc7",
+    "cacheInventoryHarnessSHA256": "38a838a1941273a9722ac19979ad6cbf1af1f06ff89c9d4ecfef9f99d6797a94",
+    "cacheCleanupHarnessSHA256": "592351021fdc0108101228c3fafe9e60e28a03fc2888688968e06c504061d399",
+    "cacheArtifactUIHarnessSHA256": "3dfa5ef0b85516046f879ea0c517f04e87a5c6248c3b834dd653833abf9cc602",
     "naturalMainReportSHA256": "61f4f5ce775a2c60f852967333d26fa97c9927b951fe42b669a63b0ec9786d6b",
     "worldContentReportSHA256": "1a071220d17fdbe7dc9d507f0d5189a4346c4a4537865bc08fd2c5131353271e",
-    "time": "2026-12-11T07:46:24.987Z"
+    "time": "2026-12-11T08:19:43.414Z"
   },
   "status": "FAIL"
 }

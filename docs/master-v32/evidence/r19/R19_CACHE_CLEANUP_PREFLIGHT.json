@@ -1,0 +1,71 @@
+{
+  "kind": "R19_EXACT_QA_CACHE_CLEANUP_PREFLIGHT",
+  "status": "PASS_PREFLIGHT_ONLY",
+  "at": "2026-12-11T08:15:29.525Z",
+  "parentCommit": "7485c89715eaef6a20ac81434b7f75b9ea33d223",
+  "runtimeFilesChanged": [],
+  "existingGroupCount": 177,
+  "approvedScope": {
+    "origin": "http://127.0.0.1:4173",
+    "cacheName": "tu-tien-shell-0.4.27-site-r4-r19",
+    "prefix": "/site-r4-qa-2264fb771fd7cd2e/",
+    "entries": 633,
+    "decodedBodyBytes": 5306764,
+    "releaseId": "0.4.27-site-r4-r19",
+    "serviceWorkerSHA256": "62003d61e5a095a833f24877c2b58e96bcac78d4fd53da2ac8f5668759b61d7f"
+  },
+  "verification": {
+    "focusedNodeTests": {
+      "passed": 12,
+      "failed": 0,
+      "command": "node --test tests/r19-cache-inventory.test.js tests/r19-cache-cleanup.test.js"
+    },
+    "artifactWriterPreflight": {
+      "cases": 4,
+      "passed": 4,
+      "actualFilesystemWrites": 0,
+      "checks": [
+        "exact raw JSON plus newline",
+        "exclusive-create flag wx",
+        "wrong source and origin refused",
+        "invalid phase refused"
+      ]
+    },
+    "generatedDashboardInlineModule": "PASS",
+    "cleanupInitiallyDisabled": true,
+    "uiInstalled": true,
+    "moduleSyntax": "PASS",
+    "gitDiffCheck": "PASS",
+    "liveCleanup": "NOT_PERFORMED",
+    "browser177Retry": "NOT_RUN"
+  },
+  "hashes": {
+    "qa/r19-cache-inventory.js": "38a838a1941273a9722ac19979ad6cbf1af1f06ff89c9d4ecfef9f99d6797a94",
+    "qa/r19-cache-cleanup.js": "592351021fdc0108101228c3fafe9e60e28a03fc2888688968e06c504061d399",
+    "qa/r19-cache-ui.js": "3dfa5ef0b85516046f879ea0c517f04e87a5c6248c3b834dd653833abf9cc602",
+    "qa/site-r4-browser.mjs": "43b1da422704393e3867ede4899bbff81e5e1a633e5f447d348a4ad45edf6330",
+    "tests/r19-cache-cleanup.test.js": "d02cee58275ec87e2ed557160a571c307584ac44f98fbadd009e24de6c0579cb"
+  },
+  "preservation": {
+    "onlyEntryDeleteApi": "cache.delete(exact historical URL)",
+    "cacheStorageDeleteCalls": 0,
+    "indexedDBCalls": 0,
+    "localStorageCalls": 0,
+    "serviceWorkerDeleteCalls": 0,
+    "quotaOrSecurityChanges": 0,
+    "activeRunPrefix": "must differ from approved historical prefix and is preserved",
+    "priorReceipts": "preserved; new artifact filenames use exclusive-create"
+  },
+  "limits": {
+    "readOnlyInventoryMs": 20000,
+    "cleanupTotalBudgetMs": 30000,
+    "approvedEntries": 633,
+    "approvedDecodedBodyBytes": 5306764
+  },
+  "limitations": [
+    "Cache API has no atomic multi-entry deletion; any mid-operation failure stops and records a partial receipt.",
+    "An existence check plus CacheStorage.open cannot eliminate concurrent remove/recreate of the exact cache name. The acquired key/body set is revalidated before any entry deletion; replaced or empty sets abort.",
+    "This cleanup tests regenerable QA artifact footprint; it does not establish the cause of a prior quota failure.",
+    "Root requested code review before clicking the operation. No live cleanup has been attempted."
+  ]
+}

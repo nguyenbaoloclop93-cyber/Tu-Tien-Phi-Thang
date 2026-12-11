@@ -1,0 +1,62 @@
+{
+  "kind": "R19_READ_ONLY_CACHE_INVENTORY_PREFLIGHT",
+  "status": "PASS_PREFLIGHT_ONLY",
+  "createdAt": "2026-12-11T08:05:40.944Z",
+  "parentCommit": "6661dbe3bdba49c35705ab94cef0ab4cfd02c174",
+  "scope": "QA-only inventory UI for three completed failed synthetic runs; no cleanup operation exists",
+  "origin": "http://127.0.0.1:4173",
+  "cacheFamily": "tu-tien-shell-",
+  "prefixes": [
+    "/site-r4-qa-324eac7e3f860d17/",
+    "/site-r4-qa-633866069f85c5cb/",
+    "/site-r4-qa-2264fb771fd7cd2e/"
+  ],
+  "policy": {
+    "source": "current dist/sw.js ASSETS plus LAZY_ASSETS",
+    "manifestPaths": 656,
+    "exactAllowedURLs": 1968,
+    "manifestSHA256": "62003d61e5a095a833f24877c2b58e96bcac78d4fd53da2ac8f5668759b61d7f",
+    "successfulResponseOnly": true,
+    "excludeQueryFragment": true,
+    "excludeAccessCheck": true,
+    "excludeOtherOrigins": true,
+    "excludeOtherPrefixes": true
+  },
+  "bounds": {
+    "maxLookups": 4096,
+    "maxDecodedBodyBytes": 67108864,
+    "maxMs": 20000,
+    "concurrentLookupBatch": 16
+  },
+  "checks": {
+    "focusedNodeTests": "5/5 PASS",
+    "moduleSyntax": "PASS",
+    "harnessSyntax": "PASS",
+    "generatedDashboardInlineModule": "PASS",
+    "generatedPolicyAndExactURLValidation": "PASS",
+    "gitDiffCheck": "PASS",
+    "fullBrowser": "NOT_RUN",
+    "liveCacheInventory": "NOT_RUN"
+  },
+  "files": {
+    "qa/r19-cache-inventory.js": "2b3f07cddfa131962c68b25e8a2468ead65ee48cf085a965520895a655e19636",
+    "qa/site-r4-browser.mjs": "c7e314efba061600af4dc1840ae701a4e9a1e10ad24b3b19fe474c7ce80e13ac",
+    "tests/r19-cache-inventory.test.js": "caa7d98043b12a24bf1d0f99aa1716fb97c8a437de9cb57e8f0c6d67110a53c8"
+  },
+  "preservation": {
+    "cacheCreateCalls": 0,
+    "cacheOpenCalls": 0,
+    "cacheWriteCalls": 0,
+    "cacheDeleteCalls": 0,
+    "databaseCalls": 0,
+    "localStorageCalls": 0,
+    "runtimeChanges": false,
+    "existingGroupCount": 177
+  },
+  "limitations": [
+    "CacheStorage.match with cacheName queries exact allowlisted URLs without opening or creating caches.",
+    "A bounded non-atomic observation cannot prove no concurrent service-worker writes; changed cache-name inventory is incomplete.",
+    "Measured decoded response body bytes are not disk allocation or guaranteed reclaimed bytes.",
+    "A quota explanation and any artifact cleanup remain separate decisions; failed reports and player data are preserved."
+  ]
+}

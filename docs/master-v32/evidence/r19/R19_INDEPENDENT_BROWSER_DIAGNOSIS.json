@@ -1,0 +1,1436 @@
+{
+  "status": "INDEPENDENT_BROWSER_GATE_FAIL_PRESERVED",
+  "source": "a980a164986acd1ae0d3306b8a0c9f2aaf26fa30",
+  "runtime_sha256": "242a4a1fe4fc04aacd8ecf9e3558f6fca773d916556091eb7529829a607e4749",
+  "raw_report": "docs/master-v32/evidence/r19/R19_INDEPENDENT_BROWSER_A980A16_2264fb771fd7cd2e.json",
+  "raw_sha256": "41e1c52050e1fb428f1483e40517e4b4c04f783225a6334bbe16a77a4827bb6f",
+  "total": 177,
+  "passed": 161,
+  "failed": 16,
+  "source_stable": true,
+  "unexpected_errors": [],
+  "failures": [
+    {
+      "name": "Shared trade reserves reject online and offline AUTO drafts with full real DB idle parity",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at compareIdle (http://127.0.0.1:4173/_qa/:272:293)\n    at http://127.0.0.1:4173/_qa/:273:950\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:270:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Trade AUTO spends only surplus, resumes after fund release and preserves explicit manual commands in real DB",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:279:393\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:277:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Site new .04 needs canonical campaign .20, persisted ending pays once",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:290:57\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:285:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Twenty village quest descriptions render once and canonical UI claims persist the same chapter endpoint",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:294:495\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:293:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Twenty forest quest descriptions render once and canonical UI claims persist the same chapter endpoint",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:308:537\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:307:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Site real IndexedDB migration suite includes v1 exact archive, failed commit and replay",
+      "status": "FAIL",
+      "error": "[{\"name\":\"FAIL: schema 2 upgrades to 3 without changing any save field or envelope\\nQuotaExceededError\",\"status\":\"FAIL\"}]",
+      "errorDetail": {
+        "name": "Error",
+        "message": "[{\"name\":\"FAIL: schema 2 upgrades to 3 without changing any save field or envelope\\nQuotaExceededError\",\"status\":\"FAIL\"}]",
+        "code": null,
+        "stack": "Error: [{\"name\":\"FAIL: schema 2 upgrades to 3 without changing any save field or envelope\\nQuotaExceededError\",\"status\":\"FAIL\"}]\n    at assert (http://127.0.0.1:4173/_qa/:9:62)\n    at http://127.0.0.1:4173/_qa/:322:722\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:321:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "FAIL — 0 passed / 1 failed",
+            "result": "fail",
+            "failures": [
+              "FAIL: schema 2 upgrades to 3 without changing any save field or envelope\nQuotaExceededError"
+            ]
+          }
+        ],
+        "storage": {
+          "error": {
+            "name": "Error",
+            "message": "[{\"name\":\"FAIL: schema 2 upgrades to 3 without changing any save field or envelope\\nQuotaExceededError\",\"status\":\"FAIL\"}]",
+            "code": null,
+            "stack": "Error: [{\"name\":\"FAIL: schema 2 upgrades to 3 without changing any save field or envelope\\nQuotaExceededError\",\"status\":\"FAIL\"}]\n    at assert (http://127.0.0.1:4173/_qa/:9:62)\n    at http://127.0.0.1:4173/_qa/:322:722\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:321:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+          },
+          "calls": [],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Actual DB mission settlement partitions cultivation across UTC+7 day and Monday boundaries",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "FAIL — 0 passed / 1 failed",
+            "result": "fail",
+            "failures": [
+              "FAIL: schema 2 upgrades to 3 without changing any save field or envelope\nQuotaExceededError"
+            ]
+          }
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:326:148\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at browserSuite (http://127.0.0.1:4173/_qa/:324:8)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Legacy mission adoption preserves DB claims and raw imports while future policy fences recovery",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "FAIL — 0 passed / 1 failed",
+            "result": "fail",
+            "failures": [
+              "FAIL: schema 2 upgrades to 3 without changing any save field or envelope\nQuotaExceededError"
+            ]
+          }
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:334:705\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:333:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Full summon slots survive DB reload and use real scheduler fallback without summon payment",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "FAIL — 0 passed / 1 failed",
+            "result": "fail",
+            "failures": [
+              "FAIL: schema 2 upgrades to 3 without changing any save field or envelope\nQuotaExceededError"
+            ]
+          }
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:347:191\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:343:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Twenty-opponent battle runs in browser and round-trips Save V8",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "FAIL — 0 passed / 1 failed",
+            "result": "fail",
+            "failures": [
+              "FAIL: schema 2 upgrades to 3 without changing any save field or envelope\nQuotaExceededError"
+            ]
+          }
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:352:494\n    at check (http://127.0.0.1:4173/_qa/:12:171)\n    at browserSuite (http://127.0.0.1:4173/_qa/:352:8)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Saved UTC7 countdown renders purely and fences only future-period controls across mobile widths",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "FAIL — 0 passed / 1 failed",
+            "result": "fail",
+            "failures": [
+              "FAIL: schema 2 upgrades to 3 without changing any save field or envelope\nQuotaExceededError"
+            ]
+          }
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:355:383\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:353:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "FAIL — 0 passed / 1 failed",
+            "result": "fail",
+            "failures": [
+              "FAIL: schema 2 upgrades to 3 without changing any save field or envelope\nQuotaExceededError"
+            ]
+          }
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at seed (http://127.0.0.1:4173/_qa/:364:597)\n    at http://127.0.0.1:4173/_qa/:369:120\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:363:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Quest pins persist three active objectives per synthetic character without gameplay writes",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "FAIL — 0 passed / 1 failed",
+            "result": "fail",
+            "failures": [
+              "FAIL: schema 2 upgrades to 3 without changing any save field or envelope\nQuotaExceededError"
+            ]
+          }
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:377:199\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:375:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Six hundred skill glyph bindings retain player filters,120 gated details and actual DB skill actions",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "FAIL — 0 passed / 1 failed",
+            "result": "fail",
+            "failures": [
+              "FAIL: schema 2 upgrades to 3 without changing any save field or envelope\nQuotaExceededError"
+            ]
+          }
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:398:916\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:397:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Lazy forge controller shares loads, handles failure and refuses stale real DB actions",
+      "status": "FAIL",
+      "error": "QuotaExceededError",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "diagnostic": {
+        "gameURL": "about:blank",
+        "gameTitle": "",
+        "modalActions": [],
+        "lazyFrames": [],
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "FAIL — 0 passed / 1 failed",
+            "result": "fail",
+            "failures": [
+              "FAIL: schema 2 upgrades to 3 without changing any save field or envelope\nQuotaExceededError"
+            ]
+          }
+        ],
+        "storage": {
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "calls": [
+            {
+              "api": "addSlot",
+              "error": {
+                "name": "QuotaExceededError",
+                "message": "",
+                "code": 22,
+                "stack": null
+              },
+              "callSite": "Error: QA storage call: addSlot\n    at facade.<computed> [as addSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at fixture (http://127.0.0.1:4173/_qa/:415:348)\n    at http://127.0.0.1:4173/_qa/:417:17\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:413:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+            }
+          ],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Default lazy forge retries a failed module-map entry from the real offline shell cache",
+      "status": "FAIL",
+      "error": "Cannot read properties of null (reading 'dataset')",
+      "errorDetail": {
+        "name": "TypeError",
+        "message": "Cannot read properties of null (reading 'dataset')",
+        "code": null,
+        "stack": "TypeError: Cannot read properties of null (reading 'dataset')\n    at http://127.0.0.1:4173/_qa/:553:321\n    at wait (http://127.0.0.1:4173/_qa/:11:128)\n    at async http://127.0.0.1:4173/_qa/:553:267\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:551:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+      },
+      "diagnostic": {
+        "error": "TypeError: Cannot read properties of null (reading 'dataset')",
+        "storage": {
+          "error": {
+            "name": "TypeError",
+            "message": "Cannot read properties of null (reading 'dataset')",
+            "code": null,
+            "stack": "TypeError: Cannot read properties of null (reading 'dataset')\n    at http://127.0.0.1:4173/_qa/:553:321\n    at wait (http://127.0.0.1:4173/_qa/:11:128)\n    at async http://127.0.0.1:4173/_qa/:553:267\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:551:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+          },
+          "calls": [],
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "diagnostics": {
+    "start": {
+      "label": "suite-start",
+      "at": "2026-12-11T07:55:20.309Z",
+      "origin": "http://127.0.0.1:4173",
+      "estimate": {
+        "status": "ESTIMATED",
+        "usageBytes": 64737994,
+        "quotaBytes": 10802156234,
+        "availableBytes": 10737418240,
+        "usageFraction": 0.005993062181070469,
+        "usageDetails": {
+          "caches": 18062336,
+          "indexedDB": 46311586,
+          "serviceWorkerRegistrations": 364072
+        },
+        "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+      },
+      "localStorage": {
+        "status": "READ_ONLY_AGGREGATE",
+        "entryCount": 96,
+        "measuredEntries": 96,
+        "complete": true,
+        "approximateUTF16Bytes": 88836,
+        "retainedKeys": 0,
+        "retainedValues": 0,
+        "limit": 10000,
+        "note": "String-length estimate, not the browser storage quota accounting."
+      },
+      "prototypeRestoration": [
+        {
+          "name": "IDBObjectStore.add",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "IDBObjectStore.put",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "Storage.setItem",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "Date.now",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        }
+      ],
+      "readOnly": true,
+      "databasesOpened": 0,
+      "cachesOpened": 0,
+      "storageWrites": 0
+    },
+    "firstFailure": {
+      "name": "Shared trade reserves reject online and offline AUTO drafts with full real DB idle parity",
+      "index": 29,
+      "sample": {
+        "label": "first-check-failure",
+        "at": "2026-12-11T07:55:29.675Z",
+        "origin": "http://127.0.0.1:4173",
+        "estimate": {
+          "status": "ESTIMATED",
+          "usageBytes": 69225338,
+          "quotaBytes": 10806643578,
+          "availableBytes": 10737418240,
+          "usageFraction": 0.006405813007558414,
+          "usageDetails": {
+            "caches": 18062336,
+            "indexedDB": 50798930,
+            "serviceWorkerRegistrations": 364072
+          },
+          "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+        },
+        "localStorage": {
+          "status": "READ_ONLY_AGGREGATE",
+          "entryCount": 96,
+          "measuredEntries": 96,
+          "complete": true,
+          "approximateUTF16Bytes": 88836,
+          "retainedKeys": 0,
+          "retainedValues": 0,
+          "limit": 10000,
+          "note": "String-length estimate, not the browser storage quota accounting."
+        },
+        "prototypeRestoration": [
+          {
+            "name": "IDBObjectStore.add",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "IDBObjectStore.put",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Storage.setItem",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Date.now",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          }
+        ],
+        "readOnly": true,
+        "databasesOpened": 0,
+        "cachesOpened": 0,
+        "storageWrites": 0
+      }
+    },
+    "firstQuotaFailure": {
+      "name": "Shared trade reserves reject online and offline AUTO drafts with full real DB idle parity",
+      "index": 29,
+      "sample": {
+        "label": "first-unexpected-quota-failure",
+        "at": "2026-12-11T07:55:29.676Z",
+        "origin": "http://127.0.0.1:4173",
+        "estimate": {
+          "status": "ESTIMATED",
+          "usageBytes": 69225338,
+          "quotaBytes": 10806643578,
+          "availableBytes": 10737418240,
+          "usageFraction": 0.006405813007558414,
+          "usageDetails": {
+            "caches": 18062336,
+            "indexedDB": 50798930,
+            "serviceWorkerRegistrations": 364072
+          },
+          "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+        },
+        "localStorage": {
+          "status": "READ_ONLY_AGGREGATE",
+          "entryCount": 96,
+          "measuredEntries": 96,
+          "complete": true,
+          "approximateUTF16Bytes": 88836,
+          "retainedKeys": 0,
+          "retainedValues": 0,
+          "limit": 10000,
+          "note": "String-length estimate, not the browser storage quota accounting."
+        },
+        "prototypeRestoration": [
+          {
+            "name": "IDBObjectStore.add",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "IDBObjectStore.put",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Storage.setItem",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Date.now",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          }
+        ],
+        "readOnly": true,
+        "databasesOpened": 0,
+        "cachesOpened": 0,
+        "storageWrites": 0
+      }
+    },
+    "end": {
+      "label": "suite-end",
+      "at": "2026-12-11T07:56:35.916Z",
+      "origin": "http://127.0.0.1:4173",
+      "estimate": {
+        "status": "ESTIMATED",
+        "usageBytes": 53248923,
+        "quotaBytes": 10790667163,
+        "availableBytes": 10737418240,
+        "usageFraction": 0.004934720179544102,
+        "usageDetails": {
+          "caches": 9183744,
+          "indexedDB": 43674230,
+          "serviceWorkerRegistrations": 390949
+        },
+        "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+      },
+      "localStorage": {
+        "status": "READ_ONLY_AGGREGATE",
+        "entryCount": 102,
+        "measuredEntries": 102,
+        "complete": true,
+        "approximateUTF16Bytes": 92330,
+        "retainedKeys": 0,
+        "retainedValues": 0,
+        "limit": 10000,
+        "note": "String-length estimate, not the browser storage quota accounting."
+      },
+      "prototypeRestoration": [
+        {
+          "name": "IDBObjectStore.add",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "IDBObjectStore.put",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "Storage.setItem",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "Date.now",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        }
+      ],
+      "readOnly": true,
+      "databasesOpened": 0,
+      "cachesOpened": 0,
+      "storageWrites": 0
+    }
+  },
+  "interpretation": [
+    "Native storage methods and Date.now matched the native baseline at first quota failure.",
+    "Estimated available capacity was exactly10GiB throughout; this is not evidence of actual available capacity.",
+    "Failures span shared trade/engine fixture groups; later R14 and R19 checks passed.",
+    "One lazy-probe readiness predicate accessed documentElement before initialization; guarded in QA-only commit5a8b7aa with the original assertions and timeouts retained.",
+    "Browser origin, IndexedDB and localStorage were not cleared. Cache pressure remains a hypothesis pending scoped read-only inventory."
+  ],
+  "publication_eligible": false
+}

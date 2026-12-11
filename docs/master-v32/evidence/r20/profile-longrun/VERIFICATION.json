@@ -1,0 +1,1967 @@
+{
+  "schemaVersion": 1,
+  "taskId": "R4-15-20-QA-AUTHORED-SIX-PROFILE-LONGRUN",
+  "status": "COMPLETED_DIAGNOSTIC",
+  "measuredSourceSha": "c897a79e08dca275f8a2420a905ce5a02be75849",
+  "runtimeEquivalentBase": "045fbbe1ba3240aa1231c609409875c12e568613",
+  "runtimeTreeSha": "92a30520df3b3930c78b25cfd2b2d9d02966fc47",
+  "contract": {
+    "artifact": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json",
+    "specId": "R4-15-20",
+    "exactFormula": "natural earned-only runs at1/7/30/90/180/365/730/1095 days, 6 profiles, seeds/builds; stress separate",
+    "acceptance": "fixture grant flagged injected, no fake natural PASS",
+    "authoredScope": "Six canonical OPT strategies with explicit QA-authored two-minute daily schedules and fixed paired build seeds; original reference definitions were not recovered."
+  },
+  "verification": {
+    "profiles": 6,
+    "requiredMilestoneObservations": 48,
+    "allActualMilestonesPresent": true,
+    "allStrictReadersAccepted": true,
+    "allRuntimeAndQASourcesStable": true,
+    "allFreshCanonicalOrigins": true,
+    "allClockCapIdentitiesPass": true,
+    "allDailyCashDeltaIdentitiesPass": true,
+    "allDailyCommandCountsPass": true,
+    "freshFixtureGrantClassifierTest": "PASS (targeted test; an altered fixture is INJECTED_OR_MODIFIED_ORIGIN)",
+    "wholeGameBalanceCertified": false,
+    "humanPacingVerified": false,
+    "realIndexedDB": false,
+    "browser": false,
+    "playerDataTouched": false,
+    "fullR4Acceptance": false,
+    "statistics": "One fixed seed per build, two strategies per build. Cross-build profile differences do not isolate strategy causality."
+  },
+  "units": {
+    "stones": "Integer linh thach, actual wallet balance",
+    "qi": "Stored milli-Qi decimal string",
+    "inventory": "Actual item counts, no value conversion",
+    "elapsed": "Virtual calendar milliseconds",
+    "credited": "Actual owner credit, separately capped",
+    "wallMs": "Observed host runtime with two concurrent QA processes; not a controlled performance benchmark"
+  },
+  "aggregate": {
+    "commands": 195942,
+    "writerCommits": 195942,
+    "hostWallMsSum": 3392358.44104,
+    "profilesCompleted": 6,
+    "daysPerProfile": 1095,
+    "milestoneObservations": 48
+  },
+  "records": [
+    {
+      "profile": "cultivation",
+      "build": "scholar",
+      "seed": "r19-longrun-scholar-01",
+      "status": "COMPLETED_DIAGNOSTIC",
+      "artifact": "docs/master-v32/evidence/r20/profile-longrun/cultivation.json",
+      "sha256": "32f8b3fa90c5ff9564e2f99fdb368f94135e6bc14138dbc93e2ee1404ce5f68b",
+      "bytes": 1198826,
+      "completedDays": 1095,
+      "milestones": [
+        {
+          "day": 1,
+          "at": 1797033600000,
+          "stage": 1,
+          "level": 2,
+          "stones": "251",
+          "qi": "85925898",
+          "wins": 3,
+          "mainClaims": 2,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "6541fed9b5e0db01dda38a5550bdbf341fcc5e78bc6404c21082e5dd1a2abfb9"
+        },
+        {
+          "day": 7,
+          "at": 1797552000000,
+          "stage": 1,
+          "level": 8,
+          "stones": "1378",
+          "qi": "801988776",
+          "wins": 20,
+          "mainClaims": 21,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "af588776c0663af33a0390ae069a0e89e68ab6e37c35f62a5baabdeb3798b801"
+        },
+        {
+          "day": 30,
+          "at": 1799539200000,
+          "stage": 5,
+          "level": 7,
+          "stones": "4034",
+          "qi": "6182340428",
+          "wins": 75,
+          "mainClaims": 42,
+          "breakFailures": 0,
+          "ascentMistakes": 16,
+          "stateSha256": "5a3e63d613059f3713853a02bd025dae7ecfb4214cdd0a2b76b556500b60bcd4"
+        },
+        {
+          "day": 90,
+          "at": 1804723200000,
+          "stage": 16,
+          "level": 40,
+          "stones": "10363",
+          "qi": "118222020489",
+          "wins": 214,
+          "mainClaims": 100,
+          "breakFailures": 4,
+          "ascentMistakes": 48,
+          "stateSha256": "45a1e75ac8e260b3751ae50ac88533b03aec7043f29191f751e81c79c7d5c843"
+        },
+        {
+          "day": 180,
+          "at": 1812499200000,
+          "stage": 30,
+          "level": 18,
+          "stones": "21468",
+          "qi": "1134330293058",
+          "wins": 427,
+          "mainClaims": 180,
+          "breakFailures": 20,
+          "ascentMistakes": 94,
+          "stateSha256": "21af6b4ac5cc19ba9d47457794adb2e356c905d0c8cf9f6456bf69fd6e17a0df"
+        },
+        {
+          "day": 365,
+          "at": 1828483200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "39579",
+          "qi": "30880204356366",
+          "wins": 812,
+          "mainClaims": 220,
+          "breakFailures": 31,
+          "ascentMistakes": 144,
+          "stateSha256": "bfd0ca06fc5ccb019056bc084ab56a8dbfe8cb95d202f2488dca00706c186754"
+        },
+        {
+          "day": 730,
+          "at": 1860019200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "78615",
+          "qi": "965681261582416",
+          "wins": 1542,
+          "mainClaims": 220,
+          "breakFailures": 31,
+          "ascentMistakes": 144,
+          "stateSha256": "0aef554d8cd19f14440c834e531baf56d8729347b7d86a10cb0e3797b70d9789"
+        },
+        {
+          "day": 1095,
+          "at": 1891555200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "119207",
+          "qi": "1900494608475924",
+          "wins": 2272,
+          "mainClaims": 220,
+          "breakFailures": 31,
+          "ascentMistakes": 144,
+          "stateSha256": "d35d547a2fe5ddc1e024a42f6e975c94aea674b553743f77aa8a2815e6626253"
+        }
+      ],
+      "firstDayWith220MainClaims": 277,
+      "final": {
+        "stage": 40,
+        "level": 60,
+        "stones": "119207",
+        "qi": "1900494608475924",
+        "wins": 2272,
+        "mainClaims": 220,
+        "trialClaims": 0,
+        "equipmentCount": 95,
+        "nextMain": null,
+        "breakthrough": {
+          "ready": false,
+          "final": true,
+          "novice": false,
+          "chance": 22.5,
+          "cost": 71,
+          "need": "10291849240851",
+          "blockers": []
+        }
+      },
+      "clock": {
+        "calendarMs": 94608000000,
+        "requestedOfflineMs": 94476600000,
+        "creditedOfflineMs": 31536000000,
+        "uncreditedOfflineMs": 62940600000,
+        "onlineMs": 131400000,
+        "offlineCalls": 1095,
+        "onlineCalls": 31550
+      },
+      "commands": 32645,
+      "writer": {
+        "writes": 32645,
+        "revision": 32645,
+        "realIndexedDB": false,
+        "writerLease": false
+      },
+      "wallMs": 600826.690712,
+      "observedFailures": {
+        "breakFailures": 31,
+        "ascentMistakes": 144,
+        "battleOutcomes": {
+          "win": 2272,
+          "loss": 0,
+          "retreat": 0,
+          "other": 0
+        },
+        "battleFailures": []
+      },
+      "rejectedCommands": 0,
+      "rejectionsSample": [],
+      "blockedReasonKinds": 1338,
+      "blockedObservations": 27703,
+      "boundaryReasons": [
+        {
+          "action": "AUTO-01",
+          "reason": "Đã tu luyện đúng chế độ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-06",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-07",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-08",
+          "reason": "Đủ số trận trong ngày",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-11",
+          "reason": "Không có hoạt động cần thu hoạch",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-12",
+          "reason": "Chưa có nhiệm vụ hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-13",
+          "reason": "Chưa có thành tựu hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-14",
+          "reason": "Không còn thưởng đồ giám đang chờ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-15",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-16",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-19",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-20",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-21",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-22",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-23",
+          "reason": "Chưa có trận pháp phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-24",
+          "reason": "Đã đủ tồn kho cho phép",
+          "count": 1089,
+          "firstDay": 7,
+          "lastDay": 1095
+        },
+        {
+          "action": "breakthrough",
+          "reason": "{\"ready\":false,\"final\":true,\"novice\":false,\"chance\":22.5,\"cost\":71,\"need\":\"10291849240851\",\"blockers\":[]}",
+          "count": 8635,
+          "firstDay": 356,
+          "lastDay": 1095
+        }
+      ],
+      "actionCounts": {
+        "configureProfile": 1,
+        "loginSettle": 1095,
+        "manualClock": 13140,
+        "quickEquip": 355,
+        "visit": 110,
+        "claimMain": 220,
+        "startBattle": 60,
+        "cultivationCommand": 2200,
+        "buy": 3,
+        "managerEnable": 1095,
+        "managerClock": 13140,
+        "managerDisable": 1095,
+        "talkToNpc": 88,
+        "startWorldTrial": 22,
+        "tradeCommand": 11,
+        "sellUnusedGear": 10
+      }
+    },
+    {
+      "profile": "combat",
+      "build": "swordsman",
+      "seed": "r19-longrun-swordsman-01",
+      "status": "COMPLETED_DIAGNOSTIC",
+      "artifact": "docs/master-v32/evidence/r20/profile-longrun/combat.json",
+      "sha256": "36b550200109a24f3a8a82bcfebbcd154f674638a38accd3249f0f9ac33c937c",
+      "bytes": 1244531,
+      "completedDays": 1095,
+      "milestones": [
+        {
+          "day": 1,
+          "at": 1797033600000,
+          "stage": 1,
+          "level": 2,
+          "stones": "239",
+          "qi": "65065087",
+          "wins": 3,
+          "mainClaims": 2,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "3f04434ba353ce6aa34f8ccbf449e7c8ac1c5ea38d6fb0bb707ecfbf9baf2882"
+        },
+        {
+          "day": 7,
+          "at": 1797552000000,
+          "stage": 1,
+          "level": 9,
+          "stones": "1379",
+          "qi": "620421358",
+          "wins": 21,
+          "mainClaims": 21,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "ee1d89c294b7663c73a6f510d3abc13625e07234043d275bab7f185de8638d39"
+        },
+        {
+          "day": 30,
+          "at": 1799539200000,
+          "stage": 6,
+          "level": 12,
+          "stones": "3592",
+          "qi": "5308051602",
+          "wins": 75,
+          "mainClaims": 42,
+          "breakFailures": 0,
+          "ascentMistakes": 16,
+          "stateSha256": "0da46d5b2176bc25f2af2788a124f53cb2f6c992839979bc8740b613d94121e6"
+        },
+        {
+          "day": 90,
+          "at": 1804723200000,
+          "stage": 16,
+          "level": 46,
+          "stones": "9343",
+          "qi": "99503167471",
+          "wins": 214,
+          "mainClaims": 100,
+          "breakFailures": 6,
+          "ascentMistakes": 48,
+          "stateSha256": "0a757ee7a82ff03e1262c653899623f6523ef6d4f2b26fcfb03ee106bfd63a6f"
+        },
+        {
+          "day": 180,
+          "at": 1812499200000,
+          "stage": 30,
+          "level": 15,
+          "stones": "19506",
+          "qi": "891362416640",
+          "wins": 427,
+          "mainClaims": 180,
+          "breakFailures": 21,
+          "ascentMistakes": 94,
+          "stateSha256": "45ac6da22bc76615cb9a6b77239fb3d99d129450e7b7be564b4ac1cbf6bde8d0"
+        },
+        {
+          "day": 365,
+          "at": 1828483200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "35556",
+          "qi": "9683041112559",
+          "wins": 812,
+          "mainClaims": 220,
+          "breakFailures": 35,
+          "ascentMistakes": 144,
+          "stateSha256": "9a6ec410af5e3080b4e97ad8c81841788d7411545f9730967988b13735ebed6e"
+        },
+        {
+          "day": 730,
+          "at": 1860019200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "74091",
+          "qi": "944546873178017",
+          "wins": 1542,
+          "mainClaims": 220,
+          "breakFailures": 35,
+          "ascentMistakes": 144,
+          "stateSha256": "5097a5c8e3a47d879035f1d0fde948df21d8f01f4a2310eef3f318dc6382bf1c"
+        },
+        {
+          "day": 1095,
+          "at": 1891555200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "113649",
+          "qi": "1879341833748093",
+          "wins": 2272,
+          "mainClaims": 220,
+          "breakFailures": 35,
+          "ascentMistakes": 144,
+          "stateSha256": "b32daebdef33e49c9ad461e0dca8d904eb103711fb9e808ac5865c5d8c0e75f5"
+        }
+      ],
+      "firstDayWith220MainClaims": 285,
+      "final": {
+        "stage": 40,
+        "level": 60,
+        "stones": "113649",
+        "qi": "1879341833748093",
+        "wins": 2272,
+        "mainClaims": 220,
+        "trialClaims": 0,
+        "equipmentCount": 108,
+        "nextMain": null,
+        "breakthrough": {
+          "ready": false,
+          "final": true,
+          "novice": false,
+          "chance": 17.74666666666667,
+          "cost": 71,
+          "need": "10291849240851",
+          "blockers": []
+        }
+      },
+      "clock": {
+        "calendarMs": 94608000000,
+        "requestedOfflineMs": 94476600000,
+        "creditedOfflineMs": 31536000000,
+        "uncreditedOfflineMs": 62940600000,
+        "onlineMs": 131400000,
+        "offlineCalls": 1095,
+        "onlineCalls": 31560
+      },
+      "commands": 32655,
+      "writer": {
+        "writes": 32655,
+        "revision": 32655,
+        "realIndexedDB": false,
+        "writerLease": false
+      },
+      "wallMs": 499777.5335609999,
+      "observedFailures": {
+        "breakFailures": 35,
+        "ascentMistakes": 144,
+        "battleOutcomes": {
+          "win": 2272,
+          "loss": 0,
+          "retreat": 0,
+          "other": 0
+        },
+        "battleFailures": []
+      },
+      "rejectedCommands": 0,
+      "rejectionsSample": [],
+      "blockedReasonKinds": 1454,
+      "blockedObservations": 27696,
+      "boundaryReasons": [
+        {
+          "action": "AUTO-01",
+          "reason": "Đã tu luyện đúng chế độ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-06",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-07",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-08",
+          "reason": "Đủ số trận trong ngày",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-11",
+          "reason": "Không có hoạt động cần thu hoạch",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-12",
+          "reason": "Chưa có nhiệm vụ hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-13",
+          "reason": "Chưa có thành tựu hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-14",
+          "reason": "Không còn thưởng đồ giám đang chờ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-19",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-20",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-21",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-22",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-23",
+          "reason": "Chưa có trận pháp phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-16",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 1070,
+          "firstDay": 2,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-24",
+          "reason": "Đã đủ tồn kho cho phép",
+          "count": 1094,
+          "firstDay": 2,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-15",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 883,
+          "firstDay": 166,
+          "lastDay": 1095
+        },
+        {
+          "action": "breakthrough",
+          "reason": "{\"ready\":false,\"final\":true,\"novice\":false,\"chance\":17.74666666666667,\"cost\":71,\"need\":\"10291849240851\",\"blockers\":[]}",
+          "count": 8531,
+          "firstDay": 365,
+          "lastDay": 1095
+        }
+      ],
+      "actionCounts": {
+        "configureProfile": 1,
+        "loginSettle": 1095,
+        "manualClock": 13140,
+        "quickEquip": 347,
+        "visit": 110,
+        "claimMain": 220,
+        "startBattle": 60,
+        "cultivationCommand": 2213,
+        "buy": 2,
+        "managerEnable": 1095,
+        "managerClock": 13140,
+        "managerDisable": 1095,
+        "talkToNpc": 88,
+        "startWorldTrial": 22,
+        "tradeCommand": 18,
+        "sellUnusedGear": 9
+      }
+    },
+    {
+      "profile": "hoard",
+      "build": "merchant",
+      "seed": "r19-longrun-merchant-01",
+      "status": "COMPLETED_DIAGNOSTIC",
+      "artifact": "docs/master-v32/evidence/r20/profile-longrun/hoard.json",
+      "sha256": "cb778557b3e6ef65a8b5bbd8835fe734fb07b90ae0066b513b475eb1bc411df3",
+      "bytes": 1616170,
+      "completedDays": 1095,
+      "milestones": [
+        {
+          "day": 1,
+          "at": 1797033600000,
+          "stage": 1,
+          "level": 2,
+          "stones": "253",
+          "qi": "52079299",
+          "wins": 3,
+          "mainClaims": 2,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "d45d615a6ba558ecbd69c146e234f7bbd70db53a0ffbeecae561255081ae98ca"
+        },
+        {
+          "day": 7,
+          "at": 1797552000000,
+          "stage": 1,
+          "level": 9,
+          "stones": "1537",
+          "qi": "497097252",
+          "wins": 21,
+          "mainClaims": 21,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "7607d794d97f34e19cf6b584782b8a491a42b8126ab49b6dde180df814f2da7e"
+        },
+        {
+          "day": 30,
+          "at": 1799539200000,
+          "stage": 5,
+          "level": 7,
+          "stones": "4114",
+          "qi": "3708928835",
+          "wins": 75,
+          "mainClaims": 42,
+          "breakFailures": 2,
+          "ascentMistakes": 16,
+          "stateSha256": "a4c5be2e21216db9066ef2da15bff56386a3c2340d8e35dfe34c17f8363cd2ea"
+        },
+        {
+          "day": 90,
+          "at": 1804723200000,
+          "stage": 16,
+          "level": 36,
+          "stones": "10842",
+          "qi": "56322771909",
+          "wins": 213,
+          "mainClaims": 100,
+          "breakFailures": 7,
+          "ascentMistakes": 48,
+          "stateSha256": "a57748c94a91f43dfa785a8661f1f76bae7d0a2d3c80e7e68466ffdbb3626a69"
+        },
+        {
+          "day": 180,
+          "at": 1812499200000,
+          "stage": 28,
+          "level": 54,
+          "stones": "21549",
+          "qi": "41061548296",
+          "wins": 418,
+          "mainClaims": 160,
+          "breakFailures": 16,
+          "ascentMistakes": 80,
+          "stateSha256": "de34ab2714c3f261cf639f34af7d60e4e359401ab8e2664dd996c6c34b6e3bab"
+        },
+        {
+          "day": 365,
+          "at": 1828483200000,
+          "stage": 38,
+          "level": 20,
+          "stones": "45291",
+          "qi": "1314812265389",
+          "wins": 810,
+          "mainClaims": 220,
+          "breakFailures": 24,
+          "ascentMistakes": 131,
+          "stateSha256": "139251b6ed29216ec2268391f7e1f1ea68db78b49c9cb0eb7154c838bb3cae80"
+        },
+        {
+          "day": 730,
+          "at": 1860019200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "92187",
+          "qi": "525265758977285",
+          "wins": 1540,
+          "mainClaims": 220,
+          "breakFailures": 27,
+          "ascentMistakes": 144,
+          "stateSha256": "460f31f1016c5ae25ace38e0577630d354b877aa0b90c404cf7321d5a37b643e"
+        },
+        {
+          "day": 1095,
+          "at": 1891555200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "139239",
+          "qi": "1255013553795958",
+          "wins": 2270,
+          "mainClaims": 220,
+          "breakFailures": 27,
+          "ascentMistakes": 144,
+          "stateSha256": "9cbe15a38535cc8d52cd00e8db36bd17ccb76bb58264b353da17ba27b2be6ec3"
+        }
+      ],
+      "firstDayWith220MainClaims": 348,
+      "final": {
+        "stage": 40,
+        "level": 60,
+        "stones": "139239",
+        "qi": "1255013553795958",
+        "wins": 2270,
+        "mainClaims": 220,
+        "trialClaims": 0,
+        "equipmentCount": 98,
+        "nextMain": null,
+        "breakthrough": {
+          "ready": false,
+          "final": true,
+          "novice": false,
+          "chance": 17.613333333333337,
+          "cost": 71,
+          "need": "10291849240851",
+          "blockers": []
+        }
+      },
+      "clock": {
+        "calendarMs": 94608000000,
+        "requestedOfflineMs": 94476600000,
+        "creditedOfflineMs": 31536000000,
+        "uncreditedOfflineMs": 62940600000,
+        "onlineMs": 131400000,
+        "offlineCalls": 1095,
+        "onlineCalls": 31580
+      },
+      "commands": 32675,
+      "writer": {
+        "writes": 32675,
+        "revision": 32675,
+        "realIndexedDB": false,
+        "writerLease": false
+      },
+      "wallMs": 596857.4861270001,
+      "observedFailures": {
+        "breakFailures": 27,
+        "ascentMistakes": 144,
+        "battleOutcomes": {
+          "win": 2270,
+          "loss": 0,
+          "retreat": 0,
+          "other": 0
+        },
+        "battleFailures": []
+      },
+      "rejectedCommands": 0,
+      "rejectionsSample": [],
+      "blockedReasonKinds": 2550,
+      "blockedObservations": 27669,
+      "boundaryReasons": [
+        {
+          "action": "AUTO-01",
+          "reason": "Đã tu luyện đúng chế độ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-06",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-07",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-08",
+          "reason": "Đủ số trận trong ngày",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-11",
+          "reason": "Không có hoạt động cần thu hoạch",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-12",
+          "reason": "Chưa có nhiệm vụ hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-13",
+          "reason": "Chưa có thành tựu hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-14",
+          "reason": "Không còn thưởng đồ giám đang chờ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-19",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-20",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-21",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-22",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-23",
+          "reason": "Chưa có trận pháp phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-15",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 1094,
+          "firstDay": 2,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-16",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 1094,
+          "firstDay": 2,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-24",
+          "reason": "Đã đủ tồn kho cho phép",
+          "count": 1094,
+          "firstDay": 2,
+          "lastDay": 1095
+        },
+        {
+          "action": "breakthrough",
+          "reason": "{\"ready\":false,\"final\":true,\"novice\":false,\"chance\":17.613333333333337,\"cost\":71,\"need\":\"10291849240851\",\"blockers\":[]}",
+          "count": 7383,
+          "firstDay": 461,
+          "lastDay": 1095
+        }
+      ],
+      "actionCounts": {
+        "configureProfile": 1,
+        "loginSettle": 1095,
+        "manualClock": 13140,
+        "quickEquip": 400,
+        "visit": 110,
+        "claimMain": 220,
+        "startBattle": 58,
+        "cultivationCommand": 2187,
+        "buy": 1,
+        "managerEnable": 1095,
+        "managerClock": 13140,
+        "managerDisable": 1095,
+        "talkToNpc": 88,
+        "startWorldTrial": 22,
+        "tradeCommand": 11,
+        "sellUnusedGear": 12
+      }
+    },
+    {
+      "profile": "companion",
+      "build": "scholar",
+      "seed": "r19-longrun-scholar-01",
+      "status": "COMPLETED_DIAGNOSTIC",
+      "artifact": "docs/master-v32/evidence/r20/profile-longrun/companion.json",
+      "sha256": "0d7d7242167685d8a56870f87d4d8fffee2a9918386e189b10d382e83144917a",
+      "bytes": 1193864,
+      "completedDays": 1095,
+      "milestones": [
+        {
+          "day": 1,
+          "at": 1797033600000,
+          "stage": 1,
+          "level": 2,
+          "stones": "247",
+          "qi": "85925898",
+          "wins": 3,
+          "mainClaims": 2,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "2e2f5a6dd821ec01a6e6544afd498a32cf0ce46ee00a5e3389dc2bca0780e11b"
+        },
+        {
+          "day": 7,
+          "at": 1797552000000,
+          "stage": 1,
+          "level": 8,
+          "stones": "1453",
+          "qi": "815565202",
+          "wins": 21,
+          "mainClaims": 21,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "f5cf76eac29e12bea3fed487d36a6e26b0e78571b5207f7bddb58d948abed182"
+        },
+        {
+          "day": 30,
+          "at": 1799539200000,
+          "stage": 5,
+          "level": 8,
+          "stones": "3744",
+          "qi": "6170851877",
+          "wins": 75,
+          "mainClaims": 42,
+          "breakFailures": 1,
+          "ascentMistakes": 16,
+          "stateSha256": "657418d6a408f26b434ed0191b14fe5e0cfd3c9213ccee77c789f35daf1d0f0e"
+        },
+        {
+          "day": 90,
+          "at": 1804723200000,
+          "stage": 16,
+          "level": 41,
+          "stones": "10025",
+          "qi": "113984084547",
+          "wins": 214,
+          "mainClaims": 100,
+          "breakFailures": 6,
+          "ascentMistakes": 48,
+          "stateSha256": "e9aaf1799b4908e1b7ed5689ee83daeb1bcf6fa6433cfd24b708543282b717ba"
+        },
+        {
+          "day": 180,
+          "at": 1812499200000,
+          "stage": 30,
+          "level": 20,
+          "stones": "20523",
+          "qi": "966134363154",
+          "wins": 427,
+          "mainClaims": 180,
+          "breakFailures": 19,
+          "ascentMistakes": 94,
+          "stateSha256": "3521e697cd33546b83b383aefa93bbe55d38b3daf3579392a88cf5883e3a9bf7"
+        },
+        {
+          "day": 365,
+          "at": 1828483200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "38948",
+          "qi": "31262038149682",
+          "wins": 812,
+          "mainClaims": 220,
+          "breakFailures": 30,
+          "ascentMistakes": 144,
+          "stateSha256": "ca3d999c0452c74759fa3398bd5fef361038d2bc18709f8f5b12ff3712785e65"
+        },
+        {
+          "day": 730,
+          "at": 1860019200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "78392",
+          "qi": "966063095048132",
+          "wins": 1542,
+          "mainClaims": 220,
+          "breakFailures": 30,
+          "ascentMistakes": 144,
+          "stateSha256": "16efae2bb8eb4251e9786d2a3058416e1510d70b0561659b53342a2d544144e0"
+        },
+        {
+          "day": 1095,
+          "at": 1891555200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "117376",
+          "qi": "1900876441752640",
+          "wins": 2272,
+          "mainClaims": 220,
+          "breakFailures": 30,
+          "ascentMistakes": 144,
+          "stateSha256": "f36f7521b7212ad45817a0452c006c9b059cc5824d91b940862c877235a5a872"
+        }
+      ],
+      "firstDayWith220MainClaims": 277,
+      "final": {
+        "stage": 40,
+        "level": 60,
+        "stones": "117376",
+        "qi": "1900876441752640",
+        "wins": 2272,
+        "mainClaims": 220,
+        "trialClaims": 0,
+        "equipmentCount": 96,
+        "nextMain": null,
+        "breakthrough": {
+          "ready": false,
+          "final": true,
+          "novice": false,
+          "chance": 22.86,
+          "cost": 71,
+          "need": "10291849240851",
+          "blockers": []
+        }
+      },
+      "clock": {
+        "calendarMs": 94608000000,
+        "requestedOfflineMs": 94476600000,
+        "creditedOfflineMs": 31536000000,
+        "uncreditedOfflineMs": 62940600000,
+        "onlineMs": 131400000,
+        "offlineCalls": 1095,
+        "onlineCalls": 31543
+      },
+      "commands": 32638,
+      "writer": {
+        "writes": 32638,
+        "revision": 32638,
+        "realIndexedDB": false,
+        "writerLease": false
+      },
+      "wallMs": 594824.987126,
+      "observedFailures": {
+        "breakFailures": 30,
+        "ascentMistakes": 144,
+        "battleOutcomes": {
+          "win": 2272,
+          "loss": 0,
+          "retreat": 0,
+          "other": 0
+        },
+        "battleFailures": []
+      },
+      "rejectedCommands": 0,
+      "rejectionsSample": [],
+      "blockedReasonKinds": 1311,
+      "blockedObservations": 27708,
+      "boundaryReasons": [
+        {
+          "action": "AUTO-01",
+          "reason": "Đã tu luyện đúng chế độ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-06",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-07",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-08",
+          "reason": "Đủ số trận trong ngày",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-11",
+          "reason": "Không có hoạt động cần thu hoạch",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-12",
+          "reason": "Chưa có nhiệm vụ hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-13",
+          "reason": "Chưa có thành tựu hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-14",
+          "reason": "Không còn thưởng đồ giám đang chờ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-16",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-19",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-20",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-21",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-22",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-23",
+          "reason": "Chưa có trận pháp phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-24",
+          "reason": "Đã đủ tồn kho cho phép",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-15",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 1049,
+          "firstDay": 15,
+          "lastDay": 1095
+        },
+        {
+          "action": "breakthrough",
+          "reason": "{\"ready\":false,\"final\":true,\"novice\":false,\"chance\":22.86,\"cost\":71,\"need\":\"10291849240851\",\"blockers\":[]}",
+          "count": 8652,
+          "firstDay": 356,
+          "lastDay": 1095
+        }
+      ],
+      "actionCounts": {
+        "configureProfile": 1,
+        "loginSettle": 1095,
+        "manualClock": 13140,
+        "quickEquip": 349,
+        "visit": 110,
+        "claimMain": 220,
+        "startBattle": 60,
+        "cultivationCommand": 2197,
+        "buy": 2,
+        "managerEnable": 1095,
+        "managerClock": 13140,
+        "managerDisable": 1095,
+        "talkToNpc": 88,
+        "startWorldTrial": 22,
+        "tradeCommand": 14,
+        "sellUnusedGear": 10
+      }
+    },
+    {
+      "profile": "balanced",
+      "build": "swordsman",
+      "seed": "r19-longrun-swordsman-01",
+      "status": "COMPLETED_DIAGNOSTIC",
+      "artifact": "docs/master-v32/evidence/r20/profile-longrun/balanced.json",
+      "sha256": "c8427bbdb7f4816b6a4c52b4b53c1b2f9851d0448438dcb10192a00885e808d8",
+      "bytes": 1244435,
+      "completedDays": 1095,
+      "milestones": [
+        {
+          "day": 1,
+          "at": 1797033600000,
+          "stage": 1,
+          "level": 2,
+          "stones": "239",
+          "qi": "65065087",
+          "wins": 3,
+          "mainClaims": 2,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "6238fb5099712ae0adb2f804899fcdcbdc9b77c583d8d3bf5ce2fa833821cf2a"
+        },
+        {
+          "day": 7,
+          "at": 1797552000000,
+          "stage": 1,
+          "level": 9,
+          "stones": "1379",
+          "qi": "620421358",
+          "wins": 21,
+          "mainClaims": 21,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "fff4d92f586aea6f2752d656eb7267c603a81187dd08bc08c415583751948da8"
+        },
+        {
+          "day": 30,
+          "at": 1799539200000,
+          "stage": 6,
+          "level": 12,
+          "stones": "3592",
+          "qi": "5308051602",
+          "wins": 75,
+          "mainClaims": 42,
+          "breakFailures": 0,
+          "ascentMistakes": 16,
+          "stateSha256": "1686cc6e09b6cbcf8c81a69604a52a03d17bd5d09555e3ff177cd1c9e8e6a5a6"
+        },
+        {
+          "day": 90,
+          "at": 1804723200000,
+          "stage": 16,
+          "level": 46,
+          "stones": "9343",
+          "qi": "99503167471",
+          "wins": 214,
+          "mainClaims": 100,
+          "breakFailures": 6,
+          "ascentMistakes": 48,
+          "stateSha256": "0ac1359cbccbf84564a04d490765466230a32de52a66b8d2d07aaade222e4514"
+        },
+        {
+          "day": 180,
+          "at": 1812499200000,
+          "stage": 30,
+          "level": 15,
+          "stones": "19506",
+          "qi": "891362416640",
+          "wins": 427,
+          "mainClaims": 180,
+          "breakFailures": 21,
+          "ascentMistakes": 94,
+          "stateSha256": "e84243d0bd28ad4bf31d67f0db8ea306009978029d356d713b213b8574b654e6"
+        },
+        {
+          "day": 365,
+          "at": 1828483200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "35556",
+          "qi": "9683041112559",
+          "wins": 812,
+          "mainClaims": 220,
+          "breakFailures": 35,
+          "ascentMistakes": 144,
+          "stateSha256": "6982c40b541d8459ee65fff9d84b5126419df2f677656610cdbeb96c24376b7f"
+        },
+        {
+          "day": 730,
+          "at": 1860019200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "74091",
+          "qi": "944546873178017",
+          "wins": 1542,
+          "mainClaims": 220,
+          "breakFailures": 35,
+          "ascentMistakes": 144,
+          "stateSha256": "5d887b300ae607eb00272f6558dc835bb838df28000bb72139b166024ad9115d"
+        },
+        {
+          "day": 1095,
+          "at": 1891555200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "113649",
+          "qi": "1879341833748093",
+          "wins": 2272,
+          "mainClaims": 220,
+          "breakFailures": 35,
+          "ascentMistakes": 144,
+          "stateSha256": "38b113ecc2c1cbb0db8c909e69d3341e515d9a02908e5ab0142e27c24b7f6d0c"
+        }
+      ],
+      "firstDayWith220MainClaims": 285,
+      "final": {
+        "stage": 40,
+        "level": 60,
+        "stones": "113649",
+        "qi": "1879341833748093",
+        "wins": 2272,
+        "mainClaims": 220,
+        "trialClaims": 0,
+        "equipmentCount": 108,
+        "nextMain": null,
+        "breakthrough": {
+          "ready": false,
+          "final": true,
+          "novice": false,
+          "chance": 17.74666666666667,
+          "cost": 71,
+          "need": "10291849240851",
+          "blockers": []
+        }
+      },
+      "clock": {
+        "calendarMs": 94608000000,
+        "requestedOfflineMs": 94476600000,
+        "creditedOfflineMs": 31536000000,
+        "uncreditedOfflineMs": 62940600000,
+        "onlineMs": 131400000,
+        "offlineCalls": 1095,
+        "onlineCalls": 31560
+      },
+      "commands": 32655,
+      "writer": {
+        "writes": 32655,
+        "revision": 32655,
+        "realIndexedDB": false,
+        "writerLease": false
+      },
+      "wallMs": 526320.12928,
+      "observedFailures": {
+        "breakFailures": 35,
+        "ascentMistakes": 144,
+        "battleOutcomes": {
+          "win": 2272,
+          "loss": 0,
+          "retreat": 0,
+          "other": 0
+        },
+        "battleFailures": []
+      },
+      "rejectedCommands": 0,
+      "rejectionsSample": [],
+      "blockedReasonKinds": 1454,
+      "blockedObservations": 27696,
+      "boundaryReasons": [
+        {
+          "action": "AUTO-01",
+          "reason": "Đã tu luyện đúng chế độ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-06",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-07",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-08",
+          "reason": "Đủ số trận trong ngày",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-11",
+          "reason": "Không có hoạt động cần thu hoạch",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-12",
+          "reason": "Chưa có nhiệm vụ hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-13",
+          "reason": "Chưa có thành tựu hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-14",
+          "reason": "Không còn thưởng đồ giám đang chờ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-19",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-20",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-21",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-22",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-23",
+          "reason": "Chưa có trận pháp phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-16",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 1070,
+          "firstDay": 2,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-24",
+          "reason": "Đã đủ tồn kho cho phép",
+          "count": 1094,
+          "firstDay": 2,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-15",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 883,
+          "firstDay": 166,
+          "lastDay": 1095
+        },
+        {
+          "action": "breakthrough",
+          "reason": "{\"ready\":false,\"final\":true,\"novice\":false,\"chance\":17.74666666666667,\"cost\":71,\"need\":\"10291849240851\",\"blockers\":[]}",
+          "count": 8531,
+          "firstDay": 365,
+          "lastDay": 1095
+        }
+      ],
+      "actionCounts": {
+        "configureProfile": 1,
+        "loginSettle": 1095,
+        "manualClock": 13140,
+        "quickEquip": 347,
+        "visit": 110,
+        "claimMain": 220,
+        "startBattle": 60,
+        "cultivationCommand": 2213,
+        "buy": 2,
+        "managerEnable": 1095,
+        "managerClock": 13140,
+        "managerDisable": 1095,
+        "talkToNpc": 88,
+        "startWorldTrial": 22,
+        "tradeCommand": 18,
+        "sellUnusedGear": 9
+      }
+    },
+    {
+      "profile": "custom",
+      "build": "merchant",
+      "seed": "r19-longrun-merchant-01",
+      "status": "COMPLETED_DIAGNOSTIC",
+      "artifact": "docs/master-v32/evidence/r20/profile-longrun/custom.json",
+      "sha256": "76b30a4ea802028f1336d6e4d2a82528f5f1703e459602317c5e8440cd3fb21b",
+      "bytes": 1398574,
+      "completedDays": 1095,
+      "milestones": [
+        {
+          "day": 1,
+          "at": 1797033600000,
+          "stage": 1,
+          "level": 2,
+          "stones": "253",
+          "qi": "52079299",
+          "wins": 3,
+          "mainClaims": 2,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "6bbc0c60f862d0c9946a5ad508d60ad31e7a07a155832dd448bc8e9ad81068a7"
+        },
+        {
+          "day": 7,
+          "at": 1797552000000,
+          "stage": 1,
+          "level": 10,
+          "stones": "1457",
+          "qi": "497102946",
+          "wins": 21,
+          "mainClaims": 21,
+          "breakFailures": 0,
+          "ascentMistakes": 0,
+          "stateSha256": "d6f7fa24fad440da1c370d21a11fd4df98d70dfda9ebc16150de8d6501238141"
+        },
+        {
+          "day": 30,
+          "at": 1799539200000,
+          "stage": 5,
+          "level": 9,
+          "stones": "3934",
+          "qi": "3844496653",
+          "wins": 75,
+          "mainClaims": 42,
+          "breakFailures": 0,
+          "ascentMistakes": 16,
+          "stateSha256": "10930434873b291e59bd18bd2c49cf2d87f9efebc5b434c7d2390ad19abd41d2"
+        },
+        {
+          "day": 90,
+          "at": 1804723200000,
+          "stage": 16,
+          "level": 43,
+          "stones": "10167",
+          "qi": "75305382305",
+          "wins": 214,
+          "mainClaims": 100,
+          "breakFailures": 5,
+          "ascentMistakes": 48,
+          "stateSha256": "20fe941ce58e6165c4588f913eb967f985d3b17d72c7cd5a50594a7f68fbd9b1"
+        },
+        {
+          "day": 180,
+          "at": 1812499200000,
+          "stage": 29,
+          "level": 9,
+          "stones": "20730",
+          "qi": "191200422241",
+          "wins": 422,
+          "mainClaims": 162,
+          "breakFailures": 14,
+          "ascentMistakes": 94,
+          "stateSha256": "33fc2a3be828cd7fd3fb4bd3e0d4ec3495d87f68be778ccdf885f768846dee03"
+        },
+        {
+          "day": 365,
+          "at": 1828483200000,
+          "stage": 40,
+          "level": 43,
+          "stones": "42036",
+          "qi": "2745514475542",
+          "wins": 812,
+          "mainClaims": 220,
+          "breakFailures": 29,
+          "ascentMistakes": 131,
+          "stateSha256": "22ed53c522c99d784fc48981a7cded0a04d51432c477538eae24b0900f3875b0"
+        },
+        {
+          "day": 730,
+          "at": 1860019200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "87906",
+          "qi": "732644881673752",
+          "wins": 1542,
+          "mainClaims": 220,
+          "breakFailures": 29,
+          "ascentMistakes": 144,
+          "stateSha256": "27c1aa326df77e31104746a08f8e035c5dbc8e4bcb4bcbd6b6a27cd323cc4cf8"
+        },
+        {
+          "day": 1095,
+          "at": 1891555200000,
+          "stage": 40,
+          "level": 60,
+          "stones": "135134",
+          "qi": "1586019351774061",
+          "wins": 2272,
+          "mainClaims": 220,
+          "breakFailures": 29,
+          "ascentMistakes": 144,
+          "stateSha256": "2344ff56cb8a838500f081c1988e8b005aa2bac09af004f5404c748d840206c1"
+        }
+      ],
+      "firstDayWith220MainClaims": 312,
+      "final": {
+        "stage": 40,
+        "level": 60,
+        "stones": "135134",
+        "qi": "1586019351774061",
+        "wins": 2272,
+        "mainClaims": 220,
+        "trialClaims": 0,
+        "equipmentCount": 91,
+        "nextMain": null,
+        "breakthrough": {
+          "ready": false,
+          "final": true,
+          "novice": false,
+          "chance": 17.86,
+          "cost": 71,
+          "need": "10291849240851",
+          "blockers": []
+        }
+      },
+      "clock": {
+        "calendarMs": 94608000000,
+        "requestedOfflineMs": 94476600000,
+        "creditedOfflineMs": 31536000000,
+        "uncreditedOfflineMs": 62940600000,
+        "onlineMs": 131400000,
+        "offlineCalls": 1095,
+        "onlineCalls": 31579
+      },
+      "commands": 32674,
+      "writer": {
+        "writes": 32674,
+        "revision": 32674,
+        "realIndexedDB": false,
+        "writerLease": false
+      },
+      "wallMs": 573751.614234,
+      "observedFailures": {
+        "breakFailures": 29,
+        "ascentMistakes": 144,
+        "battleOutcomes": {
+          "win": 2272,
+          "loss": 0,
+          "retreat": 0,
+          "other": 0
+        },
+        "battleFailures": []
+      },
+      "rejectedCommands": 0,
+      "rejectionsSample": [],
+      "blockedReasonKinds": 1912,
+      "blockedObservations": 27671,
+      "boundaryReasons": [
+        {
+          "action": "AUTO-01",
+          "reason": "Đã tu luyện đúng chế độ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-06",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-07",
+          "reason": "Chưa chạm ngưỡng hồi phục",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-08",
+          "reason": "Đủ số trận trong ngày",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-11",
+          "reason": "Không có hoạt động cần thu hoạch",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-12",
+          "reason": "Chưa có nhiệm vụ hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-13",
+          "reason": "Chưa có thành tựu hoàn tất",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-14",
+          "reason": "Không còn thưởng đồ giám đang chờ",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-19",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-20",
+          "reason": "Chưa có linh thú phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-21",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-22",
+          "reason": "Chưa có khôi lỗi phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-23",
+          "reason": "Chưa có trận pháp phù hợp",
+          "count": 1095,
+          "firstDay": 1,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-16",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 1094,
+          "firstDay": 2,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-24",
+          "reason": "Đã đủ tồn kho cho phép",
+          "count": 1094,
+          "firstDay": 2,
+          "lastDay": 1095
+        },
+        {
+          "action": "AUTO-15",
+          "reason": "Đạt phân bổ chiến lược",
+          "count": 868,
+          "firstDay": 151,
+          "lastDay": 1095
+        },
+        {
+          "action": "breakthrough",
+          "reason": "{\"ready\":false,\"final\":true,\"novice\":false,\"chance\":17.86,\"cost\":71,\"need\":\"10291849240851\",\"blockers\":[]}",
+          "count": 8028,
+          "firstDay": 407,
+          "lastDay": 1095
+        }
+      ],
+      "actionCounts": {
+        "configureProfile": 1,
+        "loginSettle": 1095,
+        "manualClock": 13140,
+        "quickEquip": 384,
+        "visit": 110,
+        "claimMain": 220,
+        "startBattle": 60,
+        "cultivationCommand": 2194,
+        "buy": 1,
+        "managerEnable": 1095,
+        "managerClock": 13140,
+        "managerDisable": 1095,
+        "talkToNpc": 88,
+        "startWorldTrial": 22,
+        "tradeCommand": 17,
+        "sellUnusedGear": 12
+      }
+    }
+  ],
+  "preservedEarnedBuildReports": [
+    {
+      "path": "docs/master-v32/evidence/r19/earned-builds/r19-swordsman.json",
+      "sha256": "c91b036cdebb8cf7b1425df54aa097940332c140671388467057e808f52051ec",
+      "sourceSha": "ca2173de139373ba7a026e5b7def2340cffde7ce",
+      "build": "swordsman",
+      "status": "PASS",
+      "claims": 220,
+      "elapsedMs": 6316912000,
+      "policy": "Preserved prior earned main-route evidence, not rerun or counted as this scheduled profile matrix."
+    },
+    {
+      "path": "docs/master-v32/evidence/r19/earned-builds/r19-scholar.json",
+      "sha256": "128716943f3b0517487591bb2661ad75d2ca211da7a3528a9153ddcf8de37879",
+      "sourceSha": "ca2173de139373ba7a026e5b7def2340cffde7ce",
+      "build": "scholar",
+      "status": "PASS",
+      "claims": 220,
+      "elapsedMs": 4523395000,
+      "policy": "Preserved prior earned main-route evidence, not rerun or counted as this scheduled profile matrix."
+    },
+    {
+      "path": "docs/master-v32/evidence/r19/earned-builds/r19-merchant.json",
+      "sha256": "72f0f5c978e214f374e9765f3702ea741de9fce7347d98bb29f26e4d02605c3a",
+      "sourceSha": "ca2173de139373ba7a026e5b7def2340cffde7ce",
+      "build": "merchant",
+      "status": "PASS",
+      "claims": 220,
+      "elapsedMs": 6707381000,
+      "policy": "Preserved prior earned main-route evidence, not rerun or counted as this scheduled profile matrix."
+    }
+  ],
+  "limitations": [
+    "Schedules and six reference profiles are explicitly authored QA choices, not recovered historical definitions.",
+    "Full completion means the requested scheduled measurement finished; it is not a whole-game balance or human pacing verdict.",
+    "Normal offline credit is eight hours per daily long gap; lost calendar time is not rewarded by extra synthetic logins.",
+    "Progress comes from actual command owners and settleSlot with an in-memory strict writer; no UI, IndexedDB, lease or player account is used.",
+    "Main routes and limited AUTO actions are exercised; profession acquisition, companion acquisition, all side quests and all 400 mechanics are not certified.",
+    "Daily and milestone hashes bind recorded states; this verifier does not independently replay every command or intermediate state.",
+    "Manual cash reserve is integer floor(current cash / 5). Costs, prices, rewards, stock, RNG and gameplay caps remain canonical.",
+    "For INCOMPLETE_BUDGET only, final.day denotes completedDays while final.at may be inside the next partial day. That final state is not a completed milestone. None of these six completed reports uses that status."
+  ],
+  "verifiedAtUtc": "2026-12-11 08:12:58 UTC",
+  "boundedMeasurementAcceptance": {
+    "status": "PASS",
+    "basis": "All six explicitly authored profiles completed all eight real milestones; canonical origins, grants classifier, strict readers, source stability and cap/daily identities passed. No full-game balance inference.",
+    "originalReferenceProfilesRecovered": false,
+    "requiresUserPolicyApproval": false
+  },
+  "focusedTests": {
+    "command": "node --test tests/natural-profile-longrun.test.js tests/natural-main-driver.test.js",
+    "sourceSha": "c897a79e08dca275f8a2420a905ce5a02be75849",
+    "tests": 7,
+    "pass": 7,
+    "fail": 0,
+    "artifact": "docs/master-v32/evidence/r20/profile-longrun/FOCUSED_TESTS.txt",
+    "sha256": "70f78ccd0af11cf3c45072abdaa2d992efb05d245fb017a3b42133606405af31"
+  },
+  "verificationRunner": {
+    "artifact": "docs/master-v32/evidence/r20/profile-longrun/VERIFIER_EXECUTED.mjs.txt",
+    "sha256": "8e324fee3f8e0ea3cab276007125c2a91d681d913284adbbb8be60615ceb070e",
+    "environment": "Executed scratch verification script with absolute clone/report paths; source archived verbatim for audit, not a portable production entry point."
+  },
+  "runCommands": [
+    "node qa/natural-profile-longrun.mjs /workspace/scratch/a24aabd76e75/profile-run-a c897a79 1095 cultivation,combat,hoard 50000",
+    "node qa/natural-profile-longrun.mjs /workspace/scratch/a24aabd76e75/profile-run-b c897a79 1095 companion,balanced,custom 50000"
+  ]
+}

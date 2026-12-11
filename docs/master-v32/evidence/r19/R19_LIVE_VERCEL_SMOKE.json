@@ -1,0 +1,88 @@
+{
+  "status": "PASS_BOUNDED_LIVE_VERCEL_SMOKE",
+  "observed_at": "2026-12-11T08:27:44.651Z",
+  "deployment_id": "dpl_9SAUj9kKw8tYoS4FQ4KPgLzFQn5M",
+  "url": "https://tu-tien-phi-thang-beta-o1k3p9an7-tu-tien-phi-thang.vercel.app/",
+  "github_source": "bdd508bd6067de3d7b67b0325202f43179ef94ae",
+  "runtime_release": "0.4.27-site-r4-r19",
+  "browser": "Cloud Chrome, interactive CUA",
+  "authorization": {
+    "exact_user_reply": "Cho phép tạo và dùng liên kết chia sẻ tạm 23 giờ cho đúng Preview R19 này để kiểm thử.",
+    "share_action": "created",
+    "expiry_notice": "Expires on12/12/2026,7:20:18AM as returned by Vercel; new-link lifetime23hours",
+    "token_persisted": false
+  },
+  "initial_state": "No existing character was present on this exact deployment origin.",
+  "synthetic_character": {
+    "name": "QA R19 Preview",
+    "seed": "r19-live-smoke-bdd508b",
+    "origin": "pham",
+    "root": "moc",
+    "body": "pham",
+    "talent": "minh",
+    "difficulty": "normal",
+    "creation_path": "Actual two-step UI",
+    "initial_stones": "12",
+    "initial_herb": 1
+  },
+  "checks": [
+    {
+      "name": "Protected deployment opens using the explicitly authorized temporary share link",
+      "status": "PASS",
+      "observation": "Redirected to clean deployment root and displayed actual game overview."
+    },
+    {
+      "name": "Actual two-step character creation and native browser persistence",
+      "status": "PASS",
+      "observation": "Created only a new synthetic character through the normal form; no save import, player slots or grants."
+    },
+    {
+      "name": "Live bag and actual item detail",
+      "status": "PASS",
+      "observation": "One initial herb, quantity1, canonical sell quote3LT; wallet12LT."
+    },
+    {
+      "name": "Native Escape dismissal and focus restoration",
+      "status": "PASS",
+      "observation": "Item dialog closed on Escape; focused element was the current Chi tiết opener."
+    },
+    {
+      "name": "Lazy forge module from deployed output",
+      "status": "PASS",
+      "observation": "All six forge tabs rendered; no-gear state and wallet12LT were visible."
+    },
+    {
+      "name": "Full page reload and offline settlement",
+      "status": "PASS",
+      "observation": "Character name and wallet12LT survived reload. Offline report recorded1second,+2Qi,+0LT,0fights,0items; Continue returned to the six forge tabs."
+    },
+    {
+      "name": "Application console errors and warnings in inspected window",
+      "status": "PASS",
+      "observation": "None returned after filtering the unrelated chrome-extension metadata warning."
+    }
+  ],
+  "limitations": [
+    "Bounded live UI and persistence smoke; not the full177 acceptance suite.",
+    "No mobile device, Safari/Firefox, physical network outage or long-duration live session tested.",
+    "Performance timing was not measured by this interactive smoke.",
+    "Sites owner-only Preview was deployed and source-bound but not opened through actual Sites sign-in in this smoke."
+  ],
+  "beta_alias_changed": false,
+  "official_site_changed": false,
+  "real_player_data_touched": false,
+  "live_provenance": {
+    "retrieved_at": "2026-12-11T08:31:47Z",
+    "url": "https://tu-tien-phi-thang-beta-o1k3p9an7-tu-tien-phi-thang.vercel.app/preview-provenance.json",
+    "http_status": 200,
+    "source_commit": "bdd508bd6067de3d7b67b0325202f43179ef94ae",
+    "release_id": "0.4.27-site-r4-r19",
+    "runtime_sha256": "242a4a1fe4fc04aacd8ecf9e3558f6fca773d916556091eb7529829a607e4749",
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "sites_auth_source_unchanged": true,
+    "storage": "Isolated browser-local Preview namespace; no Sites account or Beta saves",
+    "token_persisted": false
+  }
+}
