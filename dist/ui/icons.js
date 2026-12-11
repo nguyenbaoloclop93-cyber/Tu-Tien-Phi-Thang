@@ -39,7 +39,24 @@ const paths = {
   layers: '<path d="m12 3 10 5-10 5L2 8l10-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
   more: '<circle cx="4" cy="12" r="1.3"/><circle cx="12" cy="12" r="1.3"/><circle cx="20" cy="12" r="1.3"/>',
   info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6m0-10v1"/>',
-  shuffle: '<path d="M3 6h3c4 0 6 12 10 12h4m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-4m4-5 2-3h4m-3-3 3 3-3 3"/>'
+  shuffle: '<path d="M3 6h3c4 0 6 12 10 12h4m-3-3 3 3-3 3M3 18h3c2 0 3-2 4-4m4-5 2-3h4m-3-3 3 3-3 3"/>',
+  // Original 24px glyphs for existing catalog and UI names; no gameplay IDs change.
+  beast: '<ellipse cx="5" cy="8" rx="2" ry="3"/><ellipse cx="10" cy="5" rx="2" ry="3"/><ellipse cx="16" cy="5" rx="2" ry="3"/><ellipse cx="20" cy="10" rx="2" ry="3"/><path d="M5 18c0-3 3-7 6-7s7 4 7 7c0 4-4 2-6 2s-7 2-7-2Z"/>',
+  crown: '<path d="m3 6 5 4 4-7 4 7 5-4-2 12H5L3 6Zm2 15h14M7 15h10"/>',
+  puppet: '<circle cx="12" cy="7" r="3"/><path d="M8 12h8v6H8v-6Zm0 1-4 3m12-3 4 3M9 18l-2 4m8-4 2 4M4 2h16M5 2v10m14-10v10M12 2v2"/>',
+  formation: '<path d="m12 2 7 3 3 7-3 7-7 3-7-3-3-7 3-7 7-3Zm0 4 6 6-6 6-6-6 6-6Z"/><circle cx="12" cy="12" r="2"/><path d="M12 2v4m10 6h-4m-6 10v-4M2 12h4"/>',
+  mirror: '<ellipse cx="12" cy="9" rx="7" ry="7"/><ellipse cx="12" cy="9" rx="4" ry="4"/><path d="M10 16v3l-3 3h10l-3-3v-3M10 10l4-3"/>',
+  cauldron: '<path d="M6 8h12v7a6 6 0 0 1-12 0V8Zm-2 0h16M8 5h8m-4-3v3M6 10H3v4l3 2m12-6h3v4l-3 2M8 20l-1 2m9-2 1 2M9 12v3m6-3v3"/>',
+  socket: '<path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5M12 5l6 7-6 7-6-7 6-7Zm0 0v14M6 12h12"/>',
+  codex: '<path d="M3 4h6l3 2 3-2h6v16h-6l-3 2-3-2H3V4Zm9 2v16M6 8h3m-3 4h3m-3 4h3m6-8h3m-3 4h3m-3 4h3"/>',
+  hammer: '<path d="m8 4 4-2 8 8-2 4-4 1-7-7 1-4Zm3 8L3 20l2 2 8-8M7 8 5 6l2-2 2 2m7 6 3-3"/>',
+  quest: '<path d="M7 3h12a2 2 0 0 1 2 2v3h-4V5a2 2 0 0 1 2-2M7 3a3 3 0 0 0-3 3v15h11a2 2 0 0 0 2-2V8M7 8h6m-6 4 2 2 4-5m-6 8h6"/>',
+  synergy: '<circle cx="12" cy="5" r="3"/><circle cx="5" cy="18" r="3"/><circle cx="19" cy="18" r="3"/><path d="m10.5 8-4 7m7-7 4 7M8 18h8m-4-8v4m-2-2h4"/>',
+  refine: '<path d="m12 5 7 7-7 9-7-9 7-7Zm0 0 3 7-3 9-3-9 3-7ZM5 12h14M4 2v5M2 4.5h4M20 2v4m-2-2h4"/>',
+  temper: '<path d="M12 2c-1 3-4 5-4 7a4 4 0 0 0 8 0c0-2-3-4-4-7ZM3 16h18l-3 6H6l-3-6Zm4-3 1 3m9-3-1 3M9 19h6"/>',
+  fuse: '<path d="m6 2 4 4-4 4-4-4 4-4Zm12 0 4 4-4 4-4-4 4-4ZM6 12l4 3m8-3-4 3m-2-2 5 4-5 5-5-5 5-4Z"/>',
+  target: '<circle cx="10" cy="14" r="8"/><circle cx="10" cy="14" r="4"/><path d="m10 14 9-9m-2 0V2l5 0v5h-3l-2-2"/>',
+  natal: '<path d="M12 2c3 4 7 6 7 11a7 7 0 0 1-14 0c0-5 4-7 7-11Zm0 5 4 6-4 5-4-5 4-6ZM3 10l2 1m14 0 2-1M9 21h6"/>'
 };
 export function ico(id, size = 20) {
   return '<svg aria-hidden="true" class="icon" width="' + size + '" height="' + size + '" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round">' + (paths[id] || paths.sparkle) + '</svg>'

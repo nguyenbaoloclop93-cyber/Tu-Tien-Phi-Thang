@@ -1,0 +1,31 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import {fileURLToPath,pathToFileURL} from 'node:url';
+import {createHash} from 'node:crypto';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const packaged=fs.existsSync(path.join(root,'catalog-mapping.json'));
+const manifest=JSON.parse(fs.readFileSync(path.join(root,packaged?'asset-manifest.json':'docs/master-v32/TTPT_ITEM_ASSET_MANIFEST.json'),'utf8'));
+const ui=path.join(root,'dist/ui');
+const tmp=packaged?fs.mkdtempSync(path.join(os.tmpdir(),'ttpt-item-art-')):ui;
+if(packaged){fs.writeFileSync(path.join(tmp,'package.json'),'{"type":"module"}');for(const f of ['art.js','item-art.js','item-asset-map.js'])fs.copyFileSync(path.join(ui,f),path.join(tmp,f));fs.copyFileSync(path.join(root,'tests/icons-fixture.mjs'),path.join(tmp,'icons.js'))}
+const a=await import(pathToFileURL(path.join(tmp,'item-art.js')));
+const {ITEM_ASSETS}=await import(pathToFileURL(path.join(tmp,'item-asset-map.js')));
+const {renderArt}=await import(pathToFileURL(path.join(tmp,'art.js')));
+const sample='kiemTruc';
+const digest=b=>createHash('sha256').update(b).digest('hex');
+test('377 IDs match inventory set, no extras',()=>{const inv=JSON.parse(fs.readFileSync(path.join(root,packaged?'runtime-inventory-r17.json':'docs/master-v32/RUNTIME_INVENTORY.json'),'utf8')).registry;assert.equal(inv.gearTemplates.length,112);assert.equal(inv.stackItems.length,265);assert.deepEqual(Object.keys(ITEM_ASSETS).sort(),[...inv.gearTemplates,...inv.stackItems].sort())});
+test('all runtime paths, hashes, sizes match manifest',()=>{assert.equal(manifest.assets.length,377);const h=new Set;for(const x of manifest.assets){const id=x.id.slice(5),b=fs.readFileSync(path.join(root,x.path));assert.equal(a.itemAsset(id),'./assets/items/'+id+'.svg');assert.equal(digest(b),x.sha256);assert.equal(b.length,x.bytes);assert.ok(b.length<=4096);assert.ok(!h.has(x.sha256));h.add(x.sha256)}});
+test('all 377 known IDs render an image and rarity glyph',()=>{for(const id of Object.keys(ITEM_ASSETS)){const html=a.renderItemArt(id,'sword',3,44,'+9');assert.ok(html.includes('data-item-art="'+id+'"'));assert.ok(html.includes('art-glyph'));assert.ok(html.includes('data-rank="3"'));assert.ok(html.includes('art-corner'))}});
+test('unknown or hostile IDs use existing glyph only',()=>{for(const id of [null,undefined,'missing','constructor','__proto__','../x','x" onerror="alert(1)','kiemTruc@1']){assert.equal(a.itemAsset(id),null);assert.ok(!a.renderItemArt(id).includes('<img'));assert.ok(!a.renderItemGlyph(id).includes('<img'))}});
+test('bag: instance UID uses template ID; lot key is not asset ID',()=>{const c={journey:{gear:[{uid:'instance-123',base:sample}]}};assert.equal(a.bagItemId(c,{type:'gear',id:'instance-123'}),sample);assert.equal(a.bagItemId(c,{type:'relic',id:'instance-123'},new Map([['instance-123',sample]])),sample);assert.equal(a.bagItemId(c,{type:'pill',id:'hpPill',key:'hpPill@4@9'}),'hpPill');assert.equal(a.bagItemId(c,{type:'gear',id:'missing'}),undefined)});
+test('codex: enemy ID cannot take item art by accidental collision',()=>{assert.ok(a.renderCodexArt('goods',{id:sample},'sword',2,44).includes('<img'));assert.ok(!a.renderCodexArt('enemies',{id:sample},'sword',2,44).includes('<img'))});
+test('compact renderer preserves glyph and safe bounded size',()=>{const html=a.renderItemGlyph(sample,'sword',28,17);assert.ok(html.includes('item-art-fallback'));assert.ok(html.includes('width:28px'));assert.ok(!a.renderItemGlyph(sample,'" onclick="x',Infinity).includes('onclick='))});
+function image(){const f={matches:s=>s==='.item-art',dataset:{}};const i={matches:s=>s==='img.item-art-image',parentElement:f,complete:false,naturalWidth:0};return [i,f]}
+test('loading / success / error transitions',()=>{const [i,f]=image();a.settleItemArt(i,true);assert.equal(f.dataset.imageReady,undefined);i.complete=true;i.naturalWidth=64;a.settleItemArt(i,true);assert.equal(f.dataset.imageReady,'true');a.settleItemArt(i,false);assert.equal(f.dataset.imageReady,undefined)});
+test('cached image on DOM refresh reconciles without load event',()=>{const [i,f]=image();i.complete=true;i.naturalWidth=64;const root={querySelectorAll:()=>[i]};a.reconcileItemArt(root);assert.equal(f.dataset.imageReady,'true');delete f.dataset.imageReady;a.reconcileItemArt(root);assert.equal(f.dataset.imageReady,'true');i.complete=false;i.naturalWidth=0;a.reconcileItemArt(root);assert.equal(f.dataset.imageReady,undefined)});
+test('install listener once, capture load/error, ignore non-item targets',()=>{const [i,f]=image(),listeners=[];const r={addEventListener:(...args)=>listeners.push(args),querySelectorAll:()=>[i]};a.installItemArtFallback(r);a.installItemArtFallback(r);assert.deepEqual(listeners.map(x=>[x[0],x[2]]),[['load',true],['error',true]]);i.complete=true;i.naturalWidth=64;listeners[0][1]({target:i});assert.equal(f.dataset.imageReady,'true');listeners[1][1]({target:i});assert.equal(f.dataset.imageReady,undefined);listeners[0][1]({target:{}})});
+test('badge is escaped and repeated rarity frames get unique gradients',()=>{const x=renderArt('sword',3,44,'<script>');const y=renderArt('sword',3,44);assert.ok(!x.includes('<script>'));assert.ok(x.includes('&lt;script&gt;'));assert.notEqual(x.match(/id="artGradient\d+"/)[0],y.match(/id="artGradient\d+"/)[0])});
+test('asset failure styles retain badge and show image only when ready',()=>{const css=fs.readFileSync(path.join(root,packaged?'integration/item-art.css':'dist/style.css'),'utf8');assert.match(css,/\.item-art-image\{[^}]*visibility:hidden/);assert.match(css,/data-image-ready="true"\]>\.item-art-image\{visibility:visible/);assert.match(css,/\.art-corner\{z-index:2/)});

@@ -23,6 +23,13 @@ const PALETTE = [
 ];
 
 const STAR_TIERS = ['Cu', 'Ngọc', 'Lam', 'Tử', 'Kim'];
+const escapeArt = value => String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+let artSequence = 0;
+
+export function artSize(size = 44) {
+  const value = typeof size === 'number' || typeof size === 'string' ? Number(size) : NaN;
+  return Number.isFinite(value) ? Math.max(16, Math.min(256, Math.round(value))) : 44;
+}
 
 export function starTierIndex(refine = 0) {
   if (!refine) return 0;
@@ -47,15 +54,18 @@ export function starText(refine = 0) {
 export function renderArt(icon = 'sparkle', rarity = 0, size = 44, badge = '') {
   const r = Math.max(0, Math.min(9, Math.trunc(Number(rarity) || 0)));
   const [fg, bg] = PALETTE[r] || PALETTE[0];
+  size = artSize(size);
+  const glyph = typeof icon === 'string' && /^[A-Za-z][A-Za-z0-9]*$/.test(icon) && !Object.hasOwn(Object.prototype, icon) ? icon : 'sparkle';
+  const gradientId = 'artGradient' + (++artSequence);
   return '<div class="art-emblem quality-item" data-rank="' + r + '" style="width:' + size + 'px;height:' + size + 'px;--art-fg:' + fg + ';--art-bg:' + bg + '">' +
     '<svg class="art-ring" viewBox="0 0 48 48" aria-hidden="true">' +
-    '<defs><radialGradient id="ag' + r + '" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="' + fg + '" stop-opacity=".35"/><stop offset="100%" stop-color="' + bg + '" stop-opacity=".95"/></radialGradient></defs>' +
-    '<polygon points="24,2 43,13 43,35 24,46 5,35 5,13" fill="url(#ag' + r + ')" stroke="' + fg + '" stroke-width="' + (r >= 5 ? 1.8 : 1.2) + '"/>' +
+    '<defs><radialGradient id="' + gradientId + '" cx="35%" cy="30%" r="70%"><stop offset="0%" stop-color="' + fg + '" stop-opacity=".35"/><stop offset="100%" stop-color="' + bg + '" stop-opacity=".95"/></radialGradient></defs>' +
+    '<polygon points="24,2 43,13 43,35 24,46 5,35 5,13" fill="url(#' + gradientId + ')" stroke="' + fg + '" stroke-width="' + (r >= 5 ? 1.8 : 1.2) + '"/>' +
     (r >= 3 ? '<circle cx="24" cy="24" r="16" fill="none" stroke="' + fg + '" stroke-opacity=".35" stroke-dasharray="3 3"/>' : '') +
     (r >= 7 ? '<polygon points="24,6 40,24 24,42 8,24" fill="none" stroke="' + fg + '" stroke-opacity=".32"/>' : '') +
     '</svg>' +
-    '<span class="art-glyph">' + ico(icon, Math.round(size * 0.48)) + '</span>' +
-    (badge ? '<span class="art-corner">' + badge + '</span>' : '') +
+    '<span class="art-glyph">' + ico(glyph, Math.round(size * 0.48)) + '</span>' +
+    (badge ? '<span class="art-corner">' + escapeArt(badge) + '</span>' : '') +
     '</div>';
 }
 

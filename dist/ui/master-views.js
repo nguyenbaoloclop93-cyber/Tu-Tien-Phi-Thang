@@ -10,6 +10,7 @@ import {QLABEL} from '../game/trades/state.js';
 import {storyProgress,storyNpcProgress} from '../game/master/story.js';
 import {battlePackCap,battleUnlockStatus} from '../game/encounters.js';
 import {ico} from './icons.js';
+import {renderNpcArt} from './npc-art.js';
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
 const button=(act,label,disabled=false)=>'<button class="btn secondary" data-act="'+esc(act)+'" '+(disabled?'disabled':'')+'>'+label+'</button>';
 const qualities=QLABEL;
@@ -42,7 +43,10 @@ function storyPanel(c){
  };
  const sideSorted=[...sideOpen].sort((a,b)=>Number(b.ready)-Number(a.ready)||Number(b.progress>0)-Number(a.progress>0));
  const fold=(items,render,label,limit)=>items.slice(0,limit).map(render).join('')+(items.length>limit?'<details><summary>'+label+' ('+(items.length-limit)+')</summary>'+items.slice(limit).map(render).join('')+'</details>':'');
- const npcCard=n=>'<article class="master-story"><small>'+esc(n.role)+'</small><h3>'+esc(n.name)+'</h3><p>'+esc(n.description||'')+'</p>'+button('masterNpc:'+n.id,n.met?'Trò chuyện lại':'Trò chuyện',!n.available)+'</article>';
+ const npcCard=n=>{
+  const portrait=renderNpcArt(n.id),heading='<small>'+esc(n.role)+'</small><h3>'+esc(n.name)+'</h3>';
+  return '<article class="master-story">'+(portrait?'<div class="comp-top">'+portrait+'<div>'+heading+'</div></div>':heading)+'<p>'+esc(n.description||'')+'</p>'+button('masterNpc:'+n.id,n.met?'Trò chuyện lại':'Trò chuyện',!n.available)+'</article>';
+ };
  const history=rows.filter(q=>q.claimed);
  const historyGroups=Array.from({length:11},(_,realm)=>history.filter(q=>q.realm===realm)).filter(group=>group.length);
  return '<section class="panel spaced"><div class="panelhead"><h2>Hành trình Phàm Giới</h2><span>'+main.filter(q=>q.claimed).length+' / '+main.length+' chính · '+side.filter(q=>q.claimed).length+' / '+side.length+' phụ</span></div>'+
@@ -123,7 +127,7 @@ export function masterControls({get,mutate,refresh,show,close,notify,enqueue}){
    const r=await mutate(v=>useCultivationPill(v,pillId,grade,{transactionId,expectedRevision:revision}));if(!r.ok)throw Error(r.message);notify('Đã dùng linh đan.');
   }else if(name==='masterStats'){
    const rows=statDetails(stats(c)).filter(x=>x.value!==null);
-   show('<div class="dialoghead"><h2>Thuộc tính đang hoạt động</h2>'+button('close','Đóng')+'</div><dl class="details">'+rows.map(x=>'<div><dt>'+esc(x.nameVi)+'</dt><dd>'+fmt(x.status==='derived_consumer'&&x.unit==='%'?x.value*100:x.value)+' '+esc(x.unit)+'</dd></div>').join('')+'</dl>','masterStats');
+   show('<div class="dialoghead"><h2>Thuộc tính đang hoạt động</h2>'+button('close','Đóng')+'</div><dl class="details">'+rows.map(x=>'<div><dt>'+esc(x.nameVi)+'</dt><dd>'+fmt(x.status==='derived_consumer'&&x.unit.includes('%')?x.value*100:x.value)+' '+esc(x.unit)+'</dd></div>').join('')+'</dl>','masterStats');
   }else if(name==='masterPower'){
    notify('Đang chạy diễn võ…');await new Promise(resolve=>setTimeout(resolve,0));
    const r=shadowPower(c),temp=shadowPower(c,{includeTemporary:true});

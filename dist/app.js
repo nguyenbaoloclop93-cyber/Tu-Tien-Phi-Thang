@@ -1,3 +1,4 @@
+import {reconcileItemArt} from './ui/item-art.js';
 import {masterControls} from './ui/master-views.js';
 import {acquireWriter,releaseWriter,onStorageEvent,prepareWriterHandoff,WriterConflict,previewImport,importSlot} from './game/storage.js';
 import {reconcileStory} from './game/master/story.js';
@@ -104,6 +105,7 @@ function enqueue(fn) {
 function render() {
   stylePrefs();
   app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + (issue?'<div role="alert" class="storageissue">' + esc(issue) + '</div>': '') + '<main id="main" tabindex="-1">' + content(page, character, ctx) + '</main></div>' + mobileNav(page);
+  reconcileItemArt(app);
   document.title = navs[page][0] + ' · Tu Tiên Phi Thăng'
 }
 function patch(el, newEl) {
@@ -141,7 +143,8 @@ function refresh() {
   next.id = 'main';
   next.tabIndex = -1;
   next.innerHTML = content(page, character, ctx);
-  patch(document.querySelector('main'), next)
+  patch(document.querySelector('main'), next);
+  reconcileItemArt(document.querySelector('main'))
 }
 function go(id) {
   if (!Object.hasOwn(navs, id))return;
@@ -161,6 +164,7 @@ window.addEventListener('hashchange', () => {
 function show(html, name) {
   screen = name;
   modal.innerHTML = html;
+  reconcileItemArt(modal);
   if (!modal.open)modal.showModal();
   modal.scrollTop = 0
 }

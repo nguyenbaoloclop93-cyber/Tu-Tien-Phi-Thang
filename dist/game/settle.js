@@ -1,4 +1,4 @@
-import {advance} from './engine.js';
+import {advance,log} from './engine.js';
 import {difficulty} from './data.js';
 const sliceMs=5*60000;
 function merge(a,b){
@@ -38,8 +38,7 @@ export async function settleSlot(edit,id,now,forceOffline,action){
     if(aggregate){
      const elapsedText=aggregate.elapsed<60000?Math.floor(aggregate.elapsed/1000)+' giây':Math.floor(aggregate.elapsed/60000)+' phút';
      const qi=String(BigInt(aggregate.gain)/1000n);
-     c.logs.push({at:end,type:'offline',text:'Trở về sau '+elapsedText+' · +'+qi+' tu vi.'});
-     if(c.logs.length>180)c.logs.splice(0,c.logs.length-180);
+     log(c,'offline','Trở về sau '+elapsedText+' · +'+qi+' tu vi.',end);
      delete c.offlineRun;
     }
     return {harvest:aggregate,result:action?.(c,end)};

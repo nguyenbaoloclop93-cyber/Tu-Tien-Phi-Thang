@@ -5,6 +5,7 @@ import {deposits,startGather,finishGather,plant,fieldAction,formation} from './l
 import {offerList,trade,quote,settleAuctions,openOrders,deliver,orderQuote} from './market.js';
 import {tradeBonus} from './effects.js';
 import {nurture} from './artisan.js';
+import {favorite} from '../bag.js';
 export const AUTOMATIONS={claim:'Nhận sản phẩm',harvest:'Thu hoạch',plant:'Gieo hạt',gather:'Khai thác',fuel:'Nạp trận',buy:'Mua nguyên liệu',order:'Giao đơn',craft:'Xếp mẻ'};
 export function configureAuto(c,{actions,budget,reserve,target,recipe,enabled}){
  need(Array.isArray(actions)&&actions.length===new Set(actions).size&&actions.every(k=>Object.hasOwn(AUTOMATIONS,k))&&integer(budget,0,1000000)&&integer(reserve,0,1000000)&&integer(target,1,20)&&(!recipe||c.trades.learned[recipe])&&typeof enabled==='boolean','Thiết lập tự động không hợp lệ.');
@@ -31,7 +32,9 @@ function automation(c){
   const draft=structuredClone(c);
   try{if(!autoAction(draft,key))continue;const paid=BigInt(c.stones)-BigInt(draft.stones);
    if(paid>0n&&(paid>BigInt(a.budget-a.spent)||BigInt(draft.stones)<BigInt(a.reserve)))continue;
-   if(Object.entries(c.inventory).some(([id,n])=>n>(draft.inventory[id]||0)&&((draft.inventory[id]||0)<a.reserve||c.journey.locked[id]||catalog[id]?.category==='treasure')))continue;
+   if(Object.entries(c.inventory).some(([id,n])=>n>(draft.inventory[id]||0)&&((draft.inventory[id]||0)<a.reserve||c.journey.locked[id]||favorite(c,id)||catalog[id]?.category==='treasure')))continue;
+   // Existing AUTO settings contain no consent to spend Cực phẩm/Hoàn mỹ lots.
+   if(Object.entries(c.trades.qualities).some(([id,grades])=>[4,5].some(q=>(draft.trades.qualities[id]?.[q]||0)<(grades[q]||0))))continue;
    draft.trades.auto.spent+=Number(paid>0n?paid:0n);c.trades=draft.trades;c.stones=draft.stones;c.inventory=draft.inventory;Object.assign(c.journey,draft.journey);return;
   }catch{continue}
  }

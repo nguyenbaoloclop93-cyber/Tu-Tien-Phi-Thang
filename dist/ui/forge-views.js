@@ -1,3 +1,4 @@
+import {renderItemArt} from './item-art.js';
 import {GEAR, GOODS, SLOTS, EQUIP_SLOTS, RARITIES} from '../game/items.js';
 import {STAT_NAMES} from '../game/adventure.js';
 import {
@@ -13,7 +14,7 @@ import {trackMission} from '../game/missions.js';
 import {normalizeVitals} from '../game/stats.js';
 import {formatN, fmt, pct} from '../game/data.js';
 import {ico} from './icons.js';
-import {renderArt, bannerCard, starBadges} from './art.js';
+import {bannerCard, starBadges} from './art.js';
 import {ranked} from './item-label.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, x => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[x]));
@@ -58,12 +59,12 @@ export function forgeView(c, ctx = {}) {
     '<div class="forge-picker">' + gears.slice(0, 36).map(g => {
       const m = GEAR[g.base], ws = wornSlot(c, g.uid);
       return '<button class="forge-pick quality-item ' + (sel?.uid === g.uid ? 'active' : '') + '" data-act="forgePick:' + g.uid + '" data-rank="' + g.rarity + '">' +
-        renderArt(m.icon, g.rarity, 36) +
+        renderItemArt(g.base, m.icon, g.rarity, 36) +
         '<span><b>' + esc(m.name) + (g.plus ? ' +' + g.plus : '') + '</b><small>' + (ws ? 'Đang mặc · ' : '') + RARITIES[g.rarity] + ' ' + (g.refine ? g.refine + '★' : '') + '</small></span></button>';
     }).join('') + '</div></section>' : '';
 
   const selCard = sel && tab !== 'resonance' ? '<section class="panel spaced quality-item" data-rank="' + sel.rarity + '">' +
-    '<div class="comp-top">' + renderArt(GEAR[sel.base].icon, sel.rarity, 56, sel.plus ? '+' + sel.plus : '') +
+    '<div class="comp-top">' + renderItemArt(sel.base, GEAR[sel.base].icon, sel.rarity, 56, sel.plus ? '+' + sel.plus : '') +
     '<div><h3>' + ranked(GEAR[sel.base].name + (sel.plus ? ' +' + sel.plus : ''), sel.rarity) + ' ' + starBadges(sel.refine || 0) + '</h3>' +
     '<small>' + RARITIES[sel.rarity] + ' · ' + SLOTS[GEAR[sel.base].slot] + ' · ' + (wornSlot(c, sel.uid) ? 'Đang mặc tại ' + EQUIP_SLOTS[wornSlot(c, sel.uid)].name : 'Trong túi') + '</small>' +
     '<small style="display:block;margin-top:3px">' + esc(statLine(gearValues(sel))) + '</small></div></div></section>' : '';
@@ -170,7 +171,7 @@ function renderForgeTab(c, g, ctx, tab) {
       (pool.length ? '<div class="forge-picker spaced">' + pool.map(x => {
         const picked = selectedSacs.includes(x.uid);
         return '<button class="forge-pick quality-item ' + (picked ? 'active' : '') + '" data-act="forgeSac:' + x.uid + '" data-rank="' + x.rarity + '">' +
-          renderArt(GEAR[x.base].icon, x.rarity, 34) + '<span><b>' + esc(GEAR[x.base].name) + (x.plus ? ' +' + x.plus : '') + '</b><small>' + (picked ? 'Đã chọn làm phôi' : 'Nhấn để chọn') + '</small></span></button>';
+          renderItemArt(x.base, GEAR[x.base].icon, x.rarity, 34) + '<span><b>' + esc(GEAR[x.base].name) + (x.plus ? ' +' + x.plus : '') + '</b><small>' + (picked ? 'Đã chọn làm phôi' : 'Nhấn để chọn') + '</small></span></button>';
       }).join('') + '</div>' : '<p class="muted spaced">Không có phôi cùng loại ' + SLOTS[slot] + ' · ' + RARITIES[g.rarity] + ' rảnh trong túi.</p>') +
       '<div class="rowbuttons spaced">' + action('forge:quickFuse:5', 'Dung Hợp Nhanh Tất Cả Phôi Rảnh', 'fuse', 'btn amber', dis(c.battle)) + '</div></section>';
   }

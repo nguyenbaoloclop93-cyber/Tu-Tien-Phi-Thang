@@ -1,0 +1,73 @@
+{
+  "packId": "TTPT-NPC-001",
+  "taskId": "R4-D01.03-NPC-001",
+  "timestamp": "2026-12-11T01:25:59.202288+00:00",
+  "sourceBaseSHA": "d08d1b98f2dfee10eb03e5ad32f8321a53517c23",
+  "status": "INTEGRATED_LOCAL",
+  "catalogTotal": 200,
+  "mastersCreated": 1,
+  "runtimeDerivatives": 1,
+  "illustratedCatalogIds": [
+    "npc:v32.npc.00.01"
+  ],
+  "remainingNpcPortraits": 199,
+  "assets": [
+    {
+      "id": "npc:v32.npc.00.01",
+      "name": "Hứa An Nhiên",
+      "catalogSource": "dist/game/master/story-content.js / STORY_NPCS",
+      "runtimeCatalog": "dist/game/master/story.js / STORY_NPCS",
+      "path": "dist/assets/npc/hua-an-nhien-v1.webp",
+      "width": 192,
+      "height": 192,
+      "mime": "image/webp",
+      "bytes": 10994,
+      "sha256": "4a8eac4b2d21659411e6c572576f460bd694c16f2f1b922db425ffa49a86b08e",
+      "master": {
+        "path": "/workspace/scratch/1f6a0ee39d00/asset-work/npc/hua-an-nhien-v1.png",
+        "width": 1254,
+        "height": 1254,
+        "bytes": 2789097,
+        "sha256": "e78923724f00c3afa3776669110c7cef8061c7b8866a7f26c1732bdb502a1f9b",
+        "storedInRepo": false,
+        "durability": "VERIFIED: coordinating agent uploaded the source master to Google Drive; runtime derivative stays in the repository.",
+        "driveFileId": "1aBLpPusqC9mzGfWqO3aJ_91gQXRV-nU2",
+        "driveFileName": "TTPT_NPC_v32.npc.00.01_Hua-An-Nhien_e7892372_master.png",
+        "driveUrl": "https://drive.google.com/file/d/1aBLpPusqC9mzGfWqO3aJ_91gQXRV-nU2/view"
+      },
+      "tool": "image_gen.imagegen",
+      "prompt": "Use case: stylized-concept. Asset type: one square NPC portrait for the Vietnamese xianxia game Tu Tien Phi Thang. Create original hand-painted East Asian fantasy game artwork of Hua An Nhien (Hứa An Nhiên), the herbalist of Thanh Van village. Canon: this person tends the village medicinal herb fields and understands old seals protecting the water channels. Appearance is an artistic interpretation, not new game lore: an androgynous adult East Asian herbalist with a calm, attentive face, dark hair tied simply, practical muted jade and warm brown linen robes, a small herb satchel; a single sprig of medicinal leaves near the lower edge. Head and shoulders, face large and clearly readable at a 64px avatar crop; central composition, keep all of the head and hair inside a generous safe margin. Soft painted textures, nuanced but readable silhouette, dignified grounded character, coherent with painterly misty karst mountains and an old Chinese-style village. Dark desaturated jade herb garden and softly blurred stone irrigation channel behind, gentle warm brass-gold rim light and jade ambient light. Subtle distant water-seal glow, no writing or readable marks. Square 1:1 portrait. No text, nameplate, UI, frame, logo, watermark, modern objects, crown, weapons, sexualized clothing or additional characters. Opaque background.",
+      "appearanceNote": "Catalog specifies role and behavior, not age or gender; portrait appearance is an artistic interpretation without gameplay data changes.",
+      "optimization": {
+        "encoder": "Pillow WebP",
+        "quality": 84,
+        "method": 6,
+        "resample": "Lanczos",
+        "crop": "none"
+      },
+      "qa": {
+        "originalVisual": "PASS",
+        "runtimeVisualSizes": [
+          64,
+          96,
+          192
+        ],
+        "runtimeVisual": "PASS",
+        "browser": "PENDING root coordinated run"
+      },
+      "callsite": "dist/ui/master-views.js / storyPanel / npcCard",
+      "selector": "[data-npc-art=\"v32.npc.00.01\"]",
+      "fallback": "Existing item-art image readiness retains user glyph while loading or on error; NPCs without a portrait retain text-only cards."
+    }
+  ],
+  "qa": {
+    "nodeTests": {
+      "passed": 21,
+      "failed": 0,
+      "command": "node --test tests/npc-art.test.js tests/icons-catalog.test.js tests/item-art-integration.test.js tests/item-art-pack.test.js"
+    },
+    "worldAndCodexRender": "PASS; portrait attached to real NPC card; character state unchanged",
+    "browser": "PENDING coordinated browser QA",
+    "site": "NOT_RELEASED"
+  }
+}

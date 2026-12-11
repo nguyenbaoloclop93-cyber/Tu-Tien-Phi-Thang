@@ -1,3 +1,4 @@
+import {renderCodexArt} from './item-art.js';
 import {
   CODEX_CATS, codexCatalog, codexSummary, codexBonuses,
   claimCodexEntry, claimAllCodexEntries, claimCodexMilestone
@@ -15,7 +16,7 @@ import {resolveItemSources} from '../game/sources.js';
 import {normalizeVitals} from '../game/stats.js';
 import {formatN, fmt, pct} from '../game/data.js';
 import {ico} from './icons.js';
-import {renderArt, bannerCard} from './art.js';
+import {bannerCard} from './art.js';
 import {ranked} from './item-label.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, x => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[x]));
@@ -97,7 +98,7 @@ function renderCodexTab(c, sum, ctx) {
         catId === 'goods' ? (entry.desc || '') :
         (entry.desc || '');
       return '<article class="panel codex-card quality-item ' + (seen ? '' : 'dim-card') + '" data-rank="' + rank + '">' +
-        '<div class="comp-top">' + renderArt(entry.icon || catMeta.icon, rank, 42, claimed ? '✓' : '') +
+        '<div class="comp-top">' + renderCodexArt(catId, entry, entry.icon || catMeta.icon, rank, 42, claimed ? '✓' : '') +
         '<div><h3>' + ranked(entry.name, rank) + '</h3><small>' + esc(sub).slice(0, 68) + '</small></div></div>' +
         '<div class="rowbuttons spaced">' +
         action('codexItem:' + catId + ':' + entry.id, 'Xem & Nguồn nhận', 'target', 'btn secondary') +
@@ -196,7 +197,7 @@ export function codexItemDialog(c, cat, id) {
       ).join('') + '</div>' : '<p class="muted">Không tìm thấy nguồn rơi trực tiếp.</p>');
   }
 
-  return '<div class="dialoghead"><div style="display:flex;align-items:center;gap:12px">' + renderArt(entry.icon || catMeta.icon, rank, 48) +
+  return '<div class="dialoghead"><div style="display:flex;align-items:center;gap:12px">' + renderCodexArt(cat, entry, entry.icon || catMeta.icon, rank, 48) +
     '<div><h2>' + ranked(entry.name, rank) + '</h2><p>' + catMeta.name + ' · ' + (seen ? (claimed ? 'Đã nhận thưởng Đồ Giám' : 'Đã mở khóa') : 'Chưa gặp / sở hữu') + '</p></div></div>' +
     '<button data-act="close" class="roundbtn" aria-label="Đóng">' + ico('x', 18) + '</button></div>' +
     infoHtml +

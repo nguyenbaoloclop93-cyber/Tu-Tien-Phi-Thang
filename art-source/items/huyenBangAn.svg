@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+<linearGradient id="m" x1="0" y1="0" x2=".9" y2="1">
+<stop stop-color="#e7ffff"/>
+<stop offset=".49" stop-color="#8bd6ef"/>
+<stop offset="1" stop-color="#285f9a"/>
+</linearGradient>
+<linearGradient id="h" x2="1" y2="1">
+<stop stop-color="#e7ffff"/>
+<stop offset="1" stop-color="#8bd6ef"/>
+</linearGradient>
+<linearGradient id="b" x2="0" y2="1">
+<stop stop-color="#8bd6ef"/>
+<stop offset="1" stop-color="#285f9a"/>
+</linearGradient>
+</defs>
+<g transform="translate(2 2) scale(.9375)">
+<path d="M9 31 L35 22 L55 33 L31 44Z" fill="url(#h)" stroke="#142c32" stroke-width="1.7" />
+<path d="M9 31 L31 44 V57 L9 44Z" fill="url(#m)" stroke="#142c32" stroke-width="1.7" />
+<path d="M31 44 L55 33 V46 L31 57Z" fill="url(#b)" stroke="#142c32" stroke-width="1.7" />
+<path d="M21 28 L32 6 L45 26 L35 35Z" fill="url(#m)" stroke="#142c32" stroke-width="1.7" />
+<g transform="translate(32 25) scale(0.7)">
+<path d="M0 -12 V12 M-10 -6 L10 6 M-10 6 L10 -6 M-4 -9 L0 -5 L4 -9 M-4 9 L0 5 L4 9" fill="none" stroke="#fff3cf" stroke-width="1.75" />
+</g>
+<path d="M14 41 L25 47" fill="none" stroke="#e6be75" stroke-width="2" />
+</g>
+</svg>

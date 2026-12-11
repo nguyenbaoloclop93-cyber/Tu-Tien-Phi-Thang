@@ -329,7 +329,8 @@ export function advance(c, now = Date.now(), offline = false, reportSlice = fals
     const loot = Object.keys(c.inventory).filter(id=>c.inventory[id]>(items[id]||0)).map(id=>'+'+(c.inventory[id]-(items[id]||0))+' '+(GOODS[id]?.name||id));
     if(j.serial>initialGear)loot.push('+'+(j.serial-initialGear)+' trang bị');
     gain+=BigInt(j.rewardQi)-startingBattleQi;
-    log(c, 'offline', 'Trở về sau ' + (elapsed < 60000?Math.floor(elapsed / 1000) + ' giây': Math.floor(elapsed / 60000) + ' phút') + ' · +' + qiN(gain) + ' tu vi.', now);
+    // Settlement persists slice reports and emits one summary after all commits.
+    if (!reportSlice)log(c, 'offline', 'Trở về sau ' + (elapsed < 60000?Math.floor(elapsed / 1000) + ' giây': Math.floor(elapsed / 60000) + ' phút') + ' · +' + qiN(gain) + ' tu vi.', now);
     const dao={insight:c.dao.insight-beforeDao.insight,uses:c.dao.uses-beforeDao.uses,points:c.dao.points-beforeDao.points,base:c.dao.foundation-beforeDao.base,xp:Object.values(c.dao.library).reduce((sum,b)=>sum+b.xp,0)-beforeDao.xp,channels:Object.values(c.dao.channels).reduce((sum,n)=>sum+n,0)-beforeDao.channels};
     return {dao,elapsed, ms, gain: String(gain), stones: String(stones), loot, wins:c.wins-startingWins,battles,pills,earned:String(BigInt(j.earned)-startingScore),spent:String(spent),drops,reason:wasHunting?j.farm.session.reason:''}
   }
