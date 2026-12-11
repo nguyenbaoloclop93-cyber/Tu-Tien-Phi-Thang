@@ -3,9 +3,9 @@ import hashlib, json, os, pathlib, re, subprocess
 REPOSITORY='nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang'
 BRANCH='development/site-compatible-resume-staging'
 PROJECT='appgprj_6b16d2f442848191a03bbc824679735d'
-SOURCE='78e2680a668dc85ac94c0aae20f688ccbb6ed53d'
-TREE='564618c47a48682543ddfcad3b0c8bcdcad43d3a'
-BASE_TREE='189f80839fddbcceb1a1ea0674d735bc690f4eaa'
+SOURCE='b2eeb350b0f6675836d153400b99c468193ab72f'
+TREE='81a235e5020d86802a2e03fbc9dd5d84dbe8e780'
+BASE_TREE='564618c47a48682543ddfcad3b0c8bcdcad43d3a'
 
 def git(*args, input=None, env=None):
     return subprocess.check_output(['git',*args],input=input,env=env).decode().strip()
@@ -17,7 +17,7 @@ assert head==os.environ['GITHUB_SHA']
 manifest=json.loads(pathlib.Path('.mirror-transfer/final/manifest.json').read_text())
 assert manifest['source_sha']==SOURCE and manifest['source_tree']==TREE
 assert manifest['repository']==REPOSITORY and manifest['staging_branch']==BRANCH
-assert manifest['chunk_size']==180000 and len(manifest['chunks'])==13
+assert manifest['chunk_size']==180000 and len(manifest['chunks'])==45
 assert manifest['base_source_tree']==BASE_TREE
 assert git('rev-parse',BASE_TREE+'^{tree}')==BASE_TREE
 temporary=pathlib.Path(os.environ['RUNNER_TEMP'])
@@ -25,7 +25,7 @@ pack=temporary/'ttpt-native-source.pack'
 whole=hashlib.sha256(); total=0
 with pack.open('wb') as target:
     for index,row in enumerate(manifest['chunks']):
-        expected=f'.mirror-transfer/final/78e2680a668d/chunks/{index:04d}.part'
+        expected=f'.mirror-transfer/final/b2eeb350b0f6/chunks/{index:04d}.part'
         assert row['index']==index and row['path']==expected and row['offset']==index*manifest['chunk_size']
         path=pathlib.Path(expected)
         assert path.is_file() and not path.is_symlink()
@@ -38,7 +38,7 @@ with pack.open('rb') as stream:
     subprocess.run(['git','index-pack','--stdin','--strict'],stdin=stream,check=True)
 assert git('rev-parse',TREE+'^{tree}')==TREE
 files=git('ls-tree','-r',TREE).splitlines()
-assert len(files)==manifest['file_count']==1755
+assert len(files)==manifest['file_count']==1859
 assert json.loads(git('show',TREE+':docs/SITES_RUNTIME_MANIFEST.json'))['runtime_sha256']==manifest['runtime_sha256']
 assert json.loads(git('show',TREE+':.openai/hosting.json'))['project_id']==PROJECT
 assert json.loads(git('show',TREE+':package.json'))['name']=='tu-tien-phi-thang'
@@ -47,7 +47,7 @@ assert json.loads(git('show',TREE+':package.json'))['name']=='tu-tien-phi-thang'
 # can create the final development commit with the exact original TREE later.
 # This only runs after destination authorization is resolved; it is not an
 # alternative transport or a workaround for a rejected upload.
-prefix='.mirror-import/final-78e2680a668d'
+prefix='.mirror-import/final-b2eeb350b0f6'
 assert not git('ls-tree','-r',head,prefix), 'Native import prefix already exists; inspect the previous receipt before retrying'
 index_env=os.environ.copy()
 index_env['GIT_INDEX_FILE']=str(temporary/'ttpt-native-stage.index')
