@@ -24,7 +24,7 @@
 
 ### CT-01
 
-`AGENTS.md`, `SITES_CULTIVATION_TRANSFER.md` và `assertBreakthroughReady` xác nhận quy tắc Beta chặn đột phá khi còn trận. Luồng này có biên nhận và kiểm thử hồi quy riêng. Hạng mục đổi luật được giữ tại checkpoint này để quyết định phạm vi áp dụng, nhất là với trận đã lưu. Khi được làm tiếp cần giữ HP, danh tính trận, lượt, kết quả đã chốt và biên nhận trên cùng giao dịch. Các hạng mục hướng dẫn và hiển thị tu luyện có thể tiếp tục trên cùng nền.
+`AGENTS.md`, `SITES_CULTIVATION_TRANSFER.md` và `assertBreakthroughReady` xác nhận quy tắc Beta chặn đột phá khi còn trận. Luồng này có biên nhận và kiểm thử hồi quy riêng. Sau khi xác minh xung đột, chủ dự án chọn cho phép thao tác cả trong trận đã lưu, với điều kiện kiểm chứng HP và tiến trình trận. Hợp đồng giữ HP, danh tính trận, lượt, kết quả đã chốt và biên nhận trong cùng giao dịch là cổng của giai đoạn 3.
 
 Kiểm kê và thiết lập nhánh hoàn tất. Các kết quả lịch sử ở trên là bằng chứng của nền, chưa được tính là nghiệm thu các kịch bản CT của đợt này. Master Prompt đợt này giới hạn ở nhánh phát triển; chưa mở ứng viên hoặc phát hành.
 
@@ -35,3 +35,12 @@ Kiểm kê và thiết lập nhánh hoàn tất. Các kết quả lịch sử �
 - Tệp nguồn: `dist/app.js`, `dist/ui/views.js`, `dist/ui/immortal-guide.js`, `dist/style.css`, `dist/sw.js`. Kiểm thử đơn vị: `tests/immortal-guide.test.js`.
 - Chromium local: tạo nhân vật bằng UI, lưu và nạp lại bước 2, bỏ qua và quay lại, highlight mục thật; mở cẩm nang và hướng dẫn trong khi trận giữ nguyên thời điểm bắt đầu, lượt đấu và tu vi tiếp tục tăng (CT-17); menu 375px không tràn ngang. Một ô có sẵn vẫn mở được với Save 8/OPT 6 và trường mở rộng thử nghiệm còn nguyên. Không có lỗi JavaScript.
 - Ảnh UI: [lời chào](ttpt-combat-expansion-001/welcome.jpg), [cẩm nang trên điện thoại](ttpt-combat-expansion-001/handbook-mobile.png). Tiến độ hướng dẫn phụ thuộc bộ nhớ tùy chọn của trình duyệt. Chưa kiểm thử bản lưu thực của người chơi trong đợt này.
+- Commit `38343db2a725111bc909034370e6844ef2c7dc3b`. [CI đầu tiên](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48869749584) phát hiện thiếu cảnh báo quyền ghi trên trang cẩm nang và tích hợp harness. Bản sửa ở checkpoint giai đoạn 2 đã qua các suite liên quan.
+
+## Giai đoạn 2 — Hiển thị tu luyện và đột phá
+
+- Bổ sung trạng thái có chữ và biểu tượng, tầng hiện tại, căn cơ, đạo tâm, hệ số và phân nguồn tốc độ. Dùng bảng điều kiện, ETA, báo giá và biên nhận sẵn có.
+- Khung xác nhận hiển thị cảnh giới đi/đến, xác suất và chi phí từ lần chuẩn bị thực. Kết quả thành công mới có bảng trước/sau của sáu chỉ số trong phiên vừa thao tác. Khi tải lại vẫn đọc được biên nhận sẵn có. Bảng chênh lệch theo phiên chưa được lưu vào bản lưu.
+- Tùy chọn hiệu ứng gồm theo hệ thống, đầy đủ, rút gọn và tắt. Nút đóng hiệu ứng chỉ đóng lớp trang trí. Chưa bổ sung bộ hiệu ứng riêng cho từng cảnh giới hay dự báo mức tăng trong khung trước đột phá.
+- Tệp chính: `dist/ui/cultivate-view.js`, `dist/ui/cultivation-actions.js`, `dist/ui/optimization-views.js`, `dist/ui/breakthrough-steps.js`, `dist/ui/breakthrough-effects.js`, `dist/breakthrough-effects.css`, `dist/app.js`.
+- Chromium local: CT-18 giữ nguyên cảnh giới, sinh lực, linh lực, tài sản và toàn bộ biên nhận sau khi đóng hiệu ứng và tải lại. Đã xác minh bảng sáu chỉ số và chế độ tắt được ghi nhớ. [Ảnh kết quả thực tế](ttpt-combat-expansion-001/breakthrough-result.jpg).

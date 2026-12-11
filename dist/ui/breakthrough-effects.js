@@ -42,7 +42,9 @@ export function createBreakthroughEffects({get,context=()=>({}),page=()=>'',doc=
   if(disposed)return {visible:0,budget:0,emitted:0};
   try{
    const current=snapshot(get()),settings=context(),root=doc?.documentElement;
-   const allowance=skillFxBudget({...settings,adaptiveMode:root?.dataset?.uiEffects||'manual',reducedMotion:!!media?.matches||root?.dataset?.uiMotion==='reduce'}),budget=allowance?BREAKTHROUGH_FX_LIMIT:0;
+   const mode=settings.breakthroughEffect;
+   const performance=settings.performance==='economy'||!['quality','balanced'].includes(mode)?settings.performance:mode;
+   const allowance=skillFxBudget({...settings,performance,enabled:mode!=='off',adaptiveMode:root?.dataset?.uiEffects||'manual',reducedMotion:!!media?.matches||root?.dataset?.uiMotion==='reduce'}),budget=allowance?BREAKTHROUGH_FX_LIMIT:0;
    if(!current||!doc?.body||doc.hidden||page()!=='cultivate'||settings.paused||!budget){reset();return {visible:0,budget,emitted:0};}
    if(current.key!==key){clear();observe(current);return {visible:0,budget,emitted:0};}
    const previous=highWater;highWater=Math.max(highWater,current.serial);
@@ -60,5 +62,5 @@ export function createBreakthroughEffects({get,context=()=>({}),page=()=>'',doc=
  safely(()=>doc?.addEventListener?.('visibilitychange',hidden));
  safely(()=>media?.addEventListener?.('change',changed));
  safely(()=>doc?.defaultView?.addEventListener?.('pagehide',changed));
- return {sync,reset,dispose(){reset();disposed=true;safely(()=>doc?.removeEventListener?.('visibilitychange',hidden));safely(()=>media?.removeEventListener?.('change',changed));safely(()=>doc?.defaultView?.removeEventListener?.('pagehide',changed));}};
+ return {sync,reset,dismiss:clear,dispose(){reset();disposed=true;safely(()=>doc?.removeEventListener?.('visibilitychange',hidden));safely(()=>media?.removeEventListener?.('change',changed));safely(()=>doc?.defaultView?.removeEventListener?.('pagehide',changed));}};
 }

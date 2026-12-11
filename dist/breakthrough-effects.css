@@ -5,3 +5,8 @@
 @keyframes breakthrough-fx-glow{0%{opacity:0;transform:scale(.985)}25%{opacity:.6}100%{opacity:0;transform:scale(1.015)}}
 .no-motion .breakthrough-fx-layer,[data-performance="economy"] .breakthrough-fx-layer,[data-ui-motion="reduce"] .breakthrough-fx-layer,[data-ui-effects="economy"] .breakthrough-fx-layer{display:none}
 @media(prefers-reduced-motion:reduce){.breakthrough-fx-layer{display:none}.breakthrough-fx-glow{animation:none}}
+.breakthrough-comparison{overflow-x:auto;margin-block:1rem}
+.breakthrough-comparison table{width:100%;border-collapse:collapse;text-align:start}
+.breakthrough-comparison th,.breakthrough-comparison td{padding:.36rem .4rem;border-bottom:1px solid var(--line);text-align:start}
+.pill.violet{color:var(--purple,var(--gold))}
+.pill.slate{color:var(--muted)}

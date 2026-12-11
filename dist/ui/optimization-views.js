@@ -3,9 +3,15 @@ import {peaceful} from '../game/optimization/resources.js';
 import {advanceInfo} from '../game/engine.js';
 import {cultivationQuote,expectedCultivationQi} from '../game/cultivation-quote.js';
 import {innate} from '../game/stats.js';
+import {allBonuses} from '../game/equipment.js';
+import {combined} from '../game/dao-rules.js';
+import {domicileBonuses} from '../game/optimization/domicile.js';
+import {synergyBonuses} from '../game/synergy.js';
+import {systemsBonuses} from '../game/systems.js';
+import {codexBonuses} from '../game/codex.js';
 import {GOODS} from '../game/items.js';
 import {AREAS,ENEMIES} from '../game/world.js';
-import {BEAST_SPECIES,PUPPET_SPECIES,BATTLE_FORMATIONS,NATAL_ARTIFACTS,getCompanions} from '../game/companions.js';
+import {BEAST_SPECIES,PUPPET_SPECIES,BATTLE_FORMATIONS,NATAL_ARTIFACTS,getCompanions,companionsBonuses} from '../game/companions.js';
 import {REALMS,formatN,qiN,fmt} from '../game/data.js';
 import {canClaimExpedition,canHarvestDomicile} from './ready-actions.js';
 import {ico as baseIcon} from './icons.js';
@@ -140,7 +146,22 @@ export function cultivationInsights(c) {
   if(!c)return '';
   const e=cultivationEstimate(c),a=advanceInfo(c);
   const blockers=(a.blockers||[]).filter(x=>x.id!=='qi');
-  return `<section class="panel opt-section opt-page">${head('Nhịp tu hành','Tốc độ lấy từ chỉ số hiện tại; ước tính bạo kích theo xác suất.',link('automation','Thiết lập tự động'))}<div class="opt-summary">${metric('Tốc độ căn bản',fmt(e.baseRate)+' tu vi/giây')}${metric('Tốc độ thực tế',fmt(e.actualRate)+' tu vi/giây','jade')}${metric('Kỳ vọng có bạo kích',fmt(e.expectedRate)+' tu vi/giây')}${metric('Đến ngưỡng tu vi',e.eta,'gold')}</div><div class="opt-inline-note">Tốc độ thực tế đã tính trang bị, tu đạo, Bách Nghệ và các hiệu ứng hiện có cùng giới hạn cân bằng. Bạo kích ${e.crit.chance}% tạo thêm ${e.crit.bonus}% tu vi; thời gian là ước tính khi điều kiện không đổi.${blockers.length?' <b>Đủ tu vi chưa đồng nghĩa đủ điều kiện đột phá.</b>':''}</div><div class="opt-context-links">${link('character','Xem chỉ số')}${link('dao','Bồi dưỡng căn cơ')}${link('domicile','Nâng động phủ')}</div></section>`;
+  const quote=cultivationQuote(c);
+  const companionRate=companionsBonuses(c).rateMul;
+  const withoutFormation=c.companions?.activeFormation
+    ? companionsBonuses({...c,companions:{...c.companions,activeFormation:null}}).rateMul
+    : companionRate;
+  const sources=[
+    ['Trang bị',allBonuses(c).rate],['Tu đạo và công pháp',combined(c).rate],
+    ['Linh thú và đồng hành',withoutFormation],['Trận pháp',companionRate-withoutFormation],
+    ['Cộng hưởng',synergyBonuses(c).bonuses.rateMul],
+    ['Động phủ Thiên Cơ',domicileBonuses(c).rate],['Tiên Đạo Các',systemsBonuses(c).rateMul],
+    ['Đồ Giám',codexBonuses(c).rateMul],['Linh đan đang hiệu lực',quote.rateBps/10000]
+  ];
+  const sourceDetails='<details class="fold"><summary>Nguồn tăng tốc tu luyện</summary><dl>'+
+    sources.map(([label,value])=>'<div class="metricrow"><dt>'+label+'</dt><dd>'+pct(value)+'</dd></div>').join('')+'</dl>'+
+    '<p class="muted">Mỗi dòng là mức đóng góp trước khi gộp. Tốc độ thực tế đã áp dụng trần của từng nhóm và các hiệu lực nhân vật.</p></details>';
+  return `<section class="panel opt-section opt-page">${head('Nhịp tu hành','Tốc độ lấy từ chỉ số hiện tại.',link('automation','Thiết lập tự động'))}<div class="opt-summary">${metric('Tốc độ căn bản',fmt(e.baseRate)+' tu vi/giây')}${metric('Tốc độ thực tế',fmt(e.actualRate)+' tu vi/giây','jade')}${metric('Kỳ vọng có bạo kích',fmt(e.expectedRate)+' tu vi/giây')}${metric('Đến ngưỡng tu vi',e.eta,'gold')}</div><div class="opt-inline-note">Bạo kích ${e.crit.chance}% tạo thêm ${e.crit.bonus}% tu vi. Thời gian là ước tính khi điều kiện hiện tại được duy trì.${blockers.length?' <b>Còn điều kiện khác ngoài tu vi.</b>':''}</div>${sourceDetails}<div class="opt-context-links">${link('character','Xem chỉ số')}${link('dao','Bồi dưỡng căn cơ')}${link('domicile','Nâng động phủ')}</div></section>`;
 }
 
 export function combatDamageBreakdown(record) {
@@ -171,8 +192,9 @@ export function storageHealthPanel(c,ctx={}) {
 
 export function performanceSettings(ctx={}) {
   const mode=['quality','balanced','economy'].includes(ctx.performance)?ctx.performance:'balanced';
+  const effect=ctx.breakthroughEffect??'system';
   const readiness = `<label class="settingline ready-action-setting"><span><b>Chấm đỏ thao tác</b><small>Đánh dấu việc có thể thực hiện ngay, như nhận thưởng hoặc thu hoạch.</small></span><input type="checkbox" role="switch" data-ready-action-pref aria-label="Chấm đỏ thao tác"${ctx.readyActionDots!==false?' checked':''}></label>`;
-  return readiness + `<div class="opt-performance"><label for="optimization-performance">Chất lượng hiển thị<select id="optimization-performance" data-opt-performance>${[['quality','Đầy đủ · ưu tiên hình ảnh'],['balanced','Cân bằng · dùng hằng ngày'],['economy','Tiết kiệm · thiết bị yếu']].map(([id,name])=>`<option value="${id}"${mode===id?' selected':''}>${name}</option>`).join('')}</select></label><p>Chế độ tiết kiệm giảm hiệu ứng trang trí và chuyển động. Tốc độ mô phỏng cùng phần thưởng vẫn giữ nguyên.</p></div>`;
+  return readiness + `<div class="opt-performance"><label for="optimization-performance">Chất lượng hiển thị<select id="optimization-performance" data-opt-performance>${[['quality','Đầy đủ · ưu tiên hình ảnh'],['balanced','Cân bằng · dùng hằng ngày'],['economy','Tiết kiệm · thiết bị yếu']].map(([id,name])=>`<option value="${id}"${mode===id?' selected':''}>${name}</option>`).join('')}</select></label><label for="breakthrough-effect">Hiệu ứng đột phá<select id="breakthrough-effect" data-breakthrough-effect>${[['system','Theo chất lượng hiển thị'],['quality','Đầy đủ'],['balanced','Rút gọn'],['off','Tắt']].map(([id,name])=>`<option value="${id}"${effect===id?' selected':''}>${name}</option>`).join('')}</select></label><p>Chế độ tiết kiệm giảm hiệu ứng trang trí và chuyển động.</p></div>`;
 }
 
 export function automationFields(action) {

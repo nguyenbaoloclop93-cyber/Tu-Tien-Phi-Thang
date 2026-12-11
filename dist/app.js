@@ -49,6 +49,7 @@ const ctx = {
   performance:pref('performance','balanced'),journalPeriod:'daily',journalPage:1,logPage:1,
   light: pref('theme') === 'light',
   motion: pref('motion') === 'true',
+  breakthroughEffect: pref('breakthroughEffect', 'system'),
   readyActionDots: pref(READY_ACTION_PREF, 'true') !== 'false',
   filter: 'all',
   sysTab: 'tower',
@@ -114,7 +115,7 @@ const systemsUI=systemsControls({ctx,mutate,refresh,notify});
 const companionsUI=companionsControls({ctx,mutate,refresh,notify});
 const forgeUI=lazyForgeControls({ctx,get:()=>character,getPage:route,mutate,refresh,notify});
 const codexUI=codexControls({ctx,get:()=>character,show,close,mutate,refresh,notify});
-const cultivationUI=cultivationControls({ctx,get:()=>character,mutate,refresh,go,notify,showSource:id=>codexUI.handle('codexItem:goods:'+id)});
+const cultivationUI=cultivationControls({ctx,get:()=>character,mutate,refresh,go,notify,showSource:id=>codexUI.handle('codexItem:goods:'+id),dismissEffect:()=>breakthroughEffects.dismiss()});
 const expansion=adventureControls({ctx,get:()=>character,show,close,mutate,render,refresh,go,notify,download,enqueue});
 const optimizationUI=optimizationControls({ctx,get:()=>character,mutate,refresh:()=>refresh(true),notify,show,close,enqueue,go,setPerformance,towerHooks:{startBattle,retreat}});
 const phamGioiUI=phamGioiControls({ctx,get:()=>character,mutate,refresh,notify,show,close,go,source:id=>codexUI.handle('codexItem:goods:'+id),codex:(category,id)=>codexUI.handle('codexItem:'+category+':'+id)});
@@ -418,7 +419,7 @@ function download(data, name) {
 async function doAct(command) {
   const [a, ...rest] = command.split(':'), id = rest.join(':');
   if(!sessionOpen())return;
-  if(immortalGuide.handle(command))return;
+  if(ctx.immortalGuide?.handle(command))return;
   if(await optimizationUI.handle(command))return;
   if(await phamGioiUI.handle(command))return;
   for(const controller of packageUIs)if(await controller.handle(command))return;
@@ -673,6 +674,13 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const input = e.target;
+  if (input.hasAttribute('data-breakthrough-effect')) {
+    if (!sessionOpen() || !['quality','balanced','off'].includes(input.value)) return;
+    ctx.breakthroughEffect = input.value;
+    setPref('breakthroughEffect', input.value);
+    breakthroughEffects.dismiss();
+    return;
+  }
   if (input.hasAttribute('data-ready-action-pref')) {
     if (!sessionOpen()) return;
     setPref(READY_ACTION_PREF, String(input.checked));

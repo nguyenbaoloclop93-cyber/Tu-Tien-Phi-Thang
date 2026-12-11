@@ -178,7 +178,7 @@ export function content(page, c, ctx) {
 }
 function renderContent(page,c,ctx) {
   const heading=pageHead(page,c)+(ctx.immortalGuide?.panel(page)??'')+masterQuickBar(c,page,ctx),readonly=c?readOnlyBanner(ctx):'';
-  if(page==='handbook')return heading+(ctx.immortalGuide?.handbook()??'');
+  if(page==='handbook')return heading+readonly+(ctx.immortalGuide?.handbook()??'');
   if(page==='phamgioi')return heading+readonly+(c?phamGioiPage(c,ctx):guest('Đạo Lộ Phàm Giới','Tạo hoặc chọn nhân vật để lập kế hoạch và hoàn thiện hành trình.','lotus'));
   if(OPT_PAGES.includes(page))return heading+(c?optimizationPage(page,c,ctx):guest(navs[page][0],'Tạo hoặc chọn nhân vật để mở tính năng.',navs[page][1]));
   if(page==='dao')return heading+readonly+daoView(c,ctx)+masterSkillView(c,ctx);

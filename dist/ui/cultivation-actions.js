@@ -5,13 +5,20 @@ import {startAscent,ascentChoice} from '../game/ascension-trials.js';
 import {CULTIVATION_PILL_BY_ID} from '../game/cultivation-pill-catalog.js';
 import {configureCultivationPillAuto,useCultivationPill} from '../game/cultivation-pills.js';
 import {CULTIVATION_PILL_FAMILIES} from './cultivation-pill-views.js';
+import {stats,power} from '../game/stats.js';
+
+function comparisonStats(c,t){
+ const values=stats(c,t),{hp,mana,atk,def,rate}=values;
+ return {hp,mana,atk,def,rate,power:power(values)};
+}
 
 // The same saved transaction path serves preparation and the Beta major trials.
-export function cultivationControls({ctx,get,mutate,refresh,go,notify,showSource}) {
-  const commands=new Set(['break','breakAttempt','breakStabilize','preparationCalm','preparationMode','preparationSource','ascStart','ascChoice','pillFamily','pillGrade','pillCatalog','pillUse','pillAuto','pillRare','pillReserve','pillSource','pillCraft']);
+export function cultivationControls({ctx,get,mutate,refresh,go,notify,showSource,dismissEffect}) {
+  const commands=new Set(['break','breakAttempt','breakStabilize','breakFxDismiss','preparationCalm','preparationMode','preparationSource','ascStart','ascChoice','pillFamily','pillGrade','pillCatalog','pillUse','pillAuto','pillRare','pillReserve','pillSource','pillCraft']);
   async function handle(command) {
     const parts=command.split(':'),[name,id]=parts;
     if(!commands.has(name))return false;
+    if(name==='breakFxDismiss'){dismissEffect?.();return true;}
     const current=get();
     if(!current)throw Error('Hãy chọn nhân vật trước.');
     const characterId=current.id;
@@ -26,7 +33,24 @@ export function cultivationControls({ctx,get,mutate,refresh,go,notify,showSource
     if(name==='breakAttempt'||name==='breakStabilize'){
       if(parts.length!==3||!/^break\/[1-9]\d{0,15}$/.test(id)||!/^\d{1,16}$/.test(parts[2])||!Number.isSafeInteger(Number(parts[2])))throw Error('Lần đột phá không hợp lệ. Hãy mở lại Tu luyện.');
       const request={transactionId:id,expectedRevision:Number(parts[2])};
-      await apply((c,t)=>name==='breakAttempt'?attemptBreakthrough(c,request,t):stabilizeBreakthrough(c,request));
+      if(name==='breakStabilize'){
+        await apply(c=>stabilizeBreakthrough(c,request));
+      }else{
+        ctx.breakthroughPending=characterId;
+        refresh(true);
+        try{
+          const comparison=await apply((c,t)=>{
+            const before=comparisonStats(c,t);
+            const receipt=attemptBreakthrough(c,request,t);
+            if(receipt.success&&!receipt.replayed)return {id:receipt.id,ownerId:c.id,before,after:comparisonStats(c,t)};
+          });
+          if(comparison)ctx.breakthroughComparison=comparison;
+        }finally{
+          delete ctx.breakthroughPending;
+          refresh(true);
+        }
+        return true;
+      }
       refresh(true);return true;
     }
     if(['pillFamily','pillGrade','pillCatalog'].includes(name)){
