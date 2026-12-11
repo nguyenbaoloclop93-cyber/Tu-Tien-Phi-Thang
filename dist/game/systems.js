@@ -1,8 +1,10 @@
-import {GEAR,GOODS,EQUIP_SLOTS} from './items.js';
+import {GEAR,GOODS,EQUIP_SLOTS,LEGACY_EQUIP_SLOTS} from './items.js';
 import {STAGES,ITEMS,qiN} from './data.js';
 import {stats,power} from './stats.js';
 import {rng,log,addQi,BALANCE} from './adventure.js';
 import {makeGear,availableGear,addStack,findGear} from './equipment.js';
+import {masterBonus} from './site-master/stat-runtime.js';
+import {take} from './trades/state.js';
 
 const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
 const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -13,7 +15,12 @@ export const SECTS={
  vanDuoc:{id:'vanDuoc',name:'Vạn Dược Linh Cốc',desc:'Hấp thu địa mạch linh tuyền, tăng Tốc độ tu luyện và Sinh mệnh.',focus:'Tu luyện · Sinh mệnh',bonuses:{rate:.05,hp:.035}},
  huyenVu:{id:'huyenVu',name:'Huyền Vũ Thần Tông',desc:'Trọng thủ bất động, gia tăng Phòng ngự và Giảm thương.',focus:'Phòng ngự · Kháng',bonuses:{def:.05,resist:.01}},
  thienCo:{id:'thienCo',name:'Thiên Cơ Tinh Các',desc:'Diễn toán thiên cơ, tăng Tốc độ, Chính xác và Ngộ đạo.',focus:'Tốc độ · Tu luyện',bonuses:{speed:.04,rate:.035,accuracy:.01}},
- linhTieu:{id:'linhTieu',name:'Linh Tiêu Đạo Điện',desc:'Tam hoa tụ đỉnh, cân bằng toàn diện chiến lực và linh lực.',focus:'Toàn diện',bonuses:{hp:.025,atk:.025,def:.025,rate:.03}}
+ linhTieu:{id:'linhTieu',name:'Linh Tiêu Đạo Điện',desc:'Tam hoa tụ đỉnh, cân bằng toàn diện chiến lực và linh lực.',focus:'Toàn diện',bonuses:{hp:.025,atk:.025,def:.025,rate:.03}},
+ xichViem:{id:'xichViem',name:'Xích Viêm Thần Cung',desc:'Rèn thân trong địa hỏa, lấy sức công phá đổi lấy khả năng chống đỡ.',focus:'Công kích · Sinh mệnh',bonuses:{atk:.045,hp:.03}},
+ bangTam:{id:'bangTam',name:'Băng Tâm Ngọc Phái',desc:'Tĩnh tâm bên hàn tuyền, giữ vững thế thủ khi tu luyện lâu dài.',focus:'Kháng · Tu luyện',bonuses:{resist:.012,rate:.04}},
+ nguThu:{id:'nguThu',name:'Ngự Thú Vạn Sơn',desc:'Đồng hành cùng linh thú núi sâu, cân bằng khí huyết và nhịp tiến công.',focus:'Sinh mệnh · Tốc độ',bonuses:{hp:.045,speed:.025}},
+ thienAm:{id:'thienAm',name:'Thiên Âm Linh Viện',desc:'Dùng thanh luật ổn định tâm thần, giữ nhịp tu hành và tìm sơ hở.',focus:'Tu luyện · Chính xác',bonuses:{rate:.04,accuracy:.012}},
+ vanTuong:{id:'vanTuong',name:'Vạn Tượng Trận Tông',desc:'Dựng trận theo địa mạch, từng bước tích lũy phòng ngự và sinh cơ.',focus:'Phòng ngự · Sinh mệnh',bonuses:{def:.04,hp:.035}}
 };
 export const SECT_RANKS=['Đệ tử Ngoại môn','Đệ tử Nội môn','Chân truyền Đệ tử','Hộ pháp Chấp sự','Trưởng lão','Thái Thượng Trưởng Lão'];
 
@@ -81,7 +88,7 @@ export function ensureSystems(c){
 }
 
 export function resonanceInfo(c){
- const eq=c.journey?.equipped||{};
+ const eq=Object.fromEntries(Object.entries(c.journey?.equipped||{}).filter(([id])=>Object.hasOwn(LEGACY_EQUIP_SLOTS,id)));
  const count=Object.keys(eq).length;
  let totalPlus=0,totalRefine=0,totalGems=0,totalRarity=0,minRarity=9,rareCount=0;
  const groupCounts={offense:0,defense:0,accessory:0};
@@ -128,7 +135,7 @@ export function resonanceInfo(c){
   const nextNeed=ax.milestones[level]||null;
   return {...ax,level,maxLevel:ax.milestones.length,nextNeed};
  });
- return {count,total:Object.keys(EQUIP_SLOTS).length,totalPlus,totalRefine,totalGems,totalRarity,groupCounts,groupBonus,axes,plusSteps,rareCount,minRarity,active,nextTier};
+ return {count,total:30,liveSlots:Object.keys(EQUIP_SLOTS).length,totalPlus,totalRefine,totalGems,totalRarity,groupCounts,groupBonus,axes,plusSteps,rareCount,minRarity,active,nextTier};
 }
 
 export function systemsBonuses(c){
@@ -280,8 +287,8 @@ export function performSystem(c,op,arg='',now=Date.now()){
    if(!s.sect.id)throw Error('Hãy gia nhập một tông môn trước.');
    if(now<(s.sect.readyAt||0))throw Error('Nhiệm vụ tông môn đang hồi ('+Math.ceil((s.sect.readyAt-now)/1000)+' giây).');
    s.sect.readyAt=now+20000;
-   const gainContrib=15+s.sect.rank*8+Math.floor(c.stage/3)*2;
-   const gainStones=10+s.sect.rank*6;
+   const gainContrib=Math.floor((15+s.sect.rank*8+Math.floor(c.stage/3)*2)*(1+Math.min(.3,masterBonus(c,'mission')+masterBonus(c,'mission','profession/divine'))));
+   const gainStones=Math.floor((10+s.sect.rank*6)*(1+Math.min(.3,masterBonus(c,'stone_gain'))));
    s.sect.contrib+=gainContrib;
    s.sect.tasksDone++;
    c.stones=String(BigInt(c.stones)+BigInt(gainStones));
@@ -371,8 +378,9 @@ export function performSystem(c,op,arg='',now=Date.now()){
    const mats=lv>=3?lv-2:0;
    if(BigInt(c.stones)<BigInt(stones))throw Error('Cần '+stones+' linh thạch.');
    if(mats>0&&(c.inventory.mat01||0)<mats)throw Error('Cần '+mats+' Cường Hóa Thạch.');
+   if(mats>0&&c.journey.locked.mat01)throw Error('Cường Hóa Thạch đã khóa.');
+   if(mats>0)take(c,'mat01',mats);
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   if(mats>0)c.inventory.mat01-=mats;
    s.cave.chambers[arg]=lv+1;
    const msg='Nâng cấp '+ch.name+' lên Cấp '+(lv+1)+'.';
    log(c,'system',msg,now);
@@ -415,8 +423,9 @@ export function performSystem(c,op,arg='',now=Date.now()){
    const herbs=2+s.marrow.rank;
    if(BigInt(c.stones)<BigInt(stones))throw Error('Cần '+stones+' linh thạch.');
    if((c.inventory.herb||0)<herbs)throw Error('Cần '+herbs+' Linh thảo.');
+   if(c.journey.locked.herb)throw Error('Linh thảo đã khóa.');
+   take(c,'herb',herbs);
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.herb-=herbs;
    s.marrow.rank++;
    const msg='Tẩy Tủy Cải Tạo thành công · Bậc '+s.marrow.rank+'.';
    log(c,'cultivation',msg,now);
@@ -427,8 +436,9 @@ export function performSystem(c,op,arg='',now=Date.now()){
    const stones=18+Math.floor(s.marrow.purity/5)*8;
    if(BigInt(c.stones)<BigInt(stones))throw Error('Cần '+stones+' linh thạch.');
    if((c.inventory.essence||0)<1)throw Error('Cần 1 Tụ Khí Đan.');
+   if(c.journey.locked.essence)throw Error('Tụ Khí Đan đã khóa.');
+   take(c,'essence',1);
    c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.essence-=1;
    s.marrow.purity=Math.min(100,s.marrow.purity+5);
    const msg='Tinh luyện Linh căn lên '+s.marrow.purity+'%.';
    log(c,'cultivation',msg,now);

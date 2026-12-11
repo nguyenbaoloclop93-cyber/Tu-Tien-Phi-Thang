@@ -1,0 +1,77 @@
+{
+  "kind": "R18_PRIOR_AUDIO_EVIDENCE_BINDING",
+  "status": "UNCHANGED_MODULE_PRIOR_EVIDENCE",
+  "verified_r16_source": "1711b9eccd8ca3d61c11ad002b70fef5f729cf64",
+  "rows": [
+    {
+      "path": "dist/app.js",
+      "bytes": 38991,
+      "sha256": "ae8de54237aab9d87d9d1288c5750ade0182dc35a16c310f91b7414298b882cd",
+      "identical_to_verified_r16": true
+    },
+    {
+      "path": "dist/ui/audio-ui.js",
+      "bytes": 8189,
+      "sha256": "6a9c9acb54c0bce77fe9bd9ada79cf0f2a0a0181d94b786ba5be2703c5c78000",
+      "identical_to_verified_r16": true
+    },
+    {
+      "path": "dist/ui/combat-audio.js",
+      "bytes": 3933,
+      "sha256": "31ec0cc8905ea6e0ce5e52bab15fb3d47748b8509cf2b38d46df2ec7b31724a2",
+      "identical_to_verified_r16": true
+    },
+    {
+      "path": "qa/ui-audio-browser.js",
+      "bytes": 5669,
+      "sha256": "d48b36a988b059ac26815639557b98c47caef91822c159021e9e18ccb56b80ec",
+      "identical_to_verified_r16": true
+    },
+    {
+      "path": "qa/r16-combat-audio-browser.js",
+      "bytes": 23862,
+      "sha256": "0c48314e927eeafaabbc418f26aa6b95e23c5edd2c285896c033112aca938e8e",
+      "identical_to_verified_r16": true
+    },
+    {
+      "path": "qa/r16-native-audio-probe.js",
+      "bytes": 4155,
+      "sha256": "469f36146ff082fd4907a7d9453b0bc90402150e61b51424c1c2716793adcd03",
+      "identical_to_verified_r16": true
+    }
+  ],
+  "prior_reports": [
+    {
+      "path": "docs/master-v32/SITE_UI_AUDIO_R16_BROWSER_QA.json",
+      "sha256": "1a3f0891a1cf9f3a28262321e02b6abf038f2e3b035d86373a43e22eb0f9fea2",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/master-v32/SITE_COMBAT_AUDIO_R16_BROWSER_QA.json",
+      "sha256": "a15cdf80740ac5775a3e55544d7f379d79f17f2787ba5a68dc690ef5d7a3465c",
+      "status": "PASS"
+    },
+    {
+      "path": "docs/master-v32/SITE_COMBAT_AUDIO_R16_NATIVE_APP_QA.json",
+      "sha256": "db107b2713f438b976f2f031c48da99c1e831a4f218aeee9cc9ea7949faa00fb",
+      "status": "PASS_WITH_EXPLICIT_LIMITATIONS"
+    }
+  ],
+  "protected_trees": {
+    "dist/game": {
+      "git_tree_sha": "cd338606a5cf6850285ffe618e7f352b1182565e",
+      "identical_to_r16": true
+    },
+    "dist/assets": {
+      "git_tree_sha": "d4d4cafe4d0277c024872ecaa63362a600833375",
+      "identical_to_r16": true
+    }
+  },
+  "rerun_audio_on_r18": false,
+  "claim": "Exact application audio owner, observer and prior audio test modules remain identical. Prior native trusted input evidence is retained, not relabeled as a new R18 audio run.",
+  "limits": [
+    "R18 changes unrelated map and campaign presentation; the complete runtime hash changes.",
+    "Prior actual hidden-tab behavior remains NOT_VERIFIED.",
+    "No acoustic output or real-device audio measurement."
+  ]
+}

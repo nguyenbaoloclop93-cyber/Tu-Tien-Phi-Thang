@@ -1,0 +1,62 @@
+{
+  "application_version": "0.4.27",
+  "save_version": 8,
+  "release_id": "0.4.27-site-r4-r18",
+  "upstream_commit": "783f1c89a9573d199acda247ab352e025121b693",
+  "recovered_commit": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
+  "site_base_commit": "89f45f209d249941141a7fed73ecb0fa2028c831",
+  "beta_commit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "beta_deployment_id": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+  "database_version": 3,
+  "optimization_version": 6,
+  "cultivation_ruleset": "beta-a69dd2d",
+  "scope": "Site-compatible R18: account/character-scoped local map pins, a read-only notebook for encountered NPCs, and bounded hints derived from existing quest gates with retained legacy chapter rights. Exact earned main/side/world saves receive source-bound continuation and browser storage acceptance. Preserve Save8/DB3/OPT6, game owners, RNG, rewards and original assets.",
+  "runtime_sha256": "fceeff7eb267bc9ad311847cd5ce12803d652c58e423ec91d9fbaee917a94de3",
+  "prepared_at": "2026-12-11T06:40:42.890Z",
+  "pham_gioi_version": 1,
+  "previous_runtime_commit": "1711b9eccd8ca3d61c11ad002b70fef5f729cf64",
+  "supported_extensions": {
+    "cultivationPills": 1,
+    "story": 2,
+    "masterBattle": 1,
+    "master": 2,
+    "masterOps": 1,
+    "campaign": 1,
+    "ownerEquipment": 1,
+    "companionMaster": 1,
+    "masterSkills": 1,
+    "masterTraits": 1,
+    "masterRuntime": 1,
+    "ownerRuntime": 1,
+    "battleMasterRules": 2,
+    "breakthroughs": 1,
+    "combatEvents": 1
+  },
+  "beta_frozen": true,
+  "status": "development_candidate",
+  "development_base_commit": "5bf9227307b002dfb304dea7c5e719ce2b47de72",
+  "r4_source_commit": "d29563a8ca228b42487af78812b71eb9f54de58f",
+  "mission_clock_policy": "utc+7",
+  "recovery": {
+    "durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06",
+    "lost_local_history": true,
+    "new_component_commits": true,
+    "historical_r9_browser": {
+      "passed": 118,
+      "failed": 2,
+      "raw_unavailable": true
+    },
+    "browser_status": "VERIFIED_PREVIOUS_CANDIDATE",
+    "production_deployed": false,
+    "verified_source_sha": "e399e88cdeec2cfe4f318c959138558f678a0632",
+    "verified_browser_groups": 127
+  },
+  "qa": {
+    "runner": "npm test",
+    "total": 1297,
+    "passed": 1297,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "cc7c86f02315b12cbb712350633953c5b16d3a7096513114af8b5c21bc052005"
+  }
+}

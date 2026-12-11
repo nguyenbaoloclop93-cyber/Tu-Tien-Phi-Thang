@@ -1,0 +1,64 @@
+{
+  "status": "PASS",
+  "sourceSha": "27b5b0797bf4a8f4ad89b815f0eb8202857691e8",
+  "runtimeSourceSha": "2f0efcc1f8ad90eb732c00c91eaa30b92f24b4c0",
+  "seed": "natural-main-01",
+  "scope": {
+    "requestedChapters": 11,
+    "targetMainQuests": 220,
+    "maxActions": 10000,
+    "resourceGrants": 0,
+    "levelOverrides": 0,
+    "enemyOverrides": 0,
+    "questCounterOverrides": 0,
+    "realIndexedDB": false,
+    "browser": false,
+    "writerLease": false,
+    "nativeDom": false,
+    "actualCultivationController": true,
+    "actualTradeCommand": true,
+    "actualSettleSlot": true,
+    "naturalMainObjectivesComplete": true,
+    "full220Acceptance": false,
+    "longTermEconomyCertified": false
+  },
+  "initial": {
+    "id": "31e63b2b-fae0-439e-bc85-b7eb0e529494",
+    "stage": 0,
+    "level": 0,
+    "stones": "12",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "stateSha256": "6dc227f4211fbe9855802836a47f19ed1cf02b34e8e7f48fec984c6eea002457"
+  },
+  "final": {
+    "stage": 37,
+    "level": 1,
+    "stones": "5904",
+    "qi": "41481970656",
+    "wins": 113,
+    "elapsedMs": 6316912000,
+    "stateSha256": "0b5692f4200f64e8de54861c1683ca509e66ae7ff1df7afdd89c48b7ce61a9e2"
+  },
+  "claims": 220,
+  "failures": [
+    {
+      "enemy": "blackwolfking",
+      "result": "loss",
+      "stage": 1,
+      "level": 2,
+      "at": 1796948460000
+    }
+  ],
+  "stalled": null,
+  "actions": 6050,
+  "writer": {
+    "writes": 6050,
+    "revision": 6050,
+    "realIndexedDB": false,
+    "writerLease": false
+  },
+  "sourceStable": true
+}

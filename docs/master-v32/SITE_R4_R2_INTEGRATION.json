@@ -1,0 +1,133 @@
+{
+  "project": "Tu Tiên Phi Thăng",
+  "task_id": "SITE-R4-R2-INTEGRATION",
+  "status": "LOCAL_GATES_VERIFIED_BROWSER_PENDING",
+  "timestamp": "2026-12-11T09:10:45.639315+07:00",
+  "base_sha": "c51fe5c211334f3ef6fe8a102e3bbd89ad88ff7b",
+  "integration_parent": "9d1877152abc9c1b667d7e215bd91f7f166ae21b",
+  "release_id": "0.4.27-site-r4-r2",
+  "runtime_sha256": "b22f9665bc84926639fbb5342767ff511082be0c2af9074024b1cc47a494c19e",
+  "source_binding": "Runtime is bound by the manifest digest and containing commit. Subsequent real-browser observation records the exact immutable SOURCE_SHA; no claim is assigned to the dirty parent.",
+  "batches": [
+    {
+      "task": "R4-09-12-PUPPET-RECHARGE",
+      "author_sha": "3b7cbd9d938dc3944c07fb5541334f5bc68a5fa5",
+      "integrated_sha": "ed37cf28e6bc7c3ab8e3fb13dfbfeb85a08a443e",
+      "scope": "One elapsed-time accumulator; canonical energyCarry; preserve caps, prices, unknown fields and observed-mode compatibility."
+    },
+    {
+      "task": "SITE-ASSET-NPC-ALTAR-WITNESS",
+      "author_sha": "a157b3bb8dea13033d4e6229a8eb6488838007d3",
+      "integrated_sha": "9d1877152abc9c1b667d7e215bd91f7f166ae21b",
+      "scope": "One original portrait for master.npc.altar.witness; additive resolver and load/fallback behavior."
+    }
+  ],
+  "qa": {
+    "node": {
+      "runner": "npm test",
+      "total": 759,
+      "passed": 759,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "fd4deef05609052cdc415d7a3c80eb1d43af848864120c4d3a028da971b0c97f"
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 266,
+      "relative_imports": 1161
+    },
+    "build": {
+      "status": "PASS",
+      "local_references": 1255,
+      "assets": 611
+    },
+    "worker": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T02:10:11.451Z",
+      "releaseId": "0.4.27-site-r4-r2",
+      "applicationVersion": "0.4.27",
+      "runtimeSha256": "b22f9665bc84926639fbb5342767ff511082be0c2af9074024b1cc47a494c19e",
+      "generatedWorkerSha256": "4d93fc3c8cbfa671f7863af594e3bff8176e5a0edf88719b8ad560482ed5c9b0",
+      "generatedWorkerBytes": 8169245,
+      "runtimeAssetsCompared": 611,
+      "staticHeadRequests": 612,
+      "precacheAssets": 187,
+      "lazyAssets": 422,
+      "lazyMasterRasters": 32,
+      "excludedRoutesChecked": 21,
+      "syntheticUsers": 2,
+      "distinctAccountScopes": true,
+      "networkRequests": 0,
+      "checkCount": 8081,
+      "checks": {
+        "manifest": 1229,
+        "assetBytesAndMime": 4888,
+        "staticHead": 1835,
+        "serviceWorker": 12,
+        "release": 8,
+        "identity": 32,
+        "routing": 34,
+        "excludedRoutes": 43
+      },
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "browser": {
+      "status": "PENDING",
+      "expected_top_level_checks": 91,
+      "harness_sha256": "72ae1ea00550c14d0b649ec62e56402f855af489290d9317846caf471a8ec49a"
+    },
+    "logs": [
+      {
+        "name": "site-r4-r2-full-tests.log",
+        "sha256": "fd4deef05609052cdc415d7a3c80eb1d43af848864120c4d3a028da971b0c97f"
+      },
+      {
+        "name": "site-r4-r2-lint.log",
+        "sha256": "6cab10c3600b8f2cf2435e311f18bdd135211dd7c82665786b1a2a29589b3bc0"
+      },
+      {
+        "name": "site-r4-r2-build.log",
+        "sha256": "5c79639f44fa8db12414e4d34543a9b824856959182e27527f3cf6cba39ff228"
+      }
+    ]
+  },
+  "assets": {
+    "existing_svg_reused": 377,
+    "existing_webp_retained": 44,
+    "new_webp": 1,
+    "total_webp": 45,
+    "new_master_png": 1,
+    "eager": 187,
+    "lazy": 422
+  },
+  "save": {
+    "save_version": 8,
+    "db_version": 3,
+    "opt_version": 6,
+    "story_version": 2,
+    "reader_changed_this_batch": false,
+    "puppet_fraction_field": "existing energyCarry, optional in the unchanged reader",
+    "new_slot_ids_or_catalog_ids": false
+  },
+  "protected_targets": {
+    "github_main": "UNCHANGED",
+    "beta": "UNCHANGED",
+    "native_site_main": "UNCHANGED",
+    "official_site_version": 13,
+    "production_publication": "NOT_PERFORMED"
+  },
+  "rollback": "Puppet/portrait changes are reversible on the c51-compatible reader. Do not roll story.version2 data back to v13 reader; retain the upgraded reader and player history, or use a separately reviewed recovery path.",
+  "remaining_scope": {
+    "semantic_reviewed_contracts": 103,
+    "unreviewed_exact_acceptances": 297,
+    "whole_project_complete": false,
+    "missing_policy_file": "evidence/R4_MISSING_GAMEPLAY_POLICIES.json",
+    "semantic_addendum": "evidence/R4_SEMANTIC_ADDENDUM.json"
+  },
+  "next": [
+    "Push the immutable development head only.",
+    "Run real browser checks against that SOURCE_SHA.",
+    "Persist exact-source observations and a new checkpoint.",
+    "Resolve actual publication-target protection conflict only after the candidate is reviewable."
+  ]
+}

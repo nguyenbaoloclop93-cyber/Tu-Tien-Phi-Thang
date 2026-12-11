@@ -147,7 +147,7 @@ function renderTab(c,s,tab){
   case 'cave':{
    return '<div class="twogrid">'+Object.values(CAVE_CHAMBERS).map(ch=>{
     const lv=s.cave.chambers[ch.id]||0,stones=ch.baseCost*(lv+1),mats=lv>=3?lv-2:0;
-    const can=lv<ch.max&&BigInt(c.stones)>=BigInt(stones)&&(c.inventory.mat01||0)>=mats;
+    const can=lv<ch.max&&BigInt(c.stones)>=BigInt(stones)&&(c.inventory.mat01||0)>=mats&&(!mats||!c.journey.locked.mat01);
     return '<article class="panel"><div class="panelhead"><h3>'+ch.name+'</h3>'+pill('Cấp '+lv+' / '+ch.max,'lotus',lv>=ch.max?'gold':'jade')+'</div><p>'+ch.desc+'</p>'+
      details([['Chi phí nâng cấp',lv>=ch.max?'Đã tối đa':stones+' LT'+(mats?' + '+mats+' Cường Hóa Thạch':'')],['Cấp hiện tại',lv+'/'+ch.max]])+
      meter(lv,ch.max,'jade')+
@@ -171,10 +171,10 @@ function renderTab(c,s,tab){
    const r=s.marrow.rank,p=s.marrow.purity,stoneM=20+r*18,herbNeed=2+r,stoneP=18+Math.floor(p/5)*8;
    return '<div class="twogrid"><article class="panel"><h2>Tẩy Tủy Phạt Mao</h2><p>Gột rửa phàm cốt, nâng cao sinh mệnh, công thủ và né tránh toàn diện.</p>'+
     details([['Cấp Tẩy Tủy',r+' / 12'],['Gia tăng hiện tại','+'+(r*4)+'% HP · +'+(r*3)+'% ATK/DEF · +'+fmt(r*.4)+'% Né tránh'],['Chi phí bậc kế',r>=12?'Đã tối đa':stoneM+' LT + '+herbNeed+' Linh thảo (có '+(c.inventory.herb||0)+')']])+
-    meter(r,12,'jade')+'<div class="spaced">'+action('sys:marrowCleanse',r>=12?'Đã đạt Thần Cốt':'Tẩy Tủy Cải Tạo','leaf','btn primary wide',dis(r>=12||BigInt(c.stones)<BigInt(stoneM)||(c.inventory.herb||0)<herbNeed))+'</div></article>'+
+    meter(r,12,'jade')+'<div class="spaced">'+action('sys:marrowCleanse',r>=12?'Đã đạt Thần Cốt':'Tẩy Tủy Cải Tạo','leaf','btn primary wide',dis(r>=12||BigInt(c.stones)<BigInt(stoneM)||(c.inventory.herb||0)<herbNeed||c.journey.locked.herb))+'</div></article>'+
     '<article class="panel"><h2>Tinh Luyện Linh Căn</h2><p>Tinh lọc tạp chất trong linh căn bằng Tụ Khí Đan, tăng tốc độ hấp thu linh khí và tỷ lệ bạo kích.</p>'+
     details([['Độ tinh khiết',p+'% / 100%'],['Gia tăng hiện tại','+'+fmt(p*.25)+'% Tu luyện · +'+fmt(p*.06)+'% Bạo kích'],['Chi phí lần kế',p>=100?'Đã viên mãn':stoneP+' LT + 1 Tụ Khí Đan (có '+(c.inventory.essence||0)+')']])+
-    meter(p,100,'purple')+'<div class="spaced">'+action('sys:rootRefine',p>=100?'Đã thuần khiết':'Tinh Luyện (+5%)','flame','btn primary wide',dis(p>=100||BigInt(c.stones)<BigInt(stoneP)||(c.inventory.essence||0)<1))+'</div></article></div>';
+    meter(p,100,'purple')+'<div class="spaced">'+action('sys:rootRefine',p>=100?'Đã thuần khiết':'Tinh Luyện (+5%)','flame','btn primary wide',dis(p>=100||BigInt(c.stones)<BigInt(stoneP)||(c.inventory.essence||0)<1||c.journey.locked.essence))+'</div></article></div>';
   }
   case 'titles':{
    return '<section class="panel"><div class="panelhead"><span class="leading">'+ico('star')+'<h2>Thiên Đạo Danh Hiệu</h2></span>'+pill(s.titles.equipped?TITLES.find(x=>x.id===s.titles.equipped).name:'Chưa đeo danh hiệu','star','gold')+'</div><p>Hoàn thành các dấu mốc tu tiên để nhận Danh Hiệu và kích hoạt hào quang gia tăng sức mạnh.</p></section>'+

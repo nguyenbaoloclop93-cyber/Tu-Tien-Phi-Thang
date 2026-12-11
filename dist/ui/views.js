@@ -1,12 +1,21 @@
+import {audioSettings} from './audio-ui.js';
+import {masterSkillView} from './master-skill-views.js';
+import {ownerEquipmentView} from './owner-equipment-views.js';
+import {campaignPanel} from './campaign-views.js';
+import {masterQuickBar} from './master-quick-views.js';
 import {ranked,itemText} from './item-label.js';
-import {autoDefaults,breakthroughGuide} from '../game/breakthrough-rules.js';
+import {withStatsSnapshot} from '../game/stats.js';
+import {OPT_PAGES,optimizationPage,optimizationOverview,cultivationInsights,combatInsights,storageHealthPanel,performanceSettings,readOnlyBanner} from './optimization-views.js';
+import {cultivation} from './cultivate-view.js';
+import {phamGioiPage} from './pham-gioi-views.js';
 import {levelTitle, REALM_PHASES} from '../game/realm-level.js';
 import {tradeView,tradeDashboard,achievementTrades} from './trade-views.js';
 import {daoView,daoHeader,daoAwards,statSources,advancedForm} from './dao-views.js';
 import {systemsView,systemsSummaryCard} from './systems-views.js';
 import {companionsView} from './companions-views.js';
-import {forgeView} from './forge-views.js';
+import {lazyForgeView} from './lazy-forge.js';
 import {codexView} from './codex-views.js';
+import {siteMasterPanel,siteMasterStats} from './site-master-views.js';
 import {worldView,shopView,combatView,bagView,equipmentView,achievementView,summary,changesView} from './adventure-views.js';
 import {ico, brand} from './icons.js';
 import {VERSION, REALMS, PHASES, STAGES, ROOTS, QUALITIES, ORIGINS, TALENTS, BODIES, AVATARS, GENDERS, DIFFICULTIES, CUSTOM, ITEMS, MONSTERS, LOGS, ACTIVITIES, RULES, difficulty, formatN, qiN, fmt, pct} from '../game/data.js';
@@ -24,6 +33,12 @@ export const navs = {
   world:['Bản đồ','compass'], equipment:['Trang bị','shield'], forge:['Lò Rèn Thần Khí','hammer'], shop:['Thương nhân','gem'], codex:['Đồ Giám & NV','codex'], achievements:['Thành tựu','star'],
   realms: ['Cảnh giới', 'mountain'],
   log: ['Nhật ký', 'scroll'],
+  automation:['Thiên Cơ Tự Vận','compass'],
+  phamgioi:['Đạo Lộ Phàm Giới','lotus'],
+  domicile:['Động Phủ Thiên Cơ','pagoda'],
+  encounters:['Kỳ ngộ','sparkle'],
+  tower:['Vấn Đạo Tháp','mountain'],
+  journal:['Tu Hành Ký','book'],
   settings: ['Cài đặt', 'settings']
 };
 const desc = {
@@ -39,6 +54,12 @@ const desc = {
   world:'Chọn điểm đến và khám phá các khu vực của Phàm Giới.',equipment:'Quản lý 30 ô loại trang bị khác nhau và pháp bảo của đạo hữu.',forge:'Cường hóa +50, Tinh luyện 25★, Tẩy luyện, Khảm ngọc, Dung hợp nâng phẩm và Cộng hưởng 6 trục.',shop:'Mua đan dược, trang bị và nguyên liệu bằng linh thạch.',codex:'Đồ Giám vạn vật 7 danh mục, Nhiệm vụ Ngày/Tuần/Chính tuyến và Thành tựu mở rộng.',achievements:'Ghi lại chiến công và nhận thưởng một lần cho mỗi dấu mốc.',
   realms: 'Mười một đại cảnh giới trên con đường tu tiên.',
   log: 'Theo dõi từng dấu mốc trên hành trình tu đạo.',
+  automation:'Điều phối tu hành theo chiến lược, ngân sách và nguồn lực dự trữ.',
+  phamgioi:'Lập kế hoạch, phối hợp cấu hình và hoàn thiện các hệ thống Phàm Giới.',
+  domicile:'Bốn công trình hỗ trợ tu hành, sản xuất và đồng hành.',
+  encounters:'Ba cơ duyên mỗi ngày; mỗi lựa chọn được ghi nhận một lần.',
+  tower:'Vượt một trăm tầng bằng chiến đấu thực tế và nhận thưởng theo tầng.',
+  journal:'Đối chiếu tiến trình theo ngày, tuần và tháng.',
   settings: 'Điều chỉnh trải nghiệm và quản lý bản lưu.'
 };
 const action = (a, t, ic = '', cl = 'btn secondary', attr = '') => '<button class="' + cl + '" data-act="' + a + '" ' + attr + '>' + (ic?ico(ic, 17): '') + t + '</button>';
@@ -49,14 +70,16 @@ export const meter = (value, max, color = 'jade') => '<div class="meter ' + colo
 const pageHead = (page, c) => '<header class="pagehead"><div><h1>' + navs[page][0] + '</h1><p>' + desc[page] + '</p></div>' + (page === 'overview'?'<span class="worldpill">' + ico('compass', 15) + 'Phàm Giới</span>': '') + '</header>';
 export function sidebar(page, c) {
   const group = (title, ids) => '<div class="navgroup"><div class="grouplabel">' + title + '</div>' + ids.map(id => '<button class="navitem ' + (page === id?'active': '') + '" data-nav="' + id + '" ' + (page === id?'aria-current="page"': '') + '>' + ico(navs[id][1], 19) + navs[id][0] + '</button>').join('') + '</div>';
-  return '<aside class="sidebar"><button class="brand" data-nav="overview" aria-label="Tu Tiên Phi Thăng, tổng quan">' + brand() + '<span>Tu Tiên Phi Thăng<small>NGHỊCH THIÊN TU ĐẠO</small></span></button><nav>' + group('ĐẠO QUÁN', ['overview', 'character', 'cultivate', 'dao', 'systems', 'companions', 'combat','world']) + group('HÀNH TRANG', ['professions','market','bag','equipment','forge','shop','codex','realms','achievements']) + group('HỆ THỐNG', ['log','settings']) + '</nav><div class="sidefoot"><div class="version"><i></i>V' + VERSION + '<span>Thiên Tài Địa Bảo</span></div><button class="profile" data-act="slots"><span class="avatar mini ' + (c?AVATARS[c.avatar].color: 'jade') + '">' + ico(c?AVATARS[c.avatar].icon: 'user', 21) + '</span><span><strong>' + esc(c?.name || 'Khách vãng lai') + '</strong><small>' + (c?STAGES[c.stage].name: 'Chưa có nhân vật') + '</small></span>' + ico('down', 14) + '</button></div></aside>'
+  return '<aside class="sidebar"><button class="brand" data-nav="overview" aria-label="Tu Tiên Phi Thăng, tổng quan">' + brand() + '<span>Tu Tiên Phi Thăng<small>NGHỊCH THIÊN TU ĐẠO</small></span></button><nav>' + group('ĐẠO QUÁN', ['overview', 'character', 'cultivate', 'dao', 'systems', 'companions', 'combat','world']) + group('HÀNH TRANG', ['professions','market','bag','equipment','forge','shop','codex','realms','achievements']) + group('THIÊN CƠ', ['phamgioi','automation','domicile','encounters','tower','journal']) + group('HỆ THỐNG', ['log','settings']) + '</nav><div class="sidefoot"><div class="version"><i></i>V' + VERSION + '<span>Đạo Lộ Phàm Giới</span></div><button class="profile" data-act="slots"><span class="avatar mini ' + (c?AVATARS[c.avatar].color: 'jade') + '">' + ico(c?AVATARS[c.avatar].icon: 'user', 21) + '</span><span><strong>' + esc(c?.name || 'Khách vãng lai') + '</strong><small>' + (c?STAGES[c.stage].name: 'Chưa có nhân vật') + '</small></span>' + ico('down', 14) + '</button></div></aside>'
 }
 export function topbar(page, c, light) {
   return '<div class="topbar"><div class="crumb"><span class="mobilebrand">' + brand() + '</span>' + ico('pagoda', 18) + '<span>Đạo quán</span><span class="slash">/</span><b>' + navs[page][0] + '</b></div><div class="toolrow"><span class="localstatus"><i></i>Chơi đơn</span><span class="tooldivider"></span><button class="roundbtn" data-act="theme" aria-label="Đổi giao diện ' + (light?'tối': 'sáng') + '" title="Đổi giao diện">' + ico(light?'moon': 'sun', 18) + '</button><button class="roundbtn" data-nav="settings" aria-label="Cài đặt" title="Cài đặt">' + ico('settings', 18) + '</button></div></div>'
 }
 export function mobileNav(page) {
-  return '<nav class="mobile-nav" aria-label="Điều hướng di động">' + ['overview', 'cultivate', 'combat', 'bag', 'more'].map(id => '<button class="' + (page === id || id === 'more' && !['overview', 'cultivate', 'combat', 'bag'].includes(page)?'active': '') + '" ' + (id === 'more'?'data-act="more"': 'data-nav="' + id + '"') + '>' + ico(navs[id]?.[1] || 'menu', 20) + '<span>' + (navs[id]?.[0] || 'Thêm') + '</span></button>').join('') + '</nav>'
+ const tabs=[['cultivate','Tu luyện','lotus'],['combat','Chiến đấu','swords'],['world','Sơn Hà','compass'],['professions','Bách Nghệ','hammer'],['more','Menu','menu']];
+ return '<nav class="mobile-nav" aria-label="Điều hướng di động">'+tabs.map(([id,label,icon])=>'<button class="'+(page===id||id==='more'&&!tabs.slice(0,4).some(t=>t[0]===page)?'active':'')+'" '+(id==='more'?'data-act="more"':'data-nav="'+id+'"')+'>'+ico(icon,20)+'<span>'+label+'</span></button>').join('')+'</nav>';
 }
+
 const secHead = (t, id, caption) => '<div class="sectionhead"><h2>' + t + '</h2>' + (id?link(id, caption): '') + '</div>';
 function hero(c) {
   return '<section class="hero"><div class="heroshade"></div><div class="herobody"><span class="eyebrow"><i></i> CHƯƠNG III <b>◆</b> NGHỊCH THIÊN TU ĐẠO</span><h2>' + (c?'Đạo hữu ' + esc(c.name): 'Tu Tiên Phi Thăng') + '</h2><p>' + (c?levelTitle(c) + ' · ' + ROOTS[c.root].name + ' linh căn': 'Vạn pháp đồng nguyên – Dĩ thân chứng đạo.') + '</p>' + (c?action('open-field', 'Vào bãi săn', 'swords', 'btn primary'): action('create', 'Bắt đầu hành trình', 'sword', 'btn primary')) + ' '+action('changes','Nhật ký cập nhật','scroll','btn glass')+'</div><span class="herolocation">' + ico('pin', 13) + 'Thanh Vân Thôn</span></section>'
@@ -74,7 +97,7 @@ function pathPanel(c) {
   }).join('') + '</div><div class="panelnote">' + ico('layers', 15) + 'Phàm Giới <span>·</span> 11 đại cảnh giới</div></section>'
 }
 export function timeStr(ms) {
-  return new Date(ms).toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit', hour12: false})
+  return new Date(ms).toLocaleTimeString('vi-VN', {hour: '2-digit', minute: '2-digit', hour12: false,timeZone:'Asia/Ho_Chi_Minh'})
 }
 export function duration(ms) {
   let n = Math.floor(ms / 1000);
@@ -91,9 +114,9 @@ function recent(c, ctx) {
 export const smallStat = (t, v, ic, color = 'jade') => '<div class="stat"><span class="statlabel">' + ico(ic, 16) + ' ' + t + '</span><strong class="' + color + '">' + v + '</strong></div>';
 function overview(c, ctx) {
   const quickHub = c ? '<section class="panel spaced"><div class="panelhead"><span class="leading">' + ico('crown') + '<h2>Tính năng mở rộng Phàm Giới</h2></span></div><div class="rowbuttons"><button class="btn secondary" data-nav="companions">' + ico('beast', 16) + 'Linh Thú · Khôi Lỗi · Trận Pháp</button><button class="btn secondary" data-nav="forge">' + ico('hammer', 16) + 'Lò Rèn (+50 / 25★ / Khảm ngọc)</button><button class="btn secondary" data-nav="codex">' + ico('codex', 16) + 'Đồ Giám & Nhiệm vụ</button></div></section>' : '';
-  return hero(c) + (c?'<div class="statgrid brief">' + smallStat('Cảnh giới', STAGES[c.stage].name, 'mountain') + smallStat('Tu vi', qiN(c.qi), 'lotus') + smallStat('Linh thạch', formatN(c.stones), 'gem', 'gold') + smallStat('Trận thắng', formatN(c.wins), 'swords', 'purple') + '</div>': '') + activities() + quickHub + (c?systemsSummaryCard(c)+tradeDashboard(c)+daoHeader(c)+summary(c):'') + '<div class="lowergrid">' + pathPanel(c) + recent(c, ctx) + '</div>'
+  return hero(c) + (ctx.uiAssistance?.renderHome(c)||'') + (c?'<div class="statgrid brief">' + smallStat('Cảnh giới', STAGES[c.stage].name, 'mountain') + smallStat('Tu vi', qiN(c.qi), 'lotus') + smallStat('Linh thạch', formatN(c.stones), 'gem', 'gold') + smallStat('Trận thắng', formatN(c.wins), 'swords', 'purple') + '</div>': '') + activities() + quickHub + (c?'<section class="panel pg-entry"><div><h2>Đạo Lộ Phàm Giới</h2><p>Lập kế hoạch, phối hợp đồng hành và theo dõi mục tiêu tu hành.</p></div><button class="btn primary" data-nav="phamgioi">Mở đạo lộ</button></section>'+optimizationOverview(c):'') + (c?systemsSummaryCard(c)+tradeDashboard(c)+daoHeader(c)+summary(c):'') + '<div class="lowergrid">' + pathPanel(c) + recent(c, ctx) + '</div>'
 }
-function guest(t, text, icon) {
+export function guest(t, text, icon) {
   return '<div class="panel guest"><span class="bigicon jade">' + ico(icon, 32) + '</span><h2>' + t + '</h2><p>' + text + '</p>' + action('create', 'Khởi tạo nhân vật', 'plus', 'btn primary') + ' ' + action('slots', 'Chọn nhân vật', 'user') + '</div>'
 }
 function character(c) {
@@ -123,38 +146,6 @@ function character(c) {
 export function details(rows) {
   return '<dl class="details">' + rows.map(([k, v]) => '<div><dt>' + k + '</dt><dd>' + v + '</dd></div>').join('') + '</dl>'
 }
-function cultivation(c) {
-  if (!c)return guest('Bắt đầu tu luyện', 'Chọn linh căn và thiên phú để bắt đầu tích lũy tu vi theo thời gian thực.', 'lotus');
-  const a = advanceInfo(c), s = stats(c);
-  const curQi = BigInt(c.qi), overflow = curQi > a.need ? curQi - a.need : 0n;
-  const pctMeter = a.need > 0n ? (curQi >= a.need ? 100 : Number(curQi * 10000n / a.need) / 100) : 100;
-  return '<div class="twogrid"><section class="panel focuspanel jade"><span class="eyebrow">THANH VÂN SƠN</span><img class="focusart" src="./assets/crystal.webp" alt=""><h2>Tĩnh tọa</h2><p>' + (c.training?'Tự luyện liên tục theo thời gian thực xuyên suốt khi chiến đấu, săn quái, bế quan, sản xuất và ngoại tuyến. Tu vi vượt mức được cộng dồn.': 'Tĩnh tâm để hấp thu linh khí thiên địa.') + '</p>' + pill((c.training?'Đang tu luyện': 'Đang nghỉ'), 'lotus') + '<div class="metricrow"><span>Tu vi</span><b>' + qiN(c.qi) + ' / ' + qiN(a.need) + (overflow > 0n ? ' (dư +' + qiN(overflow) + ')' : '') + '</b></div>' + meter(pctMeter, 100) + '<div class="metricrow"><span>Tốc độ</span><b>+' + fmt(s.rate) + ' tu vi/giây</b></div><div class="metricrow"><span>Bạo kích tu vi</span><b>10% mỗi giây · ×2</b></div>' + action('train', c.training?'Tạm dừng': 'Bắt đầu tu luyện', c.training?'pause': 'play', 'btn primary wide') + '</section><section class="panel"><div class="panelhead"><span class="leading">' + ico('mountain') + '<h2>Đột phá</h2></span></div><h3>' + levelTitle(c) + '</h3>' + details([
-    ['Cảnh giới tiếp theo', a.final?'Đã đạt đỉnh Phàm Giới': levelTitle(a.next)],
-    ['Tỷ lệ thành công', a.final?'—': fmt(a.chance) + '%'],
-    ...(!a.minor && !a.final && c.stage ? [['Cơ sở / bồi dưỡng / đan', [a.components.base,a.components.build,a.components.pill].map(fmt).join(' / ')],['Độ khó / phạt / bảo hiểm',[a.components.difficulty,-a.components.penalty,a.components.pity].map(fmt).join(' / ')]] : []),
-    ...(a.id && !a.final ? [['Đan cần dùng',a.name + (a.grade ? ' · có thể dùng' : ' · còn thiếu hoặc đã khóa')]] : []),
-    ['Linh thạch cần dùng', a.final?'—': formatN(a.cost) + ' / hiện có ' + formatN(c.stones)],
-    ...(c.dao.foundationMode==='perfect'?[['Chuẩn bị',a.prepared?'Đã ngộ đạo ở cảnh giới này':'Cần hoàn tất một phiên ngộ đạo']]:[]),
-    ['Khi thất bại', 'Mất ' + pct(a.loss) + ' tu vi và phí đột phá']
-  ]) + action('break', 'Đột phá cảnh giới', 'sparkle', 'btn amber wide', a.ready?'': 'disabled') + '<p class="muted">Có thể đột phá mọi lúc kể cả ngay giữa trận chiến.</p><div class="below"><label class="switchline">Tự động đột phá <input type="checkbox" data-field="autoBreak" ' + (c.autoBreak?'checked': '') + '></label><label class="lineform">Ngưỡng thành công <select data-field="threshold">' + [50, 60, 70, 80, 90, 95, 100, ...(![50, 60, 70, 80, 90, 95, 100].includes(c.threshold)?[c.threshold]: [])].map(n => '<option value="' + n + '" ' + (c.threshold === n?'selected': '') + '>' + n + '%</option>').join('') + '</select></label><p>100%: chỉ tự động ở bước chắc chắn; đột phá có xác suất tối đa 95%.</p>' + breakPlanForm(c) + '</div></section></div>' + breakthroughGuideCard(c)
-}
-function breakthroughGuideCard(c) {
-  const g = breakthroughGuide(c);
-  return '<section class="panel spaced"><div class="panelhead"><span class="leading">' + ico('compass', 19) + '<h2>Hướng dẫn Căn cơ · Đạo tâm & Đột phá</h2></span>' + pill('Tối đa +18% từ Căn cơ & Đạo tâm', 'sparkle', 'jade') + '</div>' +
-    '<div class="sys-list">' +
-    '<div class="sys-row ' + (g.foundation.bonus > 0 ? 'done' : '') + '"><div><b>Căn cơ Đạo pháp: Bậc ' + g.foundation.value + '/' + g.foundation.max + ' (+' + g.foundation.bonus + '%)</b><small>' + esc(g.foundation.tip) + '</small></div><button class="btn secondary" data-nav="dao">Đến Tu đạo</button></div>' +
-    '<div class="sys-row ' + (g.mind.bonus > 0 ? 'done' : '') + '"><div><b>Đạo tâm (' + g.mind.value + '/100) · Kiên định (' + g.mind.resolve + ') (+' + g.mind.bonus + '%)</b><small>' + esc(g.mind.tip) + '</small></div><button class="btn secondary" data-nav="dao">Rèn Đạo tâm</button></div>' +
-    '<div class="sys-row"><div><b>Tâm ma (' + g.demon.value + ') · Đan độc (' + g.demon.poison + ') (Phạt −' + g.demon.penalty + '%)</b><small>' + esc(g.demon.tip) + '</small></div><button class="btn secondary" data-nav="bag">Mở Túi đồ</button></div>' +
-    '<div class="sys-row ' + (!g.gatePill.id || g.gatePill.usable > 0 ? 'done' : '') + '"><div><b>Đan vượt ải: ' + esc(g.gatePill.name || 'Không yêu cầu ở cấp hiện tại') + (g.gatePill.id ? ' (Có ' + g.gatePill.usable + ')' : '') + '</b><small>' + esc(g.gatePill.tip) + '</small></div>' + (g.gatePill.id ? '<button class="btn secondary" data-nav="professions">Luyện đan</button>' : '') + '</div>' +
-    '</div></section>';
-}
-function breakPlanForm(c) {
-  const plan={...autoDefaults,...c.breakPlan};
-  const switches=[['autoMinor','Tăng cấp'],['autoPhase','Chuyển kỳ'],['autoMajor','Đại đột phá'],['optionalPill','Dùng đan tùy chọn khi có']];
-  const limits=[['minGrade','Phẩm đan tối thiểu',1,5],['stoneReserve','Linh thạch giữ lại',0,999999999],['pillReserve','Đan giữ lại',0,999999999],['maxRetries','Dừng sau số lần thất bại',1,100],['stopRank','Dừng tại bậc toàn cục',0,600]];
-  return switches.map(([key,name])=>'<label class="switchline">'+name+'<input type="checkbox" data-plan="'+key+'" '+(plan[key]?'checked':'')+'></label>').join('')+
-    limits.map(([key,name,min,max])=>'<label class="lineform">'+name+'<input type="number" data-plan="'+key+'" min="'+min+'" max="'+max+'" value="'+plan[key]+'"></label>').join('');
-}
 function realms(c) {
   const idx = STAGES[c?.stage || 0].realm;
   return '<section class="panel"><div class="panelhead"><span class="leading">' + ico('mountain') + '<h2>Phàm Giới</h2></span>' + pill('11 đại cảnh giới', 'layers') + '</div><div class="realmList">' + REALMS.map((n, i) => '<div class="realmrow ' + (idx === i?'current': '') + '"><span class="badgeicon">' + ico(i < idx?'check': i === idx?'compass': 'mountain', 20) + '</span><div><h3>' + n + '</h3><small>' + (i?REALM_PHASES.join(' · '): 'Khởi điểm của mọi đạo hữu') + '</small></div><span class="strongdim">' + (i < idx?'Đã đạt': i === idx?(c?'Hiện tại': 'Khởi điểm'): 'Chưa đạt') + '</span></div>').join('') + '</div></section>'
@@ -167,14 +158,21 @@ export function customFields(custom, prefix) {
   return '<div class="formgrid">' + Object.entries(CUSTOM).map(([k, [name, min, max, step]]) => '<label>' + name + '<input name="' + prefix + k + '" type="number" value="' + custom[k] + '" min="' + min + '" max="' + max + '" step="' + step + '" required></label>').join('') + '</div>'
 }
 function settings(c, ctx) {
-  return '<div class="twogrid"><section class="panel"><h2>Trải nghiệm</h2><div class="settingline"><div><b>Giao diện sáng</b><small>Đổi tông màu của đạo quán.</small></div><input type="checkbox" data-act="theme" aria-label="Giao diện sáng" ' + (ctx.light?'checked': '') + '></div><div class="settingline"><div><b>Giảm chuyển động</b><small>Tắt hiệu ứng chuyển tiếp.</small></div><input type="checkbox" data-act="motion" aria-label="Giảm chuyển động" ' + (ctx.motion?'checked': '') + '></div><h3 class="below">Chơi ngoại tuyến</h3><p>' + esc(ctx.offline) + '</p>' + (ctx.install?action('install', 'Cài đặt game', 'download'): '') + '</section><section class="panel"><h2>Dữ liệu nhân vật</h2><p>Tiến trình tự lưu trên trình duyệt này. Xuất tệp JSON để giữ một bản sao hoặc chuyển sang thiết bị khác.</p><div class="rowbuttons">' + action('slots', 'Ô nhân vật', 'user') + action('import', 'Nhập JSON', 'upload') + action('signout',c?'Lưu và đăng xuất':'Đăng xuất ChatGPT','user') + (c?action('export', 'Xuất JSON', 'download') + action('save', 'Lưu ngay', 'check')+action('backups','Bản sao cập nhật','layers'): '') + '</div></section></div><section class="panel spaced"><div class="panelhead"><h2>Độ khó</h2>'+action('changes','Nhật ký cập nhật','scroll')+'</div>' + (c?'<form id="difficultyform"><label>Chế độ<select name="difficulty">' + options(DIFFICULTIES, c.difficulty) + '</select></label><div id="customarea">' + (c.difficulty === 'custom'?customFields(c.custom, 'custom_'): '') + '</div><p class="muted">Cấu hình áp dụng cho nhân vật hiện tại từ thời điểm lưu.</p><button class="btn primary" type="submit">Lưu độ khó</button></form>': '<p>Chọn độ khó khi tạo nhân vật. Bạn có thể thay đổi trong lúc chơi.</p>' + action('create', 'Tạo nhân vật', 'plus')) + '</section>'
+  return (c?'<section class="panel"><h2>Trải nghiệm cá nhân</h2><p>Cỡ chữ, bố cục, thông báo, phím tắt và tìm kiếm toàn game.</p><button class="btn primary" data-act="pge:open">Mở tùy chỉnh và thông báo</button></section>':'') + '<div class="twogrid"><section class="panel"><h2>Trải nghiệm</h2><div class="settingline"><div><b>Giao diện sáng</b><small>Đổi tông màu của đạo quán.</small></div><input type="checkbox" data-act="theme" aria-label="Giao diện sáng" ' + (ctx.light?'checked': '') + '></div><div class="settingline"><div><b>Giảm chuyển động</b><small>Tắt hiệu ứng chuyển tiếp.</small></div><input type="checkbox" data-act="motion" aria-label="Giảm chuyển động" ' + (ctx.motion?'checked': '') + '></div>' + performanceSettings(ctx) + audioSettings(ctx.uiAudio?.view()) + '<h3 class="below">Chơi ngoại tuyến</h3><p>' + esc(ctx.offline) + '</p>' + (ctx.install?action('install', 'Cài đặt game', 'download'): '') + '</section><section class="panel"><h2>Dữ liệu nhân vật</h2><p>Tiến trình tự lưu trên trình duyệt này. Xuất tệp JSON để giữ một bản sao hoặc chuyển sang thiết bị khác.</p><div class="rowbuttons">' + action('slots', 'Ô nhân vật', 'user') + action('import', 'Nhập JSON', 'upload') + action('signout',c?'Lưu và đăng xuất':'Đăng xuất ChatGPT','user') + (c?action('export', 'Xuất JSON', 'download') + action('save', 'Lưu ngay', 'check')+action('backups','Bản sao cập nhật','layers'): '') + '</div></section></div><section class="panel spaced"><div class="panelhead"><h2>Độ khó</h2>'+action('changes','Nhật ký cập nhật','scroll')+'</div>' + (c?'<form id="difficultyform"><label>Chế độ<select name="difficulty">' + options(DIFFICULTIES, c.difficulty) + '</select></label><div id="customarea">' + (c.difficulty === 'custom'?customFields(c.custom, 'custom_'): '') + '</div><p class="muted">Cấu hình áp dụng cho nhân vật hiện tại từ thời điểm lưu.</p><button class="btn primary" type="submit">Lưu độ khó</button></form>': '<p>Chọn độ khó khi tạo nhân vật. Bạn có thể thay đổi trong lúc chơi.</p>' + action('create', 'Tạo nhân vật', 'plus')) + '</section>'
 }
 export function content(page, c, ctx) {
-  if(page==='dao')return pageHead(page,c)+daoView(c,ctx);
-  const newPages={systems:systemsView,companions:companionsView,forge:forgeView,codex:codexView,professions:(c,ctx)=>tradeView(c,ctx),market:(c,ctx)=>tradeView(c,ctx,true),combat:combatView,bag:bagView,world:worldView,equipment:equipmentView,shop:shopView,achievements:achievementView};
-  if(newPages[page])return pageHead(page,c)+(c||page==='world'?newPages[page](c,ctx)+(page==='achievements'?daoAwards(c)+achievementTrades(c):''):guest(navs[page][0], 'Tạo hoặc chọn nhân vật để sử dụng '+navs[page][0].toLocaleLowerCase('vi')+'.',navs[page][1]));
-  const v = {overview, character, cultivate: cultivation,realms, log: logs, settings};
-  return pageHead(page, c) + v[page](c, ctx) + (page==='character'&&c?daoHeader(c)+statSources(c):page==='settings'&&c?.difficulty==='custom'?advancedForm(c):'')
+  return withStatsSnapshot(c,()=>renderContent(page,c,ctx));
+}
+function renderContent(page,c,ctx) {
+  const heading=pageHead(page,c)+masterQuickBar(c,page,ctx),readonly=c?readOnlyBanner(ctx):'';
+  if(page==='phamgioi')return heading+readonly+(c?phamGioiPage(c,ctx):guest('Đạo Lộ Phàm Giới','Tạo hoặc chọn nhân vật để lập kế hoạch và hoàn thiện hành trình.','lotus'));
+  if(OPT_PAGES.includes(page))return heading+(c?optimizationPage(page,c,ctx):guest(navs[page][0],'Tạo hoặc chọn nhân vật để mở tính năng.',navs[page][1]));
+  if(page==='dao')return heading+readonly+daoView(c,ctx)+masterSkillView(c,ctx);
+  const newPages={systems:systemsView,companions:companionsView,forge:lazyForgeView,codex:codexView,professions:(c,ctx)=>tradeView(c,ctx),market:(c,ctx)=>tradeView(c,ctx,true),combat:combatView,bag:bagView,world:worldView,equipment:equipmentView,shop:shopView,achievements:achievementView};
+  if(newPages[page])return heading+readonly+(c||page==='world'?newPages[page](c,ctx)+(page==='achievements'?daoAwards(c)+achievementTrades(c):'')+(page==='combat'&&c?combatInsights(c):'')+siteMasterPanel(c,page)+(c&&['equipment','companions','professions'].includes(page)?ownerEquipmentView(c,ctx,{group:page==='equipment'?undefined:page}):'')+(['world','codex'].includes(page)?campaignPanel(c,ctx):''):guest(navs[page][0],'Tạo hoặc chọn nhân vật để sử dụng '+navs[page][0].toLocaleLowerCase('vi')+'.',navs[page][1]));
+  const pages={overview,character,cultivate:cultivation,realms,log:logs,settings};
+  const supplement=page==='character'&&c?daoHeader(c)+statSources(c)+siteMasterStats(c):page==='cultivate'&&c?cultivationInsights(c):page==='settings'?(c?storageHealthPanel(c,ctx):'')+(c?.difficulty==='custom'?advancedForm(c):''):'';
+  return heading+readonly+pages[page](c,ctx)+supplement;
 }
 export function dialogHead(title, sub = '') {
   return '<div class="dialoghead"><div><h2>' + title + '</h2>' + (sub?'<p>' + sub + '</p>': '') + '</div><button data-act="close" class="roundbtn" aria-label="Đóng">' + ico('x', 18) + '</button></div>'
@@ -187,5 +185,5 @@ export function creator(d, step) {
 export const originHint = o => 'Khởi đầu với ' + o.stones + ' linh thạch, ' + o.herbs + ' linh thảo. Tu luyện ×' + fmt(o.rate) + ' · Công kích ×' + fmt(o.atk) + '.';
 export const traitHint = d => ROOTS[d.root].name + ' linh căn · ' + ROOTS[d.root].desc + '. ' + BODIES[d.body].desc + ' ' + TALENTS[d.talent].desc;
 export function slotView(slots, c) {
-  return dialogHead('Chọn nhân vật', 'Mỗi đạo hữu có hành trình và ô lưu riêng.') + '<div class="slotlist">' + (slots.length?slots.map(s => '<div class="slot"><span class="avatar ' + (s.error?'red': AVATARS[s.avatar].color) + '">' + ico(s.error?'info': AVATARS[s.avatar].icon) + '</span><div><b>' + esc(s.name) + '</b><small>' + esc(s.error || levelTitle(s)) + '</small></div>' + (s.error?action('raw:' + s.id, 'Xuất bản gốc', 'download'): action('choose:' + s.id, c?.id === s.id?'Hiện tại': 'Vào chơi', c?.id === s.id?'check': 'play')) + '</div>').join(''): '<p class="muted">Bạn chưa có nhân vật trên thiết bị này.</p>') + '</div><div class="dialogactions">' + action('import', 'Nhập JSON', 'upload') + action('create', 'Tạo nhân vật mới', 'plus', 'btn primary') + '</div>'
+  return dialogHead('Chọn nhân vật', 'Mỗi đạo hữu có hành trình và ô lưu riêng.') + '<div class="slotlist">' + (slots.length?slots.map(s => '<div class="slot"><span class="avatar ' + (s.error?'red': AVATARS[s.avatar].color) + '">' + ico(s.error?'info': AVATARS[s.avatar].icon) + '</span><div><b>' + esc(s.name) + '</b><small>' + esc(s.error || levelTitle(s)) + '</small></div>' + (s.error?action('raw:' + s.id, 'Xuất bản gốc', 'download'): action('choose:' + s.id, c?.id === s.id?'Hiện tại': 'Vào chơi', c?.id === s.id?'check': 'play')) + '</div>').join(''): '<p class="muted">Bạn chưa có nhân vật trên thiết bị này.</p>') + '</div><div class="dialogactions">' + action('import', 'Nhập JSON', 'upload') + action('create', 'Tạo nhân vật mới', 'plus', 'btn primary') + '</div><p class="muted"><a href="./recovery.html">Bảo toàn dữ liệu khi không mở được nhân vật</a></p>'
 }

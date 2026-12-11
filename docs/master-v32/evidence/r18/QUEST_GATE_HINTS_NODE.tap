@@ -1,0 +1,310 @@
+TAP version 13
+# Subtest: all world, NPC, quest and trial records have resolvable semantic targets and an acyclic reachable graph
+ok 1 - all world, NPC, quest and trial records have resolvable semantic targets and an acyclic reachable graph
+  ---
+  duration_ms: 15.798636
+  type: 'test'
+  ...
+# Subtest: opening Master panels, filters and catalog details never modifies a legacy save
+ok 2 - opening Master panels, filters and catalog details never modifies a legacy save
+  ---
+  duration_ms: 57.135064
+  type: 'test'
+  ...
+# Subtest: legacy area remains open, district quest gate applies only to newly authored routes, real dialogue has no repeated reward
+ok 3 - legacy area remains open, district quest gate applies only to newly authored routes, real dialogue has no repeated reward
+  ---
+  duration_ms: 21.038572
+  type: 'test'
+  ...
+# Subtest: a real new-district battle completes its trial exactly once; replay grants normal battle loot but no second trial payout
+ok 4 - a real new-district battle completes its trial exactly once; replay grants normal battle loot but no second trial payout
+  ---
+  duration_ms: 51.625869
+  type: 'test'
+  ...
+# Subtest: quest claim rejects incomplete objectives and locked deliveries without changing any ledger
+ok 5 - quest claim rejects incomplete objectives and locked deliveries without changing any ledger
+  ---
+  duration_ms: 11.98153
+  type: 'test'
+  ...
+# Subtest: future nested Master namespaces block backup fallback and current campaign unknown metadata survives a round trip
+ok 6 - future nested Master namespaces block backup fallback and current campaign unknown metadata survives a round trip
+  ---
+  duration_ms: 5.807888
+  type: 'test'
+  ...
+# Subtest: campaign UI uses the supplied write transaction and navigates to the actual district
+ok 7 - campaign UI uses the supplied write transaction and navigates to the actual district
+  ---
+  duration_ms: 41.25098
+  type: 'test'
+  ...
+# Subtest: mission reward bonus reaches canonical daily and story claims once, with preview and reload parity
+ok 8 - mission reward bonus reaches canonical daily and story claims once, with preview and reload parity
+  ---
+  duration_ms: 10.1144
+  type: 'test'
+  ...
+# Subtest: browser fresh and storyteller fixtures separate unseen from a real canonical talk without resources
+ok 9 - browser fresh and storyteller fixtures separate unseen from a real canonical talk without resources
+  ---
+  duration_ms: 68.674343
+  type: 'test'
+  ...
+# Subtest: browser capacity fixture uses every existing NPC talk while preserving resources and strict save acceptance
+ok 10 - browser capacity fixture uses every existing NPC talk while preserving resources and strict save acceptance
+  ---
+  duration_ms: 56.494226
+  type: 'test'
+  ...
+# Subtest: fresh and uninitialized campaign renders an empty notebook without revealing NPCs or creating roots
+ok 11 - fresh and uninitialized campaign renders an empty notebook without revealing NPCs or creating roots
+  ---
+  duration_ms: 19.606715
+  type: 'test'
+  ...
+# Subtest: actual campaign talk reveals only its NPC; rereading and repeated talk add no rewards or RNG
+ok 12 - actual campaign talk reveals only its NPC; rereading and repeated talk add no rewards or RNG
+  ---
+  duration_ms: 56.51593
+  type: 'test'
+  ...
+# Subtest: projection accepts only own true catalog markers and returns detached dialogue arrays
+ok 13 - projection accepts only own true catalog markers and returns detached dialogue arrays
+  ---
+  duration_ms: 1.733925
+  type: 'test'
+  ...
+# Subtest: known realm filters and bounded pagination work through the actual controller in a read-only session
+ok 14 - known realm filters and bounded pagination work through the actual controller in a read-only session
+  ---
+  duration_ms: 82.403477
+  type: 'test'
+  ...
+# Subtest: invalid controls and buttons retained across character switches leave context and characters unchanged
+ok 15 - invalid controls and buttons retained across character switches leave context and characters unchanged
+  ---
+  duration_ms: 10.485992
+  type: 'test'
+  ...
+# Subtest: malformed or stale ephemeral view state is bounded without repair writes
+ok 16 - malformed or stale ephemeral view state is bounded without repair writes
+  ---
+  duration_ms: 7.654069
+  type: 'test'
+  ...
+# Subtest: NPCs without dedicated portraits reuse the existing role asset with no new dialogue or actions
+ok 17 - NPCs without dedicated portraits reuse the existing role asset with no new dialogue or actions
+  ---
+  duration_ms: 0.954941
+  type: 'test'
+  ...
+# Subtest: failed actual talk cannot unlock an unseen entry and metadata survives all notebook reads
+ok 18 - failed actual talk cannot unlock an unseen entry and metadata survives all notebook reads
+  ---
+  duration_ms: 9.957109
+  type: 'test'
+  ...
+# Subtest: browser fixtures keep canonical next-chapter gate distinct from both historical retained rights
+ok 19 - browser fixtures keep canonical next-chapter gate distinct from both historical retained rights
+  ---
+  duration_ms: 104.359508
+  type: 'test'
+  ...
+# Subtest: fresh browser fixture has no granted claims and both valid first quest and next prerequisite hint
+ok 20 - fresh browser fixture has no granted claims and both valid first quest and next prerequisite hint
+  ---
+  duration_ms: 8.279045
+  type: 'test'
+  ...
+# Subtest: uninitialized and frozen committed views remain pure and bound each hint kind to one known locked row
+ok 21 - uninitialized and frozen committed views remain pure and bound each hint kind to one known locked row
+  ---
+  duration_ms: 43.53815
+  type: 'test'
+  ...
+# Subtest: a real first claim removes its prerequisite hint and exposes no controls for the next locked row
+ok 22 - a real first claim removes its prerequisite hint and exposes no controls for the next locked row
+  ---
+  duration_ms: 257.632262
+  type: 'test'
+  ...
+# Subtest: new v2 chapter needs canonical twentieth claim even after four legacy objectives, with exact named ending
+ok 23 - new v2 chapter needs canonical twentieth claim even after four legacy objectives, with exact named ending
+  ---
+  duration_ms: 5.350629
+  type: 'test'
+  ...
+# Subtest: legacy v1 and retained v2 rights never acquire a false canonical-ending deficit
+ok 24 - legacy v1 and retained v2 rights never acquire a false canonical-ending deficit
+  ---
+  duration_ms: 19.300453
+  type: 'test'
+  ...
+# Subtest: canonical twentieth campaign claim removes the chapter deficit exactly once while replay retains state
+ok 25 - canonical twentieth campaign claim removes the chapter deficit exactly once while replay retains state
+  ---
+  duration_ms: 15.504463
+  type: 'test'
+  ...
+# Subtest: stage and missing named prerequisite are independent, with current area and unknown flags adding no invented gates
+ok 26 - stage and missing named prerequisite are independent, with current area and unknown flags adding no invented gates
+  ---
+  duration_ms: 5.806517
+  type: 'test'
+  ...
+# Subtest: delivery readiness remains separate from unlock hints and owner progress rows can be reused without mutation
+ok 27 - delivery readiness remains separate from unlock hints and owner progress rows can be reused without mutation
+  ---
+  duration_ms: 8.330561
+  type: 'test'
+  ...
+# Subtest: completed main catalogs produce no redundant story/main lock cards or mutations
+ok 28 - completed main catalogs produce no redundant story/main lock cards or mutations
+  ---
+  duration_ms: 10.306681
+  type: 'test'
+  ...
+# Subtest: pin preference parser bounds and validates the known ID list without accepting arbitrary keys
+ok 29 - pin preference parser bounds and validates the known ID list without accepting arbitrary keys
+  ---
+  duration_ms: 2.59426
+  type: 'test'
+  ...
+# Subtest: legacy and current render read pins without initializing missions, writing preferences or touching save state
+ok 30 - legacy and current render read pins without initializing missions, writing preferences or touching save state
+  ---
+  duration_ms: 78.945105
+  type: 'test'
+  ...
+# Subtest: three current objectives persist as UI preferences; a fourth is refused without eviction or save mutation
+ok 31 - three current objectives persist as UI preferences; a fourth is refused without eviction or save mutation
+  ---
+  duration_ms: 11.274479
+  type: 'test'
+  ...
+# Subtest: unknown, future, uninitialized and newly completed quest IDs cannot be pinned
+ok 32 - unknown, future, uninitialized and newly completed quest IDs cannot be pinned
+  ---
+  duration_ms: 8.717072
+  type: 'test'
+  ...
+# Subtest: a completed pinned objective remains removable without replaying its canonical reward
+ok 33 - a completed pinned objective remains removable without replaying its canonical reward
+  ---
+  duration_ms: 18.191007
+  type: 'test'
+  ...
+# Subtest: actual scoped preference owner keeps character and account keys separate
+ok 34 - actual scoped preference owner keeps character and account keys separate
+  ---
+  duration_ms: 18.420956
+  type: 'test'
+  ...
+# Subtest: a blocked preference write is reported and never changes gameplay or pretends to persist
+ok 35 - a blocked preference write is reported and never changes gameplay or pretends to persist
+  ---
+  duration_ms: 14.645356
+  type: 'test'
+  ...
+# Subtest: corrupt or now-locked preferences are ignored on read and repaired only by an explicit pin action
+ok 36 - corrupt or now-locked preferences are ignored on read and repaired only by an explicit pin action
+  ---
+  duration_ms: 7.961857
+  type: 'test'
+  ...
+# Subtest: pinned progress is derived from the latest committed character without claiming rewards on read
+ok 37 - pinned progress is derived from the latest committed character without claiming rewards on read
+  ---
+  duration_ms: 11.708645
+  type: 'test'
+  ...
+# Subtest: story pin controller refreshes only the already-open story dialog and never invokes save mutation
+ok 38 - story pin controller refreshes only the already-open story dialog and never invokes save mutation
+  ---
+  duration_ms: 121.663386
+  type: 'test'
+  ...
+# Subtest: campaign pin controller uses the selected slot and the same three-objective store without navigation or save writes
+ok 39 - campaign pin controller uses the selected slot and the same three-objective store without navigation or save writes
+  ---
+  duration_ms: 5.954496
+  type: 'test'
+  ...
+# Subtest: actual story/campaign controls expose capped pins and preserve the original550 entries apart from verified mountain/valley prose
+ok 40 - actual story/campaign controls expose capped pins and preserve the original550 entries apart from verified mountain/valley prose
+  ---
+  duration_ms: 120.641513
+  type: 'test'
+  ...
+# Subtest: chapter metadata resolves the existing 44 plus 176 main IDs without replacing campaign or side IDs
+ok 41 - chapter metadata resolves the existing 44 plus 176 main IDs without replacing campaign or side IDs
+  ---
+  duration_ms: 3.993099
+  type: 'test'
+  ...
+# Subtest: all eleven expanded chapters use actual target events, canonical ending proofs and once-only unchanged rewards
+ok 42 - all eleven expanded chapters use actual target events, canonical ending proofs and once-only unchanged rewards
+  ---
+  duration_ms: 1277.760777
+  type: 'test'
+  ...
+# Subtest: old earned rights survive a pure v1 read then an idempotent v2 transition with campaign and unknown fields intact
+ok 43 - old earned rights survive a pure v1 read then an idempotent v2 transition with campaign and unknown fields intact
+  ---
+  duration_ms: 7.373649
+  type: 'test'
+  ...
+# Subtest: a previously unclaimed legacy .04 upgrades before payout and cannot mint a grandfathered right
+ok 44 - a previously unclaimed legacy .04 upgrades before payout and cannot mint a grandfathered right
+  ---
+  duration_ms: 3.997876
+  type: 'test'
+  ...
+# Subtest: old claimed campaign endings and all prior receipt namespaces migrate without a second payout
+ok 45 - old claimed campaign endings and all prior receipt namespaces migrate without a second payout
+  ---
+  duration_ms: 5.285112
+  type: 'test'
+  ...
+# Subtest: an active legacy battle and a paid trial receipt survive the chapter transition unchanged
+ok 46 - an active legacy battle and a paid trial receipt survive the chapter transition unchanged
+  ---
+  duration_ms: 10.493881
+  type: 'test'
+  ...
+# Subtest: forged, contradictory and noncanonical completion proofs reject without changing the raw input
+ok 47 - forged, contradictory and noncanonical completion proofs reject without changing the raw input
+  ---
+  duration_ms: 7.071915
+  type: 'test'
+  ...
+# Subtest: future story3 refuses read, fallback and import while Save8 DB3 OPT6 remain fixed
+ok 48 - future story3 refuses read, fallback and import while Save8 DB3 OPT6 remain fixed
+  ---
+  duration_ms: 2.245258
+  type: 'test'
+  ...
+# Subtest: an unknown historical completion field is preserved and cannot be overwritten by migration
+ok 49 - an unknown historical completion field is preserved and cannot be overwritten by migration
+  ---
+  duration_ms: 3.227658
+  type: 'test'
+  ...
+# Subtest: failed transactional draft cannot persist a policy change or reward; retry credits once
+ok 50 - failed transactional draft cannot persist a policy change or reward; retry credits once
+  ---
+  duration_ms: 9.767975
+  type: 'test'
+  ...
+1..50
+# tests 50
+# suites 0
+# pass 50
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 2035.814052

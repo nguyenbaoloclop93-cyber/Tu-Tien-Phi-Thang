@@ -20,5 +20,5 @@ test('boss reinforcement is reserved inside regional cap; roles target living op
  const a=AREAS.altar,c=setup(a);startBattle(c,a.boss,c.lastAt,false,999);
  assert.equal(c.battle.squad.length,10);assert.equal(c.battle.squad.filter(x=>x.dormant).length,1);assert.equal(chooseTarget(c.battle.squad,'boss','hoa').slot,0);
  assert.ok(c.battle.squad[0].actor.hp/c.battle.squad.reduce((s,u)=>s+u.actor.hp,0)>.69);
- const kinds=Object.groupBy(Object.values(ENEMIES),e=>e.rank);assert.equal(kinds.normal.length,150);assert.equal(kinds.elite.length,50);assert.equal(kinds.leader.length+kinds.boss.length,30);assert.equal(kinds.hidden.length,11);
+ const roster=Object.values(ENEMIES);assert.equal(roster.length,300);assert.equal(roster.filter(e=>e.source==='master-v32').length,59);const kinds=Object.groupBy(roster.filter(e=>e.source!=='master-v32'),e=>e.rank);assert.equal(kinds.normal.length,150);assert.equal(kinds.elite.length,50);assert.equal(kinds.leader.length+kinds.boss.length,30);assert.equal(kinds.hidden.length,11);
 });

@@ -1,0 +1,39 @@
+{
+  "provider": "ChatGPT Sites",
+  "id": "appgdep_6b1a995e11148191898af1501de74bdc",
+  "project_id": "appgprj_6b16d2f442848191a03bbc824679735d",
+  "title": "Tu Tiên Phi Thăng",
+  "version_id": "appgprj_6b16d2f442848191a03bbc824679735d~appgver_96079b7a70cc819185e57b8d5bcbe512",
+  "type": "publish",
+  "status": "succeeded",
+  "url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site",
+  "has_mcp": false,
+  "screenshot_asset_pointer": null,
+  "provider_deployment_id": "release---6b16d63949e08191afde652859de8c26",
+  "failure_message": null,
+  "env_set_revision": 0,
+  "updated_at": "2026-12-10T12:22:09.718724+00:00",
+  "version_number": 8,
+  "source_commit": "a0152e9540f8ff48bc0857d7293c4ecc60b8815c",
+  "archive_sha256": "sha256:9b3ca4e2edf70414b43cea9884747fb315cf3f0782fa50f0b3a40869ea2aa129",
+  "archive_bytes": 4833280,
+  "live_observation": {
+    "url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/",
+    "release_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/release.json",
+    "release_id": "0.4.10-site-beta-a69dd2d-r2",
+    "application_version": "0.4.10",
+    "runtime_sha256": "f1d7497242f2974e411e27a99d27b73c477ff938b4a29c3334bc86454f41cc34",
+    "database_version": 3,
+    "qa": {
+      "total": 210,
+      "passed": 210,
+      "failed": 0,
+      "skipped": 0
+    },
+    "boot_script": "./boot.js?v=0.4.10-site-beta-a69dd2d-r2",
+    "gameplay": "Synthetic managed preview verified; live correctly preserves the ChatGPT sign-in gate",
+    "cache_upgrade": "Initial metadata tab showed previously cached 0.4.9; after shell upgrade and one reload it displayed the exact 0.4.10 release and runtime hash."
+  },
+  "verification_limit": "Live browser verified the new shell and release metadata at the existing origin. Gameplay was exercised using synthetic preview data. No physical mobile/Safari device or real-player-save testing is claimed.",
+  "verified_at": "2026-12-10T12:23:24.229647+00:00"
+}

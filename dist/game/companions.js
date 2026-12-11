@@ -1,5 +1,9 @@
 import {STAGES,REALMS} from './data.js';
 import {log,addQi} from './adventure.js';
+import {companionLedger,observeCompanionInvestment,rechargePuppetEnergy} from './pham-gioi/companion-ledger.js';
+import {petGrowth,puppetEnergyCap,ownerSupportProfile,ownerSupportActive,tickOwnerSupports,validCompanionDevelopment} from './site-master/companion-development.js';
+import {masterBonus} from './site-master/stat-runtime.js';
+import {debit} from './optimization/resources.js';
 
 const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
 const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -9,14 +13,14 @@ export const PET_SLOTS=Object.freeze({
  claw:'Thú Trảo',
  fang:'Thú Nha',
  collar:'Linh Hoàn',
- armor:'Thú Giáp'
+ armor:'Thú Giáp',crest:'Linh Quan',hoof:'Túc Hoàn'
 });
 
 export const PUPPET_SLOTS=Object.freeze({
  core:'Hạch Tâm',
  blade:'Lợi Nhận',
  frame:'Khung Thân',
- rune:'Phù Văn'
+ rune:'Phù Văn',servo:'Truyền Động',battery:'Linh Điện'
 });
 
 const REALM_MIN_STAGE=[0,1,9,13,17,21,25,29,33,37,40];
@@ -152,6 +156,8 @@ export function ensureCompanions(c){
 export function petQiTarget(pet){
  return Math.round(120*Math.pow(1.24,pet.level-1)*(1+pet.realm*.65));
 }
+export function petTrainCost(c,id){const p=c.companions.pets[id],feed=Math.min(.3,masterBonus(c,'beast_feed','pet/'+id)+masterBonus(c,'beast_feed')+masterBonus(c,'beast_feed','profession/beast'));return Math.max(1,Math.ceil(Math.round(14*(1+p.level*.2)*(1+p.realm*.5))/(1+feed)));}
+export function artifactAwakenCost(c,id){const a=c.companions.artifacts[id],bonus=Math.min(.3,masterBonus(c,'bond_awaken','artifact/'+id)+masterBonus(c,'bond_awaken'));return Math.max(1,Math.ceil(180*a.awaken/(1+bonus)));}
 
 export function petGearBonus(gear){
  let hp=0,atk=0,def=0,spd=0;
@@ -163,6 +169,8 @@ export function petGearBonus(gear){
   else if(k==='fang'){atk+=mult*4;spd+=mult*1}
   else if(k==='collar'){hp+=mult*22;spd+=mult*1}
   else if(k==='armor'){hp+=mult*28;def+=mult*5}
+  else if(k==='crest'){hp+=mult*12;def+=mult*3}
+  else if(k==='hoof'){spd+=mult*.8;def+=mult*2}
  }
  return {hp,atk,def,spd};
 }
@@ -172,14 +180,17 @@ export function petStats(c,id){
  if(!sp||!p)return null;
  const qScale=1+p.rarity*.18;
  const lvScale=1+(p.level-1)*.08+(p.realm||0)*.45;
- const gb=petGearBonus(p.gear);
- return {
+ const equipped=c.ownerEquipment?.loadouts?.['pet/'+id]||{};
+ const gb=petGearBonus(Object.fromEntries(Object.entries(p.gear).filter(([slot])=>!equipped[slot])));
+ const base={
   hp:Math.round((sp.base.hp*qScale*lvScale)+gb.hp),
   atk:Math.round((sp.base.atk*qScale*lvScale)+gb.atk),
   def:Math.round((sp.base.def*qScale*lvScale)+gb.def),
   speed:Math.round((sp.base.speed+p.rarity*1.5+(p.level-1)*.3)+gb.spd),
   crit:.08+p.rarity*.015+(p.skills?.[0]||1)*.008
  };
+ if(!comp.master&&!c.ownerEquipment&&!c.master?.modifiers?.length)return base;
+ return ownerSupportProfile(c,'pet',id,petGrowth(c,id,base).values);
 }
 
 export function puppetGearBonus(parts){
@@ -192,6 +203,8 @@ export function puppetGearBonus(parts){
   else if(k==='core'){atk+=mult*6;hp+=mult*32}
   else if(k==='frame'){hp+=mult*48;def+=mult*9}
   else if(k==='rune'){spd+=mult*1.5;atk+=mult*5;def+=mult*4}
+  else if(k==='servo'){spd+=mult*1.2;atk+=mult*3}
+  else if(k==='battery'){hp+=mult*20;def+=mult*4}
  }
  return {hp,atk,def,spd};
 }
@@ -201,14 +214,17 @@ export function puppetStats(c,id){
  if(!sp||!pp)return null;
  const qScale=1+pp.rarity*.22;
  const lvScale=1+(pp.level-1)*.1+(pp.tier||0)*.52;
- const gb=puppetGearBonus(pp.parts);
- return {
+ const equipped=c.ownerEquipment?.loadouts?.['puppet/'+id]||{};
+ const gb=puppetGearBonus(Object.fromEntries(Object.entries(pp.parts).filter(([slot])=>!equipped[slot])));
+ const base={
   hp:Math.round((sp.base.hp*qScale*lvScale)+gb.hp),
   atk:Math.round((sp.base.atk*qScale*lvScale)+gb.atk),
   def:Math.round((sp.base.def*qScale*lvScale)+gb.def),
   speed:Math.round((sp.base.speed+pp.rarity*2+(pp.level-1)*.4)+gb.spd),
   crit:.1+pp.rarity*.02+(pp.skills?.[0]||1)*.01
  };
+ if(!comp.master&&!c.ownerEquipment&&!c.master?.modifiers?.length)return base;
+ return ownerSupportProfile(c,'puppet',id,base);
 }
 
 export function companionsBonuses(c){
@@ -237,45 +253,53 @@ export function companionsBonuses(c){
    out.resist+=.008+(pp.skills?.[1]||1)*.004;
   }
  }
- if(comp.activeFormation&&BATTLE_FORMATIONS[comp.activeFormation]){
+ const support={},applyAura=(values,scale)=>{for(const [k,v] of Object.entries(values))if(k in out){if(comp.master)support[k]=Math.max(support[k]||0,v*scale);else out[k]+=v*scale;}};
+ if(comp.activeFormation&&BATTLE_FORMATIONS[comp.activeFormation]&&ownerSupportActive(c,'formation',comp.activeFormation)){
   const fm=BATTLE_FORMATIONS[comp.activeFormation];
   const lv=comp.formations?.[comp.activeFormation]||1;
-  const mult=1+(lv-1)*.22;
-  for(const [k,v] of Object.entries(fm.bonuses)){
-   if(k in out)out[k]+=v*mult;
-  }
+  const mult=(1+(lv-1)*.22)*(1+Math.min(.35,masterBonus(c,'array_core','formation/'+comp.activeFormation)+masterBonus(c,'array_core')));
+  applyAura(fm.bonuses,mult);
+  const values=ownerSupportProfile(c,'formation',comp.activeFormation,{hp:0,atk:0,def:0,speed:0});
+  for(const key of ['hp','atk','def'])out[key+'Flat']+=(values[key]||0)*.25;
  }
- if(comp.activeArtifact&&NATAL_ARTIFACTS[comp.activeArtifact]){
+ if(comp.activeArtifact&&NATAL_ARTIFACTS[comp.activeArtifact]&&ownerSupportActive(c,'artifact',comp.activeArtifact)){
   const art=NATAL_ARTIFACTS[comp.activeArtifact];
   const st=comp.artifacts?.[comp.activeArtifact];
   if(st){
-   const mult=1+(st.level-1)*.08+(st.awaken-1)*.25+(st.bond||0)*.004;
-   for(const [k,v] of Object.entries(art.bonuses)){
-    if(k in out)out[k]+=v*mult;
-   }
+   const mult=(1+(st.level-1)*.08+(st.awaken-1)*.25+(st.bond||0)*.004)*(1+Math.min(.35,masterBonus(c,'relic_effect','artifact/'+comp.activeArtifact)+masterBonus(c,'relic_effect')));
+   applyAura(art.bonuses,mult);
+   const values=ownerSupportProfile(c,'artifact',comp.activeArtifact,{hp:0,atk:0,def:0,speed:0});
+   for(const key of ['hp','atk','def'])out[key+'Flat']+=(values[key]||0)*.25;
   }
  }
+ for(const [key,value] of Object.entries(support))out[key]+=value;
  return out;
 }
 
 export function tickCompanions(c,ms){
  const comp=c.companions;
- if(!comp||ms<=0||!c.training)return;
- const sec=ms/1000;
+ if(!comp||ms<=0)return;
+ tickOwnerSupports(c,ms);
+ if(!c.training)return;
  if(comp.activePet&&comp.pets?.[comp.activePet]){
   const p=comp.pets[comp.activePet];
   if(p.level<60){
-   const gain=Math.max(0,Math.floor(sec*(4+c.stage*1.5+(p.realm||0)*3)));
+   const rate=Math.round((4+c.stage*1.5+(p.realm||0)*3)*1000);
+   const raw=(p.qiCarry||0)+ms*rate,gain=Math.max(0,Math.floor(raw/1000000));
    if(gain>0)p.qi=Math.min(999999999,p.qi+gain);
+   p.qiCarry=p.qi===999999999?0:raw%1000000;
   }
  }
  if(comp.activePuppet&&comp.puppets?.[comp.activePuppet]){
   const pp=comp.puppets[comp.activePuppet];
-  if(pp.energy<1000)pp.energy=Math.min(1000,pp.energy+Math.max(1,Math.floor(sec*2)));
+  const cap=puppetEnergyCap(c,comp.activePuppet),regen=Math.min(.1,masterBonus(c,'puppet_regen','puppet/'+pp.id)+masterBonus(c,'puppet_regen'));
+  const extended=comp.master?.puppets[pp.id]||regen;
+  rechargePuppetEnergy(c,comp.activePuppet,ms,extended?cap:1000,extended?Math.floor((2+cap*regen)*1000):2000);
  }
 }
 
-export function performCompanion(c,op,arg='',now=Date.now()){
+function performCompanionRaw(c,op,arg='',now=Date.now()){
+ if(c.battle&&['petDeploy','puppetDeploy','formDeploy','artDeploy'].includes(op))throw Error('Kết thúc giao chiến trước khi đổi đồng hành.');
  const comp=ensureCompanions(c);
  const parts=String(arg).split(':');
  const id=parts[0];
@@ -298,6 +322,7 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    return msg;
   }
   case 'petDeploy':{
+   if(c.optimization?.companionExpedition?.id===id)throw Error('Linh thú đang thám hiểm; hãy nhận kết quả trước khi xuất chiến.');
    if(!comp.pets[id])throw Error('Chưa thu phục linh thú này.');
    comp.activePet=comp.activePet===id?null:id;
    const msg=comp.activePet?'Xuất chiến Linh Thú '+BEAST_SPECIES[id].name+' (tối đa 1 linh thú).':'Thu hồi Linh Thú.';
@@ -307,7 +332,7 @@ export function performCompanion(c,op,arg='',now=Date.now()){
   case 'petTrain':{
    const p=comp.pets[id];if(!p)throw Error('Chưa sở hữu linh thú.');
    if(p.level>=60)throw Error('Linh thú đã đạt cấp 60 tối đa của cảnh giới.');
-   const stones=Math.round(14*(1+p.level*.2)*(1+p.realm*.5));
+   const stones=petTrainCost(c,id);
    if(BigInt(c.stones)<BigInt(stones))throw Error('Cần '+stones+' linh thạch để bồi dưỡng Linh thú.');
    c.stones=String(BigInt(c.stones)-BigInt(stones));
    p.qi+=petQiTarget(p);
@@ -330,8 +355,7 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const cores=1+Math.floor(p.realm/2);
    if(BigInt(c.stones)<BigInt(stones))throw Error('Cần '+stones+' linh thạch.');
    if((c.inventory.beastCore||0)<cores)throw Error('Cần '+cores+' Yêu đan.');
-   c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.beastCore-=cores;
+   debit(c,stones,{beastCore:cores});
    p.realm++;
    const msg=BEAST_SPECIES[id].name+' đột phá cảnh giới '+REALMS[p.realm]+'!';
    log(c,'breakthrough',msg,now);
@@ -343,8 +367,7 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const stones=90*(p.rarity+1);
    const cores=1+p.rarity;
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.beastCore||0)<cores)throw Error('Cần '+stones+' LT và '+cores+' Yêu đan.');
-   c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.beastCore-=cores;
+   debit(c,stones,{beastCore:cores});
    p.rarity++;
    const msg=BEAST_SPECIES[id].name+' tiến hóa phẩm chất bậc '+p.rarity+'!';
    log(c,'system',msg,now);
@@ -364,13 +387,14 @@ export function performCompanion(c,op,arg='',now=Date.now()){
   }
   case 'petGear':{
    const p=comp.pets[id];if(!p||!own(PET_SLOTS,sub))throw Error('Ô trang bị linh thú không hợp lệ.');
-   const slot=p.gear[sub];
+   if(c.ownerEquipment?.loadouts?.['pet/'+id]?.[sub])throw Error('Ô đang dùng thú trang vật phẩm; nâng cấp món đang mặc tại Trang bị chủ thể.');
+   const slot=p.gear[sub]||{lv:0,r:0};
    if(slot.lv>=50)throw Error('Trang bị thú đã đạt +50.');
    const stones=18+slot.lv*12;
    const mats=1+Math.floor(slot.lv/3);
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
-   c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   debit(c,stones,{mat01:mats});
+   p.gear[sub]=slot;
    slot.lv++;
    if(slot.lv%5===0&&slot.r<9)slot.r++;
    const msg='Cường hóa '+PET_SLOTS[sub]+' của '+BEAST_SPECIES[id].name+' lên +'+slot.lv+'.';
@@ -383,8 +407,7 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    if(c.stage<sp.minStage)throw Error('Cần đạt '+STAGES[sp.minStage].title+' để mở khóa Khôi Lỗi.');
    const mats=5+Math.floor(sp.minStage/2);
    if(BigInt(c.stones)<BigInt(sp.cost)||(c.inventory.mat01||0)<mats)throw Error('Cần '+sp.cost+' LT và '+mats+' Cường Hóa Thạch.');
-   c.stones=String(BigInt(c.stones)-BigInt(sp.cost));
-   c.inventory.mat01-=mats;
+   debit(c,sp.cost,{mat01:mats});
    comp.puppets[id]={
     id,rarity:1,tier:0,level:1,energy:100,
     skills:[1,1,1],
@@ -408,8 +431,7 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const stones=Math.round(28*(1+pp.level*.25)*(1+pp.tier*.45));
    const mats=1+Math.floor(pp.level/8);
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
-   c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   debit(c,stones,{mat01:mats});
    pp.level++;
    pp.energy=Math.min(1000,pp.energy+30);
    const msg=PUPPET_SPECIES[id].name+' nâng cấp lên Cấp '+pp.level+'.';
@@ -422,8 +444,7 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const stones=140*(pp.tier+1);
    const mats=4+pp.tier*2;
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
-   c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   debit(c,stones,{mat01:mats});
    pp.tier++;
    const msg=PUPPET_SPECIES[id].name+' tiến giai Bậc '+pp.tier+'!';
    log(c,'breakthrough',msg,now);
@@ -435,8 +456,7 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const stones=160*(pp.rarity+1);
    const mat20=1+Math.floor(pp.rarity/2);
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat20||0)<mat20)throw Error('Cần '+stones+' LT và '+mat20+' Huyền Tinh.');
-   c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat20-=mat20;
+   debit(c,stones,{mat20});
    pp.rarity++;
    const msg=PUPPET_SPECIES[id].name+' tinh luyện phẩm chất bậc '+pp.rarity+'!';
    log(c,'system',msg,now);
@@ -456,13 +476,14 @@ export function performCompanion(c,op,arg='',now=Date.now()){
   }
   case 'puppetGear':{
    const pp=comp.puppets[id];if(!pp||!own(PUPPET_SLOTS,sub))throw Error('Bộ phận khôi lỗi không hợp lệ.');
-   const slot=pp.parts[sub];
+   if(c.ownerEquipment?.loadouts?.['puppet/'+id]?.[sub])throw Error('Ô đang dùng cấu kiện vật phẩm; nâng cấp món đang mặc tại Trang bị chủ thể.');
+   const slot=pp.parts[sub]||{lv:0,r:0};
    if(slot.lv>=50)throw Error('Linh kiện đã đạt +50.');
    const stones=26+slot.lv*16;
    const mats=2+Math.floor(slot.lv/2);
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
-   c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   debit(c,stones,{mat01:mats});
+   pp.parts[sub]=slot;
    slot.lv++;
    if(slot.lv%5===0&&slot.r<9)slot.r++;
    const msg='Cường hóa '+PUPPET_SLOTS[sub]+' của '+PUPPET_SPECIES[id].name+' lên +'+slot.lv+'.';
@@ -495,8 +516,7 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    const stones=Math.round(fm.cost*(.8+lv*.45));
    const mats=lv;
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
-   c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   debit(c,stones,{mat01:mats});
    comp.formations[id]=lv+1;
    const msg='Nâng cấp '+fm.name+' lên Cấp '+(lv+1)+'.';
    log(c,'system',msg,now);
@@ -526,8 +546,7 @@ export function performCompanion(c,op,arg='',now=Date.now()){
    if(st.level>=30)throw Error('Pháp bảo đã đạt Tầng 30 tối đa.');
    const stones=35+st.level*18,mats=1+Math.floor(st.level/3);
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.mat01||0)<mats)throw Error('Cần '+stones+' LT và '+mats+' Cường Hóa Thạch.');
-   c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.mat01-=mats;
+   debit(c,stones,{mat01:mats});
    st.level++;
    st.bond=Math.min(100,st.bond+3);
    const msg='Ôn dưỡng '+NATAL_ARTIFACTS[id].name+' lên Tầng '+st.level+'.';
@@ -537,10 +556,9 @@ export function performCompanion(c,op,arg='',now=Date.now()){
   case 'artAwaken':{
    const st=comp.artifacts[id];if(!st)throw Error('Chưa sở hữu pháp bảo.');
    if(st.awaken>=5)throw Error('Đã thức tỉnh Khí Linh Tối Thượng (Bậc 5).');
-   const stones=180*st.awaken,ess=st.awaken;
+   const stones=artifactAwakenCost(c,id),ess=st.awaken;
    if(BigInt(c.stones)<BigInt(stones)||(c.inventory.essence||0)<ess)throw Error('Cần '+stones+' LT và '+ess+' Tụ Khí Đan.');
-   c.stones=String(BigInt(c.stones)-BigInt(stones));
-   c.inventory.essence-=ess;
+   debit(c,stones,{essence:ess});
    st.awaken++;
    st.bond=Math.min(100,st.bond+10);
    const msg='Thức tỉnh Khí Linh '+NATAL_ARTIFACTS[id].name+' Bậc '+st.awaken+'!';
@@ -549,6 +567,14 @@ export function performCompanion(c,op,arg='',now=Date.now()){
   }
   default:throw Error('Thao tác đồng hành không hợp lệ.');
  }
+}
+
+export function performCompanion(c,op,arg='',now=Date.now()){
+ const id=String(arg).split(':')[0],kind=String(op).startsWith('pet')?'pet':String(op).startsWith('puppet')?'puppet':String(op).startsWith('art')?'artifact':null;
+ const before=companionLedger(c)&&kind?{stones:c.stones,inventory:{...c.inventory},energy:c.companions?.puppets?.[id]?.energy}:null;
+ const result=performCompanionRaw(c,op,arg,now);
+ if(before)observeCompanionInvestment(c,kind,id,before,now);
+ return result;
 }
 
 export function validCompanions(comp){
@@ -561,14 +587,16 @@ export function validCompanions(comp){
  for(const [id,p] of Object.entries(comp.pets)){
   if(!own(BEAST_SPECIES,id)||!obj(p)||p.id!==id||!int(p.rarity,0,9)||!int(p.realm,0,10)||!int(p.level,1,60)||!int(p.qi,0,999999999))return false;
   if(!Array.isArray(p.skills)||p.skills.length!==3||!p.skills.every(v=>int(v,1,10)))return false;
-  if(!obj(p.gear)||!Object.keys(PET_SLOTS).every(k=>obj(p.gear[k])&&int(p.gear[k].lv,0,50)&&int(p.gear[k].r,0,9)))return false;
+  if(p.qiCarry!==undefined&&!int(p.qiCarry,0,999999))return false;
+  if(!obj(p.gear)||!Object.keys(PET_SLOTS).every(k=>['crest','hoof'].includes(k)&&p.gear[k]===undefined||obj(p.gear[k])&&int(p.gear[k].lv,0,50)&&int(p.gear[k].r,0,9)))return false;
  }
  for(const [id,pp] of Object.entries(comp.puppets)){
-  if(!own(PUPPET_SPECIES,id)||!obj(pp)||pp.id!==id||!int(pp.rarity,0,9)||!int(pp.tier,0,10)||!int(pp.level,1,60)||!int(pp.energy,0,1000))return false;
+  if(!own(PUPPET_SPECIES,id)||!obj(pp)||pp.id!==id||!int(pp.rarity,0,9)||!int(pp.tier,0,10)||!int(pp.level,1,60)||!int(pp.energy,0,comp.master?10000000:1000))return false;
+  if(pp.energyCarry!==undefined&&!int(pp.energyCarry,0,999999))return false;
   if(!Array.isArray(pp.skills)||pp.skills.length!==3||!pp.skills.every(v=>int(v,1,10)))return false;
-  if(!obj(pp.parts)||!Object.keys(PUPPET_SLOTS).every(k=>obj(pp.parts[k])&&int(pp.parts[k].lv,0,50)&&int(pp.parts[k].r,0,9)))return false;
+  if(!obj(pp.parts)||!Object.keys(PUPPET_SLOTS).every(k=>['servo','battery'].includes(k)&&pp.parts[k]===undefined||obj(pp.parts[k])&&int(pp.parts[k].lv,0,50)&&int(pp.parts[k].r,0,9)))return false;
  }
  for(const [id,lv] of Object.entries(comp.formations))if(!own(BATTLE_FORMATIONS,id)||!int(lv,1,10))return false;
  for(const [id,st] of Object.entries(comp.artifacts))if(!own(NATAL_ARTIFACTS,id)||!obj(st)||!int(st.level,1,30)||!int(st.awaken,1,5)||!int(st.bond,0,100))return false;
- return true;
+ return validCompanionDevelopment(comp);
 }

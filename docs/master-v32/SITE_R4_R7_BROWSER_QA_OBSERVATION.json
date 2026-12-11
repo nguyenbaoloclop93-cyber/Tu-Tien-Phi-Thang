@@ -1,0 +1,295 @@
+{
+  "kind": "SITE_R4_R7_BROWSER_EXECUTION_OBSERVATION",
+  "runtime_source_sha": "0cbffbe7f2a6f4fb427e5488b10422f24b03bfd9",
+  "qa_execution_head": "0cbffbe7f2a6f4fb427e5488b10422f24b03bfd9",
+  "release": "0.4.27-site-r4-r7",
+  "execution": {
+    "status": "PASS",
+    "started_at": "2026-12-11T03:33:17.854Z",
+    "finished_at": "2026-12-11T03:33:49.184Z",
+    "top_level_checks": 113,
+    "passed": 113,
+    "failed": 0,
+    "first_r7_execution": true,
+    "nested_migration_scenarios": {
+      "passed": 17,
+      "failed": 0
+    },
+    "nested_npc_portrait_checks": {
+      "altar": 11,
+      "storyteller": 11,
+      "failed": 0
+    },
+    "runner_errors": [],
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "origin": "http://127.0.0.1:4173",
+    "runtime_prefix": "/site-r4-qa-f82c910a52fadbfe/",
+    "synthetic_only": true,
+    "browser_control": "Supported cloud CUA and Sites preview host, fresh account scope and separate top-level writer peer"
+  },
+  "source_start": {
+    "source": {
+      "sha256": "2e17ddf48de34c3033a58dd0a8adf7b4256cc2c80b1108480b5b19411e3457c8",
+      "files": 619
+    },
+    "gitHead": "0cbffbe7f2a6f4fb427e5488b10422f24b03bfd9",
+    "harnessSHA256": "64d50b1d5d0a4a35cda282fef2f4343f168fcaca1577934f27f6032af9748879",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T03:33:17.848Z"
+  },
+  "source_end": {
+    "source": {
+      "sha256": "2e17ddf48de34c3033a58dd0a8adf7b4256cc2c80b1108480b5b19411e3457c8",
+      "files": 619
+    },
+    "gitHead": "0cbffbe7f2a6f4fb427e5488b10422f24b03bfd9",
+    "harnessSHA256": "64d50b1d5d0a4a35cda282fef2f4343f168fcaca1577934f27f6032af9748879",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T03:33:49.325Z"
+  },
+  "runtime_binding": {
+    "runtime_stable_during_run": true,
+    "direct_runtime_files": 619,
+    "direct_runtime_sha256": "2e17ddf48de34c3033a58dd0a8adf7b4256cc2c80b1108480b5b19411e3457c8",
+    "algorithm": "Sorted relative dist path, NUL, exact file bytes, NUL; excludes generated server/QA host files",
+    "runtime_source_commit": "0cbffbe7f2a6f4fb427e5488b10422f24b03bfd9",
+    "observed_qa_head": "0cbffbe7f2a6f4fb427e5488b10422f24b03bfd9",
+    "manifest_files_verified_via_browser_http": 618,
+    "manifest_runtime_sha256": "7186118fda041fda4ae9b46345e3b742088f01a4c42973df226008e1ef705fa1",
+    "count_difference": "Direct digest includes release.json; the manifest declares the other618 files.",
+    "executed_harness_sha256": "64d50b1d5d0a4a35cda282fef2f4343f168fcaca1577934f27f6032af9748879",
+    "storage_helper_sha256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986"
+  },
+  "delta_evidence": [
+    {
+      "name": "Twenty forest quest descriptions render once and canonical UI claims persist the same chapter endpoint",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "existingMainIds": 20,
+        "legacyObjectivesPreserved": 4,
+        "newCampaignTitles": 16,
+        "descriptionsOnceEach": 20,
+        "firstTitle": "Tống An đọc dấu rừng",
+        "firstTarget": "master.npc.forest.guide",
+        "firstNPCVisitedAndTalkedThroughUI": true,
+        "firstReward": 14,
+        "canonicalClaimsPersisted": 20,
+        "totalReward": 404,
+        "chapterEndpoint": "master.quest.01.main.20",
+        "chapterProofPersisted": true,
+        "priorVillageProofPreserved": true,
+        "replayedEndingCurrentUnchanged": true,
+        "unknownFieldsPreserved": true,
+        "pureRender": true,
+        "mobileWidths": [
+          320,
+          375
+        ],
+        "fixture": "Stage1 and previous-village progress are provisioned with real DB canonical claims before the forest reward baseline. Forest legacy objectives and remaining campaign progress are provisioned; all20 forest claims commit through real IndexedDB. Forest main05 visit/talk/claim uses actual campaign UI controls. Natural full progression is not claimed."
+      }
+    },
+    {
+      "name": "Ben Truc unlock and visit render its exact area image with readable mobile prose and persistent fallback",
+      "status": "PASS",
+      "detail": {
+        "id": "master.area.village.road",
+        "path": "./assets/areas/ben-truc-v1.webp",
+        "natural": [
+          1440,
+          480
+        ],
+        "realIndexedDB": true,
+        "lockedVisitNoWrite": true,
+        "canonicalFirstClaimReward": 10,
+        "canonicalVisitPersisted": true,
+        "widths": [
+          {
+            "viewport": 320,
+            "frame": [
+              281,
+              185
+            ],
+            "image": [
+              279,
+              183
+            ],
+            "titleAndDescriptionWithinFrame": true
+          },
+          {
+            "viewport": 375,
+            "frame": [
+              336,
+              185
+            ],
+            "image": [
+              334,
+              183
+            ],
+            "titleAndDescriptionWithinFrame": true
+          },
+          {
+            "viewport": 768,
+            "frame": [
+              729,
+              210
+            ],
+            "image": [
+              727,
+              208
+            ],
+            "titleAndDescriptionWithinFrame": true
+          },
+          {
+            "viewport": 1366,
+            "frame": [
+              1327,
+              210
+            ],
+            "image": [
+              1325,
+              208
+            ],
+            "titleAndDescriptionWithinFrame": true
+          }
+        ],
+        "lazyOnly": true,
+        "notCachedBeforeFirstDemand": true,
+        "cachedAfterBrowserLoad": true,
+        "loading": "eager forced by QA before decode",
+        "nativeViewportLazySchedulingClaimed": false,
+        "failureKeepsGlyphTitleAndDescription": true,
+        "noAlternateImageOnFailure": true,
+        "cachedRedraw": true,
+        "characterAndEnvelopeUnchangedByRendering": true,
+        "unlockClaimReplayCurrentUnchanged": true,
+        "expectedHTTPFailure": "/_qa/intentional-missing-ben-truc.webp",
+        "readability": "DOM geometry, visible text, font-size floor and retained gradient verified; visual mobile review is reported separately.",
+        "cacheScope": "Empty cache before this explicit image demand and populated cache after browser decode; native viewport-triggered lazy activation is not claimed."
+      }
+    },
+    {
+      "name": "Forced decode of current UI images completes within a bounded time",
+      "status": "PASS",
+      "detail": {
+        "images": 2,
+        "loading": "eager forced by QA for this DOM snapshot",
+        "timeoutMs": 15000,
+        "naturalLazyLoadingClaimed": false
+      }
+    },
+    {
+      "name": "Site PWA precaches shell and caches item SVG only after demand",
+      "status": "PASS",
+      "detail": {
+        "release": "0.4.27-site-r4-r7",
+        "cache": "tu-tien-shell-0.4.27-site-r4-r7",
+        "precacheCount": 191,
+        "lazySVG": 377,
+        "lazyWebP": 49,
+        "firstDemand": "./assets/items/anThanHuongNang.svg",
+        "identityExcluded": true
+      }
+    },
+    {
+      "name": "Final Site runtime manifest and all declared bytes match browser HTTP hashes",
+      "status": "PASS",
+      "detail": {
+        "release": "0.4.27-site-r4-r7",
+        "checked": 618,
+        "runtimeSha256": "7186118fda041fda4ae9b46345e3b742088f01a4c42973df226008e1ef705fa1"
+      }
+    }
+  ],
+  "visual_observation": {
+    "status": "VERIFIED",
+    "method": "Cloud browser screenshot from completed synthetic worldView fixture, inspected after the suite",
+    "viewport_type": "Same-origin iframe375 CSS pixels wide in a desktop QA dashboard",
+    "area_id": "master.area.village.road",
+    "image_path": "./assets/areas/ben-truc-v1.webp",
+    "observed": "Bến Trúc title and three-line description are readable over the shaded bamboo-road scene. No clipping or overlap in the banner; travel controls below fit the narrow layout.",
+    "loading_scope": "Fixture forces eager before browser decode; first-demand cache state is verified, not automatic lazy activation from viewport position.",
+    "screenshot": {
+      "path": "docs/master-v32/assets/SITE_R4_R7_BEN_TRUC_MOBILE_375.jpg",
+      "sha256": "11863c8a4d7a6f5ad6e995dd1f5d943ba2226f6e8cefebca37b1cb36cf7b6879",
+      "bytes": 57535
+    },
+    "screenshot_dimensions": [
+      1348,
+      926
+    ],
+    "source_sha": "0cbffbe7f2a6f4fb427e5488b10422f24b03bfd9",
+    "harness_sha256": "64d50b1d5d0a4a35cda282fef2f4343f168fcaca1577934f27f6032af9748879",
+    "capture_note": "Captured after the run on its retained fixture. The same JPEG bytes were saved and copied to repository evidence without image editing or a second capture."
+  },
+  "console_observation": {
+    "method": "Tab dev.logs error/warn, limit500, filtered to recorded execution timestamps",
+    "returned_all": 149,
+    "returned_within_run": 18,
+    "extension_metadata_errors_within_run": 18,
+    "non_extension_entries_within_run": 0,
+    "scope": "Only returned entries in this execution interval. Harness errors records caught runner errors, not a global page-error listener."
+  },
+  "artifacts": {
+    "SITE_R4_R7_BROWSER_QA.json": {
+      "path": "docs/master-v32/SITE_R4_R7_BROWSER_QA.json",
+      "sha256": "93b3a410cfe48b7863bfdcefc7fc6232997f76c775fd51fc6c956ad5a17c5b25",
+      "bytes": 61895
+    },
+    "SITE_R4_R7_BEN_TRUC_MOBILE_375.jpg": {
+      "path": "docs/master-v32/assets/SITE_R4_R7_BEN_TRUC_MOBILE_375.jpg",
+      "sha256": "11863c8a4d7a6f5ad6e995dd1f5d943ba2226f6e8cefebca37b1cb36cf7b6879",
+      "bytes": 57535
+    }
+  },
+  "prior_reports_preserved": [
+    {
+      "path": "docs/master-v32/SITE_R4_BROWSER_QA.json",
+      "sha256": "7fe46051a02ac064274736242f461d07fc81da9858cea62c63752fdc35bc8401",
+      "bytes": 25146
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R2_BROWSER_QA.json",
+      "sha256": "8fdd5afd2cd40bf45bc16fd14c3f8f14bddcd891b3101547ba29ecb32fe894ba",
+      "bytes": 28780
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R3_BROWSER_QA.json",
+      "sha256": "1d7a365a89562d03773aad681eee65e882be75bdba23b9f8314d270cbf006496",
+      "bytes": 38841
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R4_BROWSER_QA.json",
+      "sha256": "1ddce0fe562800d0fe073ac8335737509f6b7ab199d3eecc9359b08d9696acb1",
+      "bytes": 47450
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R5_BROWSER_QA.json",
+      "sha256": "a87ab045961a56de0cc04f2284a73e5b28b089f9c05ee902501d9e86503e19b5",
+      "bytes": 54853
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R6_BROWSER_QA.json",
+      "sha256": "a542131c57232cfa7cc4f917b55eca5d788fc26fc691b339636e3d012167ccd7",
+      "bytes": 58214
+    }
+  ],
+  "limitations": [
+    "Chromium cloud browser; responsive widths use same-origin iframe CSS viewport, not Android/iOS devices.",
+    "Writer peer is a separate top-level browser tab when opened as instructed; the report records the actual route.",
+    "Provisioned fixtures validate contracts, not natural progression or long-term economy balance.",
+    "PWA outage is server-side connection failure limited to the QA prefix; physical airplane-mode, service-worker upgrade across releases and Safari/Firefox are not verified.",
+    "Quota exception is deliberately injected into this dashboard realm; the IndexedDB transaction and rollback are real.",
+    "The forest fixture provisions stage1 and previous village progress, then commits actual canonical previous-chapter claims before the forest reward baseline. This does not claim natural progression.",
+    "All20 forest claims use real IndexedDB and canonical mutations. The main05 visit, talk and claim use actual campaign controls; other progress requirements are provisioned explicitly.",
+    "Repeated ending and unlock claims are reported as current-state unchanged where tested; this is not a blanket no-write claim about outer envelope revisions.",
+    "The area banner fixture explicitly sets image.loading=eager before decode. Empty cache before request and populated cache after load are observed, but native viewport-triggered lazy scheduling is not established.",
+    "Natural image dimensions1440x480 are distinct from CSS layout. Actual inner frame boxes were checked at320,375,768,1366 pixels with object-fit:cover.",
+    "The visual screenshot is a375px iframe in a desktop QA dashboard, not a physical mobile device.",
+    "The generic current-UI image snapshot also forces eager decoding with a15000ms bound; separate first-demand cache checks are retained.",
+    "Caught runner errors and returned console logs are scoped evidence, not a global page-error listener.",
+    "This is exact-byte local candidate QA, not official Site publication or protected Vercel Preview gameplay.",
+    "Later development batches remain separate and require their own integrated QA."
+  ],
+  "release_state": "NOT_RELEASED; scoped R7 candidate QA only"
+}

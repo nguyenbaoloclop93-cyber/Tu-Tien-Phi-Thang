@@ -1,3 +1,5 @@
+> **Mốc phát triển hiện tại — 10/12/2026:** V0.4.12 · Đạo Lộ Phàm Giới, tích hợp theo các gói song song của TTPT-PHAM-GIOI-300-R3 trên Site V0.4.11. [Chỉ mục 300 ID](docs/PHAM_GIOI_R3_INDEX.md) phân biệt hành vi mới, tái sử dụng, điều chỉnh và phần còn thiếu; 300 ID truy vết không đồng nghĩa 300 tính năng mới đã hoàn tất. Giữ bộ luật tu luyện Beta, Save8, DB3; chính sách ghi mới OPT3 bảo toàn bản gốc OPT1/OPT2. Đọc [AGENTS.md](AGENTS.md) và [checkpoint Site](docs/SITES_CHECKPOINT.json) trước khi tiếp tục. Các phiên bản bên dưới là lịch sử.
+
 # Tu Tiên Phi Thăng
 
 ## V0.4.0-rc.1 – Thiên Tài Địa Bảo

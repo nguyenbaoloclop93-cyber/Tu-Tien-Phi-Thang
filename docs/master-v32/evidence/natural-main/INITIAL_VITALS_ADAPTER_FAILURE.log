@@ -1,0 +1,17 @@
+file:///workspace/scratch/0ada2ece7c89/natural-progression-r17/dist/game/storage.js:121
+  if (!validCampaign(c) || !validMasterOps(c) || !validOwnerEquipment(c) || !validSys || !validComp || !validCx || !validMs || !validStoryData || !validMasterState(c.master) || !validOfflineRun(c.offlineRun) || !validPlan || !ok || !validAdventure(c) || !validDao(c) || !validTrades(c) || !validExpansion(c) || !validOptimization(c) || !validPhamGioi(c) || c.hp > stats(c).hp || c.journey.mp>stats(c).mana)throw Error('Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.');
+                                                                                                                                                                                                                                                                                                                                                                                                                            ^
+
+Error: Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.
+    at readSave (file:///workspace/scratch/0ada2ece7c89/natural-progression-r17/dist/game/storage.js:121:413)
+    at apply (file:///workspace/scratch/0ada2ece7c89/natural-progression-r17/qa/natural-main-progression.mjs:39:121)
+    at develop (file:///workspace/scratch/0ada2ece7c89/natural-progression-r17/qa/natural-main-progression.mjs:49:3)
+    at fight (file:///workspace/scratch/0ada2ece7c89/natural-progression-r17/qa/natural-main-progression.mjs:64:3)
+    at fundAndGather (file:///workspace/scratch/0ada2ece7c89/natural-progression-r17/qa/natural-main-progression.mjs:73:28)
+    at grow (file:///workspace/scratch/0ada2ece7c89/natural-progression-r17/qa/natural-main-progression.mjs:89:74)
+    at runNaturalMainProgression (file:///workspace/scratch/0ada2ece7c89/natural-progression-r17/qa/natural-main-progression.mjs:117:50)
+    at file:///workspace/scratch/0ada2ece7c89/natural-progression-r17/qa/natural-main-progression.mjs:160:22
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+
+Node.js v24.24.0

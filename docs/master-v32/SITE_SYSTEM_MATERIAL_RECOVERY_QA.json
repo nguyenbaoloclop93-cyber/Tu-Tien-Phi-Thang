@@ -1,0 +1,108 @@
+{
+  "task_id": "SITE-SYSTEM-MATERIAL-DEBIT-RECOVERY",
+  "base_sha": "c9015d03bc3fc14dd35ce61784fc988395070a06",
+  "base_dist_equivalent_to": "97f9024b0d3d5e7c114d59a06e72f3da686cb3d0",
+  "base_dist_equivalence_verified": true,
+  "status": "COMPONENT_VERIFIED_NOT_RELEASED",
+  "lost_prior_component_sha": "17345d51dbd5a7488d50bf8ae1e0801dd2696b8d",
+  "old_commit_recreated": false,
+  "runtime_exact_prior_patch": true,
+  "runtime_files": [
+    {
+      "path": "dist/game/systems.js",
+      "bytes": 28227,
+      "sha256": "2ed6d8f61ac1cb824a76646701c445ff80327704f422a70d6dc664e8342dccf1"
+    },
+    {
+      "path": "dist/ui/systems-views.js",
+      "bytes": 19050,
+      "sha256": "b4f8db23f034c7204bad6b82473c26a53a228f5be4289bbd149b4b9cd23d2882"
+    }
+  ],
+  "baseline_test": {
+    "passed": 3,
+    "failed": 14,
+    "skipped": 0,
+    "note": "Fresh reconstructed tests; do not substitute the historical pre-reset 4/13 result."
+  },
+  "candidate_test": {
+    "passed": 17,
+    "failed": 0,
+    "skipped": 0
+  },
+  "affected_test": {
+    "passed": 70,
+    "failed": 0,
+    "skipped": 0,
+    "command": "node --test tests/site-system-material-debit.test.js tests/systems.test.js tests/bag.test.js tests/site-opt-material-integrity.test.js tests/r4-trade-auto-protection.test.js tests/sites-beta-storage.test.js tests/sites-beta-gameplay-golden.test.js"
+  },
+  "lint": {
+    "status": "PASS",
+    "modules": 291,
+    "relativeImports": 1173
+  },
+  "build": {
+    "status": "PASS",
+    "localReferences": 1271,
+    "packagedFiles": 619
+  },
+  "evidence": [
+    {
+      "path": "tests/fixtures/system-material-positive-baseline.json",
+      "bytes": 112807,
+      "sha256": "0332ee436de7c130e58a16e1616787a6578c7576e4b4aa7034146d307a7fd454"
+    },
+    {
+      "path": "docs/master-v32/evidence/SYSTEM_MATERIAL_BASELINE_RECOVERY.json",
+      "bytes": 184821,
+      "sha256": "7b03508bd9c5103aef87de72644b30ecae817464229d41dbb5789d7a84016faa"
+    }
+  ],
+  "logs": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/system-material-recovery-baseline-tests.log",
+      "bytes": 16705,
+      "sha256": "1279cd180229d9b7d03920fb1e36d588f377267154546b03b8dd585fbaa2be15"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/system-material-recovery-candidate-tests.log",
+      "bytes": 2026,
+      "sha256": "aac4e95ce70a2c5ab720799ebe2ed6460ffe579abd798d6d7e6c7493ea064bd9"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/system-material-recovery-affected-tests.log",
+      "bytes": 7257,
+      "sha256": "a03c7e866cf61cc8fa02990f12f2deac8d59d82d6df9825a02e2cf407bfafe33"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/system-material-recovery-lint.log",
+      "bytes": 286,
+      "sha256": "b90290e90dc643c4229e8b2514ecb1762e805d9ae6955eb9fc0bacfc34afb086"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/system-material-recovery-build.log",
+      "bytes": 302,
+      "sha256": "a5b32de98a6d25bee4a5ada34d6e854ed9e8a02a1afeb20b242add3c5bccbc6a"
+    }
+  ],
+  "contracts": {
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "noSchemaChange": true,
+    "noIdChange": true,
+    "noCostChange": true,
+    "noGrowthChange": true,
+    "manualFavoriteStarRareAllowed": true,
+    "zeroMaterialCaveLevelsAllowed": true,
+    "fullStateGoldens": 5,
+    "goldenProjection": false,
+    "rngUnchanged": true,
+    "sourceIncludesRealCraftFixture": true
+  },
+  "limits": [
+    "Node transaction surrogate is not an IndexedDB browser test.",
+    "Full integration regression, release cache generation and browser QA belong to the parent source batch."
+  ],
+  "pushPerformed": false,
+  "publishPerformed": false
+}

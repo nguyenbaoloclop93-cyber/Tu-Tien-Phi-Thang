@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-R13-ALTAR-STORY-01",
+  "status": "IMPLEMENTED_NODE_VERIFIED_BROWSER_PENDING",
+  "baseSHA": "c2b08f680a55bfd9325b09ae976d1f55827e1fe7",
+  "sourceSHA": "COMMIT_CONTAINING_THIS_REPORT",
+  "scope": {
+    "realm": 10,
+    "areaId": "altar",
+    "chapter": "Thiên Môn Tái Khải",
+    "existingMainIds": 20,
+    "legacyObjectiveLabelsPreserved": 4,
+    "earlierAuthoredTextsPreserved": 200,
+    "mainCount": 220,
+    "sideCount": 330,
+    "npcCount": 200,
+    "fullR4Acceptance": false
+  },
+  "acceptance": {
+    "mechanics550Sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "outside530FullRowsSha256": "7d2cbef1896b9e8df701b353301dd1bfdc21f48dc3f847e1865b7e077bdc169b",
+    "earlierAuthoredFullRowsSha256": "c82db95a6a135acf77796ef60df922cf03b452bd87d44794b0a037898ab06ea0",
+    "allNpcSha256": "dec6908e2270b5eff7d956775ec6fe8b0e14417ce1f2174ed70e58d92101283e",
+    "canonicalRewardStones": 1340,
+    "main20EndingProof": true,
+    "replayRefused": true,
+    "pureViews": true,
+    "textLengths": {
+      "min": 118,
+      "max": 141,
+      "titleMax": 29
+    }
+  },
+  "tests": {
+    "affected": {
+      "tests": 118,
+      "passed": 118,
+      "failed": 0,
+      "skipped": 0,
+      "logSha256": "efa53291fa26a94454e19ad5faa1c05aa3cf494241fcaf9b02eb4c2c5758d7b9"
+    },
+    "preIntegration": {
+      "passed": 1,
+      "failed": 5,
+      "reason": "Authored text not yet connected to runtime catalogs",
+      "logSha256": "bab5b468d51f36ab3237da9666b043d1e53e3fa1f948659bb818fb30bbb3b52f"
+    },
+    "syntax": {
+      "status": "PASS",
+      "command": "node --check on changed runtime and test helpers"
+    },
+    "diffCheck": "PASS"
+  },
+  "ownerSha256": {
+    "dist/game/site-master/campaign-catalog.js": "9060c068e746fcb27dbc1989e2059990cf8b606743ce71c9e0ea0f20fd035f6f",
+    "dist/game/site-master/story.js": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef",
+    "tests/helpers/abyss-story-contract.js": "6505bfbb3a275a047168f971afddfdbc73ccc66618c99e0b4d81073b206a9cfb",
+    "dist/game/site-master/altar-story-copy.js": "66026d3d7301b73efe22ef9928ed7adc0d6b0b7749398ee3782e0eb7a29187f2",
+    "tests/fixtures/site-altar-story-baseline.json": "f3e7df5b6b836cc08f9790cf0f68476519dcd076155071e00f8de7c68e56d9b3",
+    "tests/helpers/altar-story-contract.js": "8c17e81cdbe4ae01ab166159d132dd0c0692f4ca3dd84a689d747731e87ecae0",
+    "tests/site-altar-story-copy.test.js": "b0ce074b026e4573b5f54c5ef287710905b171d344b871a865091711beb7624c"
+  },
+  "limits": [
+    "Prior progress is synthetic; actual reward,chapter and replay handlers are exercised. Natural progression and balance are not certified.",
+    "This changes presentation only; original220 main/330 side mechanics and all IDs are preserved.",
+    "Browser/realIndexedDB and final release validation remain integration tasks."
+  ],
+  "historicalEvidence": "All original baseline files are unchanged. Later chapter text is projected only after the complete later20-row preservation contract passes."
+}

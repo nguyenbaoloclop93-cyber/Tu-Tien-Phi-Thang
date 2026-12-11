@@ -1,0 +1,23 @@
+{
+  "status": "FAIL",
+  "kind": "RECOVERED_BROWSER_DOM_SUMMARY",
+  "sourceSHA": "458681ee4b5ba2012dd72f4cb8c0fadeeae7bf4a",
+  "startedAt": "2026-12-11T05:28:02.258Z",
+  "finishedAt": "2026-12-11T05:29:01.116Z",
+  "runtimePrefix": "/site-r4-qa-ec860dc5d38437e5/",
+  "passed": 135,
+  "failed": 2,
+  "failures": [
+    {
+      "name": "Actual browser skill effects preserve engine bytes and respect 32/16/0 DOM budgets",
+      "error": "Assertion failed"
+    },
+    {
+      "name": "R14 import preserves receipt metadata and unknown fields while a future primary never falls back",
+      "error": "Rejected import created a slot"
+    }
+  ],
+  "recovery": "First report remained in browser DOM. Server report file was overwritten by an overlapping suite using the same process scope; the full later report is retained separately. No first-run full-file claim.",
+  "second_run": "2026-12-11T05:28:19.859Z..05:29:15.008Z,125pass/12fail",
+  "fix_scope": "QA-only run ownership and CSS readiness/diagnostics; runtime remains unchanged."
+}

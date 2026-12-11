@@ -1,0 +1,76 @@
+TAP version 13
+# Subtest: exact retained report bytes and browser payload hashes agree; forged or modified continuation is refused
+ok 1 - exact retained report bytes and browser payload hashes agree; forged or modified continuation is refused
+  ---
+  duration_ms: 110.206558
+  type: 'test'
+  ...
+# Subtest: first six browser-driver objectives are feasible from the exact earned main save without grants or overrides
+ok 2 - first six browser-driver objectives are feasible from the exact earned main save without grants or overrides
+  ---
+  duration_ms: 488.324715
+  type: 'test'
+  ...
+# Subtest: the separate rollback fixture reaches an unpaid real delivery after only the first three earned claims
+ok 3 - the separate rollback fixture reaches an unpaid real delivery after only the first three earned claims
+  ---
+  duration_ms: 213.704417
+  type: 'test'
+  ...
+# Subtest: world earned-save copies retain all550 claims and every historical owner while only the top-level ID changes
+ok 4 - world earned-save copies retain all550 claims and every historical owner while only the top-level ID changes
+  ---
+  duration_ms: 46.093008
+  type: 'test'
+  ...
+# Subtest: starting another battle cannot replay a completed campaign event or unlock its reward early
+ok 5 - starting another battle cannot replay a completed campaign event or unlock its reward early
+  ---
+  duration_ms: 76.418662
+  type: 'test'
+  ...
+# Subtest: the same completed receipt remains a no-op after reload and a genuinely new receipt counts once
+ok 6 - the same completed receipt remains a no-op after reload and a genuinely new receipt counts once
+  ---
+  duration_ms: 18.065965
+  type: 'test'
+  ...
+# Subtest: historical receipt-less fights retain their prior fallback marker across the next active battle
+ok 7 - historical receipt-less fights retain their prior fallback marker across the next active battle
+  ---
+  duration_ms: 12.147912
+  type: 'test'
+  ...
+# Subtest: a new legacy completion without a receipt is accepted once using its completed fight identity
+ok 8 - a new legacy completion without a receipt is accepted once using its completed fight identity
+  ---
+  duration_ms: 26.552047
+  type: 'test'
+  ...
+# Subtest: a current combat journal cannot lose or replace its parent receipt; historical absence changes no gameplay fields
+ok 9 - a current combat journal cannot lose or replace its parent receipt; historical absence changes no gameplay fields
+  ---
+  duration_ms: 10.285145
+  type: 'test'
+  ...
+# Subtest: a fresh completed receipt survives an old counter advanced prematurely by the preceding active battle
+ok 10 - a fresh completed receipt survives an old counter advanced prematurely by the preceding active battle
+  ---
+  duration_ms: 8.548654
+  type: 'test'
+  ...
+# Subtest: uneven offline advancement cannot turn the preceding wolf into a second quest kill
+ok 11 - uneven offline advancement cannot turn the preceding wolf into a second quest kill
+  ---
+  duration_ms: 24.956545
+  type: 'test'
+  ...
+1..11
+# tests 11
+# suites 0
+# pass 11
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 1266.158236

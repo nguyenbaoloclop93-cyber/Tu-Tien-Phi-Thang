@@ -1,7 +1,7 @@
 import {
   BEAST_SPECIES, PUPPET_SPECIES, BATTLE_FORMATIONS, NATAL_ARTIFACTS,
   PET_SLOTS, PUPPET_SLOTS, getCompanions, petStats, puppetStats,
-  petQiTarget, companionsBonuses, performCompanion
+  petQiTarget, companionsBonuses, performCompanion,petTrainCost,artifactAwakenCost
 } from '../game/companions.js';
 import {evaluateSynergies} from '../game/synergy.js';
 import {syncCodex} from '../game/codex.js';
@@ -10,7 +10,7 @@ import {normalizeVitals} from '../game/stats.js';
 import {STAGES, REALMS, ROOTS, formatN, fmt, pct} from '../game/data.js';
 import {RARITIES} from '../game/items.js';
 import {ico} from './icons.js';
-import {renderArt, bannerCard} from './art.js';
+import {renderArt, renderEntityArt, bannerCard} from './art.js';
 import {ranked} from './item-label.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, x => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[x]));
@@ -75,7 +75,7 @@ function renderCompTab(c, comp, syns, tab) {
         const needStage = c.stage >= sp.minStage;
         if (!p) {
           return '<article class="panel comp-card quality-item" data-rank="' + (sp.exclusive ? 4 : 1) + '">' +
-            '<div class="comp-top">' + renderArt(sp.icon, sp.exclusive ? 4 : 1, 50, sp.exclusive ? 'ĐQ' : '') +
+            '<div class="comp-top">' + renderEntityArt('beast', sp.id, sp.icon, sp.exclusive ? 4 : 1, 50, sp.exclusive ? 'ĐQ' : '') +
             '<div><h3>' + ranked(sp.name, sp.exclusive ? 4 : 1) + '</h3>' +
             '<small>' + (sp.exclusive ? '★ Độc quyền ' + REALMS[sp.realm] + ' · ' : '') + ROOTS[sp.element].name + ' · Mở: ' + STAGES[sp.minStage].title + '</small></div></div>' +
             '<p class="muted">' + esc(sp.desc) + '</p>' +
@@ -87,11 +87,11 @@ function renderCompTab(c, comp, syns, tab) {
         }
         const needLv = Math.min(60, 5 + p.realm * 5);
         const targetQi = petQiTarget(p);
-        const trainCost = Math.round(14 * (1 + p.level * .2) * (1 + p.realm * .5));
+        const trainCost = petTrainCost(c,sp.id);
         const breakStones = 80 * (p.realm + 1), breakCores = 1 + Math.floor(p.realm / 2);
         const rarStones = 90 * (p.rarity + 1), rarCores = 1 + p.rarity;
         return '<article class="panel comp-card quality-item ' + (isActive ? 'chosen' : '') + '" data-rank="' + p.rarity + '">' +
-          '<div class="comp-top">' + renderArt(sp.icon, p.rarity, 54, isActive ? 'CHIẾN' : '') +
+          '<div class="comp-top">' + renderEntityArt('beast', sp.id, sp.icon, p.rarity, 54, isActive ? 'CHIẾN' : '') +
           '<div><h3>' + ranked(sp.name, p.rarity) + '</h3>' +
           '<small>' + RARITIES[p.rarity] + ' · ' + REALMS[p.realm] + ' · Cấp ' + p.level + '/60</small></div></div>' +
           '<div class="comp-stats"><span>HP ' + formatN(ps.hp) + '</span><span>ATK ' + formatN(ps.atk) + '</span><span>DEF ' + formatN(ps.def) + '</span><span>SPD ' + ps.speed + '</span></div>' +
@@ -102,13 +102,13 @@ function renderCompTab(c, comp, syns, tab) {
           action('comp:petBreak:' + sp.id, 'Đột phá (' + breakStones + ' LT, ' + breakCores + ' YĐ)', 'sparkle', 'btn secondary', dis(p.realm >= 10 || p.level < needLv || BigInt(c.stones) < BigInt(breakStones) || (c.inventory.beastCore || 0) < breakCores)) +
           action('comp:petRarity:' + sp.id, 'Nâng phẩm (' + rarStones + ' LT, ' + rarCores + ' YĐ)', 'crown', 'btn secondary', dis(p.rarity >= 9 || BigInt(c.stones) < BigInt(rarStones) || (c.inventory.beastCore || 0) < rarCores)) +
           '</div>' +
-          '<details class="fold"><summary>Trang bị thú (4 ô) & Kỹ năng (3)</summary>' +
+          '<details class="fold"><summary>Trang bị thú (6 ô) & Kỹ năng (3)</summary>' +
           '<div class="sys-list">' +
           Object.entries(PET_SLOTS).map(([slotId, slotName]) => {
-            const sl = p.gear[slotId];
+            const sl = p.gear[slotId]||{lv:0,r:0};
             const stCost = 18 + sl.lv * 12, matCost = 1 + Math.floor(sl.lv / 3);
             return '<div class="sys-row"><div><b>' + slotName + ' +' + sl.lv + '</b><small>' + RARITIES[sl.r] + '</small></div>' +
-              action('comp:petGear:' + sp.id + ':' + slotId, '+1 (' + stCost + ' LT, ' + matCost + ' Đá)', 'hammer', 'btn secondary', dis(sl.lv >= 50 || BigInt(c.stones) < BigInt(stCost) || (c.inventory.mat01 || 0) < matCost)) + '</div>';
+              action('comp:petGear:' + sp.id + ':' + slotId, c.ownerEquipment?.loadouts?.['pet/'+sp.id]?.[slotId]?'Dùng thú trang vật phẩm':'+1 (' + stCost + ' LT, ' + matCost + ' Đá)', 'hammer', 'btn secondary', dis(c.ownerEquipment?.loadouts?.['pet/'+sp.id]?.[slotId]||sl.lv >= 50 || BigInt(c.stones) < BigInt(stCost) || (c.inventory.mat01 || 0) < matCost)) + '</div>';
           }).join('') +
           sp.skills.map((skName, idx) => {
             const lv = p.skills[idx] || 1, skCost = 35 * lv;
@@ -131,7 +131,7 @@ function renderCompTab(c, comp, syns, tab) {
         const craftMats = 5 + Math.floor(sp.minStage / 2);
         if (!pp) {
           return '<article class="panel comp-card quality-item" data-rank="3">' +
-            '<div class="comp-top">' + renderArt(sp.icon, 3, 50) +
+            '<div class="comp-top">' + renderEntityArt('puppet', sp.id, sp.icon, 3, 50) +
             '<div><h3>' + ranked(sp.name, 3) + '</h3>' +
             '<small>' + ROOTS[sp.element].name + ' · Mở: ' + STAGES[sp.minStage].title + '</small></div></div>' +
             '<p class="muted">' + esc(sp.desc) + '</p>' +
@@ -145,7 +145,7 @@ function renderCompTab(c, comp, syns, tab) {
         const tierStones = 140 * (pp.tier + 1), tierMats = 4 + pp.tier * 2;
         const rarStones = 160 * (pp.rarity + 1), rarMat20 = 1 + Math.floor(pp.rarity / 2);
         return '<article class="panel comp-card quality-item ' + (isActive ? 'chosen' : '') + '" data-rank="' + pp.rarity + '">' +
-          '<div class="comp-top">' + renderArt(sp.icon, pp.rarity, 54, isActive ? 'CHIẾN' : '') +
+          '<div class="comp-top">' + renderEntityArt('puppet', sp.id, sp.icon, pp.rarity, 54, isActive ? 'CHIẾN' : '') +
           '<div><h3>' + ranked(sp.name, pp.rarity) + '</h3>' +
           '<small>' + RARITIES[pp.rarity] + ' · Tiến giai Bậc ' + pp.tier + '/10 · Cấp ' + pp.level + '/60</small></div></div>' +
           '<div class="comp-stats"><span>HP ' + formatN(ps.hp) + '</span><span>ATK ' + formatN(ps.atk) + '</span><span>DEF ' + formatN(ps.def) + '</span><span>SPD ' + ps.speed + '</span></div>' +
@@ -155,11 +155,11 @@ function renderCompTab(c, comp, syns, tab) {
           action('comp:puppetTier:' + sp.id, 'Tiến giai (' + tierStones + ' LT, ' + tierMats + ' Đá)', 'sparkle', 'btn secondary', dis(pp.tier >= 10 || BigInt(c.stones) < BigInt(tierStones) || (c.inventory.mat01 || 0) < tierMats)) +
           action('comp:puppetRarity:' + sp.id, 'Nâng phẩm (' + rarStones + ' LT, ' + rarMat20 + ' HT)', 'crown', 'btn secondary', dis(pp.rarity >= 9 || BigInt(c.stones) < BigInt(rarStones) || (c.inventory.mat20 || 0) < rarMat20)) +
           '</div>' +
-          '<details class="fold"><summary>4 Linh kiện cơ quan & 3 Lõi kỹ năng</summary><div class="sys-list">' +
+          '<details class="fold"><summary>6 Linh kiện cơ quan & 3 Lõi kỹ năng</summary><div class="sys-list">' +
           Object.entries(PUPPET_SLOTS).map(([slotId, slotName]) => {
-            const sl = pp.parts[slotId], stC = 26 + sl.lv * 16, mtC = 2 + Math.floor(sl.lv / 2);
+            const sl = pp.parts[slotId]||{lv:0,r:0}, stC = 26 + sl.lv * 16, mtC = 2 + Math.floor(sl.lv / 2);
             return '<div class="sys-row"><div><b>' + slotName + ' +' + sl.lv + '</b><small>' + RARITIES[sl.r] + '</small></div>' +
-              action('comp:puppetGear:' + sp.id + ':' + slotId, '+1 (' + stC + ' LT, ' + mtC + ' Đá)', 'hammer', 'btn secondary', dis(sl.lv >= 50 || BigInt(c.stones) < BigInt(stC) || (c.inventory.mat01 || 0) < mtC)) + '</div>';
+              action('comp:puppetGear:' + sp.id + ':' + slotId, c.ownerEquipment?.loadouts?.['puppet/'+sp.id]?.[slotId]?'Dùng cấu kiện vật phẩm':'+1 (' + stC + ' LT, ' + mtC + ' Đá)', 'hammer', 'btn secondary', dis(c.ownerEquipment?.loadouts?.['puppet/'+sp.id]?.[slotId]||sl.lv >= 50 || BigInt(c.stones) < BigInt(stC) || (c.inventory.mat01 || 0) < mtC)) + '</div>';
           }).join('') +
           sp.skills.map((skName, idx) => {
             const lv = pp.skills[idx] || 1, skCost = 50 * lv;
@@ -207,7 +207,7 @@ function renderCompTab(c, comp, syns, tab) {
             '</div></article>';
         }
         const refStones = 35 + st.level * 18, refMats = 1 + Math.floor(st.level / 3);
-        const awkStones = 180 * st.awaken, awkEss = st.awaken;
+        const awkStones = artifactAwakenCost(c,art.id), awkEss = st.awaken;
         return '<article class="panel comp-card quality-item ' + (isActive ? 'chosen' : '') + '" data-rank="' + Math.min(9, 3 + st.awaken) + '">' +
           '<div class="comp-top">' + renderArt(art.icon, Math.min(9, 3 + st.awaken), 54, 'T' + st.level) +
           '<div><h3>' + ranked(art.name, Math.min(9, 3 + st.awaken)) + '</h3>' +

@@ -1,3 +1,5 @@
+> **Mốc phát triển hiện tại — 10/12/2026:** phát triển từ ChatGPT Site, tích hợp tính năng Beta trên nền v0.4.9 theo yêu cầu chủ dự án. Đọc [hướng dẫn làm việc](AGENTS.md), [đối chiếu Beta](docs/SITES_BETA_COMPARISON.md) và checkpoint Sites mới nhất. Nội dung các phiên bản bên dưới là lịch sử.
+
 # Bàn giao Tu Tiên Phi Thăng
 
 ## V0.4.1-rc.1 · READY_FOR_QA

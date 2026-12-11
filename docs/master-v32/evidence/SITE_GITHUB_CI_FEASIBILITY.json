@@ -1,0 +1,150 @@
+{
+  "schemaVersion": 1,
+  "project": "Tu Tiên Phi Thăng",
+  "taskId": "SITE-NATIVE-GITHUB-CI-FEASIBILITY",
+  "mode": "READ_ONLY",
+  "generatedAt": "2026-12-11T03:31:37.958917+00:00",
+  "status": "FEASIBLE_SEPARATE_SNAPSHOT_NOT_EXECUTED",
+  "sourceScope": {
+    "nativeCandidateAnalyzed": "dea502b298e47fe601821cb9c0508edbd32b9666",
+    "nativeTree": "8aae6d0982edf5b154cae06de668c5fd940123a1",
+    "nativeProtectedBaseline": "89f45f209d249941141a7fed73ecb0fa2028c831",
+    "githubHeadAnalyzed": "240208315a878c18853387952482828ec32c2082",
+    "note": "Blob counts are the immutable R5 candidate, not a recalculation for later R6/R7/R8. R6 transport1b83 was separately completed after this read-only analysis."
+  },
+  "remoteFindings": {
+    "githubSiteBranchSearch": "No branches returned for site; cursor null.",
+    "githubDevelopmentBranches": [
+      "development/ai-studio-base",
+      "development/ai-studio-v049-recovery",
+      "development/consolidated-source",
+      "development/master-v32-parallel",
+      "development/sandbox-v1",
+      "development/ultimate-completion-r4",
+      "development/v0.4.1-g4",
+      "development/v0.4.1-g8-receipt-fix",
+      "development/v0.4.3"
+    ],
+    "branchesPagination": "Followed opaque OQ cursor; final page empty/cursor null.",
+    "nativeCommitLookups": {
+      "89f45f209d249941141a7fed73ecb0fa2028c831": "422 No commit found",
+      "dea502b298e47fe601821cb9c0508edbd32b9666": "422 No commit found",
+      "88ed459185e77bcc6769fac63d01bedbf63e38e3": "422 No commit found"
+    },
+    "sharedBlobProbe": {
+      "sha": "e1bcac16d8cf60d7ef64eacfd0a192b570efaf73",
+      "path": "dist/assets/items/anThanHuongNang.svg",
+      "result": "FOUND via existing GitHub connector;1415bytes"
+    },
+    "nativeOnlyBlobProbe": {
+      "sha": "774450a25c864c6552d4e5ff55153cc5827dcbe9",
+      "path": "art-source/master-r2/boss-woodking-r2.png",
+      "result": "404 via existing GitHub connector"
+    }
+  },
+  "objectReuse": {
+    "nativeHead": "dea502b298e47fe601821cb9c0508edbd32b9666",
+    "githubHead": "240208315a878c18853387952482828ec32c2082",
+    "nativeFiles": 1010,
+    "githubFiles": 1007,
+    "samePathSameBlob": 467,
+    "nativePathsReusingKnownGithubHeadBlob": 468,
+    "nativeUniqueBlobCount": 1010,
+    "newToKnownGithubHeadUniqueBlobs": 542,
+    "newToKnownGithubHeadBytes": 74877756,
+    "runtimePathsReusingGithubBlob": 422,
+    "svg377Reuse": 377,
+    "nativeRoot": "88ed459185e77bcc6769fac63d01bedbf63e38e3",
+    "limitation": "Comparison with locally reconstructed exact GitHub HEAD only, not every remote historical/orphan blob. GitHub object existence must be verified before reusing SHA in a remote tree."
+  },
+  "transferScale": {
+    "newBlobsComparedWithKnownGithubHead": 542,
+    "rawBytes": 74877756,
+    "newArtSourceFiles": 32,
+    "newArtSourceBytes": 59268507,
+    "newDistFiles": 192,
+    "newDistBytes": 4384066,
+    "largestNewBlobBytes": 3415848,
+    "limitation": "Not every historical/orphan GitHub blob was searched. Missing-at-HEAD is not proof a blob never existed remotely. Upload throughput and connector payload limits were not tested."
+  },
+  "workflow": {
+    "source": {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/.github/workflows/ci.yml",
+      "sha256": "5a1b020b762bfa868749354c5b50b940ee18568fc500fe2be4d860e3373c8410"
+    },
+    "name": "Node build and regression",
+    "triggers": [
+      "push development/**",
+      "pull_request main",
+      "workflow_dispatch"
+    ],
+    "nodeVersion": "22",
+    "permissions": "contents:read",
+    "steps": [
+      "checkout@v4",
+      "setup-node@v4/cache npm",
+      "npm ci --ignore-scripts",
+      "npm test",
+      "npm run build",
+      "test -s dist/server/index.js"
+    ],
+    "notIncluded": [
+      "npm run lint",
+      "generated Worker execution suite",
+      "actual-browser/IndexedDB/PWA QA"
+    ],
+    "finding": "A workflow file stored in the native Sites Git provider does not create a GitHub Actions run. Existing GitHub R4 success belongs to its own SHA; it cannot certify this native Site candidate."
+  },
+  "safeFutureMirrorDesign": {
+    "state": "PROPOSAL_ONLY_NO_OBJECT_OR_REF_WRITE",
+    "target": "A new isolated development/site-compatible-ci-<nativeSourcePrefix> branch in the already connected GitHub repository; verify name absence before creation. Do not alter main, Beta, STABLE or current development/ultimate-completion-r4.",
+    "method": [
+      "Use existing connector create_blob/create_tree/create_commit capabilities only if a later batch authorizes the mirror. Reuse exact blob IDs already in GitHub and upload missing UTF-8/base64 blobs.",
+      "Assemble an exact source tree from the reviewed native commit, including test/provenance inputs; compare returned tree SHA to the native source tree. Do not leave stale files by blindly overlaying the smaller fork.",
+      "Create a separate mirror commit with a known GitHub parent. The connector create_commit does not expose original author/committer timestamps, so do not promise the native commit SHA can be recreated exactly. Bind native SOURCE_SHA, mirror commit SHA and equal tree SHA in a receipt.",
+      "Move/create only the isolated development ref without force. Observe a real push/workflow run; retain its exact mirror SHA and Node22 environment. Do not assume a trigger or PASS from a ref write.",
+      "If a reduced runtime-only projection is chosen instead, label it as a projection and prove every test/build input included; it cannot claim whole-tree identity. Do not drop master PNG provenance simply to reduce transfer."
+    ],
+    "provenanceTestReason": "tests/site-boss-portrait.test.js and tests/site-npc-storyteller.test.js read manifest.source and verify source hashes, so their master PNGs are real full-suite inputs.",
+    "historyLimit": "Shared blob IDs reduce transfer, but absent native commit objects prevent a direct GitHub branch pointing at the native SHA. Local GitHub history was reconstructed/shallow and no exhaustive common-ancestor assertion is made."
+  },
+  "currentDecision": "Parent explicitly said not to mirror542blobs/75MB in this batch. Freeze feasibility and keep native QA and GitHub CI verdicts separate.",
+  "evidence": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/SITE_GITHUB_CI_LOOKUP_RECEIPTS.json",
+      "sha256": "9c5712b0d3a4da79d8382cdd63a2b9f04ba3562b764c6a7d3ca10d9a905beb17"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/SITE_GITHUB_OBJECT_REUSE_PROBE.json",
+      "sha256": "71a7dcde539c5fececb33eab55307cf94d123a68f25acdc5cb899db09d196e6d"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/site-boss-portrait.test.js",
+      "sha256": "0ddc543ba957525c0c43202030ab6162257d78d0134d3981b82122305e33cfd2"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/site-npc-storyteller.test.js",
+      "sha256": "3b469cbaf8a17257ad670b1228ccc12fea212864b0b38d2eea23abd04bb9f3e5"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/package.json",
+      "sha256": "550ea0bda2d97ac0cbf219665c1e3885090e71b4df6e14e16a12b50395dfcdf7"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/package-lock.json",
+      "sha256": "c24b0c777a83cfa9ff9e2b2978ecc683faf4b415667b250252448ad08ce7de12"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/SITE_DEVELOPMENT_PUSH_1b83c4fe139f.json",
+      "sha256": "d7b44419dc668890b44f40a10a84268402eb83e3ef444afaf6bab637d1c3b9c4"
+    }
+  ],
+  "mutations": {
+    "runtime": 0,
+    "githubObjects": 0,
+    "githubRefs": 0,
+    "newCredentialPaths": 0,
+    "publication": 0,
+    "separateAuthorizedNativePush": "1b83c4fe139fe407d7e66ab89584d42decfbd76e development-only; see separate receipt"
+  }
+}

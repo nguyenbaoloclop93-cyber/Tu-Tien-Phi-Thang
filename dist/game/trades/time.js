@@ -5,6 +5,9 @@ import {deposits,startGather,finishGather,plant,fieldAction,formation} from './l
 import {offerList,trade,quote,settleAuctions,openOrders,deliver,orderQuote} from './market.js';
 import {tradeBonus} from './effects.js';
 import {nurture} from './artisan.js';
+import {masterBonus} from '../site-master/stat-runtime.js';
+import {favorite} from '../bag.js';
+import {resourceCostReason} from '../pham-gioi/resources.js';
 export const AUTOMATIONS={claim:'Nhận sản phẩm',harvest:'Thu hoạch',plant:'Gieo hạt',gather:'Khai thác',fuel:'Nạp trận',buy:'Mua nguyên liệu',order:'Giao đơn',craft:'Xếp mẻ'};
 export function configureAuto(c,{actions,budget,reserve,target,recipe,enabled}){
  need(Array.isArray(actions)&&actions.length===new Set(actions).size&&actions.every(k=>Object.hasOwn(AUTOMATIONS,k))&&integer(budget,0,1000000)&&integer(reserve,0,1000000)&&integer(target,1,20)&&(!recipe||c.trades.learned[recipe])&&typeof enabled==='boolean','Thiết lập tự động không hợp lệ.');
@@ -30,8 +33,14 @@ function automation(c){
   // An unaffordable automated attempt must leave every reserved stack untouched.
   const draft=structuredClone(c);
   try{if(!autoAction(draft,key))continue;const paid=BigInt(c.stones)-BigInt(draft.stones);
+   const consumed=Object.fromEntries(Object.entries(c.inventory).map(([id,n])=>[id,n-(draft.inventory[id]||0)]).filter(([,n])=>n>0));
+   // Legacy AUTO shares the existing resource reserves and named funds.
+   // Validate its actual debit before any field of the draft is committed.
+   if(resourceCostReason(c,String(paid>0n?paid:0n),consumed))continue;
    if(paid>0n&&(paid>BigInt(a.budget-a.spent)||BigInt(draft.stones)<BigInt(a.reserve)))continue;
-   if(Object.entries(c.inventory).some(([id,n])=>n>(draft.inventory[id]||0)&&((draft.inventory[id]||0)<a.reserve||c.journey.locked[id]||catalog[id]?.category==='treasure')))continue;
+   if(Object.entries(c.inventory).some(([id,n])=>n>(draft.inventory[id]||0)&&((draft.inventory[id]||0)<a.reserve||c.journey.locked[id]||favorite(c,id)||catalog[id]?.category==='treasure')))continue;
+   // Existing AUTO settings contain no consent to spend Cực phẩm/Hoàn mỹ lots.
+   if(Object.entries(c.trades.qualities).some(([id,grades])=>[4,5].some(q=>(draft.trades.qualities[id]?.[q]||0)<(grades[q]||0))))continue;
    draft.trades.auto.spent+=Number(paid>0n?paid:0n);c.trades=draft.trades;c.stones=draft.stones;c.inventory=draft.inventory;Object.assign(c.journey,draft.journey);return;
   }catch{continue}
  }
@@ -54,7 +63,9 @@ export function tickTrades(c,elapsed,offline){
  for(const f of p.field)if(f)f.age=Math.min(f.ms*128,f.age+ms*(f.water?2:1));
  if(p.egg?.incubating)p.egg.left=Math.max(0,p.egg.left-ms);
  const minutes=Math.floor(p.clock/60000)-Math.floor(old/60000);
- if(minutes){p.poison=Math.max(0,p.poison-minutes*(c.training?2:1));
+ if(minutes){const normal=minutes*(c.training?2:1),detox=Math.floor(Math.min(.3,Math.max(0,masterBonus(c,'detox')))*1000000);
+  const total=(p.detoxCarry||0)+normal*detox,extra=Math.floor(total/1000000);p.poison=Math.max(0,p.poison-normal-extra);
+  if(detox||p.detoxCarry!==undefined)p.detoxCarry=p.poison?total%1000000:0;
   if(tradeBonus(c,'calm'))c.dao.demons=Math.max(0,c.dao.demons-minutes);
   if(tradeBonus(c,'soul'))c.dao.mind=Math.min(100,c.dao.mind+minutes);
   if(p.relic&&(c.training||c.battle))nurture(c,minutes);

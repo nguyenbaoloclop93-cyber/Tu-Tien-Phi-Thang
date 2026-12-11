@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "status": "PASS_WITH_EXPLICIT_LIMITATIONS",
+  "recorded_at": "2026-12-11T13:58:42.916151+07:00",
+  "source_sha": "82803d413aa5dc5a17a9818e722ff5042285fee7",
+  "runtime_sha256": "fceeff7eb267bc9ad311847cd5ce12803d652c58e423ec91d9fbaee917a94de3",
+  "source_binding": "Runtime and app files identical to frozen browser source; subsequent commits before this record changed documentation only.",
+  "browser": "Chromium 156 via native browser controls",
+  "origin": "http://127.0.0.1:4173",
+  "scope": "/site-r4-qa-532cdba5319d2fe2/",
+  "synthetic_earned_character_id": "652ffee3-f507-42fb-afe2-c8a5c64db655",
+  "character_name": "Hành trình tự nhiên",
+  "stage_label": "Độ Kiếp",
+  "observed_after_browser_suite_finished_at": "2026-12-11T06:50:12.170Z",
+  "actions": [
+    {
+      "action": "Choose earned world character through rendered character chooser",
+      "observed": "Hành trình tự nhiên · Độ Kiếp selected"
+    },
+    {
+      "action": "Navigate to Bản đồ",
+      "observed": {
+        "pins": 0,
+        "limit": 100
+      }
+    },
+    {
+      "action": "Click rendered Bến Trúc pin control through browser accessibility locator",
+      "observed": {
+        "pins": 1,
+        "area_ids": [
+          "master.area.village.road"
+        ],
+        "label": "Bến Trúc",
+        "toast": "Đã ghim địa điểm."
+      }
+    },
+    {
+      "action": "Reload app",
+      "observed": {
+        "pins": 1,
+        "area_ids": [
+          "master.area.village.road"
+        ],
+        "same_character": true,
+        "title": "Bản đồ · Tu Tiên Phi Thăng"
+      }
+    },
+    {
+      "action": "Navigate to Đồ Giám & NV and expand notebook summary",
+      "observed": {
+        "known_npcs": 200,
+        "page": 1,
+        "pages": 17,
+        "cards": 12,
+        "first": "Lâm An"
+      }
+    },
+    {
+      "action": "Click actual rendered next-page action",
+      "observed": {
+        "page": 2,
+        "pages": 17,
+        "cards": 12,
+        "first": "Lâm Văn"
+      }
+    },
+    {
+      "action": "Click actual rendered realm 10 filter and observe settled DOM",
+      "observed": {
+        "selected": "Độ Kiếp",
+        "page": 1,
+        "pages": 2,
+        "filtered_npcs": 19,
+        "cards": 12,
+        "first": "Thiên An",
+        "selected_control_disabled_and_pressed": true
+      }
+    },
+    {
+      "action": "Reload and reopen notebook",
+      "observed": {
+        "selected": "Tất cả",
+        "page": 1,
+        "pages": 17,
+        "known_npcs": 200,
+        "cards": 12,
+        "title": "Đồ Giám & NV · Tu Tiên Phi Thăng"
+      }
+    }
+  ],
+  "locator_only_attempt": {
+    "status": "NO_MATCH_NO_STATE_MUTATION",
+    "detail": "Initial role=button query for collapsed Thanh Vân Thôn pin did not match. Fresh accessibility state exposed the expanded Bến Trúc checkbox used for the successful action."
+  },
+  "limitations": [
+    "Native browser actions and rendered DOM were observed; event.isTrusted was not instrumented in this flow.",
+    "This flow does not compare the entire IndexedDB envelope. The separate 153-group suite covers strict persisted storage and rollback.",
+    "No real player account or player save was opened. The chosen character was an isolated imported earned QA character.",
+    "This is local app UI verification, not authenticated live hosted Preview verification."
+  ]
+}

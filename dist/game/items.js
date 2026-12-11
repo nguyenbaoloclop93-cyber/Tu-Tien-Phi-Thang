@@ -1,5 +1,6 @@
 import {tradeGoods} from './trades/catalog.js';
 import {DAO_GOODS} from './dao-config.js';
+import {EXTRA_CHARACTER_SLOTS,CHARACTER_PATTERN_SLOTS,OWNER_GEAR} from './site-master/owner-catalog.js';
 // IDs are part of the save format. Display names can be translated independently.
 export const SLOTS = Object.freeze({
   weapon: 'Vũ khí',
@@ -31,7 +32,8 @@ export const SLOTS = Object.freeze({
   hairpin: 'Trâm cài',
   sachet: 'Hương nang',
   charm: 'Hộ thân phù',
-  daoToken: 'Đạo bài'
+  daoToken: 'Đạo bài',
+  ...EXTRA_CHARACTER_SLOTS
 });
 
 const SLOT_GROUP = {
@@ -42,10 +44,12 @@ const SLOT_GROUP = {
   neck: 'accessory', earring: 'accessory', ring: 'accessory', thumbRing: 'accessory', bracelet: 'accessory',
   jade: 'accessory', hairpin: 'accessory', sachet: 'accessory', charm: 'accessory', daoToken: 'accessory'
 };
+for(const [slot,,group] of CHARACTER_PATTERN_SLOTS)if(Object.hasOwn(EXTRA_CHARACTER_SLOTS,slot))SLOT_GROUP[slot]=group;
 
 export const EQUIP_SLOTS = Object.freeze(
   Object.fromEntries(Object.entries(SLOTS).map(([k, name]) => [k, {slot: k, group: SLOT_GROUP[k], name}]))
 );
+export const LEGACY_EQUIP_SLOTS=Object.freeze(Object.fromEntries(Object.entries(EQUIP_SLOTS).filter(([id])=>!Object.hasOwn(EXTRA_CHARACTER_SLOTS,id))));
 
 export const EQUIP_GROUPS = Object.freeze({
   offense:   'Vũ khí & Pháp bảo',
@@ -236,7 +240,7 @@ function createTemplate([id, name, stage, design, extra, desc, effect = null]) {
   const price = Math.ceil((slot === 'relic' ? 12 : slot === 'weapon' ? 5 : 4) * (1 + stage * .25));
   return {id, name, slot, kind: pattern.kind, stage, base, effect, price, icon: pattern.icon, desc};
 }
-export const GEAR = Object.freeze(Object.fromEntries(patterns.map(row => [row[0], createTemplate(row)])));
+export const GEAR = Object.freeze({...Object.fromEntries(patterns.map(row => [row[0], createTemplate(row)])),...OWNER_GEAR});
 
 const consumables = [
   ['herb','Linh thảo','herb','Lá thuốc tươi, dùng ngoài trận để hồi sinh mệnh.',0,3,9,'leaf','jade',0,0,'herb',.35],

@@ -1,0 +1,494 @@
+{
+  "taskId": "RECOVERED-R9-ACCEPTANCE-R4-12-16-R4-20-12",
+  "provenance": "FROM_TRANSCRIPT_OF_ACTUAL_TOOL_READS_AND_PARENT_AGENT_MESSAGES_AFTER_SCRATCH_RESET",
+  "createdAt": "2026-12-11T11:01:59.404854+07:00",
+  "originalLostMatrix": {
+    "path": "scope-audit/mission-countdown/R9_REPEAT_QUEST_OFFLINE_ACCEPTANCE_MATRIX.json",
+    "sha256": "937b145a78146871d6bdf2dd958b23b47f9b4db2d777e2a9f04a58b285832075",
+    "bytesRecovered": false,
+    "note": "This reconstructed summary has a new hash and does not claim byteidentity with the lost file."
+  },
+  "historicalSources": {
+    "nodeExecutionSha": "210f72754e770b186364c4418f180f9a8f0475ca",
+    "browserExecutionSha": "475a853679033a19cd08273302e6623c176a8b37",
+    "harnessSha256": "9ed8f4b437cfc71044b560cff39bbcb8529bb659b72e128dbb6755bdb8644384",
+    "componentCountdown": "6149332cd4441b156192f80709ffc1b95eef32d4",
+    "componentAutoSelector": "c17ba086d5b7711729e3def6c077ab8dc977a8bf",
+    "priorR8BrowserSource": "97f9024b0d3d5e7c114d59a06e72f3da686cb3d0"
+  },
+  "historicalExecutedEvidence": {
+    "nodeR9": {
+      "pass": 1013,
+      "fail": 0,
+      "sourceConfirmedByRoot": true,
+      "currentRawLogAvailable": false,
+      "status": "HISTORICAL_TOOL_OBSERVATION_NOT_NEW_PASS"
+    },
+    "nodeSelectorAffected": {
+      "pass": 123,
+      "fail": 0,
+      "focusedBefore": {
+        "pass": 2,
+        "fail": 13
+      },
+      "focusedAfter": {
+        "pass": 15,
+        "fail": 0
+      },
+      "currentRawLogsAvailable": false
+    },
+    "browserR8": {
+      "pass": 115,
+      "fail": 0,
+      "status": "HISTORICAL_EXECUTED_PRIOR_SOURCE",
+      "reportSha256": "3b007b28fc911c72ff30bfc46afb22ba3749aea9bb0c043669cf4c6a71879bee"
+    },
+    "browserR9": {
+      "pass": 118,
+      "fail": 2,
+      "status": "FAILED_UNDIAGNOSED",
+      "source": "release_audit actual-run report delivered after reset",
+      "failedGroups": [
+        {
+          "name": "Saved UTC7 countdown renders purely and fences only future-period controls across mobile widths",
+          "observedError": "Values differ",
+          "warningBlock": "NOT_REACHED"
+        },
+        {
+          "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+          "observedError": "differs same canonical manual claim"
+        }
+      ],
+      "currentRawReportAvailable": false,
+      "recoveredObservationPath": "release-audit/R9_BROWSER_BASELINE_RECOVERED_OBSERVATION.json"
+    }
+  },
+  "knownOriginalFileHashes": [
+    {
+      "path": "dist/game/missions.js",
+      "sha256": "b15933ed379e03c1e733788da2832913370374a47a1ae6831ad19bf6561ef783"
+    },
+    {
+      "path": "dist/ui/codex-views.js",
+      "sha256": "0e1baa0c33cbef89db38766927cc3c0decc8cb4ac31e8cc56eaae6c0cd5e9b66"
+    },
+    {
+      "path": "dist/game/optimization/automation.js",
+      "sha256": "68934ab6b93a25aab4d977bba2c5b2884070c513e723730a2acd495c9942c1f3"
+    },
+    {
+      "path": "tests/site-mission-countdown.test.js",
+      "sha256": "e065593052e623929951eb2cd112bf71a72fe4b1e36146f81afa8992d598ebb5"
+    },
+    {
+      "path": "tests/site-auto-quest-cycles.test.js",
+      "sha256": "c3138b04cfe610d0a2a47e102c6e284f5343b59c2d023a8981751c8b3eb1b7f6"
+    }
+  ],
+  "features": [
+    {
+      "id": "R4-12-16",
+      "status": "FAILED_UNDIAGNOSED",
+      "fullAcceptanceCertified": false,
+      "implementationAssessment": "Source owners and historical Node assertions exist; no missing economicpolicy was identified. Actualbrowser mismatches prevent certification until exactfields diagnosed.",
+      "releaseStatus": "NOT_RELEASED"
+    },
+    {
+      "id": "R4-20-12",
+      "status": "FAILED_UNDIAGNOSED",
+      "fullAcceptanceCertified": false,
+      "implementationAssessment": "Source owners and historical Node assertions exist; no missing economicpolicy was identified. Actualbrowser mismatches prevent certification until exactfields diagnosed.",
+      "releaseStatus": "NOT_RELEASED"
+    }
+  ],
+  "rows": [
+    {
+      "id": "R4-12-16.CLOCK",
+      "requirement": "UTC+7 monotonic day/week keys and existing limits",
+      "owners": [
+        "missions.js:dayKey/weekKey/ensureMissions/currentBucket"
+      ],
+      "historicalImplementationObserved": "UTC+7 midnight and ISO Monday; max(requested,saved clock); only older buckets reset; future saved buckets remain ineligible.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/site-mission-clock.test.js",
+          "cases": [
+            "missions use UTC+7 midnight and ISO Monday boundaries across year transitions",
+            "monotonic mission clock cannot restore a completed prior period on a backward event"
+          ],
+          "assertions": "Exact boundary keys; two legitimate day claims then earlier-day request retains bucket and duplicate claim cannot add currency."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "R8→R9 mission owner patch was inspected: only added14-line pure helper; original calendar/claim bodies stayed unchanged."
+    },
+    {
+      "id": "R4-12-16.UNLOCK",
+      "requirement": "Current period, objective/activity threshold, one claim",
+      "owners": [
+        "missions.js:claimDailyMission/claimWeeklyMission/claimActivityChest"
+      ],
+      "historicalImplementationObserved": "Owner validates ID/current bucket/progress/claimed flag; future guards exist in handler/UI/AUTO.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/site-mission-clock.test.js",
+          "case": "legacy unclaimed eligible reward remains claimable exactly once after migration with unchanged payout",
+          "assertions": "d_fight25stones/2mat01/25activity, RNG unchanged, duplicate throws and fullstate remains identical."
+        },
+        {
+          "file": "tests/site-auto-quest-cycles.test.js",
+          "case": "existing eligible priority remains daily quest, weekly quest, daily chest, weekly chest and legacy main",
+          "assertions": "Five canonical operations compared across every nonscheduler state field."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": ""
+    },
+    {
+      "id": "R4-12-16.COUNTDOWN",
+      "requirement": "Countdown reset UI",
+      "owners": [
+        "missions.js:missionCycleSchedule",
+        "ui/codex-views.js:codexView/codexControls"
+      ],
+      "historicalImplementationObserved": "Pure saved-clock projection; next midnight/Monday countdown; future note and only future-scope disabled controls.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/site-mission-countdown.test.js",
+          "assertions": "Frozen state, Date.now trap, year/leap/Monday edges; exactMonday1day/7days; eightdaily/sixweekly buttons scoped; current counterpart reward remains possible."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "ActualR9 countdown group later FAILED Values differ before warning block. Field mismatch not yet identified; no claim that this is only a harness issue."
+    },
+    {
+      "id": "R4-12-16.OPT_IN",
+      "requirement": "AUTO quest claims opt-in",
+      "owners": [
+        "optimization/state.js:newOptimization/configureAutomation/setAutomationAction",
+        "optimization/catalog.js:AUTO_CATALOG",
+        "optimization/automation.js:runAutomation",
+        "ui/optimization-actions.js:optimizationControls"
+      ],
+      "historicalImplementationObserved": "Global manager defaultsfalse; explicit master enable plus selected AUTO12 action is existing authorization; action/offline switches respected; explicit workflow steps retained.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/site-auto-quest-cycles.test.js",
+          "case": "the existing master/action/offline permission controls and defaults are unchanged",
+          "assertions": "Masteroff fullstate no-op; actionoff/offlinefalse no reward; masterenable with existing selected AUTO12 claims."
+        },
+        {
+          "file": "tests/pham-gioi-workflows.test.js",
+          "case": "offline workflow opt-out waits without running other enabled spenders",
+          "assertions": "Offlinefalse workflow does not run another enabled spender."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "AUTO12 flag defaulttrue remains below disabled master. No source policy for new consent token was established; no defaults changed."
+    },
+    {
+      "id": "R4-12-16.SELECTOR",
+      "requirement": "Skip future period without starving later eligible reward",
+      "owners": [
+        "optimization/automation.js:candidate AUTO-12",
+        "missions.js:missionCycleSchedule"
+      ],
+      "historicalImplementationObserved": "Use current flags in quest/chest loops, preserve daily→weekly→dailychest→weeklychest→main order; onlyfuture returns unavailable.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/site-auto-quest-cycles.test.js",
+          "assertions": "Four future/current routes×online/offline compare actual canonical manual claim across all state except automation/journal; future untouched; counters1/debit0; future-only pure unavailable; arrival claimsonce; serialized same/backward no-op."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "Component baseline2PASS/13FAIL→15PASS; R9 actual DB parity now FAILED_UNDIAGNOSED. Historical Node is not substituted for this failure."
+    },
+    {
+      "id": "R4-12-16.OFFLINE",
+      "requirement": "Existing opt-in, legacy cap, same validation and receipt, no new scheduler",
+      "owners": [
+        "optimization/automation.js:nextAutomationAt/runAutomation",
+        "engine.js:advanceInternal",
+        "settle.js:settleSlot"
+      ],
+      "historicalImplementationObserved": "Existing5000ms due scheduler and canonical handlers; source difficulty cap and timestamp transactions.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/site-auto-quest-cycles.test.js",
+          "cases": [
+            "actual offline settlement claims the current period once and preserves the future bucket",
+            "actual online settlement claims the current period once and preserves the future bucket"
+          ],
+          "assertions": "Strict in-memory writer, weekly140once, futuredaily unchanged, unknownfields retained, endpoint replay fullstate equal."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "In-memory component writer omitted actual editSlot collection synchronization. This difference is a diagnostic lead, not a confirmed cause."
+    },
+    {
+      "id": "R4-12-16.DATA",
+      "requirement": "Existing claims; Save8/DB3 audit; never grant on import",
+      "owners": [
+        "missions.js:ensureMissions/validMissions",
+        "storage.js:readSave/previewImport/importSlot/selectCopy"
+      ],
+      "historicalImplementationObserved": "Optional clock adopts only in mutation owner, preserves earned legacy claims; raw/envelope reads pure; futurepolicy refuses olderbackup fallback.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/site-mission-clock.test.js",
+          "cases": [
+            "legacy raw save and envelope previews do not adopt the clock or overwrite any source field",
+            "future mission clock policy fences read, import, and current-to-backup recovery without touching raw data"
+          ],
+          "assertions": "No source mutation/adoption/grant; raw/unknownfields retained; future guard."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "R8actualDB legacy adoption/import/policy group was PASS. Current reconstructed source still needs binding and executed QA."
+    },
+    {
+      "id": "R4-12-16.REWARD",
+      "requirement": "Actual catalog outputs and one receipt; no implicit rewards",
+      "owners": [
+        "missions.js:DAILY_MISSIONS/WEEKLY_MISSIONS/DAILY_CHESTS/WEEKLY_CHESTS/claim owners",
+        "optimization/budget.js:executeBudgeted"
+      ],
+      "historicalImplementationObserved": "Existing catalog and missionReward; draft operation validated against actual delta/readSave before reconcile; zero input cost.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/site-auto-quest-cycles.test.js",
+          "case": "existing eligible priority remains daily quest, weekly quest, daily chest, weekly chest and legacy main",
+          "assertions": "All five operations use canonical manual reward parity."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "Input-lot/reserve debit fee is N/A to zero-cost claims. Do not invent fees. New actualDB parity failure prevents complete acceptance."
+    },
+    {
+      "id": "R4-12-16.GUARDS",
+      "requirement": "TC-R4-12-16 clock rollback same day no extra claim; invalid/repeated tx rejects/idempotent",
+      "owners": [
+        "missions.js:ensureMissions/currentBucket/claim owners",
+        "storage.js:editSlot",
+        "save-session.js:assertWriter"
+      ],
+      "historicalImplementationObserved": "Monotonic cycle/claim flags; revision/writer fences; current/backup/operation receipt transaction.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/site-mission-clock.test.js",
+          "case": "monotonic mission clock cannot restore a completed prior period on a backward event",
+          "assertions": "Earlier period cannot reopen reward."
+        },
+        {
+          "file": "tests/site-auto-quest-cycles.test.js",
+          "assertions": "Same and lower scheduler times after reload do not execute."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "HistoricalR8 realDB operationreceipt/staleRevision/quotaabort groups passed; do not call them R9newselector PASS."
+    },
+    {
+      "id": "R4-20-12.MONOTONIC",
+      "requirement": "TC-R4-20-12 now<lastAt gives0 elapsed gain, no cycle reroll",
+      "owners": [
+        "engine.js:advance/advanceInternal",
+        "settle.js:settleSlot",
+        "missions.js:ensureMissions"
+      ],
+      "historicalImplementationObserved": "Negative request returns before simulation/RNG/resource/cycle work; retainedlastAt; one warning; same endpoint no simulation.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/engine.test.js",
+          "case": "backwards clocks do not award resources or erase progress",
+          "assertions": "Two backward requests keep lastAt/stones, exactly1warning; does not individually assert all resources."
+        },
+        {
+          "file": "tests/site-mission-clock.test.js",
+          "case": "zero-time migration and backwards advance do not move saved lastAt or award anything",
+          "assertions": "Zeroelapsed keeps resources and earned daily; backwards retains full mission state."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "Explicit manual action supplied to settleSlot may execute at saved time; it is not elapsed-time income."
+    },
+    {
+      "id": "R4-20-12.CAP",
+      "requirement": "Elapsed clamp to source cap",
+      "owners": [
+        "engine.js:advanceInternal",
+        "settle.js:settleSlot",
+        "data.js:difficulty"
+      ],
+      "historicalImplementationObserved": "offline ms=min(elapsed,hours×3600000); existing5min slices; shift to credited interval; preserve legacy mission adoption anchor before shift.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/engine.test.js",
+          "cases": [
+            "eight hour limit, eighty percent rate, and idempotent return",
+            "custom difficulty influences activity and respects the selected offline cap"
+          ],
+          "assertions": "Default24habsence credits8h; sameendpoint fullstate no-op; custom2h credits7200000ms."
+        },
+        {
+          "file": "tests/site-mission-clock.test.js",
+          "case": "legacy migration retains the original anchor before capped multi-transaction offline settlement shifts lastAt",
+          "assertions": "Earnedweekly retained/dayreset correct/no idle cultivation credit."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": ""
+    },
+    {
+      "id": "R4-20-12.EXPIRY",
+      "requirement": "Split expiry and preserve step/batch parity",
+      "owners": [
+        "engine.js:advanceInternal",
+        "site-master/modifiers.js:nextModifierBoundary",
+        "site-master/companion-development.js:nextOwnerBoundary",
+        "settle.js:settleSlot"
+      ],
+      "historicalImplementationObserved": "Earliest existing modifier/owner/trade/expedition/automation/production/plan/sweep/day/pill boundary; no second engine.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/master-scheduler.test.js",
+          "case": "timed cultivation modifiers expire at the same boundary online, offline, and after a save reload",
+          "assertions": "20sbatch=137mssteps/reload at expiry4521/8811ms; offlinebatch=1ssteps economics."
+        },
+        {
+          "file": "tests/site-mission-clock.test.js",
+          "case": "a multi-transaction settleSlot crossing midnight matches direct offline elapsed missions",
+          "assertions": "12min/3strictcommits equals directoffline missioncredit/Qi/RNG."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "Representative owned boundary mechanisms, not all400gameplay combinations."
+    },
+    {
+      "id": "R4-20-12.WARNING",
+      "requirement": "Clock warning UI, no negative-time income",
+      "owners": [
+        "engine.js:advanceInternal",
+        "adventure.js:log",
+        "ui/views.js:logRows/recent/logs"
+      ],
+      "historicalImplementationObserved": "ExactVietnamese warning in newest-first bounded systemlog; Overviewrecent and Logscreen render; positive interval clears warning flag.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/engine.test.js",
+          "case": "backwards clocks do not award resources or erase progress",
+          "assertions": "Exactly1warning for repeatedbackwards, lastAt/stones unchanged."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "ActualR9 group failed earlier; new warning UI assertions at320/375 were NOT_REACHED. Node emission and sourcepath exist but actualbrowser warning not verified."
+    },
+    {
+      "id": "R4-20-12.OWNER_OPT_IN",
+      "requirement": "Engine-only; existing opt-in; no new offline scheduler",
+      "owners": [
+        "engine.js:advanceInternal",
+        "settle.js:settleSlot",
+        "optimization/automation.js:runAutomation/nextAutomationAt",
+        "pham-gioi/workflows.js:selectWorkflowStep"
+      ],
+      "historicalImplementationObserved": "Existing engine/writer settle resume/tick; owner enabled/offline flags and due-time gate; explicit workflowoffline false waits.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/sites-beta-gameplay.test.js",
+          "case": "scheduler respects offline opt-in and selected action limit without replaying the same instant",
+          "assertions": "Offlinefalse noaction, selectedonline cap, sameendpoint no replay."
+        },
+        {
+          "file": "tests/site-auto-quest-cycles.test.js",
+          "case": "the existing master/action/offline permission controls and defaults are unchanged",
+          "assertions": "Master/action/offline guards remain."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": ""
+    },
+    {
+      "id": "R4-20-12.PERSISTENCE",
+      "requirement": "Existing lastAt/offlineRun owner; no importgrant; interrupted resume once",
+      "owners": [
+        "settle.js:settleSlot/merge",
+        "storage.js:editSlot/readSave/previewImport/importSlot"
+      ],
+      "historicalImplementationObserved": "Every slice commits timestamp+aggregate atomically; resume from last successful commit; end emits1summary and clearsaggregate; reader never simulates.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/sites-beta-storage-offline.test.js",
+          "case": "interrupted offline slices resume into one receipt log and preserve exact credited resources",
+          "assertions": "Secondwrite failure leaves300000ms; resume540000ms equals uninterrupted resources/RNG/lastAt and1summary; repeatedendpoint unchanged."
+        },
+        {
+          "file": "tests/sites-beta-storage-offline.test.js",
+          "case": "offline aggregate uses newest-first bounded logs and a repeated settlement logs nothing",
+          "assertions": "Full180log buffer remains bounded and replayaddsno log."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": ""
+    },
+    {
+      "id": "R4-20-12.GUARDS",
+      "requirement": "Invalid ownership/revision/reserve or repeat rejects/idempotent, no extra debit/grant",
+      "owners": [
+        "storage.js:editSlot/checkRevision",
+        "save-session.js:assertWriter",
+        "optimization/budget.js:executeBudgeted/budgetCheck",
+        "settle.js:settleSlot"
+      ],
+      "historicalImplementationObserved": "Singlewriter/revision tx; isolateddraft quote/actualdelta/reader guard; existingoperationID returnsreceipt; no elapsedinterval atsameendpoint.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/master-scheduler.test.js",
+          "case": "automatic upgrades share the same due times, reserves and receipt ledger across step and batch settlement",
+          "assertions": "65sofflinebatch=1ssteps economics/reserve/cap, repeatedendpointfullstate unchanged."
+        },
+        {
+          "file": "tests/sites-beta-gameplay.test.js",
+          "case": "shared budget, reserve materials and inaccurate quotes reject without spending or advancing RNG",
+          "assertions": "Rejectquote/reserve without partialstate or RNG expenditure."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "HistoricalR8 actual20concurrentwrites, duplicate/staleRevision andquotaabort atomicity PASS, source-matched atpre-resetR9."
+    },
+    {
+      "id": "R4-20-12.DEPENDENCY",
+      "requirement": "R4-20-07 needed SaveV8 dependency slice",
+      "owners": [
+        "storage.js:migrations/readSave/selectCopy/previewImport"
+      ],
+      "historicalImplementationObserved": "Save8/DB3 unchanged;0..8 migration,carry×100 only6→7; futureSave/clockpolicy rejectsbeforefallback; unknown/rawpreserved.",
+      "reviewedHistoricalTestAssertions": [
+        {
+          "file": "tests/sites-upgrade.test.js",
+          "case": "v5 and v6 carry converts once, while v7 and v8 retain exact basis point fractions",
+          "assertions": "V5/6carry997→99700once; V7/8carry99745 retained, rereadidempotent, rawsame, invalidoldcarryrejected."
+        },
+        {
+          "file": "tests/sites-upgrade.test.js",
+          "case": "future saves are never replaced with an older backup and extension data survives v8 reads",
+          "assertions": "Save9refused/rawunchanged/unknownkeysretained."
+        }
+      ],
+      "currentAcceptance": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS",
+      "qualifications": "Only relevantdependency slice, not allR4-20-07 orupstreamacceptance."
+    }
+  ],
+  "next": [
+    "Recover exact authorized source and dependencies first.",
+    "Restore components as new commits unless originalblob hashes prove byteidentity; do not claim originalcommits recovered from summaries.",
+    "Diagnose exact state differences around actualeditSlot syncCollections and controllerfixtures; do not presume harness-only or gameplay failure.",
+    "Rerun affected acceptance on restored source and bind new evidence; supersede historical failure only with concrete results."
+  ],
+  "prohibitions": [
+    "No new PASS claimed in this recovery artifact",
+    "No runtime changes made to create this matrix",
+    "No main/Beta/STABLE/publication change",
+    "No new reward/cost/schema/defaults",
+    "Do not equate full implementation acceptance with RELEASED"
+  ]
+}

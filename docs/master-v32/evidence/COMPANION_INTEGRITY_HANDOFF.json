@@ -1,0 +1,248 @@
+{
+  "schemaVersion": 1,
+  "project": "Tu Tiên Phi Thăng",
+  "taskId": "R4-COMPANION-INTEGRITY",
+  "status": "VERIFIED_LOCAL_COMMIT_FROZEN",
+  "generatedAt": "2026-12-11T02:19:21.166530+00:00",
+  "BASE_SHA": "0b93f072497bf7f91ca540ea63d983729a0085eb",
+  "HEAD_SHA": "556b4462c232a1921999901073a04eff0d53bfb9",
+  "SOURCE_SHA": "556b4462c232a1921999901073a04eff0d53bfb9",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-companion-integrity",
+  "workingTreeClean": true,
+  "commit": "fix(companions): retain pet practice carry and guard battle loadouts",
+  "fileOwnership": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-companion-integrity/dist/game/companions.js",
+      "relativePath": "dist/game/companions.js",
+      "sha256": "63f8c2048b39ab7ebe45119acba33c0a840a8b8e278bdfd4e98f4d214909c929"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-companion-integrity/tests/site-companion-integrity.test.js",
+      "relativePath": "tests/site-companion-integrity.test.js",
+      "sha256": "d3614c731ab7459a5bb36c94c7196e8c1dba8c61af8e30e88548a11d830531ff"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-companion-integrity/tests/sites-beta-gameplay-golden.test.js",
+      "relativePath": "tests/sites-beta-gameplay-golden.test.js",
+      "sha256": "5942e86edc05973dca4c33758498e4e2e3229a018933998674ff2c5865a04518"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-companion-integrity/docs/SITES_R4_COMPANION_INTEGRITY.md",
+      "relativePath": "docs/SITES_R4_COMPANION_INTEGRITY.md",
+      "sha256": "ae463e7e317593e2f687886b0a4cfcb887236386cc5bcb6e65f58929bb4bdc1e"
+    }
+  ],
+  "completed": [
+    {
+      "taskId": "R4-PET-QI-CARRY",
+      "status": "VERIFIED",
+      "implementation": "Retain existing optional qiCarry for legacy and Master active pets at the authoritative rate; discard fractional surplus at unchanged Qi cap."
+    },
+    {
+      "taskId": "R4-LEGACY-COMPANION-BATTLE-GUARD",
+      "status": "VERIFIED",
+      "implementation": "Reject direct/UI petDeploy and puppetDeploy switching or recall while c.battle is present before ensureCompanions; outside-battle toggles retained."
+    }
+  ],
+  "specTrace": [
+    {
+      "specId": "R4-09-08",
+      "nameVi": "Đội hình linh thú",
+      "gameplayRuleAndFormula": "legacy one active unless verified cap higher; never silently add slots; battle snapshot",
+      "acceptance": {
+        "caseId": "TC-R4-09-08",
+        "givenWhenThen": "đổi giữa trận=>denied",
+        "guardCase": "Invalid unlock/ownership/reserve/revision or repeated transaction: reject or idempotent result, no extra debit/grant. Synthetic fixture only.",
+        "testStatus": "NOT_RUN_GAME_QA",
+        "evidence": null
+      }
+    },
+    {
+      "specId": "R4-09-19",
+      "nameVi": "Preset đồng hành",
+      "gameplayRuleAndFormula": "refs validate owner type, exclusive assignment and active cap; outside battle",
+      "acceptance": {
+        "caseId": "TC-R4-09-19",
+        "givenWhenThen": "preset stale UID=>reject, no half-apply",
+        "guardCase": "Invalid unlock/ownership/reserve/revision or repeated transaction: reject or idempotent result, no extra debit/grant. Synthetic fixture only.",
+        "testStatus": "NOT_RUN_GAME_QA",
+        "evidence": null
+      }
+    },
+    {
+      "specId": "R4-17-17",
+      "nameVi": "Mô phỏng offline",
+      "gameplayRuleAndFormula": "effectiveElapsed=min(max(0,now-last),legacyCap), split by expiry/harvest/CD/gate; atomic settlement interval+receipt",
+      "acceptance": {
+        "caseId": "TC-R4-17-17",
+        "givenWhenThen": "1h batch and reference step equal exact state",
+        "guardCase": "Invalid unlock/ownership/reserve/revision or repeated transaction: reject or idempotent result, no extra debit/grant. Synthetic fixture only.",
+        "testStatus": "NOT_RUN_GAME_QA",
+        "evidence": null
+      }
+    },
+    {
+      "specId": "R4-20-03",
+      "nameVi": "Action Contract",
+      "gameplayRuleAndFormula": "preview pure; request actionId/actor/target/revision/tx/mode/budget; execute revalidate, return actual delta/reason",
+      "acceptance": {
+        "caseId": "TC-R4-20-03",
+        "givenWhenThen": "same tx different signature rejected; same signature idempotent",
+        "guardCase": "Invalid unlock/ownership/reserve/revision or repeated transaction: reject or idempotent result, no extra debit/grant. Synthetic fixture only.",
+        "testStatus": "NOT_RUN_GAME_QA",
+        "evidence": null
+      }
+    },
+    {
+      "specId": "R4-20-18",
+      "nameVi": "Integration regression",
+      "gameplayRuleAndFormula": "manual/AUTO/offline same engine, save roundtrip, UI/engine/cross-module tests, natural vs injected separate",
+      "acceptance": {
+        "caseId": "TC-R4-20-18",
+        "givenWhenThen": "craft→quest→claim→save reload one reward",
+        "guardCase": "Read/preview/render does not change gameplay state or grant reward.",
+        "testStatus": "NOT_RUN_GAME_QA",
+        "evidence": null
+      }
+    }
+  ],
+  "fullR4RowsCertified": false,
+  "validation": {
+    "beforeFocused": {
+      "tests": 13,
+      "pass": 3,
+      "fail": 10
+    },
+    "afterFocusedAndRegression": {
+      "tests": 169,
+      "pass": 169,
+      "fail": 0,
+      "skip": 0
+    },
+    "initialFull": {
+      "tests": 772,
+      "pass": 768,
+      "fail": 4,
+      "reason": "Four historical Site7 state digests; only expected pet Qi/carry deltas proved by complete raw-state comparison before narrow adapter."
+    },
+    "finalFull": {
+      "tests": 772,
+      "pass": 772,
+      "fail": 0,
+      "skip": 0
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 267,
+      "relativeImports": 1161
+    },
+    "build": {
+      "status": "PASS",
+      "localReferences": 1255,
+      "packagedFiles": 611
+    },
+    "diffCheck": "PASS",
+    "rawStateAudit": "PASS: every non-pet-Qi/carry field identical in all four failing fixtures",
+    "historicalGoldensLiteralUnchanged": true,
+    "immutableBetaCultivationOracleUnchanged": true,
+    "syntheticWriterDisclosure": "Actual engine, battle, UI controller and settleSlot are exercised with a strict cloned writer. This is not real IndexedDB/browser evidence.",
+    "CI": "PENDING_PARENT_PUSH_AND_REQUIRED_RUN",
+    "browserAndRealIndexedDB": "PENDING_RELEASE_AUDIT_AGENT"
+  },
+  "compatibility": {
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "optimizationVersion": 6,
+    "newSchema": false,
+    "rawReadAndImportPreviewPure": true,
+    "unknownFieldsPreserved": true,
+    "playerQiFormulaChanged": false,
+    "companionRatesCostsUnlocksChanged": false,
+    "existingIDsPreserved": true,
+    "migratesOrResetsPlayerData": false
+  },
+  "gateScope": {
+    "A": "VERIFIED exact assigned source and contracts",
+    "B": "VERIFIED bounded two-defect implementation only",
+    "C": "VERIFIED targeted integration tests",
+    "D": "VERIFIED pure read/import/reader bounds; realIDB pending",
+    "E": "NOT_APPLICABLE new balance; existing rates and costs preserved",
+    "F": "PENDING real browser; controller route tested synthetically",
+    "G": "LOCAL_QA_PASS; CI pending integration",
+    "H": "PENDING parent publication gates",
+    "I": "PENDING after actual publication"
+  },
+  "release": {
+    "pushed": false,
+    "published": false,
+    "cacheBumped": false,
+    "mainChanged": false,
+    "BetaChanged": false,
+    "STABLEChanged": false,
+    "actionForParent": "Review then cherry-pick556b4462c232a1921999901073a04eff0d53bfb9 into Site-compatible development; integrate independent OPT lots fix; rebuild manifest/CI/Preview and browser as needed."
+  },
+  "assets": {
+    "created": 0,
+    "integrated": 0
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/COMPANION_INTEGRITY_BASELINE.json",
+      "sha256": "811365bdf837b9538c09d20258ee887d49c945fec9ae3d5a0aa88a50e82bcc23"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/companion-integrity-before.log",
+      "sha256": "5643ecac14805f456f540d454ce25d547c23925faac1540752e843d547a831e2"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/companion-integrity-targeted-final.log",
+      "sha256": "bb91ff35a21d27641e6a7dc03a9a12fc56b1470d571bb2b816192443d42c0586"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/companion-integrity-full-tests-initial.log",
+      "sha256": "698331d0bd607762b4c2ba80eac808974324da20fb5e17d62062725a6ad9e450"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/companion-integrity-full-tests-final.log",
+      "sha256": "13f5097365bc59e32b14b27d1cc7b619bddc85e59982a5078195493da8bd29af"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/companion-integrity-lint-final.log",
+      "sha256": "66f0dadd885625d53481cc5644320958c115f099a38a2e176559d4e3af8df08c"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/companion-integrity-build-final.log",
+      "sha256": "5c79639f44fa8db12414e4d34543a9b824856959182e27527f3cf6cba39ff228"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/COMPANION_GOLDEN_DELTA_PRE_ADAPTER.json",
+      "sha256": "24c1c5bfd4652fdb72d5c97b7c760b022ae85f5daae05c502663498687113863"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/COMPANION_GOLDEN_DELTA.json",
+      "sha256": "e253bacf709937c4044e1b3a9cbf16214df8faf4baf0f35df96608a2bdfd2999"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/companion-golden-delta.mjs",
+      "sha256": "2d295128ee5612dd3fae992ace5e2f887a559900d49588cd9d82dddbc15c14a2"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/companion-golden-delta-final.log",
+      "sha256": "79da7131ae93be97996a204b4cb76fa9292dddb3931e8c316516fd6543796fbd"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/R4_NEXT_GAMEPLAY_CANDIDATES.json",
+      "sha256": "ad39d3cdc27cb293ca9c6400d7aad855d3af07262d5aaac3d0a62bd223791804"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/NEXT_GAMEPLAY_PROBES.json",
+      "sha256": "5bccf9fff878bb6df6e747e27e5ac17dc6cd6ff26de32e183ccf49f73a573b3c"
+    }
+  ],
+  "remaining": {
+    "parentOwned": "OPT graded debit; companion browser/IDB; independent review; integrated CI/Preview/publication",
+    "separatePolicyGaps": "Affinity vector, loot pity and puppet production still require the precise tables in R4_MISSING_GAMEPLAY_POLICIES.json. Those gaps do not block independent work.",
+    "semanticAudit": "103 selected semantic reviews,297 exact acceptances unreviewed in R4_SEMANTIC_ADDENDUM.json; this local batch does not certify full project completion."
+  },
+  "resume": "Start from parent integrated HEAD after verifying whether556b446 has been cherry-picked. Do not reimplement pet carry or battle guard, and do not replace old Site7/Beta oracle data."
+}

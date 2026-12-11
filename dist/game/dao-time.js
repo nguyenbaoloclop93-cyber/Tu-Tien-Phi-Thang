@@ -1,24 +1,27 @@
+import {masterBonus} from './site-master/stat-runtime.js';
 import {LIMITS,RESOURCE_ROWS,ELEMENTS} from './dao-config.js';
 import {combined,studyFactors,bookForArt} from './dao-rules.js';
 import {MERIDIANS} from './traits.js';
 import {SCROLLS} from './scrolls.js';
+import {heartMeditationBonus,settleFoundationPractice} from './heart-trials.js';
 import {rng,log} from './adventure.js';
 import {offer,perform,canPay,addXp,grantBook,give} from './dao-play.js';
 const choices=['pages','meridian','foundation','calm','insight'];
 export function autoNext(c){
  const d=c.dao;
- if(c.trades?.mine||c.trades?.queue.find(z=>['RUNNING','QUEUED'].includes(z.status))?.mode==='active'||d.study)return Infinity;
+ if(c.trades?.mine||c.trades?.queue.find(z=>['RUNNING','QUEUED'].includes(z.status))?.mode==='active'||c.battle||c.journey.farm.active||d.study)return Infinity;
  if(c.training&&(d.auto.practice||d.auto.mastery))return 60000-d.autoCarry;
  return choices.some(k=>d.auto[k])&&d.uses<d.limit?60000-d.autoCarry:Infinity;
 }
 export function useRitualPill(c,id,m){
  const d=c.dao,k=m.rite;
- if(d.study)throw Error('Chỉ dùng đan tu đạo lúc nghỉ.');
+ if(c.battle||c.journey.farm.active||d.study)throw Error('Chỉ dùng đan tu đạo lúc nghỉ.');
  if(k==='pure'){if(!d.demons&&!d.karma)throw Error('Tâm cảnh đang thanh tịnh.');d.demons=Math.max(0,d.demons-20);d.karma=Math.max(0,d.karma-8)}
  else if(k==='spirit'){d.mind=Math.min(100,d.mind+3);d.wisdom=Math.min(100,d.wisdom+1)}
  else {if(d.preparation[k])throw Error('Dược lực này vẫn còn.');d.preparation[k]=true}
 }
 function limited(c,op,id,t){
+ if(c.optimization?.automation.enabled)return false;
  const d=c.dao,o=offer(c,op,id),rule=d.autoRules?.[op];
  if(rule&&((rule.count||0)>=rule.max||(rule.spent||0)+o.stones>rule.budget||BigInt(c.stones)-BigInt(o.stones)<BigInt(rule.reserve)||Object.entries(o.items).some(([k,n])=>(c.inventory[k]||0)-n<rule.keepItems)))return false;
  if(o.condition||!canPay(c,o)||d.uses>=d.limit||d.spent+o.stones>d.budget||BigInt(c.stones)-BigInt(o.stones)<BigInt(d.reserve))return false;
@@ -31,16 +34,18 @@ export function tickIdleDao(c,ms,t){
   if(d.study.left>0)return;
   const task=d.study;d.study=null;
   if(task.type==='calm'){
-   d.demons=Math.max(0,d.demons-10);d.resolve=Math.min(100,d.resolve+2);d.mind=Math.min(100,d.mind+2);
-   log(c,'cultivation','Tĩnh tâm viên mãn · giảm tâm ma, tăng đạo tâm.',t);return;
+   const heart=heartMeditationBonus(c);d.demons=Math.max(0,d.demons-10-heart.demons);d.resolve=Math.min(100,d.resolve+2+heart.resolve);d.mind=Math.min(100,d.mind+2+heart.mind);
+   const foundation=settleFoundationPractice(c);
+   if(d.foundationMode==='perfect')d.perfectStage=c.stage;
+   log(c,'cultivation','Tĩnh tâm viên mãn · giảm tâm ma, tăng đạo tâm.'+(foundation?' Căn cơ tự nhiên tăng '+foundation+' bậc.':''),t);return;
   }
   const bonus=combined(c),mult=(1+(bonus.insight||0))*studyFactors(c).insight*(d.inspiration>0?1.5:1)*(d.preparation.insight?1.3:1);
-  delete d.preparation.insight;const amount=Math.max(1,Math.round(16*mult));
+  delete d.preparation.insight;const amount=Math.max(1,Math.round(16*mult*(1+Math.min(.3,masterBonus(c,'insight')+masterBonus(c,'comprehension')))));
   d.insight+=amount;d.wisdom=Math.min(100,d.wisdom+1);d.mind=Math.min(100,d.mind+1);d.resolve=Math.min(100,d.resolve+1);
   const target=SCROLLS[task.target]?task.target:bookForArt[task.target];
   if(d.foundationMode==='perfect')d.perfectStage=c.stage;
   if(Object.hasOwn(ELEMENTS,task.target)){d.elementStudy??={};d.elementStudy[task.target]=Math.min(100,(d.elementStudy[task.target]||0)+1)}
-  if(target)addXp(c,target,amount*2);
+  if(target)addXp(c,target,Math.max(1,Math.round(16*mult))*2);
   if(d.paths[task.target])d.paths[task.target]++;
   if(rng(c)<Math.min(.24,.08*studyFactors(c).insight+(bonus.luck||0)*.15)){d.inspiration=180000;
    const books=Object.values(SCROLLS).filter(book=>book.stage<=c.stage&&['starter','shop','hunt'].includes(book.source)&&(!d.primary||book.path===d.primary));

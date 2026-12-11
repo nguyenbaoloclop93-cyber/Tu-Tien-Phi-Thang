@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "tests": 1253,
+  "passed": 1253,
+  "failed": 0,
+  "skipped": 0,
+  "release_id": "0.4.27-site-r4-r16",
+  "runtime_sha256": "bc53b1836008c1f34d9075997d0e228e48e86c24f3a6f1a24c4eb9c4204107bd",
+  "source_parent": "b09125f72cd6fc9b9bfcb4f1ced3fc7a55e677ba",
+  "log": {
+    "file": "SITE_R16_NODE_QA.log",
+    "bytes": 131370,
+    "sha256": "976fd495b16293fe24afa3d5e575f8f6abb2665d17346f77ed0d7a38a8edaddd"
+  },
+  "change": "Independent default-off combat preference; real committed canonical event consumer; UI and combat share one native context with at most four voices. No game engine changes in R16.",
+  "build": {
+    "localReferences": 1349,
+    "packagedFiles": 640
+  },
+  "worker": {
+    "status": "PASS",
+    "checks": 8458,
+    "workerSHA256": "acb88d0315983b0cd33cde5313e74bc58d6ff4523911539e2c5ff41a6305ffd5"
+  },
+  "browser": {
+    "retainedMainGroups": 141,
+    "combatAudioGroups": 5,
+    "status": "PENDING_ACTUAL_BROWSER"
+  },
+  "sourceRecovery": "V050 exact historical source preflight recovered and validated; matched CPU/retained-heap performance gate remains unverified."
+}

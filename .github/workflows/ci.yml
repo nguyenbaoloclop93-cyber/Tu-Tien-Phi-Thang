@@ -20,9 +20,15 @@ jobs:
           cache: npm
       - name: Install locked dependencies
         run: npm ci --ignore-scripts
+      - name: Check JavaScript syntax and local imports
+        run: npm run lint
       - name: Node regression
         run: npm test
       - name: Build production bundle
         run: npm run build
       - name: Check build output
         run: test -s dist/server/index.js
+      - name: Verify generated Worker bytes and account isolation
+        run: node scripts/verify-site-worker.mjs
+      - name: Build isolated development Preview
+        run: npm run build:preview

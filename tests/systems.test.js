@@ -18,10 +18,10 @@ import {content} from '../dist/ui/views.js';
 const T=1760000000000;
 const make=()=>createCharacter({name:'Tiên Đạo Giả',avatar:'kiem',gender:'Nam',root:'kim',body:'duong',origin:'pham',talent:'kiem',difficulty:'normal',seed:'sys-qa'},T);
 
-test('30 distinct slot types have unique ids, labels and full resonance tier 5',()=>{
- assert.equal(Object.keys(SLOTS).length,30);
- assert.equal(new Set(Object.values(SLOTS)).size,30);
- assert.equal(Object.keys(EQUIP_SLOTS).length,30);
+test('38 live slot types preserve the original 30-slot resonance tier 5',()=>{
+ assert.equal(Object.keys(SLOTS).length,38);
+ assert.equal(new Set(Object.values(SLOTS)).size,38);
+ assert.equal(Object.keys(EQUIP_SLOTS).length,38);
  for(const [k,spec] of Object.entries(EQUIP_SLOTS))assert.equal(k,spec.slot);
 
  const c=make();
@@ -119,7 +119,7 @@ test('all 10 Tiên Đạo Các systems execute, scale stats, trigger Spirit Hợ
  const bad2=readSave(c);bad2.systems.cave.chambers.tuLinhTran=99;assert.throws(()=>readSave(bad2));
 });
 
-test('combat is decoupled from gather/craft/study and allows manual & auto breakthroughs mid-fight',()=>{
+test('legacy concurrent gather/craft/study remains readable while Beta breakthroughs wait until idle',()=>{
  const c=make();
  c.stones='10000';
  grantBook(c,'sword1');perform(c,'learn','sword1');
@@ -127,24 +127,31 @@ test('combat is decoupled from gather/craft/study and allows manual & auto break
  c.hp=stats(c).hp;c.journey.mp=stats(c).mana;
  c.inventory.insightStone=1;
 
- // 1. Dao study active alongside live battle + manual breakthrough mid-fight
+ // 1. Restore a historical serialized study/battle combination. New entry
+ // points now reject this pairing, while accepted old snapshots still load.
  perform(c,'study','sword1');
+ const savedStudy=structuredClone(c.dao.study);c.dao.study=null;
  startBattle(c,'wolf',c.lastAt);
+ c.dao.study=savedStudy;
  assert(c.battle);
 
- // Manual breakthrough mid-battle works cleanly and boosts live battle player stats
+ // The transferred Beta gate rejects a breakthrough during either activity.
  const need=advanceInfo(c).need;
  c.qi=String(need);
  const atkBefore=c.battle.p.s.atk;
- assert.equal(breakthrough(c,c.lastAt),true);
- assert(c.battle.p.s.atk>atkBefore);
+ const busy=structuredClone(c);
+ assert.throws(()=>breakthrough(c,c.lastAt));
+ assert.deepEqual(c,busy);
+ assert.equal(c.battle.p.s.atk,atkBefore);
  readSave(c);
  retreat(c,c.lastAt);
  perform(c,'stopStudy');
 
  // 2. Gathering active alongside battle
  command(c,'gather',{id:HERBS[0].id},'g1');
+ const savedMine=structuredClone(c.trades.mine);c.trades.mine=null;
  startBattle(c,'wolf',c.lastAt);
+ c.trades.mine=savedMine;
  assert(c.battle&&c.trades.mine);
  advance(c,c.lastAt+10000);
  retreat(c,c.lastAt);
@@ -154,7 +161,9 @@ test('combat is decoupled from gather/craft/study and allows manual & auto break
  for(const [id,n] of Object.entries(r.input))give(c,id,n);
  for(const op of ['obtain','learn'])command(c,op,{id:r.id},op);
  command(c,'queue',{id:r.id,arg:'active',n:1},'actCraft');
+ const savedQueue=structuredClone(c.trades.queue);c.trades.queue=[];
  startFarm(c,c.lastAt);
+ c.trades.queue=savedQueue;
  assert(c.journey.farm.active);
  advance(c,c.lastAt+30000);
  readSave(c);

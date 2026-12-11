@@ -1,0 +1,132 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-BREAKTHROUGH-FX-01",
+  "specIds": [
+    "R4-19-16"
+  ],
+  "baseSHA": "dca6981eb817fd35d795ef4a85fac2caff126a3f",
+  "status": "IMPLEMENTED_NODE_VERIFIED_BROWSER_PENDING",
+  "createdAtUtc": "2026-12-11T05:14:47.949477+00:00",
+  "ownedFiles": [
+    {
+      "path": "dist/ui/breakthrough-effects.js",
+      "bytes": 4639,
+      "sha256": "67d76732bce4cf27ba6a71516e975ace71f2dedb325a761a1b25f7cfaa6bd00d"
+    },
+    {
+      "path": "dist/breakthrough-effects.css",
+      "bytes": 911,
+      "sha256": "40acfcedd912b1f67631b2b1f5f8e6bca6c52e6fb1b7e6489a6ae3bfff1baaf6"
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 38468,
+      "sha256": "4c094adf8b6c396e3eadbed1e78debf87d3e186699ef20b3b5f980781b51be0d"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 2312,
+      "sha256": "d80bf7ef7332cb0733dbf8c6c0ec6347a1443fef4fe364a330767f23baa3126b"
+    },
+    {
+      "path": "tests/site-breakthrough-effects.test.js",
+      "bytes": 10931,
+      "sha256": "bcb508d00a1a9859d68070c31999ee420cee473386200593a1274ba4842d7a63"
+    },
+    {
+      "path": "docs/master-v32/SITE_BREAKTHROUGH_EFFECTS_R14.md",
+      "bytes": 4366,
+      "sha256": "c1e1b2eb046748ef91abe514a531849606620fd1fdda7d13836bdc5c34aaf304"
+    }
+  ],
+  "eventAuthority": {
+    "namespace": "dao.breakthroughs.version=1",
+    "dependencySpec": "R4-01-07",
+    "dependencyCommits": [
+      "801f0219bc4fd18f80c8e3c2456040ddba80a5d1",
+      "dca6981eb817fd35d795ef4a85fac2caff126a3f"
+    ],
+    "identity": [
+      "c.id",
+      "receipt.ownerId",
+      "receipt.id"
+    ],
+    "newEvent": "serial high-water increase and latest receipt success with ownerId=c.id and to=current stage/level",
+    "displayScope": "visible cultivation stabilize result, no newer prepared attempt and not acknowledged",
+    "multipleAttemptsPerCommit": "decorate only final current inline result; no queue for intermediate obsolete levels",
+    "timestampOrLogsUsedAsReceipt": false,
+    "additionalGameplayField": false
+  },
+  "acceptance": {
+    "nodeBudget": {
+      "quality": 1,
+      "balanced": 1,
+      "economy": 0
+    },
+    "maxCleanupTimers": 1,
+    "cssDurationMs": 850,
+    "cleanupMs": 950,
+    "firstLoadImportOfflineAndRecoveryBaseline": true,
+    "staleRenderAndDuplicateAttemptNoReplay": true,
+    "foreignOwnerAndFailureNoSuccessEffect": true,
+    "wholeCharacterAndRngEqualityEveryAttempt": true,
+    "reducedMotionStaticSummary": "existing R14 breakthroughSteps result text",
+    "newPopupOrNotification": false,
+    "characterRouteHidePauseAdaptiveReset": true,
+    "staleTimerCannotClearNewEffect": true,
+    "domFailureNoStateWrite": true,
+    "frameClippedToViewport": true
+  },
+  "tests": {
+    "focused": {
+      "pass": 7,
+      "fail": 0
+    },
+    "affected": {
+      "pass": 40,
+      "fail": 0,
+      "includesFocused": true,
+      "files": [
+        "tests/site-breakthrough-effects.test.js",
+        "tests/breakthrough-receipts.test.js",
+        "tests/sites-cultivation-ui.test.js",
+        "tests/site-skill-effects.test.js"
+      ],
+      "concurrency": 1,
+      "rawLogSHA256": "2c503dffe8c8a2a3506c4a70c3c4a2e8e705b566d5f0714b707bf3571fe8cfdd",
+      "durationMs": 3044.426869
+    },
+    "sourceSyntax": "PASS",
+    "diffCheck": "PASS",
+    "fullSuite": "DEFERRED_TO_INTEGRATION",
+    "lint": "DEFERRED_TO_INTEGRATION",
+    "build": "DEFERRED_TO_INTEGRATION"
+  },
+  "protected": {
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "optimizationVersion": 6,
+    "cultivationRuleset": "beta-a69dd2d",
+    "gameplaySourceChanged": false,
+    "rngOrGameplayWriterCalled": false,
+    "playerStateChangedByRendering": false,
+    "catalogIdsChanged": false,
+    "newImageOrAudioAssets": false,
+    "mainBetaStableTouched": false,
+    "releaseIdsChanged": false
+  },
+  "browser": {
+    "status": "PENDING",
+    "nodeDomDoubleIsBrowserQa": false,
+    "cases": [
+      "committed receipt from real IndexedDB yields one real DOM glow then replay zero",
+      "same full saved state with graphics enabled and disabled",
+      "reduced motion static result and economy zero nodes",
+      "character/route/offline/reset without replay",
+      "320/375 px clipped overlay does not affect scroll width or hit targets"
+    ]
+  },
+  "pushed": false,
+  "published": false,
+  "fullR4AcceptanceCertified": false
+}

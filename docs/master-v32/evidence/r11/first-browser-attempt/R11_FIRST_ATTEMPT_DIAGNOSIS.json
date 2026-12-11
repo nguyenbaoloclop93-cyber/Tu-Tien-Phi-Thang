@@ -1,0 +1,84 @@
+{
+  "kind": "R11_FIRST_BROWSER_ATTEMPT_DIAGNOSIS",
+  "sourceSHA": "639bf1bb33b389aabd010ee3496f1664efd57bc2",
+  "baselineStatus": "FAILED_125_PASS_2_FAIL",
+  "originalHarnessSHA256": "9048f21ac1e6a2bdcc7e9e4ac1cf2281b5992a595f02340f6d9e1cfddd011674",
+  "runtimeBytesUnchanged": true,
+  "diagnosticStatus": "REPRODUCED_SAME_TWO_FAILURES_WITH_ADDITIONAL_INSTRUMENTATION",
+  "diagnosticScope": "Fresh two-group reproduction on the same immutable runtime; this is not a recovered resource log from the original full attempt. Original raw report and observation are retained unchanged.",
+  "findings": [
+    {
+      "group": "skill glyph",
+      "failedAssertion": "All /assets/ timing entries were classified as image requests.",
+      "actualAssetRequests": [
+        {
+          "name": "http://127.0.0.1:4173/site-r4-qa-54ca3a586092b220/assets/ui.woff",
+          "initiatorType": "css",
+          "startTime": 130.10000000009313,
+          "duration": 22.299999999813735
+        },
+        {
+          "name": "http://127.0.0.1:4173/site-r4-qa-54ca3a586092b220/assets/ui-bold.woff",
+          "initiatorType": "css",
+          "startTime": 132.29999999981374,
+          "duration": 19.899999999906868
+        }
+      ],
+      "classification": "Both entries are CSS font loads (ui.woff and ui-bold.woff). No image asset entry in this fresh exact-group diagnostic. All 600 SVG bindings, 470 player-page records, 120 details and two actual DB actions precede this final assertion in the unchanged group.",
+      "proposedCorrection": "Retain 0img and SVG assertions, require 0 image/unknown asset requests, record font/resource timings separately."
+    },
+    {
+      "group": "lazy forge",
+      "failedPhase": {
+        "label": "QA stale route-away-and-back",
+        "nameLength": 28,
+        "phase": "strict-read-before-add",
+        "hp": 100,
+        "hpCap": 100,
+        "mp": 35,
+        "mpCap": 35
+      },
+      "readerBound": 26,
+      "stack": "Error: Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.\n    at Module.readSave (http://127.0.0.1:4173/site-r4-qa-54ca3a586092b220/game/storage.js:119:413)\n    at fixture (http://127.0.0.1:4173/:411:569)\n    at http://127.0.0.1:4173/:415:97\n    at async check (http://127.0.0.1:4173/:8:358)\n    at async browserSuite (http://127.0.0.1:4173/:409:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/:567:138)",
+      "classification": "Synthetic name exceeds existing strict reader bound before addSlot; no transaction of that fixture was attempted. Changing only the name passes the exact Node strict reader probe with unchanged vitals.",
+      "proposedCorrection": "Use QA stale route cycle as the synthetic character name; keep route-away-and-back as the scenario label and preserve the negative name diagnostic."
+    }
+  ],
+  "evidenceFiles": [
+    {
+      "path": "docs/master-v32/evidence/r11/first-browser-attempt/R11_FAILED_GROUPS_DIAGNOSTIC.json",
+      "bytes": 17100,
+      "sha256": "bb4d3678502187c9fe52af4ffbe82d2577291e05c85b640c00d39f5060283e7b"
+    },
+    {
+      "path": "docs/master-v32/evidence/r11/first-browser-attempt/R11_LAZY_FIXTURE_NAME_DIAGNOSTIC_NODE.json",
+      "bytes": 2744,
+      "sha256": "8609e9d72dac4bf989d1a65b8360e49d97de994c8376174e6e07b7082807e606"
+    },
+    {
+      "path": "docs/master-v32/evidence/r11/first-browser-attempt/SITE_R4_R11_BROWSER_FIRST_ATTEMPT_125_PASS_2_FAIL.json",
+      "bytes": 107774,
+      "sha256": "3c369914ec0288b3adda135795f22bea2019c7bdb89b59223fe389e91f35f1cb"
+    },
+    {
+      "path": "docs/master-v32/evidence/r11/first-browser-attempt/SITE_R4_R11_BROWSER_FIRST_ATTEMPT_OBSERVATION.json",
+      "bytes": 12425,
+      "sha256": "ded89d0147b98fa7d8e9a8b9c7439fc5ad78087916f80c200afb49a8d2f56c71"
+    },
+    {
+      "path": "docs/master-v32/evidence/r11/first-browser-attempt/fixture-label-probe.mjs",
+      "bytes": 2020,
+      "sha256": "8fafcd6afc2ef60ef309ca1ef3cc60943a00edecb11be8fe24000d61106c4143"
+    },
+    {
+      "path": "docs/master-v32/evidence/r11/first-browser-attempt/r11-diagnostic.mjs",
+      "bytes": 243154,
+      "sha256": "e8d3b175b8ae6605814253f9f97399caacc92f5f8a94c8061ef88441833670e0"
+    }
+  ],
+  "limitations": [
+    "No runtime change is required by these two diagnosed failures. Subsequent groups skipped inside the failed lazy check still require the final full browser run after QA correction.",
+    "The original 125/2 report remains FAIL; this diagnosis does not certify 127/127.",
+    "No production or player namespace was accessed."
+  ]
+}

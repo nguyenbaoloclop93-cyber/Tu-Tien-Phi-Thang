@@ -1,0 +1,35 @@
+{
+  "status": "QA_GEOMETRY_CORRECTED_BROWSER_RERUN_PENDING",
+  "prior_runtime_source": "b37e1c3e3dfbd8ebc0cb626a4db70b2620f194ae",
+  "unchanged_runtime_tree": "14a1d3b47a48d8580158003d9840fb18d41b0f5f",
+  "node_results_retained": {
+    "passed": 1297,
+    "source": "8240de04d9b2ebd3cab9485caaa864da55331eda"
+  },
+  "worker_results_retained": {
+    "passed": 8497,
+    "runtime_sha256": "fceeff7eb267bc9ad311847cd5ce12803d652c58e423ec91d9fbaee917a94de3"
+  },
+  "change": "Requested viewport is window.innerWidth; available content width is documentElement.clientWidth. Overflow and right-edge clipping are bounded to available content. Scrollbars and application CSS are unchanged.",
+  "helper_hashes": [
+    {
+      "path": "qa/r18-map-markers-browser.js",
+      "sha256": "e122e594d42db7facdcd52f45d2d1847eede7589d6729ae409758045da1c8af9"
+    },
+    {
+      "path": "qa/r18-npc-notebook-browser.js",
+      "sha256": "9da4eec91f32720dceb90417992ef61d40a25f0e8a5bc92a2a3cc14585558fbc"
+    },
+    {
+      "path": "qa/r18-quest-gates-browser.js",
+      "sha256": "af3f93ad6c4848bd6cf15ba1ca0e4ae98eb21ad5074b6f9998d72e6366a8016c"
+    },
+    {
+      "path": "qa/r18-side-continuation-browser.js",
+      "sha256": "30f9dd26331919d55c604a447d0acec14e183875172df37bba1b4de3c4959e96"
+    }
+  ],
+  "full_browser_groups_required": 153,
+  "first_failed_run": "docs/master-v32/evidence/r18/R18_FIRST_BROWSER_QA.json",
+  "strict_source_guard_retained": true
+}

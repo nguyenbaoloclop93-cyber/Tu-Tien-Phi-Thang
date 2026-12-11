@@ -1,0 +1,7 @@
+.breakthrough-fx-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20;contain:strict}
+.breakthrough-fx-glow{position:absolute;display:block;box-sizing:border-box;border:2px solid #c6aa70;border-radius:14px;opacity:0;animation:breakthrough-fx-glow .85s ease-out both}
+.breakthrough-fx-quality{background:radial-gradient(ellipse at center,transparent 38%,#c6aa701a 90%);box-shadow:inset 0 0 18px #c6aa7033}
+.breakthrough-fx-balanced{border-color:#bda677}
+@keyframes breakthrough-fx-glow{0%{opacity:0;transform:scale(.985)}25%{opacity:.6}100%{opacity:0;transform:scale(1.015)}}
+.no-motion .breakthrough-fx-layer,[data-performance="economy"] .breakthrough-fx-layer,[data-ui-motion="reduce"] .breakthrough-fx-layer,[data-ui-effects="economy"] .breakthrough-fx-layer{display:none}
+@media(prefers-reduced-motion:reduce){.breakthrough-fx-layer{display:none}.breakthrough-fx-glow{animation:none}}

@@ -1,10 +1,11 @@
+import {missionReward} from '../game/site-master/mission-rewards.js';
 import {
   CODEX_CATS, codexCatalog, codexSummary, codexBonuses,
   claimCodexEntry, claimAllCodexEntries, claimCodexMilestone
 } from '../game/codex.js';
 import {
   DAILY_MISSIONS, WEEKLY_MISSIONS, DAILY_CHESTS, WEEKLY_CHESTS,
-  MAIN_QUESTS, EXTRA_ACHIEVEMENTS, ensureMissions,
+  MAIN_QUESTS, EXTRA_ACHIEVEMENTS, ensureMissions, missionCycleSchedule,
   claimDailyMission, claimWeeklyMission, claimActivityChest,
   claimMainQuest, claimExtraAch
 } from '../game/missions.js';
@@ -15,7 +16,7 @@ import {resolveItemSources} from '../game/sources.js';
 import {normalizeVitals} from '../game/stats.js';
 import {formatN, fmt, pct} from '../game/data.js';
 import {ico} from './icons.js';
-import {renderArt, bannerCard} from './art.js';
+import {renderCodexArt, bannerCard} from './art.js';
 import {ranked} from './item-label.js';
 
 const esc = s => String(s).replace(/[&<>"']/g, x => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[x]));
@@ -31,10 +32,13 @@ export const CODEX_TABS = [
 ];
 
 export function codexView(c, ctx = {}) {
+  // Discovery and legacy mission adoption are projected on a disposable copy.
+  // Navigation must not mutate the writer's save or use wall time to reset it.
+  c=structuredClone(c);
   const tab = CODEX_TABS.some(t => t[0] === ctx.codexTab) ? ctx.codexTab : 'codex';
   const sum = codexSummary(c);
   const b = codexBonuses(c);
-  const m = ensureMissions(c);
+  const m = ensureMissions(c,c.lastAt);
 
   const banner = bannerCard('codex', 'Vạn Vật Đồ Giám & Thiên Đạo Nhiệm Vụ',
     'Mở khóa quái vật, trang bị, đan dược, linh thú, khôi lỗi, trận pháp và pháp bảo riêng để nhận linh thạch và thuộc tính vĩnh viễn.',
@@ -97,7 +101,7 @@ function renderCodexTab(c, sum, ctx) {
         catId === 'goods' ? (entry.desc || '') :
         (entry.desc || '');
       return '<article class="panel codex-card quality-item ' + (seen ? '' : 'dim-card') + '" data-rank="' + rank + '">' +
-        '<div class="comp-top">' + renderArt(entry.icon || catMeta.icon, rank, 42, claimed ? '✓' : '') +
+        '<div class="comp-top">' + renderCodexArt(catId, entry, entry.icon || catMeta.icon, rank, 42, claimed ? '✓' : '') +
         '<div><h3>' + ranked(entry.name, rank) + '</h3><small>' + esc(sub).slice(0, 68) + '</small></div></div>' +
         '<div class="rowbuttons spaced">' +
         action('codexItem:' + catId + ':' + entry.id, 'Xem & Nguồn nhận', 'target', 'btn secondary') +
@@ -108,10 +112,19 @@ function renderCodexTab(c, sum, ctx) {
 }
 
 function renderDailyWeeklyTab(c, m) {
+  const cycles = missionCycleSchedule(m);
+  const cycleNotice = scope => {
+    const cycle = cycles[scope];
+    if (!cycle.current) return '<p class="hint" data-mission-cycle="' + scope + '">Chưa đến kỳ nhiệm vụ đã lưu · UTC+7.</p>';
+    const seconds = Math.ceil(cycle.remainingMs / 1000), days = Math.floor(seconds / 86400);
+    const part = n => String(n).padStart(2, '0');
+    const time = part(Math.floor(seconds / 3600) % 24) + ':' + part(Math.floor(seconds / 60) % 60) + ':' + part(seconds % 60);
+    return '<p class="hint" data-mission-cycle="' + scope + '">Làm mới sau ' + (days ? days + ' ngày ' : '') + time + ' · UTC+7.</p>';
+  };
   const renderChestRow = (scope, list, bucket) =>
     '<div class="rowbuttons spaced">' + list.map(box => {
       const done = !!bucket.chests[box.need];
-      const ready = bucket.activity >= box.need && !done;
+      const ready = cycles[scope].current && bucket.activity >= box.need && !done;
       return action('mission:chest:' + scope + ':' + box.need,
         box.name + ' (' + box.need + 'đ)' + (done ? ' ✓' : ''),
         'chest', ready ? 'btn amber' : 'btn secondary', dis(!ready));
@@ -120,12 +133,12 @@ function renderDailyWeeklyTab(c, m) {
   return '<div class="twogrid spaced">' +
     '<section class="panel"><div class="panelhead"><span class="leading">' + ico('quest', 19) + '<h2>Nhiệm Vụ Ngày</h2></span>' +
     pill('Năng động: ' + m.daily.activity + ' / 100', 'flame', 'gold') + '</div>' +
-    meter(m.daily.activity, 100, 'gold') + renderChestRow('daily', DAILY_CHESTS, m.daily) +
+    cycleNotice('daily') + meter(m.daily.activity, 100, 'gold') + renderChestRow('daily', DAILY_CHESTS, m.daily) +
     '<div class="sys-list spaced">' + DAILY_MISSIONS.map(sp => {
       const cur = m.daily.progress[sp.event] || 0;
       const claimed = !!m.daily.claimed[sp.id];
-      const ready = cur >= sp.goal && !claimed;
-      return '<div class="sys-row ' + (claimed ? 'done' : '') + '"><div><b>' + esc(sp.name) + '</b><small>' + esc(sp.desc) + ' (' + Math.min(cur, sp.goal) + '/' + sp.goal + ' · +' + sp.stones + ' LT, +' + sp.act + 'đ)</small></div>' +
+      const ready = cycles.daily.current && cur >= sp.goal && !claimed;
+      return '<div class="sys-row ' + (claimed ? 'done' : '') + '"><div><b>' + esc(sp.name) + '</b><small>' + esc(sp.desc) + ' (' + Math.min(cur, sp.goal) + '/' + sp.goal + ' · +' + missionReward(c,sp.stones) + ' LT, +' + sp.act + 'đ)</small></div>' +
         '<div class="rowbuttons">' +
         (!claimed && cur < sp.goal ? '<button class="btn subtle" data-nav="' + sp.nav + '">Đi làm ' + ico('right', 13) + '</button>' : '') +
         action('mission:daily:' + sp.id, claimed ? 'Đã nhận' : ready ? 'Nhận thưởng' : 'Chưa xong', claimed ? 'check' : 'gem', ready ? 'btn primary' : 'btn secondary', dis(!ready)) +
@@ -134,12 +147,12 @@ function renderDailyWeeklyTab(c, m) {
 
     '<section class="panel"><div class="panelhead"><span class="leading">' + ico('crown', 19) + '<h2>Nhiệm Vụ Tuần</h2></span>' +
     pill('Năng động: ' + m.weekly.activity + ' / 120', 'star', 'purple') + '</div>' +
-    meter(m.weekly.activity, 120, 'purple') + renderChestRow('weekly', WEEKLY_CHESTS, m.weekly) +
+    cycleNotice('weekly') + meter(m.weekly.activity, 120, 'purple') + renderChestRow('weekly', WEEKLY_CHESTS, m.weekly) +
     '<div class="sys-list spaced">' + WEEKLY_MISSIONS.map(sp => {
       const cur = m.weekly.progress[sp.event] || 0;
       const claimed = !!m.weekly.claimed[sp.id];
-      const ready = cur >= sp.goal && !claimed;
-      return '<div class="sys-row ' + (claimed ? 'done' : '') + '"><div><b>' + esc(sp.name) + '</b><small>' + esc(sp.desc) + ' (' + Math.min(cur, sp.goal) + '/' + sp.goal + ' · +' + sp.stones + ' LT)</small></div>' +
+      const ready = cycles.weekly.current && cur >= sp.goal && !claimed;
+      return '<div class="sys-row ' + (claimed ? 'done' : '') + '"><div><b>' + esc(sp.name) + '</b><small>' + esc(sp.desc) + ' (' + Math.min(cur, sp.goal) + '/' + sp.goal + ' · +' + missionReward(c,sp.stones) + ' LT)</small></div>' +
         '<div class="rowbuttons">' +
         (!claimed && cur < sp.goal ? '<button class="btn subtle" data-nav="' + sp.nav + '">Đi làm ' + ico('right', 13) + '</button>' : '') +
         action('mission:weekly:' + sp.id, claimed ? 'Đã nhận' : ready ? 'Nhận thưởng' : 'Chưa xong', claimed ? 'check' : 'gem', ready ? 'btn primary' : 'btn secondary', dis(!ready)) +
@@ -152,7 +165,7 @@ function renderMainExtraTab(c, m) {
     '<section class="panel"><h2>Nhiệm Vụ Chính Tuyến</h2><div class="sys-list">' + MAIN_QUESTS.map(q => {
       const done = !!m.main.claimed[q.id];
       const ok = !done && q.check(c);
-      return '<div class="sys-row ' + (done ? 'done' : '') + '"><div><b>' + esc(q.name) + '</b><small>' + esc(q.desc) + ' · Thưởng ' + q.stones + ' LT & ' + q.mat01 + ' Đá</small></div>' +
+      return '<div class="sys-row ' + (done ? 'done' : '') + '"><div><b>' + esc(q.name) + '</b><small>' + esc(q.desc) + ' · Thưởng ' + missionReward(c,q.stones) + ' LT & ' + q.mat01 + ' Đá</small></div>' +
         '<div class="rowbuttons">' +
         (!done && !ok ? '<button class="btn subtle" data-nav="' + q.nav + '">Đi tới ' + ico('right', 13) + '</button>' : '') +
         action('mission:main:' + q.id, done ? 'Đã hoàn thành' : ok ? 'Nhận thưởng' : 'Chưa đạt', done ? 'check' : 'gem', ok ? 'btn primary' : 'btn secondary', dis(!ok)) +
@@ -196,7 +209,7 @@ export function codexItemDialog(c, cat, id) {
       ).join('') + '</div>' : '<p class="muted">Không tìm thấy nguồn rơi trực tiếp.</p>');
   }
 
-  return '<div class="dialoghead"><div style="display:flex;align-items:center;gap:12px">' + renderArt(entry.icon || catMeta.icon, rank, 48) +
+  return '<div class="dialoghead"><div style="display:flex;align-items:center;gap:12px">' + renderCodexArt(cat, entry, entry.icon || catMeta.icon, rank, 48) +
     '<div><h2>' + ranked(entry.name, rank) + '</h2><p>' + catMeta.name + ' · ' + (seen ? (claimed ? 'Đã nhận thưởng Đồ Giám' : 'Đã mở khóa') : 'Chưa gặp / sở hữu') + '</p></div></div>' +
     '<button data-act="close" class="roundbtn" aria-label="Đóng">' + ico('x', 18) + '</button></div>' +
     infoHtml +

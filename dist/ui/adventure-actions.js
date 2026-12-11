@@ -1,5 +1,5 @@
 import {huntModes} from '../game/hunt.js';
-import {packCap,priorities} from '../game/encounters.js';
+import {battlePackCap,priorities} from '../game/encounters.js';
 import {playbackRate,playbackOptions} from '../game/turns.js';
 import {bagDefaults,bagRows,sellLots,markItem,favorite,protectedStack} from '../game/bag.js';
 import {GOODS,GEAR,SLOTS,RARITIES} from '../game/items.js';
@@ -12,6 +12,7 @@ import {normalizeVitals} from '../game/stats.js';
 import {preservedSlots,setPref} from '../game/storage.js';
 import {esc,action,details,dialogHead} from './views.js';
 import {changesView,itemDialog,slotPickDialog,upgradeDialog,tacticDialog,farmDialog,bagRecords} from './adventure-views.js';
+import {toggleMapMarkerCommand,mapMarkerStore} from './map-markers.js';
 const btn=(name)=>'<button type="submit" class="btn primary">'+name+'</button>';
 const num=(d,k,lo,hi)=>{const n=Number(d.get(k));if(!Number.isInteger(n)||n<lo||n>hi)throw Error('Giá trị '+k+' nằm ngoài giới hạn.');return n};
 export function adventureControls(api){
@@ -34,6 +35,7 @@ export function adventureControls(api){
  async function handle(a,id){const c=get();if(a==='changes'){show(dialogHead('Nhật ký cập nhật')+changesView(),'changes');return true}
  if(a==='open-field'){go('combat');return true}
  if(!c)return false;
+ if(a==='mapPin'){const result=toggleMapMarkerCommand(c,id,api.mapMarkerStore||ctx.mapMarkerStore||mapMarkerStore);refresh();notify(result.pinned?'Đã ghim địa điểm.':'Đã bỏ ghim địa điểm.');return true}
  if(a==='visit'){await mutate((v,t)=>visit(v,id,t));ctx.enemy=null;go('combat');return true}
  if(a==='replay'){replay=structuredClone(c.journey.lastFight);if(!replay)throw Error('Chưa có trận đã kết thúc.');show(dialogHead('Xem lại trận đấu',ENEMIES[replay.id].name)+'<div id="replayframe" class="replayframe"></div><p class="btrack" id="replaytime"></p><div class="replaytools"><label>Tốc độ hiển thị <select id="replayrate">'+playbackOptions(c,ctx.speed)+'</select></label>'+action('playReplay','Phát lại','play')+'</div>','replay');runReplay();return true}
  if(a==='pauseFeed'){ctx.paused=!ctx.paused;refresh();return true}
@@ -84,7 +86,7 @@ export function adventureControls(api){
   if(id==='farmform'){const f=j.farm;const mode=d.get('mode'),area=d.get('area'),item=d.get('item');
    if(!Object.hasOwn(huntModes,mode)||!Object.hasOwn(AREAS,area)||!Object.hasOwn(GOODS,item))throw Error('Thiết lập săn không hợp lệ.');
    if(area!==j.area)visit(c,area,t);
-   f.policy={mode,item,size:num(d,'size',1,10),minHp:num(d,'minHp',0,100),minMp:num(d,'minMp',0,100),reserve:num(d,'reserve',0,9999),minWin:num(d,'minWin',0,100),minutes:num(d,'minutes',0,525600),killGoal:num(d,'killGoal',0,100000),stoneGoal:num(d,'stoneGoal',0,999999999),itemGoal:num(d,'itemGoal',0,99999999)};
+   f.policy={mode,item,size:num(d,'size',1,battlePackCap(c)),minHp:num(d,'minHp',0,100),minMp:num(d,'minMp',0,100),reserve:num(d,'reserve',0,9999),minWin:num(d,'minWin',0,100),minutes:num(d,'minutes',0,525600),killGoal:num(d,'killGoal',0,100000),stoneGoal:num(d,'stoneGoal',0,999999999),itemGoal:num(d,'itemGoal',0,99999999)};
    Object.assign(f,{max:num(d,'max',1,BALANCE.maxHunts),losses:num(d,'losses',1,10),sell:num(d,'sell',-1,2),salvage:num(d,'salvage',-1,2),rest:d.has('rest'),needPills:d.has('needPills')});if(f.active&&f.session.battles>=f.max)stopFarm(c,'Đủ số trận đã đặt',t)}
   if(id==='quantityform'){const n=num(d,'count',1,p.max);if(p.mode==='buy')buy(c,p.item,n,t);else sellStack(c,p.item,n,t);message='Đã hoàn tất giao dịch.'}
   if(id==='enhanceform'){message=enhance(c,p.item,p.plus,t)?'Cường hóa thành công!':'Cường hóa thất bại. Trang bị giữ nguyên cấp.';trackMission(c,'forge',1,t)}
@@ -93,7 +95,7 @@ export function adventureControls(api){
  });close();render();notify(message)}
  function remember(){setPref('bag041',JSON.stringify(Object.fromEntries(Object.entries(bagDefaults).map(([k,v])=>[k,ctx[k]??v]))))}
  return {handle,formIds,submit:(form)=>{const id=form.id,p=pending,d=new FormData(form);return ()=>submit(id,d,p)},change(input){
-  if(['packSize','targetPriority'].includes(input.dataset.choice)){const k=input.dataset.choice,value=input.value;api.enqueue(async()=>{await mutate(c=>{if(c.battle)throw Error('Hãy đợi trận kết thúc.');if(k==='packSize')c.journey[k]=Math.min(packCap(AREAS[c.journey.area].realm),Math.max(1,Math.trunc(Number(value))||1));else if(Object.hasOwn(priorities,value))c.journey[k]=value});refresh()});return true}
+  if(['packSize','targetPriority'].includes(input.dataset.choice)){const k=input.dataset.choice,value=input.value;api.enqueue(async()=>{await mutate(c=>{if(c.battle)throw Error('Hãy đợi trận kết thúc.');if(k==='packSize')c.journey[k]=Math.min(battlePackCap(c),Math.max(1,Math.trunc(Number(value))||1));else if(Object.hasOwn(priorities,value))c.journey[k]=value});refresh()});return true}
   if(input.dataset.bag||input.dataset.flag){if(input.dataset.bag)ctx[input.dataset.bag]=input.value;else{const flags=new Set((ctx.flags||'').split(',').filter(Boolean));if(input.checked)flags.add(input.dataset.flag);else flags.delete(input.dataset.flag);ctx.flags=[...flags].join(',')}ctx.bagPage=1;remember();refresh();return true}
   if(input.id==='replayrate'){ctx.speed=playbackRate(get(),input.value);setPref('speed',ctx.speed);runReplay(false);return true}
   if(input.dataset.pick){input.checked?ctx.selected.add(input.dataset.pick):ctx.selected.delete(input.dataset.pick);return true}

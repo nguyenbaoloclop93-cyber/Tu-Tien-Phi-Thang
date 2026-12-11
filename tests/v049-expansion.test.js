@@ -6,8 +6,10 @@ import {createCharacter,advance,startBattle} from '../dist/game/engine.js';
 import {readSave} from '../dist/game/storage.js';
 import {stats} from '../dist/game/stats.js';
 import {migratedLevel} from '../dist/game/realm-level.js';
+import {visit} from '../dist/game/combat.js';
+import {AREAS} from '../dist/game/world.js';
 import {
-  makeGear,equip,enhanceQuick,refineGear,refineQuick,
+  makeGear,equip,enhance,enhanceQuick,refineGear,refineQuick,
   temperGear,temperQuick,socketGem,upgradeSocketGem,unsocketGem,quickSocketAll,
   fuseGear,quickFuseAll,gearValues
 } from '../dist/game/equipment.js';
@@ -50,16 +52,24 @@ test('forge suite: +50 enhance & quick, 25* refine & quick, temper, 3-gem socket
  const eRes=enhanceQuick(c,g.uid,15,T);
  assert(eRes.attempts===15 && g.plus>0 && g.plus<=50);
  g.plus=48;
- c.rng=1;
- enhanceQuick(c,g.uid,5,T);
+ c.rng=1982; // First two draws are below the 12% minimum success chance.
+ const capped=enhanceQuick(c,g.uid,5,T);
  assert.equal(g.plus,50);
+ assert.equal(capped.attempts,2);
+ assert.equal(capped.gained,2);
 
  c.rng=1;
  assert.equal(refineGear(c,g.uid,T),true);
  assert.equal(g.refine,1);
- const rRes=refineQuick(c,g.uid,25,T);
+ let rRes,refinementAttempts=0;
+ for(let batch=0;batch<5&&g.refine<25;batch++){
+  rRes=refineQuick(c,g.uid,25,T);
+  refinementAttempts+=rRes.attempts;
+  assert(rRes.to<=25);
+ }
  assert.equal(g.refine,25);
  assert(rRes.to===25);
+ assert(refinementAttempts>24); // This seeded path includes paid failures.
 
  const valBefore=gearValues(g).atk;
  assert(valBefore>0);
@@ -109,6 +119,31 @@ test('forge suite: +50 enhance & quick, 25* refine & quick, temper, 3-gem socket
  readSave(c);
 });
 
+test('quick forge batches match individual attempts near the cap, including failures, costs and RNG',()=>{
+ for(const kind of ['enhance','refine']){
+  const c=funded(),g=makeGear(c,'kiemTruc',0,'Thử',T);
+  if(kind==='enhance'){g.plus=49;c.rng=1}else{g.refine=24;c.rng=1000}
+  const serial=structuredClone(c),other=serial.journey.gear.find(x=>x.uid===g.uid);
+  const result=kind==='enhance'?enhanceQuick(c,g.uid,5,T):refineQuick(c,g.uid,5,T);
+  let successes=0;
+  for(let n=0;n<5;n++){
+   successes+=Number(kind==='enhance'?enhance(serial,other.uid,other.plus,T):refineGear(serial,other.uid,T));
+  }
+  assert.equal(result.attempts,5);
+  assert.equal(result.gained,successes);
+  assert.deepEqual(c.journey.gear,serial.journey.gear);
+  assert.deepEqual(c.inventory,serial.inventory);
+  assert.equal(c.stones,serial.stones);
+  assert.equal(c.rng,serial.rng);
+  assert.equal(c.journey.bestPlus,serial.journey.bestPlus);
+  assert.equal(kind==='enhance'?g.plus:g.refine,kind==='enhance'?50:24);
+  if(kind==='refine')g.refine=25;
+  const atCap=structuredClone(c);
+  assert.throws(()=>kind==='enhance'?enhanceQuick(c,g.uid,5,T):refineQuick(c,g.uid,5,T),/tối đa/);
+  assert.deepEqual(c,atCap);
+ }
+});
+
 test('companions: <=100 beasts with 11 realm exclusives, stronger puppets stage>=9, formations, natal artifacts, and combat integration',()=>{
  const beastList=Object.values(BEAST_SPECIES);
  assert(beastList.length<=100 && beastList.length>=40);
@@ -145,12 +180,18 @@ test('companions: <=100 beasts with 11 realm exclusives, stronger puppets stage>
  assert(sWithAll.atk>0 && sWithAll.hp>0);
 
  c.hp=sWithAll.hp;
- startBattle(c,'wolf',T);
+ c.journey.mp=sWithAll.mana;
+ // A matched-realm hidden boss survives long enough for all four support turns.
+ visit(c,'valley',T);
+ c.journey.visits.valley=3;c.journey.hidden.valley=true;
+ startBattle(c,AREAS.valley.hidden,T);
  assert(c.battle.pet && c.battle.puppet && c.battle.formation && c.battle.artifact);
  advance(c,T+120000,true);
  assert.equal(c.journey.lastFight.result,'win');
  const linesText=c.journey.lastFight.lines.map(l=>l.text).join(' | ');
- assert(linesText.includes('Linh Thú') || linesText.includes('Khôi Lỗi') || linesText.includes('Trận'));
+ for(const label of ['Linh Thú','Khôi Lỗi','Bát Quái Tụ Linh Trận','Pháp Bảo Riêng']){
+  assert(linesText.includes(label),'missing combat action: '+label);
+ }
  readSave(c);
 });
 
@@ -170,7 +211,12 @@ test('synergies combine multi-system conditions and grant combat/stat bonuses',(
  assert(active.some(s=>s.id==='syn_dual_guard'));
  assert(active.some(s=>s.id==='syn_puppet_art'));
  const sb=synergyBonuses(c);
- assert(sb.atkMul>0.3 && sb.combatSkills.length>=3);
+ assert(Math.abs(sb.bonuses.atkMul-.59)<1e-12);
+ assert.deepEqual(sb.combatSkills.map(s=>s.id).sort(),['syn_root_pet','syn_pet_form','syn_puppet_art','syn_dual_guard'].sort());
+ const withoutPuppet=structuredClone(c);withoutPuppet.companions.activePuppet=null;
+ const reduced=synergyBonuses(withoutPuppet);
+ assert(Math.abs(reduced.bonuses.atkMul-.26)<1e-12);
+ assert.equal(reduced.combatSkills.length,2);
  assert(SYNERGIES.length>=12);
 });
 

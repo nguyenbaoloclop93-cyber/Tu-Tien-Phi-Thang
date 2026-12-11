@@ -8,7 +8,7 @@ import {readSave} from '../dist/game/storage.js';
 import {PATHS,ELEMENTS,DAO_GOODS,DAO_MILESTONES,elementFactor,resonates} from '../dist/game/dao-config.js';
 import {SCROLLS} from '../dist/game/scrolls.js';
 import {ARTS} from '../dist/game/arts.js';
-import {GIFTS,NODES,INHERITANCES,MERIDIANS,PHYSIQUES} from '../dist/game/traits.js';
+import {GIFTS,NODES,INHERITANCES,MERIDIANS,PRIMARY_MERIDIAN_IDS,EXTRAORDINARY_MERIDIAN_IDS,PHYSIQUES} from '../dist/game/traits.js';
 import {AREAS} from '../dist/game/world.js';
 import {grantBook,perform,offer,manageBuild} from '../dist/game/dao-play.js';
 import {combined,bookForArt,trainedSkill} from '../dist/game/dao-rules.js';
@@ -21,7 +21,10 @@ function make(stage=25){
 }
 function learn(c,id){if(!c.dao.library[id]?.learned){grantBook(c,id);perform(c,'learn',id)}}
 test('content counts, unique effects, reachable sources and skill links',()=>{
- for(const [data,n] of [[PATHS,10],[SCROLLS,100],[ARTS,60],[ELEMENTS,15],[PHYSIQUES,18],[GIFTS,40],[NODES,48],[MERIDIANS,8],[INHERITANCES,10],[DAO_GOODS,23],[DAO_MILESTONES,16]])assert.equal(Object.keys(data).length,n);
+ for(const [data,n] of [[PATHS,10],[SCROLLS,100],[ARTS,60],[ELEMENTS,15],[PHYSIQUES,18],[GIFTS,40],[NODES,48],[MERIDIANS,20],[INHERITANCES,10],[DAO_GOODS,23],[DAO_MILESTONES,16]])assert.equal(Object.keys(data).length,n);
+ assert.equal(PRIMARY_MERIDIAN_IDS.length,12);
+ assert.deepEqual(EXTRAORDINARY_MERIDIAN_IDS,['ren','du','chong','dai','yinWei','yangWei','yinQiao','yangQiao']);
+ assert(EXTRAORDINARY_MERIDIAN_IDS.every(id=>MERIDIANS[id].max===4));
  assert.equal(Object.keys(bookForArt).length,60);for(const b of Object.values(SCROLLS)){assert(PATHS[b.path]&&ELEMENTS[b.element]);if(b.spell)assert(ARTS[b.spell])}
  assert.equal(new Set(Object.values(SCROLLS).map(b=>JSON.stringify(b.bonus))).size,100);
  for(const a of Object.values(INHERITANCES))assert(AREAS[a.area]);
@@ -60,9 +63,12 @@ test('node prerequisites, complete reset refund, channel affinity and foundation
  const m=Object.keys(MERIDIANS)[0];perform(c,'channel',m);assert(c.dao.channels[m]===1);const old=c.stage;
  perform(c,'base');assert.equal(c.dao.foundation,2);assert.equal(c.stage,old);readSave(c);
 });
-test('combat runs independently of Dao study and offline study has deterministic settlement',()=>{
+test('legacy concurrent combat and Dao study remain readable and settle deterministically while new entries are blocked',()=>{
  const c=make();learn(c,'sword1');const t=c.lastAt;c.training=true;perform(c,'study','sword1');assert(c.training);
- startFarm(c,t);c.journey.farm.active=false;startBattle(c,'wolf',t);
+ const before=structuredClone(c);assert.throws(()=>startFarm(c,t));assert.throws(()=>startBattle(c,'wolf',t));assert.deepEqual(c,before);
+ // Restore a concurrent snapshot that the earlier Site could legitimately save.
+ // New gameplay can no longer create it, but loading it must retain both tasks.
+ const legacyStudy=c.dao.study;c.dao.study=null;startBattle(c,'wolf',t);c.dao.study=legacyStudy;
  const copy=readSave(c);advance(c,t+70000,true);advance(copy,t+20000,true);advance(copy,t+70000,true);assert.equal(c.dao.insight,copy.dao.insight);assert(c.dao.insight>0);const prev=c.dao.insight;advance(c,t+70000,true);assert.equal(c.dao.insight,prev);assert(BigInt(c.qi)>BigInt(old.qi));assert.equal(c.qi,copy.qi);
  c.dao.demons=18;perform(c,'calm');advance(c,t+100000,true);assert.equal(c.dao.demons,8);useItem(c,'purePill');assert.equal(c.dao.demons,0);
 });
@@ -72,9 +78,9 @@ test('fusion preserves originals, inheritance and achievements are single-use, a
  const a=INHERITANCES.sword;c.journey.visits[a.area]=a.wins;c.journey.bosses[AREAS[a.area].boss]={wins:1,next:0};perform(c,'legacy','sword');assert.throws(()=>perform(c,'legacy','sword'));assert(c.dao.library.sword10.copies);
  perform(c,'award','firstBook');assert.throws(()=>perform(c,'award','firstBook'));readSave(c);
 });
-test('build saves only references, safely handles sold equipment and rejects switching in battle',()=>{
+test('build saves only references, rejects sold equipment atomically and rejects switching in battle',()=>{
  const c=make();assert.equal(c.dao.builds.length,5);manageBuild(c,'create','','Đấu trường');const b=c.dao.builds.at(-1);
- const id=c.journey.equipped.weapon;c.journey.equipped={};c.journey.gear=c.journey.gear.filter(g=>g.uid!==id);assert.deepEqual(manageBuild(c,'apply',b.id),['Vũ khí']);assert.equal(c.journey.gear.length,0);
+ const id=c.journey.equipped.weapon;c.journey.equipped={};c.journey.gear=c.journey.gear.filter(g=>g.uid!==id);const before=readSave(c);assert.throws(()=>manageBuild(c,'apply',b.id),/Cấu hình có trang bị/);assert.deepEqual(c,before);assert.equal(c.journey.gear.length,0);
  manageBuild(c,'copy',b.id,'Bản 2');manageBuild(c,'rename',b.id,'Đổi tên');assert.equal(b.name,'Đổi tên');
  startBattle(c,'wolf',c.lastAt);assert.throws(()=>manageBuild(c,'apply',b.id));retreat(c,c.lastAt);manageBuild(c,'delete',b.id);readSave(c);
 });

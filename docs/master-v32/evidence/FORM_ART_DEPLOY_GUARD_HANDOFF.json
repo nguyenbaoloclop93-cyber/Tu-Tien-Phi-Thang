@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "project": "Tu Tiên Phi Thăng",
+  "taskId": "R4-FORM-ART-DEPLOY-GUARD",
+  "status": "VERIFIED_LOCAL_COMMIT_FROZEN",
+  "generatedAt": "2026-12-11T02:23:20.536973+00:00",
+  "BASE_SHA": "556b4462c232a1921999901073a04eff0d53bfb9",
+  "HEAD_SHA": "7d3b959310eecac80c61e970e046552a5584e70c",
+  "SOURCE_SHA": "7d3b959310eecac80c61e970e046552a5584e70c",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-companion-integrity",
+  "workingTreeClean": true,
+  "commit": "fix(companions): guard formation and artifact battle deployment",
+  "previousCommitPreserved": true,
+  "amended": false,
+  "files": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-companion-integrity/dist/game/companions.js",
+      "relativePath": "dist/game/companions.js",
+      "sha256": "e2bd71cbcc924e2683517750eec618bdbd468a1a9e8047a228169da0947e87ca"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-companion-integrity/tests/site-companion-integrity.test.js",
+      "relativePath": "tests/site-companion-integrity.test.js",
+      "sha256": "7b7240e01b112b1f52ad9d645b747ad0afc2326bd8e7e80b65c13731fec89779"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-companion-integrity/docs/SITES_R4_COMPANION_INTEGRITY.md",
+      "relativePath": "docs/SITES_R4_COMPANION_INTEGRITY.md",
+      "sha256": "1266301e7e805fb67e20628365457cb2090eabf7c4993c9fff7be8abd5d18043"
+    }
+  ],
+  "scope": {
+    "guardOperations": [
+      "petDeploy",
+      "puppetDeploy",
+      "formDeploy",
+      "artDeploy"
+    ],
+    "condition": "c.battle exists; reject before ensureCompanions",
+    "otherUpgradesChanged": false,
+    "rateCostCapSchemaChanged": false,
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "optimizationVersion": 6,
+    "goldensAndBetaOracleChanged": false
+  },
+  "beforeEvidence": {
+    "artifact": "Actual legacy UI controller + settleSlot + strict readSave cloned writer committed both recall and switch; active changed while battle.artifact kept na_coKinh.",
+    "formation": "The same UI route produced an inconsistent attempted draft, but the final readSave rejected it with a generic battle-validation error. Stored source stayed intact. Do not report a persisted formation mismatch.",
+    "currentNewAdapter": "Existing applyCompanionLoadout requires peace for all four owner types.",
+    "disclosure": "Synthetic real engine/controller/settlement; not browser or real IndexedDB evidence."
+  },
+  "validation": {
+    "focusedBefore": {
+      "tests": 17,
+      "pass": 13,
+      "fail": 4
+    },
+    "targetedAfter": {
+      "tests": 173,
+      "pass": 173,
+      "fail": 0,
+      "skip": 0
+    },
+    "cases": [
+      "Actual battle switching and recall reject without state changes for four canonical handlers",
+      "Actual legacy UI controller switching and recall reject before any commit for all four owner types",
+      "Outside battle12UI operations preserve all owner data and resources",
+      "Existing pet carry/puppet recharge and historical Site7/Beta oracle regression tests pass"
+    ],
+    "syntax": "PASS:companions.js and focusedtest",
+    "diffCheck": "PASS",
+    "fullSuite": "PENDING_PARENT_INTEGRATED_R3_RUN; not rerun independently by request",
+    "lintBuildCI": "PENDING_PARENT_INTEGRATED_R3_GATES",
+    "browserIndexedDB": "PENDING_RELEASE_AUDIT; APIs and exact owner IDs sent"
+  },
+  "evidence": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/FORM_ART_DEPLOY_BASELINE_PROBE.json",
+      "sha256": "07cc02548912226107cacf9ab21ac1ba86769711ae4ffce215117b6d212c97bb"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/form-art-deploy-probe.mjs",
+      "sha256": "db6a69c7074007aa0b68593bcf1f51006928d94ea573c5843cb9862128dc56ae"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/form-art-deploy-probe-before.log",
+      "sha256": "d328440e27d31202410b442840aa70e159b47d9432bca74da04cb0e2c956a8d6"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/form-art-guard-before.log",
+      "sha256": "5ab0ab66069764ed3f81caa17a179c15acb2b5585195f86a5fd98713d0c2f09b"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/form-art-guard-targeted.log",
+      "sha256": "d7dfba814653d2b520d336be54a4407731a650c704bea323e832be21dc003089"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/COMPANION_INTEGRITY_HANDOFF.json",
+      "sha256": "83f8690f953a3d8f45732c95c8ba922f533260c6e328153186bca69802a5131e"
+    }
+  ],
+  "release": {
+    "pushed": false,
+    "published": false,
+    "cacheBumped": false,
+    "BetaMainSTABLEChanged": false
+  },
+  "continuation": "Cherry-pick556b4462c232a1921999901073a04eff0d53bfb9 then7d3b959310eecac80c61e970e046552a5584e70c if neither is integrated yet. Parent integrates its independent OPT graded-debit fix, runs fullR3QA once and executes remaining CI/Preview/browser/publication gates.",
+  "fullR4CompletionClaimed": false
+}

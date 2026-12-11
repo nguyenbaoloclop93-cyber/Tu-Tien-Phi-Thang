@@ -1,0 +1,73 @@
+{
+  "status": "PASS",
+  "observed_at": "2026-12-10T14:08:49.917206+00:00",
+  "environment": "Cloud Chrome with managed Sites preview; synthetic QA character and isolated IndexedDB scopes",
+  "release_id": "0.4.12-pham-gioi-r3-b1",
+  "indexeddb": {
+    "passed": 13,
+    "failed": 0,
+    "fixture": "tests/sites-beta-storage-browser.js",
+    "observed_summary": "PASS — 13 real IndexedDB scenarios; 0 failed",
+    "coverage": [
+      "DB2→DB3 read-only schema upgrade",
+      "single writer and takeover without BroadcastChannel",
+      "operation receipt idempotence",
+      "atomic validation failure",
+      "OPT1→OPT3 exact original archive once",
+      "OPT2→OPT3 exact original archive once",
+      "500-digit Qi and unknown envelope fields",
+      "future OPT and PhamGioi guard before backup fallback",
+      "unsupported cultivation ruleset guard",
+      "Beta basic import preserved; incompatible loadout rejected",
+      "revision-checked recovery"
+    ]
+  },
+  "ui_flows": [
+    {
+      "name": "Workflow preview/start/pause",
+      "result": "PASS",
+      "observation": "Preview showed current costs. First free preparation step ran once; pause persisted."
+    },
+    {
+      "name": "Personal goal with two ordered steps",
+      "result": "PASS",
+      "observation": "Created QA R3 hai bước: hpPill stock3, then health100. Saved at0/2 and retained after shell update."
+    },
+    {
+      "name": "Production configuration and global pause",
+      "result": "PASS",
+      "observation": "Enabled daily limit5 stones/max2 batches with no goals; global pause changed production to disabled, spent0."
+    },
+    {
+      "name": "Shell update preserves character",
+      "result": "PASS",
+      "observation": "Observed preparing screen, then V0.4.12 header. Meta, boot and all7 stylesheet release IDs matched. Existing character and paused workflow remained."
+    },
+    {
+      "name": "Real tower sweep",
+      "result": "PASS",
+      "observation": "Started one sweep at cleared floor1, offline unchecked, maxPills0. Real combat ran; completed1/1 with1win,0/0pills."
+    },
+    {
+      "name": "Observed combat statistics",
+      "result": "PASS",
+      "observation": "After sweep, statistics showed1/1 wins,6 net stones,0 pill reference cost and recorded dodge/crit rates."
+    },
+    {
+      "name": "Application errors",
+      "result": "PASS",
+      "observation": "No non-extension error entries in inspected100 recent console error records."
+    }
+  ],
+  "layout": {
+    "desktop_viewport_width": 1363,
+    "document_scroll_width_on_goal_page": 1348,
+    "desktop_screenshot_reviewed": true,
+    "physical_android_ios_safari": "NOT_TESTED"
+  },
+  "limitations": [
+    "Browser flows use synthetic local data, not live player data.",
+    "Native Sites publication and live identity-provider verification are separate gates.",
+    "No network-offline browser emulation or physical-device performance percentage claimed."
+  ]
+}

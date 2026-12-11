@@ -1,0 +1,217 @@
+{
+  "schema": "ttpt-checkpoint-v2",
+  "project": "tu-tien-phi-thang",
+  "application_version": "0.4.11",
+  "release_id": "0.4.11-beta-cultivation-a69dd2d-r3",
+  "approved_scope": "beta_cultivation_breakthrough_overwrite",
+  "approval": {
+    "source": "current_user_request",
+    "reference": "Ghi đè hệ thống tu luyện và đột phá của beta qua site; @Tu Tiên DevOps tiến hành ghi đè mã nguồn",
+    "release_authorized": true
+  },
+  "source_branch": "Sites source repository / main",
+  "source_sha": "88701feb021b36e85105d309ef44a3ba731fe75b",
+  "base_sha": "d7f1284dc39a330195b2dcff8a4e2f96a5ef1db4",
+  "status": "PUBLISHED_AND_VERIFIED",
+  "previous_deployment": {
+    "target": "stable",
+    "provider_target": "production",
+    "provider": "ChatGPT Sites",
+    "project_id": "appgprj_6b16d2f442848191a03bbc824679735d",
+    "team_id": null,
+    "id": "appgdep_6b1a995e11148191898af1501de74bdc",
+    "version_id": "appgprj_6b16d2f442848191a03bbc824679735d~appgver_96079b7a70cc819185e57b8d5bcbe512",
+    "version_number": 8,
+    "url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site",
+    "source_sha": "a0152e9540f8ff48bc0857d7293c4ecc60b8815c",
+    "status": "PASS",
+    "verified_at": "2026-12-10T12:23:24.229647+00:00",
+    "alias_verified": true,
+    "archive_sha256": "sha256:9b3ca4e2edf70414b43cea9884747fb315cf3f0782fa50f0b3a40869ea2aa129",
+    "runtime_sha256": "f1d7497242f2974e411e27a99d27b73c477ff938b4a29c3334bc86454f41cc34",
+    "checks": [
+      {
+        "name": "Native Sites version 8 publish succeeded",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site"
+      },
+      {
+        "name": "Live release ID, app version, database version, test counts and runtime hash match the committed candidate",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/release.json"
+      },
+      {
+        "name": "Live boot script is V0.4.10 and the ChatGPT sign-in gate remains enabled",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/"
+      }
+    ],
+    "rollback": {
+      "deployment_id": "appgdep_6b1a928c66ec8191adb852cb67001b2b",
+      "source_sha": "cfdb7b8867e99b08e02e61bdef3aeb686edddf4d",
+      "save_compatible": false,
+      "reason": "Previous IndexedDB schema 2 cannot write the upgraded schema 3; use a forward fix or specifically compatible recovery."
+    }
+  },
+  "deployment": {
+    "target": "stable",
+    "provider_target": "production",
+    "provider": "ChatGPT Sites",
+    "project_id": "appgprj_6b16d2f442848191a03bbc824679735d",
+    "id": "appgdep_6b1aa158b62c8191887f01ebfcaa10ab",
+    "version_id": "appgprj_6b16d2f442848191a03bbc824679735d~appgver_8da43f0925d48191af4d403c15d53734",
+    "version_number": 9,
+    "url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site",
+    "source_sha": "88701feb021b36e85105d309ef44a3ba731fe75b",
+    "status": "PASS",
+    "verified_at": "2026-12-10T12:57:12.257748+00:00",
+    "alias_verified": true,
+    "archive_sha256": "sha256:4009aa0815c8214a83f30207e86cb09bf4ba958e79a16070eb4779865850fbe5",
+    "runtime_sha256": "ca0d46627b8c256d174510a88272e7a67c3e622c1a91356ca2170348c440c509",
+    "checks": [
+      {
+        "name": "Native Sites version 9 publication succeeded",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site"
+      },
+      {
+        "name": "Live release.json matches application version, release ID, Save8, DB3, OPT2, 291 passing tests and runtime hash",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/release.json"
+      },
+      {
+        "name": "Live index meta and boot URL are V0.4.11 r3; existing ChatGPT sign-in gate remains enabled",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/"
+      }
+    ],
+    "rollback": {
+      "deployment_id": "appgdep_6b1a995e11148191898af1501de74bdc",
+      "source_sha": "a0152e9540f8ff48bc0857d7293c4ecc60b8815c",
+      "save_compatible": false,
+      "reason": "Previous V0.4.10 reader refuses OPT2. Use a compatible forward fix and preserve/export originals; do not reset or downgrade slots."
+    }
+  },
+  "save": {
+    "observed_version": 8,
+    "target_version": 8,
+    "database_version": 3,
+    "optimization_version": 2,
+    "cultivation_ruleset": "beta-a69dd2d",
+    "migration_policy": "Read OPT1 without mutation; atomic first write archives exact original envelope once; keep unknown metadata and existing excessive Qi/carry. Reject unsupported policy before backup fallback.",
+    "rollback_policy": "V0.4.10 reader refuses OPT2 by design. Use a forward fix with compatible policy; never downgrade or reset player data."
+  },
+  "observations": {
+    "observed_head_sha": "d7f1284dc39a330195b2dcff8a4e2f96a5ef1db4",
+    "previous_live_source_sha": "a0152e9540f8ff48bc0857d7293c4ecc60b8815c",
+    "beta_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "beta_deployment_id": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+    "published_source_sha": "88701feb021b36e85105d309ef44a3ba731fe75b",
+    "verified_at": "2026-12-10T12:57:12.257748+00:00"
+  },
+  "tests": [
+    {
+      "id": "sites-cultivation-regression",
+      "status": "PASS",
+      "command": "npm test",
+      "passed": 291,
+      "failed": 0,
+      "skipped": 0,
+      "beta_oracle_tests": 56,
+      "evidence_url": "docs/SITES_CULTIVATION_QA_TESTS.log",
+      "log_sha256": "50ca17ee3a2969d3abaa9cdb225cc70ce721cd9fb97a2c543bb3837cd5fad853",
+      "runtime_sha256": "ca0d46627b8c256d174510a88272e7a67c3e622c1a91356ca2170348c440c509",
+      "source_sha": "88701feb021b36e85105d309ef44a3ba731fe75b",
+      "run_at": "2026-12-10T12:54:00.249Z"
+    },
+    {
+      "id": "sites-cultivation-browser",
+      "status": "PASS",
+      "passed": 11,
+      "failed": 0,
+      "kind": "real_indexeddb_plus_ui_flows",
+      "evidence_url": "docs/SITES_CULTIVATION_QA_BROWSER.json",
+      "source_sha": "88701feb021b36e85105d309ef44a3ba731fe75b"
+    },
+    {
+      "id": "sites-cultivation-worker",
+      "status": "PASS",
+      "runtime_assets": 125,
+      "local_references": 690,
+      "evidence_url": "docs/SITES_CULTIVATION_QA_WORKER.log",
+      "source_sha": "88701feb021b36e85105d309ef44a3ba731fe75b"
+    }
+  ],
+  "artifacts": [
+    "docs/SITES_CULTIVATION_TRANSFER.md",
+    "docs/SITES_CULTIVATION_QA_TESTS.log",
+    "docs/SITES_CULTIVATION_QA_BROWSER.json",
+    "docs/SITES_RUNTIME_MANIFEST.json",
+    "docs/SITES_CULTIVATION_QA_BUILD.log",
+    "docs/SITES_CULTIVATION_QA_WORKER.log",
+    "tests/fixtures/sites-beta-cultivation-a69dd2d.json"
+  ],
+  "next_actions": [],
+  "gate": "native_sites_publication",
+  "runtime_sha256": "ca0d46627b8c256d174510a88272e7a67c3e622c1a91356ca2170348c440c509",
+  "updated_at": "2026-12-10T12:57:12.257748+00:00",
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "required": true,
+      "reason": "Existing Site and actual READY Beta source verified; latest user authorizes cultivation overwrite."
+    },
+    "B": {
+      "status": "PASS",
+      "required": true,
+      "reason": "Beta cultivation/breakthrough integrated with Site assets, UI, offline and automation; no V0.5 content."
+    },
+    "C": {
+      "status": "PASS",
+      "required": true,
+      "reason": "Build checks 690 references and125 packaged asset responses match source bytes."
+    },
+    "D": {
+      "status": "PASS",
+      "required": true,
+      "reason": "Copy-preserving policy upgrade, future-version guard,500-digit Qi/carry and11 real IndexedDB scenarios pass."
+    },
+    "E": {
+      "status": "PASS",
+      "required": true,
+      "reason": "291/291 Node tests, including56 independent Beta oracle cases, pass;0 skip."
+    },
+    "F": {
+      "status": "PASS",
+      "required": true,
+      "reason": "Preview UI and service-worker update exercised on synthetic character; novice, preparation, sources, busy and old-save upgrade verified."
+    },
+    "G": {
+      "status": "NOT_VERIFIED",
+      "required": false,
+      "reason": "No GitHub CI result claimed for Site-only changes."
+    },
+    "H": {
+      "status": "NOT_APPLICABLE",
+      "required": false,
+      "reason": "Vercel Beta deployment is preserved."
+    },
+    "I": {
+      "status": "NOT_APPLICABLE",
+      "required": false,
+      "reason": "Native Sites publishing is recorded separately; no Vercel STABLE promotion."
+    }
+  },
+  "risks": [
+    {
+      "id": "physical-device-coverage",
+      "status": "not_verified",
+      "detail": "Cloud Chrome UI verified; physical Android/iOS/Safari not tested."
+    },
+    {
+      "id": "alternate-beta-save-compatibility",
+      "status": "documented_limitation",
+      "detail": "Existing rich Beta expansion save import limitation unchanged; no universal asset converter claimed."
+    }
+  ]
+}

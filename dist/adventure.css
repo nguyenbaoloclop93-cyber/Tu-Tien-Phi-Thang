@@ -54,3 +54,6 @@
 .codex-card.dim-card{opacity:.76}
 @media(max-width:480px){.art-banner-body{padding:14px}.forge-picker{grid-template-columns:1fr}}
 
+
+/* UI-local map markers; no area or travel state. */
+[data-map-markers] .panelhead{flex-wrap:wrap;gap:8px}[data-map-markers] .sys-row>div{min-width:0;flex:1 1 12rem;overflow-wrap:anywhere}[data-map-markers] .sys-row .btn{flex-shrink:0}[data-map-marker]{min-height:44px;max-width:100%;white-space:normal}.zone>[data-map-marker]{margin-top:12px}

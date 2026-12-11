@@ -9,6 +9,8 @@ import {autoPermitted} from '../dist/game/breakthrough-rules.js';
 const make=()=>createCharacter({name:'QA',root:'moc',avatar:'son',body:'pham',origin:'pham',gender:'Không xác định',talent:'minh',seed:'rc2',difficulty:'easy'},1000);
 function at(realm,level){
   const c=make();Object.assign(c,{stage:stageForLevel(realm,level),realmLevel:level,stones:'20000',threshold:20});
+  // Isolate retry/grade behavior from the separately tested mandatory trial.
+  if(level===60)c.dao.ascension={completed:[realm],active:null,finalComplete:realm===10};
   c.qi=String(advanceInfo(c).need);return c;
 }
 test('GAP-01: 600 levels increase rate and preserve all 41 legacy stat anchors',()=>{
@@ -18,7 +20,8 @@ test('GAP-01: 600 levels increase rate and preserve all 41 legacy stat anchors',
     const s=stats(at(r,l));if(prev){assert(s.rate>prev.rate);for(const k of ['hp','atk','def','mana','speed'])assert(s[k]>=prev[k])}
     prev=s;
   }
-  const old=at(10,31);old.gameVersion='0.4.1-rc.1';old.hp=stats(at(10,60)).hp;
+  const old=at(10,31);old.saveVersion=5;old.gameVersion='0.4.1-rc.1';old.hp=stats(at(10,60)).hp;
+  delete old.expansion;
   const upgraded=readSave(old);assert.equal(upgraded.hp,old.hp);assert.equal(stats(upgraded).hp,old.hp);
   assert.deepEqual(readSave(upgraded),upgraded);
 });

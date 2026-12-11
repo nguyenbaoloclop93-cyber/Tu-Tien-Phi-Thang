@@ -1,0 +1,111 @@
+{
+  "task_id": "ASSET-SITE-AREA-002",
+  "status": "VERIFIED",
+  "created_at_utc": "2026-12-11T03:17:32.243261+00:00",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-ben-truc-art",
+  "branch": "development/site-ben-truc-art-r7",
+  "base_sha": "1e2f710cce478eb785e825bfbc189d5ef3916873",
+  "source_sha": "4a53ef64bfe54c3050930191d95f30a8985a75db",
+  "tree_sha": "23fa5db15ae006b3b4236a28915f98edd9c96937",
+  "clean": true,
+  "pushed": false,
+  "released": false,
+  "target_id": "master.area.village.road",
+  "owned_files": [
+    {
+      "path": "art-source/master-r7/ben-truc-v1.png",
+      "bytes": 3114909,
+      "sha256": "0a6ff2c08e38a7cd9d8e74e50f5512d3f5728cd15570d32f1e0d95547bdaf17c"
+    },
+    {
+      "path": "art-source/master-r7/ben-truc-v1.prompt.txt",
+      "bytes": 2493,
+      "sha256": "a2b8efd9dadfd9d822dac54c01d6e4e61a51ac026554e95af70cab3355883455"
+    },
+    {
+      "path": "dist/assets/areas/ben-truc-v1.webp",
+      "bytes": 179618,
+      "sha256": "9d22e4ba9c1d3bf597571ae7a99c6cf7c83405a111a3bcce579b6543fb91fc78"
+    },
+    {
+      "path": "dist/ui/area-art-map.js",
+      "bytes": 583,
+      "sha256": "36157cdd7af425d1c6dded59a39e351666b6b2f5632df81a9b827bb40837ab80"
+    },
+    {
+      "path": "docs/master-v32/SITE_BEN_TRUC_ART.md",
+      "bytes": 4437,
+      "sha256": "9ec79a2dff4a1cba9be4375fa9fdface2464912d3e0390fe4fa7dca06f262759"
+    },
+    {
+      "path": "docs/master-v32/SITE_BEN_TRUC_MANIFEST.json",
+      "bytes": 22416,
+      "sha256": "fe3a43d5bed8f7f4553bc6c0a063a02b26404dd8f17440734f60694c050827c0"
+    },
+    {
+      "path": "docs/master-v32/SITE_BEN_TRUC_QA.json",
+      "bytes": 3252,
+      "sha256": "187f868cf104e1758b9ac21e70fed556fcdd96d97ea4b4303e292d10eabc62a9"
+    },
+    {
+      "path": "docs/master-v32/assets/ben-truc-v1-review.png",
+      "bytes": 1280594,
+      "sha256": "af549f1f022c3582e1f679670aaab2835846477d8068afff56ce58a91d489539"
+    },
+    {
+      "path": "tests/site-ben-truc-art.test.js",
+      "bytes": 6863,
+      "sha256": "da4994171d1b5f52802e8ef11e34c6162eb39d27d8b6ea7d071843d7e45f26f7"
+    },
+    {
+      "path": "tests/site-mieu-co-art.test.js",
+      "bytes": 9042,
+      "sha256": "1ed492194259809a8b8fac93464328cfda9f5835c28f7bd7b22355f99a102927"
+    }
+  ],
+  "acceptance": {
+    "focused_tests": "44/44 PASS;5 new tests",
+    "lint": "278 modules /1165 imports PASS",
+    "build": "1259 references /615 packaged files PASS",
+    "preserved": "47 WebP +377 SVG original bytes;54 other banner outputs include Mieu Co;506 campaign mechanical records unchanged",
+    "visual": "Desktop/tablet/mobile sheet inspected by agent and root;no blocking visual defect",
+    "actual_browser": "PENDING on immutable integrated source"
+  },
+  "integration": {
+    "runtime_change": "one immutable entry in dist/ui/area-art-map.js",
+    "renderer_changed": false,
+    "historical_manifest_changed": false,
+    "mieu_test_adaptation": "No fixed registry count.53-banner golden excludes the two specifically approved districts;R7 pins54 outputs including Mieu Co.",
+    "cache": "Root-owned regeneration:48 WebP isolated,49 with boss R5;lazy ./assets/areas/ben-truc-v1.webp",
+    "gameplay_edits": false,
+    "save_version": 8,
+    "database_version": 3
+  },
+  "browser_fixture": {
+    "setup": "createCharacter;reconcileStory(c,t);claimStoryQuest(c,'v31.quest.00.01',t);visit(c,'master.area.village.road',t)",
+    "render": "worldView(c)",
+    "selector": "section[data-area-art=\"master.area.village.road\"] img.master-region-image",
+    "path": "./assets/areas/ben-truc-v1.webp",
+    "natural_size": [
+      1440,
+      480
+    ],
+    "css_size": "measure actual parent inner box;not fixed1440x480",
+    "loaded": "opacity1 +frame imageReady true",
+    "failed": "opacity0 +no imageReady;compass glyph/title/description retained;no parent image retry",
+    "checks": [
+      "real decode",
+      "mobile text readability",
+      "error fallback",
+      "cached redraw",
+      "no character mutation"
+    ]
+  },
+  "artifacts": {
+    "manifest": "docs/master-v32/SITE_BEN_TRUC_MANIFEST.json",
+    "qa": "docs/master-v32/SITE_BEN_TRUC_QA.json",
+    "notes": "docs/master-v32/SITE_BEN_TRUC_ART.md",
+    "visual_review": "docs/master-v32/assets/ben-truc-v1-review.png"
+  },
+  "remaining_coverage": "42 of44 districts still share their parent image;full art backlog is not complete."
+}

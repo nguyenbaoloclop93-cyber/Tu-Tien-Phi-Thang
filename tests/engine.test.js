@@ -1,4 +1,4 @@
-import {migratedLevel} from '../dist/game/realm-level.js';
+import {migratedLevel,stageForLevel} from '../dist/game/realm-level.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync, existsSync} from 'node:fs';
@@ -6,6 +6,7 @@ import vm from 'node:vm';
 import {createCharacter, stats, advance, advanceInfo, breakthrough, startBattle, useItem, setTraining, log} from '../dist/game/engine.js';
 import {readSave, selectCopy, NewerSave, importCopy} from '../dist/game/storage.js';
 import {STAGES, ROOTS, DIFFICULTIES, ORIGINS, RULES, TALENTS, BODIES, VERSION} from '../dist/game/data.js';
+import {ASCENSION_TRIALS,ascentInfo,startAscent,ascentChoice} from '../dist/game/ascension-trials.js';
 const T = 1740000000000;
 const make = (over = {}) => createCharacter({
   name: 'Thử nghiệm',
@@ -74,13 +75,23 @@ test('backwards clocks do not award resources or erase progress', () => {
   assert.equal(c.stones, r);
   assert.equal(c.logs.filter(l => l.text.includes('Đồng hồ')).length, 1)
 });
-test('breakthrough requires experience and stones, advances all 41 stages and stays at the mortal ceiling', () => {
+test('Beta materials, paid gates and realm trials advance all 600 levels and retain the mortal ceiling', () => {
   const c = make();
+  c.inventory.herb=0;
   assert.throws(() => breakthrough(c, T));
+  c.inventory.herb=100;c.inventory.mat01=100;
   for (let i = 0;i < 600;i++) {
     c.qi = String(advanceInfo(c).need);
     c.stones = '999999';
     c.failures = 20;
+    if(c.realmLevel===60){
+      c.dao.resolve=100;c.dao.mind=100;
+      const trial=ascentInfo(c);
+      if(trial.available&&!trial.done){
+        startAscent(c);
+        for(const [,action] of ASCENSION_TRIALS[trial.realm].steps)ascentChoice(c,action);
+      }
+    }
     const gate=advanceInfo(c); if(gate.required)c.inventory[gate.id]=1;
     c.rng=1;
     assert(breakthrough(c, T));
@@ -295,12 +306,12 @@ test('PWA caches game assets, forwards authenticated navigation and locks cold s
   assert.equal(VERSION, JSON.parse(readFileSync('package.json')).version)
 });
 
-test('each second of cultivation pays base or double and survives save/reload mid-second',()=>{
+test('each cultivation second uses the Beta realm critical bonus and survives save/reload mid-second',()=>{
   const c=make();
   const rate=Math.round(stats(c).rate*1000);
   const payouts=new Set();
   for(let i=0;i<100;i++){
-    c.qi='0';
+    c.qi='0';c.carry=0;
     const t=c.lastAt;
     const split=readSave(c);
     advance(split,t+350);
@@ -308,9 +319,10 @@ test('each second of cultivation pays base or double and survives save/reload mi
     advance(resumed,t+1000);
     advance(c,t+1000);
     assert.equal(c.qi,resumed.qi);
+    assert.equal(c.carry,resumed.carry);
     payouts.add(Number(c.qi));
   }
-  assert.deepEqual(payouts,new Set([rate,rate*2]));
+  assert.deepEqual(payouts,new Set([rate,Math.floor(rate*1.5)]));
 });
 
 test('an RC2 character retains either training preference and settles a saved interval once', () => {
@@ -328,7 +340,7 @@ test('an RC2 character retains either training preference and settles a saved in
   }
 });
 
-test('cultivation and breakthroughs succeed during an active fight and refresh live combat stats', () => {
+test('cultivation continues during an active fight and Beta breakthroughs wait until idle', () => {
   const c = make();
   c.autoBreak = true;
   c.qi = String(STAGES[0].target);
@@ -337,16 +349,21 @@ test('cultivation and breakthroughs succeed during an active fight and refresh l
   const atkBefore = c.battle.p.s.atk;
   advance(c, T + 300);
   assert(c.battle);
-  assert.equal(c.stage, 1);
-  assert(c.battle.p.s.atk > atkBefore);
+  assert.equal(c.stage, 0);
+  assert.equal(c.battle.p.s.atk, atkBefore);
+  assert(BigInt(c.qi)>STAGES[0].target);
+  const busy=structuredClone(c);
+  assert.throws(()=>breakthrough(c,T+300));
+  assert.deepEqual(c,busy);
   readSave(c);
   advance(c, T + 120000);
   assert.equal(c.battle, null);
   assert(c.stage >= 1);
 });
 
-test('cultivation accumulates continuously past realm target and preserves excess across breakthroughs', () => {
+test('cultivation accumulates continuously past the target and preserves excess at a paid minor gate', () => {
   const c = make();
+  c.stage=stageForLevel(1,11);c.realmLevel=11;
   c.training = true;
   c.autoBreak = false;
   c.stones = '10000';
@@ -365,4 +382,3 @@ test('cultivation accumulates continuously past realm target and preserves exces
   useItem(c, 'essence', false, T + 5000);
   assert(BigInt(c.qi) > needAfter);
 });
-

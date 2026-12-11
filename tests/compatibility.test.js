@@ -15,15 +15,14 @@ test('released V0.1.0 fixture can resume a partially played battle after a JSON 
   assert.equal(c.stones, '16');
   readSave(c)
 });
-test('combat permits breakthroughs mid-fight consistently in both stepwise and bulk simulation', () => {
+test('legacy combat keeps stepwise/bulk parity while Beta rejects mid-fight breakthroughs without mutation', () => {
   const live = readSave(loadReleasedSave());
   live.autoBreak = true;
   live.qi = String(STAGES[0].target);
   live.carry = 0;
   const bulk = structuredClone(live);
-  assert.equal(breakthrough(live, live.lastAt), true);
-  assert.equal(live.stage, 1);
-  live.stage = 0; live.realmLevel = 0; live.qi = String(STAGES[0].target); live.stones = bulk.stones; live.rng = bulk.rng; live.logs = structuredClone(bulk.logs); live.hp = bulk.hp; live.failures = 0;
+  assert.throws(()=>breakthrough(live,live.lastAt));
+  assert.deepEqual(live,bulk);
   const end = live.lastAt + 20000;
   for (let t = live.lastAt + 100;t <= end;t += 100)advance(live, t, true);
   advance(bulk, end, true);

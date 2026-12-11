@@ -1,0 +1,130 @@
+{
+  "status": "PASS",
+  "observed_at": "2026-12-10T14:55:24.992283+00:00",
+  "environment": "Cloud Chrome with managed Sites preview; synthetic QA character and isolated IndexedDB scopes",
+  "preview_url": "http://127.0.0.1:4173/#phamgioi",
+  "observed_application_version": "0.4.24",
+  "initial_preview_release_id": "0.4.24-pham-gioi-r3-five-pack",
+  "final_release_id": "0.4.24-pham-gioi-r3-five-pack-r1",
+  "indexeddb": {
+    "passed": 14,
+    "failed": 0,
+    "fixture": "tests/sites-beta-storage-browser.js",
+    "observed_summary": "PASS — 14 real IndexedDB scenarios; 0 failed",
+    "coverage": [
+      "schema2→3 retains exact save/envelope",
+      "operation receipt commits once",
+      "validation and async mutation abort atomically",
+      "writer takeover/release fences stale sessions without BroadcastChannel",
+      "first new-policy archive exactly once",
+      "OPT1 upgrade preserves exact original",
+      "OPT2 upgrade preserves exact original",
+      "OPT3→OPT4 first write preserves exact V0.4.12 original once",
+      "future PhamGioi blocks old backup fallback",
+      "raw import creates separate slot and preserves 500-digit values",
+      "Beta basic import preserved and incompatible loadout rejected",
+      "future OPT cannot downgrade",
+      "unsupported cultivation ruleset blocks write/recovery",
+      "corrupt offline report recovery checks expected revision"
+    ],
+    "final_release_passed": 14,
+    "final_release_failed": 0
+  },
+  "ui_flows": [
+    {
+      "name": "Update shell and retain existing character",
+      "result": "PASS",
+      "observation": "Observed preparing screen followed by V0.4.24 header and nine hub tabs; old paused workflow and two-step goal remained."
+    },
+    {
+      "name": "Search without Vietnamese diacritics",
+      "result": "PASS",
+      "observation": "hoi xuan returned Hồi Xuân Đan, Hồi Xuân Phù, Hồi Xuân Thảo and Dược Dịch Hồi Xuân."
+    },
+    {
+      "name": "Presentation preferences apply",
+      "result": "PASS",
+      "observation": "Saved110% font and phone profile. DOM style had --pge-font-scale:1.1 and --pge-columns:1; selectors retained values."
+    },
+    {
+      "name": "Personal keyboard shortcut dispatch",
+      "result": "PASS",
+      "observation": "Assigned Alt+Shift+O through UI; actual key press navigated from #phamgioi to #overview. Smart priorities and progress guidance rendered."
+    },
+    {
+      "name": "Economy observation and truthful building forecast",
+      "result": "PASS",
+      "observation": "Started tracking. Tĩnh thất quote showed20LT+2Cường Hóa Thạch and no fabricated cash-payback ETA when added output was0."
+    },
+    {
+      "name": "Companion opt-in and gated forms",
+      "result": "PASS",
+      "observation": "Started profile tracking. No owned pet/puppet/artifact made the respective selectors and action buttons unavailable, while unlocked route choices were shown."
+    },
+    {
+      "name": "Goal proposal executes canonical transaction",
+      "result": "PASS",
+      "observation": "Existing QA goal hpPill3 then health100 previewed purchase of3Hồi Xuân Đan/30LT. Confirm completed2/2; economic report showed actual expense30LT."
+    },
+    {
+      "name": "Cultivation counters render measured data",
+      "result": "PASS",
+      "observation": "Panel showed10 critical rolls/162 observed rolls,552baseQi/17extraQi/0cap discard; displayed counters originated from live preview engine observation."
+    },
+    {
+      "name": "Final release shell and preferences survive reload",
+      "result": "PASS",
+      "observation": "Meta0.4.24, boot and all8stylesheet queries matched0.4.24-pham-gioi-r3-five-pack-r1. Font1.1 and phone profile persisted."
+    },
+    {
+      "name": "Whole workflow simulation respects shared allocation",
+      "result": "PASS",
+      "observation": "Three5-minute samples each reported0cost/0actions and allocation-limit blocker, rather than spending outside the shared category budget."
+    },
+    {
+      "name": "New workflow execution, observed report and pause",
+      "result": "PASS",
+      "observation": "Created new supplies workflow. At18observedseconds, stock remained3/5, actions0, blocked4, cash net0 and reason Đạt phân bổ chiến lược. Pause persisted at23observedseconds."
+    },
+    {
+      "name": "Completion matches all10 canonical systems",
+      "result": "PASS",
+      "observation": "Rendered10rows including Cộng Hưởng30Ô0/28milestones and Tẩy tủy0/2milestones(rank12,purity100), plus official tower120 and existing othercaps."
+    },
+    {
+      "name": "Encounter outcome catalog",
+      "result": "PASS",
+      "observation": "Rendered0/74observed outcomes with explicit unseen catalog and no fabricated priorcounts."
+    }
+  ],
+  "limitations": [
+    "No production player account saves were read.",
+    "No physical Android/iOS or Safari validation.",
+    "Node gameplay tests are separate from browser evidence."
+  ],
+  "final_observed_at": "2026-12-10T14:59:59.221706+00:00",
+  "runtime_sha256": "e09e800b73e5391b30b0767d31744af43592c0dc985173767fb8f37c0cf47c6b",
+  "console_observation": "The inspected console error entries were browser-extension metadata errors from chrome-extension URLs; these are not counted as game test failures. Browser verification is limited to the recorded flows.",
+  "production_verification": {
+    "url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/",
+    "release_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/release.json",
+    "application_version": "0.4.24",
+    "release_id": "0.4.24-pham-gioi-r3-five-pack-r1",
+    "runtime_sha256": "e09e800b73e5391b30b0767d31744af43592c0dc985173767fb8f37c0cf47c6b",
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 4,
+    "cultivation_ruleset": "beta-a69dd2d",
+    "node_passed": 565,
+    "node_failed": 0,
+    "signin_gate_preserved": true,
+    "authenticated_gameplay_on_production": false,
+    "observed_old_shell_before_reload": true,
+    "new_shell_after_reload": true,
+    "boot_and_stylesheet_queries_match": true,
+    "stylesheet_count": 8,
+    "result": "PASS",
+    "recorded_at": "2026-12-10T15:04:44Z",
+    "observation": "After publication, the previously cached release metadata initially showed V0.4.12. Reloading the live root displayed the update-preparation screen, then final V0.4.24 boot and eight matching stylesheet queries. Reloaded release.json matched the final runtime hash and 565 passing tests. The normal ChatGPT sign-in gate remained. No production player save was read."
+  }
+}

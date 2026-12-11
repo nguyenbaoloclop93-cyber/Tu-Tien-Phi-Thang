@@ -1,0 +1,448 @@
+{
+  "source_sha": "c9015d03bc3fc14dd35ce61784fc988395070a06",
+  "target": {
+    "id": "master.npc.forest.guide",
+    "art": {
+      "icon": "compass",
+      "shared": true,
+      "sharing": "role_portrait",
+      "assetId": "npc-guide-r2",
+      "type": "image",
+      "path": "./assets/master/npc-guide-r2.webp",
+      "width": 256,
+      "height": 256,
+      "kind": "npc",
+      "id": "master.npc.forest.guide",
+      "logicalId": "npc:master.npc.forest.guide"
+    },
+    "html": "<span class=\"master-art-thumb master-art-npc\" data-asset-id=\"npc-guide-r2\" style=\"width:80px;height:80px\" aria-hidden=\"true\"><svg aria-hidden=\"true\" class=\"icon\" width=\"44\" height=\"44\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.55\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"m16 7-2.5 6.5L7 17l3-7 6-3Z\"/></svg><img class=\"master-art-image\" src=\"./assets/master/npc-guide-r2.webp\" alt=\"\" width=\"80\" height=\"80\" loading=\"lazy\" decoding=\"async\" draggable=\"false\"></span>"
+  },
+  "all_npc_renderer_sha256": "f7c2c5f750b4d1e27ee5ce83194d1fe31749c90795a703e39f6b0305ab9bb8fb",
+  "other_199_npc_renderer_sha256": "11c75be04c424b1dcea780e52d03b1fd1f2290cadec043bdeb0158b98a25ae2e",
+  "all_area_renderer_sha256": "20b6ec9c12d41d7c686f9397236458302fac0e66e35a1e6c9c1482a4efb3ddd6",
+  "npc_catalog_sha256": "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+  "campaign_mechanics_sha256": "35523624026673cf86e7b0cbbcbb2e977091e0c42a71c3845f20078004767170",
+  "previous_exact_npc_map": {
+    "master.npc.altar.witness": {
+      "assetId": "npc:master.npc.altar.witness",
+      "type": "image",
+      "path": "./assets/npc/te-chung-dao-v1.webp",
+      "width": 256,
+      "height": 256,
+      "sharing": "exact_npc",
+      "shared": false
+    },
+    "master.npc.village.storyteller": {
+      "assetId": "npc:master.npc.village.storyteller",
+      "type": "image",
+      "path": "./assets/npc/ky-vong-v1.webp",
+      "width": 256,
+      "height": 256,
+      "sharing": "exact_npc",
+      "shared": false
+    }
+  },
+  "old_webp": [
+    {
+      "path": "dist/assets/areas/ben-truc-v1.webp",
+      "bytes": 179618,
+      "sha256": "9d22e4ba9c1d3bf597571ae7a99c6cf7c83405a111a3bcce579b6543fb91fc78"
+    },
+    {
+      "path": "dist/assets/areas/mieu-co-v1.webp",
+      "bytes": 171348,
+      "sha256": "92835819770424500ce9db16e6cc1c7e2ac6c31fea930a2f094a090e74f8d71d"
+    },
+    {
+      "path": "dist/assets/crystal.webp",
+      "bytes": 43800,
+      "sha256": "45bf0d3298863927d6ee1ab2b19c876e3b390305cf8121b98ceeb3e49ffa4d4f"
+    },
+    {
+      "path": "dist/assets/dao-library.webp",
+      "bytes": 75658,
+      "sha256": "49dc801c37886b290078425d586400862d63f4aff7e256521b26a134d5e9779d"
+    },
+    {
+      "path": "dist/assets/enemies/ascensionkeeper-v1.webp",
+      "bytes": 18058,
+      "sha256": "c9d2138a2bf8535e8c1df4dd54e234606b337929cc93f7b46f1f8ab6f515eb66"
+    },
+    {
+      "path": "dist/assets/master/area-abyss-r2.webp",
+      "bytes": 89428,
+      "sha256": "8793705a3b8f45a87d2f6d1d8ad0e5d04d14c17836b081c046bd892287b6276e"
+    },
+    {
+      "path": "dist/assets/master/area-altar-r2.webp",
+      "bytes": 119592,
+      "sha256": "e425aadfdba97a442d0a5dac1db56f118a6ffb3827b0d15ae65c16ab6ddae8ea"
+    },
+    {
+      "path": "dist/assets/master/area-battlefield-r2.webp",
+      "bytes": 115974,
+      "sha256": "80006723915ad8de444e1577699a6830f69e87de6f4fab2972ddb3b32c1f9c29"
+    },
+    {
+      "path": "dist/assets/master/area-ember-r2.webp",
+      "bytes": 114822,
+      "sha256": "8fdd44b69403a9a54c33c2e4747bebb7798b95c49a8e8d7757c8d3f72203f698"
+    },
+    {
+      "path": "dist/assets/master/area-glacier-r2.webp",
+      "bytes": 115292,
+      "sha256": "0c5bca7cb93c106b52eb31b0a67acdc0148c65481babc4d5d4416a7303738bb4"
+    },
+    {
+      "path": "dist/assets/master/area-sea-r2.webp",
+      "bytes": 145912,
+      "sha256": "1b974a9c5e318d3a75c1e5d5dae662a6ef8e00327cd9201973eda1d878f14e0c"
+    },
+    {
+      "path": "dist/assets/master/area-shadow-r2.webp",
+      "bytes": 106530,
+      "sha256": "3c1a2b3df61782f357ec46ecc1a11b4d5143bd6a42736b07ad7f620c713f6395"
+    },
+    {
+      "path": "dist/assets/master/area-valley-r2.webp",
+      "bytes": 170834,
+      "sha256": "88ada6a3b7b714478746148a353803d2e4b17baf7d33a8bb861f071d84ac6397"
+    },
+    {
+      "path": "dist/assets/master/boss-firedragon-r2.webp",
+      "bytes": 68824,
+      "sha256": "bf3ca188b48d7f4aed20d1dd667d89b640f50e8b28a029e02b7a8637e3704636"
+    },
+    {
+      "path": "dist/assets/master/boss-rootboar-r2.webp",
+      "bytes": 55300,
+      "sha256": "a2299d450d427ee336e8af8586a32993daef22e17720f4af2e81b3ba2a4843e0"
+    },
+    {
+      "path": "dist/assets/master/boss-woodking-r2.webp",
+      "bytes": 83074,
+      "sha256": "4870f0636e0a56286e62eb73db7f6dc90c44ffbb0658787b4c989e87f389e509"
+    },
+    {
+      "path": "dist/assets/master/npc-alchemist-r2.webp",
+      "bytes": 11832,
+      "sha256": "f07015a40c9105bf6d40c50abf392f987047127032ad70f9c5149829c268c143"
+    },
+    {
+      "path": "dist/assets/master/npc-artisan-r2.webp",
+      "bytes": 11262,
+      "sha256": "b90ec78191836ff974e821b1700889d26880ea4f37e3cb9179a5ef5c23db8f33"
+    },
+    {
+      "path": "dist/assets/master/npc-courier-r2.webp",
+      "bytes": 8234,
+      "sha256": "e6335bc22acc24062bb7919891424bb52a5adc790031ad5947208be507454178"
+    },
+    {
+      "path": "dist/assets/master/npc-elder-r2.webp",
+      "bytes": 10782,
+      "sha256": "d82ec0aa1f986dbd6885a7f9db60b37af7d735857931c5b3c1352cfa5eed757b"
+    },
+    {
+      "path": "dist/assets/master/npc-gardener-r2.webp",
+      "bytes": 10642,
+      "sha256": "55cc65dddc0bebe5303eb0d661ec2f42b582ceeb8a6263303eb0daa2210ec882"
+    },
+    {
+      "path": "dist/assets/master/npc-guard-r2.webp",
+      "bytes": 11378,
+      "sha256": "8e65eb7a1b732932ff620b178237748e5b93167e0aef65b9c5c7a18cd7fffd28"
+    },
+    {
+      "path": "dist/assets/master/npc-guide-r2.webp",
+      "bytes": 10520,
+      "sha256": "781ab3cdaf9683a892266866bb29ffae27cec96fd5f0d6415600f4dec74203e4"
+    },
+    {
+      "path": "dist/assets/master/npc-herbalist-r2.webp",
+      "bytes": 14398,
+      "sha256": "e9aae8901ac917f385036e29c01453e70f3e6b6c81e46bab14222cacde1a66eb"
+    },
+    {
+      "path": "dist/assets/master/npc-historian-r2.webp",
+      "bytes": 12920,
+      "sha256": "529a17c8e50d5b9ebfb0925442d15e9a67d4f8114ce8811ec63b5e3fc63b9aaa"
+    },
+    {
+      "path": "dist/assets/master/npc-keeper-r2.webp",
+      "bytes": 11468,
+      "sha256": "4f146ab9b3161995f38cb116885e4d9235314a83849882af4a15f330d4c339f3"
+    },
+    {
+      "path": "dist/assets/master/npc-merchant-r2.webp",
+      "bytes": 13756,
+      "sha256": "6f733682356455843ab00bb0c2a9a1a266d3e9334deead620ac115df83cc5020"
+    },
+    {
+      "path": "dist/assets/master/npc-miner-r2.webp",
+      "bytes": 12454,
+      "sha256": "fad071073bfb68cea34fcba40ccd064231361b21c9fb2ae6829f639a1e957b24"
+    },
+    {
+      "path": "dist/assets/master/npc-physician-r2.webp",
+      "bytes": 9950,
+      "sha256": "9fec6cfceaa8083b8e79bf8e49179335e7433610f432675e037d3c5e056df578"
+    },
+    {
+      "path": "dist/assets/master/npc-ritualist-r2.webp",
+      "bytes": 13128,
+      "sha256": "46c1afa21b3948c00226e596db4694730bf12d1049c859ff94ae4045631eed34"
+    },
+    {
+      "path": "dist/assets/master/npc-scout-r2.webp",
+      "bytes": 9638,
+      "sha256": "3939ac89bbdbdcf9a41e880adb48a2aba21c9e26b2a102c985b297661811dd12"
+    },
+    {
+      "path": "dist/assets/master/npc-scribe-r2.webp",
+      "bytes": 10658,
+      "sha256": "f8d05a10c780e854a771a122c5798803c96404172cfd898fc507b05236428283"
+    },
+    {
+      "path": "dist/assets/master/npc-smith-r2.webp",
+      "bytes": 10638,
+      "sha256": "6788842e0187cb7ccd384e275019c22eac585e37caa2531088d18fde4a81ee81"
+    },
+    {
+      "path": "dist/assets/master/npc-wanderer-r2.webp",
+      "bytes": 12518,
+      "sha256": "576660e452c97c11861608a6d0da6470f619b79fda92280843f7054e0516ea24"
+    },
+    {
+      "path": "dist/assets/master/pill-crit-rate-r2.webp",
+      "bytes": 7102,
+      "sha256": "71eb7444db5e14b67243acd7e0cea6599fd3b6a3605e654abb8d996db8fd31ed"
+    },
+    {
+      "path": "dist/assets/master/pill-fixed-exp-r2.webp",
+      "bytes": 5500,
+      "sha256": "e20fd5392caef3f4dcddf301dc094a2e8b0ac63a61b38c34632ed66bb3c934e7"
+    },
+    {
+      "path": "dist/assets/master/pill-time-rate-r2.webp",
+      "bytes": 8108,
+      "sha256": "48e4c57279287a79f8fe05ce5685098464ff4cdc54b996fce47e4d211017df8e"
+    },
+    {
+      "path": "dist/assets/npc/ky-vong-v1.webp",
+      "bytes": 16626,
+      "sha256": "3044e547f6e099ee46bfb0abd0efbeeb5b8e103d5226be84b38c0d747efc3af3"
+    },
+    {
+      "path": "dist/assets/npc/te-chung-dao-v1.webp",
+      "bytes": 13318,
+      "sha256": "bd29fe43cd932054d1536d010143d807ab30b9d6da0e9f98bc949121078d193f"
+    },
+    {
+      "path": "dist/assets/pouch.webp",
+      "bytes": 46076,
+      "sha256": "c42a6dcbae3ac654b7334f86a85b08e1cd2329c87b97bf157e5947697cca146f"
+    },
+    {
+      "path": "dist/assets/studio/co-quan-duong-r1.webp",
+      "bytes": 71268,
+      "sha256": "53a8c86c8d0ae551ca03bdc64f1cade51011a8539a38432f5b7b6a35c73223f9"
+    },
+    {
+      "path": "dist/assets/studio/hac-phong-lam-r1.webp",
+      "bytes": 125138,
+      "sha256": "6ead8fd17c7e2582350acb207a6ae2f2e89bae1003cd63b8fe599f6e42f7ea53"
+    },
+    {
+      "path": "dist/assets/studio/moc-ngau-co-quan-r1.webp",
+      "bytes": 11838,
+      "sha256": "0c5c5b2e78f280dccfff16e7d986c8253293a3d720cffbae6d032654549a61e2"
+    },
+    {
+      "path": "dist/assets/studio/ngu-thu-vien-r1.webp",
+      "bytes": 76160,
+      "sha256": "48db5407f9f4cc3529ec7189878e6e40323ac7705ea921a08dcc06777b7dc9e7"
+    },
+    {
+      "path": "dist/assets/studio/thanh-van-linh-ho-r1.webp",
+      "bytes": 10500,
+      "sha256": "5a1091914b628f30432e13cd74cc0e46bcf3d09e867e0b94a50f5ee57bcadf25"
+    },
+    {
+      "path": "dist/assets/studio/tran-phap-r1.webp",
+      "bytes": 84478,
+      "sha256": "c321c89595ac5db1aa3fda2a66debfa08a949558e1ecadaff61d21cf8173aed0"
+    },
+    {
+      "path": "dist/assets/swords.webp",
+      "bytes": 35560,
+      "sha256": "4d246a39eb0907b0f76e6fe861752a28f5bad15275c70e0556e700184a6efdb6"
+    },
+    {
+      "path": "dist/assets/thanh-van-son.webp",
+      "bytes": 300688,
+      "sha256": "59c1fdf4a9760d258db8315b9cda0b770093d12b0fff826065c1764a3822e01b"
+    },
+    {
+      "path": "dist/assets/thanh-van-thon.webp",
+      "bytes": 275624,
+      "sha256": "7a6a98cdd1ed8843eef3bcf3ea124f514a05f35d79c8a10c8946495d010ee50c"
+    }
+  ],
+  "old_svg": {
+    "count": 377,
+    "sorted_path_hash_sha256": "5a49c0d9a6b84882fb005cf4b2db27aae6df65ef8347173739fc57dd5da5ba92"
+  },
+  "npc": {
+    "id": "master.npc.forest.guide",
+    "nameVi": "Tống An",
+    "title": "Dẫn đường",
+    "role": "guide",
+    "realm": 1,
+    "areaId": "master.area.forest.road",
+    "realmGate": 1,
+    "owner": "world",
+    "version": 1,
+    "status": "active",
+    "assetId": "npc:master.npc.forest.guide",
+    "dialogue": [
+      "Dẫn đường Tống An tại Đèo Phong Ngữ: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+      "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+    ],
+    "requirements": {
+      "areaId": "master.area.forest.road"
+    },
+    "effects": [
+      {
+        "type": "dialogue",
+        "event": "npcTalked",
+        "targetId": "master.npc.forest.guide"
+      }
+    ],
+    "costs": {}
+  },
+  "quest": {
+    "id": "master.quest.01.main.05",
+    "kind": "main",
+    "chapter": 1,
+    "realm": 1,
+    "realmGate": 1,
+    "areaId": "forest",
+    "nameVi": "Tống An đọc dấu rừng",
+    "event": "npcTalked",
+    "targetId": "master.npc.forest.guide",
+    "goal": 1,
+    "prerequisite": "v31.quest.01.04",
+    "npcId": "master.npc.forest.guide",
+    "rewardStones": 14,
+    "repeatPolicy": "once",
+    "version": 1,
+    "status": "active",
+    "balanceVersion": 1,
+    "assetId": "quest:master.quest.01.main.05",
+    "desc": "Tống An đợi ở Đèo Phong Ngữ. Hỏi người dẫn đường cách phân biệt lối người đi với những vết vuốt khuất dưới vỏ tùng."
+  },
+  "related_quests": [
+    {
+      "id": "master.quest.01.main.05",
+      "kind": "main",
+      "chapter": 1,
+      "realm": 1,
+      "realmGate": 1,
+      "areaId": "forest",
+      "nameVi": "Tống An đọc dấu rừng",
+      "event": "npcTalked",
+      "targetId": "master.npc.forest.guide",
+      "goal": 1,
+      "prerequisite": "v31.quest.01.04",
+      "npcId": "master.npc.forest.guide",
+      "rewardStones": 14,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.01.main.05",
+      "desc": "Tống An đợi ở Đèo Phong Ngữ. Hỏi người dẫn đường cách phân biệt lối người đi với những vết vuốt khuất dưới vỏ tùng."
+    },
+    {
+      "id": "master.quest.01.side.01",
+      "kind": "side",
+      "chapter": 1,
+      "realm": 1,
+      "realmGate": 1,
+      "areaId": "forest",
+      "nameVi": "Đường thuốc bình yên · Hắc Phong Lâm",
+      "event": "npcTalked",
+      "targetId": "master.npc.forest.guide",
+      "goal": 1,
+      "npcId": "master.npc.forest.guide",
+      "prerequisite": "v31.quest.01.01",
+      "rewardStones": 11,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.01.side.01"
+    },
+    {
+      "id": "master.quest.01.side.12",
+      "kind": "side",
+      "chapter": 1,
+      "realm": 1,
+      "realmGate": 1,
+      "areaId": "forest",
+      "nameVi": "Giữ cửa mạch khoáng · Hắc Phong Lâm",
+      "event": "npcTalked",
+      "targetId": "master.npc.forest.guide",
+      "goal": 1,
+      "npcId": "master.npc.forest.merchant",
+      "prerequisite": "master.quest.01.side.11",
+      "rewardStones": 12,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.01.side.12"
+    },
+    {
+      "id": "master.quest.01.side.19",
+      "kind": "side",
+      "chapter": 1,
+      "realm": 1,
+      "realmGate": 1,
+      "areaId": "forest",
+      "nameVi": "Vật tư tuần vệ · Hắc Phong Lâm",
+      "event": "npcTalked",
+      "targetId": "master.npc.forest.guide",
+      "goal": 1,
+      "npcId": "master.npc.forest.guide",
+      "prerequisite": "v31.quest.01.01",
+      "rewardStones": 14,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.01.side.19"
+    },
+    {
+      "id": "master.quest.01.side.30",
+      "kind": "side",
+      "chapter": 1,
+      "realm": 1,
+      "realmGate": 1,
+      "areaId": "forest",
+      "nameVi": "Tạ ơn người giữ vùng · Hắc Phong Lâm",
+      "event": "npcTalked",
+      "targetId": "master.npc.forest.guide",
+      "goal": 1,
+      "npcId": "master.npc.forest.merchant",
+      "prerequisite": "master.quest.01.side.29",
+      "rewardStones": 15,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.01.side.30"
+    }
+  ]
+}
