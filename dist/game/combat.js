@@ -70,14 +70,22 @@ export function startBattle(c,id,t=Date.now(),auto=false,count=c.journey.packSiz
  b.receipt=c.id+'/'+(j.fights+1)+'/'+t;c.battle=b;j.fights++;record(b,'Nhập trận tại '+AREAS[e.area].name+'.');log(c,boss(e)?'boss':'combat','Giao chiến với '+e.name+'.',t)
 }
 function applyFx(b,target,id,source,value,life,clock){if(b.masterRules&&(target.hp<=0||!EFFECTS[id]||!admitEffect(b,'fx|'+source+'|'+id+'|'+(target===b.p?'player':b.squad?.find(u=>u.actor===target)?.slot??'enemy'))))return false;const old=target.fx[id];const stacks=id==='poison'?Math.min(3,(old?.stacks||0)+1):1;target.fx[id]={until:clock+Math.max(100,Math.round(life)),value:Math.max(old?.value||0,value),stacks,source}}
+// Defensive Master inputs use one capped resistance per channel. Existing
+// battles without masterRules and missing optional snapshot fields keep their RNG/formula.
+export function strikeDefense(s,ds,masterRules){
+ const bounded=id=>masterRules&&Number.isFinite(ds[id])?clip(ds[id],0,.3):0;
+ return {critChance:clip(s.crit-bounded('crit_resist'),0,.7),
+  critMultiplier:bounded('crit_reduction')?1+(s.critDamage-1)*(1-bounded('crit_reduction')):s.critDamage,
+  pierce:clip(s.pierce*(1-bounded('pierce_resist')),0,.7)};
+}
 function strike(b,a,d,skill,cfg,name){if(b.masterRules&&(a.hp<=0||d.hp<=0))return false;const target=d===b.p?'player':b.squad?.find(u=>u.actor===d)?.instanceId||b.squad?.find(u=>u.actor===d)?.slot||'enemy';if(b.masterRules&&!admitEffect(b,'strike|'+name+'|'+(skill?.name||'basic')+'|'+target))return false;const s=a.s,ds=d.s;const chance=clip(s.accuracy-ds.dodge,.4,.985);if(rng(b)>chance){record(b,name+' · né tránh.');return false}
  const path=b.daoCombat?.path,hero=a===b.p;
  const def=ds.def*(hero&&path==='sword'&&b.turns%3===2?.76:1)*(d===b.p&&path==='array'&&b.elapsed>=10000?1.22:1)*(d.fx.guard?1+d.fx.guard.value:1)*(d.fx.break?.72:1);const k=25*(1+.12*cfg.stage);
  const atk=s.atk*(a.fx.power?1+a.fx.power.value:1)*(a.fx.weak?.75:1);
- const crit=rng(b)<clip(s.crit,0,.7);const elem=b.daoCombat?.enabled?elementFactor(skill?.element||a.element,d.element)*(1+(skill?s.elemental||0:0)):1+(skill?(s.elemental||0)*(elementBeats[a.element]===d.element?1.5:.6):0);
- const raw=atk*(skill?.mul??1)*cfg.first*(hero&&path==='demon'&&a.hp<a.s.hp*.5?1.3:1)*(hero&&path==='array'&&b.elapsed>=10000?1.18:1)*(crit?s.critDamage:1)*elem*(.95+rng(b)*.1);
+ const defense=strikeDefense(s,ds,b.masterRules);const crit=rng(b)<defense.critChance;const elem=b.daoCombat?.enabled?elementFactor(skill?.element||a.element,d.element)*(1+(skill?s.elemental||0:0)):1+(skill?(s.elemental||0)*(elementBeats[a.element]===d.element?1.5:.6):0);
+ const raw=atk*(skill?.mul??1)*cfg.first*(hero&&path==='demon'&&a.hp<a.s.hp*.5?1.3:1)*(hero&&path==='array'&&b.elapsed>=10000?1.18:1)*(crit?defense.critMultiplier:1)*elem*(.95+rng(b)*.1);
  if(b.masterRules&&!hero)b.rawDamageTaken=(b.rawDamageTaken||0)+raw;
- let damage=Math.max(1,Math.round(raw*k/(k+Math.max(0,def*(1-clip(s.pierce,0,.7))))*(1-clip(ds.resist,0,.7))));
+ let damage=Math.max(1,Math.round(raw*k/(k+Math.max(0,def*(1-defense.pierce)))*(1-clip(ds.resist,0,.7))));
  const shield=d.fx.shield;if(shield){const absorb=Math.min(damage,shield.value);if(b.turnRules&&absorb)record(b,'Khiên đỡ '+absorb+'.');damage-=absorb;shield.value-=absorb;if(shield.value<=0)delete d.fx.shield}
  if(b.daoCombat&&d===b.p&&damage>0){b.daoCombat.hit=true;b.daoCombat.hitCount++}
  if(hero&&path==='demon'&&a.hp<a.s.hp*.5)a.hp=Math.max(1,a.hp-1);

@@ -440,9 +440,9 @@ export const STAT_CATALOG = Object.freeze([
     "unit": "%",
     "proposedLimit": "0..30%",
     "target": "crit",
-    "consumer": null,
-    "status": "deferred_consumer",
-    "ownerType": null
+    "consumer": "crit_resist",
+    "status": "derived_consumer",
+    "ownerType": "character"
   },
   {
     "ordinal": 38,
@@ -452,9 +452,9 @@ export const STAT_CATALOG = Object.freeze([
     "unit": "%",
     "proposedLimit": "0..30%",
     "target": "crit_damage",
-    "consumer": null,
-    "status": "deferred_consumer",
-    "ownerType": null
+    "consumer": "crit_reduction",
+    "status": "derived_consumer",
+    "ownerType": "character"
   },
   {
     "ordinal": 39,
@@ -512,9 +512,9 @@ export const STAT_CATALOG = Object.freeze([
     "unit": "%",
     "proposedLimit": "0..30%",
     "target": "pierce",
-    "consumer": null,
-    "status": "deferred_consumer",
-    "ownerType": null
+    "consumer": "pierce_resist",
+    "status": "derived_consumer",
+    "ownerType": "character"
   },
   {
     "ordinal": 44,
