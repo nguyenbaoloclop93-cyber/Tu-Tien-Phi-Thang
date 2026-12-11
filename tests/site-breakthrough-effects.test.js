@@ -7,6 +7,7 @@ import {readSave,importCopy} from '../dist/game/storage.js';
 import {stageForLevel} from '../dist/game/realm-level.js';
 import {give} from '../dist/game/trades/state.js';
 import {cultivation} from '../dist/ui/cultivate-view.js';
+import {breakthroughForecast,breakthroughSteps} from '../dist/ui/breakthrough-steps.js';
 import {createBreakthroughEffects,BREAKTHROUGH_FX_LIMIT} from '../dist/ui/breakthrough-effects.js';
 
 const T=Date.UTC(2026,11,11,9);
@@ -17,6 +18,19 @@ function fixture(id='qa-breakthrough-fx',level=11){
 }
 function commit(c,grade=1){const p=prepareBreakthrough(c,{expectedRevision:breakthroughReceiptState(c).revision,minGrade:grade},T),request={transactionId:p.id,expectedRevision:p.revision};return {receipt:attemptBreakthrough(c,request,T),request};}
 const hash=c=>createHash('sha256').update(JSON.stringify(c)).digest('hex');
+test('confirmation forecasts the committed stat changes without modifying, spending, or rolling RNG',()=>{
+ const c=fixture('forecast',0);
+ const p=prepareBreakthrough(c,{expectedRevision:0,minGrade:1},T);
+ const quote=advanceInfo(c),before=structuredClone(c),forecast=breakthroughForecast(c,quote);
+ assert.equal(forecast.before.hp,stats(c,T).hp);
+ assert.match(breakthroughSteps(c,quote),/Dự kiến khi đột phá thành công/);
+ assert.match(breakthroughSteps(c,quote,{dismissed:true}),/data-act="breakReview"/);
+ assert.doesNotMatch(breakthroughSteps(c,quote,{dismissed:true}),/data-act="breakAttempt:/);
+ assert.deepEqual(c,before);
+ const receipt=attemptBreakthrough(c,{transactionId:p.id,expectedRevision:p.revision},T);
+ assert.equal(receipt.success,true);
+ for(const field of ['hp','mana','atk','def','rate'])assert.equal(forecast.after[field],stats(c,T)[field],field);
+});
 function harness(character=fixture()){
  const listeners=new Map(),mediaListeners=new Map(),windowListeners=new Map(),timers=new Map();let serial=0;
  const node=tag=>({tagName:tag,children:[],parent:null,className:'',attributes:{},style:{},

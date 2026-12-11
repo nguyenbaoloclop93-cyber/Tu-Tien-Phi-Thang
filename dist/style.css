@@ -360,6 +360,15 @@ small {
 .battle-strip-controls .btn {
   min-block-size: 44px;
 }
+.live-battle-tools {
+  margin-block:.75rem;
+  padding:.65rem .8rem;
+  border:1px solid color-mix(in srgb,var(--jade) 22%,var(--line));
+  border-radius:.7rem;
+  background:linear-gradient(110deg,color-mix(in srgb,var(--jade) 7%,var(--surface)),var(--surface));
+}
+.live-battle-tools .rowbuttons { flex-wrap:wrap; }
+.live-battle-tools .btn { min-block-size:44px; }
 .battle-strip-log {
   grid-column: 1 / -1;
   min-width: 0;

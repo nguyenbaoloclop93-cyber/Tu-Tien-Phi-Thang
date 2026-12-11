@@ -1,5 +1,7 @@
 import {validBreakthroughReceipts} from '../game/breakthrough-receipts.js';
 import {skillFxBudget} from './skill-effects.js';
+import {ASCENSION_TRIALS} from '../game/ascension-trials.js';
+import {STAGES} from '../game/data.js';
 
 export const BREAKTHROUGH_FX_LIMIT=1;
 const safely=fn=>{try{return fn();}catch{return undefined;}};
@@ -8,7 +10,11 @@ function snapshot(c){
  const s=c.dao?.breakthroughs;
  if(!validBreakthroughReceipts(s))return null;
  const r=s?.receipts[0],visible=r&&!s.prepared&&r.serial>s.stabilizedSerial&&r.ownerId===c.id&&r.success&&r.to.stage===c.stage&&r.to.level===c.realmLevel;
- return {key:c.id,serial:s?.serial||0,receipt:visible?{id:r.id,ownerId:r.ownerId,serial:r.serial}:null};
+ if(!visible)return {key:c.id,serial:s?.serial||0,receipt:null};
+ const realm=STAGES[r.from.stage].realm,newRealm=realm!==STAGES[r.to.stage].realm;
+ const trial=ASCENSION_TRIALS[realm]?.kind;
+ const theme=newRealm&&r.from.level===60&&['thunder','final'].includes(trial)?'thunder':newRealm?'realm':'minor';
+ return {key:c.id,serial:s.serial,receipt:{id:r.id,ownerId:r.ownerId,serial:r.serial,theme}};
 }
 
 // The inline receipt remains the static result. This observer decorates only a
@@ -33,7 +39,7 @@ export function createBreakthroughEffects({get,context=()=>({}),page=()=>'',doc=
  function illuminate(rect,quality,receipt){
   clear();
   layer=doc.createElement('div');layer.className='breakthrough-fx-layer';layer.setAttribute('aria-hidden','true');layer.setAttribute('inert','');doc.body.append(layer);
-  const node=doc.createElement('i');node.className='breakthrough-fx-glow breakthrough-fx-'+quality;
+  const node=doc.createElement('i');node.className='breakthrough-fx-glow breakthrough-fx-'+quality+' breakthrough-fx-'+receipt.theme;
   for(const k of ['left','top','width','height'])node.style[k]=rect[k]+'px';
   const current={node,timer:null,receipt:JSON.stringify([key,receipt.ownerId,receipt.id])};glow=current;layer.append(node);
   current.timer=setTimer(()=>{if(glow===current)clear();},950);current.timer?.unref?.();

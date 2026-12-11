@@ -14,7 +14,7 @@ function comparisonStats(c,t){
 
 // The same saved transaction path serves preparation and the Beta major trials.
 export function cultivationControls({ctx,get,mutate,refresh,go,notify,showSource,dismissEffect}) {
-  const commands=new Set(['break','breakAttempt','breakStabilize','breakFxDismiss','preparationCalm','preparationMode','preparationSource','ascStart','ascChoice','pillFamily','pillGrade','pillCatalog','pillUse','pillAuto','pillRare','pillReserve','pillSource','pillCraft']);
+  const commands=new Set(['break','breakGrade','breakClose','breakReview','breakAttempt','breakStabilize','breakFxDismiss','preparationCalm','preparationMode','preparationSource','ascStart','ascChoice','pillFamily','pillGrade','pillCatalog','pillUse','pillAuto','pillRare','pillReserve','pillSource','pillCraft']);
   async function handle(command) {
     const parts=command.split(':'),[name,id]=parts;
     if(!commands.has(name))return false;
@@ -26,9 +26,18 @@ export function cultivationControls({ctx,get,mutate,refresh,go,notify,showSource
       if(c.id!==characterId)throw Error('Nhân vật đã thay đổi. Hãy mở lại thao tác.');
       return fn(c,t);
     });
-    if(name==='break'){
-      const expectedRevision=breakthroughReceiptState(current).revision;
-      await apply((c,t)=>prepareBreakthrough(c,{expectedRevision},t));go('cultivate');refresh(true);return true;
+    if(name==='breakClose'||name==='breakReview'){
+      const prepared=breakthroughReceiptState(current).prepared;
+      ctx.breakthroughDismissed=name==='breakClose'&&prepared?{owner:characterId,id:prepared.id}:null;
+      refresh(true);return true;
+    }
+    if(name==='break'||name==='breakGrade'){
+      const state=breakthroughReceiptState(current),expectedRevision=state.revision;
+      if(name==='breakGrade'&&(!state.prepared||parts.length!==2||!/^[1-5]$/.test(id)))throw Error('Phẩm đan hoặc lần chuẩn bị không hợp lệ.');
+      const minGrade=name==='breakGrade'?Number(id):1;
+      await apply((c,t)=>prepareBreakthrough(c,{expectedRevision,minGrade},t));
+      ctx.breakthroughDismissed=null;
+      go('cultivate');refresh(true);return true;
     }
     if(name==='breakAttempt'||name==='breakStabilize'){
       if(parts.length!==3||!/^break\/[1-9]\d{0,15}$/.test(id)||!/^\d{1,16}$/.test(parts[2])||!Number.isSafeInteger(Number(parts[2])))throw Error('Lần đột phá không hợp lệ. Hãy mở lại Tu luyện.');

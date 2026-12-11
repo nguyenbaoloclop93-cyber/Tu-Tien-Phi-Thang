@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-dev-combat-expansion-001-live-management';
+const RELEASE = '0.4.27-dev-combat-expansion-001-breakthrough-ui';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",

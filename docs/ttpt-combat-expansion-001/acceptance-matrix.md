@@ -64,3 +64,15 @@ Giai đoạn 1 hoàn thành việc đối chiếu. Cột tại cdedc63 là mốc
 - Kiểm thử dùng bản lưu QA tổng hợp. Chromium 390 px xác minh thao tác tạm dừng từ UI, tải lại, tăng tu vi khi trận đứng ở đúng mốc, rồi tiếp tục cùng biên nhận. [Ảnh](pause-mobile.jpg).
 - Giữ nguyên oracle R22 về chuyển đổi bố trí công pháp, đồng hành và thuật toán tu luyện. Hàm chiếu ngược source delta chỉ thêm một dòng duyệt trước cho đồng hồ săn trong trạng thái tạm dừng.
 - Hồi quy cục bộ 1.862/1.862, lint, build và 8.978 kiểm tra Worker đạt. Runtime SHA-256 `28e28397cf2edfc400606726911bd6c15f9a4d9eecadff472e7ceaf3e868173d`.
+- [CI cho checkpoint giai đoạn 2](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48876333283).
+
+## Giai đoạn 3 — Xác nhận đột phá và bảng chiến đấu
+
+| Yêu cầu cập nhật | Trạng thái | Bằng chứng |
+| --- | --- | --- |
+| Bảng xác nhận cảnh giới, nguyên liệu, phẩm đan, tỷ lệ và dự kiến chỉ số | COMPLETED | Bảng tính từ công thức thực. Kiểm thử xác nhận đối chiếu lần đột phá thật, dữ liệu và RNG giữ nguyên khi chỉ mở bảng. |
+| Đóng và mở lại xác nhận | COMPLETED | Trạng thái giao diện theo ô và biên nhận. Chromium 390 px thực hiện hai thao tác rồi đột phá trong trận R22 đã tải. HP, MP, lượt và biên nhận ổn định khi đồng hồ trận dừng. [Ảnh](breakthrough-confirm-mobile.jpg). |
+| Hiệu ứng và kết quả | PARTIAL | Màu và hiệu ứng theo bước cảnh giới, lôi kiếp dùng đúng cảnh giới. Có thống kê trước/sau và khu vực vừa mở. Chưa đủ mọi hiệu ứng và tùy chọn của Thiên Đạo UI 2.0. |
+| Bảng trận, chiến lợi phẩm và điều khiển | PARTIAL | Thêm sát thương gây/nhận, bạo kích, né, nút đan cơ bản và đường vào túi cho kho mở rộng. Biên nhận, hiệu suất và điều khiển kỹ năng thủ công còn thiếu. |
+
+- 41 bài kiểm thử đột phá, hiển thị tu luyện và chiến đấu mục tiêu đạt.
