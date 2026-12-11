@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-dev-combat-expansion-001-loot';
+const RELEASE = '0.4.27-dev-combat-expansion-001-hunt-journal';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",
@@ -51,6 +51,7 @@ const ASSETS = [
   "./game/expansion/synergy.js",
   "./game/expansion/validate.js",
   "./game/heart-trials.js",
+  "./game/hunt-journal.js",
   "./game/hunt.js",
   "./game/items.js",
   "./game/missions.js",

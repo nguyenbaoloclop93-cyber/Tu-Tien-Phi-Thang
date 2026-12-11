@@ -115,3 +115,12 @@ Giai đoạn 1 hoàn thành việc đối chiếu. Cột tại cdedc63 là mốc
 | 610+ vật phẩm có công dụng | NOT_VERIFIED | Danh mục hiện hành có 265 ID vật phẩm cộng dồn và 992 mẫu trang bị gồm biến thể theo chủ thể. Chưa đánh giá toàn bộ công dụng và chỉ tiêu nhóm; chưa cộng biến thể thành số vật phẩm mới. |
 
 - 16 kiểm thử đích đạt. Mô phỏng trận đủ điều kiện từ bản lưu đang đánh xác minh cùng RNG, một lượt bảo đảm, số dư và biên nhận không tăng lại sau khi tiếp tục thời gian.
+- Runtime SHA-256 `1792710946291e6c1466dbaacc1fc92b570f0161d6823db8cfa9b3b164edc2ea`. [CI checkpoint giai đoạn 6](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48878799036).
+
+## Giai đoạn 7 — Trảm Yêu Nhật Ký
+
+| Yêu cầu cập nhật | Trạng thái | Bằng chứng |
+| --- | --- | --- |
+| Thống kê trận, chiến lợi phẩm, kỷ lục, tốc độ | COMPLETED | Ghi từ kết quả chiến đấu thực, mỗi trận một lần. Có quái/Boss, thắng/thua/rút, đòn cao nhất, sát thương, quái mạnh nhất, linh thạch mỗi giờ giao chiến và phẩm chất thu được. |
+| Ngày, tuần, tháng, toàn thời gian và phiên săn | COMPLETED | Kỳ UTC+7, giữ tổng toàn thời gian và tới 62 ngày. Tổng kết phiên săn dùng engine phiên hiện có. Không dựng lại dữ liệu trận trước khi có nhật ký. |
+| Chiến lợi phẩm lịch sử | PARTIAL | Trận mở rộng có số vật phẩm theo phẩm chất. Lịch sử cũ và một số trận luật hiện tại có số tổng nhưng thiếu phẩm chất. |

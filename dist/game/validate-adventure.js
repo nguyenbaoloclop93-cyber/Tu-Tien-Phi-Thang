@@ -15,6 +15,7 @@ import {validProgressBattleEvidence} from './pham-gioi/progress.js';
 import {validCombatDifficulty,validEncounterProfile} from './monster-profiles.js';
 import {MAX_BAG_SPACE,validBagSpace} from './bag-space.js';
 import {MAX_EXTRA_DRAWS,PITY_LIMIT} from './encounter-rewards.js';
+import {validHuntJournal} from './hunt-journal.js';
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const num=(v,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isFinite(v)&&v>=lo&&v<=hi;
 const int=(v,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&num(v,lo,hi);
@@ -43,6 +44,7 @@ function strategy(s,c){const skills=skillList(c);return obj(s)&&['hp','mp','retr
 export function validAdventure(c){
  const j=c.journey;if(!validBattleProgress(c)||!obj(j)||!validBagSpace(j)||!key(AREAS,j.area)||!Array.isArray(j.gear)||j.gear.length>(j.bagSpace?MAX_BAG_SPACE:BALANCE.gearLimit+30)||!int(j.serial)||!int(j.mp)||!int(j.mpCarry,0,1249)||!int(j.fights)||!dec(j.earned)||!dec(j.rewardQi)||!int(j.bestRarity,-1,9)||!int(j.bestPlus,0,50)||!text(j.latestRare)||!Array.isArray(j.claimed)||!j.claimed.every(k=>achievements.some(a=>a.id===k))||new Set(j.claimed).size!==j.claimed.length)return false;
  const gemIds=new Set(['ruby','sapphire','jadeGem','amber','amethyst','obsidian']);
+ if(!validHuntJournal(j.journal,j.fights))return false;
  if(j.combatDifficulty!==undefined&&!validCombatDifficulty(j.combatDifficulty))return false;
  if(j.rareLootMisses!==undefined&&!int(j.rareLootMisses,0,PITY_LIMIT-1))return false;
  if(j.lastFight?.loot?.extraDraws!==undefined&&!int(j.lastFight.loot.extraDraws,1,MAX_EXTRA_DRAWS))return false;
@@ -76,6 +78,7 @@ function validSquad(b,c){
 }
 export function validBattle(b,c){
  if(b?.rewardPolicy!==undefined&&(!b.encounterProfile||!obj(b.rewardPolicy)||b.rewardPolicy.version!==1||!bool(b.rewardPolicy.pityEligible)))return false;
+ if(b?.peakHit!==undefined&&!int(b.peakHit,0,b.damageDealt))return false;
  if(b?.encounterProfile!==undefined&&(!validEncounterProfile(b.encounterProfile)||!b.receipt||b.encounterProfile.difficulty!==c.journey.combatDifficulty))return false;
  if(b?.paused!==undefined&&(b.model!==2||b.paused!==true||!b.receipt))return false;
  if(!obj(b)||!validMasterSkillBattle(b,c,actor)||!validBattleProgress(c)||(b.masterRules!==undefined&&![1,2].includes(b.masterRules))||!validDamageSources(b)||!validCombatObservations(b)||!validCombatEvents(b.combatEvents,b)||!validProgressBattleEvidence(b.progressEvidence))return false;

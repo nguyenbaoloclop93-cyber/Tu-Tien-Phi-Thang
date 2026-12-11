@@ -37,6 +37,7 @@ import {expandedStorage} from '../scope.js';
 import {encounterReward,MAX_PROFILE_STAT,MONSTER_QUALITIES,rollEncounter,tuneEncounterStats} from './monster-profiles.js';
 import {bagEnabled,BATTLE_LOOT_RESERVE,parkLoot,plainStackRoom,reserveLootSpace,stackLimit} from './bag-space.js';
 import {battleDropChance,chooseRewardRow,newRewardPolicy,PITY_LIMIT,rewardDrawPlan,rollItemRarity} from './encounter-rewards.js';
+import {recordHuntJournal} from './hunt-journal.js';
 export {battleDropChance};
 export const hasBattleLootRoom=c=>bagEnabled(c)?reserveLootSpace(c,BATTLE_LOOT_RESERVE):availableGear(c)>0;
 const battleCharacters=new WeakMap();
@@ -65,6 +66,7 @@ export function startBattle(c,id,t=Date.now(),auto=false,count=c.journey.packSiz
   const adjusted=foeStats(c,id,profile);
   b.e=actor(adjusted,adjusted.hp,adjusted.mana,e.element);
  }
+ if(expandedStorage())b.peakHit=0;
  b.masterRules=2;if(AREAS[j.area]?.parentId)b.areaId=j.area;b.turnRules=1;b.actionCount=0;b.damageDealt=0;b.damageTaken=0;
  if(c.phamGioi){b.consumed={};b.metrics={playerAttacks:0,enemyAttacks:0,playerDodges:0,enemyDodges:0,playerCrits:0,enemyCrits:0,playerShieldAbsorbed:0,enemyShieldAbsorbed:0};}
  b.damageSources={basic:0,skills:0,artifact:0,synergy:0,beast:0,puppet:0,dot:0};b.nextP=s.speed>=f.speed?600:900;b.nextE=s.speed>=f.speed?900:600;
@@ -112,7 +114,7 @@ function strike(b,a,d,skill,cfg,name){if(b.masterRules&&(b.squad||b.masterRuntim
  if(b.daoCombat&&d===b.p&&damage>0){b.daoCombat.hit=true;b.daoCombat.hitCount++}
  if(hero&&path==='demon'&&a.hp<a.s.hp*.5)a.hp=Math.max(1,a.hp-1);
  if(b.masterRuntime&&d===b.p&&damage>0){const dv=actorMasterStats(b,d),allies=Object.values(b.masterRuntime.owners).filter(x=>x.actor.hp>0).sort((x,y)=>y.actor.hp-x.actor.hp);if(allies.length){const share=Math.min(allies[0].actor.hp,Math.floor(damage*Math.min(.3,dv.damage_share||0)));if(share){allies[0].actor.hp-=share;damage-=share;record(b,'Hộ vệ chia sẻ '+share+' sát thương.');}}}
- const applied=Math.min(d.hp,damage);if(isFriendly){b.damageDealt=(b.damageDealt||0)+applied;if(b.damageSources)b.damageSources[cfg.source||(skill?'skills':'basic')]+=applied;}else b.damageTaken=(b.damageTaken||0)+applied;
+ const applied=Math.min(d.hp,damage);if(isFriendly){b.damageDealt=(b.damageDealt||0)+applied;if(b.peakHit!==undefined)b.peakHit=Math.max(b.peakHit,applied);if(b.damageSources)b.damageSources[cfg.source||(skill?'skills':'basic')]+=applied;}else b.damageTaken=(b.damageTaken||0)+applied;
  d.hp=Math.max(0,d.hp-damage);a.hp=Math.min(s.hp,a.hp+Math.floor((b.masterRules&&(b.squad||b.masterRuntime)?applied:damage)*Math.min(.25,s.leech+(profile?.leech||0))));
  if(b.masterRuntime){
   if(d.hp>0&&profile?.hitHeal)d.hp=Math.min(ds.hp,d.hp+Math.round(ds.hp*profile.hitHeal));masterDeath(b,d,a);
@@ -429,6 +431,7 @@ function finish(c,result,t){const b=c.battle;if(!b?.model)return;if(b.simulation
  if(s.battles>=f.max)stopFarm(c,'Đủ số trận đã đặt',t);else if(s.streak>=f.losses)stopFarm(c,'Đạt giới hạn thua hoặc rút lui liên tiếp',t);else if(haltHunt(c))stopFarm(c,haltHunt(c),t)}
  if(!hasBattleLootRoom(c)){const reason=bagEnabled(c)?'Kho chờ thiếu chỗ cho toàn bộ thưởng trận tiếp theo':'Túi trang bị đầy';log(c,'item',reason+'. Chiến lợi phẩm cuối trận đã được giữ lại.',t);stopFarm(c,reason,t)}
  settleTower(c,t);
+ recordHuntJournal(c,b,j.lastFight);
  recordBattleResult(c);
  settleChallenges(c,t);
 }
