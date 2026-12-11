@@ -1,0 +1,34 @@
+{
+  "dist/game/engine.js": [
+    {
+      "current": "export {startBattle,foeStats};\nimport {nextLevel,levelTitle} from './realm-level.js';\nimport {stats,hasLiveBattle,refreshBattlePlayer} from './stats.js';\nimport {rng as random,log,newJourney} from './adventure.js';\nexport {log,stats};",
+      "previous": "export {startBattle,foeStats};\nimport {nextLevel,levelTitle} from './realm-level.js';\nimport {stats} from './stats.js';\nimport {rng as random,log,newJourney} from './adventure.js';\nexport {log,stats};"
+    },
+    {
+      "current": "  return info;\n}\nexport function breakthroughBusy(c) {\n  return !!(c.trades?.mine||currentJob(c)?.mode==='active'||c.dao.study||(!hasLiveBattle(c)&&(c.battle||c.journey.farm.active)));\n}\nfunction assertBreakthroughReady(c,a,{manual=false}={}) {\n  if (breakthroughBusy(c)||(!manual&&c.battle))throw Error('Hãy kết thúc chiến đấu, săn quái hoặc bế quan trước khi đột phá.');\n  if (!a.novice && !a.prepared)throw Error('Tĩnh tâm miễn phí 30 giây hoặc hoàn tất một phiên ngộ đạo để chuẩn bị đột phá hoàn mỹ.');\n  if (!a.ready)throw Error(a.final?'Đã đạt giới hạn Phàm Giới.':'Chưa đủ điều kiện: '+a.blockers.map(x=>x.label+' ('+x.current+'/'+x.target+') — '+x.source.label).join('; '));\n}\nexport function prepareBreakthrough(c,{expectedRevision,minGrade=1},now=Date.now()) {\n  const a=advanceInfo(c,minGrade);assertBreakthroughReady(c,a,{manual:true});\n  return prepareBreakthroughReceipt(c,a,{expectedRevision,minGrade},now);\n}\nfunction recordedBreakthrough(c,now,minGrade,request=null) {\n  const a=advanceInfo(c,minGrade);assertBreakthroughReady(c,a,{manual:!!request});\n  const attempt=beginBreakthroughReceipt(c,a,{now,minGrade,request});\n  const success=applyBreakthrough(c,now,a);\n  refreshBattlePlayer(c,now);\n  return finishBreakthroughReceipt(c,attempt,success);\n}\nexport function attemptBreakthrough(c,request,now=Date.now()) {",
+      "previous": "  return info;\n}\nfunction assertBreakthroughReady(c,a) {\n  if (c.trades?.mine||currentJob(c)?.mode==='active'||c.battle||c.journey.farm.active||c.dao.study)throw Error('Hãy kết thúc chiến đấu, săn quái hoặc bế quan trước khi đột phá.');\n  if (!a.novice && !a.prepared)throw Error('Tĩnh tâm miễn phí 30 giây hoặc hoàn tất một phiên ngộ đạo để chuẩn bị đột phá hoàn mỹ.');\n  if (!a.ready)throw Error(a.final?'Đã đạt giới hạn Phàm Giới.':'Chưa đủ điều kiện: '+a.blockers.map(x=>x.label+' ('+x.current+'/'+x.target+') — '+x.source.label).join('; '));\n}\nexport function prepareBreakthrough(c,{expectedRevision,minGrade=1},now=Date.now()) {\n  const a=advanceInfo(c,minGrade);assertBreakthroughReady(c,a);\n  return prepareBreakthroughReceipt(c,a,{expectedRevision,minGrade},now);\n}\nfunction recordedBreakthrough(c,now,minGrade,request=null) {\n  const a=advanceInfo(c,minGrade);assertBreakthroughReady(c,a);\n  const attempt=beginBreakthroughReceipt(c,a,{now,minGrade,request});\n  return finishBreakthroughReceipt(c,attempt,applyBreakthrough(c,now,a));\n}\nexport function attemptBreakthrough(c,request,now=Date.now()) {"
+    },
+    {
+      "current": "  const observedBefore=c.phamGioi?snapshotBreakthrough(c):null;\n  const observedResult=success=>{if(observedBefore)recordBreakthroughResult(c,observedBefore,{success,now});return success;};\n  const live=hasLiveBattle(c);\n  if (a.novice) {\n    const entering=c.stage===0;",
+      "previous": "  const observedBefore=c.phamGioi?snapshotBreakthrough(c):null;\n  const observedResult=success=>{if(observedBefore)recordBreakthroughResult(c,observedBefore,{success,now});return success;};\n  if (a.novice) {\n    const entering=c.stage===0;"
+    },
+    {
+      "current": "    Object.assign(c,a.next);\n    const after=stats(c);\n    if(!live){\n      c.hp=Math.min(after.hp,c.hp+after.hp-before.hp);\n      c.journey.mp=Math.min(after.mana,c.journey.mp+after.mana-before.mana);\n    }\n    c.failures=0;\n    if(entering)trackMission(c,'breakthrough',1,now);",
+      "previous": "    Object.assign(c,a.next);\n    const after=stats(c);\n    c.hp=Math.min(after.hp,c.hp+after.hp-before.hp);\n    c.journey.mp=Math.min(after.mana,c.journey.mp+after.mana-before.mana);\n    c.failures=0;\n    if(entering)trackMission(c,'breakthrough',1,now);"
+    },
+    {
+      "current": "    Object.assign(c, a.next);\n    const after = stats(c);\n    if(!live){\n      c.hp = Math.min(after.hp, c.hp + after.hp - before.hp);\n      c.journey.mp = Math.min(after.mana, c.journey.mp + after.mana - before.mana);\n    }\n    spendQi(c,a.need);\n    c.failures = 0;",
+      "previous": "    Object.assign(c, a.next);\n    const after = stats(c);\n    c.hp = Math.min(after.hp, c.hp + after.hp - before.hp);\n    c.journey.mp = Math.min(after.mana, c.journey.mp + after.mana - before.mana);\n    spendQi(c,a.need);\n    c.failures = 0;"
+    },
+    {
+      "current": "    const area=Object.values(AREAS).find(a=>a.stage===c.stage);\n    if(area && previousStage !== c.stage)log(c,'system','Đã mở khu vực '+area.name+'.',now);\n    if(!live)c.journey.mp=stats(c).mana;\n    spendQi(c,a.need);\n    c.failures = 0;\n    if(!live)c.hp=stats(c).hp;\n    trackMission(c, 'breakthrough', 1, now);\n    log(c, 'breakthrough', 'Đột phá thành công · ' + levelTitle(c), now);",
+      "previous": "    const area=Object.values(AREAS).find(a=>a.stage===c.stage);\n    if(area && previousStage !== c.stage)log(c,'system','Đã mở khu vực '+area.name+'.',now);\n    c.journey.mp=stats(c).mana;\n    spendQi(c,a.need);\n    c.failures = 0;\n    c.hp = stats(c).hp;\n    trackMission(c, 'breakthrough', 1, now);\n    log(c, 'breakthrough', 'Đột phá thành công · ' + levelTitle(c), now);"
+    }
+  ],
+  "dist/game/stats.js": [
+    {
+      "current": "}\nexport function normalizeVitals(c,now=masterNow(c)){const s=stats(c,now);c.hp=Math.min(c.hp,s.hp);c.journey.mp=Math.min(c.journey.mp,s.mana)}\nexport function hasLiveBattle(c){return c.battle?.model===2&&!c.battle.simulation}\nexport function refreshBattlePlayer(c,now=masterNow(c)){\n if(!hasLiveBattle(c))return;\n const player=c.battle.p,next=stats(c,now,{includeTemporary:true});\n // An increased maximum does not heal. A smaller maximum caps the current\n // value, and putting the previous item back cannot return the lost amount.\n player.s={...player.s,...next};\n if(!Object.hasOwn(next,'masterStats'))delete player.s.masterStats;\n c.hp=player.hp=Math.min(player.hp,next.hp);\n c.journey.mp=player.mp=Math.min(player.mp,next.mana);\n}\nexport function power(s){return Math.round(s.atk*5+s.def*2+s.hp*.28+s.speed*2+s.mana*.1+(s.crit+s.pierce+s.resist)*55)}",
+      "previous": "}\nexport function normalizeVitals(c,now=masterNow(c)){const s=stats(c,now);c.hp=Math.min(c.hp,s.hp);c.journey.mp=Math.min(c.journey.mp,s.mana)}\nexport function power(s){return Math.round(s.atk*5+s.def*2+s.hp*.28+s.speed*2+s.mana*.1+(s.crit+s.pierce+s.resist)*55)}"
+    }
+  ]
+}

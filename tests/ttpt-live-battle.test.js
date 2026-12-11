@@ -4,6 +4,9 @@ import {readFileSync} from 'node:fs';
 import {advance,attemptBreakthrough,breakthrough,prepareBreakthrough,stats} from '../dist/game/engine.js';
 import {enhance,equip,unequipSlot,upgradeInfo,wornSlot} from '../dist/game/equipment.js';
 import {readSave} from '../dist/game/storage.js';
+import {consume} from '../dist/game/combat.js';
+import {GOODS} from '../dist/game/items.js';
+import {battleStatusStrip,combatView} from '../dist/ui/adventure-views.js';
 
 const fixture=JSON.parse(readFileSync(new URL('./fixtures/ttpt-expansion-r22-active.json',import.meta.url)));
 assert.equal(fixture.sourceSha,'876feed5a7ab2fcd8e00513ff536dab3f79fc4d0');
@@ -74,4 +77,35 @@ test('CT-02/03/07 real equip and enhancement update existing actor stats without
  assert.equal(c.battle.receipt,before.receipt);
  assert.equal(c.battle.actionCount,before.actionCount);
  assert.ok(readSave(JSON.parse(JSON.stringify(c))).battle);
+});
+
+test('CT-06 using a pill during a saved fight changes only the legitimate combat vitals and consumes once',()=>{
+ const c=readSave(structuredClone(fixture.slot));
+ const b=c.battle;
+ c.inventory.mpPill=2;
+ c.journey.mp=b.p.mp=Math.min(10,b.p.s.mana-1);
+ const mana=b.p.mp,count=b.pills,identity=b.receipt,turn=b.actionCount;
+ const expected=Math.min(b.p.s.mana,mana+Math.ceil(b.p.s.mana*GOODS.mpPill.magnitude));
+ consume(c,'mpPill',c.lastAt);
+ assert.equal(c.inventory.mpPill,1);
+ assert.equal(c.journey.mp,expected);
+ assert.equal(b.p.mp,expected);
+ assert.equal(b.pills,count+1);
+ assert.equal(b.receipt,identity);
+ assert.equal(b.actionCount,turn);
+ assert.throws(()=>consume(c,'mpPill',c.lastAt),/hồi|giới hạn/);
+ assert.equal(c.inventory.mpPill,1);
+ assert.ok(readSave(JSON.parse(JSON.stringify(c))).battle);
+});
+
+test('compact battle display uses the saved actor, is observational and continues to expose the real fight page',()=>{
+ const c=readSave(structuredClone(fixture.slot)),before=structuredClone(c);
+ assert.equal(battleStatusStrip(c,'combat',{}),'');
+ const strip=battleStatusStrip(c,'bag',{paused:false});
+ assert.match(strip,/data-nav="combat"/);
+ assert.match(strip,/data-act="pauseFeed"/);
+ assert.match(strip,new RegExp('value="'+c.battle.p.hp+'" max="'+c.battle.p.s.hp+'"'));
+ assert.doesNotMatch(battleStatusStrip(c,'cultivate',{paused:true}),/battle-strip-log/);
+ assert.match(combatView(c,{speed:1}),/fighter-stats/);
+ assert.deepEqual(c,before);
 });

@@ -53,3 +53,17 @@ Kiểm kê và thiết lập nhánh hoàn tất. Các kết quả lịch sử �
 - Không đổi mã trận, đối thủ, RNG chiến đấu, lịch hiệu ứng, thời gian lượt, nhật ký hay sát thương đã ghi khi thao tác tại cùng một mốc. Hệ thống dùng chỉ số mới ở lượt xử lý tiếp theo. Các bộ thiết lập hàng loạt, tinh luyện/khảm và thiết lập đồng hành giữ phạm vi hỗ trợ hiện hành.
 - Tệp gameplay: `dist/game/engine.js`, `dist/game/equipment.js`, `dist/game/stats.js`. UI: `dist/ui/adventure-views.js`, `cultivate-view.js`, `forge-views.js`, `immortal-guide.js`, `ready-actions.js`. Bằng chứng: `tests/ttpt-live-battle.test.js` và fixture tổng hợp tạo bằng chính commit R22 `876feed5a7ab2fcd8e00513ff536dab3f79fc4d0`.
 - Node xác minh CT-01, CT-02, CT-03, CT-07 và giữ nguyên oracle Beta cố định. Chromium 390 px xác minh CT-01, CT-04, CT-05, CT-19 trên IndexedDB cục bộ. Fixture không phải bản lưu của người chơi. [Ảnh trận trên điện thoại](ttpt-combat-expansion-001/r22-combat-mobile.jpg).
+- Commit `c7a4da0b6a965bd852f687b5764dcaf63f6a04d9`. [CI](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48871196859) phát hiện khác biệt dự kiến trong oracle HTML và băm nguồn cố định. Giai đoạn 4 đảo chính xác các thay đổi đã duyệt để tái lập toàn bộ SHA và HTML cũ. Dữ liệu oracle và kỳ vọng Beta giữ nguyên.
+
+## Giai đoạn 4 — Hiển thị trận và chiến báo
+
+- Thanh trạng thái ở ngoài màn Chiến đấu hiển thị đối thủ, hạng hiện có, HP hai bên, thời gian và số quái đã hạ trong phiên săn. Có thể trở về trận, ẩn diễn biến hoặc dừng săn sau trận. Các điều khiển nằm trong luồng trang trên điện thoại.
+- Thẻ nhân vật và đối thủ thêm lực chiến, công kích và phòng ngự. Bảng kết quả trận thủ công đọc tiền, tu vi, sát thương, lượt, bạo kích có ghi nhận và chiến lợi phẩm từ kết quả đã chốt. Vật phẩm có ID hiển thị ô hình ảnh và nút mở chi tiết. Hệ thống săn tự động vẫn dùng báo cáo thu gọn, không mở hộp thoại chặn trận.
+- Chromium 390 px xác minh thanh xuất hiện ở Túi đồ, nút mở trận giữ cùng biên nhận và chức năng dừng hiển thị chỉ thay diễn biến. [Ảnh thanh chiến đấu](ttpt-combat-expansion-001/combat-strip-mobile.jpg). CT-06 ghi nhận dùng Hồi Linh Đan đúng một lần, tăng linh lực đúng và giữ mốc trận trong Node.
+- Chưa thêm nút thực hiện đòn đánh/kỹ năng bằng tay hoặc tạm dừng mô phỏng. Điều khiển dừng hiển thị diễn biến không dừng mô phỏng.
+
+## Kiểm kê giai đoạn 5–8
+
+- Catalog R22 có 300 quái ở 55 khu vực, gồm 200 thường, 59 tinh anh, 19 thủ lĩnh, 11 boss khu vực và 11 boss ẩn. Các hạng này đang điều khiển hành vi và nguồn thưởng. Chín phẩm chất mới phải là trường độc lập.
+- Có 992 mẫu trang bị và 265 ID vật phẩm chồng được trong hai catalog thời gian chạy. Trong đó có 37 mẫu ở ô vũ khí chính và 12 phi kiếm. Không cộng các mẫu chủ thể, công cụ và các danh mục khác vào mục tiêu vũ khí trước khi xác minh công dụng và nguồn nhận.
+- R22 đặt giới hạn nhận trang bị thông thường ở 150 món, validator cho phép tối đa 180 món để đọc phần dư hợp lệ. Validator cũng giới hạn hai hệ số trận `enemy` và `reward` ở 2×. Hợp nhất dung lượng chung và dùng các bảng độ khó mới phải giải quyết việc quay lại client R22. Cần kiểm riêng luồng thưởng nguyên tử khi túi và kho chờ đều đầy.

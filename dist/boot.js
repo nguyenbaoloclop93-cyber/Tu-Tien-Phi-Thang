@@ -1,6 +1,6 @@
 // Finish an application-shell update before importing modules from a saved shell.
 // Character records and account preferences are never changed by this bootstrap.
-const RELEASE = '0.4.27-dev-combat-expansion-001-live-vitals';
+const RELEASE = '0.4.27-dev-combat-expansion-001-combat-ui';
 
 function workerRelease(worker) {
   if (!worker) return Promise.resolve(null);

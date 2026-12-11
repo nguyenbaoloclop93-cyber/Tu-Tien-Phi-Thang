@@ -35,6 +35,20 @@ const head=(name,extra='')=>'<div class="panelhead"><h2>'+name+'</h2>'+extra+'</
 const row=(inner)=>'<div class="rowbuttons">'+inner+'</div>';
 const chip=(i,c='jade')=>'<span class="bigicon '+c+'">'+ico(i,24)+'</span>';
 const time=t=>Math.ceil(t/1000)+' giây';
+export function battleStatusStrip(c,page,ctx){
+ if(page==='combat'||!c||!hasLiveBattle(c))return '';
+ const b=c.battle,f=c.journey.farm,enemy=ENEMIES[b.squad?.[b.focus]?.id??b.id];
+ const locked=!!ctx.readonly||ctx.writerStatus?.mine===false;
+ const health=(label,actor)=>'<div class="battle-strip-vitals"><span>'+label+'</span><b>'+formatN(actor.hp)+' / '+formatN(actor.s.hp)+'</b><progress aria-label="'+label+'" value="'+actor.hp+'" max="'+actor.s.hp+'"></progress></div>';
+ return '<section class="panel battle-strip" aria-label="Trạng thái trận đang diễn ra">'+
+   '<div class="battle-strip-title"><strong>'+esc(enemy.name)+'</strong><small>'+rankName[enemy.rank]+' · Đang giao chiến · '+time(b.elapsed)+
+     (f.active?' · Đã hạ '+formatN(f.session.kills??f.session.wins)+' trong phiên săn':'')+'</small></div>'+
+   '<div class="battle-strip-bars">'+health('Sinh lực nhân vật',b.p)+health('Sinh lực đối thủ',b.e)+'</div>'+
+   '<div class="battle-strip-controls">'+btnNav('combat','Mở trận')+
+     aBtn('pauseFeed',ctx.paused?'Hiện lại diễn biến':'Dừng hiển thị',ctx.paused?'play':'pause')+
+     (f.active?action('farmStop','Dừng săn sau trận','pause','btn secondary',disabled(locked)): '')+'</div>'+
+   (ctx.paused?'':'<p class="battle-strip-log">'+esc(b.last)+'</p>')+'</section>';
+}
 const nameGear=g=>GEAR[g.base].name+(g.plus?' +'+g.plus:'');
 export function selectedEnemy(c,ctx){const a=AREAS[c.journey.area],id=c.battle?.id||(ENEMIES[ctx.enemy]?.area===a.id&&(!['hidden'].includes(ENEMIES[ctx.enemy].rank)||c.journey.hidden[a.id])?ctx.enemy:a.enemies[0]);return ENEMIES[id]}
 export function summary(c){const j=c.journey,ss=stats(c),eq=Object.values(j.equipped);return '<section class="panel spaced"><div class="panelhead"><span class="leading">'+ico('swords')+'<h2>Hành trình chiến đấu</h2></span>'+pill(j.farm.active?'Săn liên tục':c.battle?'Đang chiến đấu':c.training?'Tĩnh tọa':'Đang nghỉ','compass')+'</div><div class="statgrid">'+smallStat('Chỉ số tham chiếu',formatN(power(ss)),'swords','gold')+smallStat('Khu vực',AREAS[j.area].name,'pin')+smallStat('Boss đã thắng',Object.values(j.bosses).reduce((n,b)=>n+b.wins,0),'shield','purple')+smallStat('Linh thạch kiếm được',formatN(j.earned),'gem','gold')+'</div><details class="fold"><summary>Trang bị và vật phẩm hiếm</summary>'+details([['Đang sử dụng',eq.length+' / '+Object.keys(EQUIP_SLOTS).length+' ô'+(eq.length?' · '+eq.slice(0,5).map(id=>esc(nameGear(findGear(c,id)))).join(', ')+(eq.length>5?'…':''):'')],['Vật phẩm hiếm gần nhất',esc(j.latestRare||'Chưa nhận được')]])+'</details></section>'}
@@ -52,7 +66,21 @@ export function worldView(c,ctx={}){
  }).join('')+'</section>';
 }
 
-function fighter(name,stage,icon,color,hp,mp,s,fx,entityId){return '<div class="fighter">'+(entityId?masterArtThumb('enemy',entityId,64):chip(icon,color))+'<div class="fighter-name"><h3>'+esc(name)+'</h3><small>'+stage+'</small></div><div class="vitals"><label>Sinh mệnh <b>'+hp+' / '+s.hp+'</b></label>'+meter(hp,s.hp,'red')+'<label>Linh lực <b>'+mp+' / '+s.mana+'</b></label>'+meter(mp,s.mana,'blue')+'</div><div class="effects">'+Object.entries(fx||{}).map(([k,v])=>effectChip(k,EFFECTS[k]||k,v.stacks)).join('')+'</div></div>'}
+function latestBattleResult(record){
+ const loot=record.loot,enemy=ENEMIES[record.id];
+ const items=Object.entries(loot.quantities??{}).filter(([id])=>Object.hasOwn(GOODS,id));
+ const extra=loot.items.filter(name=>!items.some(([id,count])=>name===count+' '+GOODS[id].name));
+ const rows=[['Thời gian',time(record.elapsed)],['Sát thương gây ra',record.damageDealt],['Sát thương nhận vào',record.damageTaken],['Lượt',record.actions],['Bạo kích của nhân vật',record.metrics?.playerCrits],['Linh thạch','+'+formatN(loot.stones)],['Tu vi','+'+qiN(loot.qi)]].filter(([,value])=>value!=null);
+ const cards=items.map(([id,count])=>{
+   const item=GOODS[id];
+   return '<button type="button" class="battle-loot-item quality-item" data-rank="'+item.rarity+'" data-act="item:'+id+'">'+
+     renderItemArt(id,item.icon,item.rarity,36)+ranked(item.name,item.rarity)+' <b>×'+formatN(count)+'</b></button>';
+ }).join('');
+ return '<section class="panel battle-result spaced"><div class="panelhead"><div><h2>'+({win:'Trảm yêu thành công',loss:'Trận chiến thất bại',retreat:'Đã rút lui'}[record.result])+'</h2><p>'+esc(enemy.name)+'</p></div>'+btnNav('bag','Mở túi đồ')+'</div>'+
+   details(rows)+(cards?'<div class="battle-loot-items">'+cards+'</div>':'')+(extra.length?'<ul>'+extra.map(name=>'<li>'+esc(name)+'</li>').join('')+'</ul>':'')+'</section>';
+}
+
+function fighter(name,stage,icon,color,hp,mp,s,fx,entityId){return '<div class="fighter">'+(entityId?masterArtThumb('enemy',entityId,64):chip(icon,color))+'<div class="fighter-name"><h3>'+esc(name)+'</h3><small>'+stage+'</small></div><div class="vitals"><label>Sinh mệnh <b>'+hp+' / '+s.hp+'</b></label>'+meter(hp,s.hp,'red')+'<label>Linh lực <b>'+mp+' / '+s.mana+'</b></label>'+meter(mp,s.mana,'blue')+'</div><div class="fighter-stats"><span>Lực chiến <b>'+formatN(power(s))+'</b></span><span>Công kích <b>'+formatN(s.atk)+'</b></span><span>Phòng ngự <b>'+formatN(s.def)+'</b></span></div><div class="effects">'+Object.entries(fx||{}).map(([k,v])=>effectChip(k,EFFECTS[k]||k,v.stacks)).join('')+'</div></div>'}
 export function combatView(c,ctx){const j=c.journey,b=c.battle,a=AREAS[j.area],s=stats(c),e=selectedEnemy(c,ctx),focusedEnemy=b?.squad?ENEMIES[b.squad[b.focus].id]:e,ss=b?.model===2?b.e.s:foeStats(c,e.id);const f=j.farm,last=j.lastFight;const locked=!!ctx.readonly||ctx.writerStatus?.mine===false,work=!!c.trades?.mine||c.trades?.queue.some(z=>z.mode==='active'&&['RUNNING','QUEUED'].includes(z.status)),preparing=!!c.dao.study||work,busy=breakthroughBusy(c);const msg=c.dao.study?'Hãy kết thúc bế quan trước.':work?'Hãy kết thúc khai khoáng hoặc sản xuất chủ động trước.':gate(c,e);
  const ids=[...a.enemies,a.boss,...(j.hidden[a.id]?[a.hidden]:[])];const old=!!(b&&!b.model);
  const options=Object.fromEntries(ids.map(id=>[id,ENEMIES[id].name+' · '+rankName[ENEMIES[id].rank]]));
@@ -70,6 +98,7 @@ export function combatView(c,ctx){const j=c.journey,b=c.battle,a=AREAS[j.area],s
  (b?'<div class="battle-line" '+(b.model===2?'data-battle-line':'')+'>'+esc(b.model===2?(b.lines[0]?.text||b.last):b.last)+'</div>'+row((b.model===2?aBtn('pauseFeed',ctx.paused?'Tiếp tục hiển thị':'Dừng hiển thị',ctx.paused?'play':'pause'):'')+aBtn('retreat','Rút lui','shield')+(f.active?aBtn('farmStop','Dừng săn sau trận','pause'):'')):'<div class="targetline"><label>Chọn đối thủ '+select('opponent',options,e.id)+'</label>'+action('fight:'+e.id,'Xuất chiến','swords','btn primary',disabled(locked||msg||f.active||c.hp<s.hp*.25||j.gear.length>=BALANCE.gearLimit))+'</div>')+
  '<p class="muted">'+esc(old?'Trận Khởi Nguyên đang tiếp tục theo luật cũ.':msg||e.desc)+'</p>'+(power(ss)>power(s)*1.16?'<p class="risk">Đối thủ có lực chiến dự kiến cao hơn đạo hữu.</p>':'')+
  '<details class="fold"><summary>Kỹ năng và bảng rơi</summary>'+details([['Kỹ năng của đạo hữu',skillList(c).map(k=>SKILLS[k].name+' ('+SKILLS[k].mp+' linh lực)').join(', ')],['Kỹ năng đối thủ',e.skills.map(k=>SKILLS[k].name).join(', ')],['Loại và ngũ hành',e.kind+' · '+ROOTS[e.element].name],['Chiến lợi phẩm',e.loot.map(x=>{const lbl=(GOODS[x.id]?ranked(GOODS[x.id].name,GOODS[x.id].rarity):{gear:'Trang bị',relic:'Pháp bảo',qi:'Tu vi',stones:'Linh thạch'}[x.id])+' '+x.min+(x.max!==x.min?'–'+x.max:'')+' ('+pct(x.chance)+')';return GOODS[x.id]?'<button class="textlink" data-act="item:'+x.id+'">'+lbl+'</button>':lbl}).join(', ')],['Tỷ lệ rơi','Mức cơ sở. Khí vận và độ khó điều chỉnh các phần thưởng ngẫu nhiên.']])+'</details></section>'+
+ (!b&&!f.active&&last?latestBattleResult(last):'')+
  '<div class="twogrid spaced"><section class="panel">'+head('Săn liên tục',pill(f.active?'Đang săn':'Đã dừng','compass',f.active?'jade':'blue'))+'<p>Nếu đã bật tu luyện, bạn tiếp tục nhận tu vi trong trận. Có thể chọn mục tiêu và ngưỡng an toàn trong thiết lập.</p>'+details([['Số trận đã kết thúc',f.session.battles+' / '+f.max],['Thời gian săn',duration(f.session.elapsed)],['Thắng / thua / rút lui',f.session.wins+' / '+f.session.losses+' / '+f.session.retreats],['Thu hoạch',qiN(f.session.qi)+' tu vi · '+formatN(f.session.stones)+' linh thạch'],['Vật phẩm / đan đã dùng',f.session.drops+' / '+f.session.pills],['Quái / Boss đã hạ',(f.session.kills||0)+' / '+(f.session.bosses||0)],['Chuỗi thắng cao nhất',f.session.bestStreak||0],['Lượt / sát thương',(f.session.actions||0)+' / '+(f.session.damage||0)],['Giá trị đan đã dùng',f.session.pillValue||0],['Linh thạch ròng',String(BigInt(f.session.stones)-BigInt(f.session.spent))],['Linh thạch tiêu hao',formatN(f.session.spent)],['Trạng thái',esc(f.session.reason||(f.active?'Đang săn':'Chưa có phiên kết thúc'))]])+row(action(f.active?'farmStop':'farmStart',f.active?'Dừng săn':'Bật săn liên tục',f.active?'pause':'play','btn primary',disabled(locked||!f.active&&(!!b||preparing)))+aBtn('farmConfig','Thiết lập','settings'))+'</section>'+
  '<section class="panel">'+head('Diễn biến trận đấu')+(b?.model===2||last?'<div class="battlefeed">'+(b?.lines||last.lines).slice(-5).reverse().map(l=>'<p><small>'+time(l.ms)+'</small> '+esc(l.text)+'</p>').join('')+'</div>':'<p>Diễn biến từng lượt sẽ xuất hiện khi xuất chiến.</p>')+(last?'<div class="below">'+aBtn('replay','Xem lại trận vừa qua','play')+'</div>':'')+'</section></div>'
 }

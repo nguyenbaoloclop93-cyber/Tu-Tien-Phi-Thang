@@ -304,6 +304,75 @@ small {
   margin-left:var(--rail);
   min-height:100vh;
 }
+.panel.battle-strip {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) auto;
+  align-items: center;
+  gap: .5rem 1rem;
+  padding: .8rem 1rem;
+  margin: .5rem clamp(.75rem, 3vw, 2rem) 0;
+}
+.battle-strip-title {
+  display: grid;
+}
+.battle-strip-title small,
+.battle-strip > .battle-strip-log {
+  color: var(--muted);
+}
+.fighter-stats,
+.battle-loot-items {
+  display: flex;
+  gap: .55rem;
+  flex-wrap: wrap;
+}
+.fighter-stats {
+  font-size: .78rem;
+}
+.battle-loot-item {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  max-width: 100%;
+  min-height: 44px;
+}
+.battle-strip-bars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .65rem;
+}
+.battle-strip-vitals {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: .25rem;
+  font-size: .75rem;
+}
+.battle-strip-vitals progress {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: .4rem;
+  accent-color: var(--jade);
+}
+.battle-strip-controls {
+  display: flex;
+  gap: .4rem;
+  flex-wrap: wrap;
+}
+.battle-strip-controls .btn {
+  min-block-size: 44px;
+}
+.battle-strip-log {
+  grid-column: 1 / -1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  margin: 0;
+}
+@media (max-width: 880px) {
+  .panel.battle-strip {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
 .guide-panel {
   margin-block: 0 1rem;
   padding: clamp(1rem, 3vw, 1.55rem);

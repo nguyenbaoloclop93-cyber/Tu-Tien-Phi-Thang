@@ -19,11 +19,23 @@ const hash=b=>createHash('sha256').update(b).digest('hex');
 const unchanged=(c,fn)=>{const before=structuredClone(c),v=fn();assert.deepEqual(c,before);return v;};
 function freeze(x){if(x&&typeof x==='object'){for(const v of Object.values(x))freeze(v);Object.freeze(x);}return x;}
 
-test('R22 engine export reverses byte-for-byte and every non-presentation arithmetic/reader owner stays frozen',()=>{
- const engine=fs.readFileSync(new URL('../dist/game/engine.js',import.meta.url),'utf8');
+function reverseReviewedBattleChange(path,source){
+ const patches=JSON.parse(fs.readFileSync(new URL('./fixtures/ttpt-live-battle-source-delta.json',import.meta.url),'utf8'));
+ assert.ok(patches[path]?.length,path);
+ for(const {current,previous} of patches[path]){
+  assert.equal(source.split(current).length,2,path);
+  source=source.replace(current,()=>previous);
+ }
+ return source;
+}
+
+test('reversing the reviewed live battle code and R22 export reproduces the pinned producer and reader bytes',()=>{
+ const engine=reverseReviewedBattleChange('dist/game/engine.js',fs.readFileSync(new URL('../dist/game/engine.js',import.meta.url),'utf8'));
  assert.equal(engine.split('export function masterCultivationRate(c,offline){').length,2);
  assert.equal(hash(engine.replace('export function masterCultivationRate(c,offline){','function masterCultivationRate(c,offline){')),captured.sourceHashes['dist/game/engine.js']);
- for(const path of ['dist/game/cultivation-pills.js','dist/game/site-master/trait-sources.js','dist/game/site-master/stat-runtime.js','dist/game/stats.js','dist/game/storage.js','dist/game/qi-ledger.js'])assert.equal(hash(fs.readFileSync(new URL('../'+path,import.meta.url))),captured.sourceHashes[path],path);
+ const statsPath='dist/game/stats.js';
+ assert.equal(hash(reverseReviewedBattleChange(statsPath,fs.readFileSync(new URL('../'+statsPath,import.meta.url),'utf8'))),captured.sourceHashes[statsPath]);
+ for(const path of ['dist/game/cultivation-pills.js','dist/game/site-master/trait-sources.js','dist/game/site-master/stat-runtime.js','dist/game/storage.js','dist/game/qi-ledger.js'])assert.equal(hash(fs.readFileSync(new URL('../'+path,import.meta.url))),captured.sourceHashes[path],path);
 });
 
 test('R22 quote reuses the actual pre-pill rounded producer base, including capped Master effects',()=>{

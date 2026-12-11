@@ -7,6 +7,7 @@ import {ENEMY_PORTRAITS} from '../dist/ui/enemy-portrait-map.js';
 import {artForMaster,masterArtThumb} from '../dist/ui/master-art.js';
 import {readSave,DATABASE_VERSION} from '../dist/game/storage.js';
 import {combatView} from '../dist/ui/adventure-views.js';
+import {beforeCombatExpansion} from './helpers/combat-expansion-view.js';
 import {masterCombatGrid,masterEnemyDetail} from '../dist/ui/master-skill-views.js';
 import {codexView,codexItemDialog,codexControls} from '../dist/ui/codex-views.js';
 import {syncCodex,claimCodexEntry} from '../dist/game/codex.js';
@@ -38,7 +39,7 @@ test('all429 prior image files remain exact and the new master/runtime/prompt ma
 test('selected and active 1/2/20-hostile hydra views preserve the full existing HTML and save after removing only its new image layer',()=>{
  assert.equal(hydraBaseline.renderRows.length,12);
  for(const row of hydraBaseline.renderRows){const c=row.view==='selected'?enemyArtCharacter('hydra',row.count):enemyArtBattle('hydra',row.count),before=structuredClone(c);const html=row.view==='grid'?masterCombatGrid(c):row.view==='detail'?masterEnemyDetail(c,0):combatView(c,{enemy:'hydra',speed:1});
-  assert(html.includes('src="'+ENEMY_PORTRAITS.hydra.path+'"'));assert.equal(hash(oldMarkup(html)),row.sha256,row.view+row.count);assert.equal(hash(c),row.stateSHA256);assert.deepEqual(c,before);assert.deepEqual(readSave(c),before);assert.equal(c.saveVersion,8);}
+  assert(html.includes('src="'+ENEMY_PORTRAITS.hydra.path+'"'));assert.equal(hash(oldMarkup(beforeCombatExpansion(html,c))),row.sha256,row.view+row.count);assert.equal(hash(c),row.stateSHA256);assert.deepEqual(c,before);assert.deepEqual(readSave(c),before);assert.equal(c.saveVersion,8);}
  assert.equal(DATABASE_VERSION,3);
 });
 

@@ -27,6 +27,7 @@ import {COMBAT_AUDIO_PREF_KEY} from './ui/combat-audio-tokens.js';
 import {accountPref} from './scope.js';
 import {playbackRate} from './game/turns.js';
 import {bagDefaults} from './game/bag.js';
+import {battleStatusStrip} from './ui/adventure-views.js';
 import {tradeScreen} from './ui/trade-views.js';
 import {tradeControls} from './ui/trade-actions.js';
 import {sessionOpen,showGate} from './session.js';
@@ -199,7 +200,7 @@ function render() {
   if(refreshFrame){cancelAnimationFrame(refreshFrame);refreshFrame=0}
   forgeUI.ensure();
   stylePrefs();
-  app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + (issue?'<div role="alert" class="storageissue">' + esc(issue) + '</div>': '') + '<main id="main" tabindex="-1">' + content(page, character, ctx) + '</main></div>' + mobileNav(page);
+  app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + '<div id="active-battle-strip">' + battleStatusStrip(character,page,ctx) + '</div>' + (issue?'<div role="alert" class="storageissue">' + esc(issue) + '</div>': '') + '<main id="main" tabindex="-1">' + content(page, character, ctx) + '</main></div>' + mobileNav(page);
   syncReadyActions();
   immortalGuide.sync();
   reconcileMasterArt(app);
@@ -245,6 +246,12 @@ function refresh(force=false) {
 function refreshNow(force=false) {
   if (!document.querySelector('main'))return render();
   forgeUI.ensure();
+  const strip=app.querySelector('#active-battle-strip');
+  if(strip&&(character?.battle||strip.firstElementChild)){
+    const next=strip.cloneNode(false);
+    next.innerHTML=battleStatusStrip(character,page,ctx);
+    patch(strip,next);
+  }
   if (page === 'settings'&&!force)return syncReadyActions();
   // Preserve an unfinished form while passive simulation advances.
   if(!force&&document.activeElement?.closest('#optimization-automation-form,#optimization-targets-form,.pg-form,#owner-select,#owner-equip,#owner-upgrade-preview,#master-skill-filter,#master-target'))return syncReadyActions();
