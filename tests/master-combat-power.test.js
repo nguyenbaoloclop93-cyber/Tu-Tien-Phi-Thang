@@ -11,6 +11,7 @@ import {STAT_CATALOG} from '../dist/game/master/stat-catalog.js';
 import {aggregateModifiers,statDetails} from '../dist/game/master/modifiers.js';
 import {beginEffectRoot,admitEffect,areaDamageScale,canUseSkill,SKILL_CATALOG} from '../dist/game/master/skill-contract.js';
 import {shadowPower,powerCalibration} from '../dist/game/master/power.js';
+import {LEGACY_STORY_QUESTS,validStory} from '../dist/game/master/story.js';
 const T=1740000000000;
 const make=()=>createCharacter({name:'Kiểm chứng',avatar:'son',gender:'Không xác định',root:'hoa',body:'duong',origin:'san',talent:'kiem',difficulty:'normal',seed:'master-combat'},T);
 const modifier=(over={})=>({origin:'master',sourceId:'test:equipment:a',targetId:'character',statId:'atk',operation:'add',value:10,scope:'permanent',...over});
@@ -44,9 +45,11 @@ test('stats adapter is opt-in per source and respects existing caps without doub
 test('battle tier needs chapter, previous-size victory and realm; earned unlock is permanent',()=>{
  const c=high();assert.equal(battlePackCap(c),10);assert.throws(()=>unlockBattleTier(c,10));
  c.journey.masterBattle={version:1,wins:{18:true},unlocks:{}};
- c.missions.story={claimed:{'v31.quest.09.04':true}};assert.equal(battleUnlockStatus(c)[10].ready,true);
+ const oldQuests=LEGACY_STORY_QUESTS.filter(q=>q.realm<=9);
+ c.missions.story={version:1,progress:Object.fromEntries(oldQuests.map(q=>[q.id,q.goal])),claimed:Object.fromEntries(oldQuests.map(q=>[q.id,true])),lastFightNumber:-1,lastReceipt:null};
+ assert(validStory(c.missions.story));assert.equal(battleUnlockStatus(c)[10].ready,true);
  assert.equal(unlockBattleTier(c,10),true);assert.equal(battlePackCap(c),20);assert.equal(unlockBattleTier(c,10),false);
- c.missions.story.claimed={};assert.equal(battlePackCap(c),20);
+ delete c.missions.story;assert.equal(battlePackCap(c),20);
 });
 test('manual battle formation supports 1..20 instances and save validation uses hero entitlement and snapshot',()=>{
  for(let n=1;n<=20;n++){

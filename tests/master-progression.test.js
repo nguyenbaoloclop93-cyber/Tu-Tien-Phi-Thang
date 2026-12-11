@@ -10,7 +10,7 @@ import {makeGear,quickEquip,cleanGear,enhancementTransferInfo,transferEnhancemen
 import {MERIDIANS,PRIMARY_MERIDIAN_IDS,EXTRAORDINARY_MERIDIAN_IDS} from '../dist/game/traits.js';
 import {offer,perform} from '../dist/game/dao-play.js';
 import {sources} from '../dist/game/dao-rules.js';
-import {STORY_QUESTS,STORY_REWARD_BUDGET,reconcileStory,storyProgress,claimStoryQuest,storyChapterComplete,validStory} from '../dist/game/master/story.js';
+import {STORY_QUESTS,STORY_REWARD_BUDGET,reconcileStory,storyProgress,claimStoryQuest,storyChapterComplete,validStory,talkStoryNpc,deliverStoryQuest} from '../dist/game/master/story.js';
 import {progressionCandidates} from '../dist/game/master/progression.js';
 import {AREAS,ENEMIES} from '../dist/game/world.js';
 const T=1760000000000;
@@ -144,7 +144,7 @@ test('quick equip preserves locked or preset equipment and chooses deterministic
 test('story catalog references real areas and enemies and UI reads do not mutate state',()=>{
  const c=make(),snapshot=structuredClone(c);storyProgress(c);assert.deepEqual(c,snapshot);
  const ids=new Set(STORY_QUESTS.map(q=>q.id));
- assert.equal(ids.size,44);assert.equal(STORY_QUESTS.reduce((n,q)=>n+q.rewardStones,0),STORY_REWARD_BUDGET);
+ assert.equal(ids.size,60);assert.equal(STORY_QUESTS.reduce((n,q)=>n+q.rewardStones,0),STORY_REWARD_BUDGET);
  for(const q of STORY_QUESTS){assert(AREAS[q.areaId]);assert(!q.prerequisite||ids.has(q.prerequisite));if(q.event.includes('Defeated'))assert(ENEMIES[q.targetId]);}
 });
 
@@ -171,6 +171,8 @@ test('all eleven chapters are reachable, grant at most the authored budget, and 
  const c=make();const initial=BigInt(c.stones);
  for(const q of STORY_QUESTS){
   c.stage=q.legacyMinStage;c.realmLevel=migratedLevel(c.stage);c.journey.area=q.areaId;reconcileStory(c,T);
+  if(q.event==='npcTalked')talkStoryNpc(c,q.targetId,T);
+  if(q.event==='itemDelivered'){c.inventory[q.targetId]=(c.inventory[q.targetId]||0)+q.goal;deliverStoryQuest(c,q.id,T);}
   if(q.event.includes('Defeated'))for(let i=0;i<q.goal;i++){
    c.journey.fights++;c.journey.lastFight={receipt:'story/'+c.journey.fights,id:q.targetId,result:'win',enemies:[{id:q.targetId,defeated:true}],at:T};reconcileStory(c,T);
   }

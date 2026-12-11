@@ -9,7 +9,7 @@ import {DATABASE_VERSION} from '../dist/game/storage.js';
 import {STAT_CATALOG} from '../dist/game/master/stat-catalog.js';
 import {SKILL_CATALOG} from '../dist/game/master/skill-contract.js';
 import {CULTIVATION_PILLS} from '../dist/game/master/pills.js';
-import {STORY_QUESTS,STORY_REWARD_BUDGET} from '../dist/game/master/story.js';
+import {STORY_QUESTS,SIDE_QUESTS,STORY_NPCS,STORY_REWARD_BUDGET,SIDE_REWARD_BUDGET} from '../dist/game/master/story.js';
 import {SKILLS} from '../dist/game/adventure.js';
 import {ARTS} from '../dist/game/arts.js';
 import {GEAR,GOODS,EQUIP_SLOTS} from '../dist/game/items.js';
@@ -36,7 +36,7 @@ const registry={
  gearTemplates:ids(GEAR),stackItems:ids(GOODS),characterSlots:ids(EQUIP_SLOTS),petSlots:ids(PET_SLOTS),puppetSlots:ids(PUPPET_SLOTS),
  beasts:ids(BEAST_SPECIES),puppets:ids(PUPPET_SPECIES),formations:ids(BATTLE_FORMATIONS),natalArtifacts:ids(NATAL_ARTIFACTS),spirits:ids(SPIRITS),
  meridians:ids(MERIDIANS),primaryMeridians:[...PRIMARY_MERIDIAN_IDS],extraordinaryMeridians:[...EXTRAORDINARY_MERIDIAN_IDS],sects:ids(SECTS),
- storyQuests:STORY_QUESTS.map(x=>x.id).sort(),areas:ids(AREAS),enemies:ids(ENEMIES),professions:ids(JOBS),recipes:ids(RECIPES),
+ storyQuests:STORY_QUESTS.map(x=>x.id).sort(),sideStoryQuests:SIDE_QUESTS.map(x=>x.id).sort(),storyNpcs:STORY_NPCS.map(x=>x.id).sort(),areas:ids(AREAS),enemies:ids(ENEMIES),professions:ids(JOBS),recipes:ids(RECIPES),
  cultivationPills:CULTIVATION_PILLS.map(x=>x.id).sort(),pillRecipes:Object.values(RECIPES).filter(r=>CULTIVATION_PILLS.some(p=>p.id===r.output)).map(x=>x.id).sort(),
  tradeProducts:ids(catalog),herbs:HERBS.map(x=>x.id).sort(),ores:ORES.map(x=>x.id).sort(),professionToolDefinitions:TOOLS.map(x=>x.id).sort()
 };
@@ -56,11 +56,13 @@ for(const entry of manifest?.entries||[]){try{const bytes=await fs.readFile(path
 const inventory={schemaVersion:1,generatedAt:new Date().toISOString(),baselineRecoverySha:'7db9ea91d49ef0a222690a77093af7d716eb280b',version:VERSION,saveVersion:SAVE_VERSION,databaseVersion:DATABASE_VERSION,sourceDefinition:'Sorted dist relative paths and bytes, excluding server/, .openai/ and qa-* at every level; path + NUL + bytes + NUL.',sourceStart,
  count,registry,statConsumers:STAT_CATALOG.filter(x=>x.consumer).map(({id,consumer})=>({id,consumer})),
  assets:{files:assets,rasterImages:assets.filter(x=>x.kind==='raster_image').length,fonts:assets.filter(x=>x.kind==='font').length,inlineSvgGlyphs:iconIds.length,inlineSvgIds:iconIds,bannerMappings:ART_BANNERS,shellManifestEntries:manifest?.entries?.length??null,staleManifestEntries:staleManifest,licenseBoundary:'Repository asset provenance plus font-license.txt; no assertion of new external image licenses. JS/CSS manifest entries are not distinct art assets.'},
- absentMasterCatalogs:{npcRegistry:200,sideQuests:330,authoredTrials:110,professionToolSlots:24},
+ absentMasterCatalogs:{authoredTrials:110,professionToolSlots:24},
+ partialMasterCatalogs:{npcRegistry:{actual:count.storyNpcs,target:200},mainStoryQuests:{actual:count.storyQuests,target:220},sideQuests:{actual:count.sideStoryQuests,target:330}},
  countBoundary:'Runtime exports counted after module initialization. Grade combinations, aliases, generated UI frames, manifest source files and design-only CSV rows do not become additional gameplay item or art IDs.'};
 
 const P=(id,name,depends,status,implemented,validated,deferred,paths,evidence)=>({id,name,depends,status,fullSpecificationAccepted:false,implemented,validated,deferred,paths,evidence});
 const progression='docs/master-v32/PROGRESSION_QA.json';
+const story='docs/master-v32/R17_QA.json';
 const combat='docs/master/R02_R03_R04_R08_IMPLEMENTATION.md';
 const ui='docs/master-v32/UI_RENDER_QA.json';
 const browser='docs/master-v32/BROWSER_QA.json';
@@ -146,11 +148,11 @@ const packages=[
   ['10 sect gate, 11 chapter reachability và target FK; battle/hunt có contract cap.'],
   ['44 vùng để đạt55; 110 trial catalog chưa có; pilot11 trial chưa kích hoạt thưởng.'],
   ['dist/game/world.js','dist/game/systems.js','dist/game/hunt.js','dist/game/master/story.js','tests/master-progression.test.js'],[progression,combat]),
- P('R17','Cốt truyện/đồ giám',['R16'],'STORY_PARTIAL_RUNTIME',
-  ['44 quest/11 chương V3.1 đã nối event vùng/hạ địch/boss/choice và reward thật.', 'Lifetime reward2450LT, receipt/serial, legacyboss, claim atomic; mq/daily/weekly giữ namespace riêng.'],
-  ['Toàn DAG reachable, defeated target thật, hook trận thật, reward once, legacyclaims độc lập.'],
-  ['176 main để đạt220, 330 side quest, 200 NPC và hội thoại đầy đủ;22 side pilot chưa bật.'],
-  ['dist/game/master/story.js','dist/game/missions.js','dist/game/codex.js','dist/ui/master-views.js','dist/app.js','tests/master-progression.test.js'],[progression]),
+ P('R17','Cốt truyện/đồ giám',['R16'],'R17_BATCH_01_03_REVIEW_PENDING',
+  [`${count.storyQuests} main/${count.sideStoryQuests} side/${count.storyNpcs} NPC có mục tiêu, hội thoại và handler thật; 44 main và 22 side pilot giữ ID.`, `Chương đầu có20 main; endpoint metadata thay suffix .04. Thưởng trọn đời ${STORY_REWARD_BUDGET}LT main +${SIDE_REWARD_BUDGET}LT side; save8/DB3 giữ nguyên, storyv2 đọc được v1 và giữ quyền chương cũ.`],
+  ['DAG, catalog references, one-time reward, delivery với bảo vệ/lô phẩm chất, NPC replay, receipt và tương thích save được ghi theo candidate trong R17_QA.json.'],
+  [`Còn ${220-count.storyQuests} main, ${330-count.sideStoryQuests} side, ${200-count.storyNpcs} NPC; cân bằng tự kiếm dài hạn, browser/PWA và CI đúng SHA chưa được thay thế bằng Node tests.`, 'Bản vá chờ phê duyệt; chưa commit, push hoặc phát hành.'],
+  ['dist/game/master/story.js','dist/game/master/story-content.js','dist/game/master/battle-unlocks.js','dist/game/master/actions.js','dist/game/storage.js','dist/ui/master-views.js','tests/master-story-r17.test.js','tests/master-story-ui.test.js'],[story]),
  P('R18','Mỹ thuật',['R01'],'EXISTING_ASSETS_RESTORED_PARTIAL',
   ['File ảnh/font có thật; inline SVG fallback và frame rarity tái dùng; banner lazy loading.', 'Shell manifest từ byte thật có path/hash/provenance; cache version theo nội dung.'],
   ['HTTP mọi file runtime và5 image source đang render không404; asset byte/hash nằm trong inventory.'],
@@ -170,11 +172,11 @@ const packages=[
 
 const sourceEnd=await digest();inventory.sourceEnd=sourceEnd;inventory.sourceStable=sourceStart.sha256===sourceEnd.sha256;
 const reports={};
-for(const relative of [ui,browser,economy,progression,'docs/master-v32/ECONOMY_EVIDENCE.json','docs/master-v32/ALCHEMY_APPRENTICE_7D.json']){
+for(const relative of [ui,browser,economy,progression,story,'docs/master-v32/ECONOMY_EVIDENCE.json','docs/master-v32/ALCHEMY_APPRENTICE_7D.json']){
  const x=await readJson(relative);reports[relative]=x?{available:true,status:x.status||x.sourceStability||x.sourceStatus||'REPORT_AVAILABLE',source:x.sourceEnd||x.sourceDigestEnd||x.source||null,counts:x.results||x.counts||(x.checks?{pass:x.checks.filter(c=>c.status==='PASS').length,fail:x.checks.filter(c=>c.status==='FAIL').length}:x.tests?{tests:x.tests,passed:x.passed,failed:x.failed}:null)}:{available:false};
 }
 const matrix={schemaVersion:1,generatedAt:inventory.generatedAt,project:'Phàm Giới Vạn Tượng',specification:'Master V3.2 integration following V3.0/V3.1',runtimeVersion:VERSION,overallStatus:'INTEGRATED_DEVELOPMENT_PARTIAL_NOT_RELEASE',source:sourceEnd,sourceStableDuringInventory:inventory.sourceStable,completeSpecificationPackages:0,packagesWithImplementation:packages.length,releaseGate:'NOT_ACCEPTED_BY_THIS_REPORT',counts:count,reports,packages,
- targetGaps:[{kind:'itemIds',target:1000,actual:count.itemIds,remaining:1000-count.itemIds},{kind:'skills',target:600,actual:count.skills,remaining:600-count.skills},{kind:'artAssets',target:3200,actualRasterFiles:inventory.assets.rasterImages,inlineSvgGlyphs:iconIds.length,remaining:null,note:'No one-to-one authored art catalog; reused glyphs/frames and source manifest files are not3200 assets.'},{kind:'enemyIds',target:300,actual:count.enemies,remaining:300-count.enemies},{kind:'npcCatalog',target:200,actual:0,remaining:200,note:'No new structured Master NPC catalog; legacy market characters are not counted as authored NPC records.'},{kind:'mainStoryQuests',target:220,actual:count.storyQuests,remaining:220-count.storyQuests},{kind:'sideStoryQuests',target:330,actual:0,remaining:330},{kind:'authoredWorldTrials',target:110,actual:0,remaining:110,note:'Existing Dao-heart/tower systems are not110 authored Master world trials.'},{kind:'areas',target:55,actual:count.areas,remaining:55-count.areas}],
+ targetGaps:[{kind:'itemIds',target:1000,actual:count.itemIds,remaining:1000-count.itemIds},{kind:'skills',target:600,actual:count.skills,remaining:600-count.skills},{kind:'artAssets',target:3200,actualRasterFiles:inventory.assets.rasterImages,inlineSvgGlyphs:iconIds.length,remaining:null,note:'No one-to-one authored art catalog; reused glyphs/frames and source manifest files are not3200 assets.'},{kind:'enemyIds',target:300,actual:count.enemies,remaining:300-count.enemies},{kind:'npcCatalog',target:200,actual:count.storyNpcs,remaining:200-count.storyNpcs,note:'Authored R17 NPC records with dialogue and interaction; legacy market characters remain separate.'},{kind:'mainStoryQuests',target:220,actual:count.storyQuests,remaining:220-count.storyQuests},{kind:'sideStoryQuests',target:330,actual:count.sideStoryQuests,remaining:330-count.sideStoryQuests},{kind:'authoredWorldTrials',target:110,actual:0,remaining:110,note:'Existing Dao-heart/tower systems are not110 authored Master world trials.'},{kind:'areas',target:55,actual:count.areas,remaining:55-count.areas}],
  interpretation:['Implemented describes executable behavior in this working tree. Validated lists the actual observed subset and its evidence. Deferred lists the remaining specification work.','No package is marked full-specification accepted by this inventory. Counts do not measure development effort or replace gameplay acceptance.','A report hash may be earlier than this inventory; only the frozen integration report can bind all required gates to a commit.']};
 await fs.mkdir(out,{recursive:true});
 await fs.writeFile(path.join(out,'RUNTIME_INVENTORY.json'),JSON.stringify(inventory,null,2)+'\n');
@@ -193,7 +195,7 @@ for(const row of [
  ['Đồng hành',`${count.beasts} thú; ${count.puppets} khôi; ${count.spirits} chiến linh; ${count.formations} trận; ${count.natalArtifacts} pháp bảo`,'Giữ ID legacy; catalog owner mới chưa hoàn chỉnh'],
  ['Kinh mạch / tông môn',`${count.meridians} =12+8; ${count.sects} tông môn`,'Không tặng tiến độ khi import'],
  ['Thế giới',`${count.areas} vùng; ${count.enemies} địch`,'55 vùng; 300 địch; 110 trial; 200 NPC mục tiêu'],
- ['Cốt truyện',`${count.storyQuests} quest / ${count.storyChapters} chương; lifetime${STORY_REWARD_BUDGET}LT`,'220 chính +330 phụ; legacy mq không dùng để lấp số'],
+ ['Cốt truyện',`${count.storyQuests} chính +${count.sideStoryQuests} phụ / ${count.storyChapters} chương; ${count.storyNpcs} NPC; lifetime${STORY_REWARD_BUDGET+SIDE_REWARD_BUDGET}LT`,'220 chính +330 phụ; legacy mq không dùng để lấp số'],
  ['Đan / nghề',`${count.cultivationPills} đan ×6 grade; ${count.pillRecipes} recipe đan; ${count.professions} nghề; ${count.recipes} recipe tổng`,'24 tool slots chưa có; 8 tool definitions không phải slot'],
  ['Mỹ thuật',`${inventory.assets.rasterImages} file ảnh, ${inventory.assets.fonts} font, ${iconIds.length} glyph SVG inline`,'3200 asset mục tiêu; file JS/CSS trong shell không phải art']
  ])md+=line(row)+'\n';
@@ -202,6 +204,6 @@ md+='## Trạng thái từng gói\n\n| Gói | Đã thực thi | Đã kiểm ch�
 for(const p of packages)md+=line([p.id+' '+p.name,p.implemented.join(' '),p.validated.join(' '),p.deferred.join(' ')])+'\n';
 md+='\n## Nơi đọc mã và bằng chứng\n\n';
 for(const p of packages)md+='### '+p.id+' — '+p.status+'\n\nPhụ thuộc: '+(p.depends.join(', ')||'không')+'.\n\nMã: '+p.paths.map(v=>'`'+v+'`').join(', ')+'.\n\nBằng chứng: '+p.evidence.map(v=>'`'+v+'`').join(', ')+'.\n\n';
-md+='## Các giới hạn khi nghiệm thu\n\n- Node render/HTTP kiểm tra chuỗi HTML, module và file; không đo layout, overflow, thao tác, accessibility hoặc IndexedDB trong browser. Browser local bị chặn do thiếu binary và CDN tải chuẩn trả HTTP 403.\n- LC mới ở chế độ shadow, chưa thay công thức LC chính/Quick; yêu cầu LC bắt buộc cho unlock mới chưa kích hoạt.\n- 90 ngày kinh tế có source đổi trong lúc chạy; profile học đan 7 ngày chế 13 viên = 6 dùng + 6 bán + 1 Hoàn mỹ giữ lại, nhưng chưa chứng minh pacing ≤35%.\n- Không tạo ID giả để đạt 1000 item / 600 skill / 3200 asset / 300 enemy / 200 NPC / 220 main / 330 side / 110 trial / 55 area. Các pilot 80 gear / 12 skill / 22 side / 11 trial chưa đủ contract được giữ ngoài runtime.\n- CI đúng SHA, Preview thật, kiểm mobile/PWA, crash/quota/two-tab và gate phát hành phải nằm trong checkpoint tích hợp cuối. Chứng cứ ở đây không tự mở Beta hoặc STABLE.\n';
+md+='## Các giới hạn khi nghiệm thu\n\n- Node render/HTTP kiểm tra chuỗi HTML, module và file; không đo layout, overflow, thao tác, accessibility hoặc IndexedDB trong browser. Browser local bị chặn do thiếu binary và CDN tải chuẩn trả HTTP 403.\n- LC mới ở chế độ shadow, chưa thay công thức LC chính/Quick; yêu cầu LC bắt buộc cho unlock mới chưa kích hoạt.\n- 90 ngày kinh tế có source đổi trong lúc chạy; profile học đan 7 ngày chế 13 viên = 6 dùng + 6 bán + 1 Hoàn mỹ giữ lại, nhưng chưa chứng minh pacing ≤35%.\n- Không tạo ID giả để đạt 1000 item / 600 skill / 3200 asset / 300 enemy / 200 NPC / 220 main / 330 side / 110 trial / 55 area. Các pilot 80 gear / 12 skill / 11 trial chưa đủ contract được giữ ngoài runtime. 22 side pilot có handler trong lô R17; phần còn thiếu tiếp tục ghi riêng.\n- CI đúng SHA, Preview thật, kiểm mobile/PWA, crash/quota/two-tab và gate phát hành phải nằm trong checkpoint tích hợp cuối. Chứng cứ ở đây không tự mở Beta hoặc STABLE.\n';
 await fs.writeFile(path.join(out,'PACKAGE_STATUS.md'),md);
 console.log(JSON.stringify({files:['RUNTIME_INVENTORY.json','PACKAGE_STATUS.json','PACKAGE_STATUS.md'],source:sourceEnd,counts:count,fullSpecAccepted:0,packages:packages.length,staleManifest:staleManifest.length}));

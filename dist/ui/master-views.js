@@ -1,4 +1,5 @@
-import {ENEMIES} from '../game/world.js';
+import {AREAS,ENEMIES} from '../game/world.js';
+import {GOODS} from '../game/items.js';
 import {STAGES,REALMS,formatN,fmt} from '../game/data.js';
 import {stats,power} from '../game/stats.js';
 import {statDetails} from '../game/master/modifiers.js';
@@ -6,7 +7,7 @@ import {shadowPower} from '../game/master/power.js';
 import {masterOps,configureMasterOps,runQuickUpgrade,executeMasterAction} from '../game/master/actions.js';
 import {CULTIVATION_PILLS,cultivationPillFrame,cultivationPillGradeCount,previewCultivationPill,useCultivationPill,configureCultivationPillAuto} from '../game/master/pills.js';
 import {QLABEL} from '../game/trades/state.js';
-import {storyProgress} from '../game/master/story.js';
+import {storyProgress,storyNpcProgress} from '../game/master/story.js';
 import {battlePackCap,battleUnlockStatus} from '../game/encounters.js';
 import {ico} from './icons.js';
 const esc=s=>String(s).replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]));
@@ -21,10 +22,31 @@ export function masterHeader(c,page){
   (state.lastRun?'<p class="master-result" role="status">Lượt gần nhất: '+state.lastRun.attempts+' bước · '+formatN(state.lastRun.spent)+' linh thạch · +'+formatN(state.lastRun.deltaPower)+' LC. '+esc(state.lastRun.reason)+'</p>':'');
 }
 function storyPanel(c){
- const rows=storyProgress(c),done=rows.filter(x=>x.claimed).length,available=rows.filter(x=>x.unlocked&&!x.claimed);
- return '<section class="panel spaced"><div class="panelhead"><h2>Hành trình Phàm Giới</h2><span>'+done+' / '+rows.length+' mốc</span></div><p>11 chương nối tiếp các vùng đã mở. Hoàn thành mục tiêu rồi nhận thưởng để sang mốc tiếp theo.</p>'+
- (available.length?available.map(q=>'<article class="master-story"><small>'+esc(q.chapter)+'</small><h3>'+esc(q.objective)+'</h3><p>'+q.progress+' / '+q.goal+' · Thưởng '+q.rewardStones+' linh thạch</p>'+button('masterStory:'+q.id,q.event==='storyChoice'?'Kết chương và nhận thưởng':'Nhận thưởng',!q.ready)+'</article>').join(''):'<p class="muted">Đạt cảnh giới kế tiếp để tiếp tục hành trình.</p>')+
- '<details><summary>Các chương đã qua</summary>'+rows.filter(q=>q.claimed).map(q=>'<p>'+ico('check',15)+esc(q.objective)+'</p>').join('')+'</details></section>';
+ const rows=storyProgress(c),npcs=storyNpcProgress(c),main=rows.filter(q=>q.kind==='main'),side=rows.filter(q=>q.kind==='side');
+ const available=rows.filter(q=>q.unlocked&&!q.claimed),mainOpen=available.filter(q=>q.kind==='main'),sideOpen=available.filter(q=>q.kind==='side'&&q.areaId===c.journey.area);
+ const area=AREAS[c.journey.area]?.name||'vùng hiện tại',localNpcs=npcs.filter(n=>n.areaId===c.journey.area&&n.legacyMinStage<=c.stage);
+ const questCard=q=>{
+  const local=q.areaId===c.journey.area&&!c.battle&&!c.journey.farm.active;
+  let action=button('masterStory:'+q.id,q.chapterEnding?'Kết chương và nhận thưởng':'Nhận thưởng',!q.ready),hint='';
+  if(!q.ready&&q.event==='npcTalked'){
+   const npc=npcs.find(n=>n.id===q.targetId);
+   action=button('masterNpc:'+q.targetId,'Trò chuyện với '+esc(npc?.name||'người dẫn đường'),!npc?.available);
+  }else if(!q.ready&&q.event==='itemDelivered'){
+   const name=GOODS[q.targetId]?.name||q.targetId,owned=c.inventory[q.targetId]||0;
+   hint='<p>Cần giao '+q.goal+' '+esc(name)+' · Trong túi: '+owned+'. Vật phẩm khóa, yêu thích hoặc được bảo vệ sẽ được giữ lại.</p>';
+   action=button('masterDeliver:'+q.id,'Giao '+q.goal+' '+esc(name),!local||owned<q.goal);
+  }
+  return '<article class="master-story"><small>'+esc(q.chapter)+' · '+esc(AREAS[q.areaId]?.name||q.areaId)+'</small><h3>'+esc(q.objective)+'</h3>'+
+   (q.description?'<p>'+esc(q.description)+'</p>':'')+'<p>'+q.progress+' / '+q.goal+' · Thưởng '+q.rewardStones+' linh thạch</p>'+hint+action+'</article>';
+ };
+ return '<section class="panel spaced"><div class="panelhead"><h2>Hành trình Phàm Giới</h2><span>'+main.filter(q=>q.claimed).length+' / '+main.length+' chính · '+side.filter(q=>q.claimed).length+' / '+side.length+' phụ</span></div>'+
+ '<p>11 chương nối tiếp các vùng đã mở. Hoàn thành mục tiêu rồi nhận thưởng để sang mốc tiếp theo.</p><h3>Tuyến chính</h3>'+
+ (mainOpen.length?mainOpen.map(questCard).join(''):'<p class="muted">Đạt cảnh giới kế tiếp để tiếp tục hành trình.</p>')+
+ '<h3>Nhiệm vụ phụ · '+esc(area)+'</h3>'+(sideOpen.length?sideOpen.map(questCard).join(''):'<p class="muted">Tiếp tục tuyến chính để gặp những lời nhờ cậy mới tại đây.</p>')+
+ '<details><summary>Nhật ký đã hoàn thành</summary>'+rows.filter(q=>q.claimed).map(q=>'<p>'+ico('check',15)+esc(q.objective)+'</p>').join('')+'</details></section>'+
+ '<section class="panel spaced"><div class="panelhead"><h2>Nhân vật · '+esc(area)+'</h2><span>Đã gặp '+npcs.filter(n=>n.met).length+' / '+npcs.length+'</span></div>'+
+ localNpcs.map(n=>'<article class="master-story"><small>'+esc(n.role)+'</small><h3>'+esc(n.name)+'</h3><p>'+esc(n.description||'')+'</p>'+button('masterNpc:'+n.id,n.met?'Trò chuyện lại':'Trò chuyện',!n.available)+'</article>').join('')+
+ '<details><summary>Đồ giám nhân vật đã gặp</summary>'+npcs.filter(n=>n.met).map(n=>'<p><b>'+esc(n.name)+'</b> · '+esc(AREAS[n.areaId]?.name||n.areaId)+' '+button('masterNpc:'+n.id,'Xem lời thoại')+'</p>').join('')+'</details></section>';
 }
 function battlePanel(c){
  const rows=battleUnlockStatus(c).filter(r=>!r.unlocked&&r.size>battlePackCap(c));
@@ -72,6 +94,23 @@ export function masterControls({get,mutate,refresh,show,close,notify,enqueue}){
    const result=await mutate((v,t)=>runQuickUpgrade(v,{transactionId,expectedRevision,group:id,now:t}));
    notify(result.attempts?'Đã nâng '+result.attempts+' bước · +'+result.deltaPower+' lực chiến · '+result.spent+' linh thạch.':result.reason);
   }else if(name==='masterStory'){await execute({actionId:'story.claim',targetId:id});notify('Đã ghi nhận mốc truyện và thưởng.');}
+  else if(name==='masterNpc'){
+   const npc=storyNpcProgress(c).find(n=>n.id===id);
+   if(!npc||!npc.available&&!npc.met)throw Error('Hãy đến đúng vùng để gặp nhân vật này.');
+   const related=storyProgress(c).filter(q=>q.event==='npcTalked'&&q.targetId===id);
+   const pending=related.filter(q=>q.unlocked&&!q.claimed&&!q.ready);
+   const past=related.filter(q=>(q.claimed||q.progress>=q.goal)&&npc.questDialogue?.[q.id]);
+   const lines=[...npc.dialogue,...pending.flatMap(q=>npc.questDialogue?.[q.id]||[])];
+   show('<div class="dialoghead"><h2>'+esc(npc.name)+'</h2>'+button('close','Đóng')+'</div><p>'+esc(npc.role)+'</p>'+
+    lines.map(line=>'<p>'+esc(line)+'</p>').join('')+
+    (past.length?'<details><summary>Lời thoại đã qua</summary>'+past.map(q=>'<h3>'+esc(q.objective)+'</h3>'+npc.questDialogue[q.id].map(line=>'<p>'+esc(line)+'</p>').join('')).join('')+'</details>':'')+
+    (npc.available?button('masterTalk:'+id,'Tiếp tục')+button('masterTalk:'+id,'Bỏ qua lời thoại'):'<p>Trở lại '+esc(AREAS[npc.areaId]?.name||npc.areaId)+' để tiếp tục nhiệm vụ cùng nhân vật này.</p>'),'masterNpc');
+   return true;
+  }else if(name==='masterTalk'){
+   await execute({actionId:'story.talk',targetId:id});close();notify('Đã ghi lại cuộc gặp.');
+  }else if(name==='masterDeliver'){
+   await execute({actionId:'story.deliver',targetId:id});notify('Đã giao vật phẩm. Bạn có thể nhận thưởng nhiệm vụ.');
+  }
   else if(name==='masterUnlock'){await execute({actionId:'battle.unlock',targetId:id});notify('Đã mở quy mô chiến trận mới.');}
   else if(name==='masterPill'){
    const grade=Number(tail.pop()),pillId=tail.join(':'),revision=c.cultivationPills?.revision||0,transactionId=crypto.randomUUID();

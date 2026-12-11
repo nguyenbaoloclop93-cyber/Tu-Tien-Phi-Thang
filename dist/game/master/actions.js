@@ -6,7 +6,7 @@ import {perform,offer} from '../dao-play.js';
 import {performCompanion} from '../companions.js';
 import {performSystem} from '../systems.js';
 import {progressionCandidates} from './progression.js';
-import {claimStoryQuest} from './story.js';
+import {claimStoryQuest,talkStoryNpc,deliverStoryQuest} from './story.js';
 import {unlockBattleTier} from '../encounters.js';
 import {trackMission} from '../missions.js';
 
@@ -60,6 +60,8 @@ function apply(c,r,t){
  case 'companion':return performCompanion(c,r.op,r.targetId,t);
  case 'system':return performSystem(c,r.op,r.targetId,t);
  case 'story.claim':return claimStoryQuest(c,r.targetId,t);
+ case 'story.talk':return talkStoryNpc(c,r.targetId,t);
+ case 'story.deliver':return deliverStoryQuest(c,r.targetId,t);
  case 'battle.unlock':return unlockBattleTier(c,Number(r.targetId));
  default:throw Error('Không tìm thấy thao tác.');
  }

@@ -1,3 +1,5 @@
+import {STORY_CHAPTERS,storyChapterComplete} from './story.js';
+
 export const BATTLE_TIERS=Object.freeze([1,2,4,6,8,10,12,14,16,18,20]);
 export const heroRealm=c=>Math.max(0,Math.min(10,c?.stage?Math.floor((c.stage-1)/4)+1:0));
 export const legacyHeroCap=c=>Math.min(10,Math.max(2,1+heroRealm(c)));
@@ -11,8 +13,8 @@ export function battlePackCap(c){
 export function battleUnlockStatus(c){
  const cap=battlePackCap(c),s=state(c),realm=heroRealm(c);
  return BATTLE_TIERS.map((size,r)=>{
-  const previous=r?BATTLE_TIERS[r-1]:1,questId='v31.quest.'+String(Math.max(0,r-1)).padStart(2,'0')+'.04';
-  const unlocked=size<=cap,requirements={realm:realm>=r,previousVictory:!!s?.wins?.[previous],chapter:c.missions?.story?.claimed?.[questId]===true};
+  const previous=r?BATTLE_TIERS[r-1]:1,chapterRealm=Math.max(0,r-1),questId=STORY_CHAPTERS[chapterRealm].endingQuestId;
+  const unlocked=size<=cap,requirements={realm:realm>=r,previousVictory:!!s?.wins?.[previous],chapter:storyChapterComplete(c,chapterRealm)};
   return {realm:r,size,previous,questId,unlocked,requirements,ready:!unlocked&&Object.values(requirements).every(Boolean)};
  });
 }

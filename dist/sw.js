@@ -1,4 +1,4 @@
-const CACHE = 'tu-tien-shell-master-6d576e43f793da36';
+const CACHE = 'tu-tien-shell-master-63a36361a4a04ba6';
 const ASSETS = [
   "./adventure.css",
   "./app.js",
@@ -43,6 +43,7 @@ const ASSETS = [
   "./game/master/progression.js",
   "./game/master/skill-contract.js",
   "./game/master/stat-catalog.js",
+  "./game/master/story-content.js",
   "./game/master/story.js",
   "./game/missions.js",
   "./game/qi-ledger.js",

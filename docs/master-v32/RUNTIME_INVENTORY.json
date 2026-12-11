@@ -1,14 +1,14 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T16:18:36.105Z",
+  "generatedAt": "2026-12-10T22:17:39.949Z",
   "baselineRecoverySha": "7db9ea91d49ef0a222690a77093af7d716eb280b",
   "version": "0.4.10",
   "saveVersion": 8,
   "databaseVersion": 3,
   "sourceDefinition": "Sorted dist relative paths and bytes, excluding server/, .openai/ and qa-* at every level; path + NUL + bytes + NUL.",
   "sourceStart": {
-    "sha256": "3296f85733ce54eebe44b0fe2c99d09bac8966acab9c0725ae03bed36fe1cc06",
-    "files": 102
+    "sha256": "4c057abc3e471ebca80ce50b914062fadcb74c1592f874074f5c2f409fd15c0d",
+    "files": 103
   },
   "count": {
     "stats": 300,
@@ -30,7 +30,9 @@
     "primaryMeridians": 12,
     "extraordinaryMeridians": 8,
     "sects": 10,
-    "storyQuests": 44,
+    "storyQuests": 60,
+    "sideStoryQuests": 22,
+    "storyNpcs": 11,
     "areas": 11,
     "enemies": 241,
     "professions": 8,
@@ -1098,6 +1100,22 @@
       "v31.quest.00.02",
       "v31.quest.00.03",
       "v31.quest.00.04",
+      "v31.quest.00.05",
+      "v31.quest.00.06",
+      "v31.quest.00.07",
+      "v31.quest.00.08",
+      "v31.quest.00.09",
+      "v31.quest.00.10",
+      "v31.quest.00.11",
+      "v31.quest.00.12",
+      "v31.quest.00.13",
+      "v31.quest.00.14",
+      "v31.quest.00.15",
+      "v31.quest.00.16",
+      "v31.quest.00.17",
+      "v31.quest.00.18",
+      "v31.quest.00.19",
+      "v31.quest.00.20",
       "v31.quest.01.01",
       "v31.quest.01.02",
       "v31.quest.01.03",
@@ -1138,6 +1156,43 @@
       "v31.quest.10.02",
       "v31.quest.10.03",
       "v31.quest.10.04"
+    ],
+    "sideStoryQuests": [
+      "v32.side.00.1",
+      "v32.side.00.2",
+      "v32.side.01.1",
+      "v32.side.01.2",
+      "v32.side.02.1",
+      "v32.side.02.2",
+      "v32.side.03.1",
+      "v32.side.03.2",
+      "v32.side.04.1",
+      "v32.side.04.2",
+      "v32.side.05.1",
+      "v32.side.05.2",
+      "v32.side.06.1",
+      "v32.side.06.2",
+      "v32.side.07.1",
+      "v32.side.07.2",
+      "v32.side.08.1",
+      "v32.side.08.2",
+      "v32.side.09.1",
+      "v32.side.09.2",
+      "v32.side.10.1",
+      "v32.side.10.2"
+    ],
+    "storyNpcs": [
+      "v32.npc.00.01",
+      "v32.npc.01.01",
+      "v32.npc.02.01",
+      "v32.npc.03.01",
+      "v32.npc.04.01",
+      "v32.npc.05.01",
+      "v32.npc.06.01",
+      "v32.npc.07.01",
+      "v32.npc.08.01",
+      "v32.npc.09.01",
+      "v32.npc.10.01"
     ],
     "areas": [
       "abyss",
@@ -2227,20 +2282,32 @@
       "forge": "./assets/swords.webp",
       "codex": "./assets/dao-library.webp"
     },
-    "shellManifestEntries": 99,
+    "shellManifestEntries": 100,
     "staleManifestEntries": [],
     "licenseBoundary": "Repository asset provenance plus font-license.txt; no assertion of new external image licenses. JS/CSS manifest entries are not distinct art assets."
   },
   "absentMasterCatalogs": {
-    "npcRegistry": 200,
-    "sideQuests": 330,
     "authoredTrials": 110,
     "professionToolSlots": 24
   },
+  "partialMasterCatalogs": {
+    "npcRegistry": {
+      "actual": 11,
+      "target": 200
+    },
+    "mainStoryQuests": {
+      "actual": 60,
+      "target": 220
+    },
+    "sideQuests": {
+      "actual": 22,
+      "target": 330
+    }
+  },
   "countBoundary": "Runtime exports counted after module initialization. Grade combinations, aliases, generated UI frames, manifest source files and design-only CSV rows do not become additional gameplay item or art IDs.",
   "sourceEnd": {
-    "sha256": "3296f85733ce54eebe44b0fe2c99d09bac8966acab9c0725ae03bed36fe1cc06",
-    "files": 102
+    "sha256": "4c057abc3e471ebca80ce50b914062fadcb74c1592f874074f5c2f409fd15c0d",
+    "files": 103
   },
   "sourceStable": true
 }

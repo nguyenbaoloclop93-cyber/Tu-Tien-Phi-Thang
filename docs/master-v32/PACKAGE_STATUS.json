@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "generatedAt": "2026-12-10T16:18:36.105Z",
+  "generatedAt": "2026-12-10T22:17:39.949Z",
   "project": "Phàm Giới Vạn Tượng",
   "specification": "Master V3.2 integration following V3.0/V3.1",
   "runtimeVersion": "0.4.10",
   "overallStatus": "INTEGRATED_DEVELOPMENT_PARTIAL_NOT_RELEASE",
   "source": {
-    "sha256": "3296f85733ce54eebe44b0fe2c99d09bac8966acab9c0725ae03bed36fe1cc06",
-    "files": 102
+    "sha256": "4c057abc3e471ebca80ce50b914062fadcb74c1592f874074f5c2f409fd15c0d",
+    "files": 103
   },
   "sourceStableDuringInventory": true,
   "completeSpecificationPackages": 0,
@@ -33,7 +33,9 @@
     "primaryMeridians": 12,
     "extraordinaryMeridians": 8,
     "sects": 10,
-    "storyQuests": 44,
+    "storyQuests": 60,
+    "sideStoryQuests": 22,
+    "storyNpcs": 11,
     "areas": 11,
     "enemies": 241,
     "professions": 8,
@@ -55,8 +57,8 @@
       "available": true,
       "status": "NODE_RENDER_PASS_NOT_BROWSER",
       "source": {
-        "sha256": "3296f85733ce54eebe44b0fe2c99d09bac8966acab9c0725ae03bed36fe1cc06",
-        "files": 102
+        "sha256": "4c057abc3e471ebca80ce50b914062fadcb74c1592f874074f5c2f409fd15c0d",
+        "files": 103
       },
       "counts": {
         "pass": 50,
@@ -96,6 +98,23 @@
         "tests": 34,
         "passed": 34,
         "failed": 0
+      }
+    },
+    "docs/master-v32/R17_QA.json": {
+      "available": true,
+      "status": "LOCAL_PASS_AWAITING_DIFF_APPROVAL",
+      "source": {
+        "sha256": "4c057abc3e471ebca80ce50b914062fadcb74c1592f874074f5c2f409fd15c0d",
+        "files": 103
+      },
+      "counts": {
+        "mainStoryQuests": 60,
+        "sideStoryQuests": 22,
+        "storyNpcs": 11,
+        "allStoryQuests": 82,
+        "chapters": 11,
+        "preservedLegacyMainIds": 44,
+        "preservedPilotSideIds": 22
       }
     },
     "docs/master-v32/ECONOMY_EVIDENCE.json": {
@@ -624,28 +643,31 @@
       "depends": [
         "R16"
       ],
-      "status": "STORY_PARTIAL_RUNTIME",
+      "status": "R17_BATCH_01_03_REVIEW_PENDING",
       "fullSpecificationAccepted": false,
       "implemented": [
-        "44 quest/11 chương V3.1 đã nối event vùng/hạ địch/boss/choice và reward thật.",
-        "Lifetime reward2450LT, receipt/serial, legacyboss, claim atomic; mq/daily/weekly giữ namespace riêng."
+        "60 main/22 side/11 NPC có mục tiêu, hội thoại và handler thật; 44 main và 22 side pilot giữ ID.",
+        "Chương đầu có20 main; endpoint metadata thay suffix .04. Thưởng trọn đời 2620LT main +352LT side; save8/DB3 giữ nguyên, storyv2 đọc được v1 và giữ quyền chương cũ."
       ],
       "validated": [
-        "Toàn DAG reachable, defeated target thật, hook trận thật, reward once, legacyclaims độc lập."
+        "DAG, catalog references, one-time reward, delivery với bảo vệ/lô phẩm chất, NPC replay, receipt và tương thích save được ghi theo candidate trong R17_QA.json."
       ],
       "deferred": [
-        "176 main để đạt220, 330 side quest, 200 NPC và hội thoại đầy đủ;22 side pilot chưa bật."
+        "Còn 160 main, 308 side, 189 NPC; cân bằng tự kiếm dài hạn, browser/PWA và CI đúng SHA chưa được thay thế bằng Node tests.",
+        "Bản vá chờ phê duyệt; chưa commit, push hoặc phát hành."
       ],
       "paths": [
         "dist/game/master/story.js",
-        "dist/game/missions.js",
-        "dist/game/codex.js",
+        "dist/game/master/story-content.js",
+        "dist/game/master/battle-unlocks.js",
+        "dist/game/master/actions.js",
+        "dist/game/storage.js",
         "dist/ui/master-views.js",
-        "dist/app.js",
-        "tests/master-progression.test.js"
+        "tests/master-story-r17.test.js",
+        "tests/master-story-ui.test.js"
       ],
       "evidence": [
-        "docs/master-v32/PROGRESSION_QA.json"
+        "docs/master-v32/R17_QA.json"
       ]
     },
     {
@@ -791,21 +813,21 @@
     {
       "kind": "npcCatalog",
       "target": 200,
-      "actual": 0,
-      "remaining": 200,
-      "note": "No new structured Master NPC catalog; legacy market characters are not counted as authored NPC records."
+      "actual": 11,
+      "remaining": 189,
+      "note": "Authored R17 NPC records with dialogue and interaction; legacy market characters remain separate."
     },
     {
       "kind": "mainStoryQuests",
       "target": 220,
-      "actual": 44,
-      "remaining": 176
+      "actual": 60,
+      "remaining": 160
     },
     {
       "kind": "sideStoryQuests",
       "target": 330,
-      "actual": 0,
-      "remaining": 330
+      "actual": 22,
+      "remaining": 308
     },
     {
       "kind": "authoredWorldTrials",

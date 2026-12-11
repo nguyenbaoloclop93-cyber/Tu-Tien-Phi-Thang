@@ -6,6 +6,12 @@ Lane này triển khai từ nguồn recovery `7db9ea91d49ef0a222690a77093af7d716
 
 Đây là bằng chứng tại working tree tích hợp. SHA cuối cùng, CI, UI, Preview và gate phát hành do checkpoint tích hợp ghi sau khi đóng băng nguồn. Tài liệu này không chứng nhận Beta hoặc mọi điều kiện nghiệm thu của 20 gói.
 
+## Cập nhật R17 đang trình duyệt — 11/12/2026
+
+Bản vá được dựng trên `development/master-v32-parallel`, commit `783f1c89a9573d199acda247ab352e025121b693`. Toàn bộ 203 blob nguồn đã được đối chiếu với GitHub trước khi sửa. Đây là candidate chưa commit/push/phát hành. Chi tiết diff, bảo toàn dữ liệu và các lô tiếp theo nằm trong [R17_PATCH_REVIEW.md](R17_PATCH_REVIEW.md); kết quả kiểm thử candidate nằm trong [R17_QA.json](R17_QA.json). Các kết quả QA lịch sử bên dưới vẫn thuộc lượt tích hợp trước, không tự chứng nhận candidate này.
+
+Ba lô của candidate: (01) validator và kết chương theo catalog, giữ quyền cũ; (02) mở rộng chương Thanh Vân Thôn từ 4 lên 20 main; (03) kích hoạt 22 side pilot cùng 11 NPC có hội thoại và hành động. Tổng runtime là **60 main, 22 side, 11 NPC**. Mục tiêu 220 main/330 side/200 NPC còn lần lượt **160/308/189** record có nội dung và handler cần triển khai.
+
 ## Kết quả theo gói
 
 | Gói | Hành vi đã triển khai | Phần chưa nghiệm thu/toàn bộ mục tiêu chưa có |
@@ -17,7 +23,7 @@ Lane này triển khai từ nguồn recovery `7db9ea91d49ef0a222690a77093af7d716
 | R13 Pháp bảo/trận pháp | Giữ 12 trận pháp và 8 pháp bảo; chỉ nhận aura trận pháp đã sở hữu; đổi/bồi dưỡng ngoài trận. Giữ các namespace item relic và natal artifact khác nhau. Chi phí dược liệu bảo toàn số lượng theo phẩm chất. | Upkeep skill và cooldown do combat tích hợp; chưa thêm 4 ô mỗi loại hoặc catalog aura nhóm mới. |
 | R14 Đạo thể/kinh mạch | 8 kỳ mạch giữ ID, giá và gate; thêm 12 chính kinh với chuỗi điều kiện tiên quyết, stage và chi phí tăng theo độ sâu. Sử dụng cùng `offer`/`perform` cho manual/AUTO. Không tặng cấp khi import. Chu Thiên giữ điều kiện 8 kỳ mạch đạt tầng 3, không mất khi mở mạch thứ 9. | Không mở thêm thế giới/cảnh giới; tăng trưởng toàn bộ các build/miền số vẫn thuộc mô phỏng cân bằng tích hợp. |
 | R16 Sơn Hà/tông môn | Giữ 11 vùng và enemy IDs. Mở 5 tông môn chuyên hóa có gate mới, tổng 10; 5 tông môn cũ giữ điều kiện truy cập. Mỗi loại bonus mới có consumer thật trong `systemsBonuses`. | Chưa tạo 55 vùng hoặc 110 thử thách. 11 trial pilot và 22 side quest chưa có luồng thưởng/runtime hoàn chỉnh, không kích hoạt để đủ số. |
-| R17 Cốt truyện/đồ giám | 44 quest chính thuộc 11 chương, dùng ID V3.1, mục tiêu vùng/địch/boss có trong source. DAG, nhận thưởng một lần, receipt/serial chiến đấu, tôn trọng boss legacy. Giữ `mq_1..mq_9`, daily/weekly và claimed flags độc lập. | Chưa đạt 220 chính/330 phụ/200 NPC. Đoạn hội thoại đầy đủ, side quest và thử thách chưa triển khai. |
+| R17 Cốt truyện/đồ giám | 60 main/22 side/11 NPC. Giữ nguyên 44 main cũ và 22 ID side pilot; 16 main mới hoàn thiện chương đầu. Kết chương/battle/UI dùng metadata, có entitlement cho save cũ. NPC có thoại đọc lại/bỏ qua; giao vật phẩm đi qua hợp đồng trừ kho bảo toàn phẩm chất. | Còn 160 main/308 side/189 NPC; nội dung các chương sau, nhịp chơi tự kiếm dài hạn, browser/PWA và CI đúng SHA chưa nghiệm thu. Candidate chờ duyệt. |
 
 ## Hợp đồng runtime và công thức
 
@@ -49,19 +55,24 @@ Chi phí cơ sở `5+4*currentLevel+2*depth`LT, đi qua difficulty `chargeCost` 
 
 ### Chương truyện
 
-Module `game/master/story.js` cung cấp:
+Module `game/master/story.js` dùng registry hữu hạn thay cho giới hạn 44 khóa:
 
-- `storyProgress(c)`: chỉ đọc, trả44record với progress/unlocked/claimed/ready; không tự khởi tạo hoặc trả thưởng.
-- `reconcileStory(c, now)`: gọi sau thay vùng hoặc kết quả trận. Hook `trackMission('wins')` đã dùng lastFight do combat vừa ghi. Root UI/engine gọi khi đổi vùng/khởi tạo nhân vật.
-- `claimStoryQuest(c, id, now)`: kiểm catalog, DAG, stage và progress; đánh dấu claim cùng tăng stones; lặp lại trả `{claimed:false,rewardStones:0}`.
-- `storyChapterComplete(c, realm)`: xem claim quest `.04` của chương, phục vụ milestone combat.
-- `validStory(state)`: version1, miền tiến độ/ID, claim đã hoàn thành và có toàn bộ prerequisite. Unknown extension keys giữ nguyên; version tương lai không bị hạ hoặc ghi đè.
+- `LEGACY_STORY_QUESTS`: 44 record V3.1 giữ nguyên ID, mục tiêu, prerequisite và thưởng. `STORY_QUESTS`: 60 main; `SIDE_QUESTS`: 22 side; `ALL_STORY_QUESTS`: 82 nhiệm vụ. Số khóa và FK được kiểm theo registry đang có, không mở nhận ID tùy ý.
+- `STORY_CHAPTERS` khai báo `endingQuestId` và `legacyEndingQuestId`. Chương 0 hiện kết tại `v31.quest.00.20`; 10 chương chưa mở rộng vẫn khai báo endpoint `.04` trong metadata.
+- `storyProgress(c, {kind}={})`: đọc thuần, mặc định trả cả 82 nhiệm vụ cùng progress/unlocked/claimed/ready/chapterEnding; không khởi tạo hoặc di chuyển state, không trả thưởng.
+- `reconcileStory(c, now)`: cập nhật sự kiện vùng/trận đã commit; chỉ chiến thắng và entry đã defeated được tính. Receipt/serial đã tiêu không được dùng lại khi mở quest kế tiếp. Boss flag lịch sử chỉ áp dụng cho 11 mục tiêu boss legacy; boss mới cần trận thắng mới.
+- `claimStoryQuest(c, id, now)`: kiểm catalog, prerequisite, stage và progress; claim cùng tiền thưởng trong action transaction. Claim lặp là no-op; không có payout khi đọc UI, hội thoại hoặc reconcile.
+- `storyChapterComplete(c, realm)`: dùng endpoint metadata và quyền hoàn thành đã lưu. `battleUnlockStatus` gọi cùng hợp đồng; không tự ghép đuôi `.04`. Quy mô trận đã mở được giữ.
+- `storyNpcProgress(c)`: đọc thuần NPC, `available` và `met`. `talkStoryNpc` yêu cầu đúng vùng/stage, ngoài trận/phiên săn; ghi cuộc gặp và hoàn thành các mục tiêu thoại đang mở. Thoại đọc lại và bỏ qua không tự cấp linh thạch.
+- `deliverStoryQuest`: giao đủ số lượng của một mục tiêu `itemDelivered`, đi qua `protectedStack`, favorite và `trades.take`; cập nhật lô phẩm chất/marks theo hợp đồng kho hiện hữu. Thiếu/khóa/sai vùng bị từ chối trước commit. Giao lại mục tiêu đã giao không trừ lần hai; nhận thưởng là thao tác riêng.
 
-State tùy chọn ở `c.missions.story`: `{version:1,progress,claimed,lastReceipt,lastFightNumber}`. Không chung trường với claimed legacy. `lastFightNumber` đơn điệu cùng `lastReceipt` ngăn cùng trận được đếm lại. Chỉ trận thắng và enemy entry có `defeated:true` đếm; idfocus của trận không được dùng thay danh sách địch đã hạ. Tối đa20entry cho một receipt. Boss flag legacy có thể thỏa mục tiêu sau khi mở prerequisite, không tự tặng tiền.
+`saveVersion=8` và `DATABASE_VERSION=3` không đổi. **Riêng state truyện tăng từ version1 lên version2** để reader baseline `783f1c8` có thể nhận diện dữ liệu tương lai và từ chối an toàn; reader Beta đang chạy chưa được kiểm thử trong lượt này. State2 bổ sung `completedChapters: {realm: endingQuestId}` và `npcs: {npcId: true}`; progress/claimed/lastReceipt/lastFightNumber vẫn giữ ý nghĩa cũ. Reader mới chấp nhận v1/v2; phiên bản truyện tương lai bị `NewerSave` chặn, không phục hồi nhầm backup cũ.
 
-Quest cuối chương là lựa chọn tiếp diễn sau boss; bấm nhận hoàn tất lựa chọn, không tự mở thế giới mới. Vùng/boss/quest mới không thu hồi quyền nội dung legacy.
+Khi mutation hợp lệ đầu tiên chuyển v1 sang v2, các `.04` đã claim **trước** thao tác được ghi lại thành quyền hoàn thành. Không tự cấp tiến độ hoặc thưởng cho quest mới. Một v1 chưa claim `.00.04` rồi claim nó sau bản vá không nhận nhầm quyền kết chương0. ID/prerequisite của44record cũ không đổi; gate truy cập tuyến mới được tách khỏi lịch sử claim. Unknown extension keys được giữ nguyên; presentation và claim lặp không làm migration.
 
-Thưởng hữu hạn: các quest vào vùng/hạ địch/hạ boss nhận `10+2*legacyMinStage`LT; kết chương nhận gấp2. Tổng44quest là2450LT cho toàn save, không cấp tu vi, item hoặc tài nguyên qua retry. Đây là ngân sách mới hữu hạn, không thay1580LT của9mqlegacy. Đây chưa phải kết luận cân bằng toàn game.
+Thưởng main cũ2450LT giữ nguyên; 16main mới thêm170LT. 22 side có ngân sách riêng 352LT; tổng82quest là2972LT (phần mới522LT); không cộng phần thưởng từ thoại hoặc giao vật phẩm. `mq_1..mq_9`, daily/weekly và cờ claim legacy tiếp tục dùng namespace riêng. Mỗi quest chỉ thưởng một lần, không reset hoặc alias để phát lại.
+
+Đây là hợp đồng tiến độ và thưởng, chưa phải kết luận cân bằng toàn game. Mọi vật liệu/địch dùng ID runtime có thật; không thêm vùng, cảnh giới, tài nguyên hay hệ hộ tống độc lập. Các nhiệm vụ phụ hộ tống được cụ thể hóa thành xử lý địch cản đường theo mô tả nội dung.
 
 ## Giao diện và điều phối
 

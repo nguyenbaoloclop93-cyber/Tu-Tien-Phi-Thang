@@ -1,7 +1,7 @@
 {
   "kind": "NODE_RENDER_AND_HTTP_CHECKS",
   "base": "http://127.0.0.1:3110",
-  "startedAt": "2026-12-10T16:18:30.212Z",
+  "startedAt": "2026-12-10T22:16:07.875Z",
   "syntheticOnly": true,
   "sourceDefinition": "Sorted dist relative paths and bytes, excluding server/, .openai/ and qa-* at every level; path + NUL + bytes + NUL.",
   "checks": [
@@ -79,7 +79,7 @@
       "name": "Node render route world",
       "status": "PASS",
       "detail": {
-        "characters": 27299
+        "characters": 27947
       }
     },
     {
@@ -107,7 +107,7 @@
       "name": "Node render route codex",
       "status": "PASS",
       "detail": {
-        "characters": 113133
+        "characters": 113781
       }
     },
     {
@@ -254,14 +254,14 @@
       "name": "Every game and UI module imports in Node",
       "status": "PASS",
       "detail": {
-        "modules": 77
+        "modules": 78
       }
     },
     {
       "name": "HTTP runtime files resolve without 404",
       "status": "PASS",
       "detail": {
-        "checked": 102
+        "checked": 103
       }
     },
     {
@@ -279,14 +279,14 @@
     "Synthetic provisioned character validates UI states; this is not natural economy progression."
   ],
   "sourceStart": {
-    "sha256": "3296f85733ce54eebe44b0fe2c99d09bac8966acab9c0725ae03bed36fe1cc06",
-    "files": 102
+    "sha256": "4c057abc3e471ebca80ce50b914062fadcb74c1592f874074f5c2f409fd15c0d",
+    "files": 103
   },
   "localServer": "Repository scripts/preview.mjs child process with synthetic identity",
   "sourceEnd": {
-    "sha256": "3296f85733ce54eebe44b0fe2c99d09bac8966acab9c0725ae03bed36fe1cc06",
-    "files": 102
+    "sha256": "4c057abc3e471ebca80ce50b914062fadcb74c1592f874074f5c2f409fd15c0d",
+    "files": 103
   },
-  "finishedAt": "2026-12-10T16:18:30.922Z",
+  "finishedAt": "2026-12-10T22:16:08.529Z",
   "status": "NODE_RENDER_PASS_NOT_BROWSER"
 }

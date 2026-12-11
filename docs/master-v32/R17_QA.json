@@ -1,0 +1,216 @@
+{
+  "schema": "ttpt-r17-working-tree-qa-v1",
+  "status": "LOCAL_PASS_AWAITING_DIFF_APPROVAL",
+  "baseSha": "783f1c89a9573d199acda247ab352e025121b693",
+  "sourceBranch": "development/master-v32-parallel",
+  "candidateCommit": null,
+  "uncommitted": true,
+  "sourceEnd": {
+    "sha256": "4c057abc3e471ebca80ce50b914062fadcb74c1592f874074f5c2f409fd15c0d",
+    "files": 103
+  },
+  "sourceDefinition": "Sorted dist relative paths and bytes, excluding server/, .openai/ and qa-* at every level; path + NUL + bytes + NUL.",
+  "verifiedBaselineBlobs": 203,
+  "generatedAt": "2026-12-11T05:17:39.339290+07:00",
+  "environment": {
+    "node": "v24.24.0",
+    "ciWorkflowNode": "22",
+    "browser": "BLOCKED_BINARY_MISSING",
+    "chromiumWrapper": "/usr/bin/chromium",
+    "missingChromiumTarget": "/usr/lib/chromium/chromium",
+    "playwrightChromiumBinaryExists": false
+  },
+  "counts": {
+    "mainStoryQuests": 60,
+    "sideStoryQuests": 22,
+    "storyNpcs": 11,
+    "allStoryQuests": 82,
+    "chapters": 11,
+    "preservedLegacyMainIds": 44,
+    "preservedPilotSideIds": 22
+  },
+  "remaining": {
+    "mainStoryQuests": 160,
+    "sideStoryQuests": 308,
+    "storyNpcs": 189
+  },
+  "rewards": {
+    "legacyMainStones": 2450,
+    "addedMainStones": 170,
+    "addedSideStones": 352,
+    "mainTotalStones": 2620,
+    "totalStones": 2972,
+    "repeatPolicy": "once; dialogue and hand-in award zero stones"
+  },
+  "save": {
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "storyVersion": 2,
+    "readsStoryVersions": [
+      1,
+      2
+    ],
+    "futureStoryGuard": "NewerSave",
+    "legacyCompletion": "Snapshot previously claimed legacy endpoints before the first successful mutation; no added quest progress or reward.",
+    "unknownExtensionPolicy": "Preserve extensions; conflicting completedChapters/npcs fields refuse mutation without changing raw data.",
+    "oldReaderCheck": {
+      "sourceSha": "783f1c89a9573d199acda247ab352e025121b693",
+      "candidate": "uncommitted R17 patch",
+      "runtime": "v24.24.0",
+      "checks": {
+        "oldReaderRejectsStoryV2": "PASS",
+        "oldSelectCopyDoesNotFallback": "PASS",
+        "rawAndBackupUnchanged": "PASS"
+      },
+      "status": "PASS"
+    },
+    "betaReader": "NOT_TESTED"
+  },
+  "checks": [
+    {
+      "id": "baseline-focused",
+      "status": "PASS",
+      "tests": 48,
+      "passed": 48,
+      "failed": 0,
+      "skipped": 0,
+      "sourceSha": "783f1c89a9573d199acda247ab352e025121b693"
+    },
+    {
+      "id": "red-regression",
+      "status": "EXPECTED_FAILURE_REPRODUCED",
+      "tests": 2,
+      "failedAsExpected": 2
+    },
+    {
+      "id": "candidate-focused",
+      "status": "PASS",
+      "tests": 77,
+      "passed": 77,
+      "failed": 0,
+      "skipped": 0,
+      "includedInFullSuite": true,
+      "command": "node --test tests/master-progression.test.js tests/master-save-contract.test.js tests/master-combat-power.test.js tests/master-story-r17.test.js tests/master-story-ui.test.js"
+    },
+    {
+      "id": "full-regression",
+      "status": "PASS",
+      "command": "npm test",
+      "runtime": "v24.24.0",
+      "startedAt": "2026-12-10T22:15:36.990864+00:00",
+      "finishedAt": "2026-12-10T22:15:44.565590+00:00",
+      "exitCode": 0,
+      "counts": {
+        "tests": 226,
+        "pass": 226,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "log": "/workspace/scratch/6b00849eb4ae/r17-full-tests.log"
+    },
+    {
+      "id": "syntax-import",
+      "status": "PASS",
+      "command": "npm run lint",
+      "startedAt": "2026-12-10T22:15:45.682146+00:00",
+      "finishedAt": "2026-12-10T22:15:54.417178+00:00",
+      "exitCode": 0,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> tu-tien-phi-thang@0.4.10 lint\n> node scripts/check-source.mjs\n\nSyntax and relative imports verified across 117 files."
+    },
+    {
+      "id": "build",
+      "status": "PASS",
+      "command": "npm run build",
+      "startedAt": "2026-12-10T22:16:03.082550+00:00",
+      "finishedAt": "2026-12-10T22:16:03.701918+00:00",
+      "exitCode": 0,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> tu-tien-phi-thang@0.4.10 prebuild\n> node scripts/prepare-shell.mjs\n\nValidated shell: 100 real files, cache 63a36361a4a04ba6\n\n> tu-tien-phi-thang@0.4.10 build\n> node scripts/build.mjs\n\n103 game assets compiled."
+    },
+    {
+      "id": "build-preview-local",
+      "status": "PASS",
+      "command": "npm run build:preview",
+      "startedAt": "2026-12-10T22:16:03.702331+00:00",
+      "finishedAt": "2026-12-10T22:16:04.493330+00:00",
+      "exitCode": 0,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> tu-tien-phi-thang@0.4.10 build:preview\n> npm run prepare:shell && node scripts/build-preview.mjs\n\nnpm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> tu-tien-phi-thang@0.4.10 prepare:shell\n> node scripts/prepare-shell.mjs\n\nValidated shell: 100 real files, cache 63a36361a4a04ba6\nStandalone Preview built in preview-dist; Sites authorization is unchanged."
+    },
+    {
+      "id": "node-render-http",
+      "status": "PASS",
+      "passed": 50,
+      "failed": 0,
+      "command": "node qa/master-browser.mjs --serve --render-only",
+      "evidenceFile": "UI_RENDER_QA.json"
+    },
+    {
+      "id": "old-reader-preservation",
+      "status": "PASS",
+      "checks": 3,
+      "scope": "Source baseline783f1c8 only; not the live Beta reader."
+    }
+  ],
+  "evidenceFilesInReviewBundle": [
+    {
+      "file": "r17-full-tests.log",
+      "sha256": "05481ce5f599ab5c0300a3321d55c57b5655d849f1e3e028a4610a3aff31e580",
+      "bytes": 24167
+    },
+    {
+      "file": "r17-focused-tests.log",
+      "sha256": "d2d7e98abcd99c10f9259005a3201f08aeed79f7681ab6ad0ce0b6ab9eab766e",
+      "bytes": 8257
+    },
+    {
+      "file": "r17-baseline-test-summary.json",
+      "sha256": "b620550ae73c971b3306f2e7406ad7c81641ec7a36838182e27e0b10460ab9ec",
+      "bytes": 395
+    },
+    {
+      "file": "r17-red-results.log",
+      "sha256": "36355395b8ea966193b121119f16d0f111bcb783bec99afd5a4be1846ee98ff7",
+      "bytes": 1894
+    },
+    {
+      "file": "r17-old-reader-evidence.json",
+      "sha256": "e8fcee4f96c1724238fe61c60290fa5a176ae37ab0994a29bdeb97e5b2fc47a9",
+      "bytes": 285
+    },
+    {
+      "file": "r17-lint.log",
+      "sha256": "99ba09cbfe92b2d8f6763418e529e8ee58dd17ce08f1594a658c5999a2e3653e",
+      "bytes": 271
+    },
+    {
+      "file": "r17-build.log",
+      "sha256": "565fce45b27ab15df27006d4ac2e7f146634c690e07db3b7e2fabb129922bc7b",
+      "bytes": 363
+    },
+    {
+      "file": "r17-build-preview.log",
+      "sha256": "a6fca97bca5cd1ceb2aa3cc719f6da274f6d0b81c1780c1bf1465b77397ebc24",
+      "bytes": 609
+    },
+    {
+      "file": "r17-render-http.log",
+      "sha256": "3931bdd08c25c70cfbc38cb0619d2c6ba5790a6295acf15bfcb11a5fa6c4ee12",
+      "bytes": 253
+    },
+    {
+      "file": "content-notes.md",
+      "sha256": "901aed551e0b9793bece3f572022484782b9083f9fd1e452b6c2487616f12583",
+      "bytes": 8439
+    }
+  ],
+  "limitations": [
+    "Reachability uses valid synthetic receipts and provisioned materials; it is not a natural economy or pacing simulation.",
+    "Node rendering and HTTP do not verify layout, accessibility, real IndexedDB transactions, browser interaction, or PWA upgrade.",
+    "No real Android/iOS/Safari/Firefox test. Chromium binary unavailable.",
+    "No CI on an approved candidate commit; local Node24 differs from workflow Node22.",
+    "No portrait assets, world trials, new regions or realms.",
+    "The remaining160main308side189NPC are planned batches, not completed runtime.",
+    "No commit, push, remote preview, release or Beta mutation has been performed."
+  ]
+}

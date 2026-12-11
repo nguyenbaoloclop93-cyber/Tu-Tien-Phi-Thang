@@ -17,6 +17,7 @@ import {validSystems} from './systems.js';
 import {validCompanions} from './companions.js';
 import {validCodex} from './codex.js';
 import {validMissions} from './missions.js';
+import {STORY_STATE_VERSION} from './master/story.js';
 import {VERSION, SAVE_VERSION, STAGES, ROOTS, ORIGINS, QUALITIES, AVATARS, GENDERS, TALENTS, BODIES, DIFFICULTIES, CUSTOM, ITEMS, MONSTERS, LOGS, RULES} from './data.js';
 import {stats} from './engine.js';
 const obj = x => !!x && typeof x === 'object' && !Array.isArray(x);
@@ -66,7 +67,7 @@ export function readSave(raw) {
   if (!obj(raw) || !int(raw.saveVersion, 0))throw Error('Bản lưu thiếu phiên bản dữ liệu.');
   if (raw.saveVersion > SAVE_VERSION)throw new NewerSave('Bản lưu thuộc phiên bản mới hơn. Hãy mở bằng phiên bản game tương thích.');
   if(raw.expansion!==undefined)throw new NewerSave('Bản lưu dùng hệ thống trang bị độc lập của nhánh khác. Hãy xuất bản gốc và mở bằng bản game tương thích.');
-  if(raw.masterRuntime?.version>1||raw.master?.version>1||raw.cultivationPills?.version>1||raw.masterOps?.version>1||raw.offlineRun?.version>1||raw.missions?.story?.version>1||raw.journey?.masterBattle?.version>1||raw.battle?.masterRules>1)throw new NewerSave('Dữ liệu mở rộng thuộc phiên bản mới hơn. Bản gốc được giữ nguyên.');
+  if(raw.masterRuntime?.version>1||raw.master?.version>1||raw.cultivationPills?.version>1||raw.masterOps?.version>1||raw.offlineRun?.version>1||raw.missions?.story?.version>STORY_STATE_VERSION||raw.journey?.masterBattle?.version>1||raw.battle?.masterRules>1)throw new NewerSave('Dữ liệu mở rộng thuộc phiên bản mới hơn. Bản gốc được giữ nguyên.');
   if(raw.saveVersion<7&&!int(raw.carry,0,999))throw Error('Phần lẻ tu vi của bản lưu cũ không hợp lệ.');
   let c = structuredClone(raw);
   if(raw.saveVersion===8&&!raw.masterRuntime&&raw.gameVersion==='0.4.4-alpha.1'){

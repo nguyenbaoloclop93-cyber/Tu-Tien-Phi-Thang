@@ -1,8 +1,13 @@
-// Authored V3.2 chapter pilot. Stable quest IDs are retained from the design catalog.
+// R17 keeps the V3.2 pilot records intact and adds authored content in batches.
 import {AREAS,ENEMIES} from '../world.js';
 import {log} from '../adventure.js';
+import {GOODS} from '../items.js';
+import {protectedStack} from '../bag.js';
+import {take} from '../trades/state.js';
+import {STORY_MAIN_EXPANSION,STORY_SIDE_QUESTS,STORY_NPCS} from './story-content.js';
+export {STORY_NPCS} from './story-content.js';
 
-export const STORY_QUESTS=Object.freeze([
+export const LEGACY_STORY_QUESTS=Object.freeze([
  {
   "id": "v31.quest.00.01",
   "chapter": "Tiên Duyên Khởi Nguyên",
@@ -577,82 +582,173 @@ export const STORY_QUESTS=Object.freeze([
  }
 ].map(Object.freeze));
 
-const QUESTS=Object.freeze(Object.fromEntries(STORY_QUESTS.map(q=>[q.id,q])));
-const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
-const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
+export const STORY_STATE_VERSION=2;
+export const STORY_QUESTS=Object.freeze([...LEGACY_STORY_QUESTS,...STORY_MAIN_EXPANSION].sort((a,b)=>a.realm-b.realm||(a.id<b.id?-1:a.id>b.id?1:0)));
+export const SIDE_QUESTS=STORY_SIDE_QUESTS;
+export const ALL_STORY_QUESTS=Object.freeze([...STORY_QUESTS,...SIDE_QUESTS]);
+// Endpoints are chapter metadata, not a suffix inferred by consumers. Existing
+// endpoints remain historical proof for entitlements earned before a batch.
+export const STORY_CHAPTERS=Object.freeze([...new Set(LEGACY_STORY_QUESTS.map(q=>q.realm))].map(realm=>{
+ const rows=LEGACY_STORY_QUESTS.filter(q=>q.realm===realm),legacyEndingQuestId=rows.at(-1).id;
+ return Object.freeze({realm,chapter:rows[0].chapter,firstQuestId:rows[0].id,legacyEndingQuestId,endingQuestId:realm===0?'v31.quest.00.20':legacyEndingQuestId});
+}));
+export const STORY_REWARD_BUDGET=STORY_QUESTS.reduce((sum,q)=>sum+q.rewardStones,0);
+export const SIDE_REWARD_BUDGET=SIDE_QUESTS.reduce((sum,q)=>sum+q.rewardStones,0);
+
+const QUESTS=Object.freeze(Object.fromEntries(ALL_STORY_QUESTS.map(q=>[q.id,q])));
+const LEGACY_QUESTS=Object.freeze(Object.fromEntries(LEGACY_STORY_QUESTS.map(q=>[q.id,q])));
+const CHAPTERS=Object.freeze(Object.fromEntries(STORY_CHAPTERS.map(ch=>[ch.realm,ch])));
+const NPCS=Object.freeze(Object.fromEntries(STORY_NPCS.map(npc=>[npc.id,npc])));
+const own=(o,k)=>!!o&&typeof k==='string'&&Object.hasOwn(o,k);
+const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v)&&(Object.getPrototypeOf(v)===Object.prototype||Object.getPrototypeOf(v)===null);
 const int=(n,a=0,b=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(n)&&n>=a&&n<=b;
+const stateOf=c=>own(c?.missions,'story')?c.missions.story:undefined;
+const claimed=(s,id)=>own(s?.claimed,id)&&s.claimed[id]===true;
+const progress=(s,q)=>own(s?.progress,q.id)&&int(s.progress[q.id],0,q.goal)?s.progress[q.id]:0;
+const chapterEnding=q=>CHAPTERS[q.realm]?.endingQuestId===q.id;
+const completionProof=(s,realm,id)=>own(CHAPTERS,realm)&&[CHAPTERS[realm].endingQuestId,CHAPTERS[realm].legacyEndingQuestId].includes(id)&&claimed(s,id)&&progress(s,QUESTS[id])===QUESTS[id].goal;
+const validCompletions=(s,map)=>obj(map)&&Object.keys(map).length<=STORY_CHAPTERS.length&&Object.entries(map).every(([realm,id])=>completionProof(s,realm,id));
+const validNpcs=map=>obj(map)&&Object.keys(map).length<=STORY_NPCS.length&&Object.entries(map).every(([id,value])=>own(NPCS,id)&&value===true);
 
-export const STORY_REWARD_BUDGET=2450;
-export const storyChapterComplete=(c,realm)=>int(realm,0,10)&&c.missions?.story?.claimed?.['v31.quest.'+String(realm).padStart(2,'0')+'.04']===true;
-const newStory=()=>({version:1,progress:{},claimed:{},lastReceipt:null,lastFightNumber:-1});
-function ensureStory(c){
- if(!c.missions)throw Error('Nhật ký nhiệm vụ chưa sẵn sàng.');
- if(c.missions.story&&!validStory(c.missions.story))throw Error('Nhật ký chương truyện không hợp lệ.');
- return c.missions.story??=(newStory());
+export function storyChapterComplete(c,realm){
+ if(!int(realm)||!own(CHAPTERS,String(realm)))return false;
+ const s=stateOf(c),ch=CHAPTERS[realm];
+ if(s?.version===1)return claimed(s,ch.legacyEndingQuestId);
+ return s?.version===STORY_STATE_VERSION&&own(s.completedChapters,String(realm))&&completionProof(s,String(realm),s.completedChapters[realm]);
 }
-const opened=(c,s,q)=>c.stage>=q.legacyMinStage&&(!q.prerequisite||s?.claimed?.[q.prerequisite]===true);
+const newStory=()=>({version:STORY_STATE_VERSION,progress:{},claimed:{},lastReceipt:null,lastFightNumber:-1,completedChapters:{},npcs:{}});
+function checkedStory(c){
+ if(!obj(c.missions))throw Error('Nhật ký nhiệm vụ chưa sẵn sàng.');
+ const s=stateOf(c);
+ if(s!==undefined&&!validStory(s))throw Error('Nhật ký chương truyện không hợp lệ.');
+ return s;
+}
+function ensureStory(c){
+ const s=checkedStory(c);
+ if(s===undefined)return c.missions.story=newStory();
+ if(s.version===STORY_STATE_VERSION)return s;
+ // A conflicting formerly unknown field is preserved by refusing migration,
+ // never by overwriting its contents. Other extension fields pass through.
+ if(own(s,'completedChapters')&&!validCompletions(s,s.completedChapters)||own(s,'npcs')&&!validNpcs(s.npcs))throw Error('Nhật ký có dữ liệu mở rộng chưa tương thích. Bản gốc được giữ nguyên.');
+ const completedChapters={...s.completedChapters};
+ for(const ch of STORY_CHAPTERS)if(claimed(s,ch.legacyEndingQuestId))completedChapters[ch.realm]=ch.legacyEndingQuestId;
+ const upgraded={...s,version:STORY_STATE_VERSION,completedChapters,npcs:{...s.npcs}};
+ if(!validStory(upgraded))throw Error('Không thể cập nhật nhật ký chương truyện. Bản gốc được giữ nguyên.');
+ return c.missions.story=upgraded;
+}
+function opened(c,s,q){
+ if(c.stage<q.legacyMinStage||q.prerequisite&&!claimed(s,q.prerequisite))return false;
+ const ch=CHAPTERS[q.realm];
+ // Preserve the original record DAG for historical saves. New chapter entry
+ // uses the shared completion contract; previously claimed entries stay open.
+ return q.id!==ch.firstQuestId||q.realm===0||claimed(s,q.id)||storyChapterComplete(c,q.realm-1);
+}
 
-// Presentation reads never initialize, reward, or reconcile save state.
-export function storyProgress(c){
- const s=c.missions?.story;
- return STORY_QUESTS.map(q=>{
-  const unlocked=opened(c,s,q),claimed=s?.claimed?.[q.id]===true;
-  const progress=Math.min(q.goal,s?.progress?.[q.id]||0);
-  const ready=unlocked&&!claimed&&(progress>=q.goal||q.event==='storyChoice');
-  return {...q,progress,unlocked,claimed,ready};
+// Presentation reads never initialize, migrate, reward, or reconcile save state.
+export function storyProgress(c,{kind}={}){
+ const s=stateOf(c);
+ return ALL_STORY_QUESTS.filter(q=>!kind||(q.kind||'main')===kind).map(q=>{
+  const unlocked=opened(c,s,q),done=claimed(s,q.id),count=progress(s,q);
+  const ready=unlocked&&!done&&(count>=q.goal||q.event==='storyChoice');
+  return {...q,kind:q.kind||'main',progress:count,unlocked,claimed:done,ready,chapterEnding:chapterEnding(q)};
  });
+}
+const npcAvailable=(c,npc)=>c.stage>=npc.legacyMinStage&&c.journey?.area===npc.areaId&&!c.battle&&!c.journey?.farm?.active;
+export function storyNpcProgress(c){
+ const s=stateOf(c);
+ return STORY_NPCS.map(npc=>({...npc,available:npcAvailable(c,npc),met:own(s?.npcs,npc.id)&&s.npcs[npc.id]===true}));
 }
 
 // Called after a committed area change or battle result. Each battle serial is
 // consumed once, and only defeated enemies in a victorious receipt count.
 export function reconcileStory(c,now=c.lastAt){
  const s=ensureStory(c),f=c.journey?.lastFight,n=c.journey?.fights;
- for(const q of STORY_QUESTS){
-  if(s.claimed[q.id]||!opened(c,s,q))continue;
+ for(const q of ALL_STORY_QUESTS){
+  if(claimed(s,q.id)||!opened(c,s,q))continue;
   if(q.event==='areaEntered'&&c.journey?.area===q.targetId&&(AREAS[q.targetId]?.stage??Infinity)<=c.stage)s.progress[q.id]=q.goal;
-  // A recorded legacy boss victory remains useful; no historical count is
-  // fabricated for ordinary enemies and no currency is granted here.
-  if(q.event==='bossDefeated'&&c.journey?.bosses?.[q.targetId])s.progress[q.id]=q.goal;
+  // Only the original pilot boss objectives accept historical victory flags.
+  // A newly authored encounter requires a new defeated-target receipt.
+  if(q.event==='bossDefeated'&&own(LEGACY_QUESTS,q.id)&&own(c.journey?.bosses,q.targetId)&&c.journey.bosses[q.targetId])s.progress[q.id]=q.goal;
  }
  if(!f||!int(n)||n<=s.lastFightNumber)return s;
- const receipt=typeof f.receipt==='string'?f.receipt:('legacy:'+n+':'+f.at);
+ const receipt=(typeof f.receipt==='string'?f.receipt:('legacy:'+n+':'+f.at)).slice(0,200);
+ s.lastFightNumber=n;
  if(receipt===s.lastReceipt)return s;
- s.lastFightNumber=n;s.lastReceipt=receipt.slice(0,200);
+ s.lastReceipt=receipt;
  if(f.result!=='win')return s;
- const defeated=Array.isArray(f.enemies)?f.enemies.filter(x=>x?.defeated&&own(ENEMIES,x.id)).slice(0,20):own(ENEMIES,f.id)?[{id:f.id}]:[];
- for(const q of STORY_QUESTS){
-  if(s.claimed[q.id]||!opened(c,s,q)||!['enemyDefeated','bossDefeated'].includes(q.event))continue;
+ const defeated=Array.isArray(f.enemies)?f.enemies.filter(x=>x?.defeated===true&&own(ENEMIES,x.id)).slice(0,20):own(ENEMIES,f.id)?[{id:f.id}]:[];
+ for(const q of ALL_STORY_QUESTS){
+  if(claimed(s,q.id)||!opened(c,s,q)||!['enemyDefeated','bossDefeated'].includes(q.event))continue;
   const count=defeated.filter(x=>x.id===q.targetId).length;
-  if(count)s.progress[q.id]=Math.min(q.goal,(s.progress[q.id]||0)+count);
+  if(count)s.progress[q.id]=Math.min(q.goal,progress(s,q)+count);
  }
  return s;
 }
 
-// The state mutation and one-time claim marker are persisted by the shared
-// action transaction. Repeating a claim is a no-op, including after reload.
+// The shared action transaction persists the marker and reward together. All
+// guards precede migration; a rejected or repeated claim leaves state intact.
 export function claimStoryQuest(c,id,now=c.lastAt){
  if(!own(QUESTS,id))throw Error('Chương truyện không tồn tại.');
- const q=QUESTS[id];
- const before=c.missions?.story;
- if(before&&!validStory(before))throw Error('Nhật ký chương truyện không hợp lệ.');
- if(before?.claimed[id])return {id,claimed:false,rewardStones:0,reason:'already_claimed'};
+ const q=QUESTS[id],before=checkedStory(c);
+ if(claimed(before,id))return {id,claimed:false,rewardStones:0,reason:'already_claimed'};
  const row=storyProgress(c).find(x=>x.id===id);
  if(!row.ready)throw Error(!row.unlocked?'Hãy hoàn thành chương trước và đạt cảnh giới yêu cầu.':'Mục tiêu chương truyện chưa hoàn thành.');
  const stones=String(BigInt(c.stones)+BigInt(q.rewardStones));
  const s=ensureStory(c);
+ // Fence any pending result before the claim unlocks its successor. One fight
+ // cannot retroactively complete a quest that was locked when it occurred.
+ reconcileStory(c,now);
  s.progress[id]=q.goal;s.claimed[id]=true;c.stones=stones;
- const message='Chương truyện · '+q.objective+' (+'+q.rewardStones+' linh thạch).';
+ if(chapterEnding(q)&&!own(s.completedChapters,String(q.realm)))s.completedChapters[q.realm]=id;
+ const message=(q.kind==='side'?'Chuyện bên đường · ':'Chương truyện · ')+q.objective+' (+'+q.rewardStones+' linh thạch).';
  log(c,'system',message,now);
  reconcileStory(c,now);
  return {id,claimed:true,rewardStones:q.rewardStones,message,chapterComplete:storyChapterComplete(c,q.realm)};
 }
 
+export function talkStoryNpc(c,id,now=c.lastAt){
+ if(!own(NPCS,id))throw Error('Nhân vật chưa có trong đồ giám.');
+ const npc=NPCS[id],before=checkedStory(c);
+ if(!npcAvailable(c,npc))throw Error('Hãy đến đúng khu vực và kết thúc trận hoặc phiên săn trước khi trò chuyện.');
+ const quests=ALL_STORY_QUESTS.filter(q=>q.event==='npcTalked'&&q.targetId===id&&!claimed(before,q.id)&&opened(c,before,q)&&progress(before,q)<q.goal);
+ const met=own(before?.npcs,id)&&before.npcs[id]===true;
+ if(met&&!quests.length)return {id,talked:false,progressed:[],dialogue:npc.dialogue,rewardStones:0,reason:'already_met'};
+ const s=ensureStory(c);s.npcs[id]=true;
+ for(const q of quests)s.progress[q.id]=q.goal;
+ log(c,'system','Trò chuyện cùng '+npc.name+'.',now);
+ return {id,talked:true,progressed:quests.map(q=>q.id),dialogue:npc.dialogue,rewardStones:0};
+}
+
+export function deliverStoryQuest(c,id,now=c.lastAt){
+ if(!own(QUESTS,id)||QUESTS[id].event!=='itemDelivered')throw Error('Nhiệm vụ không yêu cầu giao vật phẩm.');
+ const q=QUESTS[id],before=checkedStory(c);
+ if(claimed(before,id)||progress(before,q)===q.goal)return {id,delivered:false,items:{},rewardStones:0,reason:'already_delivered'};
+ if(!opened(c,before,q))throw Error('Hãy hoàn thành nhiệm vụ trước và đạt cảnh giới yêu cầu.');
+ if(c.battle||c.journey?.farm?.active||c.journey?.area!==q.areaId||q.npcId&&(!own(NPCS,q.npcId)||!npcAvailable(c,NPCS[q.npcId])))throw Error('Hãy đến đúng khu vực và kết thúc trận hoặc phiên săn trước khi giao vật phẩm.');
+ if(!own(GOODS,q.targetId)||protectedStack(c,q.targetId)||c.trades?.favorite?.[q.targetId])throw Error('Vật phẩm đang khóa, yêu thích hoặc được bảo vệ.');
+ if(!int(c.inventory?.[q.targetId],q.goal,999999999))throw Error('Chưa đủ vật phẩm để giao trọn yêu cầu.');
+ // take() updates quantity, quality lots and alchemy marks together. Commit the
+ // affected fields only after every debit and the quest marker have succeeded.
+ const draft=structuredClone(c),s=ensureStory(draft);
+ take(draft,q.targetId,q.goal);
+ s.progress[id]=q.goal;
+ if(q.npcId)s.npcs[q.npcId]=true;
+ log(draft,'system','Đã giao '+q.goal+' '+GOODS[q.targetId].name+' · '+q.objective+'.',now);
+ c.inventory=draft.inventory;c.trades.qualities=draft.trades.qualities;c.trades.marks=draft.trades.marks;
+ c.missions.story=draft.missions.story;c.logs=draft.logs;
+ return {id,delivered:true,items:{[q.targetId]:q.goal},rewardStones:0};
+}
+
 export function validStory(s){
- if(!obj(s)||s.version!==1||!obj(s.progress)||!obj(s.claimed)||!int(s.lastFightNumber,-1)||!(s.lastReceipt===null||typeof s.lastReceipt==='string'&&s.lastReceipt.length<=200))return false;
- if(Object.keys(s.progress).length>44||Object.keys(s.claimed).length>44)return false;
- if(!Object.entries(s.progress).every(([id,n])=>own(QUESTS,id)&&int(n,0,QUESTS[id].goal)))return false;
- if(!Object.entries(s.claimed).every(([id,v])=>own(QUESTS,id)&&v===true))return false;
- // An imported chapter cannot bypass its prerequisites or create a claim
- // without the associated completed objective. Unknown extension keys remain.
- return Object.keys(s.claimed).every(id=>s.progress[id]===QUESTS[id].goal&&(!QUESTS[id].prerequisite||s.claimed[QUESTS[id].prerequisite]===true));
+ if(!obj(s)||!['version','progress','claimed','lastReceipt','lastFightNumber'].every(k=>own(s,k))||![1,STORY_STATE_VERSION].includes(s.version)||!obj(s.progress)||!obj(s.claimed)||!int(s.lastFightNumber,-1)||!(s.lastReceipt===null||typeof s.lastReceipt==='string'&&s.lastReceipt.length<=200))return false;
+ const catalog=s.version===1?LEGACY_QUESTS:QUESTS,capacity=Object.keys(catalog).length;
+ if(Object.keys(s.progress).length>capacity||Object.keys(s.claimed).length>capacity)return false;
+ if(!Object.entries(s.progress).every(([id,n])=>own(catalog,id)&&int(n,0,catalog[id].goal)&&(catalog[id].event!=='itemDelivered'||n===0||n===catalog[id].goal)))return false;
+ if(!Object.entries(s.claimed).every(([id,v])=>own(catalog,id)&&v===true&&progress(s,catalog[id])===catalog[id].goal&&(!catalog[id].prerequisite||claimed(s,catalog[id].prerequisite))))return false;
+ if(s.version===1)return true;
+ if(!own(s,'completedChapters')||!validCompletions(s,s.completedChapters)||!own(s,'npcs')||!validNpcs(s.npcs))return false;
+ // A completion marker preserves entitlement across future catalog batches;
+ // it must be backed by a fully claimed current or historical ending quest.
+ if(!STORY_CHAPTERS.every(ch=>!claimed(s,ch.endingQuestId)||own(s.completedChapters,String(ch.realm))))return false;
+ return STORY_CHAPTERS.every(ch=>ch.realm===0||!claimed(s,ch.firstQuestId)||storyChapterComplete({missions:{story:s}},ch.realm-1));
 }

@@ -2,7 +2,7 @@
 
 **Trạng thái: bản tích hợp phát triển, còn thiếu phạm vi và nghiệm thu. Không phải 20/20 hoàn tất.** Mỗi gói đã có phần thực thi hoặc công cụ hỗ trợ, nhưng báo cáo này không chứng nhận bất kỳ gói nào đạt toàn bộ specification.
 
-Runtime `0.4.10`, save `8`, DB `3`. Kiểm kê source `3296f85733ce54eebe44b0fe2c99d09bac8966acab9c0725ae03bed36fe1cc06` (102 file dưới dist); nguồn không đổi trong lúc kiểm kê. Đây là hash file, không phải kết quả CI trên commit.
+Runtime `0.4.10`, save `8`, DB `3`. Kiểm kê source `4c057abc3e471ebca80ce50b914062fadcb74c1592f874074f5c2f409fd15c0d` (103 file dưới dist); nguồn không đổi trong lúc kiểm kê. Đây là hash file, không phải kết quả CI trên commit.
 
 ## Catalog đang chạy
 
@@ -15,7 +15,7 @@ Runtime `0.4.10`, save `8`, DB `3`. Kiểm kê source `3296f85733ce54eebe44b0fe2
 | Đồng hành | 44 thú; 16 khôi; 5 chiến linh; 12 trận; 8 pháp bảo | Giữ ID legacy; catalog owner mới chưa hoàn chỉnh |
 | Kinh mạch / tông môn | 20 =12+8; 10 tông môn | Không tặng tiến độ khi import |
 | Thế giới | 11 vùng; 241 địch | 55 vùng; 300 địch; 110 trial; 200 NPC mục tiêu |
-| Cốt truyện | 44 quest / 11 chương; lifetime2450LT | 220 chính +330 phụ; legacy mq không dùng để lấp số |
+| Cốt truyện | 60 chính +22 phụ / 11 chương; 11 NPC; lifetime2972LT | 220 chính +330 phụ; legacy mq không dùng để lấp số |
 | Đan / nghề | 30 đan ×6 grade; 30 recipe đan; 8 nghề; 277 recipe tổng | 24 tool slots chưa có; 8 tool definitions không phải slot |
 | Mỹ thuật | 8 file ảnh, 2 font, 41 glyph SVG inline | 3200 asset mục tiêu; file JS/CSS trong shell không phải art |
 
@@ -41,7 +41,7 @@ Toàn bộ ID, consumer, file asset/hash nằm trong [RUNTIME_INVENTORY.json](RU
 | R14 Đạo thể/kinh mạch | 20 tuyến gồm 12 chính kinh và 8 kỳ mạch legacy; DAG/gate/cost theo depth. Dùng chung offer/perform và candidate Quick; Chu Thiên vẫn kiểm đúng 8 ID cũ đạt tầng3. | DAG không vòng, không bypass, cost/debit chất lượng, mở mạch9 không mất bonus legacy. | Đạo thể/linh căn mở rộng giữ adapter legacy; không có thêm full catalog ngoài các tuyến đã giao. |
 | R15 Bách Nghệ/kinh tế | 8 nghề, 277 recipe runtime gồm 30 recipe đan mới, 30 dược liệu và 20 quặng. Queue escrow/claim, chi phí/thời gian dương, luật material protection và phẩm chất. | 34 focused tests; ledger/cost/retry; profile tự kiếm ngày1/7/30/90 và profile học đan 7 ngày có kết quả. Bằng chứng 90 ngày có source đổi trong lúc chạy, không dùng cho release exact-SHA. | 24 tool slots chưa có (8 tool definitions không phải24 slot). Mọi vòng kinh tế, toàn bộ build/độ khó và pacing35% chưa xác nhận; chạy lại mô phỏng sau freeze. |
 | R16 Sơn Hà/tông môn | 11 vùng/241 enemy runtime giữ ID; 10 tông môn gồm5 legacy+5 mới có gate/consumer thật. Mốc đội hình/chương gắn vào world/enemy hiện hữu. | 10 sect gate, 11 chapter reachability và target FK; battle/hunt có contract cap. | 44 vùng để đạt55; 110 trial catalog chưa có; pilot11 trial chưa kích hoạt thưởng. |
-| R17 Cốt truyện/đồ giám | 44 quest/11 chương V3.1 đã nối event vùng/hạ địch/boss/choice và reward thật. Lifetime reward2450LT, receipt/serial, legacyboss, claim atomic; mq/daily/weekly giữ namespace riêng. | Toàn DAG reachable, defeated target thật, hook trận thật, reward once, legacyclaims độc lập. | 176 main để đạt220, 330 side quest, 200 NPC và hội thoại đầy đủ;22 side pilot chưa bật. |
+| R17 Cốt truyện/đồ giám | 60 main/22 side/11 NPC có mục tiêu, hội thoại và handler thật; 44 main và 22 side pilot giữ ID. Chương đầu có20 main; endpoint metadata thay suffix .04. Thưởng trọn đời 2620LT main +352LT side; save8/DB3 giữ nguyên, storyv2 đọc được v1 và giữ quyền chương cũ. | DAG, catalog references, one-time reward, delivery với bảo vệ/lô phẩm chất, NPC replay, receipt và tương thích save được ghi theo candidate trong R17_QA.json. | Còn 160 main, 308 side, 189 NPC; cân bằng tự kiếm dài hạn, browser/PWA và CI đúng SHA chưa được thay thế bằng Node tests. Bản vá chờ phê duyệt; chưa commit, push hoặc phát hành. |
 | R18 Mỹ thuật | File ảnh/font có thật; inline SVG fallback và frame rarity tái dùng; banner lazy loading. Shell manifest từ byte thật có path/hash/provenance; cache version theo nội dung. | HTTP mọi file runtime và5 image source đang render không404; asset byte/hash nằm trong inventory. | Mục tiêu3200 art chưa có;690 ID manifest thiết kế không phải690 file. Không khẳng định license ngoại sinh mới; cần browser/PWA update và asset mapping mọi catalog tương lai. |
 | R19 AUTO/offline/save | Savev8/DB3, writer lease+epoch+nonce, transaction save/backup/receipt, import preview/recovery. Giữ raw migration và unknown extension; chặn future schema; canonical carry; bounded settlement cùng handler. | 14 independent Node contract tests: carry/future/roundtrip/lease helper, simulated transactional retry và timed rate/ATK/HP expiry. 42/42 trong lượt combat/save/squad/turns/dao cuối; action/pill/companion partition có bằng chứng riêng; IndexedDB thực do tích hợp cuối bổ sung, không suy từ test double. | Browser nhiều tab/crash/quota/abort/raw archive readback và PWA/account isolation. Timed modifier đã có test batch/step và không hồi máu khi hết hạn; CI đúng SHA cuối vẫn cần chạy. |
 | R20 QA/Preview | Có test runtime theo lane, báo cáo kinh tế/CPU và script UI render/browser. Workflow kiểm test/lint/build và build Preview; dữ liệu QA chỉ synthetic. | Các evidence tại mỗi lane là local working-tree hoặc source hash ghi rõ; không thay required CI exact SHA. | CI xanh đúng commit cuối; Preview live smoke/auth; thiết bị/browser/PWA/FPS; gate A–I còn mở. Không suy diễn quyền hoặc trạng thái Beta/STABLE từ kết quả local. |
@@ -176,13 +176,13 @@ Mã: `dist/game/world.js`, `dist/game/systems.js`, `dist/game/hunt.js`, `dist/ga
 
 Bằng chứng: `docs/master-v32/PROGRESSION_QA.json`, `docs/master/R02_R03_R04_R08_IMPLEMENTATION.md`.
 
-### R17 — STORY_PARTIAL_RUNTIME
+### R17 — R17_BATCH_01_03_REVIEW_PENDING
 
 Phụ thuộc: R16.
 
-Mã: `dist/game/master/story.js`, `dist/game/missions.js`, `dist/game/codex.js`, `dist/ui/master-views.js`, `dist/app.js`, `tests/master-progression.test.js`.
+Mã: `dist/game/master/story.js`, `dist/game/master/story-content.js`, `dist/game/master/battle-unlocks.js`, `dist/game/master/actions.js`, `dist/game/storage.js`, `dist/ui/master-views.js`, `tests/master-story-r17.test.js`, `tests/master-story-ui.test.js`.
 
-Bằng chứng: `docs/master-v32/PROGRESSION_QA.json`.
+Bằng chứng: `docs/master-v32/R17_QA.json`.
 
 ### R18 — EXISTING_ASSETS_RESTORED_PARTIAL
 
@@ -213,5 +213,5 @@ Bằng chứng: `docs/master-v32/UI_RENDER_QA.json`, `docs/master-v32/BROWSER_QA
 - Node render/HTTP kiểm tra chuỗi HTML, module và file; không đo layout, overflow, thao tác, accessibility hoặc IndexedDB trong browser. Browser local bị chặn do thiếu binary và CDN tải chuẩn trả HTTP 403.
 - LC mới ở chế độ shadow, chưa thay công thức LC chính/Quick; yêu cầu LC bắt buộc cho unlock mới chưa kích hoạt.
 - 90 ngày kinh tế có source đổi trong lúc chạy; profile học đan 7 ngày chế 13 viên = 6 dùng + 6 bán + 1 Hoàn mỹ giữ lại, nhưng chưa chứng minh pacing ≤35%.
-- Không tạo ID giả để đạt 1000 item / 600 skill / 3200 asset / 300 enemy / 200 NPC / 220 main / 330 side / 110 trial / 55 area. Các pilot 80 gear / 12 skill / 22 side / 11 trial chưa đủ contract được giữ ngoài runtime.
+- Không tạo ID giả để đạt 1000 item / 600 skill / 3200 asset / 300 enemy / 200 NPC / 220 main / 330 side / 110 trial / 55 area. Các pilot 80 gear / 12 skill / 11 trial chưa đủ contract được giữ ngoài runtime. 22 side pilot có handler trong lô R17; phần còn thiếu tiếp tục ghi riêng.
 - CI đúng SHA, Preview thật, kiểm mobile/PWA, crash/quota/two-tab và gate phát hành phải nằm trong checkpoint tích hợp cuối. Chứng cứ ở đây không tự mở Beta hoặc STABLE.
