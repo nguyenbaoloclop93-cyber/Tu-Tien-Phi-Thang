@@ -1,0 +1,51 @@
+# TTPT-COMBAT-EXPANSION-001 — Ma trận nghiệm thu tiếp nối
+
+## Giai đoạn 1 — Đối chiếu tại cdedc63
+
+- Nhánh `development/ttpt-combat-expansion-001` trên GitHub và checkout cùng trỏ đến `cdedc63acddd26c930f8736e5dbcf564189bcad5`. Cây nguồn Git `e741fb523e2fef91741978995bc43a8804bae5c4`.
+- Đã xác minh SHA-256 của 679 tệp theo manifest. Runtime `845cbf8a18f229f32377c7d9b5a6966393258c8f3b55422678461a1ad580f337`.
+- [CI tại checkpoint](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48873799711) hoàn tất thành công. 1.858 hồi quy và bằng chứng trình duyệt được ghi trong [checkpoint trước](../TTPT_COMBAT_EXPANSION_001.md). CI xác nhận phạm vi bộ thử đã chạy.
+- SHA-256 của bản Master Prompt đối chiếu `fd7d63701c4b0bb43a1a82a7bff21d844169a489413a39b90a89ea3617969818`. Judge các mục II–XX cùng với lệnh tiếp nối của chủ dự án. Số giai đoạn dưới đây theo lệnh tiếp nối.
+
+| Trạng thái | Cách áp dụng |
+| --- | --- |
+| COMPLETED | Có triển khai đầy đủ cho hàng tương ứng và có bằng chứng cùng phạm vi. |
+| PARTIAL | Có triển khai hoặc bằng chứng cho một phần phạm vi. |
+| NOT_IMPLEMENTED | Luồng gameplay hoặc đầu ra yêu cầu chưa tồn tại. |
+| NOT_VERIFIED | Có đường thực thi, chưa đủ bằng chứng bắt buộc để nghiệm thu. |
+| FAILED | Phép kiểm đã thực hiện cho kết quả sai yêu cầu. |
+
+| Giai đoạn / mục Master | Yêu cầu | Trạng thái tại cdedc63 | Bằng chứng / phần còn thiếu |
+| --- | --- | --- | --- |
+| Chung · II | Lời chào, hướng dẫn 12 bước có quay lại/bỏ qua, tô sáng, lưu tiến độ và cẩm nang 13 chủ đề có tìm kiếm | COMPLETED | `immortal-guide`, kiểm thử đơn vị và Chromium 375 px, CT-17. |
+| 2 · V | Tu luyện, đổi trang, một trận đang chạy, tiếp tục khi tải lại | COMPLETED | `engine` và `settleSlot`; kiểm thử CT-04, CT-05 và fixture trình duyệt R22. |
+| 2 · V | Đột phá thủ công khi đang đánh, đúng biên nhận | COMPLETED | CT-01 trên trận R22 đang lưu. Thử lại trả biên nhận cũ. |
+| 2 · V | Mặc/tháo, cường hóa, cập nhật chỉ số và bảo toàn HP/MP | COMPLETED | CT-02, CT-03, CT-07 cho từng món trong trận model 2. |
+| 2 · V | Tinh luyện khi đang đánh | FAILED | Guard của `refineGear` và `refineQuick` từ chối cả trận model 2. |
+| 2 · V | Dùng đan trong trận | COMPLETED | CT-06 cho Hồi Linh Đan và kiểm soát thời gian hồi. |
+| 2 · V | Học/nâng công pháp, quản lý linh thú và nâng động phủ | PARTIAL | Đã có hành động công pháp/linh thú, nhưng snapshot trận chưa theo các thay đổi tương ứng; động phủ dùng cổng hòa bình. |
+| 2 · V | Luyện đan, mua bán, mở rộng túi và nhận nhiệm vụ trong trận | PARTIAL | Có giao dịch trên những luồng theo quy tắc hiện hành. Chưa có mua dung lượng và ma trận tổ hợp đầy đủ. |
+| 2 · V | Thủ công/tự động dùng chung engine, tạm dừng, tiếp tục, rút lui | PARTIAL | Có xuất chiến, săn, rút lui; nút hiện tại ẩn diễn biến, chưa tạm dừng mô phỏng hay ra lệnh kỹ năng. |
+| 3 · III | Thông tin tu luyện, nguồn tăng tốc, ETA, các trạng thái và điều kiện | PARTIAL | `cultivate-view` và `optimization-views` hiển thị thông tin chính. Cần xác minh ma trận trạng thái, số lớn và giao diện mới. |
+| 3 · IV | Xác nhận đột phá, ước tính chỉ số, hiệu ứng, kết quả và chế độ giảm/tắt | PARTIAL | Có báo giá thực và bảng trước/sau trong phiên. Chưa có dự báo chỉ số và hiệu ứng theo từng cảnh giới. |
+| 3 · V–VI | Thanh trạng thái, bảng chiến đấu, kết quả, chiến lợi phẩm | PARTIAL | Thanh thu nhỏ và bảng kết quả đã kiểm trên Chromium. Còn thiếu các điều khiển chiến đấu và thông tin kết quả mở rộng. |
+| 3 · XV | Desktop/mobile, Thiên Đạo UI 2.0, hỗ trợ đọc và hiệu ứng nhẹ | PARTIAL | Có hệ màu và ảnh cho một số luồng. Thiết kế và đo hiệu năng toàn bộ luồng mới chưa đủ. |
+| 4 · VII | 9 phẩm chất, chỉ số/hành vi riêng, trọng số sau mở khóa | NOT_IMPLEMENTED | Hạng vai trò R22 hiện không phải phẩm chất độc lập. |
+| 4 · VIII | Cấp độ, cảnh giới, loại, vai trò, hồ sơ và điều kiện xuất hiện | PARTIAL | 300 quái, 55 khu vực và các hạng thường/tinh anh/thủ lĩnh/boss/ẩn. Còn thiếu phân loại và hành vi mở rộng. |
+| 4 · IX | 8 độ khó, gợi ý theo sức mạnh, khóa khi đang đánh, hệ số an toàn | PARTIAL | Có cài đặt độ khó cũ và cổng chặn trong trận. 8 mức mới và kiểm cân bằng còn thiếu. |
+| 5 · XII | Tìm, sắp xếp, lọc, khóa, thích, bảo vệ, thao tác hàng loạt | PARTIAL | Có các chức năng túi cũ và bảo vệ đồ. Cần phủ toàn bộ nhóm, lưới ô và cách hiển thị đầy đủ. |
+| 5 · XIII | 11 cấp, 2.000 ô, gói +10/+25/+50/+100 và bảo toàn dung lượng | NOT_IMPLEMENTED | Dung lượng trang bị cũ là 150, reader R22 chấp nhận tối đa 180. |
+| 5 · XIII | Cộng dồn đúng ID/phẩm chất, kho chờ, ngưỡng cảnh báo, đầy cả hai thì dừng | PARTIAL | Đã có lô vật phẩm theo phẩm/đan văn, chưa có giới hạn ô và kho chiến lợi phẩm chung. |
+| 6 · X | Thưởng chắc chắn/ngẫu nhiên/lần đầu/độc quyền, nhiều lượt, tỷ lệ và điều kiện chính xác | PARTIAL | Có bảng chiến lợi phẩm theo quái và lịch sử nhận thưởng. Chưa đủ các phân phối mới và hiển thị xác suất sau hiệu chỉnh. |
+| 6 · X | Phẩm chất vật phẩm và Thiên Đạo Chiếu Cố | PARTIAL | Có phẩm vật phẩm hiện hành. Thiếu quy tắc bảo hiểm có biên nhận. |
+| 6 · XI | 610+ vật phẩm có công dụng thực, đủ các nhóm mục tiêu | NOT_VERIFIED | Có nhiều ID trong catalog. Chưa kiểm đủ công dụng, nguồn nhận và số lượng theo từng nhóm. |
+| 7 · XIV | Trảm Yêu Nhật Ký, thắng/thua, boss, sát thương, kỷ lục, chiến lợi phẩm, tốc độ săn | PARTIAL | Có sự kiện chiến đấu, kết quả trận và tổng kết săn. Cần đối chiếu các thống kê tổng hợp và kỷ lục. |
+| 7 · XIV | Ngày, tuần, tháng, toàn thời gian và phiên săn | PARTIAL | Tu Hành Ký có các kỳ, chưa có đầy đủ số liệu chiến đấu theo kỳ. |
+| 8 · XVI | 8 hồ sơ ở ngày 1/7/30/90/180/365, so sánh trước/sau | PARTIAL | Có 48 quan sát đường cơ sở. Chưa có kết quả của đầy đủ các hệ mới. |
+| 8 · XVI | Lạm phát, lực chiến, giá túi, đồ hiếm, 2.000 ô, săn dài hạn và cạnh tranh giao dịch | NOT_VERIFIED | Cần đo trên ứng dụng tích hợp và dữ liệu chơi thực thi, gồm CT-16/20/21/24. |
+| 9 · XVII | Save 8, DB3, OPT6, tách kho R22 và mở rộng, snapshot và phục hồi độc lập | COMPLETED | `expanded-save`, `verify-expansion-storage`, Chromium chạy client R22 bất biến cùng origin. Bằng chứng dùng nhân vật QA. |
+| 9 · XVII/XIX | Hồi quy, nhập/xuất, nhiều tab, quota, bảo toàn phần thưởng/thuộc tính chưa biết cho hệ mới | PARTIAL | Đã qua 1.858 bài ở checkpoint và tích hợp kho. Còn thiếu bằng chứng tổng thể trên đầy đủ tính năng. |
+| 9 · XVIII–XIX | CT-01–25, Gate A–I, không có lỗi P0/P1 | NOT_VERIFIED | Các CT 01–07, 17–19 có chứng cứ theo phạm vi trước. Các CT 08–16 và 20–25 phải đánh giá lại trên dữ liệu tích hợp. |
+| 10 · XX | RC, SHA/tree/runtime, CI, báo cáo kiểm thử/cân bằng/bảo toàn, changelog và checkpoint | NOT_IMPLEMENTED | RC chỉ hình thành khi toàn bộ gate bắt buộc có bằng chứng. |
+
+Giai đoạn 1 hoàn thành việc đối chiếu. Cột tại cdedc63 là mốc lịch sử, các phần dưới đây ghi riêng thay đổi và bằng chứng tiếp nối.
