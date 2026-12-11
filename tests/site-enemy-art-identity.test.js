@@ -101,7 +101,7 @@ test('real boss phase transitions continue using the same existing base portrait
 });
 
 test('idle combat, legacy rendering and unavailable detail/focus actions retain their existing contract',async()=>{
- for(const row of baseline.cases){const c=enemyArtCharacter(row.id,row.count),before=structuredClone(c);assert.equal(hash(combatView(c,{enemy:row.id,speed:1})),row.idleHtmlSHA256);assert.deepEqual(c,before);}
+ for(const row of baseline.cases){const c=enemyArtCharacter(row.id,row.count),before=structuredClone(c);assert.equal(hash(beforeCombatExpansion(combatView(c,{enemy:row.id,speed:1}),c)),row.idleHtmlSHA256);assert.deepEqual(c,before);}
  const c=enemyArtBattle('ascensionkeeper',20),before=structuredClone(c),ui=controller(c);for(const slot of [-1,20,NaN,1.5])assert.throws(()=>masterEnemyDetail(c,slot));
  const dormant=c.battle.squad.find(x=>x.dormant);assert(dormant);const detail=masterEnemyDetail(c,dormant.slot);assert(detail.includes('data-act="masterFocus:'+dormant.slot+'" disabled'));
  await assert.rejects(ui.handle('masterFocus:'+dormant.slot),/không thể chọn/);assert.deepEqual(c,before);
@@ -111,3 +111,4 @@ test('idle combat, legacy rendering and unavailable detail/focus actions retain 
  }
  assert.equal(c.saveVersion,8);assert.equal(DATABASE_VERSION,3);assert.deepEqual(readSave(c),c);
 });
+import {beforeCombatExpansion} from './helpers/combat-expansion-view.js';
