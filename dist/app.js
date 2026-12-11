@@ -580,8 +580,8 @@ async function doAct(command) {
   if (a === 'train') {
     await mutate(setTraining)
   }
-  if (a === 'fight') {
-    await mutate((c, t) => startBattle(c, id, t))
+  if (a === 'fight' || a === 'fightWorld') {
+    await mutate((c, t) => startBattle(c, id, t, false, undefined, {world:a==='fightWorld'}))
   }
   if(a==='retreat')await mutate(retreat);
   if (a === 'sell' || a === 'use') {

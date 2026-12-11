@@ -43,3 +43,9 @@ Rollback mã vận hành là triển khai lại phiên bản trước trên đú
 - PARTIAL. Trận thường trong kho mở rộng có thể chọn đánh thường, kỹ năng nền, đạo thuật và kỹ năng Master trong loadout. Hành động nhập hàng đợi một lượt, quyết toán qua engine khi tới lịch. Điều kiện, MP và hồi chiêu được kiểm lại ở mốc thực thi. Kỹ năng phản ứng và các lượt của đối thủ vẫn đi theo lịch.
 - Linh thú và khôi lỗi thường có thể đổi hoặc thu hồi ở mốc xử lý tiếp theo. Đổi qua lại giữ HP đã mất theo từng UID và dùng cùng lịch lượt của trận. Trận có chủ thể Master hoặc bằng chứng tiến trình vẫn giữ quy tắc lớp chủ thể cũ để tránh gán sai công lao hoặc đặt lại hồi chiêu.
 - 21 phép thử đích đạt, gồm thực thi sau reload, giữ điều kiện và timeline, đổi linh thú mà không hồi HP đã mất và oracle R22. Các guard luyện đan/chủ thể nâng cao chưa hoàn tất V2.
+
+## Giai đoạn 3 · Chủng loại và Boss
+
+- COMPLETED trong phạm vi các trận mới dùng hồ sơ mở rộng. 12 chủng loại lấy từ danh mục quái hiện có với bộ cơ chế kháng hiệu ứng, giảm sát thương, tốc độ hoặc chỉ số tấn công riêng. Giữ chín phẩm chất và tám độ khó. Các quái có hồ sơ loại và vai trò lưu cùng trận.
+- Tiểu Boss, Đại Boss, Boss ẩn và Boss thế giới có ấn trang bị theo nhóm, chỉ cấp một lần mỗi nhóm, có chỉ số chủ động thực. Boss thế giới dùng một trận đơn tại vùng cao với độ khó Thiên kiếp trở lên, tối đa một chiến thắng mỗi ngày UTC+7.
+- 12 kiểm thử đích qua, gồm hành vi của 12 loại, chiến đấu và thưởng thật trên trận Boss QA, tải lại, giới hạn tham gia và ngăn nhận lại ấn. Cân bằng dài hạn với Boss thế giới vẫn thuộc Gate E.

@@ -1,6 +1,6 @@
 // Finish an application-shell update before importing modules from a saved shell.
 // Character records and account preferences are never changed by this bootstrap.
-const RELEASE = '0.4.27-dev-ttpt-final-manual-battle';
+const RELEASE = '0.4.27-dev-ttpt-final-monster-families';
 if(new URLSearchParams(location.search).get('save')==='expansion'){
   document.querySelector('#enter-account').href='/signin-with-chatgpt?return_to=%2F%3Fsave%3Dexpansion';
 }

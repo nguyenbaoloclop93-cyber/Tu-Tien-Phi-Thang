@@ -30,7 +30,8 @@ export function battleDropChance(c,b,row){
 
 export function rewardDrawPlan(c,b,enemy,area){
  if(!b.rewardPolicy)return null;
- const [min,max]=quantityBands[enemy.rank]??(area.realm>=5?[10,18]:[7,12]);
+ const role=b.monsterIdentity?.role;
+ const [min,max]=role==='world'?[15,25]:quantityBands[enemy.rank]??(role==='major'||area.realm>=5?[10,18]:[7,12]);
  const table=enemy.loot.filter(row=>row.id!=='bossJade'&&(GOODS[row.id]||row.id==='gear'||row.id==='relic')&&
   (!row.condition||row.condition==='win'||row.condition===enemy.rank)).map(row=>{
    const weight=battleDropChance(c,b,row);

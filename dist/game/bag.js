@@ -3,6 +3,7 @@ import {catalog} from './trades/catalog.js';
 import {RECIPES} from './trades/production.js';
 import {score, saleValue, wornSlot,ownerAssignment,cleanGear} from './equipment.js';
 import {STAGES} from './data.js';
+import {BOSS_MARKS} from './monster-families.js';
 
 const folded = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('đ','d');
 const compare = new Intl.Collator('vi',{numeric:true}).compare;
@@ -63,7 +64,7 @@ export function bagRows(c){
    rows.push({id,key:grade<0?id:id+'@'+grade+(mark===null?'':'@'+mark),mark,name:m.name,n:quantity,q:m.rarity,grade,level:(x?.stage||0)+1,realm:STAGES[x?.stage||0].realm,type:m.category,sub:x?.kind||x?.category||m.effect||m.category,icon:m.icon||'layers',element:x?.element||'',value:m.price,power:0,plus:0,at:j.received[id]?.at||c.createdAt,source:j.received[id]?.source||'Hành trang ban đầu',locked:!!j.locked[id],usable:!!m.effect&&c.stage>=(x?.stage||0)&&!j.locked[id],used:false});
   }
  }
- for(const g of j.gear){const m=GEAR[g.base],ws=wornSlot(c,g.uid),assigned=ownerAssignment(c,g.uid);rows.push({id:g.uid,key:g.uid,name:m.name+(g.plus?' +'+g.plus:''),n:1,q:g.rarity,grade:g.crafted?g.rarity:-1,level:g.level,realm:STAGES[m.stage].realm,type:m.slot==='relic'?'relic':'gear',sub:SLOTS[m.slot]||m.kind,slotName:ws?EQUIP_SLOTS[ws]?.name||'':assigned?assigned.owner+' · '+assigned.slot:'',element:c.trades?.relic?.uid===g.uid?c.trades.relic.element:(catalog[g.artisan?.gem]?.element||m.element||''),icon:m.icon,power:score(g),value:saleValue(g),plus:g.plus,source:g.source,at:g.at,used:!!assigned,locked:g.locked,usable:c.stage>=m.stage&&(!m.ownerType||m.ownerType==='character')});}
+ for(const g of j.gear){const m=GEAR[g.base],ws=wornSlot(c,g.uid),assigned=ownerAssignment(c,g.uid);rows.push({id:g.uid,key:g.uid,name:m.name+(g.plus?' +'+g.plus:'')+(g.bossMark?' · '+BOSS_MARKS[g.bossMark.role].name:''),n:1,q:g.rarity,grade:g.crafted?g.rarity:-1,level:g.level,realm:STAGES[m.stage].realm,type:m.slot==='relic'?'relic':'gear',sub:SLOTS[m.slot]||m.kind,slotName:ws?EQUIP_SLOTS[ws]?.name||'':assigned?assigned.owner+' · '+assigned.slot:'',element:c.trades?.relic?.uid===g.uid?c.trades.relic.element:(catalog[g.artisan?.gem]?.element||m.element||''),icon:m.icon,power:score(g),value:saleValue(g),plus:g.plus,source:g.source,at:g.at,used:!!assigned,locked:g.locked,usable:c.stage>=m.stage&&(!m.ownerType||m.ownerType==='character')});}
  for(const x of rows){x.favorite=favorite(c,x.id);x.pin=!!j.bagPins?.[x.id];x.fresh=c.lastAt-x.at<=300000;}
  return rows;
 }

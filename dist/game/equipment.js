@@ -21,6 +21,7 @@ export const GEMS = Object.freeze({
 });
 
 import {bagEnabled,bagSpaceRemaining,ensurePurchaseRoom,parkLoot,receivePurchaseStack} from './bag-space.js';
+import {BOSS_MARKS} from './monster-families.js';
 const TEMPER_POOL=['crit','pierce','accuracy','statusResist','leech','dodge','elemental','critDamage','resist'];
 const PERCENT_FLAT_CHECK=new Set(['hp','mana','atk','def','speed','regen']);
 
@@ -47,6 +48,8 @@ export function gearValues(g,plus=g.plus,refine=(g.refine||0)){
   }
  }
  for(const [k,v] of Object.entries(craftedStats(g)))out[k]=(out[k]||0)+v;
+ const mark=BOSS_MARKS[g.bossMark?.role];
+ if(mark)out[mark.stat]=(out[mark.stat]||0)+mark.value;
  return applyGearUpgrades(g,out);
 }
 export function makeGear(c,base,rarity,source,t,randomState=c,{park=false}={}){const spec=GEAR[base];if(!spec)throw Error('Mẫu trang bị không tồn tại.');const j=c.journey,affix={};

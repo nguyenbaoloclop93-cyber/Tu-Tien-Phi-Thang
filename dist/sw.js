@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-dev-ttpt-final-manual-battle';
+const RELEASE = '0.4.27-dev-ttpt-final-monster-families';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",
@@ -55,6 +55,7 @@ const ASSETS = [
   "./game/hunt.js",
   "./game/items.js",
   "./game/missions.js",
+  "./game/monster-families.js",
   "./game/monster-profiles.js",
   "./game/novice-progression.js",
   "./game/optimization/adapter.js",

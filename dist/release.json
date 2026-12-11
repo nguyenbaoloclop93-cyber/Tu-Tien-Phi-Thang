@@ -1,7 +1,7 @@
 {
   "application_version": "0.4.27",
   "save_version": 8,
-  "release_id": "0.4.27-dev-ttpt-final-manual-battle",
+  "release_id": "0.4.27-dev-ttpt-final-monster-families",
   "upstream_commit": "783f1c89a9573d199acda247ab352e025121b693",
   "recovered_commit": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
   "site_base_commit": "89f45f209d249941141a7fed73ecb0fa2028c831",
@@ -11,10 +11,10 @@
   "optimization_version": 6,
   "cultivation_ruleset": "beta-a69dd2d",
   "scope": "TTPT-COMBAT-EXPANSION-001 development checkpoint. Onboarding, cultivation, live battle UI and an opt-in, separately scoped DB3 with R22 snapshot and restore. Save8 and OPT6 are preserved.",
-  "runtime_sha256": "62f1249791988f2f690bbce1c7251e920ccffbe4427d1249cf4e05a39127dd59",
-  "prepared_at": "2026-12-11T23:40:12.946Z",
+  "runtime_sha256": "1f9cf543e2ae3ae289e94699485732f39619d063bce1bb5a7b7a757081601fc7",
+  "prepared_at": "2026-12-11T23:43:30.934Z",
   "pham_gioi_version": 1,
-  "previous_runtime_commit": "918de35c450921556d55045bb6508035b7d0c9ad",
+  "previous_runtime_commit": "52e711dc91c73e2c3dae221ffc85cd4adfca962c",
   "supported_extensions": {
     "cultivationPills": 1,
     "story": 2,
@@ -37,7 +37,9 @@
     "huntJournal": 1,
     "deferredLoot": 1,
     "manualBattle": 1,
-    "companionSwitch": 1
+    "companionSwitch": 1,
+    "monsterIdentity": 1,
+    "bossMarks": 1
   },
   "beta_frozen": true,
   "status": "development_candidate",

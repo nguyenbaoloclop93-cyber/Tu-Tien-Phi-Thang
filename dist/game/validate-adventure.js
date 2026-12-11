@@ -18,6 +18,7 @@ import {MAX_EXTRA_DRAWS,PITY_LIMIT} from './encounter-rewards.js';
 import {validHuntJournal} from './hunt-journal.js';
 import {expandedStorage} from '../scope.js';
 import {validBattleCompanionSwitch} from './companions.js';
+import {BOSS_MARKS,validBossMark,validMonsterIdentity,validWorldBossDay} from './monster-families.js';
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const num=(v,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isFinite(v)&&v>=lo&&v<=hi;
 const int=(v,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&num(v,lo,hi);
@@ -46,6 +47,9 @@ function strategy(s,c){const skills=skillList(c);return obj(s)&&['hp','mp','retr
 export function validAdventure(c){
  const j=c.journey;if(!validBattleProgress(c)||!obj(j)||!validBagSpace(j)||!key(AREAS,j.area)||!Array.isArray(j.gear)||j.gear.length>(j.bagSpace?MAX_BAG_SPACE:BALANCE.gearLimit+30)||!int(j.serial)||!int(j.mp)||!int(j.mpCarry,0,1249)||!int(j.fights)||!dec(j.earned)||!dec(j.rewardQi)||!int(j.bestRarity,-1,9)||!int(j.bestPlus,0,50)||!text(j.latestRare)||!Array.isArray(j.claimed)||!j.claimed.every(k=>achievements.some(a=>a.id===k))||new Set(j.claimed).size!==j.claimed.length)return false;
  const gemIds=new Set(['ruby','sapphire','jadeGem','amber','amethyst','obsidian']);
+ if(j.lastWorldBossDay!==undefined&&(!expandedStorage()||!validWorldBossDay(j.lastWorldBossDay)))return false;
+ if(j.bossMarkClaims!==undefined&&(!expandedStorage()||!entries(j.bossMarkClaims,(role,id)=>key(BOSS_MARKS,role)&&text(id,160)&&id.length>0)))return false;
+ if(j.lastFight?.monsterIdentity!==undefined&&(!expandedStorage()||!validMonsterIdentity(j.lastFight.monsterIdentity,ENEMIES[j.lastFight.id])))return false;
  if(!validHuntJournal(j.journal,j.fights))return false;
  if(j.combatDifficulty!==undefined&&!validCombatDifficulty(j.combatDifficulty))return false;
  if(j.rareLootMisses!==undefined&&!int(j.rareLootMisses,0,PITY_LIMIT-1))return false;
@@ -55,9 +59,13 @@ export function validAdventure(c){
  const affixKeys=new Set(['crit','pierce','accuracy','statusResist','leech','dodge','elemental','critDamage','resist']);
  const heldGear=allHeldLoot(j).filter(row=>row.kind==='gear').map(row=>row.gear);
  const parkedGearIds=new Set(heldGear.map(gear=>gear.uid));
- const ids=new Set();for(const g of [...j.gear,...heldGear]){
+ const ids=new Set(),marks=new Set();for(const g of [...j.gear,...heldGear]){
   if(!obj(g)||typeof g.uid!=='string'||!/^g[1-9]\d{0,14}$/.test(g.uid)||Number(g.uid.slice(1))>j.serial||ids.has(g.uid)||!key(GEAR,g.base)||!int(g.rarity,0,9)||!int(g.level,1,41)||!int(g.plus,0,50)||!bool(g.locked)||!bool(g.protected)||!int(g.at)||!text(g.source)||!entries(g.affix,(k,v)=>affixKeys.has(k)&&num(v,0,.35))||Object.keys(g.affix).length>4)return false;
   if(g.refine!==undefined&&!int(g.refine,0,25))return false;
+  if(g.bossMark!==undefined){
+   if(!expandedStorage()||!validBossMark(g.bossMark)||j.bossMarkClaims?.[g.bossMark.role]!==g.bossMark.receipt||marks.has(g.bossMark.role))return false;
+   marks.add(g.bossMark.role);
+  }
   if(g.gems!==undefined&&(!Array.isArray(g.gems)||g.gems.length>3||!g.gems.every(gm=>obj(gm)&&gemIds.has(gm.id)&&int(gm.tier,1,5))))return false;
   ids.add(g.uid)
  }
@@ -80,6 +88,7 @@ function validSquad(b,c){
  return b.squad.every((u,i)=>obj(u)&&u.slot===i&&key(ENEMIES,u.id)&&ENEMIES[u.id].area===ENEMIES[b.id].area&&key(roles,u.role)&&actor(u.actor)&&int(u.ready,0,BALANCE.timeout+20000)&&bool(u.dormant)&&bool(u.boss)&&int(u.phase,1,2)&&(!u.actor.hp||u.dormant||u.ready>b.elapsed))&&b.squad[0].id===b.id&&b.squad.some(u=>!u.dormant&&u.actor.hp>0)&&b.nextE===Math.min(...b.squad.filter(u=>!u.dormant&&u.actor.hp).map(u=>u.ready))&&b.squad[b.focus].actor.hp===b.e?.hp;
 }
 export function validBattle(b,c){
+ if(b?.monsterIdentity!==undefined&&(!expandedStorage()||!b.encounterProfile||!validMonsterIdentity(b.monsterIdentity,ENEMIES[b.id])))return false;
  if(b&&!validBattleCompanionSwitch(b))return false;
  if(b?.manualControl!==undefined&&(!expandedStorage()||b.manualControl!==true||!b.receipt||b.farming))return false;
  if(b?.manualCommand!==undefined){
