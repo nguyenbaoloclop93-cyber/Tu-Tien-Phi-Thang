@@ -1,6 +1,6 @@
 // Standalone compatibility reader for recovery deployments. It deliberately
 // imports no game engine, save migrations, writer leases or schema validators.
-import {accountStore,accountId} from '../scope.js';
+import {accountStore,accountId,expandedStorage,EXPANDED_EXPORT,expansionCheckpointId} from '../scope.js';
 
 async function openExisting() {
   const name=accountStore(); // Requires the current verified account binding.
@@ -66,13 +66,19 @@ export async function rawRollbackSlot(id) {
 export async function exportRollbackSlot(id) {
   const value=await read(['characters','preserved','receipts'],(tx,done,safe,meta)=>{
     const request=tx.objectStore('characters').get(id);
-    let row,preserved=[],receipts=[],waiting=1+Number(meta.stores.includes('preserved'))+Number(meta.stores.includes('receipts'));
+    const expanded=expandedStorage(),hasCheckpoint=expanded&&meta.stores.includes('preserved');
+    let row,checkpoint=null,preserved=[],receipts=[],waiting=1+Number(meta.stores.includes('preserved'))+Number(meta.stores.includes('receipts'))+Number(hasCheckpoint);
     const finish=()=>{
       if(--waiting)return;
       if(!row)throw Error('Không tìm thấy ô nhân vật.');
-      done({...row,exportMeta:{format:'ttpt-slot',version:1,exportedAt:Date.now(),mode:'readonly-recovery',databaseVersion:meta.version},preserved,receipts});
+      const slot={...row,exportMeta:{format:'ttpt-slot',version:1,exportedAt:Date.now(),mode:'readonly-recovery',databaseVersion:meta.version},preserved,receipts};
+      done(expanded?{format:EXPANDED_EXPORT,slot,checkpoint}:slot);
     };
     request.onsuccess=safe(()=>{row=request.result;finish()});
+    if(hasCheckpoint){
+      const archived=tx.objectStore('preserved').get(expansionCheckpointId(id));
+      archived.onsuccess=safe(()=>{checkpoint=archived.result??null;finish()});
+    }
     for(const key of ['preserved','receipts'])if(meta.stores.includes(key)){
       const store=tx.objectStore(key),indexed=store.indexNames.contains('slot');
       const history=indexed?store.index('slot').getAll(id):store.getAll();

@@ -24,7 +24,8 @@ import {createImmortalGuide} from './ui/immortal-guide.js';
 import {createUiAudio,uiAudioPanel,UI_AUDIO_PREF_KEY,R19_UI_AUDIO_PREF_KEY} from './ui/ui-audio.js';
 import {createCombatAudioObserver} from './ui/combat-audio.js';
 import {COMBAT_AUDIO_PREF_KEY} from './ui/combat-audio-tokens.js';
-import {accountPref} from './scope.js';
+import {accountPref,expandedStorage} from './scope.js';
+import {copyToExpandedStorage,restoreR22AsNewSlot,parseExpandedSave,importExpandedSave,portableSave} from './game/expanded-save.js';
 import {playbackRate} from './game/turns.js';
 import {bagDefaults} from './game/bag.js';
 import {battleStatusStrip} from './ui/adventure-views.js';
@@ -133,6 +134,13 @@ const siteMasterUI=siteMasterControls({get:()=>character,mutate,refresh,notify,s
 packageUIs.push({formIds:[],handle:command=>{const [a,...parts]=command.split(':');return siteMasterUI.handle(a,parts.join(':'));}});
 const assistanceUI=createUiAssistance({ctx,get:()=>character,pref,setPref,toast:rawNotify,refresh,go,dispatch:doAct,source:id=>codexUI.handle('codexItem:goods:'+id),codex:(category,id)=>codexUI.handle('codexItem:'+category+':'+id),isDialogOpen:()=>modal.open});
 ctx.uiAssistance=assistanceUI;packageUIs.push(assistanceUI);
+ctx.saveWorkspace=()=>{
+  const expanded=expandedStorage();
+  return '<section class="panel spaced"><h2>'+ (expanded?'Kho mở rộng':'Kho nhân vật R22') + '</h2><div class="rowbuttons">'+
+    '<a class="btn secondary" href="'+(expanded?'./#settings':'?save=expansion#settings')+'">'+(expanded?'Mở kho R22':'Mở kho mở rộng')+'</a>'+
+    (character?action(expanded?'restoreR22Copy':'createExpansionCopy',expanded?'Khôi phục thành ô R22 riêng':'Tạo bản sao vào kho mở rộng','layers','btn primary'):'')+
+    '</div></section>';
+};
 const immortalGuide = createImmortalGuide({get:()=>character,pref,setPref,refresh:()=>refresh(true),go,page:()=>page,root:()=>app});
 ctx.immortalGuide = immortalGuide;
 function setPerformance(mode){
@@ -395,7 +403,7 @@ async function selectSlot(id,{takeover=false}={}) {
 }
 async function slotDialog() {
   slots = await listSlots();
-  show(slotView(slots, character), 'slots')
+  show(slotView(slots, character, expandedStorage()), 'slots')
 }
 function defaultDraft() {
   return {
@@ -441,7 +449,19 @@ async function doAct(command) {
   }
   if(command==='importConfirm'){
     if(!importPreview)throw Error('Hãy chọn lại tệp để xem trước.');
-    const original=importPreview;const c=await importSlot(original);importPreview=null;close();await selectSlot(c.id);goAfterSelection();notify('Đã nhập thành nhân vật riêng và giữ nguyên tệp gốc.');return;
+    const c=await (ctx.expandedImportPreview?importExpandedSave(importPreview):importSlot(importPreview));
+    importPreview=null;ctx.expandedImportPreview=false;close();await selectSlot(c.id);goAfterSelection();notify('Đã nhập thành nhân vật riêng và giữ nguyên tệp gốc.');return;
+  }
+  if(command==='createExpansionCopy'||command==='restoreR22Copy'){
+    if(!character)throw Error('Hãy chọn nhân vật trước.');
+    const action=command==='createExpansionCopy'?copyToExpandedStorage:restoreR22AsNewSlot;
+    try{await action(character.id);}
+    catch(error){
+      if(error.name==='ConstraintError')throw Error('Kho đích đã có ô nhân vật này. Mở kho đích để tiếp tục.');
+      throw error;
+    }
+    notify(command==='createExpansionCopy'?'Đã xác minh bản sao R22 và tạo ô độc lập trong kho mở rộng.':'Đã tạo ô phục hồi độc lập trong kho R22.');
+    return;
   }
   if(command==='backups'){
     if(!character)throw Error('Hãy chọn nhân vật trước.');
@@ -533,7 +553,7 @@ async function doAct(command) {
     return
   }
   if (a === 'raw') {
-    download(await exportSlot(id), 'tu-tien-ban-goc.json');
+    download(await portableSave(id), 'tu-tien-ban-goc.json');
     return
   }
   if (a === 'install' && ctx.install) {
@@ -548,7 +568,7 @@ async function doAct(command) {
     if(!ctx.readonly&&!['backups','recover-confirm'].includes(screen)){
       try{await mutate()}catch{notify('Đang xuất dữ liệu đã lưu gần nhất.');}
     }
-    download(await exportSlot(character.id),'tu-tien-'+character.name.replace(/[^\p{L}\p{N} -]/gu,'')+'-day-du.json');
+    download(await portableSave(character.id),'tu-tien-'+character.name.replace(/[^\p{L}\p{N} -]/gu,'')+'-day-du.json');
     notify('Đã xuất bản chính, bản sao và lịch sử được bảo toàn.');
     return
   }
@@ -665,6 +685,7 @@ document.addEventListener('submit', e => {
     const d = collect(form, {custom: {...character.custom}});
     enqueueForCharacter(async() => {
       await mutate((c, t) => {
+        if(c.battle)throw Error('Hãy kết thúc trận hiện tại trước khi đổi độ khó.');
         c.difficulty = d.difficulty;
         c.custom = d.custom;
         log(c, 'system', 'Đổi độ khó thành ' + DIFFICULTIES[d.difficulty].name + '.', t)
@@ -733,7 +754,8 @@ fileInput.addEventListener('change', () => {
   if (!f)return;
   enqueue(async() => {
     if (f.size > 16*1024*1024)throw Error('Tệp quá lớn. Giới hạn nhập là 16 MiB.');
-    const original=await f.text(),p=previewImport(original),c=p.character;importPreview=original;
+    const original=await f.text(),expanded=await parseExpandedSave(original),p=expanded?.preview??previewImport(original),c=p.character;
+    importPreview=original;ctx.expandedImportPreview=!!expanded;
     show(dialogHead('Xem trước bản nhập','Tạo nhân vật riêng để bạn đối chiếu tiến trình.')+details([
       ['Đạo hiệu',esc(c.name)],['Cảnh giới',esc(STAGES[c.stage].name)+' · '+c.realmLevel],['Tu vi',qiN(c.qi)],['Linh thạch',formatN(c.stones)],
       ['Dữ liệu',String(p.fromVersion)+' → '+p.toVersion],['Nguồn đọc',p.recovered?'Bản sao hợp lệ trong tệp':p.source],['Dung lượng',Math.ceil(p.bytes/1024)+' KB']

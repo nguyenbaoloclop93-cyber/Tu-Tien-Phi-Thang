@@ -3,6 +3,10 @@ import {accountId} from './scope.js';
 import {listRollbackSlots,exportRollbackSlot} from './game/rollback-storage.js';
 
 const slots=document.getElementById('recovery-slots'),status=document.getElementById('recovery-status');
+if(new URLSearchParams(location.search).get('save')==='expansion'){
+  document.querySelector('.back-link').href='./?save=expansion';
+  document.querySelector('a[href^="/signin-with-chatgpt"]').href='/signin-with-chatgpt?return_to=%2Frecovery.html%3Fsave%3Dexpansion';
+}
 let generation=0,loading=false;
 const standalone=()=>accountId()==='b'.repeat(64);
 function lock(state,message){generation++;slots.replaceChildren();showGate(state,message)}

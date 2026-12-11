@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-dev-combat-expansion-001-combat-ui';
+const RELEASE = '0.4.27-dev-combat-expansion-001-storage';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",
@@ -36,6 +36,7 @@ const ASSETS = [
   "./game/encounters.js",
   "./game/engine.js",
   "./game/equipment.js",
+  "./game/expanded-save.js",
   "./game/expansion/artifacts.js",
   "./game/expansion/catalog.js",
   "./game/expansion/codex.js",

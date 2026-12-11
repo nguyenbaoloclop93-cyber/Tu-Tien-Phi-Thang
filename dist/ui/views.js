@@ -186,7 +186,7 @@ function renderContent(page,c,ctx) {
   if(newPages[page])return heading+readonly+(c||page==='world'?newPages[page](c,ctx)+(page==='achievements'?daoAwards(c)+achievementTrades(c):'')+(page==='combat'&&c?combatInsights(c):'')+siteMasterPanel(c,page)+(c&&['equipment','companions','professions'].includes(page)?ownerEquipmentView(c,ctx,{group:page==='equipment'?undefined:page}):'')+(['world','codex'].includes(page)?campaignContent(c,ctx):''):guest(navs[page][0],'Tạo hoặc chọn nhân vật để sử dụng '+navs[page][0].toLocaleLowerCase('vi')+'.',navs[page][1]));
   const pages={overview,character,cultivate:cultivation,realms,log:logs,settings};
   const supplement=page==='character'&&c?daoHeader(c)+statSources(c)+siteMasterStats(c):page==='cultivate'&&c?cultivationInsights(c):page==='settings'?(c?storageHealthPanel(c,ctx):'')+(c?.difficulty==='custom'?advancedForm(c):''):'';
-  return heading+readonly+pages[page](c,ctx)+supplement;
+  return heading+readonly+pages[page](c,ctx)+supplement+(page==='settings'?(ctx.saveWorkspace?.()??''):'');
 }
 export function dialogHead(title, sub = '') {
   return '<div class="dialoghead"><div><h2>' + title + '</h2>' + (sub?'<p>' + sub + '</p>': '') + '</div><button data-act="close" class="roundbtn" aria-label="Đóng">' + ico('x', 18) + '</button></div>'
@@ -198,6 +198,6 @@ export function creator(d, step) {
 }
 export const originHint = o => 'Khởi đầu với ' + o.stones + ' linh thạch, ' + o.herbs + ' linh thảo. Tu luyện ×' + fmt(o.rate) + ' · Công kích ×' + fmt(o.atk) + '.';
 export const traitHint = d => ROOTS[d.root].name + ' linh căn · ' + ROOTS[d.root].desc + '. ' + BODIES[d.body].desc + ' ' + TALENTS[d.talent].desc;
-export function slotView(slots, c) {
-  return dialogHead('Chọn nhân vật', 'Mỗi đạo hữu có hành trình và ô lưu riêng.') + '<div class="slotlist">' + (slots.length?slots.map(s => '<div class="slot"><span class="avatar ' + (s.error?'red': AVATARS[s.avatar].color) + '">' + ico(s.error?'info': AVATARS[s.avatar].icon) + '</span><div><b>' + esc(s.name) + '</b><small>' + esc(s.error || levelTitle(s)) + '</small></div>' + (s.error?action('raw:' + s.id, 'Xuất bản gốc', 'download'): action('choose:' + s.id, c?.id === s.id?'Hiện tại': 'Vào chơi', c?.id === s.id?'check': 'play')) + '</div>').join(''): '<p class="muted">Bạn chưa có nhân vật trên thiết bị này.</p>') + '</div><div class="dialogactions">' + action('import', 'Nhập JSON', 'upload') + action('create', 'Tạo nhân vật mới', 'plus', 'btn primary') + '</div><p class="muted"><a href="./recovery.html">Bảo toàn dữ liệu khi không mở được nhân vật</a></p>'
+export function slotView(slots, c, expanded=false) {
+  return dialogHead('Chọn nhân vật', 'Mỗi đạo hữu có hành trình và ô lưu riêng.') + '<div class="slotlist">' + (slots.length?slots.map(s => '<div class="slot"><span class="avatar ' + (s.error?'red': AVATARS[s.avatar].color) + '">' + ico(s.error?'info': AVATARS[s.avatar].icon) + '</span><div><b>' + esc(s.name) + '</b><small>' + esc(s.error || levelTitle(s)) + '</small></div>' + (s.error?action('raw:' + s.id, 'Xuất bản gốc', 'download'): action('choose:' + s.id, c?.id === s.id?'Hiện tại': 'Vào chơi', c?.id === s.id?'check': 'play')) + '</div>').join(''): '<p class="muted">Bạn chưa có nhân vật trên thiết bị này.</p>') + '</div><div class="dialogactions">' + action('import', 'Nhập JSON', 'upload') + action('create', 'Tạo nhân vật mới', 'plus', 'btn primary') + '</div><p class="muted"><a href="./recovery.html' + (expanded?'?save=expansion':'') + '">Bảo toàn dữ liệu khi không mở được nhân vật</a></p>'
 }
