@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-dev-ttpt-final-bag-ui';
+const RELEASE = '0.4.27-dev-ttpt-final-compatibility';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",

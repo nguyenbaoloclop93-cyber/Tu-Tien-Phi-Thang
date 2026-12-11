@@ -43,6 +43,7 @@ Rollback mã vận hành là triển khai lại phiên bản trước trên đú
 - PARTIAL. Trận thường trong kho mở rộng có thể chọn đánh thường, kỹ năng nền, đạo thuật và kỹ năng Master trong loadout. Hành động nhập hàng đợi một lượt, quyết toán qua engine khi tới lịch. Điều kiện, MP và hồi chiêu được kiểm lại ở mốc thực thi. Kỹ năng phản ứng và các lượt của đối thủ vẫn đi theo lịch.
 - Linh thú và khôi lỗi thường có thể đổi hoặc thu hồi ở mốc xử lý tiếp theo. Đổi qua lại giữ HP đã mất theo từng UID và dùng cùng lịch lượt của trận. Trận có chủ thể Master hoặc bằng chứng tiến trình vẫn giữ quy tắc lớp chủ thể cũ để tránh gán sai công lao hoặc đặt lại hồi chiêu.
 - 21 phép thử đích đạt, gồm thực thi sau reload, giữ điều kiện và timeline, đổi linh thú mà không hồi HP đã mất và oracle R22. Các guard luyện đan/chủ thể nâng cao chưa hoàn tất V2.
+- Sửa tiếp sau giai đoạn 5: hàng đợi sản xuất tự động nhận mẻ trong trận thường. Chi phí linh lực đi vào cả nhân vật và tác nhân chiến đấu trong cùng giao dịch. Luyện chủ động vẫn cần một hoạt động chính riêng.
 - [CI checkpoint giai đoạn 2](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48899775526).
 
 ## Giai đoạn 3 · Chủng loại và Boss
@@ -62,3 +63,4 @@ Rollback mã vận hành là triển khai lại phiên bản trước trên đú
 
 - Nhân vật tạo mới trong kho mở rộng bắt đầu từ Phàm Nhân Túi 100 ô và có đường nâng qua đủ 11 cấp. Nhân vật nhập hoặc sao từ R22 tiếp tục dùng mức chọn giữ nguyên phần trống của túi cũ. Ô đã mua được cộng với cấp túi và giữ trong dữ liệu ngay cả khi chạm trần 2.000.
 - Điều khiển thủ công có tín hiệu cho thao tác đã chọn, bảng chi phí MP và hồi chiêu, vùng hiển thị phản hồi và bố cục nút trên màn hình hẹp. Kho giữ thưởng hiển thị phẩm, đan văn và biên nhận có thể nhận lại. Kiểm bố cục cụ thể thuộc giai đoạn 7.
+- CI sau khi trích hàm chọn trang bị phát hiện một sai khác trên trận đã lưu từ V0.2. Khôi phục bộ lọc ô trang bị cũ cho trận không mang `turnRules`. Kiểm thử nguyên bản V0.2 xác nhận chiến lợi phẩm và RNG lại khớp.

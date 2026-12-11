@@ -7,6 +7,8 @@ import {readSave} from '../dist/game/storage.js';
 import {combatView} from '../dist/ui/adventure-views.js';
 import {BEAST_SPECIES,performCompanion} from '../dist/game/companions.js';
 import {migratedLevel} from '../dist/game/realm-level.js';
+import {RECIPES,enqueueJob,learn,obtain,queueAction} from '../dist/game/trades/production.js';
+import {give,learnJob} from '../dist/game/trades/state.js';
 
 Object.defineProperty(globalThis,'location',{configurable:true,value:{search:'?save=expansion'}});
 bindAccount({site:'tu-tien-phi-thang',scope:'e'.repeat(64),legacy:true});
@@ -92,4 +94,26 @@ test('a queued ordinary pet switches only at the next battle event and cannot re
  assert.equal(c.battle.receipt,receipt);
  assert.ok(c.battle.elapsed>first.elapsed);
  assert.deepEqual(readSave(c),c);
+});
+
+test('passive alchemy is paid from both representations of battle MP and keeps one claim',()=>{
+ const c=battle();c.battle=null;c.stage=5;c.realmLevel=migratedLevel(5);c.stones='10000';
+ const recipe=RECIPES.brew_hpPill;
+ learnJob(c,'alchemy');obtain(c,recipe.id);learn(c,recipe.id);
+ for(const [id,n] of Object.entries(recipe.input))give(c,id,n);
+ c.hp=stats(c).hp;c.journey.mp=stats(c).mana;startBattle(c,'wolf',T);
+ const b=c.battle,previous=structuredClone(b),mana=c.journey.mp;
+ assert.throws(()=>enqueueJob(c,recipe.id,1,'active'),/giao chiến/);
+ enqueueJob(c,recipe.id,1,'auto');
+ assert.equal(c.journey.mp,mana-recipe.mp);
+ assert.equal(b.p.mp,c.journey.mp);
+ c.battle.p.mp=previous.p.mp;
+ assert.deepEqual(b,previous);
+ c.battle.p.mp=c.journey.mp;
+ const started=readSave(JSON.parse(JSON.stringify(c))),id=started.trades.queue[0].id;
+ advance(started,T+started.trades.queue[0].ms+3000);
+ assert.ok(['COMPLETED','FAILED'].includes(started.trades.queue[0].status));
+ queueAction(started,id,'claim');
+ assert.throws(()=>queueAction(started,id,'claim'),/đã nhận/);
+ assert.ok(readSave(started));
 });

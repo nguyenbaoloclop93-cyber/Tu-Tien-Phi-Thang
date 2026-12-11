@@ -1,12 +1,14 @@
 import {tradeBonus} from './effects.js';
 import {professionBonus,professionSuccess,professionQuality} from '../site-master/economy.js';
 import {combined} from '../dao-rules.js';
-import {stats} from '../stats.js';
+import {hasLiveBattle,stats} from '../stats.js';
 import {GEAR,GOODS} from '../items.js';
 import {difficulty} from '../data.js';
 import {makeGear,availableGear} from '../equipment.js';
 import {SUPPLIES,WILD,catalog,HERBS,ORES,REFINED,TREASURES,PILLS,FURNACES,FLAMES,FORMATIONS,TALISMANS,TOOLS,one,CULTIVATION_PILL_PRODUCTS} from './catalog.js';
 import {JOBS,rank,sample,requireGame as need,profession,awardXP,count,take,give,unit,spend,credit,integer,record} from './state.js';
+import {expandedStorage} from '../../scope.js';
+import {bagEnabled,rewardsHeld} from '../bag-space.js';
 const recipes=[];
 function add(id,job,x,ingredients,type='stack'){
  const stage=Math.max(job==='alchemy'?5:JOBS[job][1],x.stage,...Object.keys(ingredients).map(k=>catalog[k]?.stage||0));
@@ -78,13 +80,16 @@ function reserved(c,id,n){const grades={...(c.trades.qualities[id]||{})};take(c,
  if(n)result.push([id,n,null]);return result;
 }
 export function enqueueJob(c,id,n,mode='auto'){
- const p=c.trades,v=preview(c,id);need(!c.battle,'Kết thúc giao chiến trước khi đặt mẻ.');
+ const p=c.trades,v=preview(c,id),parallel=expandedStorage()&&hasLiveBattle(c)&&mode==='auto'&&!c.battle.farming;
+ need(!c.battle||parallel,'Hãy đặt trong hàng đợi tự động của trận thường hoặc kết thúc giao chiến.');
+ need(!rewardsHeld(c),'Hãy nhận chiến lợi phẩm đang giữ trước khi đặt thêm mẻ.');
  need(v.eligible&&integer(n,1,v.max),'Thiếu phương đã học, bậc nghề, công cụ, nguyên liệu hoặc linh lực.');
  need(['active','auto'].includes(mode)&&!(mode==='active'&&(c.battle||c.journey.farm.active||c.dao.study||p.mine)),'Đang bận một hoạt động khác.');
  need(v.r.type!=='tool'||p.jobs[v.r.output],'Hãy học nghề sử dụng công cụ.');
  const live=p.queue.filter(z=>!['CANCELLED','CLAIMED'].includes(z.status));need(live.length<8,'Hàng đợi tối đa 8 mẻ.');
  const escrow=Object.entries(v.r.input).flatMap(([k,a])=>reserved(c,k,n*a));
  spend(c,n*v.fee);c.journey.mp-=n*v.r.mp;
+ if(parallel)c.battle.p.mp=c.journey.mp;
  const serial=++p.serial,outcomes=[];
  for(let i=0;i<n;i++){
   const key=c.seed+'/craft/'+serial+'/'+i+'/',roll=s=>sample(key+s),q=Math.max(0,roll('grade')-v.quality);
@@ -104,7 +109,7 @@ export function queueClaimReason(c, job) {
  if (!['COMPLETED', 'FAILED'].includes(job.status)) return 'Mẻ chưa xong hoặc đã nhận.';
  const recipe = RECIPES[job.recipe];
  const wins = job.outcomes.filter(outcome => outcome.ok).length;
- if (recipe.type === 'gear' && availableGear(c) < wins) return 'Túi trang bị đầy. Hãy dọn chỗ rồi nhận.';
+ if (recipe.type === 'gear' && !bagEnabled(c) && availableGear(c) < wins) return 'Túi trang bị đầy. Hãy dọn chỗ rồi nhận.';
  const rewards = new Map();
  const add = id => rewards.set(id, (rewards.get(id) || 0) + 1);
  const input = Object.keys(recipe.input)[0];

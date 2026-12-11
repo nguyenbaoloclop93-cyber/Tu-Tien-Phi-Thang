@@ -425,7 +425,7 @@ function grant(c,b,t){
  let rare=false;
  function award(row,n,minimum=0,markRole=null){
   if(row.id==='gear'||row.id==='relic'){
-   const pool=battleGearPool(e,row.id,b.turnRules);
+   const pool=battleGearPool(e,row.id,!!b.turnRules);
    if(!pool.length){if(plan)award({...row,id:area.resource},n);return;}
    for(let i=0;i<n;i++){
     const park=bagEnabled(c)&&availableGear(c)<=0,base=pick(pool,b).id;
