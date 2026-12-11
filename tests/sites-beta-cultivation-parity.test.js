@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {createCharacter,advance,advanceInfo,breakthrough,stats,cultivationCriticalInfo} from '../dist/game/engine.js';
+import {createCharacter,advance,advanceInfo,breakthrough,stats,cultivationCriticalInfo,masterCultivationRate} from '../dist/game/engine.js';
 import {autoPermitted} from '../dist/game/breakthrough-rules.js';
 import {perform} from '../dist/game/dao-play.js';
 import {startAscent,ascentChoice,ASCENSION_TRIALS} from '../dist/game/ascension-trials.js';
@@ -41,21 +41,57 @@ function apply(c,a){
  }
  throw Error('Unknown oracle action');
 }
+// V8 versions produce two adjacent observed representations for this one
+// raw rate. The Beta fixture and every other state field stay immutable.
+const portableRawRates=new Set([14.885212305594763,14.885212305594756]);
+function assertExactStepState(rowName,stepIndex,kind,actual,expected){
+ const label=kind+' exact state';
+ if(rowName!=='minor-level-17'||stepIndex!==0||kind!=='breakthrough'){
+  assert.deepEqual(actual,expected,label);
+  return;
+ }
+ assert.equal(expected.rate,14.885212305594763,'frozen Beta raw rate');
+ assert(portableRawRates.has(actual.rate),'unexpected raw rate for pinned snapshot');
+ const {rate:actualRate,...actualRest}=actual,{rate:expectedRate,...expectedRest}=expected;
+ assert.deepEqual(actualRest,expectedRest,label);
+}
 for(const row of fixture.rows)test('Beta a69dd2d exact cultivation: '+row.name,()=>{
  const c=make(row);
  assert.deepEqual(core(c),row.before.state,'same initial cultivation state and rate');
  assert.deepEqual(info(c,row.minGrade),row.before.info,'same initial gate contract');
- for(const step of row.steps){
+ for(const [stepIndex,step] of row.steps.entries()){
   const before=structuredClone(c);let result=null,rejected=false;
   try{result=apply(c,step.action);}catch{rejected=true;}
   assert.equal(rejected,step.rejected,step.action.kind+' rejection');
   if(rejected)assert.deepEqual(c,before,'a rejected gate cannot consume resources or RNG');
   assert.deepEqual(normalized(result),step.result,step.action.kind+' result/report');
-  assert.deepEqual(core(c),step.state,step.action.kind+' exact state');
+  assertExactStepState(row.name,stepIndex,step.action.kind,core(c),step.state);
+  if(row.name==='minor-level-17'&&stepIndex===0){
+   assert.equal(masterCultivationRate(c,false),14885n,'exact foreground milli-rate');
+   assert.equal(masterCultivationRate(c,true),11908n,'exact offline milli-rate');
+  }
   assert.deepEqual(info(c,row.minGrade),step.info,step.action.kind+' next gate contract');
  }
 });
 
+const portabilityState=fixture.rows.find(row=>row.name==='minor-level-17').steps[0].state;
+test('Beta Node portability accepts only the known raw-rate representations',()=>{
+ for(const rate of portableRawRates){
+  assertExactStepState('minor-level-17',0,'breakthrough',{...portabilityState,rate},portabilityState);
+ }
+ assert.throws(()=>assertExactStepState('minor-level-17',0,'breakthrough',
+  {...portabilityState,rate:14.885212305594762},portabilityState),/unexpected raw rate/);
+});
+test('Beta Node portability rejects changed save or cultivation state',()=>{
+ const actual={...portabilityState,rate:14.885212305594756,carry:portabilityState.carry+1};
+ assert.throws(()=>assertExactStepState('minor-level-17',0,'breakthrough',actual,portabilityState),/exact state/);
+});
+test('Beta Node portability cannot relax another row, step, or action',()=>{
+ const actual={...portabilityState,rate:14.885212305594756};
+ for(const [name,index,kind] of [['minor-level-18',0,'breakthrough'],['minor-level-17',1,'breakthrough'],['minor-level-17',0,'advance']]){
+  assert.throws(()=>assertExactStepState(name,index,kind,actual,portabilityState),/exact state/);
+ }
+});
 for(const row of fixture.rows.filter(x=>x.name.startsWith('boundary-')))test('Beta wall-second boundary slicing and reload: '+row.name,()=>{
  const c=make(row),start=c.lastAt;
  // The fixture starts 300.5 seconds before the signed/unsigned 32-bit
