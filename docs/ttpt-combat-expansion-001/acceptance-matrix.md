@@ -5,7 +5,7 @@
 - Nhánh `development/ttpt-combat-expansion-001` trên GitHub và checkout cùng trỏ đến `cdedc63acddd26c930f8736e5dbcf564189bcad5`. Cây nguồn Git `e741fb523e2fef91741978995bc43a8804bae5c4`.
 - Đã xác minh SHA-256 của 679 tệp theo manifest. Runtime `845cbf8a18f229f32377c7d9b5a6966393258c8f3b55422678461a1ad580f337`.
 - [CI tại checkpoint](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48873799711) hoàn tất thành công. 1.858 hồi quy và bằng chứng trình duyệt được ghi trong [checkpoint trước](../TTPT_COMBAT_EXPANSION_001.md). CI xác nhận phạm vi bộ thử đã chạy.
-- SHA-256 của bản Master Prompt đối chiếu `fd7d63701c4b0bb43a1a82a7bff21d844169a489413a39b90a89ea3617969818`. Judge các mục II–XX cùng với lệnh tiếp nối của chủ dự án. Số giai đoạn dưới đây theo lệnh tiếp nối.
+- SHA-256 của bản Master Prompt đối chiếu `fd7d63701c4b0bb43a1a82a7bff21d844169a489413a39b90a89ea3617969818`. Phạm vi gồm các mục II–XX và lệnh tiếp nối của chủ dự án. Số giai đoạn dưới đây theo lệnh tiếp nối.
 
 | Trạng thái | Cách áp dụng |
 | --- | --- |
@@ -134,7 +134,15 @@ Giai đoạn 1 hoàn thành việc đối chiếu. Cột tại cdedc63 là mốc
 | Đối chiếu 8 hồ sơ tại ngày 1, 7, 30, 90, 180, 365 | COMPLETED | 48 mẫu mỗi lần chạy. [Đường cơ sở](economy-baseline.md), [mở rộng trước điều chỉnh](economy-expanded-before-tuning.md), [sau điều chỉnh](economy-expanded.md). |
 | Cân bằng linh thạch, đồ và lực chiến | PARTIAL | Giảm hệ số linh thạch, tỷ trọng trang bị trong lượt thêm và giá gói mở ô. Ngày 365, hồ sơ Lâu năm thu 19.664 linh thạch từ trận so với 13.140 của đường cơ sở. Hồ sơ Lực chiến cao thu 28.504 so với 23.936. Bảng còn cho thấy khác biệt theo lộ trình và 495 đơn vị phẩm từ 4 ở hồ sơ Lực chiến cao, gồm vật tư và trang bị. Gate E chưa đủ bằng chứng chốt mức sản xuất. |
 | Kiểm tra bảng rơi từ seed cố định | COMPLETED | 20.000 lượt lấy mẫu dùng cùng hàm chọn với engine, khớp trọng số từng dòng và phẩm chất trong sai số kiểm thử. Trận thật quái phẩm cao đổi pha qua tác nhân chuẩn. |
-| Săn tự động dài và túi 2.000 ô | COMPLETED trong phạm vi mô phỏng | 8 giờ ảo với tải lại định kỳ, 7.534 trận thắng và 35.696 đơn vị vật phẩm, 1.978 trang bị cùng các lô cộng dồn. Dừng khi 137 lô chiếm chỗ trong kho chờ và thiếu phần dự phòng cho trận tiếp. |
+| Săn tự động dài và túi 2.000 ô trong mô phỏng | COMPLETED | 8 giờ ảo với tải lại định kỳ, 7.534 trận thắng và 35.696 đơn vị vật phẩm, 1.978 trang bị cùng các lô cộng dồn. Dừng khi 137 lô chiếm chỗ trong kho chờ và thiếu phần dự phòng cho trận tiếp. |
 | Hiệu năng PWA và thiết bị thật | NOT_VERIFIED | Đã kiểm tra render Node túi 2.000 ô và các luồng trên Chromium. Chưa có benchmark dài hạn trên điện thoại vật lý. |
 
 - Giá gói +10 ô ở sức chứa 151 đã giảm từ 3.510 xuống 913 linh thạch. Hồ sơ Thông thường khôi phục 730 trận thắng trong 365 ngày, so với 519 ở lần tích hợp đầu. Cấu hình của các trận đã bắt đầu trước hiệu chỉnh giữ phiên bản thưởng đã chốt.
+
+## Giai đoạn 9 — Nghiệm thu tổng thể
+
+Trạng thái PARTIAL. Đã chạy 1.874 bài Node, kiểm bản lưu R22 và kho mở rộng trong Chromium, xác minh 9.030 kiểm tra hợp đồng Worker. Bảng CT-01–25 và Gate A–I ghi kết quả và các phần còn thiếu. [Báo cáo nghiệm thu](verification.md).
+
+## Giai đoạn 10 — Đóng gói
+
+Trạng thái NOT_IMPLEMENTED. Thiếu điều kiện nghiệm thu về thao tác chiến đấu, danh mục và nguồn phần thưởng, cân bằng và thiết bị vật lý. Chưa tạo RC.

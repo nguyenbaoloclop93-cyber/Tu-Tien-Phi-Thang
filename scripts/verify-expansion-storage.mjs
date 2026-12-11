@@ -55,8 +55,16 @@ try{
   const {accountStore}=await import('/scope.js');
   const {readR22Checkpoint,portableSave}=await import('/game/expanded-save.js');
   const {exportRollbackSlot}=await import('/game/rollback-storage.js');
+  const {enrollBag,bagQuote,expandBag}=await import('/game/bag-space.js');
+  const {makeGear}=await import('/game/equipment.js');
+  const {BALANCE}=await import('/game/adventure.js');
   const before=await store.exportSlot(id),cp=await readR22Checkpoint(id);
-  await store.editSlot(id,c=>{c.stones='810';c.keepExtension.newFeature=true;},{operationId:'expanded-only'});
+  await store.editSlot(id,c=>{
+   c.stones='1000000';enrollBag(c,BALANCE.gearLimit);
+   const quote=bagQuote(c,'tier');expandBag(c,'tier',quote.key);
+   while(c.journey.gear.length<181)makeGear(c,'kiemTruc',0,'Thử kho độc lập',c.lastAt);
+   c.stones='810';c.keepExtension.newFeature=true;
+  },{operationId:'expanded-only'});
   return {name:accountStore(),before,cp,portable:await portableSave(id),readOnly:await exportRollbackSlot(id)};
  },source.id);
  assert.match(active.name,/^tu-tien-phi-thang-expansion-1-/);
@@ -66,19 +74,22 @@ try{
  assert.deepEqual(active.cp.snapshot.receipts,source.receipts);
  assert.deepEqual(active.before.current,source.current);
  assert.equal(active.portable.slot.current.stones,'810');
+ assert.equal(active.portable.slot.current.journey.gear.length,181);
  assert.deepEqual(active.readOnly.checkpoint,active.portable.checkpoint);
  assert.deepEqual(active.readOnly.slot.current,active.portable.slot.current);
  const oldAfter=await old.evaluate(async ({id,portable})=>{
   const store=await import('/r22/game/storage.js');
-  let rejected=false;
+  let rejected=false,rawRejected=false;
   try{store.previewImport(JSON.stringify(portable));}catch{rejected=true;}
+  try{store.previewImport(JSON.stringify(portable.slot.current));}catch{rawRejected=true;}
   const row=await store.exportSlot(id);
   await store.editSlot(id,c=>{c.stones='795';},{operationId:'r22-only'});
-  return {row,rejected};
+  return {row,rejected,rawRejected};
  },{id:source.id,portable:active.portable});
  assert.deepEqual(oldAfter.row.current,source.current);
  assert.deepEqual(oldAfter.row.receipts,source.receipts);
  assert.equal(oldAfter.rejected,true);
+ assert.equal(oldAfter.rawRejected,true);
  await expanded.evaluate(async id=>{
   const store=await import('/game/storage.js');
   const writer=await store.acquireWriter(id);
@@ -144,8 +155,40 @@ try{
   return {expanded:await portableSave(c.id),restored:await restoreR22AsNewSlot(c.id)};
  },{portable:active.portable});
  assert.equal(downloaded.expanded.slot.current.stones,'810');
+ assert.deepEqual(downloaded.expanded.slot.current.journey.gear,active.portable.slot.current.journey.gear);
  assert.deepEqual(downloaded.expanded.checkpoint.snapshot.current,source.current);
  assert.notEqual(downloaded.restored,source.id);
+ const finance=await expanded.evaluate(async()=>{
+  const {createCharacter}=await import('/game/engine.js');
+  const {enrollBag,bagQuote,expandBag}=await import('/game/bag-space.js');
+  const {makeGear,enhance}=await import('/game/equipment.js');
+  const {BALANCE}=await import('/game/adventure.js');
+  const store=await import('/game/storage.js');
+  const c=createCharacter({name:'Kiểm thử giao dịch',avatar:'son',gender:'Nam',root:'hoa',body:'duong',origin:'san',talent:'kiem',difficulty:'normal',seed:'finance-race'});
+  enrollBag(c,BALANCE.gearLimit);c.inventory.mat01=100;
+  const gear=makeGear(c,'kiemTruc',0,'Kiểm thử',c.lastAt);
+  const quote=bagQuote(c,10);c.stones=String(quote.cost);
+  await store.addSlot(c);await store.acquireWriter(c.id);
+  const results=await Promise.allSettled([
+   store.editSlot(c.id,v=>expandBag(v,10,quote.key),{operationId:'qa-purchase'}),
+   store.editSlot(c.id,v=>enhance(v,gear.uid,0,v.lastAt),{operationId:'qa-enhance'})
+  ]);
+  const before=await store.rawSlot(c.id),original=IDBObjectStore.prototype.put;
+  let quota=false;
+  IDBObjectStore.prototype.put=function(row,...args){
+   if(this.name==='characters'&&row.id===c.id)throw new DOMException('QA quota','QuotaExceededError');
+   return original.call(this,row,...args);
+  };
+  try{await store.editSlot(c.id,v=>{v.stones='7777';},{operationId:'qa-quota'});}
+  catch(error){quota=error.name==='QuotaExceededError';}
+  finally{IDBObjectStore.prototype.put=original;}
+  const after=await store.rawSlot(c.id);
+  return {results:results.map(x=>x.status),before,after,quota};
+ });
+ assert.deepEqual(finance.results.sort(),['fulfilled','rejected']);
+ assert.equal(finance.quota,true);
+ assert.deepEqual(finance.before,finance.after);
+ assert.ok(BigInt(finance.after.current.stones)>=0n);
  await expanded.evaluate(async id=>{
   const {releaseWriter}=await import('/game/storage.js');
   await releaseWriter(id);
@@ -165,7 +208,7 @@ try{
   await expanded.screenshot({path:process.env.TTPT_QA_SCREENSHOT});
  }
  assert.deepEqual(errors,[]);
- console.log('PASS unchanged R22 runtime: distinct DB3, atomic copy race, separate old/new writers, duplicate and tampered import, R22 restore to a new slot, failure rollback, and round-trip export/import');
+ console.log('PASS unchanged R22 runtime: distinct DB3, atomic copy race, separate old/new writers, duplicate and tampered import, R22 restore to a new slot, failure rollback, round-trip export/import for 181 gear IDs, and atomic purchase versus enhancement');
 }finally{
  await browser.close();
 }
