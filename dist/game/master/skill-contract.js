@@ -8,8 +8,19 @@ export function admitEffect(b,key,depth=0){
  if(!Number.isSafeInteger(depth)||depth<0||depth>ROOT_DEPTH_LIMIT||root.count>=ROOT_EFFECT_LIMIT||root.seen.includes(key))return false;
  root.count++;root.seen.push(key);return true;
 }
-export function canUseSkill(actor,skill,clock){
- return !!(actor?.hp>0&&skill&&Number.isFinite(skill.mp)&&skill.mp>=0&&Number.isFinite(skill.cd)&&skill.cd>=0&&actor.mp>=skill.mp&&(actor.cd?.[skill.id]||0)<=clock);
+const boundedRate=(stats,key,cap)=>Number.isFinite(stats?.[key])?Math.max(0,Math.min(cap,stats[key])):0;
+// Quotes are shared by selection and payment. Mana stays integral; a discount
+// never turns a paid skill into a free action. Existing snapshots are unchanged.
+export function skillManaCost(skill,stats,masterRules=false){
+ const discount=masterRules?boundedRate(stats,'mana_cost',.3):0;
+ return discount&&skill.mp>0?Math.max(1,Math.ceil(skill.mp*(1-discount))):skill.mp;
+}
+export function skillCooldown(skill,stats,masterRules=false){
+ const reduction=masterRules?boundedRate(stats,'cooldown_reduction',.4):0;
+ return reduction?Math.max(1000,Math.ceil(skill.cd*(1-reduction))):skill.cd;
+}
+export function canUseSkill(actor,skill,clock,masterRules=false){
+ return !!(actor?.hp>0&&skill&&Number.isFinite(skill.mp)&&skill.mp>=0&&Number.isFinite(skill.cd)&&skill.cd>=0&&actor.mp>=skillManaCost(skill,actor.s,masterRules)&&(actor.cd?.[skill.id]||0)<=clock);
 }
 // A target snapshot is taken at cast start. All targets share one pre-mitigation
 // budget; damage mitigation and hit/crit rolls still execute per target.

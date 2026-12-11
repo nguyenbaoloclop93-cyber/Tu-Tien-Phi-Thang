@@ -1,7 +1,7 @@
 import {haltHunt,pickHunt} from './hunt.js';
 import {formation,chooseTarget} from './encounters.js';
 import {recordBattleVictory} from './master/battle-unlocks.js';
-import {beginEffectRoot,admitEffect,areaDamageScale,canUseSkill,ROOT_EFFECT_LIMIT} from './master/skill-contract.js';
+import {beginEffectRoot,admitEffect,areaDamageScale,canUseSkill,skillManaCost,skillCooldown,ROOT_EFFECT_LIMIT} from './master/skill-contract.js';
 import {CULTIVATION_PILL_BY_ID} from './master/pill-catalog.js';
 import {useCultivationPill} from './master/pills.js';
 import {actionDelay} from './turns.js';
@@ -139,9 +139,9 @@ function decide(b,side,c,t,enemyId=b.id){if(b.masterRules)beginEffectRoot(b);b.a
  const dc=b.daoCombat;
  let art=null;
  if(hero&&dc){
-  art=dc.skills.find(x=>canUseSkill(a,x,b.elapsed)&&fitsCondition(x.condition,b,e)&&(!x.passive||dc.hit)&&!(x.self&&a.fx[x.fx]));
+  art=dc.skills.find(x=>canUseSkill(a,x,b.elapsed,b.masterRules)&&fitsCondition(x.condition,b,e)&&(!x.passive||dc.hit)&&!(x.self&&a.fx[x.fx]));
   if(art){
-   a.mp-=art.mp;a.cd[art.id]=b.elapsed+art.cd;
+   a.mp-=skillManaCost(art,a.s,b.masterRules);a.cd[art.id]=b.elapsed+skillCooldown(art,a.s,b.masterRules);
    activate(b,a,d,art.id,c.name+' · '+art.source,c.stage,1,art,true);
    if(c.dao.auto.mastery)addXp(c,bookForArt[art.id],2);
    if(art.source&&art.kind==='ultimate'&&dc.path==='demon'){c.dao.demons=Math.min(100,c.dao.demons+1);c.dao.karma=Math.min(1000,c.dao.karma+1)}
@@ -152,8 +152,8 @@ function decide(b,side,c,t,enemyId=b.id){if(b.masterRules)beginEffectRoot(b);b.a
   if(dc.path==='beast'&&b.turns%4===3&&d.hp>0)strike(b,a,d,{name:'Thú hồn trợ chiến',mul:.55},{stage:c.stage,first:1},'Thú hồn');
   dc.hit=false;
  }
- const id=!art&&list.find(k=>{const skill=SKILLS[k];return skill&&canUseSkill(a,{...skill,id:k},b.elapsed)&&!(skill.fx==='regen'&&life>.94)&&!(skill.self&&a.fx[skill.fx])&&!(hero&&b.tactic==='defense'&&!skill.self&&a.mp<12)});
- if(id){a.mp-=SKILLS[id].mp;a.cd[id]=b.elapsed+SKILLS[id].cd}
+ const id=!art&&list.find(k=>{const skill=SKILLS[k];return skill&&canUseSkill(a,{...skill,id:k},b.elapsed,b.masterRules)&&!(skill.fx==='regen'&&life>.94)&&!(skill.self&&a.fx[skill.fx])&&!(hero&&b.tactic==='defense'&&!skill.self&&a.mp<12)});
+ if(id){a.mp-=skillManaCost(SKILLS[id],a.s,b.masterRules);a.cd[id]=b.elapsed+skillCooldown(SKILLS[id],a.s,b.masterRules)}
  if(!art&&d.hp>0)activate(b,a,d,id,hero?c.name:e.name,c.stage,hero&&b.turns===0&&c.body==='duong'?1.3:1,null,hero);
  if(hero&&b.squad&&!b.masterRules){
   const move=art||SKILLS[id],wide=move&&!move.self&&(art?.kind==='ultimate'||['ember','venom','sunder'].includes(id)||move.fx==='burn');
@@ -202,7 +202,7 @@ function decide(b,side,c,t,enemyId=b.id){if(b.masterRules)beginEffectRoot(b);b.a
  }
 }
 function expire(a,clock){for(const [id,f] of Object.entries(a.fx))if(f.until<=clock)delete a.fx[id]}
-function pulse(a,b){for(const k of ['burn','poison'])if(a.fx[k]){const damage=a.fx[k].value*a.fx[k].stacks,applied=Math.min(a.hp,damage);a.hp=Math.max(0,a.hp-damage);if(b.masterRules&&a===b.p){b.damageTaken=(b.damageTaken||0)+applied;b.rawDamageTaken=(b.rawDamageTaken||0)+damage}else if(b.masterRules)b.damageDealt=(b.damageDealt||0)+applied}if(a.hp>0)a.hp=Math.min(a.s.hp,a.hp+Math.floor(a.s.regen)+(a.fx.regen?.value||0));a.mp=Math.min(a.s.mana,a.mp+1)}
+function pulse(a,b){for(const k of ['burn','poison'])if(a.fx[k]){const damage=a.fx[k].value*a.fx[k].stacks,applied=Math.min(a.hp,damage);a.hp=Math.max(0,a.hp-damage);if(b.masterRules&&a===b.p){b.damageTaken=(b.damageTaken||0)+applied;b.rawDamageTaken=(b.rawDamageTaken||0)+damage}else if(b.masterRules)b.damageDealt=(b.damageDealt||0)+applied}if(a.hp>0)a.hp=Math.min(a.s.hp,a.hp+Math.floor(a.s.regen)+(a.fx.regen?.value||0));const recovery=b.masterRules&&a.hp>0?Math.floor(a.s.mana*clip(a.s.mana_regen||0,0,.1)):0;a.mp=Math.min(a.s.mana,a.mp+1+recovery)}
 function phase(b,c,id=b.id){const e=ENEMIES[id];if(b.turnRules&&boss(e)&&b.phase===1&&!b.phaseWarned&&b.e.hp<=b.e.s.hp*.70&&b.e.hp>0){record(b,e.name+' tụ lực chuẩn bị chuyển pha.');b.phaseWarned=true}if(!boss(e)||b.phase!==1||b.e.hp>b.e.s.hp*.5||b.e.hp<=0)return;if(b.masterRules)beginEffectRoot(b);b.phase=2;record(b,e.name+' chuyển sang giai đoạn II.');if(e.phase==='heal')b.e.hp=Math.min(b.e.s.hp,b.e.hp+Math.round(b.e.s.hp*.16));else if(e.phase==='shift'){b.e.element=elementBeats[b.e.element];activate(b,b.e,b.p,'ember',e.name,e.stage)}else applyFx(b,b.e,e.phase==='shield'?'shield':'power',e.name,e.phase==='shield'?Math.ceil(b.e.s.hp*.22):.34,12000,b.elapsed)}
 function squadSlice(c,b,t){
  const group=b.squad;

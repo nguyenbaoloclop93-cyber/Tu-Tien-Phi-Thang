@@ -596,9 +596,9 @@ export const STAT_CATALOG = Object.freeze([
     "unit": "% tối đa",
     "proposedLimit": "0..10%",
     "target": "mana",
-    "consumer": null,
-    "status": "deferred_consumer",
-    "ownerType": null
+    "consumer": "mana_regen",
+    "status": "derived_consumer",
+    "ownerType": "character"
   },
   {
     "ordinal": 51,
@@ -740,9 +740,9 @@ export const STAT_CATALOG = Object.freeze([
     "unit": "%",
     "proposedLimit": "0..40%",
     "target": "cooldown",
-    "consumer": null,
-    "status": "deferred_consumer",
-    "ownerType": null
+    "consumer": "cooldown_reduction",
+    "status": "derived_consumer",
+    "ownerType": "character"
   },
   {
     "ordinal": 63,
@@ -752,9 +752,9 @@ export const STAT_CATALOG = Object.freeze([
     "unit": "%",
     "proposedLimit": "0..30%",
     "target": "mana_cost",
-    "consumer": null,
-    "status": "deferred_consumer",
-    "ownerType": null
+    "consumer": "mana_cost",
+    "status": "derived_consumer",
+    "ownerType": "character"
   },
   {
     "ordinal": 64,

@@ -48,7 +48,7 @@ export function stats(c,at=c.lastAt){
  v.hp*=1+mul('hpMul');v.atk*=1+mul('atkMul');v.def*=1+mul('defMul');v.mana*=1+mul('manaMul');v.speed*=1+mul('speedMul');v.rate*=1+mul('rateMul');
  v.crit+=mul('crit');v.critDamage+=mul('critDamage');v.pierce+=mul('pierce');v.resist+=mul('resist');v.statusResist+=mul('statusResist');v.dodge+=mul('dodge');v.accuracy+=mul('accuracy');v.regen+=mul('regen');v.elemental+=mul('elemental');v.leech+=mul('leech');
  // R4 foundation attributes: only explicit master sources, no duplicated legacy contributions.
- Object.assign(v,{physique:0,constitution:0,perception:0,agility:0,crit_resist:0,crit_reduction:0,pierce_resist:0});
+ Object.assign(v,{physique:0,constitution:0,perception:0,agility:0,crit_resist:0,crit_reduction:0,pierce_resist:0,mana_regen:0,cooldown_reduction:0,mana_cost:0});
  Object.assign(v,applyCharacterModifiers(c,v,{now:at}));
  for(const [source,target] of [['physique','hp'],['constitution','def'],['perception','accuracy'],['agility','speed']]){
   v[source]=clip(v[source],0,.5);
@@ -59,6 +59,7 @@ export function stats(c,at=c.lastAt){
   }
  }
  for(const id of ['crit_resist','crit_reduction','pierce_resist'])v[id]=clip(v[id],0,.3);
+ for(const [id,cap] of [['mana_regen',.1],['cooldown_reduction',.4],['mana_cost',.3]])v[id]=clip(v[id],0,cap);
  const totalRateBonus=mul('rateMul');
  if(c.stage>0){const reference=referenceRate(Math.max(c.legacyStatFloor || 0,statPosition(c.stage,c.realmLevel)));v.rate=clip(v.rate,reference*.4,reference*(2.25+Math.min(6,totalRateBonus)))}
  for(const k of ['hp','mana','atk','def','speed'])v[k]=Math.max(1,Math.round(v[k]));

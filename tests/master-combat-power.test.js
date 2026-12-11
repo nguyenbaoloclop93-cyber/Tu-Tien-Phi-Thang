@@ -17,10 +17,10 @@ const make=()=>createCharacter({name:'Kiểm chứng',avatar:'son',gender:'Khôn
 const modifier=(over={})=>({origin:'master',sourceId:'test:equipment:a',targetId:'character',statId:'atk',operation:'add',value:10,scope:'permanent',...over});
 function high(){const c=make();c.stage=37;c.realmLevel=1;c.hp=stats(c).hp;c.journey.mp=stats(c).mana;return c}
 
-test('300 typed stat definitions expose 15 legacy and 7 bounded derived consumers; no duplicated catalog ID',()=>{
+test('300 typed stat definitions expose 15 legacy and 10 bounded derived consumers; no duplicated catalog ID',()=>{
  assert.equal(STAT_CATALOG.length,300);assert.equal(new Set(STAT_CATALOG.map(x=>x.id)).size,300);
  assert.equal(STAT_CATALOG.filter(x=>x.status==='legacy_adapter').length,15);
- const details=statDetails(stats(make()));assert.equal(details.filter(x=>x.value!==null).length,22);assert.equal(details.find(x=>x.id==='magic_pierce').value,null);
+ const details=statDetails(stats(make()));assert.equal(details.filter(x=>x.value!==null).length,25);assert.equal(details.find(x=>x.id==='magic_pierce').value,null);
 });
 test('modifier ledger aggregates flat then percent, deduplicates aliases and preserves the original input',()=>{
  const base={atk:100,critDamage:1.6},copy=structuredClone(base),a=modifier();
