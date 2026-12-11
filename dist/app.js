@@ -20,6 +20,7 @@ import {createUiAssistance} from './ui/pham-gioi-package-e.js';
 import {siteMasterControls} from './ui/site-master-views.js';
 import {shortcutCommand} from './ui/ui-assistance.js';
 import {markReadyActions, readyActions, READY_ACTION_PREF} from './ui/ready-actions.js';
+import {createImmortalGuide} from './ui/immortal-guide.js';
 import {createUiAudio,uiAudioPanel,UI_AUDIO_PREF_KEY,R19_UI_AUDIO_PREF_KEY} from './ui/ui-audio.js';
 import {createCombatAudioObserver} from './ui/combat-audio.js';
 import {COMBAT_AUDIO_PREF_KEY} from './ui/combat-audio-tokens.js';
@@ -130,6 +131,8 @@ const siteMasterUI=siteMasterControls({get:()=>character,mutate,refresh,notify,s
 packageUIs.push({formIds:[],handle:command=>{const [a,...parts]=command.split(':');return siteMasterUI.handle(a,parts.join(':'));}});
 const assistanceUI=createUiAssistance({ctx,get:()=>character,pref,setPref,toast:rawNotify,refresh,go,dispatch:doAct,source:id=>codexUI.handle('codexItem:goods:'+id),codex:(category,id)=>codexUI.handle('codexItem:'+category+':'+id),isDialogOpen:()=>modal.open});
 ctx.uiAssistance=assistanceUI;packageUIs.push(assistanceUI);
+const immortalGuide = createImmortalGuide({get:()=>character,pref,setPref,refresh:()=>refresh(true),go,page:()=>page,root:()=>app});
+ctx.immortalGuide = immortalGuide;
 function setPerformance(mode){
   if(!['quality','balanced','economy'].includes(mode))throw Error('Chế độ hiển thị không hợp lệ.');
   ctx.performance=mode;setPref('performance',mode);render();
@@ -197,6 +200,7 @@ function render() {
   stylePrefs();
   app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + (issue?'<div role="alert" class="storageissue">' + esc(issue) + '</div>': '') + '<main id="main" tabindex="-1">' + content(page, character, ctx) + '</main></div>' + mobileNav(page);
   syncReadyActions();
+  immortalGuide.sync();
   reconcileMasterArt(app);
   document.title = navs[page][0] + ' · Tu Tiên Phi Thăng';
   assistanceUI.sampleRender(performance.now()-renderStarted);
@@ -250,6 +254,7 @@ function refreshNow(force=false) {
   next.innerHTML = content(page, character, ctx);
   patch(document.querySelector('main'), next);
   syncReadyActions();
+  immortalGuide.sync();
   reconcileMasterArt(document.querySelector('main'));
   assistanceUI.sampleRender(performance.now()-renderStarted);
   skillEffects.sync();
@@ -413,6 +418,7 @@ function download(data, name) {
 async function doAct(command) {
   const [a, ...rest] = command.split(':'), id = rest.join(':');
   if(!sessionOpen())return;
+  if(immortalGuide.handle(command))return;
   if(await optimizationUI.handle(command))return;
   if(await phamGioiUI.handle(command))return;
   for(const controller of packageUIs)if(await controller.handle(command))return;
@@ -632,6 +638,7 @@ document.addEventListener('submit', e => {
     enqueue(async() => {
       try {
         const c = await addSlot(createCharacter(data));
+        immortalGuide.created(c.id);
         await selectSlot(c.id);
         ctx.dao=newDaoScreen();lastPassiveSave=Date.now();
         setPref('active', c.id);
@@ -661,6 +668,7 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   daoUI.input(e.target);codexUI.input(e.target);expansion.input(e.target);
+  immortalGuide.input(e.target);
   if (e.target.name === 'name')e.target.setCustomValidity('')
 });
 document.addEventListener('change', e => {

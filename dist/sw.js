@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-site-action-dots';
+const RELEASE = '0.4.27-dev-combat-expansion-001';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",
@@ -209,6 +209,7 @@ const ASSETS = [
   "./ui/enemy-portrait-map.js",
   "./ui/forge-views.js",
   "./ui/icons.js",
+  "./ui/immortal-guide.js",
   "./ui/item-asset-map.js",
   "./ui/item-label.js",
   "./ui/lazy-forge.js",

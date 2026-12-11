@@ -304,6 +304,62 @@ small {
   margin-left:var(--rail);
   min-height:100vh;
 }
+.guide-panel {
+  margin-block: 0 1rem;
+  padding: clamp(1rem, 3vw, 1.55rem);
+}
+.guide-welcome {
+  border-inline-start: 3px solid #b69956;
+}
+.guide-panel h2,
+.guide-card h2 {
+  margin: 0 0 .45rem;
+  font-size: 1.12rem;
+}
+.guide-panel p,
+.guide-card p {
+  max-inline-size: 70ch;
+  margin-block: .55rem .85rem;
+}
+.guide-actions,
+.guide-progress {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .5rem;
+}
+.guide-actions .btn,
+.guide-search .btn {
+  min-block-size: 44px;
+}
+.guide-progress {
+  margin-block-end: .65rem;
+  font-size: .82rem;
+}
+.guide-progress progress {
+  accent-color: #467a64;
+}
+.guide-target {
+  outline: 2px solid #be9b47;
+  outline-offset: 3px;
+  scroll-margin-block-start: 5rem;
+}
+.guide-chapters {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17.5rem), 1fr));
+  gap: .75rem;
+}
+.guide-card {
+  padding: 1rem;
+}
+.guide-search {
+  display: grid;
+  justify-items: start;
+  gap: .65rem;
+}
+.guide-search input {
+  inline-size: min(100%, 32rem);
+}
 .topbar {
   position:sticky;
   top:0;

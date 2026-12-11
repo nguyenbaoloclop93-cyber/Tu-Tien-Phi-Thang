@@ -42,6 +42,7 @@ export const navs = {
   encounters:['Kỳ ngộ','sparkle'],
   tower:['Vấn Đạo Tháp','mountain'],
   journal:['Tu Hành Ký','book'],
+  handbook:['Cẩm nang tu tiên','book'],
   settings: ['Cài đặt', 'settings']
 };
 const desc = {
@@ -63,6 +64,7 @@ const desc = {
   encounters:'Ba cơ duyên mỗi ngày; mỗi lựa chọn được ghi nhận một lần.',
   tower:'Vượt một trăm tầng bằng chiến đấu thực tế và nhận thưởng theo tầng.',
   journal:'Đối chiếu tiến trình theo ngày, tuần và tháng.',
+  handbook:'Tra cứu cách tu luyện, chiến đấu và quản lý hành trang.',
   settings: 'Điều chỉnh trải nghiệm và quản lý bản lưu.'
 };
 const action = (a, t, ic = '', cl = 'btn secondary', attr = '') => '<button class="' + cl + '" data-act="' + a + '" ' + attr + '>' + (ic?ico(ic, 17): '') + t + '</button>';
@@ -73,7 +75,7 @@ export const meter = (value, max, color = 'jade') => '<div class="meter ' + colo
 const pageHead = (page, c) => '<header class="pagehead"><div><h1>' + navs[page][0] + '</h1><p>' + desc[page] + '</p></div>' + (page === 'overview'?'<span class="worldpill">' + ico('compass', 15) + 'Phàm Giới</span>': '') + '</header>';
 export function sidebar(page, c) {
   const group = (title, ids) => '<div class="navgroup"><div class="grouplabel">' + title + '</div>' + ids.map(id => navItem(id,page)).join('') + '</div>';
-  return '<aside class="sidebar"><button class="brand" data-nav="overview" aria-label="Tu Tiên Phi Thăng, tổng quan">' + brand() + '<span>Tu Tiên Phi Thăng<small>NGHỊCH THIÊN TU ĐẠO</small></span></button><nav>' + group('ĐẠO QUÁN', ['overview', 'character', 'cultivate', 'dao', 'systems', 'companions', 'combat','world']) + group('HÀNH TRANG', ['professions','market','bag','equipment','forge','shop','codex','realms','achievements']) + group('THIÊN CƠ', ['phamgioi','automation','domicile','encounters','tower','journal']) + group('HỆ THỐNG', ['log','settings']) + '</nav><div class="sidefoot"><div class="version"><i></i>V' + VERSION + '<span>Đạo Lộ Phàm Giới</span></div><button class="profile" data-act="slots"><span class="avatar mini ' + (c?AVATARS[c.avatar].color: 'jade') + '">' + ico(c?AVATARS[c.avatar].icon: 'user', 21) + '</span><span><strong>' + esc(c?.name || 'Khách vãng lai') + '</strong><small>' + (c?STAGES[c.stage].name: 'Chưa có nhân vật') + '</small></span>' + ico('down', 14) + '</button></div></aside>'
+  return '<aside class="sidebar"><button class="brand" data-nav="overview" aria-label="Tu Tiên Phi Thăng, tổng quan">' + brand() + '<span>Tu Tiên Phi Thăng<small>NGHỊCH THIÊN TU ĐẠO</small></span></button><nav>' + group('ĐẠO QUÁN', ['overview', 'character', 'cultivate', 'dao', 'systems', 'companions', 'combat','world']) + group('HÀNH TRANG', ['professions','market','bag','equipment','forge','shop','codex','realms','achievements']) + group('THIÊN CƠ', ['phamgioi','automation','domicile','encounters','tower','journal']) + group('HỆ THỐNG', ['handbook','log','settings']) + '</nav><div class="sidefoot"><div class="version"><i></i>V' + VERSION + '<span>Đạo Lộ Phàm Giới</span></div><button class="profile" data-act="slots"><span class="avatar mini ' + (c?AVATARS[c.avatar].color: 'jade') + '">' + ico(c?AVATARS[c.avatar].icon: 'user', 21) + '</span><span><strong>' + esc(c?.name || 'Khách vãng lai') + '</strong><small>' + (c?STAGES[c.stage].name: 'Chưa có nhân vật') + '</small></span>' + ico('down', 14) + '</button></div></aside>'
 }
 export function navItem(id, page) {
   const [name, icon] = navs[id];
@@ -175,7 +177,8 @@ export function content(page, c, ctx) {
   return withStatsSnapshot(c,()=>renderContent(page,c,ctx));
 }
 function renderContent(page,c,ctx) {
-  const heading=pageHead(page,c)+masterQuickBar(c,page,ctx),readonly=c?readOnlyBanner(ctx):'';
+  const heading=pageHead(page,c)+(ctx.immortalGuide?.panel(page)??'')+masterQuickBar(c,page,ctx),readonly=c?readOnlyBanner(ctx):'';
+  if(page==='handbook')return heading+(ctx.immortalGuide?.handbook()??'');
   if(page==='phamgioi')return heading+readonly+(c?phamGioiPage(c,ctx):guest('Đạo Lộ Phàm Giới','Tạo hoặc chọn nhân vật để lập kế hoạch và hoàn thiện hành trình.','lotus'));
   if(OPT_PAGES.includes(page))return heading+(c?optimizationPage(page,c,ctx):guest(navs[page][0],'Tạo hoặc chọn nhân vật để mở tính năng.',navs[page][1]));
   if(page==='dao')return heading+readonly+daoView(c,ctx)+masterSkillView(c,ctx);

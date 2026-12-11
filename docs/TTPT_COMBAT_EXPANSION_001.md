@@ -27,3 +27,11 @@
 `AGENTS.md`, `SITES_CULTIVATION_TRANSFER.md` và `assertBreakthroughReady` xác nhận quy tắc Beta chặn đột phá khi còn trận. Luồng này có biên nhận và kiểm thử hồi quy riêng. Hạng mục đổi luật được giữ tại checkpoint này để quyết định phạm vi áp dụng, nhất là với trận đã lưu. Khi được làm tiếp cần giữ HP, danh tính trận, lượt, kết quả đã chốt và biên nhận trên cùng giao dịch. Các hạng mục hướng dẫn và hiển thị tu luyện có thể tiếp tục trên cùng nền.
 
 Kiểm kê và thiết lập nhánh hoàn tất. Các kết quả lịch sử ở trên là bằng chứng của nền, chưa được tính là nghiệm thu các kịch bản CT của đợt này. Master Prompt đợt này giới hạn ở nhánh phát triển; chưa mở ứng viên hoặc phát hành.
+
+## Giai đoạn 1 — Tiên Lộ Chỉ Nam
+
+- Tạo nhân vật mới trên UI mở lời chào với ba lựa chọn. Hướng dẫn 12 bước có thể đóng, mở lại, quay lui, bỏ qua và tìm khu vực được mô tả. Cẩm nang 13 chuyên mục có tìm kiếm tiếng Việt có dấu và không dấu trên cả menu máy tính và di động.
+- Tiến độ hướng dẫn thuộc tài khoản và mã nhân vật trên trình duyệt. Đây là tùy chọn giao diện. Không thay Save 8, DB 3, OPT 6, hợp đồng nhập/xuất, giao dịch hay vòng lặp mô phỏng.
+- Tệp nguồn: `dist/app.js`, `dist/ui/views.js`, `dist/ui/immortal-guide.js`, `dist/style.css`, `dist/sw.js`. Kiểm thử đơn vị: `tests/immortal-guide.test.js`.
+- Chromium local: tạo nhân vật bằng UI, lưu và nạp lại bước 2, bỏ qua và quay lại, highlight mục thật; mở cẩm nang và hướng dẫn trong khi trận giữ nguyên thời điểm bắt đầu, lượt đấu và tu vi tiếp tục tăng (CT-17); menu 375px không tràn ngang. Một ô có sẵn vẫn mở được với Save 8/OPT 6 và trường mở rộng thử nghiệm còn nguyên. Không có lỗi JavaScript.
+- Ảnh UI: [lời chào](ttpt-combat-expansion-001/welcome.jpg), [cẩm nang trên điện thoại](ttpt-combat-expansion-001/handbook-mobile.png). Tiến độ hướng dẫn phụ thuộc bộ nhớ tùy chọn của trình duyệt. Chưa kiểm thử bản lưu thực của người chơi trong đợt này.
