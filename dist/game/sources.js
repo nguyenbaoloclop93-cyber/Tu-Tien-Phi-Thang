@@ -5,8 +5,11 @@ import {inRegion} from './trades/land.js';
 import {catalog,HERBS,ORES,WILD} from './trades/catalog.js';
 import {BEAST_SPECIES,PUPPET_SPECIES,BATTLE_FORMATIONS,NATAL_ARTIFACTS} from './companions.js';
 import {shopPrice,findGear} from './equipment.js';
-import {areaOpen} from './combat.js';
+import {areaOpen,battleDropChance,battleGearPool} from './combat.js';
 import {STAGES} from './data.js';
+import {encounterPercent} from './encounter-rewards.js';
+import {expandedStorage} from '../scope.js';
+import {BOSS_MARKS,ENCOUNTER_ROLES} from './monster-families.js';
 
 const SECT_SHOP_IDS=new Set(['hpPill','mpPill','mat01','essence','insightStone']);
 const GATHERABLE=[...HERBS,...ORES,...WILD];
@@ -66,15 +69,32 @@ export function resolveItemSources(c,rawKey){
  const isGear=!!GEAR[id];
  const isGood=!!GOODS[id];
  if(!isGear&&!isGood)return sources;
+ if(gearInst?.bossMark){
+  const role=gearInst.bossMark.role;
+  return [{label:BOSS_MARKS[role].name,detail:'Thắng lần đầu nhóm '+ENCOUNTER_ROLES[role]+' · nhận một ấn mỗi nhân vật',unlocked:true,jump:'nav:combat',btn:'Đến Đấu trường'}];
+ }
 
  // 1. Monster drops
  const matchedMonsters=[];
  for(const e of Object.values(ENEMIES)){
   const a=AREAS[e.area];if(!a)continue;
   for(const row of e.loot){
-   const hit=(row.id===id)||(isGear&&(row.id==='relic'&&GEAR[id].slot==='relic'||row.id==='gear'&&GEAR[id].slot!=='relic')&&GEAR[id].stage<=Math.min(40,e.stage+2));
+   const equipRow=isGear&&['gear','relic'].includes(row.id)&&(row.id==='relic')===(GEAR[id].slot==='relic')&&GEAR[id].stage<=Math.min(40,e.stage+2);
+   const expanded=expandedStorage();
+   const hit=row.id===id||equipRow&&(!expanded||!GEAR[id].ownerType);
    if(hit){
-    matchedMonsters.push({e,a,chance:row.chance,min:row.min,max:row.max});
+    let chance=row.chance;
+    if(expanded){
+     const b=c?.battle;
+     if(b?.encounterProfile&&b.id===e.id)chance=battleDropChance(c,b,row);
+     if(equipRow){
+      const pool=battleGearPool(e,row.id),none=1-1/pool.length;
+      let chancePerResult=0;
+      for(let n=row.min;n<=row.max;n++)chancePerResult+=1-none**n;
+      chance*=chancePerResult/(row.max-row.min+1);
+     }
+    }
+    matchedMonsters.push({e,a,chance,min:row.min,max:row.max});
     break;
    }
   }
@@ -85,7 +105,7 @@ export function resolveItemSources(c,rawKey){
    const open=c?areaOpen(c,m.a):m.a.realm===0;
    sources.push({
     label:'Chiến đấu · '+m.e.name+' ('+m.a.name+')',
-    detail:'Tỷ lệ rơi ~'+Math.round(m.chance*100)+'% · '+(open?'Khu vực đã mở':'Cần '+STAGES[m.a.stage].title),
+    detail:(expandedStorage()?'Lượt rơi cơ bản '+encounterPercent(m.chance):'Tỷ lệ rơi ~'+Math.round(m.chance*100)+'%')+' · '+(open?'Khu vực đã mở':'Cần '+STAGES[m.a.stage].title),
     unlocked:open,
     jump:'goEnemy:'+m.a.id+':'+m.e.id,
     btn:'Đến đánh ngay'
@@ -145,7 +165,7 @@ export function resolveItemSources(c,rawKey){
  }
 
  // 6. Expeditions / Tower / Salvage special shortcuts
- if(id==='mat01'||isGear){
+ if(id==='mat01'||isGear&&(!expandedStorage()||!GEAR[id].ownerType)){
   sources.push({
    label:'Tháp Thí Luyện & Bí Cảnh',
    detail:'Thưởng vượt tầng, quét Tháp và rương Bí Cảnh',

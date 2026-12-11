@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-dev-ttpt-final-monster-families';
+const RELEASE = '0.4.27-dev-ttpt-final-item-audit';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",

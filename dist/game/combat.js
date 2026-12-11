@@ -414,6 +414,10 @@ function battleSliceInternal(c,ms,t){const b=c.battle;battleCharacters.set(b,c);
  if(!b.p.hp||!b.e.hp||(b.elapsed>=BALANCE.timeout||b.turnRules&&b.actionCount>=300))finish(c,!b.p.hp?'loss':!b.e.hp?'win':'retreat',t+part);return part
 }
 function chooseQuality(b,e){const n=rng(b),boost=(boss(e)?1:e.rank==='elite'?0.3:0)+(actorMasterStats(b,b.p).rare_rate||0);return n<.003*(1+boost)?5:n<.02*(1+boost)?4:n<.07*(1+boost)?3:n<.21*(1+boost)?2:n<.5?1:0}
+export function battleGearPool(enemy,kind,turnRules=true){
+ return Object.values(GEAR).filter(g=>!g.ownerType&&g.stage<=Math.min(40,enemy.stage+2)&&
+  (g.slot==='relic')===(kind==='relic')&&(turnRules||LEGACY_SLOTS.has(g.slot)));
+}
 function grant(c,b,t){
  const j=c.journey,e=ENEMIES[b.id],area=AREAS[b.areaId||e.area],reward=stoneRewardFactor(b);
  const out={stones:0,qi:'0',items:[],count:0,...(b.turnRules&&c.phamGioi?{quantities:{}}:{})};
@@ -421,7 +425,7 @@ function grant(c,b,t){
  let rare=false;
  function award(row,n,minimum=0,markRole=null){
   if(row.id==='gear'||row.id==='relic'){
-   const pool=Object.values(GEAR).filter(g=>!g.ownerType&&g.stage<=Math.min(40,e.stage+2)&&(g.slot==='relic')===(row.id==='relic')&&(b.turnRules||LEGACY_SLOTS.has(g.slot)));
+   const pool=battleGearPool(e,row.id,b.turnRules);
    if(!pool.length){if(plan)award({...row,id:area.resource},n);return;}
    for(let i=0;i<n;i++){
     const park=bagEnabled(c)&&availableGear(c)<=0,base=pick(pool,b).id;

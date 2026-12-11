@@ -43,9 +43,17 @@ Rollback mã vận hành là triển khai lại phiên bản trước trên đú
 - PARTIAL. Trận thường trong kho mở rộng có thể chọn đánh thường, kỹ năng nền, đạo thuật và kỹ năng Master trong loadout. Hành động nhập hàng đợi một lượt, quyết toán qua engine khi tới lịch. Điều kiện, MP và hồi chiêu được kiểm lại ở mốc thực thi. Kỹ năng phản ứng và các lượt của đối thủ vẫn đi theo lịch.
 - Linh thú và khôi lỗi thường có thể đổi hoặc thu hồi ở mốc xử lý tiếp theo. Đổi qua lại giữ HP đã mất theo từng UID và dùng cùng lịch lượt của trận. Trận có chủ thể Master hoặc bằng chứng tiến trình vẫn giữ quy tắc lớp chủ thể cũ để tránh gán sai công lao hoặc đặt lại hồi chiêu.
 - 21 phép thử đích đạt, gồm thực thi sau reload, giữ điều kiện và timeline, đổi linh thú mà không hồi HP đã mất và oracle R22. Các guard luyện đan/chủ thể nâng cao chưa hoàn tất V2.
+- [CI checkpoint giai đoạn 2](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48899775526).
 
 ## Giai đoạn 3 · Chủng loại và Boss
 
-- COMPLETED trong phạm vi các trận mới dùng hồ sơ mở rộng. 12 chủng loại lấy từ danh mục quái hiện có với bộ cơ chế kháng hiệu ứng, giảm sát thương, tốc độ hoặc chỉ số tấn công riêng. Giữ chín phẩm chất và tám độ khó. Các quái có hồ sơ loại và vai trò lưu cùng trận.
+- COMPLETED đối với các trận mới dùng hồ sơ mở rộng. 12 chủng loại lấy từ danh mục quái hiện có với bộ cơ chế kháng hiệu ứng, giảm sát thương, tốc độ hoặc chỉ số tấn công riêng. Giữ chín phẩm chất và tám độ khó. Các quái có hồ sơ loại và vai trò lưu cùng trận.
 - Tiểu Boss, Đại Boss, Boss ẩn và Boss thế giới có ấn trang bị theo nhóm, chỉ cấp một lần mỗi nhóm, có chỉ số chủ động thực. Boss thế giới dùng một trận đơn tại vùng cao với độ khó Thiên kiếp trở lên, tối đa một chiến thắng mỗi ngày UTC+7.
 - 12 kiểm thử đích qua, gồm hành vi của 12 loại, chiến đấu và thưởng thật trên trận Boss QA, tải lại, giới hạn tham gia và ngăn nhận lại ấn. Cân bằng dài hạn với Boss thế giới vẫn thuộc Gate E.
+- [CI checkpoint giai đoạn 3](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48900219331).
+
+## Giai đoạn 4 · Kiểm kê vật phẩm
+
+- COMPLETED đối với ngưỡng 610+. Kiểm kê 992 mẫu trang bị, 265 vật phẩm cộng dồn và bốn ấn Boss. Chứng minh 710 mẫu chế tạo khác nhau bằng ô/chủ thể sử dụng, hiệu ứng và kết quả tính chỉ số thật. Tên, hình ảnh và điều kiện mở khóa không được dùng để tăng số đếm. Danh mục hiện có vượt ngưỡng nên giữ các ID cũ.
+- Lệnh `node scripts/audit-item-registry.mjs /đường/dẫn/item-audit.json` xuất từng ID, phẩm, nguồn, điều kiện, chỉ số, vị trí sử dụng, icon, giá, giới hạn cộng dồn và trạng thái kiểm kê. Các vật phẩm cộng dồn chưa có công dụng chứng minh trong script được đánh dấu riêng.
+- PARTIAL đối với kiểm thử dùng từng ID. Giao diện kho mở rộng lấy pool trang bị trực tiếp từ engine, ghi xác suất của lượt rơi cơ bản từ cùng cấu hình, và hiển thị nguồn riêng cho ấn Boss.
