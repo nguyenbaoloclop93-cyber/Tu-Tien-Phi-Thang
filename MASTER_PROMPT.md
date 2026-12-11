@@ -1,4 +1,6 @@
 # MASTER PROMPT – TU TIÊN PHI THĂNG
+
+> Theo chỉ thị phát hành V2, đích Production duy nhất lấy từ [registry](docs/PROJECT_REGISTRY.json). Xác minh Site ID và URL khi nghiệm thu. Quy trình V2 áp dụng cho bản đang phát triển, các mốc cũ giữ nghĩa lịch sử.
 **Phiên bản thiết kế: 1.0.0**
 
 ## PHẦN 1. VAI TRÒ VÀ NHIỆM VỤ CỦA AI

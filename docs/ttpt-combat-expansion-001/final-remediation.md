@@ -1,0 +1,31 @@
+# Nghiệm thu phát hành V2
+
+## Giai đoạn 0 · Nguồn và đích phát hành
+
+Nhánh `development/ttpt-combat-expansion-001` bắt đầu tại `bb3698deee4223d1272c19602bc2629d8d39ffd4`, source tree `df7b80f203ae51ccf04cda271b3a5866d47aceab`. Base GitHub `876feed5a7ab2fcd8e00513ff536dab3f79fc4d0`. Checkpoint vận hành `0355e542ef6ad7be43192efcfd5c22203586408b`, runtime SHA-256 `49f8fc9856c8180b97142ad19fdf76708dc1c9eae36291b964bc11dbf240af32`. Commit tài liệu cuối xác nhận cùng nội dung runtime. [CI nguồn](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48880130705).
+
+| Môi trường | Release đang chạy | Sites | Bằng chứng |
+| --- | --- | --- | --- |
+| Production | `0.4.27-site-action-dots` | Version 8, role owner | Metadata đọc trực tiếp và deployment trạng thái succeeded. [Site](https://tutienphithang.coralwatermelon256.chatgpt.site/) |
+| Kho lưu trữ đóng băng | `0.4.26-site-master-20-r2` | Version 13 | Metadata đọc trực tiếp và deployment trạng thái succeeded. [Site lưu trữ](https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/) |
+
+Ghi riêng Site ID, commit bản phát hành và deployment theo đúng origin. [Registry phát hành](../PROJECT_REGISTRY.json).
+
+| Yêu cầu | Trạng thái ở đầu V2 | Bằng chứng |
+| --- | --- | --- |
+| Đối chiếu nguồn, tree, runtime và CI | COMPLETED | Nguồn khớp checkpoint bàn giao và GitHub CI. |
+| Liên kết đúng Production, đích cũ đóng băng | COMPLETED | Kiểm tra Site ID và hostname bằng tool Sites và thông tin trực tiếp. |
+| Mọi nguồn vật phẩm dùng chung hợp đồng giao dịch | FAILED | Giai đoạn trước đã xác định các nguồn ngoài chiến đấu có thể tăng dung lượng vượt giới hạn. |
+| Kho mở rộng, backup và phục hồi R22 | PARTIAL | Cơ chế đã qua thử nghiệm cục bộ. Chưa chạy vòng nâng cấp từ đúng bản Production sang ứng viên V2. |
+| Combat và điều khiển | PARTIAL | Trận đã lưu hỗ trợ đột phá và đổi đồ. Điều khiển thủ công và thay đồng hành chưa đủ. |
+| 12 chủng loại, Boss thế giới, phần thưởng riêng | PARTIAL | Có chín phẩm chất và tám độ khó. Thiếu phần phân loại và hệ thưởng bắt buộc. |
+| Kiểm kê 610+ và túi 11 cấp | NOT_VERIFIED | Danh mục có biến thể theo chủ thể. Chưa chứng minh đủ công dụng độc lập. |
+| Cân bằng ngày 730 và 1095 | NOT_IMPLEMENTED | Đã có tám hồ sơ, kết quả mới nhất dừng ở ngày 365. |
+| Thiết bị vật lý | NOT_VERIFIED | Chứng cứ cũ dùng Chromium với kích thước màn hình mô phỏng. |
+| RC, Preview đã nghiệm thu, phát hành và hậu kiểm | BLOCKED | Chờ remediation và Gate A–G trên cùng source và runtime. |
+
+## Hướng dẫn triển khai và phục hồi
+
+Trước khi chuẩn bị archive native, chạy `node scripts/verify-official-site-target.mjs <project_id từ get_site> <current_live_url từ get_site>`. Chỉ lấy thông tin từ Site Production vừa xác minh. Kiểm tra manifest của checkout native và so byte runtime với ứng viên đã nghiệm thu. Lưu lại ID của phiên bản đang chạy và bằng chứng phục hồi. Site cũ thuộc trạng thái đóng băng vĩnh viễn theo chỉ thị V2.
+
+Rollback mã vận hành là triển khai lại phiên bản trước trên đúng Site ID Production. SaveVersion 8, DB3 và OPT6 được giữ. Bảo toàn dữ liệu mới trong kho mở rộng độc lập. Phục hồi R22 tạo ô độc lập từ checkpoint cùng origin. Khi chuyển từ Site cũ, người chơi chủ động xuất, kiểm tra bản xem trước tại Site mới và nhập vào ô độc lập. Hai origin có IndexedDB, localStorage và service worker riêng.

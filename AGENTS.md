@@ -2,7 +2,7 @@
 
 ## Nguồn làm việc hiện tại
 
-Theo yêu cầu chủ dự án ngày 10/12/2026, tiếp tục phát triển từ mã nguồn của ChatGPT Site đang vận hành. Site liên kết trong `.openai/hosting.json` là đích cập nhật mặc định. Không tạo Site khác để thay cho một lần cập nhật.
+Theo chỉ thị V2, đích Production duy nhất là Site `appgprj_6b1b872c93f8819185837b626d06c0b8` có hostname `tutienphithang.coralwatermelon256.chatgpt.site`. Cây nguồn phát triển là `development/ttpt-combat-expansion-001`. Đối chiếu cả manifest native và danh tính Sites trước khi ghi. Đích có dấu gạch nối đã đóng băng. [Registry và hướng dẫn](docs/ttpt-combat-expansion-001/final-remediation.md).
 
 Mốc trước tích hợp Beta là Site version 7, mã phát hành `cfdb7b8867e99b08e02e61bdef3aeb686edddf4d`, checkpoint `d3e9eb483a569e58e06f41eea6ae179d12cf404b`. Beta đối chiếu là deployment `dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR`, commit `a69dd2daa50a2fb6d41175583e40cd285f788cd6`. Luôn xác minh nguồn đang chạy trước khi dùng một nhánh hoặc tên phiên bản làm bằng chứng.
 

@@ -1,4 +1,4 @@
-> **Nguồn chính thức:** bản R22 đang chạy tại [tutienphithang.coralwatermelon256.chatgpt.site](https://tutienphithang.coralwatermelon256.chatgpt.site/). Nhánh `main` là nguồn canonical để phát triển tiếp, bao gồm cả Google AI Studio. Đọc [SOURCE_OF_TRUTH.md](SOURCE_OF_TRUTH.md) trước khi tiếp tục. Các phiên bản và tài liệu cũ bên dưới là lịch sử.
+> **Production** chạy tại [tutienphithang.coralwatermelon256.chatgpt.site](https://tutienphithang.coralwatermelon256.chatgpt.site/). Công việc của chương Chiến Đấu Vô Hạn – Vạn Vật Khai Linh nằm trên `development/ttpt-combat-expansion-001`. Xem [registry phát hành](docs/PROJECT_REGISTRY.json) và [quy trình V2](docs/ttpt-combat-expansion-001/final-remediation.md). Các phiên bản bên dưới là lịch sử.
 
 # Tu Tiên Phi Thăng
 
