@@ -9,7 +9,20 @@ import {RECIPES,obtain,learn,enqueueJob,queueAction,preview} from '../dist/game/
 import {configureAuto} from '../dist/game/trades/time.js';
 import {stageForLevel} from '../dist/game/realm-level.js';
 import {STAGES} from '../dist/game/data.js';
+import {BALANCE} from '../dist/game/adventure.js';
+import {bindAccount} from '../dist/scope.js';
+import {bagCapacity,bagOccupancy,bagQuote,claimPendingLoot,enrollBag,expandBag,pendingLoot} from '../dist/game/bag-space.js';
+import {setCombatDifficulty} from '../dist/game/monster-profiles.js';
+import {hasBattleLootRoom} from '../dist/game/combat.js';
+import {power} from '../dist/game/stats.js';
 
+const expanded=process.argv.includes('--expanded');
+if(expanded){
+ Object.defineProperty(globalThis,'location',{configurable:true,value:{search:'?save=expansion'}});
+ bindAccount({site:'tu-tien-phi-thang',scope:'a'.repeat(64),legacy:true});
+}
+const output=process.argv.slice(2).find(arg=>arg!=='--expanded');
+const modes=['novice','normal','legacy','normal','legacy','normal','hard','elite'];
 const minute=60000,dayMs=1440*minute,t=1796990000000;
 const days=new Set([1,7,30,90,180,365]);
 const profiles=[
@@ -42,13 +55,24 @@ for(const [index,[profile,stage,level,fights,training,alchemy,auto,stones]] of p
  }
  reroll(c);
  c=readSave(c);
+ let bagSpend=0n;
+ if(expanded){enrollBag(c,BALANCE.gearLimit);setCombatDifficulty(c,modes[index]);}
  const first={stones:BigInt(c.stones),combatStones:BigInt(c.journey.earned)};
  for(let day=1;day<=365;day++){
   const at=t+day*dayMs;
   // Use a deliberately bounded active session separated by a closed game.
   c=readSave({...c,lastAt:at});
   if(alchemy&&!auto&&preview(c,r.id).max>0)enqueueJob(c,r.id,1);
-  for(let i=0;i<fights&&availableGear(c)>0;i++){
+  if(expanded){
+   const quote=bagQuote(c,10);
+   if(quote&&bagOccupancy(c)>=.9*bagCapacity(c)&&quote.cost*2n<=BigInt(c.stones)){
+    expandBag(c,10,quote.key);bagSpend+=quote.cost;
+   }
+   while(pendingLoot(c).length&&availableGear(c)>0){
+    claimPendingLoot(c,pendingLoot(c)[0].serial);
+   }
+  }
+  for(let i=0;i<fights&&(expanded?hasBattleLootRoom(c):availableGear(c)>0);i++){
    if(c.battle||c.hp<Math.ceil(stats(c).hp*.25))break;
    startBattle(c,AREAS[c.journey.area].enemies[0],c.lastAt);
    advance(c,c.lastAt+2*minute);
@@ -67,21 +91,25 @@ for(const [index,[profile,stage,level,fights,training,alchemy,auto,stones]] of p
    const rank=c.stage?(STAGES[c.stage].realm-1)*60+c.realmLevel:0;
    rows.push([profile,day,rank,current.atk,current.hp,c.wins,c.journey.gear.length,
      c.journey.gear.filter(x=>x.rarity>=3).length,c.trades.counts.craft||0,c.stones,
-     (BigInt(c.journey.earned)-first.combatStones).toString(),(BigInt(c.stones)-first.stones).toString()]);
+     (BigInt(c.journey.earned)-first.combatStones).toString(),(BigInt(c.stones)-first.stones).toString(),
+     ...(expanded?[modes[index],power(current),bagOccupancy(c),bagCapacity(c),pendingLoot(c).length,
+       String(bagSpend),String(bagQuote(c,10)?.cost??0n),c.journey.journal?.total.rarities.slice(4).reduce((sum,n)=>sum+n,0)??0]:[])]);
   }
  }
 }
 const lines=[
- '# Đường cơ sở kinh tế — chiến đấu và tu luyện',
+ expanded?'# Đối chiếu kinh tế — chiến đấu mở rộng':'# Đường cơ sở kinh tế — chiến đấu và tu luyện',
  '',
  'Mỗi hồ sơ dùng một seed cố định trên nguồn của nhánh phát triển. Mỗi ngày có 15 phút mô phỏng và 0–3 lần bắt đầu trận theo hồ sơ. Thời gian đóng phiên không được quyết toán ngoại tuyến trong phép thử này. Hồ sơ luyện đan có nguyên liệu ban đầu cho 8 mẻ. Mức mở đầu sử dụng mẫu tổng hợp.',
  '',
- 'Số trang bị là số món hiện có, chưa có túi dùng chung. Cột trang bị hiếm tính các món phẩm chất từ 3 đang giữ, gồm mẫu khởi điểm nếu có. Chi phí gói mở túi và phân phối chiến lợi phẩm mới nằm ngoài đường cơ sở này.',
+ expanded?'Giữ cùng seed, cách chơi và mọi mốc ngày của đường cơ sở. Mỗi hồ sơ dùng độ khó ghi trong bảng. Khi túi đạt 90% và đủ giá theo ngân sách nửa số dư, mua thêm 10 ô. Cột phẩm từ 4 lấy từ nhật ký lượt rơi đã ghi.':'Số trang bị là số món hiện có, chưa có túi dùng chung. Cột trang bị hiếm tính các món phẩm chất từ 3 đang giữ, gồm mẫu khởi điểm nếu có. Chi phí gói mở túi và phân phối chiến lợi phẩm mới nằm ngoài đường cơ sở này.',
  '',
- '| Hồ sơ | Ngày | Bậc toàn cục | Công | HP tối đa | Thắng | Trang bị | Trang bị hiếm | Lượt chế tạo | Linh thạch | Thu từ trận | Linh thạch ròng |',
- '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |',
+ '| Hồ sơ | Ngày | Bậc toàn cục | Công | HP tối đa | Thắng | Trang bị | Trang bị hiếm | Lượt chế tạo | Linh thạch | Thu từ trận | Linh thạch ròng |'+
+  (expanded?' Luật | Lực chiến | Ô dùng | Sức chứa | Lô chờ | Đã chi mở túi | Giá +10 ô | Thu phẩm từ 4 |':''),
+ '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |'+
+  (expanded?' --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |':''),
  ...rows.map(row=>'| '+row.join(' | ')+' |')
 ];
 const report=lines.join('\n')+'\n';
-if(process.argv[2])writeFileSync(process.argv[2],report);
+if(output)writeFileSync(output,report);
 else process.stdout.write(report);

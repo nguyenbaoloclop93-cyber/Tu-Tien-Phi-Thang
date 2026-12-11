@@ -34,9 +34,9 @@ import {stats} from './stats.js';
 import {newJourney,SKILLS,skillList,BALANCE,EFFECTS,rng,log,clip,session,addQi} from './adventure.js';
 import {addStack,makeGear,availableGear,dispose,relicEffect,relicEffects,sellStack} from './equipment.js';
 import {expandedStorage} from '../scope.js';
-import {encounterReward,MAX_PROFILE_STAT,MONSTER_QUALITIES,rollEncounter,tuneEncounterStats} from './monster-profiles.js';
+import {MAX_PROFILE_STAT,MONSTER_QUALITIES,rollEncounter,tuneEncounterStats} from './monster-profiles.js';
 import {bagEnabled,BATTLE_LOOT_RESERVE,parkLoot,plainStackRoom,reserveLootSpace,stackLimit} from './bag-space.js';
-import {battleDropChance,chooseRewardRow,newRewardPolicy,PITY_LIMIT,rewardDrawPlan,rollItemRarity} from './encounter-rewards.js';
+import {battleDropChance,chooseRewardRow,newRewardPolicy,PITY_LIMIT,rewardDrawPlan,rollItemRarity,stoneRewardFactor} from './encounter-rewards.js';
 import {recordHuntJournal} from './hunt-journal.js';
 export {battleDropChance};
 export const hasBattleLootRoom=c=>bagEnabled(c)?reserveLootSpace(c,BATTLE_LOOT_RESERVE):availableGear(c)>0;
@@ -337,7 +337,7 @@ function battleSliceInternal(c,ms,t){const b=c.battle;battleCharacters.set(b,c);
 }
 function chooseQuality(b,e){const n=rng(b),boost=(boss(e)?1:e.rank==='elite'?0.3:0)+(actorMasterStats(b,b.p).rare_rate||0);return n<.003*(1+boost)?5:n<.02*(1+boost)?4:n<.07*(1+boost)?3:n<.21*(1+boost)?2:n<.5?1:0}
 function grant(c,b,t){
- const j=c.journey,e=ENEMIES[b.id],area=AREAS[b.areaId||e.area],reward=encounterReward(b);
+ const j=c.journey,e=ENEMIES[b.id],area=AREAS[b.areaId||e.area],reward=stoneRewardFactor(b);
  const out={stones:0,qi:'0',items:[],count:0,...(b.turnRules&&c.phamGioi?{quantities:{}}:{})};
  const plan=rewardDrawPlan(c,b,e,area),addedRarity={};
  let rare=false;

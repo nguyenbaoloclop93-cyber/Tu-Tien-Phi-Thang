@@ -95,7 +95,7 @@ Giai đoạn 1 hoàn thành việc đối chiếu. Cột tại cdedc63 là mốc
 
 | Yêu cầu cập nhật | Trạng thái | Bằng chứng |
 | --- | --- | --- |
-| 11 mức, mua +10/+25/+50/+100 và giới hạn 2.000 ô | COMPLETED | Mở tự nguyện trong kho mở rộng. Giữ vật phẩm đang có và phần còn trống của túi trang bị cũ. Mốc khởi tạo Tụ Linh Túi. Giá tăng theo dung lượng, giao dịch recheck báo giá trước khi trừ linh thạch. |
+| 11 mức, mua +10/+25/+50/+100 và giới hạn 2.000 ô | PARTIAL | Có 11 mức trong cấu hình. Mốc khởi tạo là Tụ Linh Túi để giữ phần còn trống của túi trang bị cũ. Gói mua nâng tới 2.000, giao dịch kiểm tra lại báo giá trước khi trừ linh thạch. Phàm Nhân Túi 100 ô chưa có đường vào trong tình trạng giới hạn cũ. |
 | Lô theo ID, phẩm, đan văn; cảnh báo, tìm kiếm và khóa | COMPLETED | Cùng dữ liệu với túi hiện hành, mỗi trang bị giữ ID và tính một ô. Trình đọc kiểm tra hồ sơ thử 2.000 ô và phân trang tối đa 48 hàng. |
 | Kho chờ và săn liên tục | COMPLETED | Phần thưởng trận tràn túi đưa vào kho chờ tối đa 200 lô. Trận tiếp theo chỉ bắt đầu khi giữ đủ chỗ cho mức thưởng tối đa. Kiểm thử trận thật, phục hồi slot, nhận và từ chối nhận lại. |
 | Toàn bộ nguồn vật phẩm ngoài chiến đấu | PARTIAL | Mua trang bị, nghề và rương dùng cổng kiểm tra trang bị hiện có. Một số nguồn cộng dồn ngoài chiến đấu vẫn có thể đưa túi vượt ngưỡng. Số lượng và lô cũ được giữ nguyên. |
@@ -124,3 +124,17 @@ Giai đoạn 1 hoàn thành việc đối chiếu. Cột tại cdedc63 là mốc
 | Thống kê trận, chiến lợi phẩm, kỷ lục, tốc độ | COMPLETED | Ghi từ kết quả chiến đấu thực, mỗi trận một lần. Có quái/Boss, thắng/thua/rút, đòn cao nhất, sát thương, quái mạnh nhất, linh thạch mỗi giờ giao chiến và phẩm chất thu được. |
 | Ngày, tuần, tháng, toàn thời gian và phiên săn | COMPLETED | Kỳ UTC+7, giữ tổng toàn thời gian và tới 62 ngày. Tổng kết phiên săn dùng engine phiên hiện có. Không dựng lại dữ liệu trận trước khi có nhật ký. |
 | Chiến lợi phẩm lịch sử | PARTIAL | Trận mở rộng có số vật phẩm theo phẩm chất. Lịch sử cũ và một số trận luật hiện tại có số tổng nhưng thiếu phẩm chất. |
+
+- 17 bài kiểm thử mục tiêu, 1.872 hồi quy Node và 9.030 kiểm tra Worker đạt trên checkpoint nhật ký. Runtime SHA-256 `dc5a1cb1d0379ba3bf7f08a0632ba8481d973c3cfbc9be32d071517e7f4d4469`. [CI cho checkpoint giai đoạn 7](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48879075505).
+
+## Giai đoạn 8 — Cân bằng và hiệu năng
+
+| Yêu cầu cập nhật | Trạng thái | Bằng chứng |
+| --- | --- | --- |
+| Đối chiếu 8 hồ sơ tại ngày 1, 7, 30, 90, 180, 365 | COMPLETED | 48 mẫu mỗi lần chạy. [Đường cơ sở](economy-baseline.md), [mở rộng trước điều chỉnh](economy-expanded-before-tuning.md), [sau điều chỉnh](economy-expanded.md). |
+| Cân bằng linh thạch, đồ và lực chiến | PARTIAL | Giảm hệ số linh thạch, tỷ trọng trang bị trong lượt thêm và giá gói mở ô. Ngày 365, hồ sơ Lâu năm thu 19.664 linh thạch từ trận so với 13.140 của đường cơ sở. Hồ sơ Lực chiến cao thu 28.504 so với 23.936. Bảng còn cho thấy khác biệt theo lộ trình và 495 đơn vị phẩm từ 4 ở hồ sơ Lực chiến cao, gồm vật tư và trang bị. Gate E chưa đủ bằng chứng chốt mức sản xuất. |
+| Kiểm tra bảng rơi từ seed cố định | COMPLETED | 20.000 lượt lấy mẫu dùng cùng hàm chọn với engine, khớp trọng số từng dòng và phẩm chất trong sai số kiểm thử. Trận thật quái phẩm cao đổi pha qua tác nhân chuẩn. |
+| Săn tự động dài và túi 2.000 ô | COMPLETED trong phạm vi mô phỏng | 8 giờ ảo với tải lại định kỳ, 7.534 trận thắng và 35.696 đơn vị vật phẩm, 1.978 trang bị cùng các lô cộng dồn. Dừng khi 137 lô chiếm chỗ trong kho chờ và thiếu phần dự phòng cho trận tiếp. |
+| Hiệu năng PWA và thiết bị thật | NOT_VERIFIED | Đã kiểm tra render Node túi 2.000 ô và các luồng trên Chromium. Chưa có benchmark dài hạn trên điện thoại vật lý. |
+
+- Giá gói +10 ô ở sức chứa 151 đã giảm từ 3.510 xuống 913 linh thạch. Hồ sơ Thông thường khôi phục 730 trận thắng trong 365 ngày, so với 519 ở lần tích hợp đầu. Cấu hình của các trận đã bắt đầu trước hiệu chỉnh giữ phiên bản thưởng đã chốt.

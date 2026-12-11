@@ -69,10 +69,11 @@ export function bagQuote(c,request){
   if(!BAG_PACKS.includes(increase)||from+increase>MAX_BAG_SPACE)return null;
   next.extra+=increase;
  }
- const to=capacity(next),added=to-from;
+ const to=capacity(next);
  // Each added slot has a fixed marginal price at a given capacity. Bundles,
  // single purchases and the order of tier upgrades cannot bypass that price.
- const cost=BigInt(added)*(39n+BigInt(from+to))+(request==='tier'?100n*BigInt(next.tier):0n);
+ const totalPrice=slots=>60n*BigInt(slots)+BigInt(slots*(slots+1))/10n;
+ const cost=totalPrice(to)-totalPrice(from)+(request==='tier'?100n*BigInt(next.tier):0n);
  return {key:expansionKey(current),from,to,cost,next};
 }
 

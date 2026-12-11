@@ -13,7 +13,13 @@ export const encounterPercent=value=>percent.format(value);
 export function newRewardPolicy(c,b,enemy){
  if(!b.encounterProfile)return undefined;
  const mode=COMBAT_DIFFICULTIES[b.encounterProfile.difficulty];
- return {version:1,pityEligible:mode.index>=2&&enemy.stage>=Math.max(5,c.stage-4)};
+ return {version:3,pityEligible:mode.index>=2&&enemy.stage>=Math.max(5,c.stage-4)};
+}
+
+export function stoneRewardFactor(b){
+ const factor=encounterReward(b);
+ if((b.rewardPolicy?.version??0)<3||factor<=1)return factor;
+ return Math.min(8,1+.55*(factor-1)**.65);
 }
 
 export function battleDropChance(c,b,row){
@@ -26,7 +32,11 @@ export function rewardDrawPlan(c,b,enemy,area){
  if(!b.rewardPolicy)return null;
  const [min,max]=quantityBands[enemy.rank]??(area.realm>=5?[10,18]:[7,12]);
  const table=enemy.loot.filter(row=>row.id!=='bossJade'&&(GOODS[row.id]||row.id==='gear'||row.id==='relic')&&
-  (!row.condition||row.condition==='win'||row.condition===enemy.rank)).map(row=>({...row,weight:battleDropChance(c,b,row)}));
+  (!row.condition||row.condition==='win'||row.condition===enemy.rank)).map(row=>{
+   const weight=battleDropChance(c,b,row);
+   const kindScale=b.rewardPolicy.version===1?1:({gear:.16,relic:.09}[row.id]??1);
+   return {...row,weight:weight*kindScale};
+  });
  const total=table.reduce((sum,row)=>sum+row.weight,0);
  return {min,max,table,total,pityEligible:b.rewardPolicy.pityEligible,
   misses:c.journey.rareLootMisses??0,firstBoss:['boss','hidden'].includes(enemy.rank)&&!c.journey.bosses[enemy.id]};
@@ -46,8 +56,9 @@ export function itemRarityWeights(b,area,plan){
  const cap=Math.min(8,Math.max(2,area.realm+1,plan.pityEligible?4:0),3+Math.floor((quality+mode.index)/2));
  return QUALITY_WEIGHTS.slice(0,cap+1).map((weight,index)=>{
   if(index===0)return weight;
-  const boost=1+.055*index*(quality+mode.index);
-  const care=index>=4&&plan.pityEligible?1+plan.misses*.11:1;
+  const previous=b.rewardPolicy.version===1;
+  const boost=1+(previous ? .055 : .025)*index*(quality+mode.index);
+  const care=index>=4&&plan.pityEligible?1+plan.misses*(previous ? .11 : .06):1;
   return weight*boost*care;
  });
 }

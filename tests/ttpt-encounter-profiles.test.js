@@ -3,12 +3,13 @@ import assert from 'node:assert/strict';
 import {advance,createCharacter,stats} from '../dist/game/engine.js';
 import {migratedLevel} from '../dist/game/realm-level.js';
 import {readSave} from '../dist/game/storage.js';
-import {battleDropChance,retreat,startBattle} from '../dist/game/combat.js';
+import {battleDropChance,battleSlice,retreat,startBattle} from '../dist/game/combat.js';
+import {rng} from '../dist/game/adventure.js';
 import {AREAS,ENEMIES} from '../dist/game/world.js';
 import {bindAccount} from '../dist/scope.js';
 import {COMBAT_DIFFICULTIES,MONSTER_QUALITIES,difficultyOpen,encounterFactors,rollEncounter,setCombatDifficulty} from '../dist/game/monster-profiles.js';
 import {combatView} from '../dist/ui/adventure-views.js';
-import {encounterPercent,rewardDrawPlan,PITY_LIMIT} from '../dist/game/encounter-rewards.js';
+import {chooseRewardRow,encounterPercent,itemRarityWeights,rewardDrawPlan,rollItemRarity,stoneRewardFactor,PITY_LIMIT} from '../dist/game/encounter-rewards.js';
 
 const T=Date.UTC(2026,11,11);
 function character(area='village'){
@@ -106,4 +107,50 @@ test('a weak encounter uses extra draws but leaves pity progress untouched',()=>
  assert.ok(c.journey.lastFight.loot.extraDraws>=2);
  assert.equal(c.journey.rareLootMisses,9);
  assert.equal(c.journey.lastFight.loot.pity,undefined);
+});
+
+test('a high-quality non-boss changes phase once and uses the canonical enemy actor',()=>{
+ const c=character('glacier'),id=AREAS.glacier.enemies[0];
+ setCombatDifficulty(c,'hell');
+ let tested;
+ for(let i=0;i<80&&!tested;i++){
+  const candidate=structuredClone(c);candidate.rng=0x2a00d1e+i;
+  startBattle(candidate,id,T);
+  if(candidate.battle.encounterProfile.quality>=3)tested=candidate;
+ }
+ assert(tested,'fixed trials include an eligible high-quality opponent');
+ const b=tested.battle,receipt=b.receipt;
+ assert.ok(b.e.s.hp>ENEMIES[id].hp*4);
+ b.e.hp=Math.floor(b.e.s.hp*.47);
+ battleSlice(tested,Math.min(b.nextP,b.nextE,b.nextPulse),T);
+ assert.equal(tested.battle.receipt,receipt);
+ assert.equal(b.phase,2);
+ assert.ok(b.e.fx.shield||b.e.fx.power||b.p.fx.weak);
+ assert.equal(b.lines.filter(line=>line.text.includes('chuyển sang giai đoạn II')).length,1);
+});
+
+test('fixed-seed draws match the displayed rarity and row weights and keep currency versioned',()=>{
+ const c=character('abyss'),id=AREAS.abyss.enemies[0];
+ setCombatDifficulty(c,'rebellion');startBattle(c,id,T);
+ const b=c.battle,area=AREAS.abyss,e=ENEMIES[id],old=structuredClone(b);
+ old.rewardPolicy.version=1;
+ assert.ok(stoneRewardFactor(b)<stoneRewardFactor(old));
+ assert.equal(readSave(structuredClone(c)).battle.rewardPolicy.version,3);
+ const plan=rewardDrawPlan(c,b,e,area),weights=itemRarityWeights(b,area,plan),total=weights.reduce((a,b)=>a+b,0);
+ const state={rng:1983264341},repetitions=20000;
+ const rarities=Array(weights.length).fill(0),items=new Map();
+ for(let n=0;n<repetitions;n++){
+  rarities[rollItemRarity(b,area,plan,()=>rng(state))]++;
+  const row=chooseRewardRow(plan,()=>rng(state));
+  items.set(row.id,(items.get(row.id)||0)+1);
+ }
+ const close=(observed,p)=>{
+  const mean=repetitions*p,sigma=Math.sqrt(mean*(1-p));
+  assert.ok(Math.abs(observed-mean)<=5*sigma+2);
+ };
+ for(const [i,weight] of weights.entries())close(rarities[i],weight/total);
+ for(const id of items.keys()){
+  const weight=plan.table.filter(row=>row.id===id).reduce((sum,row)=>sum+row.weight,0);
+  close(items.get(id),weight/plan.total);
+ }
 });
