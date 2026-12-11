@@ -1,0 +1,25 @@
+{
+  "task_id": "SITE-R4-CULTIVATION-RECORDS-01",
+  "base_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+  "source_binding": "Containing component commit; immutable runtime and test hashes below",
+  "status": "VERIFIED_COMPONENT",
+  "runtime": {
+    "path": "dist/game/pham-gioi/cultivation-records.js",
+    "sha256": "38c4b76556df1bb8dace1ba0ac26279069ad2f7706ccfbc9f98dbd90b72c88b9"
+  },
+  "tests": {
+    "path": "tests/site-master-cultivation-records.test.js",
+    "sha256": "3323b21079e6f6dbf8c93f351be01c0022f10c6adfa226542ba49e89c401b8dc",
+    "exact_base_result": {"tests": 10, "pass": 1, "fail": 9},
+    "candidate_affected_result": {"tests": 108, "pass": 108, "fail": 0, "skipped": 0},
+    "base_log_sha256": "e60a2983cfb3b494611b89909c347598e9462a1e22aa657c71619843fe4b1d94",
+    "candidate_log_sha256": "2a4de89a68e7ec8d942046590ba7e44bb5094544bd2a932884e4f9eb69e1820d"
+  },
+  "diff_check": "PASS",
+  "changed_module_syntax": "PASS",
+  "full_integration_gate": "PENDING",
+  "browser_gate": "PENDING",
+  "compatibility": {"saveVersion": 8, "database": "DB3", "schema_version_changed": false, "old_signatures_preserved": true, "rng_or_balance_changed": false},
+  "rollback_requirement": "Retain Master observation signature reader and story-v2 compatible reader; never reset or strip new progress",
+  "limitations": ["No persisted-data loss was demonstrated by the baseline engine exception", "Component evidence does not certify complete R4-01-20 or all 400 features"]
+}

@@ -1,0 +1,300 @@
+{
+  "taskId": "R4-05-20",
+  "status": "PREPARED_NODE_VERIFIED_BROWSER_PENDING",
+  "createdAt": "2026-12-11T04:37:54.969053+00:00",
+  "BASE_SHA": "8d8a4bb6a5f874facdd50518735f49f93656770a",
+  "SOURCE_SHA": "8d8a4bb6a5f874facdd50518735f49f93656770a",
+  "runtimeChanged": false,
+  "runtimeDiff": "",
+  "fixtureVersion": 1,
+  "seed": "r4-hostile-stress-v1",
+  "syntheticTime": 1796967600000,
+  "newFileHashes": [
+    {
+      "path": "qa/combat-stress/fixtures.js",
+      "bytes": 10875,
+      "sha256": "8f274a523ceaf3538550d82093d79eebb4f84168a87ed6e213ca65ec1d68057e"
+    },
+    {
+      "path": "qa/combat-stress/frame.html",
+      "bytes": 741,
+      "sha256": "75e3cf42d8a34d1e8306f0e1c0b3a093222bb73386c5c7469c4167259c7b78cd"
+    },
+    {
+      "path": "qa/combat-stress/index.html",
+      "bytes": 2417,
+      "sha256": "38200ce490cbbc8c8934004ec7ddaff7c7b9b42fb4a94a99606d0a8c50fdd221"
+    },
+    {
+      "path": "qa/combat-stress/runner.js",
+      "bytes": 14007,
+      "sha256": "53d7248841182f097faaca7cc70c523b0c42ae645628f91cdc82804b25f4c576"
+    },
+    {
+      "path": "qa/combat-stress/server.mjs",
+      "bytes": 6475,
+      "sha256": "3ae7172d0f2945bc4b89e995f8cbc569bab314b1813f6f830ad66a7622871181"
+    },
+    {
+      "path": "tests/site-combat-stress-fixture.test.js",
+      "bytes": 6150,
+      "sha256": "8296ddc2708e50f3c62963ab3bdd65f2834c9adeaac447f4e3676ff2bc15fa66"
+    }
+  ],
+  "verification": {
+    "command": "node --test tests/site-combat-stress-fixture.test.js",
+    "executed": true,
+    "passed": 10,
+    "failed": 0,
+    "rawLog": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-stress-focused.log",
+      "format": "Node spec reporter console output",
+      "sha256": "48577b4f76ed94daafcc52241d45c1b3ab1e9c5f476f74a08cf15e97256c03b9",
+      "tracked": false
+    },
+    "syntax": [
+      {
+        "path": "qa/combat-stress/fixtures.js",
+        "exitCode": 0,
+        "stderr": ""
+      },
+      {
+        "path": "qa/combat-stress/runner.js",
+        "exitCode": 0,
+        "stderr": ""
+      },
+      {
+        "path": "qa/combat-stress/server.mjs",
+        "exitCode": 0,
+        "stderr": ""
+      },
+      {
+        "path": "tests/site-combat-stress-fixture.test.js",
+        "exitCode": 0,
+        "stderr": ""
+      }
+    ]
+  },
+  "observedNodeSemantics": {
+    "counts": [
+      1,
+      10,
+      20
+    ],
+    "allReaderRoundtripsPure": true,
+    "sameSeed30And60SecondPrefixesEqual": true,
+    "singleBattle": {
+      "1": {
+        "stillActiveAtMs": 60000
+      },
+      "10": {
+        "result": "retreat",
+        "actions": 300,
+        "battleElapsedMs": 13278,
+        "deliveredTickMs": 14000
+      },
+      "20": {
+        "result": "retreat",
+        "actions": 300,
+        "battleElapsedMs": 7625,
+        "deliveredTickMs": 8000
+      }
+    },
+    "spawnAoeGuard": {
+      "initialAlive": 20,
+      "fullCapSummons": 0,
+      "rejectedSummonMpAndCooldownUnchanged": true,
+      "afterAoeNativeAlive": 19,
+      "damagedSlots": [
+        1,
+        2
+      ],
+      "afterSpawnNativeAlive": 19,
+      "afterSpawnHostileSummons": 1,
+      "maxLivingHostiles": 20,
+      "readerValidatedCheckpoints": 43
+    },
+    "rewardOnce": {
+      "kills": 20,
+      "uniqueShares": 20,
+      "receiptOccurrences": 1,
+      "earnedStones": "42",
+      "sameTimeCurrentEqual": true,
+      "reloadCurrentEqual": true,
+      "paidReceiptReplayCurrentEqual": true,
+      "storage": "Memory only, not IndexedDB"
+    }
+  },
+  "baselineDraftIssue": {
+    "kind": "INVALID_QA_FIXTURE_NAME",
+    "resolution": "Shortened only the synthetic label to existing reader limits; no runtime change"
+  },
+  "browser": {
+    "status": "PENDING",
+    "measurements": null,
+    "coordinator": "Run after R12 integration freeze and release-agent browser handoff; no concurrent CUA timing"
+  },
+  "processCPU": {
+    "status": "NOT_AVAILABLE",
+    "reason": "Browser page has no process CPU API"
+  },
+  "R4_20_19": {
+    "status": "NOT_VERIFIED",
+    "reason": "No exact matched V050 performance baseline"
+  },
+  "fullR4AcceptanceCertified": false,
+  "releaseStatus": "NOT_RELEASED",
+  "scope": "QA-only fixture/harness; no game save, gameplay formula, IDs, schema, release metadata or existing QA harness changed",
+  "unitServerIsolationFollowup": {
+    "taskId": "R4-05-20-UNIT-SNAPSHOT-FOLLOWUP",
+    "testedAt": "2026-12-11T04:41:39.014035+00:00",
+    "componentBaseSHA": "8d7e02b4b5a55f68659237da3f8249146c4aa290",
+    "method": "Isolated temporary copy of exact current dist, QA helper and test; local frozen Git commit, then harmless newline appended to dist/release.json to reproduce a dirty developer checkout. No source checkout runtime edited, no network.",
+    "temporaryFixtureGitSHA": "9892f1ddcd34040cc494bbfe21e477d2941ae1aa",
+    "dirtyRuntimeStatus": "M dist/release.json",
+    "fixtureRuntimeBytes": 6521548,
+    "releaseJSON": {
+      "beforeSHA256": "e3b8d931e61c6455f2ee61b2c27ccde8d8586dbc770c63bfd533900e951b02b9",
+      "dirtySHA256": "82f77d8ce22b4fca630c83392e338fff1ad346ffae54262ef7d029e39a60bd46",
+      "change": "one trailing newline"
+    },
+    "baseline": {
+      "command": "node --test --test-reporter=tap --test-name-pattern=dedicated QA server tests/site-combat-stress-fixture.test.js",
+      "exitCode": 1,
+      "failure": "Runtime must be frozen and clean before serving a measured benchmark",
+      "rawLogPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-stress-unit-dirty-baseline.log",
+      "rawLogSHA256": "526f49d6c17441be509caa0f414a206338957e60744ac1cb5ab5f06f4e16d287",
+      "counts": {
+        "tests": 1,
+        "pass": 0,
+        "fail": 1,
+        "skipped": 0
+      }
+    },
+    "candidate": {
+      "command": "node --test --test-reporter=tap tests/site-combat-stress-fixture.test.js",
+      "exitCode": 0,
+      "testSHA256": "25b42e2e2bc3417f5a8ee7eda592b1bc336336e09e6d6329bb930577da43d669",
+      "rawLogPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-stress-unit-dirty-candidate.log",
+      "rawLogSHA256": "7ffef5f09f5dca2142e750b7fbff63476418dfe8695a0e1636a9c32cc6cb5604",
+      "counts": {
+        "tests": 10,
+        "pass": 10,
+        "fail": 0,
+        "skipped": 0
+      }
+    },
+    "actualServerModuleSHA256": "3ae7172d0f2945bc4b89e995f8cbc569bab314b1813f6f830ad66a7622871181",
+    "serverModuleChanged": false,
+    "actualBenchmarkCleanSourceGuard": "UNCHANGED",
+    "negativeDirtySourceGuard": "Included in candidate server I/O test; refuses before report directory exists",
+    "temporaryFixtureRemovedAfterRun": true,
+    "originalComponentSHA": "8d7e02b4b5a55f68659237da3f8249146c4aa290",
+    "changeScope": [
+      "tests/site-combat-stress-fixture.test.js server I/O case only",
+      "docs/master-v32/SITE_COMBAT_STRESS_HARNESS.md",
+      "docs/master-v32/SITE_COMBAT_STRESS_PREFLIGHT.json"
+    ],
+    "probeArtifactSHA256": "5a1a40234f88d07574d6378d5f90701b0857ceff5280ab53ea1c65da4ebd9e0e",
+    "scopeRuntimeDiffEmpty": true
+  },
+  "qaIframeLifecycleFollowup": {
+    "taskId": "R4-05-20-IFRAME-LIFECYCLE-FOLLOWUP",
+    "status": "FOCUSED_SYNTHETIC_LIFECYCLE_VERIFIED_BROWSER_PENDING",
+    "createdAt": "2026-12-11T04:50:04.357Z",
+    "baseSHA": "c49d00684d83fa54028dbdf7c9fb60bdabad4212",
+    "runnerSHA256": "31a3f3f7d0f26a070d7f0cb6496edac7458a9c8280cc67945093b9d7458cea2d",
+    "method": "Exact before/after warm() function bodies executed in VM with synthetic iframe document/images and actual unchanged master-art lifecycle. Rendering and one-second wait are stubbed; no timing or physical browser result is claimed.",
+    "cases": [
+      {
+        "kind": "fresh",
+        "baseline": {
+          "ready": null,
+          "brokenImages": 0,
+          "decodedPortraitsReady": null
+        },
+        "candidate": {
+          "ready": "true",
+          "brokenImages": 0,
+          "decodedPortraitsReady": 1
+        }
+      },
+      {
+        "kind": "cached",
+        "baseline": {
+          "ready": null,
+          "brokenImages": 0,
+          "decodedPortraitsReady": null
+        },
+        "candidate": {
+          "ready": "true",
+          "brokenImages": 0,
+          "decodedPortraitsReady": 1
+        }
+      },
+      {
+        "kind": "failed",
+        "baseline": {
+          "ready": null,
+          "brokenImages": 1,
+          "decodedPortraitsReady": null
+        },
+        "candidate": {
+          "ready": null,
+          "brokenImages": 1,
+          "decodedPortraitsReady": 0
+        }
+      },
+      {
+        "kind": "incomplete",
+        "baseline": {
+          "ready": null,
+          "brokenImages": 0,
+          "decodedPortraitsReady": null
+        },
+        "candidate": {
+          "ready": null,
+          "brokenImages": 1,
+          "decodedPortraitsReady": 0
+        }
+      }
+    ],
+    "iframeListenerIsolation": {
+      "parentListenersDoNotInstallChild": true,
+      "exactCandidateBootstrapCallEvaluated": true,
+      "childLoadSetsReady": true,
+      "childErrorRestoresFallback": true
+    },
+    "constraints": {
+      "runtimeChanged": false,
+      "fixtureChanged": false,
+      "actualBrowserRun": false,
+      "frameMeasurements": false
+    },
+    "changedFiles": [
+      "qa/combat-stress/runner.js",
+      "docs/master-v32/SITE_COMBAT_STRESS_PREFLIGHT.json"
+    ],
+    "sourceBinding": {
+      "runnerSHA256": "31a3f3f7d0f26a070d7f0cb6496edac7458a9c8280cc67945093b9d7458cea2d",
+      "runtimeDiffEmpty": true,
+      "fixturesByteIdenticalToParent": true,
+      "serverByteIdenticalToParent": true
+    },
+    "verification": {
+      "syntax": "node --check qa/combat-stress/runner.js PASS",
+      "sharedLifecycleRegression": {
+        "command": "node --test --test-reporter=tap --test-name-pattern='load and error handling' tests/site-boss-portrait.test.js",
+        "passed": 1,
+        "failed": 0,
+        "rawLogPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-stress-iframe-lifecycle.log",
+        "rawLogSHA256": "133da0c96ab06af7f320139019e88d67767ee612b770814df51fff1927deefbc",
+        "rawLogTracked": false
+      },
+      "vmProbePath": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-stress-iframe-lifecycle-probe.json",
+      "vmProbeSHA256": "c014a853cc293789f8caac811b1c9b0a9ce5f9274d4c59830ce01cb9b29dd871",
+      "actualBrowser": "PENDING final frozen R12 SOURCE"
+    },
+    "behavior": "Install canonical delegated load/error listeners on the ready iframe document, reconcile after decode for fresh/cache paths, require ready marker for decoded portraits and treat incomplete/broken images as failed warmup. A10-second decode timeout bounds preparation; it is outside the measured30/60-second window."
+  }
+}

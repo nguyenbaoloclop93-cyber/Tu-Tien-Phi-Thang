@@ -1,0 +1,22 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "source_sha": "8240de04d9b2ebd3cab9485caaa864da55331eda",
+  "runtime_tree_sha": "72bd805a73b714eb4e54ce4a217729cf10d13a70",
+  "game_tree_sha": "cd338606a5cf6850285ffe618e7f352b1182565e",
+  "runner": "npm test",
+  "node_version": "v24.24.0",
+  "counts": {
+    "tests": 1297,
+    "pass": 1297,
+    "fail": 0,
+    "skipped": 0
+  },
+  "log": "docs/master-v32/SITE_R18_NODE_QA.log",
+  "log_sha256": "cc7c86f02315b12cbb712350633953c5b16d3a7096513114af8b5c21bc052005",
+  "finished_at_utc": "2026-12-11T06:39:40.294047+00:00",
+  "first_failure": "docs/master-v32/evidence/r18/R18_FIRST_NODE_QA.json",
+  "correction": "8240de04d9b2ebd3cab9485caaa864da55331eda",
+  "existing_story_copy_tests_weakened": false,
+  "preparation_note": "Release labels/cache/runtime manifest are prepared after this test pass; the final Worker/browser reports bind the resulting immutable candidate. No gameplay owner changes during release preparation."
+}

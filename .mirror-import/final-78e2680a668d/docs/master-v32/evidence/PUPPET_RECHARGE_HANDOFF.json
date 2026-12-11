@@ -1,0 +1,105 @@
+{
+  "project": "Tu Tiên Phi Thăng",
+  "taskId": "R4-09-12-PUPPET-RECHARGE",
+  "status": "LOCAL_COMMIT_VERIFIED_AWAITING_REVIEW",
+  "createdAt": "2026-12-11T02:05:38.806071+00:00",
+  "displayTimezone": "Asia/Saigon",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-puppet-recharge",
+  "BASE_SHA": "c51fe5c211334f3ef6fe8a102e3bbd89ad88ff7b",
+  "SOURCE_SHA": "3b7cbd9d938dc3944c07fb5541334f5bc68a5fa5",
+  "HEAD_SHA": "3b7cbd9d938dc3944c07fb5541334f5bc68a5fa5",
+  "branch": "detached isolated task worktree",
+  "files": [
+    {
+      "path": "dist/game/companions.js",
+      "sha256": "808ec3a232d2f4a99f301d333e5742f440cf89577caca8e04b00804cc57ef734"
+    },
+    {
+      "path": "dist/game/pham-gioi/companion-ledger.js",
+      "sha256": "a6c7f4e3872e0195023ff1485c2079c86fd64a133badfe3152dd254655719142"
+    },
+    {
+      "path": "tests/site-puppet-recharge.test.js",
+      "sha256": "6fedfec5be29305a9a504543f78ee34674be7f9748a675de3a07df998ed8d548"
+    },
+    {
+      "path": "tests/sites-beta-gameplay-golden.test.js",
+      "sha256": "996715adcc2747b4611a2c90b508fdd3f9ad3f716babde7cc6fdf013cee84a5e"
+    },
+    {
+      "path": "docs/SITES_R4_PUPPET_RECHARGE.md",
+      "sha256": "ebfa3b2c73f99ae4056bf2e1d50871722c5a3d3f7a1b1ede34abf6eb8bb63f49"
+    }
+  ],
+  "saveContract": {
+    "saveVersion": 8,
+    "database": 3,
+    "optimizationVersion": 6,
+    "newSchema": false,
+    "existingCarryField": "companions.puppets[id].energyCarry",
+    "carryScale": 1000000,
+    "legacyLedgerCarryScale": 1000
+  },
+  "validation": {
+    "before": {
+      "tests": 9,
+      "pass": 3,
+      "fail": 6
+    },
+    "targeted": {
+      "tests": 136,
+      "pass": 136,
+      "fail": 0,
+      "skip": 0
+    },
+    "full": {
+      "tests": 754,
+      "pass": 754,
+      "fail": 0,
+      "skip": 0
+    },
+    "build": {
+      "status": "PASS",
+      "references": 1253,
+      "packagedAssets": 609
+    },
+    "syntax": "PASS",
+    "diffCheck": "PASS",
+    "historicalSite7GoldenArrayUnchangedSha256": "e9f7251a407d278679997f186b3c314f80ec8ec866257c42722391a3f2d0a5ce",
+    "immutableBetaCultivationOracleChanged": false,
+    "goldenRawStateDeltaAllowed": [
+      "companions.puppets.pp_01.energy",
+      "companions.puppets.pp_01.energyCarry"
+    ]
+  },
+  "evidence": {
+    "baseline": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/puppet-recharge-before.log",
+      "sha256": "bdc3042364bc49c4546f74196067ad46699d83ee4a86474e874d342cd97af8a0"
+    },
+    "targeted": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/puppet-recharge-targeted.log",
+      "sha256": "c3ef5a78090bd9df60134c750d2e5716771212448a8e633201b461ae86f1a1db"
+    },
+    "full": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/puppet-recharge-full-tests-final.log",
+      "sha256": "eaa9c38654434de35d78cc11f07e744c8215267f5ab7a35b901723096483e577"
+    },
+    "build": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/puppet-recharge-build.log",
+      "sha256": "b4ae74e07fd65e612b776c0e6b37068f92677fce932ec0229a66929195765bfc"
+    },
+    "goldenDelta": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/PUPPET_GOLDEN_DELTA.json",
+      "sha256": "033bb8f6e6ebd86f16346c9d17bdde071ad32c6d3a3ef52e0026059d84977e25"
+    }
+  },
+  "release": {
+    "pushed": false,
+    "cherryPicked": false,
+    "previewVerified": false,
+    "published": false,
+    "next": "Independent review, root cherry-pick, regenerate runtime/cache release metadata, integrated QA/Preview/release gates."
+  },
+  "scopeLimit": "Verified passive accrual repair only; does not certify all R4-09-12 active-price proposals or puppet-production feature."
+}

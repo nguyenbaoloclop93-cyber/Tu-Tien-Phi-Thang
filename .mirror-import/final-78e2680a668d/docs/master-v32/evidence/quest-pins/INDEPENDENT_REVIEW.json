@@ -1,0 +1,36 @@
+{
+  "kind": "QUEST_PINS_INDEPENDENT_SCOPED_REVIEW",
+  "observed_at": "2026-12-11T04:20:07.926562+00:00",
+  "observed_head": "511e9520a653612828849149c8ac1d75f9b44c3f",
+  "working_tree_changes_present": true,
+  "reviewed_files": {
+    "dist/ui/quest-pins.js": "a799bee84090a9f86d026043b78a6734e25bead8b69636cb8eee7388781cfda3",
+    "dist/app.js": "569cdf2de2894a6ba6185624ac0e6c26713892c5c49a96096c75c591388108c0",
+    "dist/ui/site-master-views.js": "4afda9c9eb17d719d72b7438d310288f334d87800d38a14afecd588779d843b2",
+    "dist/ui/campaign-views.js": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083",
+    "tests/site-quest-pins.test.js": "b201d4d03bb0a34d89034f7952bd3a164d14636af70a1bfa211f3b7088bd74b3"
+  },
+  "result": "NO_BLOCKER_FOUND_IN_REVIEWED_SCOPE",
+  "findings": [],
+  "evidence": [
+    "Preference key is character-scoped, and storage pref/setPref apply the existing account namespace owner. No gameplay save field or IndexedDB mutation is introduced.",
+    "Parser accepts only v1 known unique IDs up to3; actual progress owners filter unavailable IDs. A fourth active pin is rejected without eviction.",
+    "New completed quests cannot be pinned; previously pinned completed quests retain a removal control and do not trigger reward replay.",
+    "Render calls existing pure progress readers, does not initialize story/campaign and does not repair or rewrite malformed preferences.",
+    "Explicit toggle detects a swallowed localStorage write failure by reading back IDs and reports failure.",
+    "Story modal refresh is restricted by app screen identity; campaign handler uses selected current character and UI refresh only.",
+    "Legacy and current frozen-state tests, account/character isolation surrogate, blocked storage, cap3, current progress and unchanged550 catalog all pass."
+  ],
+  "verification": {
+    "command": "node --test tests/site-quest-pins.test.js",
+    "passed": 12,
+    "failed": 0,
+    "diff_check": "PASS"
+  },
+  "limits": [
+    "Read-only source review plus Node execution; no actual browser or localStorage/IndexedDB result claimed for this new component.",
+    "Component not yet immutable at review; later source changes require comparing reviewed file hashes.",
+    "Completed pinned objectives remain until explicitly removed; automatic unpin-on-completion is not implemented or claimed.",
+    "Multiple-tab preference conflict resolution and physical mobile layouts are not certified here."
+  ]
+}

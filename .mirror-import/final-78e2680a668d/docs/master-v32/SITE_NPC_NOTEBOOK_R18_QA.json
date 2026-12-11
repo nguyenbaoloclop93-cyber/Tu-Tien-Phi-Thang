@@ -1,0 +1,231 @@
+{
+  "schemaVersion": 1,
+  "batch": "SITE-NPC-SEEN-NOTEBOOK-01",
+  "specIds": [
+    "R4-13-19"
+  ],
+  "status": "NODE_PASS_BROWSER_PENDING",
+  "baseSha": "1711b9eccd8ca3d61c11ad002b70fef5f729cf64",
+  "contractAuditSha": "d955a89b92adf6145d27c20dd605780a10eb7ead",
+  "contractEvidence": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json",
+  "scope": {
+    "onlyOwnTrueCampaignNpcMarkers": true,
+    "copiedExistingDialogue": true,
+    "pageSize": 12,
+    "ephemeralCharacterScopedFilters": true,
+    "characterBoundCommands": true,
+    "newBiography": false,
+    "newFavor": false,
+    "newReward": false,
+    "newArt": false,
+    "gameOwnerEdits": false,
+    "saveSchemaEdits": false,
+    "nativeBrowserVerified": false,
+    "fullBiographyDisclosureComplete": false,
+    "full400Certified": false
+  },
+  "gameTreeSha": "cd338606a5cf6850285ffe618e7f352b1182565e",
+  "gameTreeByteChanges": [],
+  "changedSources": [
+    {
+      "path": "dist/ui/npc-notebook.js",
+      "sha256": "8b7824668674d6065a27dbe636b1aa5e7de965e1fe3a55f7f0ec710a16cae6e0",
+      "bytes": 4723
+    },
+    {
+      "path": "dist/ui/campaign-views.js",
+      "sha256": "e5200942af66da276a921bf5c59e4e2fb87643466691b4b1a55365f159aafbac",
+      "bytes": 7520
+    },
+    {
+      "path": "qa/r18-npc-notebook-browser.js",
+      "sha256": "9da4eec91f32720dceb90417992ef61d40a25f0e8a5bc92a2a3cc14585558fbc",
+      "bytes": 15164
+    },
+    {
+      "path": "tests/npc-notebook.test.js",
+      "sha256": "db2e95a5f1a325170e8d07156dda21ed188d2fca9c356e3a41c3630db18ca50b",
+      "bytes": 10272
+    },
+    {
+      "path": "tests/npc-notebook-browser-fixture.test.js",
+      "sha256": "e2ed4056458d0c879fac04b82a0504e533dd802f896abd0daa464ca131285c14",
+      "bytes": 2361
+    }
+  ],
+  "preservedFiles": [
+    {
+      "path": "dist/game/site-master/campaign.js",
+      "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37",
+      "bytes": 9449,
+      "matchesBase": true
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "sha256": "9060c068e746fcb27dbc1989e2059990cf8b606743ce71c9e0ea0f20fd035f6f",
+      "bytes": 5390,
+      "matchesBase": true
+    },
+    {
+      "path": "dist/game/site-master/world-catalog.js",
+      "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+      "bytes": 9193,
+      "matchesBase": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa",
+      "bytes": 42437,
+      "matchesBase": true
+    },
+    {
+      "path": "dist/game/engine.js",
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "bytes": 39704,
+      "matchesBase": true
+    },
+    {
+      "path": "dist/game/settle.js",
+      "sha256": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c",
+      "bytes": 3925,
+      "matchesBase": true
+    },
+    {
+      "path": "dist/ui/master-art.js",
+      "sha256": "f965c10a73031cc9a6caaee97d315c25113a26dc85a313b6f9dbc08129ed5d42",
+      "bytes": 6103,
+      "matchesBase": true
+    },
+    {
+      "path": "dist/ui/npc-portrait-map.js",
+      "sha256": "15eeaad14001d0687ebbf0b6e709a8cea1755df922b3e30b68b57df4346cf515",
+      "bytes": 800,
+      "matchesBase": true
+    },
+    {
+      "path": "dist/style.css",
+      "sha256": "047344e7d805782f79b82eb7f801b4663809e117ec163305419d10655e2e12ce",
+      "bytes": 26275,
+      "matchesBase": true
+    },
+    {
+      "path": "dist/master-assets.css",
+      "sha256": "3d10ca60d8446b72b0f67c56557df0c21da063652cf98a93d2b271d88a62c22a",
+      "bytes": 1784,
+      "matchesBase": true
+    }
+  ],
+  "validation": {
+    "newTests": 10,
+    "targetedIncludingRegressions": {
+      "passed": 53,
+      "failed": 0,
+      "files": [
+        "tests/npc-notebook.test.js",
+        "tests/npc-notebook-browser-fixture.test.js",
+        "tests/master-campaign.test.js",
+        "tests/site-campaign-receipts.test.js",
+        "tests/site-npc-portrait.test.js",
+        "tests/site-npc-storyteller.test.js",
+        "tests/site-npc-tong-an.test.js",
+        "tests/site-quest-pins.test.js"
+      ],
+      "log": "docs/master-v32/evidence/r18/NPC_NOTEBOOK_NODE.tap",
+      "sha256": "2dc107bfc048f39cac30d4549273530b2d2c4b4278483e5651aa424d8b7b67bf"
+    },
+    "syntaxFiles": [
+      "dist/ui/npc-notebook.js",
+      "dist/ui/campaign-views.js",
+      "qa/r18-npc-notebook-browser.js",
+      "tests/npc-notebook.test.js",
+      "tests/npc-notebook-browser-fixture.test.js"
+    ],
+    "syntaxPassed": 5,
+    "diffCheck": "PASS",
+    "fullSuiteRun": false,
+    "qaFollowupFixtureTests": {
+      "passed": 2,
+      "failed": 0,
+      "log": "docs/master-v32/evidence/r18/NPC_NOTEBOOK_FIXTURE_FOLLOWUP.tap",
+      "sha256": "88abeac1a1207b488afc4cd9ce3ddeb094e85f950d4ec45b78df28d1dbd41cdc",
+      "runtimeChanged": false
+    }
+  },
+  "browser": {
+    "status": "NOT_RUN_IN_AGENT_WORKTREE",
+    "helper": "qa/r18-npc-notebook-browser.js",
+    "export": "registerR18NpcNotebookChecks",
+    "groupCount": 3,
+    "required": [
+      "existing isolated dashboard run lease",
+      "actual IndexedDB",
+      "qa-render.html with actual CSS",
+      "peer rpc raw",
+      "320 and375 CSS px frames"
+    ],
+    "claimsAfterRunOnly": [
+      "strict actual storage reload",
+      "rendered programmatic controller dispatch",
+      "full envelope invariance for read-only filters",
+      "mobile layout",
+      "existing exact/shared portraits decode"
+    ],
+    "doesNotClaim": [
+      "trusted native input",
+      "physical mobile device",
+      "natural200-NPC progression",
+      "writer lease takeover",
+      "full future bio policy"
+    ],
+    "layoutSamples": [
+      "first capacity page",
+      "last capacity page",
+      "realm10 first page"
+    ]
+  },
+  "art": {
+    "catalogNpcCount": 200,
+    "exactPortraitCount": 3,
+    "sharedRoleNpcCount": 197,
+    "sharedRolePortraitCount": 18,
+    "disclosure": "Technical QA/docs; player card keeps NPC name and role without implementation details."
+  },
+  "limitations": [
+    "Capacity fixture provisions stage40 and locations, then calls canonical talkToNpc for all200 marks; no natural path claim.",
+    "Node controller writer is a strict cloned adapter, not IndexedDB.",
+    "Browser helper uses actual controller commands from DOM programmatically; native app recipe remains pending.",
+    "No full suite, Worker, release preparation or remote push in this isolated worktree."
+  ],
+  "independentSourceReview": {
+    "reviewedSha": "0efc1c537be590dd85958100db5902bed6e95d42",
+    "reviewer": "asset_audit",
+    "status": "NO_P1_SOURCE_FINDING",
+    "browserRun": false,
+    "qaClarifications": [
+      "Require exact owner error for invalid talk, exact consumer errors for invalid filters/pages and stale character.",
+      "All17 pages have ID/read-only coverage; actual mobile layout samples only first, last and realm10 first page."
+    ]
+  },
+  "viewportHarnessCorrection": {
+    "baseSha": "b37e1c3e3dfbd8ebc0cb626a4db70b2620f194ae",
+    "reason": "The first R18 browser run exposed a QA assumption that document clientWidth includes the vertical scrollbar. The root preserved the failed report separately.",
+    "requestedViewportCheck": "frame.contentWindow.innerWidth === requestedWidth",
+    "availableContentBounds": "documentElement.scrollWidth and rendered box.right must fit documentElement.clientWidth + 1",
+    "recordedMeasurements": [
+      "requested width",
+      "innerWidth",
+      "documentClientWidth",
+      "documentWidth (scrollWidth)",
+      "scrollbarWidth"
+    ],
+    "validation": {
+      "syntaxFiles": 2,
+      "fixtureTestsPassed": 4,
+      "fixtureTestsFailed": 0,
+      "diffCheck": "PASS"
+    },
+    "runtimeOrCssChanges": false,
+    "groupCountChange": 0,
+    "actualBrowserAfterCorrection": "PENDING_ROOT_RUN"
+  }
+}

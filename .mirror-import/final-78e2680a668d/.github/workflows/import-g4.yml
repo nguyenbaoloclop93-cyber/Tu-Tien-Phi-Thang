@@ -1,0 +1,65 @@
+name: Import verified G4 checkpoint
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/import-g4.yml"
+permissions:
+  contents: write
+concurrency:
+  group: ttpt-import-g4
+  cancel-in-progress: false
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Download exact Drive checkpoint
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 -m pip install --user "gdown==5.2.0"
+          python3 -m gdown --id "1hiX4SAjp9tB-v7yr75xQ2ldotG2O7--W" -O /tmp/g4.zip
+          echo "4867398c4eaca590854e09408952f09654ebf032be3c59d45b1e7f226c4fc4e0  /tmp/g4.zip" | sha256sum -c -
+      - name: Validate ZIP before extraction
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          import zipfile,pathlib
+          with zipfile.ZipFile('/tmp/g4.zip') as z:
+              for i in z.infolist():
+                  p=pathlib.PurePosixPath(i.filename)
+                  if p.is_absolute() or '..' in p.parts or '\\' in i.filename or (i.external_attr >> 16 & 0o170000)==0o120000:
+                      raise SystemExit('Unsafe ZIP entry: '+i.filename)
+              print('ZIP paths validated:', len(z.infolist()))
+          PY
+      - name: Restore source on development branch only
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${{ github.ref_name }}" = "main"
+          git fetch origin development/v0.4.1-g4 || true
+          if git show-ref --verify --quiet refs/remotes/origin/development/v0.4.1-g4; then
+            echo "Development branch already exists; refusing overwrite"
+            exit 1
+          fi
+          mkdir -p /tmp/g4-work
+          unzip -q /tmp/g4.zip -d /tmp/g4-work
+          git switch -c development/v0.4.1-g4
+          rsync -a --exclude=".git" --exclude=".github" --exclude="node_modules" --exclude=".env" --exclude=".env.*" /tmp/g4-work/ ./
+          node --version
+          npm ci --ignore-scripts
+          npm test
+          npm run build
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "chore: import verified G4 partial checkpoint (112 Node tests)"
+          git push origin HEAD:refs/heads/development/v0.4.1-g4

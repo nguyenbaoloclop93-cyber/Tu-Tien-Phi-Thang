@@ -1,0 +1,4054 @@
+{
+  "task_id": "R4-SEMANTIC-400-RECONCILIATION",
+  "status": "COMPLETED",
+  "scope": "Semantic triage only; full feature completion remains IN_PROGRESS",
+  "generated_at": "2026-12-11T09:41:56.703448+07:00",
+  "registry_sha256": "285d552ffc3d60fe9fa85d6e81b8900c8bc49a8c1d5cedb076139690e60d7efe",
+  "records_reviewed": 400,
+  "packages_reviewed": 20,
+  "records_missing_semantic_review": 0,
+  "full_acceptance_certified_by_these_audits": 0,
+  "classification_counts": {
+    "BLOCKED_MISSING_POLICY": 35,
+    "CONFLICT_REQUIRES_RECONCILIATION": 14,
+    "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME": 41,
+    "PARTIAL_RELATED_BEHAVIOR": 170,
+    "SUPPORTED_EXISTING_CONTRACT": 130,
+    "TEMPLATE_CONTENT_WITH_REAL_RUNTIME": 5,
+    "UNVERIFIED_ACCEPTANCE_DETAIL": 5
+  },
+  "sources": [
+    {
+      "path": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "sha256": "402847aaaa025d12c0e97b92db9eb025e2bb9c37cd9539ff43281d2d7bf06491",
+      "bytes": 1158263,
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "records": 200
+    },
+    {
+      "path": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "sha256": "59d26f129d484973cb77476916a425995008b50dba3a2aed67d2c2f412e0d7c5",
+      "bytes": 1480185,
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "records": 200
+    }
+  ],
+  "note": "Supported existing contract does not certify every R4 acceptance. Counts of quests, NPCs, gear or handlers do not establish authored narrative quality or natural progression. Historical A-F/200/300 exact-ID mapping remains incomplete. Each original source binding is preserved; later fixes require separate delta evidence.",
+  "current_delta_tasks": [
+    {
+      "task_id": "SITE-R4-CULTIVATION-RECORDS-01",
+      "ids": [
+        "R4-01-20"
+      ],
+      "status": "VERIFIED",
+      "component_sha": "0a2cc40d3b10de8981590308b30ed5ab90b30c18",
+      "integration_sha": "78370c40b8357c69716cdc3082459953cfe67a97",
+      "full_feature_complete": false,
+      "integration_status": "COMPLETED",
+      "node_integration": "880/880 PASS",
+      "browser_integration": "106/106 PASS; immutable QA source58f191, runtime equivalent82b8"
+    },
+    {
+      "task_id": "SITE-R4-SUMMON-RESERVATION-01",
+      "ids": [
+        "R4-04-17"
+      ],
+      "status": "VERIFIED",
+      "full_feature_complete": false,
+      "component_sha": "5d36efb4f3a84c6031fa4a1f3b239ce4ba038ac5",
+      "integration_sha": "d39b4fe3214cf5962120cf17e36e474b017498a4",
+      "integration_status": "COMPLETED",
+      "node_integration": "880/880 PASS",
+      "browser_integration": "106/106 PASS; immutable QA source58f191, runtime equivalent82b8"
+    },
+    {
+      "task_id": "SITE-R4-GEAR-PRESET-PROTECTION-01",
+      "ids": [
+        "R4-06-15",
+        "R4-06-17",
+        "R4-06-19"
+      ],
+      "status": "VERIFIED",
+      "component_sha": "ab7dccea0e9f507e2f1fad73825c33d393877e59",
+      "integration_status": "COMPLETED",
+      "full_feature_complete": false,
+      "integration_sha": "03edb37207c1c60d75587d9e55263426c21cee28",
+      "node_integration": "880/880 PASS",
+      "browser_integration": "106/106 PASS; immutable QA source58f191, runtime equivalent82b8"
+    },
+    {
+      "task_id": "SITE-R4-MISSION-CLOCK-01",
+      "ids": [
+        "R4-12-16"
+      ],
+      "status": "VERIFIED",
+      "full_feature_complete": false,
+      "component_sha": "8c7cb75440d7d3a6c74aa3ce696ff18c6a56588b",
+      "integration_sha": "21f667775fb27b4fdf4cbaea2b8a6bac8ad0eeb5",
+      "integration_status": "COMPLETED",
+      "node_integration": "880/880 PASS",
+      "browser_integration": "106/106 PASS; immutable QA source58f191, runtime equivalent82b8"
+    },
+    {
+      "task_id": "SITE-R4-DAO-BUILD-ATOMIC-01",
+      "ids": [
+        "R4-02-19",
+        "R4-06-17"
+      ],
+      "status": "VERIFIED",
+      "full_feature_complete": false,
+      "component_sha": "3165c5f7aa94b3ac912c578a281c3b337cd8f613",
+      "integration_sha": "8d376b1f4469d6c0f70e56008c9c4104fc43f0be",
+      "integration_status": "COMPLETED",
+      "node_integration": "880/880 PASS",
+      "browser_integration": "106/106 PASS; immutable QA source58f191, runtime equivalent82b8"
+    },
+    {
+      "task_id": "SITE-R4-DAO-38-SLOTS-01",
+      "ids": [
+        "R4-02-19",
+        "R4-06-17"
+      ],
+      "status": "VERIFIED",
+      "component_sha": "c03d301a6e57cc43985a21bc5d68850dfce6df84",
+      "integration_sha": "12a5380c4723442d62f6aeebad766c486ff0678c",
+      "integration_status": "COMPLETED",
+      "node_integration": "880/880 PASS",
+      "browser_integration": "106/106 PASS; immutable QA source58f191, runtime equivalent82b8",
+      "full_feature_complete": false
+    },
+    {
+      "task_id": "SITE-R5-DAO-LOADOUT-BATTLE-01",
+      "ids": [
+        "R4-03-18"
+      ],
+      "status": "VERIFIED",
+      "component_sha": "3321c6c1839cededd5c0d83d574dbfc2352cfce8",
+      "integration_sha": "277e3c9e908d2e9d9b748d07c8c1c2db7a3824fc",
+      "integration_status": "COMPLETED",
+      "node_integration": "914/914 PASS",
+      "browser_integration": "109/109 PASS; immutable QA source d0176c8, runtime equivalent64e0767",
+      "full_feature_complete": false
+    },
+    {
+      "task_id": "SITE-R5-OWNER-VITALS-01",
+      "ids": [
+        "R4-20-02",
+        "R4-20-03"
+      ],
+      "status": "VERIFIED",
+      "component_sha": "64740846565f76d1dc13977c9928632bb36283c1",
+      "integration_sha": "f19b9edd7301c320493f4d75a206f79d19e1c5f9",
+      "integration_status": "COMPLETED",
+      "node_integration": "914/914 PASS",
+      "browser_integration": "109/109 PASS; immutable QA source d0176c8, runtime equivalent64e0767",
+      "full_feature_complete": false
+    },
+    {
+      "task_id": "ASSET-SITE-BOSS-001",
+      "ids": [],
+      "status": "VERIFIED",
+      "component_sha": "e60247c0fd8966e905a69d2161f50f1e63c44ceb",
+      "integration_sha": "b2663a47f05e661d61949966f73420a38de9fc6d",
+      "integration_status": "COMPLETED",
+      "node_integration": "914/914 PASS",
+      "browser_integration": "109/109 PASS; immutable QA source d0176c8, runtime equivalent64e0767",
+      "full_feature_complete": false
+    },
+    {
+      "task_id": "SITE-R6-VILLAGE-STORY-01",
+      "ids": [],
+      "scope_ids": [
+        "v31.quest.00.01..04",
+        "master.quest.00.main.05..20"
+      ],
+      "component_sha": "151d6f014425cfae7ebb4cde75c60909df7d54c2",
+      "integration_sha": "45a16f158c79749396fd6128a065b59566a68041",
+      "scope": "20 existing village main quests: 16 titles +20 descriptions;550 mechanics unchanged",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "927/927 PASS",
+      "browser_integration": "111/111 PASS; immutable source89947cbe; scoped presentation/content checks",
+      "full_feature_complete": false
+    },
+    {
+      "task_id": "ASSET-SITE-AREA-001",
+      "ids": [],
+      "scope_ids": [
+        "master.area.village.ruins"
+      ],
+      "component_sha": "1e2f710cce478eb785e825bfbc189d5ef3916873",
+      "integration_sha": "9a0739d3cb669e9a2529eb45f302a8ffe18de468",
+      "scope": "One exact area WebP binding;377 original SVG retained",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "927/927 PASS",
+      "browser_integration": "111/111 PASS; immutable source89947cbe; scoped presentation/content checks",
+      "full_feature_complete": false
+    },
+    {
+      "task_id": "SITE-R7-FOREST-STORY-01",
+      "ids": [],
+      "scope_ids": [
+        "v31.quest.01.01..04",
+        "master.quest.01.main.05..20"
+      ],
+      "component_sha": "a3661b0cca84b282a483a99da2e3896b7e9a5d17",
+      "integration_sha": "5adf62b3cd836a6cc02538722dea6ae8cb27f5b2",
+      "scope": "20existingforestmainquests:16titles20descriptions;550mechanics and20village texts unchanged",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "938/938 PASS",
+      "browser_integration": "113/113 PASS; immutable source0cbffbe7; scoped presentation/content checks",
+      "full_feature_complete": false
+    },
+    {
+      "task_id": "ASSET-SITE-AREA-002",
+      "ids": [],
+      "scope_ids": [
+        "master.area.village.road"
+      ],
+      "component_sha": "4a53ef64bfe54c3050930191d95f30a8985a75db",
+      "integration_sha": "4aecfaaf686c6ef052272edaca52f377aa141ff6",
+      "scope": "One exact BếnTrúc district image;48previousWebP/377SVG retained in integration",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "938/938 PASS",
+      "browser_integration": "113/113 PASS; immutable source0cbffbe7; scoped presentation/content checks",
+      "full_feature_complete": false
+    },
+    {
+      "task_id": "SITE-TRADE-GLOBAL-RESERVES",
+      "ids": [
+        "R4-15-14",
+        "R4-17-14",
+        "R4-17-17",
+        "R4-20-18"
+      ],
+      "component_sha": "a2f6da00dc45e15837c9b0fa1cfb452bfb9ffeec",
+      "integration_sha": "131f98622b08305c3f0f94f365cdf2afae3d79dd",
+      "scope": "Legacy trade AUTO draft commits now enforce the existing shared reserve owner; manual costs/policy unchanged.",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "956/956 PASS",
+      "browser_integration": "115/115 PASS; immutable source97f9024;22 new realDB reserve scenarios",
+      "full_feature_complete": false
+    },
+    {
+      "task_id": "SITE-MISSION-COUNTDOWN-RECOVERY",
+      "ids": [
+        "R4-12-16",
+        "R4-20-12"
+      ],
+      "component_sha": "62fec8a143dd9ab280a5f5dfbae808f94cb08d55",
+      "integration_sha": "62fec8a143dd9ab280a5f5dfbae808f94cb08d55",
+      "scope": "Pure saved UTC7 countdown and independent future-period controls",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1042/1042 PASS",
+      "browser_integration": "123/123 PASS; immutable source511e952; scoped actualIndexedDB/UI/asset checks",
+      "full_feature_complete": false,
+      "browser_source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f"
+    },
+    {
+      "task_id": "SITE-COMPANION-MATERIAL-RECOVERY",
+      "ids": [],
+      "component_sha": "730c859d7cfccf24995e0a574c290983f8cb230c",
+      "integration_sha": "c50c3c256c1b693b5e0c53358968fa229c896560",
+      "scope": "Eleven legacy companion material debit consumers; safe integration excludes raw TAP",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1042/1042 PASS",
+      "browser_integration": "123/123 PASS; immutable source511e952; scoped actualIndexedDB/UI/asset checks",
+      "full_feature_complete": false,
+      "browser_source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f"
+    },
+    {
+      "task_id": "SITE-AUTO-QUEST-RECOVERY",
+      "ids": [
+        "R4-12-16"
+      ],
+      "component_sha": "b6541fc96bcfa93b114a1241c4e56525b9e1657a",
+      "integration_sha": "022464473c227663910924467dd2a3e0aecbe243",
+      "scope": "AUTO-12 uses the eligible saved mission cycle",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1042/1042 PASS",
+      "browser_integration": "123/123 PASS; immutable source511e952; scoped actualIndexedDB/UI/asset checks",
+      "full_feature_complete": false,
+      "browser_source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f"
+    },
+    {
+      "task_id": "ASSET-SITE-TONG-AN-RECOVERY",
+      "ids": [],
+      "component_sha": "f7c34b0eecf6517b401ed1067dbabfba390e3056",
+      "integration_sha": "85b894a29e610f3c8e760bd0b649ab445519c161",
+      "scope": "Byte-exact existing Tong An master and WebP restored, no regeneration",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1042/1042 PASS",
+      "browser_integration": "123/123 PASS; immutable source511e952; scoped actualIndexedDB/UI/asset checks",
+      "full_feature_complete": false,
+      "browser_source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f"
+    },
+    {
+      "task_id": "SITE-SYSTEM-MATERIAL-RECOVERY",
+      "ids": [],
+      "component_sha": "cdc1daa83f55c1bcc8635362dd453cbd06c5700d",
+      "integration_sha": "82984aa7d59faeff64ae47b59fce0c3c5ff6f9eb",
+      "scope": "Canonical material debits and existing locks for root/marrow/cave operations",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1042/1042 PASS",
+      "browser_integration": "123/123 PASS; immutable source511e952; scoped actualIndexedDB/UI/asset checks",
+      "full_feature_complete": false,
+      "browser_source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f"
+    },
+    {
+      "task_id": "SITE-REMAINING-MATERIAL-DEBITS",
+      "ids": [],
+      "component_sha": "0e7c12f6089ecf69c20761e522300e28da774aa9",
+      "integration_sha": "06cdef9582d7650e477c7908c2931069df3d1a51",
+      "scope": "Expanded companion quality ledger and novice locked-material safeguard",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1042/1042 PASS",
+      "browser_integration": "123/123 PASS; immutable source511e952; scoped actualIndexedDB/UI/asset checks",
+      "full_feature_complete": false,
+      "browser_source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f"
+    },
+    {
+      "task_id": "SITE-QUEST-PINS-UI",
+      "ids": [
+        "R4-12-18"
+      ],
+      "component_sha": "69b2518f80608f5dd03b7e87faf0d663b680ce65",
+      "integration_sha": "06484a3606bccc364254a83d84aaf75a72fa0a7e",
+      "scope": "Three UI-local objectives with explicitcompletedunpin",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1088/1088PASS",
+      "browser_integration": "127/127 PASS on e399e88cdeec2cfe4f318c959138558f678a0632",
+      "full_feature_complete": false,
+      "source_sha": "e399e88cdeec2cfe4f318c959138558f678a0632",
+      "evidence": "SITE_R11_SOURCE_QA.json",
+      "scope_complete": true
+    },
+    {
+      "task_id": "SITE-SKILL-ART-R11",
+      "ids": [
+        "R4-19-06"
+      ],
+      "component_sha": "c400b74edb2745ed99ddbd4a213007a235020d01",
+      "integration_sha": "fc216983c495dcb3a4be0ef84e99225bf27e1d61",
+      "scope": "Use existing14glyphfamilies inactualskillcards/detail",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1088/1088PASS",
+      "browser_integration": "127/127 PASS on e399e88cdeec2cfe4f318c959138558f678a0632",
+      "full_feature_complete": false,
+      "source_sha": "e399e88cdeec2cfe4f318c959138558f678a0632",
+      "evidence": "SITE_R11_SOURCE_QA.json",
+      "scope_complete": true
+    },
+    {
+      "task_id": "SITE-LAZY-FORGE-R11",
+      "ids": [
+        "R4-20-13"
+      ],
+      "component_sha": "add4ce233ee5ea6d77e38b734bee7bae29152b0d",
+      "integration_sha": "713c5c93a7900f50100d2c1b3e6e4405e3a54056",
+      "scope": "Lazy originalforge UI, cachepromise,explicitretry,stalescopeguards",
+      "status": "VERIFIED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1088/1088PASS",
+      "browser_integration": "127/127 PASS on e399e88cdeec2cfe4f318c959138558f678a0632",
+      "full_feature_complete": false,
+      "source_sha": "e399e88cdeec2cfe4f318c959138558f678a0632",
+      "evidence": "SITE_R11_SOURCE_QA.json",
+      "scope_complete": true
+    },
+    {
+      "task_id": "SITE-ENEMY-ART-IDENTITY-01",
+      "ids": [],
+      "component_sha": "bf7ebebef162456b01b0acc187747522d9043bea",
+      "integration_sha": "ed0e4ed0a6d65a317d91a76e8f19bd75f243340e",
+      "scope": "Focused enemy identity and existing portraits in combat grid/detail",
+      "status": "IN_PROGRESS",
+      "integration_status": "COMPLETED",
+      "node_integration": "1115/1115 PASS",
+      "browser_integration": "PENDING_SOURCE_FREEZE",
+      "full_feature_complete": false,
+      "evidence": "SITE_R12_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-CODEX-ENTITY-ART-01",
+      "ids": [],
+      "component_sha": "2100d10a2ab6251ed08340a45cfd437d0ac3d010",
+      "integration_sha": "b4de2963278454fb648e2832aa92426f67fb1ec6",
+      "scope": "Reuse six exact existing entity portraits with original codex quality frames and claims",
+      "status": "IN_PROGRESS",
+      "integration_status": "COMPLETED",
+      "node_integration": "1115/1115 PASS",
+      "browser_integration": "PENDING_SOURCE_FREEZE",
+      "full_feature_complete": false,
+      "evidence": "SITE_R12_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-MOUNTAIN-STORY-20",
+      "ids": [
+        "R4-12-01"
+      ],
+      "component_sha": "3efc9242adedb76872bbf55b9b17323d978b99dc",
+      "integration_sha": "32a2f0cae9ecaaac9d66635b8d533e2234768019",
+      "scope": "Author twenty existing main quest texts; all550 mechanical records and200NPCs unchanged",
+      "status": "IN_PROGRESS",
+      "integration_status": "COMPLETED",
+      "node_integration": "1115/1115 PASS",
+      "browser_integration": "PENDING_SOURCE_FREEZE",
+      "full_feature_complete": false,
+      "evidence": "SITE_R12_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-COMBAT-STRESS-R12",
+      "ids": [
+        "R4-05-20"
+      ],
+      "component_sha": "8d7e02b4b5a55f68659237da3f8249146c4aa290",
+      "integration_sha": "80a6670c47130c546c4d6f9bb1dfc84b4d98ece8",
+      "scope": "Synthetic1/10/20 hostile30/60wallseconds measurement; no processCPU/GPUFPS/V050baseline claim",
+      "status": "IN_PROGRESS",
+      "integration_status": "COMPLETED",
+      "node_integration": "1115/1115 PASS",
+      "browser_integration": "PENDING_SOURCE_FREEZE",
+      "full_feature_complete": false,
+      "evidence": "SITE_R12_SOURCE_QA.json"
+    }
+  ],
+  "records": [
+    {
+      "spec_id": "R4-01-01",
+      "package_id": "R4-01",
+      "name": "Căn cơ tu luyện",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-02",
+      "package_id": "R4-01",
+      "name": "Độ tinh thuần linh lực",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-03",
+      "package_id": "R4-01",
+      "name": "Tâm cảnh",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-04",
+      "package_id": "R4-01",
+      "name": "Đạo tâm",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-05",
+      "package_id": "R4-01",
+      "name": "Bình cảnh động",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-06",
+      "package_id": "R4-01",
+      "name": "Chuẩn bị đột phá",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-07",
+      "package_id": "R4-01",
+      "name": "Đột phá nhiều giai đoạn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-08",
+      "package_id": "R4-01",
+      "name": "Thiên kiếp",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-09",
+      "package_id": "R4-01",
+      "name": "Ổn định cảnh giới",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-10",
+      "package_id": "R4-01",
+      "name": "Tu luyện chuyên sâu",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-11",
+      "package_id": "R4-01",
+      "name": "Bế quan",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-12",
+      "package_id": "R4-01",
+      "name": "Tẩu hỏa nhập ma",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-13",
+      "package_id": "R4-01",
+      "name": "Phục hồi kinh mạch",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-14",
+      "package_id": "R4-01",
+      "name": "Linh khí môi trường",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-15",
+      "package_id": "R4-01",
+      "name": "Cộng hưởng động phủ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-16",
+      "package_id": "R4-01",
+      "name": "Đan dược hỗ trợ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-17",
+      "package_id": "R4-01",
+      "name": "Ngộ đạo",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-18",
+      "package_id": "R4-01",
+      "name": "Đạo vận",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-19",
+      "package_id": "R4-01",
+      "name": "Lịch sử đột phá",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-01-20",
+      "package_id": "R4-01",
+      "name": "Tối ưu tu luyện offline",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-01",
+      "package_id": "R4-02",
+      "name": "Linh căn đa thuộc tính",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-02",
+      "package_id": "R4-02",
+      "name": "Độ tinh khiết linh căn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-03",
+      "package_id": "R4-02",
+      "name": "Cường hóa linh căn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-04",
+      "package_id": "R4-02",
+      "name": "Linh căn biến dị",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-05",
+      "package_id": "R4-02",
+      "name": "Thể chất đặc biệt",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-06",
+      "package_id": "R4-02",
+      "name": "Luyện thể",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-07",
+      "package_id": "R4-02",
+      "name": "Kinh mạch",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-08",
+      "package_id": "R4-02",
+      "name": "Huyết mạch",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-09",
+      "package_id": "R4-02",
+      "name": "Thức tỉnh huyết mạch",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-10",
+      "package_id": "R4-02",
+      "name": "Tinh luyện huyết mạch",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-11",
+      "package_id": "R4-02",
+      "name": "Tương khắc ngũ hành",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-12",
+      "package_id": "R4-02",
+      "name": "Cộng hưởng thuộc tính",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-13",
+      "package_id": "R4-02",
+      "name": "Thiên phú",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-14",
+      "package_id": "R4-02",
+      "name": "Điểm tiềm năng",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-15",
+      "package_id": "R4-02",
+      "name": "Chuyên môn hóa",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-16",
+      "package_id": "R4-02",
+      "name": "Kiếm thể",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-17",
+      "package_id": "R4-02",
+      "name": "Pháp thể",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-18",
+      "package_id": "R4-02",
+      "name": "Hồn thể",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-19",
+      "package_id": "R4-02",
+      "name": "Cấu hình nhân vật",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-02-20",
+      "package_id": "R4-02",
+      "name": "So sánh chỉ số",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-01",
+      "package_id": "R4-03",
+      "name": "Cây công pháp",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-02",
+      "package_id": "R4-03",
+      "name": "Độ thuần thục",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-03",
+      "package_id": "R4-03",
+      "name": "Lĩnh ngộ công pháp",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-04",
+      "package_id": "R4-03",
+      "name": "Công pháp chủ tu",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-05",
+      "package_id": "R4-03",
+      "name": "Công pháp phụ trợ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-06",
+      "package_id": "R4-03",
+      "name": "Tương thích công pháp",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-07",
+      "package_id": "R4-03",
+      "name": "Thần thông chủ động",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-08",
+      "package_id": "R4-03",
+      "name": "Thần thông bị động",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-09",
+      "package_id": "R4-03",
+      "name": "Kiếm quyết",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-10",
+      "package_id": "R4-03",
+      "name": "Thể thuật",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-11",
+      "package_id": "R4-03",
+      "name": "Hồn thuật",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-12",
+      "package_id": "R4-03",
+      "name": "Ngũ hành thuật",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-13",
+      "package_id": "R4-03",
+      "name": "Liên kích",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-14",
+      "package_id": "R4-03",
+      "name": "Kỹ năng phản ứng",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-15",
+      "package_id": "R4-03",
+      "name": "Truyền thừa",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-16",
+      "package_id": "R4-03",
+      "name": "Tàn quyển",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-17",
+      "package_id": "R4-03",
+      "name": "Sáng tạo công pháp",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-18",
+      "package_id": "R4-03",
+      "name": "Tái cấu hình",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-19",
+      "package_id": "R4-03",
+      "name": "Preset kỹ năng",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-03-20",
+      "package_id": "R4-03",
+      "name": "Mô phỏng sát thương",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-01",
+      "package_id": "R4-04",
+      "name": "Mở rộng đối thủ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-02",
+      "package_id": "R4-04",
+      "name": "Điều kiện mở số lượng",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-03",
+      "package_id": "R4-04",
+      "name": "Đội hình ba tuyến",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-04",
+      "package_id": "R4-04",
+      "name": "Chọn mục tiêu",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-05",
+      "package_id": "R4-04",
+      "name": "Tấn công đơn thể",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-06",
+      "package_id": "R4-04",
+      "name": "Tấn công quần thể",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-07",
+      "package_id": "R4-04",
+      "name": "Tấn công xuyên tuyến",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-08",
+      "package_id": "R4-04",
+      "name": "Thứ tự hành động",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-09",
+      "package_id": "R4-04",
+      "name": "Chí mạng",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-10",
+      "package_id": "R4-04",
+      "name": "Né tránh",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-11",
+      "package_id": "R4-04",
+      "name": "Xuyên giáp",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-12",
+      "package_id": "R4-04",
+      "name": "Khiên hấp thụ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-13",
+      "package_id": "R4-04",
+      "name": "Khống chế",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-14",
+      "package_id": "R4-04",
+      "name": "Giải trừ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-15",
+      "package_id": "R4-04",
+      "name": "Hồi phục",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-16",
+      "package_id": "R4-04",
+      "name": "Phản kích",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-17",
+      "package_id": "R4-04",
+      "name": "Triệu hồi",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-18",
+      "package_id": "R4-04",
+      "name": "Rút lui",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-19",
+      "package_id": "R4-04",
+      "name": "Nhật ký trận",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-04-20",
+      "package_id": "R4-04",
+      "name": "Kết toán",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-01",
+      "package_id": "R4-05",
+      "name": "Vai trò quái vật",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-02",
+      "package_id": "R4-05",
+      "name": "AI chọn mục tiêu",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-03",
+      "package_id": "R4-05",
+      "name": "AI kỹ năng",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-04",
+      "package_id": "R4-05",
+      "name": "AI phòng thủ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-05",
+      "package_id": "R4-05",
+      "name": "AI hồi phục",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-06",
+      "package_id": "R4-05",
+      "name": "AI đội hình",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-07",
+      "package_id": "R4-05",
+      "name": "Quái tinh anh",
+      "classification": "TEMPLATE_CONTENT_WITH_REAL_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-08",
+      "package_id": "R4-05",
+      "name": "Boss nhiều giai đoạn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-09",
+      "package_id": "R4-05",
+      "name": "Cơ chế cuồng bạo",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-10",
+      "package_id": "R4-05",
+      "name": "Điểm yếu Boss",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-11",
+      "package_id": "R4-05",
+      "name": "Cảnh báo kỹ năng",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-12",
+      "package_id": "R4-05",
+      "name": "Kháng khống chế",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-13",
+      "package_id": "R4-05",
+      "name": "Biến thể quái",
+      "classification": "TEMPLATE_CONTENT_WITH_REAL_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-14",
+      "package_id": "R4-05",
+      "name": "Độ khó động",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-15",
+      "package_id": "R4-05",
+      "name": "Bảng chiến lợi phẩm",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-16",
+      "package_id": "R4-05",
+      "name": "Bảo hiểm phần thưởng",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-17",
+      "package_id": "R4-05",
+      "name": "Boss tuần hoàn",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-18",
+      "package_id": "R4-05",
+      "name": "Boss ẩn",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-19",
+      "package_id": "R4-05",
+      "name": "Sổ tay quái vật",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-05-20",
+      "package_id": "R4-05",
+      "name": "Stress test đối thủ",
+      "classification": "UNVERIFIED_ACCEPTANCE_DETAIL",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-01",
+      "package_id": "R4-06",
+      "name": "Ngân sách thuộc tính",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-02",
+      "package_id": "R4-06",
+      "name": "Thuộc tính phụ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-03",
+      "package_id": "R4-06",
+      "name": "Bộ trang bị",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-04",
+      "package_id": "R4-06",
+      "name": "Cường hóa",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-05",
+      "package_id": "R4-06",
+      "name": "Tinh luyện",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-06",
+      "package_id": "R4-06",
+      "name": "Khắc ấn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-07",
+      "package_id": "R4-06",
+      "name": "Khảm linh thạch",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-08",
+      "package_id": "R4-06",
+      "name": "Tháo khảm",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-09",
+      "package_id": "R4-06",
+      "name": "Pháp bảo bản mệnh",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-10",
+      "package_id": "R4-06",
+      "name": "Ôn dưỡng pháp bảo",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-11",
+      "package_id": "R4-06",
+      "name": "Tiến hóa pháp bảo",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-12",
+      "package_id": "R4-06",
+      "name": "Kỹ năng pháp bảo",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-13",
+      "package_id": "R4-06",
+      "name": "Độ bền",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-14",
+      "package_id": "R4-06",
+      "name": "Sửa chữa",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-15",
+      "package_id": "R4-06",
+      "name": "Khóa vật phẩm",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-16",
+      "package_id": "R4-06",
+      "name": "Đánh dấu yêu thích",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-17",
+      "package_id": "R4-06",
+      "name": "Preset trang bị",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-18",
+      "package_id": "R4-06",
+      "name": "So sánh trang bị",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-19",
+      "package_id": "R4-06",
+      "name": "Phân giải",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-06-20",
+      "package_id": "R4-06",
+      "name": "Kho đồ thông minh",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-01",
+      "package_id": "R4-07",
+      "name": "Dược tính",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-02",
+      "package_id": "R4-07",
+      "name": "Niên đại linh dược",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-03",
+      "package_id": "R4-07",
+      "name": "Phẩm chất linh dược",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-04",
+      "package_id": "R4-07",
+      "name": "Đan phương",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-05",
+      "package_id": "R4-07",
+      "name": "Đan lô",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-06",
+      "package_id": "R4-07",
+      "name": "Linh hỏa",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-07",
+      "package_id": "R4-07",
+      "name": "Kiểm soát hỏa hầu",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-08",
+      "package_id": "R4-07",
+      "name": "Tỷ lệ thành đan",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-09",
+      "package_id": "R4-07",
+      "name": "Số lượng thành phẩm",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-10",
+      "package_id": "R4-07",
+      "name": "Đan văn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-11",
+      "package_id": "R4-07",
+      "name": "Đan độc",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-12",
+      "package_id": "R4-07",
+      "name": "Kháng dược",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-13",
+      "package_id": "R4-07",
+      "name": "Giải độc",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-14",
+      "package_id": "R4-07",
+      "name": "Đan kiếp",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-15",
+      "package_id": "R4-07",
+      "name": "Đan phương biến thể",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-16",
+      "package_id": "R4-07",
+      "name": "Nghiên cứu đan phương",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-17",
+      "package_id": "R4-07",
+      "name": "Luyện đan hàng loạt",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-18",
+      "package_id": "R4-07",
+      "name": "Hàng đợi luyện đan",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-19",
+      "package_id": "R4-07",
+      "name": "Đơn đặt hàng",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-07-20",
+      "package_id": "R4-07",
+      "name": "Nhật ký luyện đan",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-01",
+      "package_id": "R4-08",
+      "name": "Công thức luyện khí",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-02",
+      "package_id": "R4-08",
+      "name": "Phẩm chất nguyên liệu",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-03",
+      "package_id": "R4-08",
+      "name": "Lò luyện khí",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-04",
+      "package_id": "R4-08",
+      "name": "Rèn trang bị",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-05",
+      "package_id": "R4-08",
+      "name": "Tinh chế nguyên liệu",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-06",
+      "package_id": "R4-08",
+      "name": "Hợp thành",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-07",
+      "package_id": "R4-08",
+      "name": "Phân giải vật liệu",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-08",
+      "package_id": "R4-08",
+      "name": "Khắc phù",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-09",
+      "package_id": "R4-08",
+      "name": "Phù công kích",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-10",
+      "package_id": "R4-08",
+      "name": "Phù phòng thủ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-11",
+      "package_id": "R4-08",
+      "name": "Phù hỗ trợ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-12",
+      "package_id": "R4-08",
+      "name": "Tổ hợp phù",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-13",
+      "package_id": "R4-08",
+      "name": "Trận bàn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-14",
+      "package_id": "R4-08",
+      "name": "Trận nhãn",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-15",
+      "package_id": "R4-08",
+      "name": "Tụ linh trận",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-16",
+      "package_id": "R4-08",
+      "name": "Hộ phủ trận",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-17",
+      "package_id": "R4-08",
+      "name": "Sát trận",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-18",
+      "package_id": "R4-08",
+      "name": "Duy trì trận",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-19",
+      "package_id": "R4-08",
+      "name": "Hàng đợi chế tạo",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-08-20",
+      "package_id": "R4-08",
+      "name": "Thành thạo bách nghệ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-01",
+      "package_id": "R4-09",
+      "name": "Thu phục linh thú",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-02",
+      "package_id": "R4-09",
+      "name": "Phẩm chất linh thú",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-03",
+      "package_id": "R4-09",
+      "name": "Huyết mạch linh thú",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-04",
+      "package_id": "R4-09",
+      "name": "Thân mật",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-05",
+      "package_id": "R4-09",
+      "name": "Thức ăn",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-06",
+      "package_id": "R4-09",
+      "name": "Kỹ năng linh thú",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-07",
+      "package_id": "R4-09",
+      "name": "Tiến hóa linh thú",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-08",
+      "package_id": "R4-09",
+      "name": "Đội hình linh thú",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-09",
+      "package_id": "R4-09",
+      "name": "Linh thú hỗ trợ",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-10",
+      "package_id": "R4-09",
+      "name": "Linh thú thám hiểm",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-11",
+      "package_id": "R4-09",
+      "name": "Khung khôi lỗi",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-12",
+      "package_id": "R4-09",
+      "name": "Lõi khôi lỗi",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-13",
+      "package_id": "R4-09",
+      "name": "Linh kiện",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-14",
+      "package_id": "R4-09",
+      "name": "Lập trình khôi lỗi",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-15",
+      "package_id": "R4-09",
+      "name": "Khôi lỗi chiến đấu",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-16",
+      "package_id": "R4-09",
+      "name": "Khôi lỗi sản xuất",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-17",
+      "package_id": "R4-09",
+      "name": "Bảo trì",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-18",
+      "package_id": "R4-09",
+      "name": "Nâng cấp đồng hành",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-19",
+      "package_id": "R4-09",
+      "name": "Preset đồng hành",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-09-20",
+      "package_id": "R4-09",
+      "name": "Quản lý tự động",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-01",
+      "package_id": "R4-10",
+      "name": "Cấp động phủ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-02",
+      "package_id": "R4-10",
+      "name": "Linh mạch",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-03",
+      "package_id": "R4-10",
+      "name": "Linh điền",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-04",
+      "package_id": "R4-10",
+      "name": "Hạt giống",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-05",
+      "package_id": "R4-10",
+      "name": "Sinh trưởng",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-06",
+      "package_id": "R4-10",
+      "name": "Tưới linh dịch",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-07",
+      "package_id": "R4-10",
+      "name": "Thu hoạch",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-08",
+      "package_id": "R4-10",
+      "name": "Linh dược biến dị",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-09",
+      "package_id": "R4-10",
+      "name": "Đan phòng",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-10",
+      "package_id": "R4-10",
+      "name": "Luyện khí thất",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-11",
+      "package_id": "R4-10",
+      "name": "Tàng kinh các",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-12",
+      "package_id": "R4-10",
+      "name": "Bảo khố",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-13",
+      "package_id": "R4-10",
+      "name": "Linh thú viên",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-14",
+      "package_id": "R4-10",
+      "name": "Khôi lỗi xưởng",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-15",
+      "package_id": "R4-10",
+      "name": "Tụ linh công trình",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-16",
+      "package_id": "R4-10",
+      "name": "Phân công lao động",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-17",
+      "package_id": "R4-10",
+      "name": "Nâng cấp công trình",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-18",
+      "package_id": "R4-10",
+      "name": "Hàng đợi xây dựng",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-19",
+      "package_id": "R4-10",
+      "name": "Sản xuất offline",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-10-20",
+      "package_id": "R4-10",
+      "name": "Tổng quan động phủ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "9b8d8385bc47604833f0edd1bb1b840bd54e1cd8",
+      "evidence_file": "evidence/R4_SEMANTIC_01_10_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-01",
+      "package_id": "R4-11",
+      "name": "Phân vùng Phàm Giới",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-02",
+      "package_id": "R4-11",
+      "name": "Liên kết bản đồ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-03",
+      "package_id": "R4-11",
+      "name": "Sương mù khám phá",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-04",
+      "package_id": "R4-11",
+      "name": "Điểm khám phá",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-05",
+      "package_id": "R4-11",
+      "name": "Địa hình",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-06",
+      "package_id": "R4-11",
+      "name": "Mức nguy hiểm",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-07",
+      "package_id": "R4-11",
+      "name": "Linh khí khu vực",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-08",
+      "package_id": "R4-11",
+      "name": "Tài nguyên vùng",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-09",
+      "package_id": "R4-11",
+      "name": "Thời gian di chuyển",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-10",
+      "package_id": "R4-11",
+      "name": "Trạm dịch chuyển",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-11",
+      "package_id": "R4-11",
+      "name": "Đường ẩn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-12",
+      "package_id": "R4-11",
+      "name": "Khu vực cấm",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-13",
+      "package_id": "R4-11",
+      "name": "Thành trì",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-14",
+      "package_id": "R4-11",
+      "name": "Thôn làng",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-15",
+      "package_id": "R4-11",
+      "name": "Di tích",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-16",
+      "package_id": "R4-11",
+      "name": "Hang động",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-17",
+      "package_id": "R4-11",
+      "name": "Sự kiện hành trình",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-18",
+      "package_id": "R4-11",
+      "name": "Đánh dấu bản đồ",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-19",
+      "package_id": "R4-11",
+      "name": "Tìm đường",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-11-20",
+      "package_id": "R4-11",
+      "name": "Nhật ký khám phá",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-01",
+      "package_id": "R4-12",
+      "name": "Kiểm tra giới hạn quest",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-02",
+      "package_id": "R4-12",
+      "name": "Điều kiện kết chương",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-03",
+      "package_id": "R4-12",
+      "name": "220 nhiệm vụ chính",
+      "classification": "TEMPLATE_CONTENT_WITH_REAL_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-04",
+      "package_id": "R4-12",
+      "name": "330 nhiệm vụ phụ",
+      "classification": "TEMPLATE_CONTENT_WITH_REAL_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-05",
+      "package_id": "R4-12",
+      "name": "Đồ thị nhiệm vụ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-06",
+      "package_id": "R4-12",
+      "name": "Điều kiện mở",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-07",
+      "package_id": "R4-12",
+      "name": "Mục tiêu đa bước",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-08",
+      "package_id": "R4-12",
+      "name": "Nhiệm vụ thu thập",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-09",
+      "package_id": "R4-12",
+      "name": "Nhiệm vụ chiến đấu",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-10",
+      "package_id": "R4-12",
+      "name": "Nhiệm vụ khám phá",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-11",
+      "package_id": "R4-12",
+      "name": "Nhiệm vụ chế tạo",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-12",
+      "package_id": "R4-12",
+      "name": "Nhiệm vụ đối thoại",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-13",
+      "package_id": "R4-12",
+      "name": "Nhánh cốt truyện",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-14",
+      "package_id": "R4-12",
+      "name": "Hệ quả lựa chọn",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-15",
+      "package_id": "R4-12",
+      "name": "Nhiệm vụ ẩn",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-16",
+      "package_id": "R4-12",
+      "name": "Nhiệm vụ lặp",
+      "classification": "CONFLICT_REQUIRES_RECONCILIATION",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-17",
+      "package_id": "R4-12",
+      "name": "Kết toán nhiệm vụ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-18",
+      "package_id": "R4-12",
+      "name": "Theo dõi nhiệm vụ",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-19",
+      "package_id": "R4-12",
+      "name": "Tóm tắt chương",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-12-20",
+      "package_id": "R4-12",
+      "name": "Kiểm tra toàn bộ đồ thị",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-01",
+      "package_id": "R4-13",
+      "name": "200 NPC",
+      "classification": "TEMPLATE_CONTENT_WITH_REAL_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-02",
+      "package_id": "R4-13",
+      "name": "Hồ sơ nhân vật",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-03",
+      "package_id": "R4-13",
+      "name": "Tính cách",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-04",
+      "package_id": "R4-13",
+      "name": "Quan hệ",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-05",
+      "package_id": "R4-13",
+      "name": "Danh vọng cá nhân",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-06",
+      "package_id": "R4-13",
+      "name": "Ân oán",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-07",
+      "package_id": "R4-13",
+      "name": "Tặng quà",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-08",
+      "package_id": "R4-13",
+      "name": "Đối thoại phân nhánh",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-09",
+      "package_id": "R4-13",
+      "name": "Sư phụ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-10",
+      "package_id": "R4-13",
+      "name": "Đồng môn",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-11",
+      "package_id": "R4-13",
+      "name": "Đạo hữu",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-12",
+      "package_id": "R4-13",
+      "name": "Đối thủ",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-13",
+      "package_id": "R4-13",
+      "name": "Thương nhân",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-14",
+      "package_id": "R4-13",
+      "name": "NPC lưu động",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-15",
+      "package_id": "R4-13",
+      "name": "Lịch sinh hoạt",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-16",
+      "package_id": "R4-13",
+      "name": "Sự kiện cá nhân",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-17",
+      "package_id": "R4-13",
+      "name": "Ủy thác NPC",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-18",
+      "package_id": "R4-13",
+      "name": "Mạng quan hệ",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-19",
+      "package_id": "R4-13",
+      "name": "Sổ tay nhân vật",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-13-20",
+      "package_id": "R4-13",
+      "name": "Kiểm tra tham chiếu NPC",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-01",
+      "package_id": "R4-14",
+      "name": "Catalog tông môn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-02",
+      "package_id": "R4-14",
+      "name": "Gia nhập tông môn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-03",
+      "package_id": "R4-14",
+      "name": "Chức vị",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-04",
+      "package_id": "R4-14",
+      "name": "Cống hiến",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-05",
+      "package_id": "R4-14",
+      "name": "Nhiệm vụ tông môn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-06",
+      "package_id": "R4-14",
+      "name": "Bổng lộc",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-07",
+      "package_id": "R4-14",
+      "name": "Kho tông môn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-08",
+      "package_id": "R4-14",
+      "name": "Tàng kinh tông môn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-09",
+      "package_id": "R4-14",
+      "name": "Truyền thừa",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-10",
+      "package_id": "R4-14",
+      "name": "Thi đấu nội môn",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-11",
+      "package_id": "R4-14",
+      "name": "Đại hội tông môn",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-12",
+      "package_id": "R4-14",
+      "name": "Danh vọng thế lực",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-13",
+      "package_id": "R4-14",
+      "name": "Liên minh",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-14",
+      "package_id": "R4-14",
+      "name": "Đối địch",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-15",
+      "package_id": "R4-14",
+      "name": "Lãnh địa",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-16",
+      "package_id": "R4-14",
+      "name": "Tranh đoạt tài nguyên",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-17",
+      "package_id": "R4-14",
+      "name": "Rời tông môn",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-18",
+      "package_id": "R4-14",
+      "name": "Gia nhập lại",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-19",
+      "package_id": "R4-14",
+      "name": "Bảng xếp hạng PvE",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-14-20",
+      "package_id": "R4-14",
+      "name": "Tổng quan thế lực",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-01",
+      "package_id": "R4-15",
+      "name": "Sổ cái tài nguyên",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-02",
+      "package_id": "R4-15",
+      "name": "Ngân sách khả dụng",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-03",
+      "package_id": "R4-15",
+      "name": "Giá cơ sở",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-04",
+      "package_id": "R4-15",
+      "name": "Biến động giá",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-05",
+      "package_id": "R4-15",
+      "name": "Cung cầu mô phỏng",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-06",
+      "package_id": "R4-15",
+      "name": "Thương hội",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-07",
+      "package_id": "R4-15",
+      "name": "Đấu giá PvE",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-08",
+      "package_id": "R4-15",
+      "name": "Chợ đen",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-09",
+      "package_id": "R4-15",
+      "name": "Thương nhân lưu động",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-10",
+      "package_id": "R4-15",
+      "name": "Đơn hàng chế tạo",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-11",
+      "package_id": "R4-15",
+      "name": "Thu mua nguyên liệu",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-12",
+      "package_id": "R4-15",
+      "name": "Thuế giao dịch",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-13",
+      "package_id": "R4-15",
+      "name": "Hạn mức giao dịch",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-14",
+      "package_id": "R4-15",
+      "name": "Dự trữ vật tư",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-15",
+      "package_id": "R4-15",
+      "name": "Ưu tiên chi tiêu",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-16",
+      "package_id": "R4-15",
+      "name": "Giá trị kho đồ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-17",
+      "package_id": "R4-15",
+      "name": "Thống kê thu chi",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-18",
+      "package_id": "R4-15",
+      "name": "Cảnh báo thiếu tài nguyên",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-19",
+      "package_id": "R4-15",
+      "name": "Chống lạm phát",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-15-20",
+      "package_id": "R4-15",
+      "name": "Mô phỏng kinh tế dài hạn",
+      "classification": "UNVERIFIED_ACCEPTANCE_DETAIL",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-01",
+      "package_id": "R4-16",
+      "name": "Catalog cơ duyên",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-02",
+      "package_id": "R4-16",
+      "name": "Cơ duyên ngẫu nhiên",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-03",
+      "package_id": "R4-16",
+      "name": "Khí vận",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-04",
+      "package_id": "R4-16",
+      "name": "Cơ duyên ẩn",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-05",
+      "package_id": "R4-16",
+      "name": "Cơ duyên liên hoàn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-06",
+      "package_id": "R4-16",
+      "name": "Lựa chọn sự kiện",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-07",
+      "package_id": "R4-16",
+      "name": "Bí cảnh",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-08",
+      "package_id": "R4-16",
+      "name": "Độ khó bí cảnh",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-09",
+      "package_id": "R4-16",
+      "name": "Giới hạn lượt",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-10",
+      "package_id": "R4-16",
+      "name": "Bản đồ bí cảnh",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-11",
+      "package_id": "R4-16",
+      "name": "Bẫy bí cảnh",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-12",
+      "package_id": "R4-16",
+      "name": "Kho báu",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-13",
+      "package_id": "R4-16",
+      "name": "Boss bí cảnh",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-14",
+      "package_id": "R4-16",
+      "name": "Boss ẩn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-15",
+      "package_id": "R4-16",
+      "name": "Truyền thừa cổ tu",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-16",
+      "package_id": "R4-16",
+      "name": "Thử thách thời gian",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-17",
+      "package_id": "R4-16",
+      "name": "Thử thách sinh tồn",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-18",
+      "package_id": "R4-16",
+      "name": "Xếp hạng hoàn thành",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-19",
+      "package_id": "R4-16",
+      "name": "Bảo hiểm phần thưởng",
+      "classification": "BLOCKED_MISSING_POLICY",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-16-20",
+      "package_id": "R4-16",
+      "name": "Nhật ký cơ duyên",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-01",
+      "package_id": "R4-17",
+      "name": "Action Registry",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-02",
+      "package_id": "R4-17",
+      "name": "Validation chung",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-03",
+      "package_id": "R4-17",
+      "name": "Scheduler xác định",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-04",
+      "package_id": "R4-17",
+      "name": "Profile hiện hữu",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-05",
+      "package_id": "R4-17",
+      "name": "Mục tiêu tu luyện",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-06",
+      "package_id": "R4-17",
+      "name": "Mục tiêu đột phá",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-07",
+      "package_id": "R4-17",
+      "name": "Mục tiêu chiến đấu",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-08",
+      "package_id": "R4-17",
+      "name": "Mục tiêu bách nghệ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-09",
+      "package_id": "R4-17",
+      "name": "Mục tiêu kinh tế",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-10",
+      "package_id": "R4-17",
+      "name": "Mục tiêu tổng hợp",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-11",
+      "package_id": "R4-17",
+      "name": "Profile tùy chỉnh",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-12",
+      "package_id": "R4-17",
+      "name": "Cooldown scheduler",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-13",
+      "package_id": "R4-17",
+      "name": "Ngân sách AUTO",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-14",
+      "package_id": "R4-17",
+      "name": "Bảo vệ vật phẩm",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-15",
+      "package_id": "R4-17",
+      "name": "Tạm dừng AUTO",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-16",
+      "package_id": "R4-17",
+      "name": "Chống reentrancy",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-17",
+      "package_id": "R4-17",
+      "name": "Mô phỏng offline",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-18",
+      "package_id": "R4-17",
+      "name": "Giới hạn vòng lặp",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-19",
+      "package_id": "R4-17",
+      "name": "Lý do dừng",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-17-20",
+      "package_id": "R4-17",
+      "name": "Nhật ký AUTO",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-01",
+      "package_id": "R4-18",
+      "name": "Design token",
+      "classification": "UNVERIFIED_ACCEPTANCE_DETAIL",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-02",
+      "package_id": "R4-18",
+      "name": "Điều hướng mobile",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-03",
+      "package_id": "R4-18",
+      "name": "Dashboard nhân vật",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-04",
+      "package_id": "R4-18",
+      "name": "Dashboard tu luyện",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-05",
+      "package_id": "R4-18",
+      "name": "HUD chiến đấu",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-06",
+      "package_id": "R4-18",
+      "name": "Chi tiết đối thủ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-07",
+      "package_id": "R4-18",
+      "name": "Kho đồ ảo hóa",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-08",
+      "package_id": "R4-18",
+      "name": "Bộ lọc kho đồ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-09",
+      "package_id": "R4-18",
+      "name": "Tooltip vật phẩm",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-10",
+      "package_id": "R4-18",
+      "name": "So sánh trực quan",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-11",
+      "package_id": "R4-18",
+      "name": "Giao diện bách nghệ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-12",
+      "package_id": "R4-18",
+      "name": "Giao diện động phủ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-13",
+      "package_id": "R4-18",
+      "name": "Bản đồ tương tác",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-14",
+      "package_id": "R4-18",
+      "name": "Nhật ký nhiệm vụ",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-15",
+      "package_id": "R4-18",
+      "name": "Hồ sơ NPC",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-16",
+      "package_id": "R4-18",
+      "name": "Bảng AUTO",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-17",
+      "package_id": "R4-18",
+      "name": "Thông báo ưu tiên",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-18",
+      "package_id": "R4-18",
+      "name": "Chế độ tiết kiệm pin",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-19",
+      "package_id": "R4-18",
+      "name": "Khả năng tiếp cận",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-18-20",
+      "package_id": "R4-18",
+      "name": "Responsive layout",
+      "classification": "UNVERIFIED_ACCEPTANCE_DETAIL",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-01",
+      "package_id": "R4-19",
+      "name": "Kiểm kê asset",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-02",
+      "package_id": "R4-19",
+      "name": "Icon vật phẩm",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-03",
+      "package_id": "R4-19",
+      "name": "Icon trang bị",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-04",
+      "package_id": "R4-19",
+      "name": "Icon đan dược",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-05",
+      "package_id": "R4-19",
+      "name": "Icon linh dược",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-06",
+      "package_id": "R4-19",
+      "name": "Icon công pháp",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-07",
+      "package_id": "R4-19",
+      "name": "Icon phù lục",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-08",
+      "package_id": "R4-19",
+      "name": "Icon trận pháp",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-09",
+      "package_id": "R4-19",
+      "name": "Chân dung NPC",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-10",
+      "package_id": "R4-19",
+      "name": "Hình ảnh linh thú",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-11",
+      "package_id": "R4-19",
+      "name": "Hình ảnh khôi lỗi",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-12",
+      "package_id": "R4-19",
+      "name": "Hình ảnh quái vật",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-13",
+      "package_id": "R4-19",
+      "name": "Hình ảnh Boss",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-14",
+      "package_id": "R4-19",
+      "name": "Bối cảnh bản đồ",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-15",
+      "package_id": "R4-19",
+      "name": "Hiệu ứng kỹ năng",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-16",
+      "package_id": "R4-19",
+      "name": "Hiệu ứng đột phá",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-17",
+      "package_id": "R4-19",
+      "name": "Âm thanh giao diện",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-18",
+      "package_id": "R4-19",
+      "name": "Âm thanh chiến đấu",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-19",
+      "package_id": "R4-19",
+      "name": "Manifest và hash",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-19-20",
+      "package_id": "R4-19",
+      "name": "Fallback và tối ưu",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-01",
+      "package_id": "R4-20",
+      "name": "Catalog Registry",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-02",
+      "package_id": "R4-20",
+      "name": "Schema validation",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-03",
+      "package_id": "R4-20",
+      "name": "Action Contract",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-04",
+      "package_id": "R4-20",
+      "name": "Transaction Engine",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-05",
+      "package_id": "R4-20",
+      "name": "Event Bus",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-06",
+      "package_id": "R4-20",
+      "name": "RNG Service",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-07",
+      "package_id": "R4-20",
+      "name": "Save V8 compatibility",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-08",
+      "package_id": "R4-20",
+      "name": "DB3 compatibility",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-09",
+      "package_id": "R4-20",
+      "name": "Backup recovery",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-10",
+      "package_id": "R4-20",
+      "name": "Import export",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-11",
+      "package_id": "R4-20",
+      "name": "Single writer",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-12",
+      "package_id": "R4-20",
+      "name": "Offline clock",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-13",
+      "package_id": "R4-20",
+      "name": "Lazy loading",
+      "classification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-14",
+      "package_id": "R4-20",
+      "name": "Render batching",
+      "classification": "SUPPORTED_EXISTING_CONTRACT",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-15",
+      "package_id": "R4-20",
+      "name": "Memory budget",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-16",
+      "package_id": "R4-20",
+      "name": "PWA cache",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-17",
+      "package_id": "R4-20",
+      "name": "Unit regression",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-18",
+      "package_id": "R4-20",
+      "name": "Integration regression",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-19",
+      "package_id": "R4-20",
+      "name": "Performance benchmark",
+      "classification": "UNVERIFIED_ACCEPTANCE_DETAIL",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    },
+    {
+      "spec_id": "R4-20-20",
+      "package_id": "R4-20",
+      "name": "Release evidence",
+      "classification": "PARTIAL_RELATED_BEHAVIOR",
+      "source_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+      "evidence_file": "evidence/R4_SEMANTIC_11_20_R3.json",
+      "full_acceptance_certified": false
+    }
+  ],
+  "bounded_policy_recheck": {
+    "reviewed": 5,
+    "blocked_inventory": 35,
+    "unblocked": 0,
+    "remaining_not_deeply_rechecked": 30,
+    "evidence": "evidence/R4_MISSING_POLICY_RECHECK_5.json",
+    "sha256": "a5eb257be7c09a8786a38e7dd37aa1c0926f61d9f8819d605a9ebb24e41c8296",
+    "changes_to_original_classification_counts": 0
+  },
+  "historical_scope_crosswalk": {
+    "status": "BLOCKED_AUTHORITATIVE_ULTIMATE_AF_SOURCE_NOT_FOUND",
+    "evidence": "evidence/ULTIMATE_AF_CROSSWALK.json",
+    "sha256": "ae2d008a32841413fa3c2c5480b6d4c2d3e22a37797ddc357337bab5f48b6e80",
+    "verified_batch_ids": [
+      "A01.01",
+      "A01.02",
+      "A01.03"
+    ],
+    "full_ultimate_af_or_a01_complete": false,
+    "namespace_warning": "Legacy V0.4.0 A/B-C/D-F tasks and400 registry lanes A-E are distinct from Ultimate A-F."
+  },
+  "current_scoped_delta_tasks": 27,
+  "recovery_source_evidence": "SITE_R10_RECOVERY_SOURCE_QA.json",
+  "current_source_evidence": "SITE_R12_SOURCE_QA.json"
+}

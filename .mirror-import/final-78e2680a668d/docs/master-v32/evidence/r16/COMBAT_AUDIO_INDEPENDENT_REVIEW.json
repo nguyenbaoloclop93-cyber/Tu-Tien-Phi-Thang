@@ -1,0 +1,113 @@
+{
+  "schemaVersion": 1,
+  "reviewer": "backlog_recovery independent agent",
+  "reviewDateAsiaSaigon": "2026-12-11",
+  "status": "NO_P0_P1_FINDING_IN_SCOPED_SOURCE_AND_NODE_REVIEW",
+  "reviewedCommit": "b57fa3a0f9a8d6da9dd709a38efc9ec32bd3c688",
+  "reviewedParent": "218e2ca47b0aeb776d444f60cd1f8a38b3ab9317",
+  "scope": [
+    "Exact R4-19-17 and R4-19-18 contract",
+    "Shared WebAudio owner and per-channel preferences/epochs",
+    "Committed canonical-root observer",
+    "Application commit, slot/recovery/offline, route/pause/readonly and lifecycle hooks"
+  ],
+  "findings": [],
+  "checks": [
+    {
+      "claim": "Root observations cannot create a gameplay transaction or call the combat scheduler.",
+      "source": "dist/ui/combat-audio.js:createCombatAudio; dist/app.js:remember/mutate/render/refreshNow"
+    },
+    {
+      "claim": "Current and lastFight journals use the strict validator; only fresh current-owner roots are offered, with the cursor consumed before attempted playback.",
+      "source": "dist/ui/combat-audio.js:snapshot/sync; dist/game/combat-events.js:validCombatEvents"
+    },
+    {
+      "claim": "Mute/re-enable without an intermediate sync is baselined through combatEpoch; route, pause, readonly, hidden/pagehide and explicit offline paths suppress historical roots.",
+      "source": "dist/ui/combat-audio.js:sync/reset; dist/app.js:selectSlot/mutate/visibilitychange"
+    },
+    {
+      "claim": "UI and combat share one context and a total four-voice pool. Channel mute removes only that channel; hiding stops both.",
+      "source": "dist/ui/audio-ui.js:createUiAudio/stop/play; dist/app.js:lifecycle handlers"
+    },
+    {
+      "claim": "Pending unlock checks channel epoch, enabled state, visibility and disposal before feedback; playing combat never creates/resumes a context.",
+      "source": "dist/ui/audio-ui.js:unlock/play/setCombatEnabled"
+    }
+  ],
+  "focusedRun": {
+    "command": "node --test tests/site-combat-audio.test.js tests/site-ui-audio.test.js",
+    "execution": "Independently executed against the reviewed commit; exit code 0 was observed in this review session.",
+    "tests": 18,
+    "passed": 18,
+    "failed": 0,
+    "skipped": 0,
+    "combatCases": 12,
+    "retainedUiCases": 6,
+    "audioAdapter": "Controlled Node AudioContext and trusted-event doubles; actual source engine fixtures."
+  },
+  "limits": [
+    "No actual browser was launched by this reviewer.",
+    "Node event doubles do not prove a trusted native browser gesture.",
+    "Actual WebAudio start/ended behavior, shared voice concurrency and IndexedDB integration still require their browser gate.",
+    "No acoustic output was heard or measured in this review.",
+    "No independent full suite, build, CI, Preview or release certification.",
+    "No claim that the full R4-19-18 acceptance is DONE based on this scoped review."
+  ],
+  "mutationScope": "This follow-up records evidence only; no runtime, save, database, QA harness or release files changed.",
+  "sourceFiles": [
+    {
+      "path": "dist/ui/audio-ui.js",
+      "bytes": 8189,
+      "sha256": "6a9c9acb54c0bce77fe9bd9ada79cf0f2a0a0181d94b786ba5be2703c5c78000",
+      "gitBlobSha": "a4a69f7190bd197817d1bd6d1656051599a75dd9"
+    },
+    {
+      "path": "dist/ui/combat-audio.js",
+      "bytes": 3933,
+      "sha256": "31ec0cc8905ea6e0ce5e52bab15fb3d47748b8509cf2b38d46df2ec7b31724a2",
+      "gitBlobSha": "c4500460e3a7a2f14140e924490f0aafbd5c024a"
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 38991,
+      "sha256": "ae8de54237aab9d87d9d1288c5750ade0182dc35a16c310f91b7414298b882cd",
+      "gitBlobSha": "b695bdba9fe5279a9dd22b7eeb34693f6711234a"
+    },
+    {
+      "path": "dist/game/combat-events.js",
+      "bytes": 6058,
+      "sha256": "24fb072df25e8b687d3bb3e2198f88ff888b3a5968d02d247e05d505bd686422",
+      "gitBlobSha": "d8b1c9d96d090f99eb29abffa7d135d1bc595d20"
+    },
+    {
+      "path": "dist/ui/adventure-actions.js",
+      "bytes": 14792,
+      "sha256": "02843d402b0c25126b052a6128d10cf38e9f8fa9f696fc2d72b4a508b77917e1",
+      "gitBlobSha": "64e7e2fa3462109183dab14f1a3541937a5cda56"
+    },
+    {
+      "path": "tests/site-combat-audio.test.js",
+      "bytes": 11204,
+      "sha256": "92165d389212345676263482771cb92748411143c90a3e3d674878299681cdd0",
+      "gitBlobSha": "cfa669d13d88182bf6c34b3e54f12ce03b0b8a91"
+    },
+    {
+      "path": "tests/site-ui-audio.test.js",
+      "bytes": 5580,
+      "sha256": "8a1be998130eb0c3202006f59998f4c9dddf10ead7791e02e5fdcf0c6bd828e9",
+      "gitBlobSha": "d68fbc441f521c492da40118814b5a3ab6b1c13a"
+    },
+    {
+      "path": "tests/helpers/combat-audio-rig.js",
+      "bytes": 1845,
+      "sha256": "c1b10e47d4989e41eec6150381df6707223093b9dc89febb87a16eaf300cfe63",
+      "gitBlobSha": "923f470525435dad4f70b7a5c4b12eabd07252e4"
+    },
+    {
+      "path": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json",
+      "bytes": 1480185,
+      "sha256": "59d26f129d484973cb77476916a425995008b50dba3a2aed67d2c2f412e0d7c5",
+      "gitBlobSha": "eb51dd0e44e8f96eb447794da86d6e03430892c1"
+    }
+  ]
+}

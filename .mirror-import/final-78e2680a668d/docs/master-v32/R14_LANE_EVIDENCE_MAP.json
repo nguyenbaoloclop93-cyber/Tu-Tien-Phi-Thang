@@ -1,0 +1,817 @@
+{
+  "schemaVersion": 1,
+  "project": "Tu Tiên Phi Thăng",
+  "taskId": "R14-LANE-EVIDENCE-MAP",
+  "generatedAtUtc": "2026-12-11T05:28:18.887406+00:00",
+  "status": "EVIDENCE_RECONCILED_R14_1_RECHECK_PENDING",
+  "scope": "Independent evidence overlay only; does not replace the root checkpoint, historical semantic audit or original Ultimate protocol.",
+  "auditWorktreeBase": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+  "checkpointSnapshot": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+  "verifiedR13Runtime": "2c8a455dda7c9c590705b5efe3faf4eecd0487d6",
+  "verifiedR14Runtime": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+  "r14_1Patch": {
+    "sha": "9053a4e13226ed223b3d895e690bc6f65b1ec9a6",
+    "parent": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+    "status": "NODE_VERIFIED_BROWSER_RECHECK_PENDING"
+  },
+  "runtimeChangedByThisMap": false,
+  "full400AcceptanceCertified": false,
+  "globalCompletion": false,
+  "sources": [
+    {
+      "id": "checkpoint",
+      "path": "docs/master-v32/RESUME_MASTER_CHECKPOINT.json",
+      "commit": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+      "sha256": "262492b2fda099a142b46c5323b9e71952f4760ff1a4043943cb9ce61857216e",
+      "kind": "repository_document"
+    },
+    {
+      "id": "semantic400",
+      "path": "docs/master-v32/R4_SEMANTIC_400_INDEX.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "202233074c770d26b8914a23e05ef2a014c6132a1d86f0237b07b060fe0309c6",
+      "kind": "repository_document"
+    },
+    {
+      "id": "ultimateCrosswalk",
+      "path": "docs/master-v32/evidence/ULTIMATE_AF_CROSSWALK.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "ae2d008a32841413fa3c2c5480b6d4c2d3e22a37797ddc357337bab5f48b6e80",
+      "kind": "repository_document"
+    },
+    {
+      "id": "semantic11to20",
+      "path": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "59d26f129d484973cb77476916a425995008b50dba3a2aed67d2c2f412e0d7c5",
+      "kind": "repository_document"
+    },
+    {
+      "id": "missingPolicy",
+      "path": "docs/master-v32/evidence/R4_MISSING_GAMEPLAY_POLICIES.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "3c97dcd4815bda057955cc6ca09cdf347919940db75c6af5f02e035f557a1321",
+      "kind": "repository_document"
+    },
+    {
+      "id": "storyManifest",
+      "path": "docs/master-v32/STORY_MAIN_TEXT_MANIFEST.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "1fa9af5295282b2c154ed265a27ee91a7d11766df17cbc0d291db20ce0896291",
+      "kind": "repository_document"
+    },
+    {
+      "id": "storyAltarQA",
+      "path": "docs/master-v32/SITE_ALTAR_STORY_QA.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "519d34acdf22554f2d750569dc99038fd1f4e61d9342e77c2e421e3f4d45c1cd",
+      "kind": "repository_document"
+    },
+    {
+      "id": "itemAssetsQA",
+      "path": "docs/master-v32/SITE_ITEM_ASSETS_QA.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "addf5929015eaa21e9d331670900ac7e9a95dcb4d3de48c0668e6dabd3fbf5c2",
+      "kind": "repository_document"
+    },
+    {
+      "id": "materialDebitsQA",
+      "path": "docs/master-v32/SITE_REMAINING_MATERIAL_DEBITS_QA.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "da0e217d719b046e8c9d92d401a7b4533e3c0682cbe96429d2eba146390f1a1c",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r13Node",
+      "path": "docs/master-v32/SITE_R13_NODE_QA.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "14af492bcfd02d4e8497ce3bbb8dec3c760fe963b0cbfb308070fb48d2c1d8ac",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r13Worker",
+      "path": "docs/master-v32/SITE_R13_WORKER_QA.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "675d954df8d933e51cb2fb1b74237efcd3d6ebae1f88826508cf0adaf76f6855",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r13Browser",
+      "path": "docs/master-v32/SITE_R4_R13_BROWSER_QA.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "972680721cf50db13a2f7362d9d6768056e6bbbce372e28d6504b3efdc999532",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r13Audio",
+      "path": "docs/master-v32/SITE_UI_AUDIO_R13_BROWSER_QA.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "fbfb2d307480dde63e10ffd298d677496aabaa7907386dbffe4855962e3aecca",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r13Stress",
+      "path": "docs/master-v32/SITE_R13_COMBAT_STRESS_QA.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "bd460bed6c090cab9e6626dcd724dc0321658242d731fb48c094cbd93df0218d",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r14Receipts",
+      "path": "docs/master-v32/SITE_BREAKTHROUGH_RECEIPTS_R14_QA.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "501012f93ae4b900fa0be24b0bd4433106f7299ffaccaf3cf4a0583c10d8fe47",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r14FX",
+      "path": "docs/master-v32/SITE_BREAKTHROUGH_EFFECTS_R14_QA.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "9c9d118785a27a63feeed7f3f120d5e825ce2030cc324fc2ba8f9b2a5bb1b032",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r14Harness",
+      "path": "docs/master-v32/SITE_R14_BROWSER_HARNESS_QA.json",
+      "commit": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+      "sha256": "9b5690ec430f15692e19ff71756d3f928fe727001542c702d3a721b8e798cd4b",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r14Node",
+      "path": "docs/master-v32/SITE_R14_NODE_QA.json",
+      "commit": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "sha256": "a1e67c5059b990bd69356ddfee4cf67da885f55746d87fbdf7ca39c4f3266629",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r14Worker",
+      "path": "docs/master-v32/SITE_R14_WORKER_QA.json",
+      "commit": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "sha256": "17b6d260d96f91addf734cc7808b373ea69dbf4a8f539e1f42b1bf102b2bab2e",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r14Browser",
+      "path": "docs/master-v32/SITE_R4_R14_BROWSER_QA.json",
+      "commit": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+      "sha256": "5793015d4f89bec795ad5612f241ff312d9b26973c139a2b7cd7f781e21827b5",
+      "kind": "repository_document"
+    },
+    {
+      "id": "r14Audio",
+      "path": "docs/master-v32/SITE_UI_AUDIO_R14_BROWSER_QA.json",
+      "commit": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+      "sha256": "07417b505d46c69194d530fb1d61de3baa2e57353c42bb9098db35000a42c31d",
+      "kind": "repository_document"
+    },
+    {
+      "id": "quoteViewFix",
+      "path": "dist/ui/cultivate-view.js",
+      "commit": "9053a4e13226ed223b3d895e690bc6f65b1ec9a6",
+      "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac",
+      "kind": "runtime_source"
+    },
+    {
+      "id": "quoteNodeRegression",
+      "path": "tests/breakthrough-receipts.test.js",
+      "commit": "9053a4e13226ed223b3d895e690bc6f65b1ec9a6",
+      "sha256": "728c3bd3d9df6850ebf9bf35434c832076a4c289aa8c961c3ea95c0a282f5940",
+      "kind": "test_source"
+    },
+    {
+      "id": "quoteBrowserRegression",
+      "path": "qa/r14-breakthrough-browser.js",
+      "commit": "9053a4e13226ed223b3d895e690bc6f65b1ec9a6",
+      "sha256": "cee1d59357f7906412e7cca847995c12e2e573f1ab437d6a23d16d8faca64e93",
+      "kind": "browser_harness_source"
+    }
+  ],
+  "lanes": [
+    {
+      "task_id": "TTPT-L01",
+      "scope": "Core Engine",
+      "file_ownership": [
+        "dist/game/combat.js",
+        "dist/game/pham-gioi/cultivation-records.js",
+        "dist/game/site-master/skill-contract.js"
+      ],
+      "dependencies": [],
+      "acceptance": "Maintain real event/skill handlers and deterministic state transitions.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "R14 adds one canonical breakthrough receipt wrapper around the original payment, RNG and realm-grant owner.",
+        "Actual IndexedDB checks exercised late commit rollback, receipt retry, stale writer refusal and replay without a second payment or RNG draw."
+      ],
+      "evidence": [
+        "r14Receipts",
+        "r14Node",
+        "r14Browser"
+      ],
+      "remaining": [
+        "These scoped receipt contracts do not certify every Core Engine semantic record or all 400 features.",
+        "R14.1 changes only quote presentation; its new browser assertions require a report bound to the new source."
+      ]
+    },
+    {
+      "task_id": "TTPT-L02",
+      "scope": "Tu luyện và tiến trình",
+      "file_ownership": [
+        "dist/game/dao-play.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "dependencies": [
+        "TTPT-L01"
+      ],
+      "acceptance": "Preserve Beta cultivation oracle and validated acquisition rules.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "R4-01-07 prepare, attempt and result acknowledgment work through canonical engine actions and real UI controllers for novice, minor and gate success/failure cases.",
+        "Known receipt version 1 preserves Save V8 and existing Beta breakthrough behavior."
+      ],
+      "evidence": [
+        "r14Receipts",
+        "r14Node",
+        "r14Browser"
+      ],
+      "remaining": [
+        "R14.1 fixes the reproduced prepared-grade quote display mismatch; source 9053a4e has 35 targeted Node checks but its added DOM assertions were not yet run at this audit snapshot.",
+        "Result acknowledgment does not implement or certify the separately policy-blocked R4-01-09 stabilization mechanics.",
+        "Natural acquisition, full progression and broader balance acceptance remain separate."
+      ]
+    },
+    {
+      "task_id": "TTPT-L03",
+      "scope": "Chiến đấu",
+      "file_ownership": [
+        "dist/game/combat.js",
+        "dist/game/site-master/battle-unlocks.js",
+        "dist/game/site-master/skill-combat.js"
+      ],
+      "dependencies": [
+        "TTPT-L01",
+        "TTPT-L04"
+      ],
+      "acceptance": "20-hostile cap, affordability/payment equality, preserved old battles and no duplicate settlement.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "Existing cap of 20 hostiles, AoE and once-only settlement remain exercised by regression.",
+        "R13 six synthetic stress cases (1/10/20 hostiles, 30/60 seconds) have source-bound timing and zero cap breaches. The R13 skill FX observer has quality/balanced/economy budgets 32/16/0."
+      ],
+      "evidence": [
+        "r13Browser",
+        "r13Stress",
+        "r14Browser"
+      ],
+      "remaining": [
+        "R13 timing is historical evidence for its frozen source, not a fresh performance measurement of later candidates.",
+        "Process CPU and matched retained-heap baseline comparison are not established.",
+        "Canonical combat event/audio work is owned by the separate R15 batch and is not claimed complete here."
+      ]
+    },
+    {
+      "task_id": "TTPT-L04",
+      "scope": "Cốt truyện và thế giới",
+      "file_ownership": [
+        "dist/game/missions.js",
+        "dist/game/site-master/campaign.js",
+        "dist/game/site-master/chapter-policy.js",
+        "dist/game/site-master/story.js"
+      ],
+      "dependencies": [
+        "TTPT-L11"
+      ],
+      "acceptance": "220 main handlers; new .20 endpoints; keep old earned rights and all IDs/receipts.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "All 220 existing main quests have authored narrative; the later eight chapters preserve the first 60 authored texts.",
+        "The narrative batches preserve all 550 quest mechanics and all 200 NPC records. Canonical reward paths for the eight later chapters persist through real IndexedDB.",
+        "The .20 main endpoints are current. Browser mobile narrative checks sample each later chapter main05 first-NPC card at CSS widths 320/375."
+      ],
+      "evidence": [
+        "storyManifest",
+        "storyAltarQA",
+        "r13Browser",
+        "r14Browser"
+      ],
+      "remaining": [
+        "The 330 side quests are not certified as independently authored by the 220-main narrative work.",
+        "Provisioned reward fixtures do not prove natural progression through all 220 main quests, long-term economy or every narrative card at every viewport.",
+        "No Tiên Giới unlock or new branching/reward policy is inferred from the authored prose."
+      ]
+    },
+    {
+      "task_id": "TTPT-L05",
+      "scope": "Đan đạo và chế tạo",
+      "file_ownership": [
+        "dist/game/trades/time.js"
+      ],
+      "dependencies": [
+        "TTPT-L06",
+        "TTPT-L08"
+      ],
+      "acceptance": "AUTO cannot debit favorite or q4/q5 lots; manual actions retain explicit behavior.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "Canonical crafted-lot debit, reserves and quality/lock protections from R11/R12 remain exercised by real IndexedDB regression.",
+        "Manual permissions are preserved; automatic protection of favorite and q4/q5 materials remains bounded by each existing owner."
+      ],
+      "evidence": [
+        "materialDebitsQA",
+        "r14Browser",
+        "r14Node"
+      ],
+      "remaining": [
+        "Passing the selected material and reserve paths does not certify every alchemy/recipe policy or whole economy balance.",
+        "Do not redo historical material-debit defects without a current reproducible failure."
+      ]
+    },
+    {
+      "task_id": "TTPT-L06",
+      "scope": "Vật phẩm và kinh tế",
+      "file_ownership": [
+        "dist/game/bag.js",
+        "dist/game/equipment.js",
+        "dist/game/items.js",
+        "dist/game/site-master/owner-equipment.js"
+      ],
+      "dependencies": [
+        "TTPT-L05"
+      ],
+      "acceptance": "Keep1257item IDs,992GEAR,38slots, balances and quantity guards.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "The checkpoint preserves 1,257 item IDs, 992 gear templates and 38 equipment slots.",
+        "Real DB regression covers canonical grade/mark lots, quantity guards, protected debits and receipt observations."
+      ],
+      "evidence": [
+        "checkpoint",
+        "itemAssetsQA",
+        "materialDebitsQA",
+        "r14Browser"
+      ],
+      "remaining": [
+        "No new economic formula or item ID is authorized by this evidence overlay.",
+        "Long-term acquisition and economy acceptance remain open; aggregate test counts are not a substitute."
+      ]
+    },
+    {
+      "task_id": "TTPT-L07",
+      "scope": "Linh thú và khôi lỗi",
+      "file_ownership": [
+        "dist/game/companions.js",
+        "dist/game/pham-gioi/companion-ledger.js"
+      ],
+      "dependencies": [
+        "TTPT-L08",
+        "TTPT-L11"
+      ],
+      "acceptance": "Equal energy for equal elapsed time across frame partitions, reload and ledger modes.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "Puppet energy and pet Qi parity across whole, split and offline elapsed time are exercised in real IndexedDB.",
+        "Companion material controls, expanded feeding and legacy egg consumption retain valid crafted lots; battle restrictions abort writes."
+      ],
+      "evidence": [
+        "r14Browser",
+        "r14Node",
+        "materialDebitsQA"
+      ],
+      "remaining": [
+        "Puppet production assignment remains blocked by missing assignment/unlock, rate/resource and lifecycle policy (R4-09-16).",
+        "Existing energy and feeding parity does not establish that missing production feature."
+      ]
+    },
+    {
+      "task_id": "TTPT-L08",
+      "scope": "Automation và Offline",
+      "file_ownership": [
+        "dist/game/settle.js",
+        "dist/game/site-master/campaign.js"
+      ],
+      "dependencies": [
+        "TTPT-L01",
+        "TTPT-L06",
+        "TTPT-L11"
+      ],
+      "acceptance": "Replay does not grant progress/rewards and offline partitions retain deterministic results.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "Canonical automatic attempts at one timestamp receive distinct receipt IDs. Whole and split advance fixtures compare the full save after normalizing only fixture owner identity.",
+        "Real DB stale manual preparations, transaction retries and offline settlement do not repeat payment or rewards. Existing UTC+7 cycles, AUTO budgets and writer ownership remain in the regression scope."
+      ],
+      "evidence": [
+        "r14Receipts",
+        "r14Browser",
+        "r14Node"
+      ],
+      "remaining": [
+        "Prepared fixtures and offline interval tests do not prove every automation interaction over natural long-term play.",
+        "Do not infer audio or glow replay during offline recovery; effects observe the current committed result only."
+      ]
+    },
+    {
+      "task_id": "TTPT-L09",
+      "scope": "Asset Pack",
+      "file_ownership": [
+        "dist/assets/items/",
+        "dist/ui/item-asset-map.js",
+        "dist/ui/master-art.js"
+      ],
+      "dependencies": [
+        "TTPT-L10"
+      ],
+      "acceptance": "377original SVG hashes/FKs, fallback, old44WebP unchanged, on-demandcache.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "The original 377 SVG item assets are integrated with source hashes/FKs and fallback; checkpoint source ZIP SHA256 is 7c426dd4f48d5acd1850bccff06a199ccf9ad6feef64d256e9d48873dce195e0.",
+        "The old 44 WebP set remains preserved and six subsequent portraits bring the current checkpoint total to 50 WebP.",
+        "R4-19-16 observes new committed breakthrough success with a maximum of one glow; actual DOM scenarios cover quality/balanced and disabled/suppressed modes."
+      ],
+      "evidence": [
+        "checkpoint",
+        "itemAssetsQA",
+        "r14FX",
+        "r14Browser"
+      ],
+      "remaining": [
+        "No icon regeneration or R17 rewrite is needed for the already integrated 377 SVG assets.",
+        "This evidence does not certify all requested visual/audio assets, acoustic quality or R15 combat audio."
+      ]
+    },
+    {
+      "task_id": "TTPT-L10",
+      "scope": "UI/UX",
+      "file_ownership": [
+        "dist/app.js",
+        "dist/master-assets.css",
+        "dist/ui/",
+        "dist/ui/codex-views.js"
+      ],
+      "dependencies": [
+        "TTPT-L09"
+      ],
+      "acceptance": "Boot/import/reload, mobile320/375 and widerlayouts, artworkfallback and no state mutations fromviews.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "R14 has 137 source-bound browser groups, including three-step controls at CSS widths 320/375 and bounded, replay-safe glow.",
+        "Trusted browser clicks exercise the opt-in UI WebAudio API and stored preferences; acoustic output was not measured."
+      ],
+      "evidence": [
+        "r14Browser",
+        "r14Audio",
+        "r14FX"
+      ],
+      "remaining": [
+        "Prepared minGrade 3/5 exposed a quote-display omission despite the original 137 passing groups. The added same-group DOM assertions are pending on R14.1.",
+        "Responsive iframe widths do not certify physical Android/iOS devices or all application routes.",
+        "The isolated view/controller tests are not a natural full-app click journey."
+      ]
+    },
+    {
+      "task_id": "TTPT-L11",
+      "scope": "Save, DB3, PWA",
+      "file_ownership": [
+        "dist/game/site-master/chapter-policy.js",
+        "dist/game/storage.js",
+        "dist/sw.js"
+      ],
+      "dependencies": [
+        "TTPT-L04"
+      ],
+      "acceptance": "Save8/DB3/OPT6 retained; archive raw envelope atomically forstory1→2; future fences; no reset.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "Save V8, IndexedDB 3 and OPT6 remain unchanged. Optional dao.breakthroughs version 1 has strict bounds and monotonic identities.",
+        "Actual DB future-primary refusal does not fall back to an older backup; unknown receipt/import fields remain preserved, and injected late quota failure rolls back both character and receipt stores.",
+        "R14 generated Worker report contains 8,432 local checks. Browser PWA checks have their documented synthetic failure boundary."
+      ],
+      "evidence": [
+        "checkpoint",
+        "r14Receipts",
+        "r14Browser",
+        "r14Worker"
+      ],
+      "remaining": [
+        "Generated Worker checks do not verify live identity providers or deployment.",
+        "Physical airplane mode, cross-release service-worker upgrade, Safari and Firefox are not established by the Chromium dashboard.",
+        "No production player data was accessed or rewritten by this audit."
+      ]
+    },
+    {
+      "task_id": "TTPT-L12",
+      "scope": "QA, CI/CD và phát hành",
+      "file_ownership": [
+        "qa/site-r4-browser.mjs",
+        "scripts/prepare-site-release.mjs",
+        "scripts/verify-site-worker.mjs"
+      ],
+      "dependencies": [
+        "TTPT-L01",
+        "TTPT-L02",
+        "TTPT-L03",
+        "TTPT-L04",
+        "TTPT-L05",
+        "TTPT-L06",
+        "TTPT-L07",
+        "TTPT-L08",
+        "TTPT-L09",
+        "TTPT-L10",
+        "TTPT-L11"
+      ],
+      "acceptance": "Exact source/hash/mandatorytests/browser/target permissions and compatible rollback beforepublication.",
+      "status": "IN_PROGRESS",
+      "definitionsSource": "checkpoint",
+      "verifiedRuntimeSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+      "verified": [
+        "Frozen R14 31bbdcd has 1,205 Node tests, 8,432 generated Worker checks and 137 actual browser groups, plus trusted UI audio. Reports are committed in 3d6acad.",
+        "The checkpoint records native development push and private R13 deployment; authenticated live Preview verification remains pending at that checkpoint."
+      ],
+      "evidence": [
+        "checkpoint",
+        "r14Node",
+        "r14Worker",
+        "r14Browser",
+        "r14Audio"
+      ],
+      "remaining": [
+        "R14.1 needs its own frozen-source verification for the quote fix and new DOM assertions.",
+        "Historical GitHub CI at 240208315 is successful but does not cover the current native candidate; exact-source GitHub transfer/CI remains pending in this snapshot.",
+        "Official Site is not deployed in this checkpoint. The configured native main publication authority is protected; do not infer promotion from local tests or private Preview deployment.",
+        "Full Ultimate A-F source and all-400 acceptance remain unestablished."
+      ]
+    }
+  ],
+  "dependencyInterpretation": {
+    "source": "checkpoint",
+    "coordinationCycles": [
+      [
+        "TTPT-L04",
+        "TTPT-L11"
+      ],
+      [
+        "TTPT-L05",
+        "TTPT-L06"
+      ],
+      [
+        "TTPT-L09",
+        "TTPT-L10"
+      ]
+    ],
+    "note": "These are the checkpoint dependencies, including cycles. They are coordination constraints, not a newly invented acyclic completion order."
+  },
+  "semantic400": {
+    "source": "semantic400",
+    "records": 400,
+    "classificationCounts": {
+      "PARTIAL_RELATED_BEHAVIOR": 170,
+      "SUPPORTED_EXISTING_CONTRACT": 130,
+      "BLOCKED_MISSING_POLICY": 35,
+      "CONFLICT_REQUIRES_RECONCILIATION": 14,
+      "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME": 41,
+      "TEMPLATE_CONTENT_WITH_REAL_RUNTIME": 5,
+      "UNVERIFIED_ACCEPTANCE_DETAIL": 5
+    },
+    "fullAcceptanceCertifiedByOriginalAudit": 0,
+    "interpretation": "COMPLETED refers to the 400-record semantic review, not 400 completed implementations. Scoped R13/R14 deltas do not rewrite historical classifications."
+  },
+  "ultimateAF": {
+    "source": "ultimateCrosswalk",
+    "completeAuthoritativeRegistryRecovered": false,
+    "totalUltimateTasks": null,
+    "exactAFTo400Mapping": null,
+    "recoveredRows": [
+      {
+        "id": "A01.01",
+        "title": "Foundation consumers: physique, constitution, perception, agility",
+        "implementationCommit": "a0e82bcfd845783438761fa5ce92bbac333ec800",
+        "state": "VERIFIED",
+        "completionBoundary": "The bounded consumer implementation is verified. This does not mark all of A01 or all Ultimate A–F complete.",
+        "acceptanceRemaining": [
+          "Player acquisition for this fork batch was explicitly not added.",
+          "Full interaction/balance and original full-A01 acceptance are not established by the bounded batch report.",
+          "The report heading says R4 A01 / batch01; the current directive, subsequent batch02 report and reconciliation establish the A01.01 alias."
+        ]
+      },
+      {
+        "id": "A01.02",
+        "title": "Defense channels: crit_resist, crit_reduction, pierce_resist",
+        "implementationCommit": "d08d1b98f2dfee10eb03e5ad32f8321a53517c23",
+        "state": "VERIFIED",
+        "completionBoundary": "The bounded consumer implementation is verified. This does not mark all of A01 or all Ultimate A–F complete.",
+        "acceptanceRemaining": [
+          "Acquisition and independent broader EHP/interaction calibration were left open in the batch report.",
+          "An exact task-to-Ultimate-A–F master definition remains unavailable."
+        ]
+      },
+      {
+        "id": "A01.03",
+        "title": "Shared mana, mana regeneration and cooldown consumers",
+        "implementationCommit": "693331cf7b78aaaf4db019cc38bd7ada1a55f5cb",
+        "state": "VERIFIED",
+        "completionBoundary": "The bounded consumer implementation is verified. This does not mark all of A01 or all Ultimate A–F complete.",
+        "acceptanceRemaining": [
+          "Derived modifier acquisition and whole-stat interaction/LC/EHP acceptance remain separate.",
+          "This is a continuation batch completed in the current execution, not a recovered original full A–F definition."
+        ]
+      }
+    ],
+    "boundary": "Only the repository-backed A01.01/A01.02/A01.03 labels are recovered. Do not equate Ultimate A-F, Master20, semantic A-E, 12 lanes, gates A-I or old release batch letters."
+  },
+  "historicalCrosswalkCorrections": [
+    {
+      "topic": "MASTER-R17",
+      "oldSnapshot": "Independent authored narratives and later chapter endpoints were not verified.",
+      "currentScopedEvidence": "220 authored main texts; .20 endpoints; real DB rewards; mobile main05 samples. Natural progression remains open.",
+      "sources": [
+        "storyManifest",
+        "r14Browser"
+      ]
+    },
+    {
+      "topic": "MASTER-R18",
+      "oldSnapshot": "32 WebP and 377 SVG integration pending in an older row.",
+      "currentScopedEvidence": "377 original SVG integrated; original 44 WebP preserved, current checkpoint total 50 WebP.",
+      "sources": [
+        "itemAssetsQA",
+        "checkpoint",
+        "r14Browser"
+      ]
+    },
+    {
+      "topic": "MASTER-R20",
+      "oldSnapshot": "702 Node tests in the historical crosswalk row.",
+      "currentScopedEvidence": "R13 1177; frozen R14 1205. Each count belongs to its own report/source.",
+      "sources": [
+        "r13Node",
+        "r14Node"
+      ]
+    },
+    {
+      "topic": "R13 lane wording",
+      "oldSnapshot": "Some evidence_and_remaining fields said browser/stress/manifest pending despite newer verification entries.",
+      "currentScopedEvidence": "Use the exact source-bound reports and newer 3d6acad checkpoint. Do not rerun completed R13 work solely because an older phrase remained.",
+      "sources": [
+        "checkpoint",
+        "r13Browser",
+        "r13Stress",
+        "r13Worker"
+      ]
+    }
+  ],
+  "performanceR4_20_19": {
+    "status": "NOT_VERIFIED",
+    "semanticClassification": "UNVERIFIED_ACCEPTANCE_DETAIL",
+    "source": "semantic11to20",
+    "dependency": [
+      "R4-20-18"
+    ],
+    "formula": "same devices/seed/route; compare V050 boot>=30% faster and retained JS heap>=20% reduction if scope inherited; mobile real vs emulated distinct",
+    "missingAcceptance": [
+      "Verified baseline build, measurement method and reference device."
+    ],
+    "exactBaselineEstablished": false,
+    "baselineSearchScope": "Bounded local scratch corpus and known recovery Git objects; no claim that no baseline exists remotely.",
+    "localEvidence": [
+      "No matching version 0.5.0 in locally searched package.json, release.json and data.js files (excluding node_modules and .git).",
+      "Recovery repository /workspace/scratch/4de3770a2051/repo is package 0.4.10, HEAD b419eeafe8fe79085551e7f57facff80d1c249dc; neither semantic source-trace candidate object was available there.",
+      "The R17 base/candidate/apply-check folders found locally are not Git repositories and were not established as a V050 reference.",
+      "The existing R13 browser stress harness has no process CPU counter. performance.memory is not a controlled retained-heap measurement."
+    ],
+    "traceCandidateCommits": [
+      "752fbf90a3311b277dba637ae391ad3c1696ada7",
+      "783f1c89a9573d199acda247ab352e025121b693"
+    ],
+    "traceBoundary": "These are module/path predecessor traces, not verified V050 performance baselines.",
+    "existingStressEvidence": "r13Stress",
+    "stressBoundary": "Six measured synthetic cases totaling 270 seconds; zero cap breaches; synchronous work is wall time, rAF is not GPU FPS, and shared/quantized performance.memory is not retained heap.",
+    "cpuCapability": "NOT_AVAILABLE_IN_EXISTING_BROWSER_HARNESS",
+    "retainedHeapComparison": "NOT_VERIFIED",
+    "decision": "Keep comparative 30% boot / 20% retained heap acceptance open. Do not substitute R13 rAF timing, aggregate Node duration or unverified source traces. UI automation remains CUA-only."
+  },
+  "boundedDefectFollowup": {
+    "id": "R14-PREPARED-GRADE-QUOTE",
+    "priority": "P1",
+    "status": "FIX_COMMITTED_NODE_VERIFIED_BROWSER_RECHECK_PENDING",
+    "commit": "9053a4e13226ed223b3d895e690bc6f65b1ec9a6",
+    "files": [
+      "dist/ui/cultivate-view.js",
+      "tests/breakthrough-receipts.test.js",
+      "qa/r14-breakthrough-browser.js"
+    ],
+    "reproduction": "Valid stage 8 / level 60 gate character with graded pill lots 1,3,5. Prepare minGrade 3 or 5, serialize/readSave, render cultivation. Before fix, Attempt uses the prepared grade but upper detail rows use grade 1.",
+    "before": {
+      "defaultGrade": 1,
+      "displayedChance": 85,
+      "displayedPillContribution": 5,
+      "preparedGrades": [
+        3,
+        5
+      ],
+      "actualChance": 95,
+      "actualPillContributions": [
+        15,
+        25
+      ],
+      "actualDebitedGrades": [
+        3,
+        5
+      ]
+    },
+    "redTest": {
+      "command": "node --test --test-name-pattern='phase and displayed attempt quote' tests/breakthrough-receipts.test.js",
+      "passed": 0,
+      "failed": 1,
+      "message": "Displayed chance must match the prepared lot, not the eligible lower-grade lot"
+    },
+    "fix": "Use prepared.minGrade (default 1) for the full cultivation quote, matching the attempt section and canonical owner. No mechanics, schema, IDs, costs or RNG changes.",
+    "targetedNode": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "syntaxFiles": 3,
+      "diffCheck": "PASS"
+    },
+    "browserAddition": {
+      "groupCountUnchanged": 137,
+      "sameGroup": "R14 three-step rendered controls persist exact payments and reject stale or replayed attempts",
+      "cases": [
+        3,
+        5
+      ],
+      "assertions": [
+        "Real IndexedDB and peer reread preserves preparation",
+        "Actual upper DOM detail rows show 95% and 15/25 contribution",
+        "Rendering leaves character and raw envelope unchanged",
+        "Real controller attempt spends prepared grade and leaves grade 1 lot untouched"
+      ],
+      "status": "NOT_RUN_AT_THIS_AUDIT_SNAPSHOT"
+    },
+    "severityBoundary": "A reproduced confirmation-display defect; no data-loss or duplicate-debit claim. No new P0 was established by this bounded audit."
+  },
+  "protected": {
+    "saveVersion": 8,
+    "dbVersion": 3,
+    "optimizationVersion": 6,
+    "native_main": "89f45f209d249941141a7fed73ecb0fa2028c831",
+    "github_main": "dbf2566641b57ca17d4f0afd82e0be8283675577",
+    "beta_source": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "beta_deployment": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+    "official_site": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site",
+    "official_version": 13,
+    "player_data_touched": false
+  },
+  "publicationBoundary": {
+    "fromCheckpoint": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+    "nativeDevelopmentLastConfirmed": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+    "historicalGitHubCI": {
+      "sha": "240208315a878c18853387952482828ec32c2082",
+      "run": 48692588719,
+      "status": "success",
+      "covers_native_candidate": false
+    },
+    "r14GitHubCI": "PENDING_FULL_SOURCE_TRANSFER",
+    "r13Preview": {
+      "status": "PRIVATE_DEPLOYMENT_SUCCEEDED",
+      "url": "https://tu-tien-phi-thang-preview-r13-2c8a455.coralwatermelon256.chatgpt.site",
+      "project_id": "appgprj_6b1b872c93f8819185837b626d06c0b8",
+      "source_sha": "2c8a455dda7c9c590705b5efe3faf4eecd0487d6",
+      "runtime_sha256": "ae38240c2a10fc4edd3bbcf43942fc2086064f6add75bd16bb2f7de872d7747e",
+      "live_authenticated_browser": "NOT_VERIFIED_CHATGPT_LOGIN_REQUIRED"
+    },
+    "r14Preview": "NATIVE_PRIVATE_UPGRADE_PENDING",
+    "officialSite": "NOT_DEPLOYED",
+    "note": "Transport and publication can advance independently after this snapshot. Consult the root checkpoint and exact-source receipts before claiming completion."
+  },
+  "auditVerification": {
+    "laneCount": 12,
+    "allStatusesInProgress": true,
+    "dependencyIdsExist": true,
+    "semanticCount": 400,
+    "sourceHashes": "Computed from exact Git object bytes; no source inferred from a worktree path alone.",
+    "newRuntimeTestsForMap": "NOT_RUN_DOC_ONLY",
+    "newBrowserForMap": "NOT_RUN_DOC_ONLY"
+  }
+}

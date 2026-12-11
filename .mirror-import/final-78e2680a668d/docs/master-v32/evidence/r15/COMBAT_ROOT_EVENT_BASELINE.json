@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "sourceSHA": "c4ce58ba6cabedd644b23d8144f25d8bc236a7d3",
+  "syntheticOnly": true,
+  "playerDataAccessed": false,
+  "baselineSnapshotSHA256": "43b4e04223d47852c89c7c77776d4a2506ee1e032bc3fb12f41e1635b6b4e7ba",
+  "snapshots": [
+    {
+      "elapsed": 0,
+      "actions": 0,
+      "receipt": "qa-combat-root-audit/1/1796983200000",
+      "casts": {},
+      "effectRoot": null,
+      "ownerRoots": []
+    },
+    {
+      "elapsed": 600,
+      "actions": 1,
+      "receipt": "qa-combat-root-audit/1/1796983200000",
+      "casts": {
+        "v31.skill.character.01": 1,
+        "v31.skill.beast.01": 1
+      },
+      "effectRoot": {
+        "count": 4,
+        "seen": [
+          "cast|character|v31.skill.character.01",
+          "strike|character|Kiếm Trảm|Kiếm Trảm|enemy/wolf/0",
+          "cast|pet/bt_ex_0|v31.skill.beast.01",
+          "strike|pet/bt_ex_0|Linh Trảo|Linh Trảo|enemy/wolf/0"
+        ]
+      },
+      "ownerRoots": [
+        "pet/bt_ex_0|1796983200000/1"
+      ]
+    },
+    {
+      "elapsed": 900,
+      "actions": 2,
+      "receipt": "qa-combat-root-audit/1/1796983200000",
+      "casts": {
+        "v31.skill.character.01": 1,
+        "v31.skill.beast.01": 1
+      },
+      "effectRoot": {
+        "count": 1,
+        "seen": [
+          "strike|enemy/wolf/0|Thanh Lang|Trảm Phong|player"
+        ]
+      },
+      "ownerRoots": [
+        "pet/bt_ex_0|1796983200000/1"
+      ]
+    },
+    {
+      "elapsed": 1000,
+      "actions": 2,
+      "receipt": "qa-combat-root-audit/1/1796983200000",
+      "casts": {
+        "v31.skill.character.01": 1,
+        "v31.skill.beast.01": 1
+      },
+      "effectRoot": {
+        "count": 0,
+        "seen": []
+      },
+      "ownerRoots": [
+        "pet/bt_ex_0|1796983200000/1"
+      ]
+    }
+  ],
+  "evidence": {
+    "twoCastCountersShareOneActualRoot": true,
+    "rootBudgetOverwrittenBeforeOneSecondCommit": true,
+    "bulkSplitFullCharacterEqual": true,
+    "bulkSHA256": "e84fd17967ee0cd6363dbb4cf1b98b0368346025f97dd2ebe7e643cdaca111c6",
+    "splitSHA256": "e84fd17967ee0cd6363dbb4cf1b98b0368346025f97dd2ebe7e643cdaca111c6"
+  },
+  "sourceFiles": [
+    {
+      "path": "dist/game/combat.js",
+      "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e"
+    },
+    {
+      "path": "dist/game/site-master/skill-combat.js",
+      "sha256": "856bf06225c175a8101272f14317521127862dcd78bb504d80fb209330c9e48a"
+    },
+    {
+      "path": "dist/game/site-master/skill-contract.js",
+      "sha256": "c4f14784cce37dfc9b2b2f2d1c78a77fe758e2dabe51b603945d905ccd41aa51"
+    },
+    {
+      "path": "dist/game/site-master/companion-development.js",
+      "sha256": "35f31998b57441a9c2645c874798ce5acc6d0ded4d5013627ffedc3fe4b07f03"
+    }
+  ]
+}

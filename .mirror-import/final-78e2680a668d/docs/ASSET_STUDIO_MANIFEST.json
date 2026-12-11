@@ -1,0 +1,203 @@
+{
+  "schema": "ttpt-asset-manifest-v1",
+  "release": "0.4.25-site-master-assets-r1",
+  "target": "SITE",
+  "generatedAt": "2026-12-10T17:03:42.295Z",
+  "provenance": {
+    "creator": "Tu Tiên Asset Studio for Tu Tiên Phi Thăng",
+    "tool": "image_gen.imagegen",
+    "method": "Original text-to-image creation; no external artwork inputs",
+    "rights": "Generated for this project through the available account. No third-party asset pack or separate stock license was used; account/service terms apply.",
+    "promptFile": "art-source/studio-r1/prompts.json",
+    "apiCliUsed": false,
+    "paidThirdPartyServiceUsed": false
+  },
+  "qa": {
+    "visualReviewed": true,
+    "visualNotes": "Four source compositions inspected. Portrait crops inspected at 192×192: recognizable fox and wooden-jade puppet. No text, watermarks or UI rendered into art. Interface overlays contain actual game labels.",
+    "portraitMappingCheckedAgainst": [
+      "BEAST_SPECIES.bt_ex_0",
+      "PUPPET_SPECIES.pp_01"
+    ],
+    "regionMappingCheckedAgainst": [
+      "AREAS.forest"
+    ],
+    "browserReview": "Performed by release integration lane; record result in release checkpoint."
+  },
+  "totals": {
+    "masterCount": 4,
+    "masterBytes": 9752254,
+    "runtimeImageCount": 6,
+    "runtimeBytes": 379382,
+    "nativeSvgGlyphsAdded": 19,
+    "effectIdsMapped": 10
+  },
+  "masters": {
+    "pet": {
+      "path": "art-source/studio-r1/pet.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 2323406,
+      "sha256": "4180c218fbfca2359a2f5f6a0c89d4a2c57911159527fb3c4eee65b372e8ec42",
+      "promptKey": "pet"
+    },
+    "puppet": {
+      "path": "art-source/studio-r1/puppet.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 2204228,
+      "sha256": "cb7d399f61fc0af97e512af0122ab147fe9ca2cc7b6ce2013c462b6e2ddcef35",
+      "promptKey": "puppet"
+    },
+    "formation": {
+      "path": "art-source/studio-r1/formation.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 2363539,
+      "sha256": "a5f0a395871571a1b06b15256d34296d2258c702a3b964c528c4bc725f0da6b2",
+      "promptKey": "formation"
+    },
+    "forest": {
+      "path": "art-source/studio-r1/forest.png",
+      "width": 2172,
+      "height": 724,
+      "bytes": 2861081,
+      "sha256": "d15ddcabae01007c5ca13c940aa46749c3ba1ea4796fef71d730ec12f1a08160",
+      "promptKey": "forest"
+    }
+  },
+  "assets": [
+    {
+      "id": "banner-pet-r1",
+      "usage": "companions:pets",
+      "kind": "banner",
+      "path": "dist/assets/studio/ngu-thu-vien-r1.webp",
+      "width": 1440,
+      "height": 480,
+      "format": "webp",
+      "bytes": 76160,
+      "sha256": "48db5407f9f4cc3529ec7189878e6e40323ac7705ea921a08dcc06777b7dc9e7",
+      "source": "art-source/studio-r1/pet.png",
+      "sourceSha256": "4180c218fbfca2359a2f5f6a0c89d4a2c57911159527fb3c4eee65b372e8ec42",
+      "optimization": {
+        "encoder": "sharp/libvips WebP",
+        "quality": 80,
+        "effort": 6,
+        "metadataStripped": true
+      },
+      "fallback": "SVG glyph or neutral region surface; gameplay IDs unchanged"
+    },
+    {
+      "id": "banner-puppet-r1",
+      "usage": "companions:puppets",
+      "kind": "banner",
+      "path": "dist/assets/studio/co-quan-duong-r1.webp",
+      "width": 1440,
+      "height": 480,
+      "format": "webp",
+      "bytes": 71268,
+      "sha256": "53a8c86c8d0ae551ca03bdc64f1cade51011a8539a38432f5b7b6a35c73223f9",
+      "source": "art-source/studio-r1/puppet.png",
+      "sourceSha256": "cb7d399f61fc0af97e512af0122ab147fe9ca2cc7b6ce2013c462b6e2ddcef35",
+      "optimization": {
+        "encoder": "sharp/libvips WebP",
+        "quality": 80,
+        "effort": 6,
+        "metadataStripped": true
+      },
+      "fallback": "SVG glyph or neutral region surface; gameplay IDs unchanged"
+    },
+    {
+      "id": "banner-formation-r1",
+      "usage": "companions:formations",
+      "kind": "banner",
+      "path": "dist/assets/studio/tran-phap-r1.webp",
+      "width": 1440,
+      "height": 480,
+      "format": "webp",
+      "bytes": 84478,
+      "sha256": "c321c89595ac5db1aa3fda2a66debfa08a949558e1ecadaff61d21cf8173aed0",
+      "source": "art-source/studio-r1/formation.png",
+      "sourceSha256": "a5f0a395871571a1b06b15256d34296d2258c702a3b964c528c4bc725f0da6b2",
+      "optimization": {
+        "encoder": "sharp/libvips WebP",
+        "quality": 80,
+        "effort": 6,
+        "metadataStripped": true
+      },
+      "fallback": "SVG glyph or neutral region surface; gameplay IDs unchanged"
+    },
+    {
+      "id": "region-forest-r1",
+      "usage": "area:forest",
+      "kind": "region",
+      "path": "dist/assets/studio/hac-phong-lam-r1.webp",
+      "width": 1440,
+      "height": 480,
+      "format": "webp",
+      "bytes": 125138,
+      "sha256": "6ead8fd17c7e2582350acb207a6ae2f2e89bae1003cd63b8fe599f6e42f7ea53",
+      "source": "art-source/studio-r1/forest.png",
+      "sourceSha256": "d15ddcabae01007c5ca13c940aa46749c3ba1ea4796fef71d730ec12f1a08160",
+      "optimization": {
+        "encoder": "sharp/libvips WebP",
+        "quality": 80,
+        "effort": 6,
+        "metadataStripped": true
+      },
+      "fallback": "SVG glyph or neutral region surface; gameplay IDs unchanged"
+    },
+    {
+      "id": "portrait-bt-ex-0-r1",
+      "usage": "beast:bt_ex_0",
+      "kind": "portrait",
+      "path": "dist/assets/studio/thanh-van-linh-ho-r1.webp",
+      "width": 192,
+      "height": 192,
+      "format": "webp",
+      "bytes": 10500,
+      "sha256": "5a1091914b628f30432e13cd74cc0e46bcf3d09e867e0b94a50f5ee57bcadf25",
+      "source": "art-source/studio-r1/pet.png",
+      "sourceSha256": "4180c218fbfca2359a2f5f6a0c89d4a2c57911159527fb3c4eee65b372e8ec42",
+      "optimization": {
+        "encoder": "sharp/libvips WebP",
+        "quality": 84,
+        "effort": 6,
+        "metadataStripped": true,
+        "crop": {
+          "left": 1460,
+          "top": 0,
+          "width": 640,
+          "height": 640
+        }
+      },
+      "fallback": "SVG glyph or neutral region surface; gameplay IDs unchanged"
+    },
+    {
+      "id": "portrait-pp-01-r1",
+      "usage": "puppet:pp_01",
+      "kind": "portrait",
+      "path": "dist/assets/studio/moc-ngau-co-quan-r1.webp",
+      "width": 192,
+      "height": 192,
+      "format": "webp",
+      "bytes": 11838,
+      "sha256": "0c5c5b2e78f280dccfff16e7d986c8253293a3d720cffbae6d032654549a61e2",
+      "source": "art-source/studio-r1/puppet.png",
+      "sourceSha256": "cb7d399f61fc0af97e512af0122ab147fe9ca2cc7b6ce2013c462b6e2ddcef35",
+      "optimization": {
+        "encoder": "sharp/libvips WebP",
+        "quality": 84,
+        "effort": 6,
+        "metadataStripped": true,
+        "crop": {
+          "left": 1450,
+          "top": 0,
+          "width": 640,
+          "height": 640
+        }
+      },
+      "fallback": "SVG glyph or neutral region surface; gameplay IDs unchanged"
+    }
+  ]
+}

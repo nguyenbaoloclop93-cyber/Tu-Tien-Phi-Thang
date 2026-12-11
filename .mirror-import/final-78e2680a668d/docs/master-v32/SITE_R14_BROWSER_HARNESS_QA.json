@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-R14-BREAKTHROUGH-BROWSER-01",
+  "status": "IMPLEMENTED_NODE_FIXTURES_VERIFIED_BROWSER_PENDING",
+  "baseSHA": "eb7d5927d3f24da2cf7be94a532258ea240886f8",
+  "sourceSHA": "COMMIT_CONTAINING_THIS_REPORT",
+  "frozenR13": "2c8a455dda7c9c590705b5efe3faf4eecd0487d6",
+  "receiptSource": "801f0219bc4fd18f80c8e3c2456040ddba80a5d1",
+  "receiptFollowup": "dca6981eb817fd35d795ef4a85fac2caff126a3f",
+  "groups": {
+    "retained": 132,
+    "added": 5,
+    "expected": 137,
+    "expectedCountCheckedAtRuntime": true
+  },
+  "sourceGuard": [
+    "runtime SHA256",
+    "git HEAD",
+    "main harness SHA256",
+    "R14 breakthrough module SHA256",
+    "audio harness SHA256",
+    "storage harness SHA256"
+  ],
+  "browser": {
+    "status": "NOT_RUN",
+    "realIndexedDBClaimed": false,
+    "expectedOutput": "docs/master-v32/SITE_R4_R14_BROWSER_QA.json",
+    "audioOutput": "docs/master-v32/SITE_UI_AUDIO_R14_BROWSER_QA.json",
+    "fixture": "Provisioned character resources and gates; no natural-progression claim",
+    "expectedFxCases": 15,
+    "realDomClaimed": false
+  },
+  "tests": {
+    "targeted": {
+      "passed": 35,
+      "failed": 0,
+      "skipped": 0,
+      "command": "node --test --test-concurrency=1 tests/site-r14-browser-fixture.test.js tests/breakthrough-receipts.test.js tests/sites-cultivation-ui.test.js tests/site-breakthrough-effects.test.js",
+      "rawLog": "docs/master-v32/SITE_R14_BROWSER_FIXTURE_NODE.log"
+    },
+    "syntax": {
+      "passed": true,
+      "files": [
+        "qa/site-r4-browser.mjs",
+        "qa/r14-breakthrough-browser.js",
+        "qa/ui-audio-browser.js"
+      ]
+    },
+    "diffCheck": "PASS",
+    "fullSuite": "NOT_RUN",
+    "build": "NOT_RUN"
+  },
+  "evidence": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "bytes": 281594,
+      "sha256": "eb54cbdb4ca82d0d53c60fd82cb32518d5ee756c076d284e9223c5146f2c75fc"
+    },
+    {
+      "path": "qa/r14-breakthrough-browser.js",
+      "bytes": 24343,
+      "sha256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78"
+    },
+    {
+      "path": "qa/ui-audio-browser.js",
+      "bytes": 4969,
+      "sha256": "ca6edc253d9addfc1e4ce98a30e97bb2affed8bf3b4746230c2fb452dd7eba09"
+    },
+    {
+      "path": "tests/site-r14-browser-fixture.test.js",
+      "bytes": 2655,
+      "sha256": "6c36c1411f98dc41d87473c763783d3141fcb5d8f2d0c9df27bcb8ed2a25aa94"
+    },
+    {
+      "path": "docs/master-v32/SITE_R14_BROWSER_HARNESS.md",
+      "bytes": 5251,
+      "sha256": "fc706d600c502120277275c4717cfaa6316a78f3fe0a7716b0953ba24845f1fb"
+    },
+    {
+      "path": "docs/master-v32/SITE_R14_BROWSER_FIXTURE_NODE.log",
+      "bytes": 4413,
+      "sha256": "9ca14cf233058258723cdb4de45281e6c5538b5689b7c53323150011381339a9"
+    }
+  ],
+  "protected": {
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "optimizationVersion": 6,
+    "playerDataAccessed": false,
+    "releaseMetadataChanged": false,
+    "pushed": false,
+    "published": false
+  },
+  "limitations": [
+    "Browser and actual IndexedDB outcomes remain pending exact-source integration run.",
+    "Presentation FX source is integrated; its actual DOM/CSS browser group has not been executed.",
+    "Quota is injected at the operation receipt write; the surrounding IndexedDB transaction is real when run in browser."
+  ],
+  "fxSource": "2daf3423e7ff18fdbca2d346bbd63d8481377a91",
+  "fxIntegratedCommit": "eb7d5927d3f24da2cf7be94a532258ea240886f8"
+}

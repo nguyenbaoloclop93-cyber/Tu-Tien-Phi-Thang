@@ -1,0 +1,111 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-R13-VALLEY-STORY-01",
+  "status": "IMPLEMENTED_NODE_VERIFIED_BROWSER_PENDING",
+  "baseSHA": "0f146fd28c549493a5b3a6b142d186f956a7ce1d",
+  "sourceSHA": "COMMIT_CONTAINING_THIS_REPORT",
+  "scope": "User-approved Lane04 narrative quality:20 existing realm3 main quests. IDs, objectives, targets, mechanics, rewards, order and receipts retained.",
+  "fileOwnership": [
+    "dist/game/site-master/valley-story-copy.js",
+    "dist/game/site-master/story.js",
+    "dist/game/site-master/campaign-catalog.js",
+    "tests/helpers/valley-story-contract.js",
+    "tests/helpers/mountain-story-contract.js",
+    "tests/helpers/forest-story-contract.js",
+    "tests/helpers/village-story-contract.js",
+    "tests/site-valley-story-copy.test.js",
+    "tests/site-quest-pins.test.js",
+    "tests/fixtures/site-valley-story-baseline.json"
+  ],
+  "dependency": [
+    "Existing canonical550 quest catalog",
+    "Verified village/forest/mountain authored overlays",
+    "Canonical main20 ending proof",
+    "Existing story/campaign renderers and strict Save8 reader"
+  ],
+  "acceptance": {
+    "existingIdsEdited": 20,
+    "legacyObjectivesPreserved": 4,
+    "mainQuestCount": 220,
+    "sideQuestCount": 330,
+    "npcCount": 200,
+    "all550MechanicsSHA256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "outside530FullRowsSHA256": "db0dc6e30d4b66ba429d18d8ca47e90aa58dfc2f13de0148598b009fe72deef8",
+    "prior60AuthoredFullRowsSHA256": "f1931d834ee93ffca05b25a349ffb1afd291a361101a0178447f9f817c10e022",
+    "allNpcRowsSHA256": "dec6908e2270b5eff7d956775ec6fe8b0e14417ce1f2174ed70e58d92101283e",
+    "canonical20ClaimTotalStones": 612,
+    "legacy04DoesNotCompleteChapter": true,
+    "canonicalEndProof": "master.quest.03.main.20",
+    "rewardReplayRefused": true,
+    "readOnlyUiStatePreserved": true,
+    "textLengths": {
+      "descriptionMin": 115,
+      "descriptionMax": 143,
+      "titleMax": 27
+    },
+    "actualBrowser320375AndRealDb": "PENDING_INTEGRATION"
+  },
+  "tests": {
+    "baseline": {
+      "tests": 6,
+      "passed": 1,
+      "failed": 5,
+      "reason": "The new module existed but text was not yet applied to either runtime catalog; preservation passed.",
+      "rawLogSHA256": "7447217391d462c480598570f251ef1f03536f05359bd2fd051d592cbafdf6b3"
+    },
+    "affected": {
+      "tests": 76,
+      "passed": 76,
+      "failed": 0,
+      "skipped": 0,
+      "includesNewSix": true,
+      "command": "node --test --test-reporter=tap tests/site-valley-story-copy.test.js tests/site-mountain-story-copy.test.js tests/site-forest-story-copy.test.js tests/site-village-story-copy.test.js tests/site-quest-pins.test.js tests/master-campaign.test.js tests/site-campaign-receipts.test.js tests/site-story-endpoints.test.js tests/site-npc-portrait.test.js tests/site-npc-storyteller.test.js tests/site-npc-tong-an.test.js",
+      "rawLogSHA256": "220bc49751c3ebeac557ee90c130bfffc4c1355ea388ca8905d8db7607d2e37c"
+    },
+    "lint": {
+      "status": "PASS",
+      "rawOutput": "> tu-tien-phi-thang@0.4.27 lint\n> node scripts/check-source.mjs\n\nSyntax checked 318 JavaScript modules; 1203 relative imports resolve.",
+      "rawLogSHA256": "5d23b28d54745a74aecfea2af3ec593bc5c7212d1362818e8e8ff5c624ed6762"
+    },
+    "diffCheck": "PASS"
+  },
+  "historicalEvidencePolicy": "Village/forest/mountain/pins baseline JSON remains unchanged. The full new20-row preservation contract is checked before projecting those20 rows to the historical text; all530 outside rows and60 prior authored records retain exact hashes.",
+  "protected": {
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "idsChanged": 0,
+    "schemaChanged": false,
+    "assetBytesChanged": false,
+    "npcDialogueChanged": false,
+    "createdAssets": 0,
+    "releaseMetadataChanged": false
+  },
+  "ownerSHA256": {
+    "dist/game/site-master/valley-story-copy.js": "68c3066f5a89a5e8080bcef19d662af1e1ab1cbb4dd58e325c3491ea37cb7bc7",
+    "dist/game/site-master/story.js": "16ebefdfedf52010acfe4c5ceeee988fcc420e2470cdd85fa25b14555207b096",
+    "dist/game/site-master/campaign-catalog.js": "0ee0e8081ce01d2b5252149cef2364d968d1f96955836272839bae89b685ac45",
+    "tests/helpers/valley-story-contract.js": "c8e932acc84d6e480d48d5919822e277318e0d4c37ee2f067c3c8f0c1eafed14",
+    "tests/helpers/mountain-story-contract.js": "3272e5ad3d546b2412a2dcf608007fbdca9eb0f770305e35e1dd44ccd4f80fa0",
+    "tests/helpers/forest-story-contract.js": "4d6968fecbf75c9f54373a55fb5e79edaa3241a932d9dc3a5e98ca97d491cdea",
+    "tests/helpers/village-story-contract.js": "8a7781fc13654fbb6936c30bb4002e23eac0358253b2e3d02b508d1d0f456986",
+    "tests/site-valley-story-copy.test.js": "f567f322fb8ea88185198ed4fa48e9d4e4325478724b892c65e12df971bd2cb4",
+    "tests/site-quest-pins.test.js": "f7b8822c9e635e9ed2d2f371d40ac906be9dfaf053b262913638c1b66ac73858",
+    "tests/fixtures/site-valley-story-baseline.json": "bedff273fcec97f21c9f82569319d260c4aa5c5694ce8a3a05037a0d6cff672c"
+  },
+  "independentReview": "REQUESTED_READ_ONLY_FROM_RELEASE_AUDIT",
+  "limits": [
+    "Prior progress is synthetic; actual claim handlers, payouts, chapter proof and replay guards are exercised. Natural progression and long-run balance are not certified.",
+    "80 main quests now have authored text overlays; this batch does not certify the remaining470 quest texts.",
+    "Integrated browser,build,remote push and release belong to the root integration; none is claimed by this component."
+  ],
+  "specReferences": {
+    "source": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json",
+    "ids": [
+      "R4-12-03",
+      "R4-12-02",
+      "R4-12-19"
+    ],
+    "scope": "Bounded narrative improvement for20 existing main quests; preserve existing final-node proof. This does not complete the full220 independent-objective/narrative acceptance or add exclusive story branches.",
+    "fullFeatureAcceptance": false
+  }
+}

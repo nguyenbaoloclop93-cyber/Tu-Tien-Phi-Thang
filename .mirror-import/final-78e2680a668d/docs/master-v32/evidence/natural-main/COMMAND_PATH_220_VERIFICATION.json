@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "status": "PASS_BOUNDED_HEADLESS_COMMAND_SETTLEMENT_PATH",
+  "sourceSha": "27b5b0797bf4a8f4ad89b815f0eb8202857691e8",
+  "runtimeSourceSha": "2f0efcc1f8ad90eb732c00c91eaa30b92f24b4c0",
+  "sourceStart": {
+    "gitHead": "27b5b0797bf4a8f4ad89b815f0eb8202857691e8",
+    "runtimeSourceSha": "2f0efcc1f8ad90eb732c00c91eaa30b92f24b4c0",
+    "runtimeTreeSha": "3baf8551c7682ba56520d4efb0bb1a537185ced8",
+    "harnessSha256": "37ccef8792a34ee743896c4129379e3b10e18297773d0db19405e71cb0f19c93",
+    "writerSha256": "6ef302ad2519c567fafdc697c1736a064490b20573ec7984afe56ef812a48c33"
+  },
+  "sourceEnd": {
+    "gitHead": "27b5b0797bf4a8f4ad89b815f0eb8202857691e8",
+    "runtimeSourceSha": "2f0efcc1f8ad90eb732c00c91eaa30b92f24b4c0",
+    "runtimeTreeSha": "3baf8551c7682ba56520d4efb0bb1a537185ced8",
+    "harnessSha256": "37ccef8792a34ee743896c4129379e3b10e18297773d0db19405e71cb0f19c93",
+    "writerSha256": "6ef302ad2519c567fafdc697c1736a064490b20573ec7984afe56ef812a48c33"
+  },
+  "sourceStable": true,
+  "claims": 220,
+  "orderedUnique": true,
+  "completedChapters": 11,
+  "actions": 6050,
+  "writes": 6050,
+  "actionCounts": {
+    "visit": 110,
+    "ensureCampaign": 1,
+    "quickEquip": 94,
+    "cultivationCommand": 1758,
+    "claim": 220,
+    "startBattle": 92,
+    "settle": 3623,
+    "talkToNpc": 88,
+    "startWorldTrial": 22,
+    "claimWorldTrial": 22,
+    "buy": 5,
+    "tradeCommand": 15
+  },
+  "cultivationCounts": {
+    "break": 570,
+    "breakAttempt": 570,
+    "breakStabilize": 570,
+    "preparationCalm": 12,
+    "ascStart": 9,
+    "ascChoice": 27
+  },
+  "completeThreeStepCycles": 570,
+  "settlementWaits": 3623,
+  "offlineWaits": 3089,
+  "virtualElapsedMs": 6316912000,
+  "initial": {
+    "id": "31e63b2b-fae0-439e-bc85-b7eb0e529494",
+    "stage": 0,
+    "level": 0,
+    "stones": "12",
+    "inventory": {
+      "herb": 1,
+      "essence": 0
+    },
+    "stateSha256": "6dc227f4211fbe9855802836a47f19ed1cf02b34e8e7f48fec984c6eea002457"
+  },
+  "final": {
+    "stage": 37,
+    "level": 1,
+    "stones": "5904",
+    "qi": "41481970656",
+    "wins": 113,
+    "elapsedMs": 6316912000,
+    "stateSha256": "0b5692f4200f64e8de54861c1683ca509e66ae7ff1df7afdd89c48b7ce61a9e2"
+  },
+  "stoneAccounting": {
+    "questRewards": "9050",
+    "worldTrialRewards": "1232",
+    "settlementNet": "3985",
+    "shopSpent": "75",
+    "tradeSpent": "2082",
+    "breakthroughSpent": "6218"
+  },
+  "retainedBattleFailures": [
+    {
+      "enemy": "blackwolfking",
+      "result": "loss",
+      "stage": 1,
+      "level": 2,
+      "at": 1796948460000
+    }
+  ],
+  "finalReaderValid": true,
+  "finalStateSha256": "0b5692f4200f64e8de54861c1683ca509e66ae7ff1df7afdd89c48b7ce61a9e2",
+  "resourceGrants": 0,
+  "levelOverrides": 0,
+  "enemyOverrides": 0,
+  "questCounterOverrides": 0,
+  "audit": "Post-run catalog/trace/clock/receipt/accounting/source-hash validation; no second full journey execution or independent replay of all intermediate state hashes.",
+  "limits": [
+    "In-memory strict writer has no actual IndexedDB, lease, storage-recovery or concurrent tabs.",
+    "Cultivation uses the actual controller with headless UI callbacks; other owners and trade command execute without native DOM input or dialog interaction.",
+    "The policy knows the correct ascent choice and compares all eligible guild offers.",
+    "Virtual settlement intervals are not a human duration, pacing or long-term economy estimate.",
+    "This is one fixed seed and normal character build, not all builds or full R4/400 acceptance."
+  ],
+  "realIndexedDB": false,
+  "browser": false,
+  "full220Acceptance": false,
+  "longTermEconomyCertified": false,
+  "artifacts": [
+    {
+      "path": "docs/master-v32/evidence/natural-main/COMMAND_PATH_220_REPORT.json",
+      "bytes": 3352419,
+      "sha256": "61f4f5ce775a2c60f852967333d26fa97c9927b951fe42b669a63b0ec9786d6b"
+    },
+    {
+      "path": "docs/master-v32/evidence/natural-main/COMMAND_PATH_220_RUN.log",
+      "bytes": 1545,
+      "sha256": "6cc0b5f31a61cb6db54b7fc3bf1bb91812ec6b474c938d11502f632a9b284223"
+    },
+    {
+      "path": "docs/master-v32/evidence/natural-main/COMMAND_PATH_220_HARNESS.txt",
+      "bytes": 16718,
+      "sha256": "37ccef8792a34ee743896c4129379e3b10e18297773d0db19405e71cb0f19c93"
+    },
+    {
+      "path": "docs/master-v32/evidence/natural-main/COMMAND_PATH_220_WRITER.txt",
+      "bytes": 2271,
+      "sha256": "6ef302ad2519c567fafdc697c1736a064490b20573ec7984afe56ef812a48c33"
+    }
+  ]
+}
