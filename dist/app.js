@@ -19,6 +19,7 @@ import {packageDProgressControls} from './ui/pham-gioi-package-d-progress.js';
 import {createUiAssistance} from './ui/pham-gioi-package-e.js';
 import {siteMasterControls} from './ui/site-master-views.js';
 import {shortcutCommand} from './ui/ui-assistance.js';
+import {markReadyActions, readyActions, READY_ACTION_PREF} from './ui/ready-actions.js';
 import {createUiAudio,uiAudioPanel,UI_AUDIO_PREF_KEY,R19_UI_AUDIO_PREF_KEY} from './ui/ui-audio.js';
 import {createCombatAudioObserver} from './ui/combat-audio.js';
 import {COMBAT_AUDIO_PREF_KEY} from './ui/combat-audio-tokens.js';
@@ -38,8 +39,7 @@ import {retreat} from './game/combat.js';
 import {VERSION, STAGES, AVATARS, ORIGINS, DIFFICULTIES, CUSTOM, MONSTERS, qiN, formatN} from './game/data.js';
 import {createCharacter, advance, startBattle, setTraining, useItem, log} from './game/engine.js';
 import {readSave,selectCopy,listSlots,addSlot,editSlot,rawSlot,pref,setPref,acquireWriter,renewWriter,releaseWriter,prepareWriterHandoff,writerStatus,onStorageEvent,inspectSlot,previewImport,importSlot,exportSlot,recoverSlot,WriterConflict} from './game/storage.js';
-import {ico} from './ui/icons.js';
-import {navs, esc, sidebar, topbar, mobileNav, content, creator, originHint, traitHint, customFields, dialogHead, action, slotView, details, duration} from './ui/views.js';
+import {navs, navItem, esc, sidebar, topbar, mobileNav, content, creator, originHint, traitHint, customFields, dialogHead, action, slotView, details, duration} from './ui/views.js';
 const app = document.querySelector('#app'), modal = document.querySelector('#modal'), toast = document.querySelector('#toast'), fileInput = document.querySelector('#import-file');
 function loadBagPrefs(){try{const value=JSON.parse(pref('bag041','{}'));return Object.fromEntries(Object.keys(bagDefaults).filter(k=>typeof value?.[k]==='string').map(k=>[k,value[k]]))}catch{return {}}}
 const ctx = {
@@ -48,6 +48,7 @@ const ctx = {
   performance:pref('performance','balanced'),journalPeriod:'daily',journalPage:1,logPage:1,
   light: pref('theme') === 'light',
   motion: pref('motion') === 'true',
+  readyActionDots: pref(READY_ACTION_PREF, 'true') !== 'false',
   filter: 'all',
   sysTab: 'tower',
   compTab: 'pets',
@@ -178,12 +179,24 @@ function enqueueForCharacter(fn) {
     return fn();
   });
 }
+function syncReadyActions() {
+  const state = readyActions(character, ctx);
+  markReadyActions(app, state);
+  markReadyActions(modal, state);
+}
+function updateReadyActionPreference(enabled) {
+  ctx.readyActionDots = enabled;
+  const toggle = app.querySelector('[data-ready-action-pref]');
+  if (toggle) toggle.checked = enabled;
+  syncReadyActions();
+}
 function render() {
   const renderStarted=performance.now();
   if(refreshFrame){cancelAnimationFrame(refreshFrame);refreshFrame=0}
   forgeUI.ensure();
   stylePrefs();
   app.innerHTML = sidebar(page, character) + '<div class="frame">' + topbar(page, character, ctx.light) + (issue?'<div role="alert" class="storageissue">' + esc(issue) + '</div>': '') + '<main id="main" tabindex="-1">' + content(page, character, ctx) + '</main></div>' + mobileNav(page);
+  syncReadyActions();
   reconcileMasterArt(app);
   document.title = navs[page][0] + ' · Tu Tiên Phi Thăng';
   assistanceUI.sampleRender(performance.now()-renderStarted);
@@ -227,15 +240,16 @@ function refresh(force=false) {
 function refreshNow(force=false) {
   if (!document.querySelector('main'))return render();
   forgeUI.ensure();
-  if (page === 'settings'&&!force)return;
+  if (page === 'settings'&&!force)return syncReadyActions();
   // Preserve an unfinished form while passive simulation advances.
-  if(!force&&document.activeElement?.closest('#optimization-automation-form,#optimization-targets-form,.pg-form,#owner-select,#owner-equip,#owner-upgrade-preview,#master-skill-filter,#master-target'))return;
+  if(!force&&document.activeElement?.closest('#optimization-automation-form,#optimization-targets-form,.pg-form,#owner-select,#owner-equip,#owner-upgrade-preview,#master-skill-filter,#master-target'))return syncReadyActions();
   const renderStarted=performance.now();
   const next = document.createElement('main');
   next.id = 'main';
   next.tabIndex = -1;
   next.innerHTML = content(page, character, ctx);
   patch(document.querySelector('main'), next);
+  syncReadyActions();
   reconcileMasterArt(document.querySelector('main'));
   assistanceUI.sampleRender(performance.now()-renderStarted);
   skillEffects.sync();
@@ -265,6 +279,7 @@ function show(html, name) {
   modal.innerHTML = html;
   reconcileMasterArt(modal);
   if (!modal.open)modal.showModal();
+  markReadyActions(modal, readyActions(character, ctx));
   modal.scrollTop = 0
 }
 function updateEnemyDialog(html) {
@@ -468,7 +483,7 @@ async function doAct(command) {
     return
   }
   if (a === 'more') {
-    show(dialogHead('Đạo quán') + '<div class="listenmenu">' + Object.entries(navs).map(([id, [n, i]]) => '<button class="navitem" data-nav="' + id + '">' + ico(i) + ' ' + n + '</button>').join('') + '</div><div class="dialogactions">' + action('slots', 'Chọn nhân vật', 'user') + '</div>', 'menu');
+    show(dialogHead('Đạo quán') + '<div class="listenmenu">' + Object.keys(navs).map(id => navItem(id,page)).join('') + '</div><div class="dialogactions">' + action('slots', 'Chọn nhân vật', 'user') + '</div>', 'menu');
     return
   }
   if (a === 'create') {
@@ -554,6 +569,11 @@ function goAfterSelection() {
 }
 document.addEventListener('click',e=>{if(uiAudio.handleClick(e))e.preventDefault();},true);
 window.addEventListener('storage',e=>{try{if(e.key===null||e.key===accountPref(UI_AUDIO_PREF_KEY)||e.key===accountPref(R19_UI_AUDIO_PREF_KEY)||e.key===accountPref(COMBAT_AUDIO_PREF_KEY))uiAudio.syncPreference();}catch{}});
+window.addEventListener('storage',e=>{
+  if (sessionOpen() && (e.key === null || e.key === accountPref(READY_ACTION_PREF))) {
+    updateReadyActionPreference(pref(READY_ACTION_PREF, 'true') !== 'false');
+  }
+});
 document.addEventListener('click', e => {
   if(!sessionOpen())return;
   if(tradeUI.act(e))return;
@@ -645,6 +665,12 @@ document.addEventListener('input', e => {
 });
 document.addEventListener('change', e => {
   const input = e.target;
+  if (input.hasAttribute('data-ready-action-pref')) {
+    if (!sessionOpen()) return;
+    setPref(READY_ACTION_PREF, String(input.checked));
+    updateReadyActionPreference(input.checked);
+    return;
+  }
   if (input === fileInput||packageUIs.some(controller=>controller.change?.(input))||phamGioiUI.change(input)||optimizationUI.change(input)||tradeUI.change(input)||daoUI.change(input)||forgeUI.change(input)||expansion.change(input))return;
   const form = input.form;
   if (form?.id === 'createform') {

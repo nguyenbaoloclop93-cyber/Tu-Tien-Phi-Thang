@@ -5,6 +5,7 @@ import {campaignPanel} from './campaign-views.js';
 import {campaignQuestHints} from './quest-gate-hints.js';
 import {npcNotebookView} from './npc-notebook.js';
 import {masterQuickBar} from './master-quick-views.js';
+import {MOBILE_PRIMARY_ROUTES} from './ready-actions.js';
 import {ranked,itemText} from './item-label.js';
 import {withStatsSnapshot} from '../game/stats.js';
 import {OPT_PAGES,optimizationPage,optimizationOverview,cultivationInsights,combatInsights,storageHealthPanel,performanceSettings,readOnlyBanner} from './optimization-views.js';
@@ -71,15 +72,20 @@ export const pill = (text, icon, color = 'jade') => '<span class="pill ' + color
 export const meter = (value, max, color = 'jade') => '<div class="meter ' + color + '" role="meter" aria-label="Tiến độ" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + Math.round(100 * value / max) + '"><i style="width:' + Math.max(0, Math.min(100, 100 * value / max)) + '%"></i></div>';
 const pageHead = (page, c) => '<header class="pagehead"><div><h1>' + navs[page][0] + '</h1><p>' + desc[page] + '</p></div>' + (page === 'overview'?'<span class="worldpill">' + ico('compass', 15) + 'Phàm Giới</span>': '') + '</header>';
 export function sidebar(page, c) {
-  const group = (title, ids) => '<div class="navgroup"><div class="grouplabel">' + title + '</div>' + ids.map(id => '<button class="navitem ' + (page === id?'active': '') + '" data-nav="' + id + '" ' + (page === id?'aria-current="page"': '') + '>' + ico(navs[id][1], 19) + navs[id][0] + '</button>').join('') + '</div>';
+  const group = (title, ids) => '<div class="navgroup"><div class="grouplabel">' + title + '</div>' + ids.map(id => navItem(id,page)).join('') + '</div>';
   return '<aside class="sidebar"><button class="brand" data-nav="overview" aria-label="Tu Tiên Phi Thăng, tổng quan">' + brand() + '<span>Tu Tiên Phi Thăng<small>NGHỊCH THIÊN TU ĐẠO</small></span></button><nav>' + group('ĐẠO QUÁN', ['overview', 'character', 'cultivate', 'dao', 'systems', 'companions', 'combat','world']) + group('HÀNH TRANG', ['professions','market','bag','equipment','forge','shop','codex','realms','achievements']) + group('THIÊN CƠ', ['phamgioi','automation','domicile','encounters','tower','journal']) + group('HỆ THỐNG', ['log','settings']) + '</nav><div class="sidefoot"><div class="version"><i></i>V' + VERSION + '<span>Đạo Lộ Phàm Giới</span></div><button class="profile" data-act="slots"><span class="avatar mini ' + (c?AVATARS[c.avatar].color: 'jade') + '">' + ico(c?AVATARS[c.avatar].icon: 'user', 21) + '</span><span><strong>' + esc(c?.name || 'Khách vãng lai') + '</strong><small>' + (c?STAGES[c.stage].name: 'Chưa có nhân vật') + '</small></span>' + ico('down', 14) + '</button></div></aside>'
+}
+export function navItem(id, page) {
+  const [name, icon] = navs[id];
+  return '<button class="navitem' + (page === id?' active': '') + '" data-nav="' + id + '" data-ready-route="' + id + '"' +
+    (page === id?' aria-current="page"': '') + '>' + ico(icon, 19) + '<span>' + name + '</span></button>';
 }
 export function topbar(page, c, light) {
   return '<div class="topbar"><div class="crumb"><span class="mobilebrand">' + brand() + '</span>' + ico('pagoda', 18) + '<span>Đạo quán</span><span class="slash">/</span><b>' + navs[page][0] + '</b></div><div class="toolrow"><span class="localstatus"><i></i>Chơi đơn</span><span class="tooldivider"></span><button class="roundbtn" data-act="theme" aria-label="Đổi giao diện ' + (light?'tối': 'sáng') + '" title="Đổi giao diện">' + ico(light?'moon': 'sun', 18) + '</button><button class="roundbtn" data-nav="settings" aria-label="Cài đặt" title="Cài đặt">' + ico('settings', 18) + '</button></div></div>'
 }
 export function mobileNav(page) {
  const tabs=[['cultivate','Tu luyện','lotus'],['combat','Chiến đấu','swords'],['world','Sơn Hà','compass'],['professions','Bách Nghệ','hammer'],['more','Menu','menu']];
- return '<nav class="mobile-nav" aria-label="Điều hướng di động">'+tabs.map(([id,label,icon])=>'<button class="'+(page===id||id==='more'&&!tabs.slice(0,4).some(t=>t[0]===page)?'active':'')+'" '+(id==='more'?'data-act="more"':'data-nav="'+id+'"')+'>'+ico(icon,20)+'<span>'+label+'</span></button>').join('')+'</nav>';
+ return '<nav class="mobile-nav" aria-label="Điều hướng di động">'+tabs.map(([id,label,icon])=>'<button class="'+(page===id||id==='more'&&!MOBILE_PRIMARY_ROUTES.includes(page)?'active':'')+'" '+(id==='more'?'data-act="more"':'data-nav="'+id+'"')+' data-ready-route="'+id+'"'+(page===id?' aria-current="page"':'')+'>'+ico(icon,20)+'<span>'+label+'</span></button>').join('')+'</nav>';
 }
 
 const secHead = (t, id, caption) => '<div class="sectionhead"><h2>' + t + '</h2>' + (id?link(id, caption): '') + '</div>';
@@ -87,7 +93,7 @@ function hero(c) {
   return '<section class="hero"><div class="heroshade"></div><div class="herobody"><span class="eyebrow"><i></i> CHƯƠNG III <b>◆</b> NGHỊCH THIÊN TU ĐẠO</span><h2>' + (c?'Đạo hữu ' + esc(c.name): 'Tu Tiên Phi Thăng') + '</h2><p>' + (c?levelTitle(c) + ' · ' + ROOTS[c.root].name + ' linh căn': 'Vạn pháp đồng nguyên – Dĩ thân chứng đạo.') + '</p>' + (c?action('open-field', 'Vào bãi săn', 'swords', 'btn primary'): action('create', 'Bắt đầu hành trình', 'sword', 'btn primary')) + ' '+action('changes','Nhật ký cập nhật','scroll','btn glass')+'</div><span class="herolocation">' + ico('pin', 13) + 'Thanh Vân Thôn</span></section>'
 }
 function activities() {
-  return '<section class="block">' + secHead('Hoạt động') + '<div class="activitygrid">' + ACTIVITIES.map(a => '<button data-nav="' + a.id + '" class="activity ' + a.color + '"><img src="./assets/' + a.art + '.webp" alt=""><div class="activitytext"><h3>' + a.name + '</h3><p>' + a.desc + '</p></div><span class="acorner">' + ico('right', 13) + '</span></button>').join('') + '</div></section>'
+  return '<section class="block">' + secHead('Hoạt động') + '<div class="activitygrid">' + ACTIVITIES.map(a => '<button data-nav="' + a.id + '" data-ready-route="' + a.id + '" class="activity ' + a.color + '"><img src="./assets/' + a.art + '.webp" alt=""><div class="activitytext"><h3>' + a.name + '</h3><p>' + a.desc + '</p></div><span class="acorner">' + ico('right', 13) + '</span></button>').join('') + '</div></section>'
 }
 function pathPanel(c) {
   const idx = STAGES[c?.stage || 0].realm;

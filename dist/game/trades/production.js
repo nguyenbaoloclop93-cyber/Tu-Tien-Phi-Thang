@@ -100,14 +100,35 @@ export function stepJob(c,ms){const z=currentJob(c);if(!z||ms<=0)return;
  z.status='RUNNING';z.started=true;z.left=Math.max(0,z.left-ms);
  if(z.left===0)z.status=z.outcomes.some(o=>o.ok)?'COMPLETED':'FAILED';
 }
+export function queueClaimReason(c, job) {
+ if (!['COMPLETED', 'FAILED'].includes(job.status)) return 'Mẻ chưa xong hoặc đã nhận.';
+ const recipe = RECIPES[job.recipe];
+ const wins = job.outcomes.filter(outcome => outcome.ok).length;
+ if (recipe.type === 'gear' && availableGear(c) < wins) return 'Túi trang bị đầy. Hãy dọn chỗ rồi nhận.';
+ const rewards = new Map();
+ const add = id => rewards.set(id, (rewards.get(id) || 0) + 1);
+ const input = Object.keys(recipe.input)[0];
+ for (const outcome of job.outcomes) {
+  if (outcome.ok) {
+   if (!['gear', 'tool', 'furnace'].includes(recipe.type)) add(recipe.output);
+   if (outcome.bonus) add(HERBS[0].id);
+   if (outcome.saved) add(input);
+  } else if (outcome.refund) add(input);
+ }
+ for (const [id, quantity] of rewards) {
+  if ((c.inventory[id] || 0) + quantity > 999999999) return 'Ngăn vật phẩm đã đầy.';
+ }
+ return '';
+}
 export function queueAction(c,id,action){
  const p=c.trades,z=p.queue.find(x=>x.id===id);need(z,'Không tìm thấy mẻ.');const r=RECIPES[z.recipe];
  if(action==='pause'){need(['QUEUED','RUNNING'].includes(z.status),'Không thể dừng mẻ này.');z.status='PAUSED';return}
  if(action==='resume'){need(z.status==='PAUSED','Mẻ chưa tạm dừng.');need(z.mode!=='active'||!c.battle&&!c.journey.farm.active&&!c.dao.study&&!p.mine,'Kết thúc hoạt động chính trước khi tiếp tục mẻ chủ động.');z.status='QUEUED';return}
  if(action==='up'){need(z.status==='QUEUED'&&!z.started,'Chỉ sắp xếp mẻ chưa chạy.');const i=p.queue.indexOf(z);need(i>0&&!p.queue[i-1].started,'Mẻ đã đứng đầu phần chờ.');[p.queue[i-1],p.queue[i]]=[z,p.queue[i-1]];return}
  if(action==='cancel'){need(['QUEUED','RUNNING','PAUSED'].includes(z.status),'Mẻ đã kết thúc.');if(!z.started){for(const [k,n,q] of z.escrow)give(c,k,n,q);credit(c,z.fee*z.n);c.journey.mp=Math.min(c.journey.mp+z.mp*z.n,stats(c).mana);if(c.battle?.model===2)c.battle.p.mp=c.journey.mp;record(c,'refund',r.name,z.fee*z.n)}z.status='CANCELLED';return}
- need(action==='claim'&&['COMPLETED','FAILED'].includes(z.status),'Mẻ chưa xong hoặc đã nhận.');
- const wins=z.outcomes.filter(o=>o.ok);need(r.type!=='gear'||availableGear(c)>=wins.length,'Túi trang bị đầy. Hãy dọn chỗ rồi nhận.');
+ need(action==='claim','Mẻ chưa xong hoặc đã nhận.');
+ const reason=queueClaimReason(c,z);need(!reason,reason);
+ const wins=z.outcomes.filter(o=>o.ok);
  for(const [i,o] of z.outcomes.entries()){
   if(o.ok){
    if(r.type==='gear'){const g=makeGear(c,r.output,o.q,'Luyện Khí',c.lastAt,{rng:Math.floor(sample(c.seed+z.id+i)*4294967296)});g.crafted=true;g.condition={left:50+o.q*10,max:50+o.q*10}}

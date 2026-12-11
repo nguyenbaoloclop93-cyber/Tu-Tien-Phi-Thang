@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-site-r4-r22';
+const RELEASE = '0.4.27-site-action-dots';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",
@@ -233,6 +233,7 @@ const ASSETS = [
   "./ui/pham-gioi-views.js",
   "./ui/quest-gate-hints.js",
   "./ui/quest-pins.js",
+  "./ui/ready-actions.js",
   "./ui/site-master-views.js",
   "./ui/skill-effects.js",
   "./ui/systems-actions.js",

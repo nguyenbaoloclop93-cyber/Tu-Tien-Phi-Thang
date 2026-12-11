@@ -19,6 +19,8 @@ function rig(raw=null,options={}){
  return {audio,mock,writes,events,get raw(){return value;},set raw(next){value=next;},set visible(next){visible=next;},set allowed(next){allowed=next;}};
 }
 const stripAudio=html=>html.replace(/<section\b[^>]*data-ui-audio-panel\b[^>]*>[\s\S]*?<\/section>/g,'');
+// The historical audio snapshot predates the independent action-dot switch.
+const stripReadySwitch=html=>html.replace(/<label class="settingline ready-action-setting">(?:(?!<label|<\/label>)[\s\S])*?<input type="checkbox" role="switch" data-ready-action-pref aria-label="Chấm đỏ thao tác"(?: checked)?><\/label>/,'');
 function freeze(value){if(value&&typeof value==='object'&&!Object.isFrozen(value)){Object.freeze(value);for(const v of Object.values(value))freeze(v);}return value;}
 
 test('default and stored-enable initialization/render never create audio or write preferences',()=>{
@@ -155,7 +157,8 @@ test('actual settings rendering is pure and preserves every pre-existing setting
  for(const kind of UI_AUDIO_CASES){
   const {c,ctx}=uiAudioFixture(kind),before=structuredClone(c),r=rig(),state=r.audio.snapshot();ctx.uiAudio=state;freeze(c);freeze(state);
   const html=content('settings',c,ctx),expected=baseline.cases.find(row=>row.case===kind);
-  assert.equal(hash(c),expected.stateSHA256,kind);assert.equal(hash(stripAudio(html)),expected.htmlSHA256,kind);assert.equal((html.match(/data-ui-audio-panel/g)||[]).length,1);
+  assert.equal(hash(c),expected.stateSHA256,kind);assert.equal(hash(stripReadySwitch(stripAudio(html))),expected.htmlSHA256,kind);assert.equal((html.match(/data-ui-audio-panel/g)||[]).length,1);
+  assert.equal((html.match(/data-ready-action-pref/g)||[]).length,1);
   assert.match(html,/data-ui-audio="toggle" aria-pressed="false"/);assert.match(html,/data-ui-audio="preview" disabled/);assert.deepEqual(c,before);if(c)assert.deepEqual(readSave(c),before);
   assert.equal(r.writes.length,0);assert.equal(r.mock.contexts.length,0);
  }

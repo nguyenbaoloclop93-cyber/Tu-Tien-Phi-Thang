@@ -8,8 +8,8 @@ import {GEAR,GOODS} from '../game/items.js';
 import {AREAS} from '../game/world.js';
 import {JOBS,RANKS,QLABEL,rank} from '../game/trades/state.js';
 import {catalog,HERBS,ORES,REFINED,PETS,PILLS,FURNACES,FLAMES,TOOLS,FORMATIONS,TALISMANS,TROPHIES,GUILDS,CLUES,one} from '../game/trades/catalog.js';
-import {RECIPES,preview} from '../game/trades/production.js';
-import {stockNode,deposits,plantAge} from '../game/trades/land.js';
+import {RECIPES,preview,queueClaimReason} from '../game/trades/production.js';
+import {stockNode,deposits,plantAge,fieldHarvestInfo} from '../game/trades/land.js';
 import {saleTotal,offerList,quote,openOrders,orderQuote,auctionQuote} from '../game/trades/market.js';
 import {AUTOMATIONS} from '../game/trades/time.js';
 import {tradeMaterialLots} from './trade-materials.js';
@@ -20,7 +20,12 @@ const sec=ms=>Math.ceil(Math.max(ms,0)/1000)+' giây';
 const panel=(title,inner)=>'<section class="panel artisan-panel"><h2>'+itemText(title)+'</h2>'+inner+'</section>';
 const note=s=>'<p>'+esc(s)+'</p>';
 const row=(title,sub,action='',itemId)=>'<div class="artisan-row"><div><strong>'+(itemId?renderItemGlyph(itemId,GOODS[itemId]?.icon,24)+' ':'')+itemText(title)+'</strong><small>'+itemText(sub)+'</small></div><div class="rowbuttons">'+action+'</div></div>';
-export const tradeButton=(label,op,params={},disabled=false)=>'<button class="btn secondary" data-trade="'+esc(JSON.stringify({op,params,label}))+'" '+(disabled?'disabled':'')+'>'+esc(label)+'</button>';
+export const tradeButton=(label,op,params={},disabled=false)=>{
+ const marker=op==='trophy'?'trade:trophy:'+params.id
+  :op==='queueAction'&&params.arg==='claim'?'trade:queueAction:'+params.id+':claim'
+  :op==='field'&&params.arg==='harvest'?'trade:field:'+params.i+':harvest':'';
+ return '<button class="btn secondary" data-trade="'+esc(JSON.stringify({op,params,label}))+'" '+(marker?'data-ready-control="'+esc(marker)+'" ':'')+(disabled?'disabled':'')+'>'+esc(label)+'</button>';
+};
 const button=tradeButton;
 const select=(name,label,list,current)=>'<label class="trade-field">'+esc(label)+'<select data-ts="'+esc(name)+'">'+list.map(x=>'<option value="'+esc(x.id)+'" '+(current===x.id?'selected':'')+'>'+esc(x.name)+'</option>').join('')+'</select></label>';
 const number=(name,label,value,min,max)=>'<label class="trade-field">'+esc(label)+'<input data-ts="'+name+'" type="number" min="'+min+'" max="'+max+'" value="'+value+'"></label>';
@@ -39,10 +44,15 @@ function craft(c,v){
  return panel('Xưởng chế tạo',picker+select('recipe','Chọn phương',items,r.id)+details([['Cảnh giới',STAGES[r.stage].title],['Bậc nghề / công cụ',RANKS[r.rank]+' / cấp '+r.tool],['Nguyên liệu · có/cần',itemText(cost)],['Mỗi sản phẩm',x.fee+' LT · '+r.mp+' linh lực · '+sec(x.ms)],['Tỷ lệ thành công',fmt(x.chance)+'%'],['Nguồn phương',r.source]])+(known?number('qty','Số lượng · tối đa '+x.max,v.qty,1,20)+select('mode','Cách làm',[{id:'auto',name:'Hàng đợi tự động'},{id:'active',name:'Chủ động chuyên tâm'}],v.mode)+button('Đặt mẻ','queue',{id:r.id,n:v.qty,arg:v.mode},!x.eligible||v.qty>x.max):p.plans[r.id]?button('Học công thức','learn',{id:r.id},!p.jobs[r.job]):button('Lĩnh phương'+(r.source==='Sư phụ'?' miễn phí':' · '+(10+r.stage*2)+' LT'),'obtain',{id:r.id},c.stage<r.stage)))+queueView(c);
 }
 function queueView(c){const jobs=c.trades.queue;return panel('Hàng đợi sản xuất',note('Hủy trước khi chạy được hoàn toàn bộ. Mẻ đã bắt đầu tiêu hao nguyên liệu và phí.')+(jobs.length?jobs.map((z,i)=>{const action=(label,arg,off=false)=>button(label,'queueAction',{id:z.id,arg},off);
- let ctr='';if(['QUEUED','RUNNING','PAUSED'].includes(z.status)){ctr+=z.status==='PAUSED'?action('Tiếp tục','resume'):action('Tạm dừng','pause');if(z.status==='QUEUED'&&i>0&&!jobs[i-1].started)ctr+=action('Ưu tiên','up');ctr+=action('Hủy mẻ','cancel')}if(['FAILED','COMPLETED'].includes(z.status))ctr+=action('Nhận kết quả','claim');
+ let ctr='';if(['QUEUED','RUNNING','PAUSED'].includes(z.status)){ctr+=z.status==='PAUSED'?action('Tiếp tục','resume'):action('Tạm dừng','pause');if(z.status==='QUEUED'&&i>0&&!jobs[i-1].started)ctr+=action('Ưu tiên','up');ctr+=action('Hủy mẻ','cancel')}if(['FAILED','COMPLETED'].includes(z.status)){const reason=queueClaimReason(c,z);ctr+=action('Nhận kết quả','claim',!!reason)+(reason?note(reason):'');}
  return row(RECIPES[z.recipe].name+' ×'+z.n,status[z.status]+' · '+sec(z.left),ctr)+tradeMaterialLots(z)}).join(''):note('Chưa có mẻ sản xuất.')))}
 function garden(c,v){const p=c.trades,j=p.jobs.garden;if(!j)return panel('Linh điền',note('Học Linh Thực ở Luyện Thể để mở ô đất đầu tiên.'));
- const seeds=goods(c,'herb'),seed=choice(seeds,v.seed);return panel('Linh điền',(seed?select('seed','Giống trong túi',seeds,seed.id):note('Thu thập linh dược để lấy giống.'))+p.field.map((f,i)=>row('Ô đất '+(i+1),f?catalog[f.id].name+' · '+plantAge(f)+' năm · '+(f.age>=f.ms?'Có thể thu':sec(f.ms-f.age)):'Chưa gieo',f?button('Tưới · 1 LT','field',{i,arg:'water'},f.water)+button('Bón · 1 Hồi Xuân Thảo','field',{i,arg:'fertilize'},f.fertilizer)+button('Thu hoạch','field',{i,arg:'harvest'},f.age<f.ms):button('Gieo · 2 LT','plant',{id:seed?.id,i},!seed))).join('')+button('Mở ô đất · '+20*p.field.length**2+' LT','field',{arg:'expand'},p.field.length>=6));}
+ const seeds=goods(c,'herb'),seed=choice(seeds,v.seed);return panel('Linh điền',(seed?select('seed','Giống trong túi',seeds,seed.id):note('Thu thập linh dược để lấy giống.'))+p.field.map((f,i)=>{
+  if(!f)return row('Ô đất '+(i+1),'Chưa gieo',button('Gieo · 2 LT','plant',{id:seed?.id,i},!seed));
+  const harvest=fieldHarvestInfo(c,i);
+  const detail=f.age<f.ms?sec(f.ms-f.age):harvest.ready?'Có thể thu':harvest.reason;
+  return row('Ô đất '+(i+1),catalog[f.id].name+' · '+plantAge(f)+' năm · '+detail,button('Tưới · 1 LT','field',{i,arg:'water'},f.water)+button('Bón · 1 Hồi Xuân Thảo','field',{i,arg:'fertilize'},f.fertilizer)+button('Thu hoạch','field',{i,arg:'harvest'},!harvest.ready));
+ }).join('')+button('Mở ô đất · '+20*p.field.length**2+' LT','field',{arg:'expand'},p.field.length>=6));}
 function mystic(c,v){const p=c.trades,arrays=goods(c,'array'),charms=goods(c,'charm'),pets=PETS.filter(q=>q.stage<=c.stage),pet=choice(pets,v.pet),a=p.array;
  const f=panel('Trận pháp',a?row(catalog[a.id].name,'Cấp '+a.level+' · '+sec(a.fuel)+' nhiên liệu',button('Nạp · 4 LT','array',{id:a.id,arg:'fuel'})+button(a.active?'Dừng trận':'Kích hoạt','array',{id:a.id,arg:'toggle'})+button('Nâng trận','array',{id:a.id,arg:'upgrade'},a.level>=5)+button('Tháo trận','array',{id:a.id,arg:'remove'},a.active)):arrays.map(x=>row(x.name,x.description,button('Bố trí','array',{id:x.id,arg:'place'},!p.jobs.formation))).join('')||note('Chế tạo trận đồ để bố trí.'))
  +panel('Phù lục',charms.map(x=>row(x.name,x.description,button('Dùng phù','charm',{id:x.id})+button(p.charm?.id===x.id&&p.charm.auto?'Dừng tự dùng':'Tự dùng khi vào trận','autoCharm',{id:x.id}))).join('')||note('Phù đã chế tạo sẽ hiện tại đây.'));

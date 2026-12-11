@@ -1,7 +1,7 @@
 {
   "application_version": "0.4.27",
   "save_version": 8,
-  "release_id": "0.4.27-site-r4-r22",
+  "release_id": "0.4.27-site-action-dots",
   "upstream_commit": "783f1c89a9573d199acda247ab352e025121b693",
   "recovered_commit": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
   "site_base_commit": "89f45f209d249941141a7fed73ecb0fa2028c831",
@@ -10,9 +10,9 @@
   "database_version": 3,
   "optimization_version": 6,
   "cultivation_ruleset": "beta-a69dd2d",
-  "scope": "Site-compatible R22: align three read-only cultivation displays and snapshot ETA with the exact existing Master rounded rate, active pill frame and critical expectation. Export-only engine change leaves its complete arithmetic/body/callers byte-identical after inverse removal. Keep BigInt deficits/projections/ETA and existing PG floor versus optimization rounding. No gameplay, RNG, rewards, save, IDs, long-horizon forecast policy, NPC/quest catalog or image changes. Retain all R21 inventory surplus/portraits, R20 narratives and SaveV8/DB3/OPT6. Preserve the published R19 character map pins, audio preferences, current battle details, grouped notifications, NPC notebook, quest hints, and inventory and material summaries.",
-  "runtime_sha256": "402dd38d219a519f089b47e02f983d4b11e47168315c492f4a5e4f425b286447",
-  "prepared_at": "2026-12-11T15:22:36.965Z",
+  "scope": "R22 UI candidate with account-scoped readiness indicators for actionable navigation and controls, touch-friendly buttons and shared capacity checks for crafting claims and garden harvests. SaveV8, DB3 and OPT6 are preserved.",
+  "runtime_sha256": "0932435fbcbe069afdf3952ab209bacee95c317d482ec53f07a83a3144e5b18f",
+  "prepared_at": "2026-12-11T16:20:06.535Z",
   "pham_gioi_version": 1,
   "previous_runtime_commit": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
   "supported_extensions": {
@@ -62,10 +62,10 @@
   },
   "qa": {
     "runner": "npm test",
-    "total": 1800,
-    "passed": 1800,
+    "total": 1850,
+    "passed": 1850,
     "failed": 0,
     "skipped": 0,
-    "log_sha256": "3a950320cd80a7adc20b5ede51f4bd197fcdf84cb7d1ae9e1af0b5fc81f04ce9"
+    "log_sha256": "df470d418ebfb3126c658ee9fb7ad74f2bfbe7fe607f4585da33d12f7f09a53b"
   }
 }

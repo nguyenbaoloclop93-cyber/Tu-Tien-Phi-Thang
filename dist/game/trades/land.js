@@ -47,12 +47,21 @@ export function plant(c,index,id){
  const p=c.trades,x=one(HERBS,id);profession(c,'garden');need(integer(index,0,p.field.length-1)&&!p.field[index]&&x&&x.stage<=c.stage,'Chọn ô trống và giống đã mở.');
  const boosted=(c.inventory.seed04||0)>0&&!c.journey.locked.seed04;take(c,id,1);if(boosted)take(c,'seed04',1);spend(c,2);p.field[index]={id,age:0,water:false,fertilizer:false,ms:Math.round((60000+x.stage*5000)*(boosted?2/3:1)/(1+professionBonus(c,'farm_speed','garden')))};
 }
+export function fieldHarvestInfo(c,index){
+ const p=c.trades,f=p.field[index];
+ if(!p.jobs.garden||!f||f.age<f.ms)return {ready:false,reason:'Cây chưa trưởng thành.'};
+ const year=plantAge(f),base=2+(f.fertilizer?1:0)+Math.min(3,Math.floor(Math.log10(year))),boost=professionBonus(c,'farm_yield','garden');
+ const quantity=boost?Math.floor(base*(1+boost)+sample(c.seed+'/harvest/'+(p.serial+1))):base;
+ const ready=(c.inventory[f.id]||0)+quantity<=999999999;
+ return {ready,reason:ready?'':'Ngăn vật phẩm đã đầy.',quantity,grade:Math.min(5,1+Math.floor(Math.log10(year))),usesRoll:!!boost};
+}
 export function fieldAction(c,index,op){
  const p=c.trades;profession(c,'garden');
  if(op==='expand'){need(p.field.length<6,'Linh điền đã đủ 6 ô.');spend(c,20*p.field.length**2);p.field.push(null);return}
  const f=p.field[index];need(f,'Ô đất chưa gieo.');
- if(op==='harvest'){need(f.age>=f.ms,'Cây chưa trưởng thành.');const year=plantAge(f),base=2+(f.fertilizer?1:0)+Math.min(3,Math.floor(Math.log10(year))),boost=professionBonus(c,'farm_yield','garden');
-  const quantity=boost?Math.floor(base*(1+boost)+sample(c.seed+'/harvest/'+(++p.serial))):base;give(c,f.id,quantity,Math.min(5,1+Math.floor(Math.log10(year))));p.field[index]=null;count(c,'garden');awardXP(c,'garden',4);return}
+ if(op==='harvest'){const harvest=fieldHarvestInfo(c,index);need(harvest.ready,harvest.reason);
+  if(harvest.usesRoll)p.serial++;
+  give(c,f.id,harvest.quantity,harvest.grade);p.field[index]=null;count(c,'garden');awardXP(c,'garden',4);return}
  if(op==='water'){need(!f.water,'Đã tưới.');spend(c,1);f.water=true}
  else if(op==='fertilize'){need(!f.fertilizer,'Đã bón.');take(c,HERBS[0].id,1);f.fertilizer=true}
  else throw Error('Thao tác linh điền không hợp lệ.');
