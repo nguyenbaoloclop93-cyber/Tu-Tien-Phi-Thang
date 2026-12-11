@@ -1,0 +1,357 @@
+{
+  "schema": "ttpt-candidate-deployment-evidence-v1",
+  "project": "Tu Tien Phi Thang",
+  "task_id": "R4-CANDIDATE-DEPLOYMENT-VERIFY",
+  "source_branch": "development/ultimate-completion-r4",
+  "source_sha": "d29563a8ca228b42487af78812b71eb9f54de58f",
+  "base_sha": "693331cf7b78aaaf4db019cc38bd7ada1a55f5cb",
+  "tree_sha": "f1a35a2fbee959c2a87b306d1b268ef4fb0da6e4",
+  "branch_head_verified": true,
+  "branch_lookup": {
+    "tool": "github.fetch_commit",
+    "commit_sha_argument": "development/ultimate-completion-r4",
+    "returned_sha": "d29563a8ca228b42487af78812b71eb9f54de58f",
+    "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/commit/d29563a8ca228b42487af78812b71eb9f54de58f"
+  },
+  "ci": {
+    "status": "VERIFIED",
+    "workflow": "Node build and regression",
+    "runs": [
+      {
+        "id": 48691586941,
+        "name": "Node build and regression",
+        "status": "completed",
+        "conclusion": "success",
+        "run_number": 43,
+        "jobs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48691586941/jobs",
+        "logs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48691586941/logs",
+        "workflow_id": 446621795
+      }
+    ],
+    "jobs": [
+      {
+        "id": 149668077347,
+        "name": "test",
+        "status": "completed",
+        "conclusion": "success",
+        "run_id": 48691586941,
+        "logs_url": null,
+        "steps": [
+          {
+            "name": "Set up job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 1
+          },
+          {
+            "name": "Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 2
+          },
+          {
+            "name": "Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 3
+          },
+          {
+            "name": "Install locked dependencies",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 4
+          },
+          {
+            "name": "Node regression",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 5
+          },
+          {
+            "name": "Syntax and import closure",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 6
+          },
+          {
+            "name": "Build production bundle",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 7
+          },
+          {
+            "name": "Check build output",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 8
+          },
+          {
+            "name": "Build standalone Preview",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 9
+          },
+          {
+            "name": "Post Run actions/setup-node@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 17
+          },
+          {
+            "name": "Post Run actions/checkout@v4",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 18
+          },
+          {
+            "name": "Complete job",
+            "status": "completed",
+            "conclusion": "success",
+            "number": 19
+          }
+        ]
+      }
+    ],
+    "all_required_steps_success": true,
+    "source_sha": "d29563a8ca228b42487af78812b71eb9f54de58f",
+    "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48691586941",
+    "regression": {
+      "passed": 279,
+      "failed": 0,
+      "skipped": 0
+    },
+    "syntax_import_files": 499,
+    "production_build": "PASS",
+    "standalone_preview_build": "PASS",
+    "safe_log_extract": [
+      "2026-12-11T01:37:32.2604897Z # tests 279",
+      "2026-12-11T01:37:32.2605399Z # suites 0",
+      "2026-12-11T01:37:32.2605885Z # pass 279",
+      "2026-12-11T01:37:32.2606283Z # fail 0",
+      "2026-12-11T01:37:32.2607143Z # skipped 0",
+      "2026-12-11T01:37:32.2608009Z # duration_ms 23373.412",
+      "2026-12-11T01:37:35.1008839Z Syntax and relative imports verified across 499 files.",
+      "2026-12-11T01:37:35.9684558Z Standalone Preview built in preview-dist; Sites authorization is unchanged."
+    ]
+  },
+  "preview": {
+    "status": "VERIFIED_HTTP_AND_SOURCE",
+    "provider_status": "READY",
+    "logical_target": "preview",
+    "provider_target": null,
+    "deployment_id": "dpl_GrobeYrdAhsu4aoqsjUY3KuPSo3x",
+    "project_id": "prj_Uu7iU903bT5wskUKg9UVuWY2YiB4",
+    "team_id": "team_WJHUbpCITz1QXnV9yj41J2Bx",
+    "url": "https://tu-tien-phi-thang-beta-2x9hotziz-tu-tien-phi-thang.vercel.app",
+    "source_sha": "d29563a8ca228b42487af78812b71eb9f54de58f",
+    "branch": "development/ultimate-completion-r4",
+    "created_at_epoch_ms": 1796953019314,
+    "ready_at_epoch_ms": 1796953026628,
+    "inspector_url": "https://vercel.com/tu-tien-phi-thang/tu-tien-phi-thang-beta/GrobeYrdAhsu4aoqsjUY3KuPSo3x",
+    "explicit_deploy_called": false,
+    "http_verification": {
+      "source_sha": "d29563a8ca228b42487af78812b71eb9f54de58f",
+      "base_url": "https://tu-tien-phi-thang-beta-2x9hotziz-tu-tien-phi-thang.vercel.app",
+      "entries": [
+        {
+          "path": "/",
+          "status": 200,
+          "headers": {
+            "cache-control": "public, max-age=0, must-revalidate",
+            "content-type": "text/html; charset=utf-8",
+            "etag": "W/\"e1180f2517afe636aadcf16d4520a0c4\"",
+            "x-vercel-cache": "MISS"
+          },
+          "local_bytes": 1723,
+          "local_sha256": "73dcf465903d60752fe6c6c4b43793ee9051e0c96b7c6e418e7f11837530d7d2",
+          "local_md5": "e1180f2517afe636aadcf16d4520a0c4",
+          "response_sha256": "ba36407291543cc7775a748bda27e8f9ded9a10f68583e9c90842dedf2e70e01",
+          "response_bytes": 1886,
+          "sha256_matches": false
+        },
+        {
+          "path": "/asset-manifest.json",
+          "status": 200,
+          "headers": {
+            "cache-control": "public, max-age=0, must-revalidate",
+            "content-type": "application/json; charset=utf-8",
+            "etag": "W/\"8587de2ea4a9a4f701009f4900349ca3\"",
+            "x-vercel-cache": "MISS"
+          },
+          "local_bytes": 156192,
+          "local_sha256": "5850d97c80835c0971b1cf3e8c26132077613c1f438fa854225df003109066d5",
+          "local_md5": "8587de2ea4a9a4f701009f4900349ca3",
+          "response_sha256": "5850d97c80835c0971b1cf3e8c26132077613c1f438fa854225df003109066d5",
+          "response_bytes": 156192,
+          "sha256_matches": true,
+          "observed_cache_version": "e6188c5bda99cdca"
+        },
+        {
+          "path": "/ui/item-art.js",
+          "status": 200,
+          "headers": {
+            "cache-control": "public, max-age=0, must-revalidate",
+            "content-type": "application/javascript; charset=utf-8",
+            "etag": "W/\"d96bb08a10c553325a26c11c12604b54\"",
+            "x-vercel-cache": "MISS"
+          },
+          "local_bytes": 2779,
+          "local_sha256": "57fa35891e607660961da2259d7a6a3a92e92e09723430583c218656cc762f7a",
+          "local_md5": "d96bb08a10c553325a26c11c12604b54",
+          "response_sha256": "57fa35891e607660961da2259d7a6a3a92e92e09723430583c218656cc762f7a",
+          "response_bytes": 2779,
+          "sha256_matches": true
+        },
+        {
+          "path": "/assets/items/kiemTruc.svg",
+          "status": 200,
+          "headers": {
+            "cache-control": "public, max-age=0, must-revalidate",
+            "content-type": "image/svg+xml",
+            "etag": "W/\"914b8d33372ea6d521c1dcb710b9553c\"",
+            "x-vercel-cache": "MISS"
+          },
+          "local_bytes": 1104,
+          "local_sha256": "b28c09e19e80834012c35569822ec425456c9fee0e826819333abaea9ee2ef5a",
+          "local_md5": "914b8d33372ea6d521c1dcb710b9553c",
+          "response_sha256": "b28c09e19e80834012c35569822ec425456c9fee0e826819333abaea9ee2ef5a",
+          "response_bytes": 1104,
+          "sha256_matches": true
+        },
+        {
+          "path": "/assets/npc/hua-an-nhien-v1.webp",
+          "status": 200,
+          "headers": {
+            "cache-control": "public, max-age=0, must-revalidate",
+            "content-length": "10994",
+            "content-type": "image/webp",
+            "etag": "\"d739a36953dcab10eeb996db02bab72d\"",
+            "x-vercel-cache": "MISS"
+          },
+          "local_bytes": 10994,
+          "local_sha256": "4a8eac4b2d21659411e6c572576f460bd694c16f2f1b922db425ffa49a86b08e",
+          "local_md5": "d739a36953dcab10eeb996db02bab72d",
+          "response_sha256": null,
+          "response_bytes": null,
+          "sha256_matches": null,
+          "etag_matches_local_md5": true
+        },
+        {
+          "path": "/sw.js",
+          "status": 200,
+          "headers": {
+            "cache-control": "no-cache",
+            "content-type": "application/javascript; charset=utf-8",
+            "etag": "W/\"b47a0e9c5792e5eeefec0f793ca1b9a2\"",
+            "x-vercel-cache": "MISS"
+          },
+          "local_bytes": 19415,
+          "local_sha256": "1dd32109ee58a91941830f2e30978257e4d19fe97362d57bb7a7d2e4b38ca3bb",
+          "local_md5": "b47a0e9c5792e5eeefec0f793ca1b9a2",
+          "response_sha256": "1dd32109ee58a91941830f2e30978257e4d19fe97362d57bb7a7d2e4b38ca3bb",
+          "response_bytes": 19415,
+          "sha256_matches": true,
+          "cache_stamp_found": true
+        },
+        {
+          "path": "/start.js",
+          "status": 200,
+          "headers": {
+            "cache-control": "public, max-age=0, must-revalidate",
+            "content-type": "application/javascript; charset=utf-8",
+            "etag": "W/\"49c997504c2bc1f4187779c5f40a291a\"",
+            "x-vercel-cache": "MISS"
+          },
+          "local_bytes": 1370,
+          "local_sha256": "0e0f4fb73195899978cc09448441a7ae72529f675ed2ffc2f8821f5e49a570eb",
+          "local_md5": "49c997504c2bc1f4187779c5f40a291a",
+          "response_sha256": "0e0f4fb73195899978cc09448441a7ae72529f675ed2ffc2f8821f5e49a570eb",
+          "response_bytes": 1370,
+          "sha256_matches": true
+        }
+      ]
+    },
+    "html_transformation": {
+      "source_is_exact_prefix": true,
+      "source_prefix_sha256": "73dcf465903d60752fe6c6c4b43793ee9051e0c96b7c6e418e7f11837530d7d2",
+      "only_appended_content_is_vercel_feedback": true,
+      "appended_content": "<script async data-explicit-opt-in=\"true\" data-deployment-id=\"dpl_GrobeYrdAhsu4aoqsjUY3KuPSo3x\" src=\"https://vercel.live/_next-live/feedback/feedback.js\"></script>"
+    },
+    "cache_stamp": "e6188c5bda99cdca",
+    "cache_stamp_verified_in": [
+      "asset-manifest.json",
+      "sw.js"
+    ]
+  },
+  "live_preview_browser": {
+    "status": "NOT_VERIFIED",
+    "reason": "Automatic approval review rejected vercel.get_access_to_vercel_url because a publicly shareable protected-Preview link could expose access to anyone for up to 23 hours, and public sharing was not explicitly authorized. No retry, indirect bypass, login flow or protection change was attempted.",
+    "required_for_next_attempt": "Explicit authorization for this specific public share link, or an already authorized browser access method that does not create broader access.",
+    "gameplay_pass_claimed": false
+  },
+  "protected_targets": {
+    "beta": {
+      "status": "UNCHANGED_VERIFIED",
+      "alias": "https://tu-tien-phi-thang-beta.vercel.app/",
+      "deployment_id": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+      "provider_target": "production",
+      "provider_status": "READY",
+      "source_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+      "branch": "feature/ttpt-opt-001-v045"
+    },
+    "official_site": {
+      "status": "UNCHANGED_VERIFIED",
+      "project_id": "appgprj_6b16d2f442848191a03bbc824679735d",
+      "url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site",
+      "version_number": 13,
+      "version_id": "appgprj_6b16d2f442848191a03bbc824679735d~appgver_5ba8eefc380c81919cad8531258d6d7a",
+      "source_sha": "89f45f209d249941141a7fed73ecb0fa2028c831",
+      "deployment_id": "appgdep_6b1aeb856ea881919519f44466e9c436",
+      "deployment_status": "succeeded",
+      "archive_sha256": "sha256:923c188db47d6970ca6e6e4d504fa64e8cefcbfd5e7c9146d9c49dedc01f3eaa",
+      "archive_file_count": 232
+    }
+  },
+  "release": {
+    "status": "BLOCKED",
+    "production_published": false,
+    "site_updated": false,
+    "beta_updated": false,
+    "project_or_alias_configuration_changed": false,
+    "protection_rotated_or_disabled": false,
+    "reason": "Full project acceptance and exact live Preview gameplay not complete; official Site cross-save P1 remains outside this candidate release verification."
+  },
+  "native_tools": [
+    "github.fetch_commit (branch ref)",
+    "github.fetch_commit_workflow_runs (candidate, push)",
+    "github.fetch_workflow_run_jobs",
+    "github.fetch_workflow_job_logs",
+    "vercel.list_deployments (exact candidate SHA)",
+    "vercel.get_deployment (candidate ID and Beta alias)",
+    "vercel.web_fetch_vercel_url (7 paths)",
+    "sites.get_site",
+    "sites.list_site_versions (latest1)",
+    "sites.get_deployment_status"
+  ],
+  "limitations": [
+    "HTTP success and source byte checks do not establish live Preview gameplay success.",
+    "Native Vercel fetch serializes the WebP response as text; original binary SHA256 was not computed from that response. Content length and ETag MD5 match the source file.",
+    "Vercel appends its feedback script to index HTML; source prefix remains byte-identical. Full delivered HTML hash differs as recorded.",
+    "Local Chromium QA is separately bound to candidate runtime bytes; it is not a browser visit to the live Preview URL."
+  ],
+  "observed_at": "2026-12-11T08:40:50.824640+07:00",
+  "local_browser_binding": {
+    "status": "VERIFIED",
+    "candidate_sha": "d29563a8ca228b42487af78812b71eb9f54de58f",
+    "runtime_sha256": "646ea69bdd31e30fb54fbf37f66cece4d3b2557e57aed634609337f96d9487ae",
+    "runtime_files": 485,
+    "browser_passed": 70,
+    "browser_failed": 0,
+    "observed_head_at_execution": "693331cf7b78aaaf4db019cc38bd7ada1a55f5cb",
+    "qualification": "Identical runtime bytes in immutable Git tree and browser sourceStart/sourceEnd; no claim that working-tree test ran on observed HEAD contents.",
+    "binding_file": "/workspace/scratch/1f6a0ee39d00/repo/docs/master-v32/R4_QA_SOURCE_BINDING.json",
+    "binding_sha256": "2c2ae5433bee18bb580ea1170b6722a56fe9103e2994c72a8519ce1f2c0d4d82",
+    "browser_report_file": "/workspace/scratch/1f6a0ee39d00/repo/docs/master-v32/R4_BROWSER_QA.json",
+    "browser_report_sha256": "849f31c8d989a6189b51a4ac87584f884ac5b618242eecf2e829d7ee737956b1"
+  }
+}

@@ -1,0 +1,1706 @@
+{
+  "schemaVersion": 1,
+  "project": "Tu Tiên Phi Thăng",
+  "taskId": "ULTIMATE-AF-AUTHORITATIVE-CROSSWALK",
+  "generatedAt": "2026-12-11T03:28:38.096746+00:00",
+  "mode": "READ_ONLY",
+  "status": "BLOCKED_AUTHORITATIVE_FULL_BACKLOG_NOT_RECOVERED",
+  "scope": "Find exact Ultimate A–F definitions, especially A01.01/A01.02, and distinguish them from Master20, R4-400 lanes and R17. Reuse existing audits; do not redo400 feature acceptance.",
+  "verifiedHeads": {
+    "githubFork": {
+      "path": "/workspace/scratch/1f6a0ee39d00/repo",
+      "head": "240208315a878c18853387952482828ec32c2082",
+      "clean": true
+    },
+    "nativeSiteCandidateR5": {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5",
+      "head": "dea502b298e47fe601821cb9c0508edbd32b9666",
+      "distTree": "4452088246a0165061cc8629b9684fa3aaef04ab",
+      "clean": true
+    },
+    "latestPersistedCheckpoint": {
+      "path": "/workspace/scratch/1f6a0ee39d00/checkpoints/TTPT_SITE_d0176c8_20261211T102120+0700_EXECUTION_CHECKPOINT.json",
+      "sha256": "d595fcd3712a6b4d8c5f7ae7eb3bad29a8e042f884ef983732c42b33b8c19cd8"
+    },
+    "checkpointSourceSHA": "d0176c822187f9b8792f5393ec5346caf7ef4798",
+    "checkpointRuntimeSHA": "64e07674dd7aff8cbbb288b01a41e53bb585a85d"
+  },
+  "missingAuthoritativeSource": {
+    "required": "Original Ultimate Completion R4 A–F backlog or handover with every task ID, title, scope, dependencies, acceptance and original mapping, including the parent A01 definition.",
+    "knownOriginalTaskLabels": [
+      "A01.01",
+      "A01.02"
+    ],
+    "continuedBatchLabel": [
+      "A01.03"
+    ],
+    "totalUltimateTasks": null,
+    "unknownGroupTitles": [
+      "A",
+      "B",
+      "C",
+      "D",
+      "E",
+      "F"
+    ],
+    "reason": "No complete source recovered from the bounded actual corpus/lookups. Missing source location/title/ID was not invented.",
+    "impact": "Cannot enumerate all Ultimate A–F tasks, certify parent A01, or assert exact A–F→Master20/400/R17 crosswalk. Independently mapped approved work can continue."
+  },
+  "ultimateRecoveredRows": [
+    {
+      "id": "A01.01",
+      "title": "Foundation consumers: physique, constitution, perception, agility",
+      "namespace": "ULTIMATE_RECOVERED_BATCH_LABEL",
+      "sourceAuthority": "Maintained repository batch documentation and exact GitHub commit; not the missing complete Ultimate A–F registry.",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/repo/docs/master-v32/R4_A01_BATCH_01.md",
+        "sha256": "9657401f7998a23f7b08c88ea94bb77a6fe029b3dacfe937b9d64becb464567c"
+      },
+      "alias": "R4 A01 batch 01",
+      "baseSHA": "ddff7f84af34116ff7c749f98e87421b597e8220",
+      "implementationCommit": "a0e82bcfd845783438761fa5ce92bbac333ec800",
+      "implementationEvidence": {
+        "rule": "Each foundation input bounded to 0–0.5. HP, DEF and speed multiply the legacy result by 1+input; accuracy retains its existing 1.35 ceiling. Owner/expiry/dedup remain in the explicit Master ledger.",
+        "files": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/master/stat-catalog.js",
+            "sha256": "63837712bdb9a9df86ef2fef16f847c3273d4bf257a6e773a10b8f51d3672186"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/stats.js",
+            "sha256": "75bdb87989a6c19b17dcb036f591123b414714547eacd11dc8c1c40986584f29"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/storage.js",
+            "sha256": "913f43d0d99d5149f106a9b97152da62e1ce6a13e40b3b43a22669f9811145d4"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/ui/master-views.js",
+            "sha256": "654981658e2673495c17006b38cd7ebfd49a1cc7640f34fa0cf5bead0eba4a29"
+          }
+        ],
+        "tests": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/tests/r4-foundation-stats.test.js",
+            "sha256": "09564eedfbad42399a0285b2bc8cce1095d1ef425ff7497e01dba75b506d1c90"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/tests/master-combat-power.test.js",
+            "sha256": "efe7b7261df9af8d6d0e4c1002710a2abe1f2dfe9a707690ec149d758a188724"
+          }
+        ],
+        "currentForkHEAD": "240208315a878c18853387952482828ec32c2082",
+        "exactCommitCI": {
+          "runs": [
+            {
+              "id": 48687115775,
+              "name": "Node build and regression",
+              "status": "completed",
+              "conclusion": "success",
+              "run_number": 40,
+              "jobs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48687115775/jobs",
+              "logs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48687115775/logs",
+              "workflow_id": 446621795
+            }
+          ]
+        },
+        "historicalRegressionCount": 233,
+        "testCountSource": "A01.01 count recorded in batch02; A01.02 count in prior baselineQa; A01.03 count in native CI receipt. No tests rerun in this read-only reconciliation."
+      },
+      "relatedMasterPackages": [
+        "MASTER-R02"
+      ],
+      "relationType": "RELATED_CONTRACT_NOT_FORMAL_ULTIMATE_CROSSWALK",
+      "exact400FeatureMapping": null,
+      "nativeSiteRelatedEvidence": {
+        "files": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/stat-runtime.js",
+            "sha256": "6d37e3a68380e3ae97834bde066a348bb029c51df32dea0b81848870061d388f"
+          }
+        ],
+        "finding": "Site has the corresponding derived DAG for HP/DEF/accuracy/speed, with additional existing body sources. This is related native Site behavior, not proof that the whole GitHub branch should be merged."
+      },
+      "acceptanceRemaining": [
+        "Player acquisition for this fork batch was explicitly not added.",
+        "Full interaction/balance and original full-A01 acceptance are not established by the bounded batch report.",
+        "The report heading says R4 A01 / batch01; the current directive, subsequent batch02 report and reconciliation establish the A01.01 alias."
+      ],
+      "state": "VERIFIED",
+      "completionBoundary": "The bounded consumer implementation is verified. This does not mark all of A01 or all Ultimate A–F complete."
+    },
+    {
+      "id": "A01.02",
+      "title": "Defense channels: crit_resist, crit_reduction, pierce_resist",
+      "namespace": "ULTIMATE_RECOVERED_BATCH_LABEL",
+      "sourceAuthority": "Maintained repository batch documentation and exact GitHub commit; not the missing complete Ultimate A–F registry.",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/repo/docs/master-v32/R4_A01_BATCH_02.md",
+        "sha256": "668a4a25f2e9bbedaa7f7f5cffbf5848fe1d4d75c675bb41a8ac0970ae5249b3"
+      },
+      "alias": null,
+      "baseSHA": "a0e82bcfd845783438761fa5ce92bbac333ec800",
+      "implementationCommit": "d08d1b98f2dfee10eb03e5ad32f8321a53517c23",
+      "implementationEvidence": {
+        "rule": "Connect original stat IDs 037, 038 and 043 to incoming strikes, each capped at 0.30 in this fork. Preserve the legacy 0.70 crit ceiling, RNG count and zero-modifier result; optional battle fields validate and expire.",
+        "files": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/combat.js",
+            "sha256": "be422a1bd56511f9786266a0ee5d3c17a1615aea0f9f6342a7fda64dc32de5fd"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/master/stat-catalog.js",
+            "sha256": "63837712bdb9a9df86ef2fef16f847c3273d4bf257a6e773a10b8f51d3672186"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/stats.js",
+            "sha256": "75bdb87989a6c19b17dcb036f591123b414714547eacd11dc8c1c40986584f29"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/validate-adventure.js",
+            "sha256": "97fa0e482766b97f1905a8185ee8c9e3f9aa349ce3ba43158ee689f72699b071"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/storage.js",
+            "sha256": "913f43d0d99d5149f106a9b97152da62e1ce6a13e40b3b43a22669f9811145d4"
+          }
+        ],
+        "tests": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/tests/r4-defense-stats.test.js",
+            "sha256": "ef0f0a2dedf1b82bea94af77db026c420d9feda5b27493a1c5a4f201184cc9a4"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/tests/master-combat-power.test.js",
+            "sha256": "efe7b7261df9af8d6d0e4c1002710a2abe1f2dfe9a707690ec149d758a188724"
+          }
+        ],
+        "currentForkHEAD": "240208315a878c18853387952482828ec32c2082",
+        "exactCommitCI": {
+          "runs": [
+            {
+              "id": 48687537452,
+              "name": "Node build and regression",
+              "status": "completed",
+              "conclusion": "success",
+              "run_number": 41,
+              "jobs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48687537452/jobs",
+              "logs_url": "https://api.github.com/repos/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48687537452/logs",
+              "workflow_id": 446621795
+            }
+          ]
+        },
+        "historicalRegressionCount": 235,
+        "testCountSource": "A01.01 count recorded in batch02; A01.02 count in prior baselineQa; A01.03 count in native CI receipt. No tests rerun in this read-only reconciliation."
+      },
+      "relatedMasterPackages": [
+        "MASTER-R02",
+        "MASTER-R04"
+      ],
+      "relationType": "RELATED_CONTRACT_NOT_FORMAL_ULTIMATE_CROSSWALK",
+      "exact400FeatureMapping": null,
+      "nativeSiteRelatedEvidence": {
+        "files": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/combat-stats.js",
+            "sha256": "0d076cb7cd708edf78a17f26918a948ecd360c90b9644268308854810833efff"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/stat-runtime.js",
+            "sha256": "6d37e3a68380e3ae97834bde066a348bb029c51df32dea0b81848870061d388f"
+          }
+        ],
+        "finding": "The Site already consumes these defensive channels under its own stat/actor policy. Its combat-effects code contains a different downstream 0.75 guard. Do not import the smaller fork wholesale or silently replace Site balance bounds."
+      },
+      "acceptanceRemaining": [
+        "Acquisition and independent broader EHP/interaction calibration were left open in the batch report.",
+        "An exact task-to-Ultimate-A–F master definition remains unavailable."
+      ],
+      "state": "VERIFIED",
+      "completionBoundary": "The bounded consumer implementation is verified. This does not mark all of A01 or all Ultimate A–F complete."
+    },
+    {
+      "id": "A01.03",
+      "title": "Shared mana, mana regeneration and cooldown consumers",
+      "namespace": "ULTIMATE_RECOVERED_BATCH_LABEL",
+      "sourceAuthority": "Maintained repository batch documentation and exact GitHub commit; not the missing complete Ultimate A–F registry.",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/repo/docs/master-v32/R4_A01_BATCH_03.md",
+        "sha256": "97247b3c53b5392dbc3603541cfa4d224b19890c48f0dcc10f932242afb7c9c9"
+      },
+      "alias": null,
+      "baseSHA": "d08d1b98f2dfee10eb03e5ad32f8321a53517c23",
+      "implementationCommit": "693331cf7b78aaaf4db019cc38bd7ada1a55f5cb",
+      "implementationEvidence": {
+        "rule": "Stat050 mana_regen capped at0.10/pulse; stat062 cooldown_reduction capped0.40 with a1s floor; stat063 mana_cost capped0.30 with ceil and minimum1 for positive base cost. One quote for affordability and debit; no extra RNG.",
+        "files": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/combat.js",
+            "sha256": "be422a1bd56511f9786266a0ee5d3c17a1615aea0f9f6342a7fda64dc32de5fd"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/stats.js",
+            "sha256": "75bdb87989a6c19b17dcb036f591123b414714547eacd11dc8c1c40986584f29"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/master/stat-catalog.js",
+            "sha256": "63837712bdb9a9df86ef2fef16f847c3273d4bf257a6e773a10b8f51d3672186"
+          }
+        ],
+        "tests": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/tests/r4-skill-resources.test.js",
+            "sha256": "f09d54fa736d92c3ad82f863c2546b48e56352592b632e6c3c0164ab2b34d55d"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/tests/r4-defense-stats.test.js",
+            "sha256": "ef0f0a2dedf1b82bea94af77db026c420d9feda5b27493a1c5a4f201184cc9a4"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/tests/r4-foundation-stats.test.js",
+            "sha256": "09564eedfbad42399a0285b2bc8cce1095d1ef425ff7497e01dba75b506d1c90"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/tests/master-save-contract.test.js",
+            "sha256": "636c11bcd1d6afa4933e9574467b29553a1a5f672a05f1ca173ea9f1c2a5223b"
+          }
+        ],
+        "currentForkHEAD": "240208315a878c18853387952482828ec32c2082",
+        "exactCommitCI": {
+          "schema": "ttpt-ci-evidence-v1",
+          "source_sha": "693331cf7b78aaaf4db019cc38bd7ada1a55f5cb",
+          "repository": "nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+          "run_id": 48689387754,
+          "job_id": 149660530076,
+          "status": "completed",
+          "conclusion": "success",
+          "native_verification": true,
+          "evidence_url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48689387754",
+          "node_regression": {
+            "passed": 240,
+            "failed": 0,
+            "skipped": 0
+          },
+          "safe_log_extract": [
+            "2026-12-11T01:21:03.9079219Z ##[group]Run npm ci --ignore-scripts",
+            "2026-12-11T01:21:04.7255923Z ##[group]Run npm test",
+            "2026-12-11T01:21:29.4760088Z # tests 240",
+            "2026-12-11T01:21:29.4760677Z # suites 0",
+            "2026-12-11T01:21:29.4761195Z # pass 240",
+            "2026-12-11T01:21:29.4761777Z # fail 0",
+            "2026-12-11T01:21:29.4762915Z # skipped 0",
+            "2026-12-11T01:21:29.4764241Z # duration_ms 24496.480386",
+            "2026-12-11T01:21:29.4917941Z ##[group]Run npm run lint",
+            "2026-12-11T01:21:32.1136636Z Syntax and relative imports verified across 118 files.",
+            "2026-12-11T01:21:32.1306783Z ##[group]Run npm run build",
+            "2026-12-11T01:21:32.4108838Z ##[group]Run test -s dist/server/index.js",
+            "2026-12-11T01:21:32.4272516Z ##[group]Run npm run build:preview",
+            "2026-12-11T01:21:32.7962140Z Standalone Preview built in preview-dist; Sites authorization is unchanged."
+          ]
+        },
+        "historicalRegressionCount": 240,
+        "testCountSource": "A01.01 count recorded in batch02; A01.02 count in prior baselineQa; A01.03 count in native CI receipt. No tests rerun in this read-only reconciliation."
+      },
+      "relatedMasterPackages": [
+        "MASTER-R02",
+        "MASTER-R04",
+        "MASTER-R08"
+      ],
+      "relationType": "RELATED_CONTRACT_NOT_FORMAL_ULTIMATE_CROSSWALK",
+      "exact400FeatureMapping": null,
+      "nativeSiteRelatedEvidence": {
+        "files": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/skill-contract.js",
+            "sha256": "c4f14784cce37dfc9b2b2f2d1c78a77fe758e2dabe51b603945d905ccd41aa51"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/combat-stats.js",
+            "sha256": "0d076cb7cd708edf78a17f26918a948ecd360c90b9644268308854810833efff"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/master-v32/SITE_LEGACY_SKILL_RESOURCES.md",
+            "sha256": "bb4d7d48b88cf35811cdb0f9330d9d023636acb352d39be94627fb917f9c0810"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/site-legacy-skill-resources.test.js",
+            "sha256": "c1cc3708027ec9ac02cec572591c6ebead4b2eebeec518017fd15dbbe35a5364"
+          }
+        ],
+        "finding": "Site managed skills already used trained quotes. Only the demonstrated legacy fallback gap was forward-ported and tested; no second discount was applied to managed skills."
+      },
+      "acceptanceRemaining": [
+        "Derived modifier acquisition and whole-stat interaction/LC/EHP acceptance remain separate.",
+        "This is a continuation batch completed in the current execution, not a recovered original full A–F definition."
+      ],
+      "state": "VERIFIED",
+      "completionBoundary": "The bounded consumer implementation is verified. This does not mark all of A01 or all Ultimate A–F complete."
+    }
+  ],
+  "master20RelatedRows": [
+    {
+      "id": "MASTER-R01",
+      "title": "Kiểm kê runtime",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R01"
+      },
+      "approvedAcceptance": "Build và smoke baseline; mọi import resolve; snapshot ID và fixture legacy; ghi blocker",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R01"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "Exact Site HEAD and clean tree verified",
+          "120 gameplay files match recorded logic digest"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/AGENTS.md",
+            "sha256": "4f77296cfa984038b6be6cbc02a8805a59ad5a91941a64bfaf592729c37d1543"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/MASTER_20_RUNTIME_AUDIT.json",
+            "sha256": "2142511425ffaa6ba594e74fd46b48f5ce6863de0ca1c9470743f48db0ffaee4"
+          }
+        ],
+        "testFiles": [],
+        "subsequentScopedEvidence": []
+      },
+      "acceptanceRemaining": [
+        "Global historical A–F and the missing original 200/300-upgrade source documents remain unresolved"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R02",
+      "title": "300 thuộc tính",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R02"
+      },
+      "approvedAcceptance": "300 ID duy nhất, test zero/min/max/overflow/duplicate/interaction/consumer/save; no double count",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R02"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "All 300 records admitted through bounded ledger/owner/expiry contracts",
+          "171 combat/effect IDs have perturbation-output probes",
+          "Gear/traits/passives supply real rows"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/stat-runtime.js",
+            "sha256": "6d37e3a68380e3ae97834bde066a348bb029c51df32dea0b81848870061d388f"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/combat-stats.js",
+            "sha256": "0d076cb7cd708edf78a17f26918a948ecd360c90b9644268308854810833efff"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/MASTER_STAT_CONSUMERS.json",
+            "sha256": "203acaedcd8c80576173e8dc3e6073d5b69aa0c74fb65a9913e2ce890595863a"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-stat-power.test.js",
+            "sha256": "c305e6f7e2c537a1bf81a1e46dd3c0173ee058d80b4652de5909b4e97a88e143"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-scheduler.test.js",
+            "sha256": "359d1a276f4d3abc5f5ca197a00fda9e24fd3b270e5d351301ba3e3fc8fcf37d"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-owner-economy.test.js",
+            "sha256": "335fecfe4f6ac83949f0991afdcd07d9c78da64a4a4a70327213d26a9fce8a29"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_MASTER_CULTIVATION_RECORDS.md",
+            "sha256": "e592fb9a9a3fca92656eaf52d8c88ec3d91fac13644d72265d735b17eb125fdc"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "All 300 ledger IDs are not equivalent to every channel exercised in an actual battle",
+        "Sibling runtime probe confirms managed skills use discounted trained quotes, while legacy fallback slash retains raw costs/CD; this route difference is not a globally missing consumer"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R03",
+      "title": "Engine LC",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R03"
+      },
+      "approvedAcceptance": "Seed lặp cho kết quả giống; nâng stat có ích tăng LC trong fixture phù hợp; legacy flag off không đổi",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R03"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "Four bounded deterministic 60-second combat scenarios and survival probe",
+          "Whole-state delta and owner-gear cache regression pass"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/power.js",
+            "sha256": "f29b6816ad922fde32f997781005b1635917c3911e41c79ffef74c2e2a44cd03"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-stat-power.test.js",
+            "sha256": "c305e6f7e2c537a1bf81a1e46dd3c0173ee058d80b4652de5909b4e97a88e143"
+          }
+        ],
+        "subsequentScopedEvidence": []
+      },
+      "acceptanceRemaining": [
+        "Per-build global balance and whole-game progression acceleration are not certified",
+        "Censored survival remains a lower bound"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R04",
+      "title": "20 đối thủ",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R04"
+      },
+      "approvedAcceptance": "1..20, death/retarget/summon/wave, reward once, no dead action, deterministic replay",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R04"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "1–20 unit starts/save round-trips, AoE budget and real common skills",
+          "Legacy formation entitlements retained"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/combat.js",
+            "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/battle-unlocks.js",
+            "sha256": "f936d4e93d879c0c4e2ed5e3fbd9b09c28fd4dd6693930d3a2eedeaaec864b49"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/skill-combat.js",
+            "sha256": "856bf06225c175a8101272f14317521127862dcd78bb504d80fb209330c9e48a"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/sites-master-combat.test.js",
+            "sha256": "60d722632e289bceb6d1f81c8b365f49a7c38334fe97746fd492d0dc19886fd1"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-skills-runtime.test.js",
+            "sha256": "09a217f9f3cc4b51f68ad4a46b1410106772f40f322ac94c3824c9c2c408c7fa"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/master-v32/SITE_LEGACY_SKILL_RESOURCES.md",
+            "sha256": "bb4d7d48b88cf35811cdb0f9330d9d023636acb352d39be94627fb917f9c0810"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_SUMMON_RESERVATION.md",
+            "sha256": "416a259287508fb3c520da402fb02365af6df09f387d78b5e2fafe27a1a4956e"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "Full proposed R4 AI/reposition/pity matrix is broader than these features"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R05",
+      "title": "Một chạm",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R05"
+      },
+      "approvedAcceptance": "Thiếu tiền, max level, race, cancel, retry, protected item; manual/quick parity",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R05"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "Manual/quick/auto/offline transaction parity",
+          "Revision, receipts, budgets, reentry and cancellation guards"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/actions.js",
+            "sha256": "e7cb0bc438f576a5bb134a271a007721fd79485b29d6673bab25615d24cc3ad3"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-quick-transactions.test.js",
+            "sha256": "cfdf6b1f93f593adba3c1d6cfa088d24f4f217600251b6c44fe0610aa2a0a91c"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-scheduler.test.js",
+            "sha256": "359d1a276f4d3abc5f5ca197a00fda9e24fd3b270e5d351301ba3e3fc8fcf37d"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_DAO_BUILD_ATOMIC.md",
+            "sha256": "d1fc7cc18ee3f5a506cfbe39a23eabb9e2172947dd6c7a8497996ca37050ba49"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "All OPT/legacy trade routes have not been unified or certified against the new 400-record contract"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R06",
+      "title": "UI thống nhất",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R06"
+      },
+      "approvedAcceptance": "360px portrait, landscape, keyboard, reduced motion, không tràn, số liệu thật",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R06"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "Five mobile tabs, native enemy detail/focus controls and pure views",
+          "Historical responsive/20-unit hitbox proof exists"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/ui/master-skill-views.js",
+            "sha256": "8ce481bfed1c5d98472e1ea6177cd13662970c377a0378ade8b1436fb698f0d7"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_V0426_BROWSER_QA.json",
+            "sha256": "347a299dfde45c6218f11f2525cd244affe9750b3b12fd43c63ce7c935ce8e13"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-skills-runtime.test.js",
+            "sha256": "09a217f9f3cc4b51f68ad4a46b1410106772f40f322ac94c3824c9c2c408c7fa"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/sites-beta-ui.test.js",
+            "sha256": "ebadeb10e2f9e4a799ea12526279b02e0261c9ca1990af46ddda8b598dad81e7"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_R5_CHANGE_REVIEW.md",
+            "sha256": "0b7377db09c1866b1e9e1f7a76dd075fa3e39990f414a42942f199173d5e5164"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "This child did not run a new browser session",
+        "Historical report contains earlier release marker plus final-r2 subset; do not relabel all historical observations as a fresh exact-HEAD run",
+        "Contrast matrix and physical-device guarantees are unverified"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R07",
+      "title": "Trang bị",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R07"
+      },
+      "approvedAcceptance": "Không duplicate item, transfer, protected, set cap, equip owner compatibility",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R07"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "1257 item IDs including 992 gear",
+          "38 character slots, owner slots and 16 paid upgrade operations",
+          "176/880 independent added-gear recipe mappings pass"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/owner-catalog.js",
+            "sha256": "8f02aea03231027450e25779491873b820941de7f2c912ca81ef4e40f6a06f9b"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/owner-equipment.js",
+            "sha256": "e7b68be2cbf9d1403a4f6302473ce79dcb722cb8a34068a455410a261dfd745d"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-owner-economy.test.js",
+            "sha256": "335fecfe4f6ac83949f0991afdcd07d9c78da64a4a4a70327213d26a9fce8a29"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_GEAR_PRESET_PROTECTION.md",
+            "sha256": "f771594b16bc687974e3e8a9b8169718d5a637012685cd9f253a116e8fcb4382"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_DAO_BUILD_SLOTS.md",
+            "sha256": "da40a2dd29c455a815cbf3c4955335cb956e5c3c1ee977203f7da53b538dabc2"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_R5_CHANGE_REVIEW.md",
+            "sha256": "0b7377db09c1866b1e9e1f7a76dd075fa3e39990f414a42942f199173d5e5164"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "Weighted stat budget acceptance and broad new R4 extension semantics are not certified"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R08",
+      "title": "Kỹ năng",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R08"
+      },
+      "approvedAcceptance": "Target, resource, cooldown, combo, proc loop, online/offline parity",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R08"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "600 contracts, exact family allocation and eight mechanisms",
+          "Actual active/passive/talent/ultimate/trigger/sustain/domain/summon/link tests pass",
+          "120/600 independent contract samples pass"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/scripts/master/build-skill-catalog.mjs",
+            "sha256": "2f826dd336aef43cfb941fd20d9d06103c50dff97ba1207b9bc2e066273a69ff"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/skill-state.js",
+            "sha256": "37ba28660f24f1df88a3e335b9c07f1ffdbca80bfb3fb7cf2682c8ed1dff90a5"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/skill-combat.js",
+            "sha256": "856bf06225c175a8101272f14317521127862dcd78bb504d80fb209330c9e48a"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-skills-runtime.test.js",
+            "sha256": "09a217f9f3cc4b51f68ad4a46b1410106772f40f322ac94c3824c9c2c408c7fa"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/master-v32/SITE_LEGACY_SKILL_RESOURCES.md",
+            "sha256": "bb4d7d48b88cf35811cdb0f9330d9d023636acb352d39be94627fb917f9c0810"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "Not all 600 individual casts are separately exercised",
+        "Generated descriptions are not 600 independently written lore entries"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R09",
+      "title": "Tam Thập Linh Đan",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R09"
+      },
+      "approvedAcceptance": "180 grade combinations, cap5, expiry, BigInt, no double crit, no consume on reject",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R09"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "30 IDs ×6 grades all execute family rules",
+          "Five fixed doses, poison/resistance, BigInt and one RNG stream tested"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/cultivation-pill-catalog.js",
+            "sha256": "491f89996b12a032546fc240b128336e79a72945830442315e55c46cf60dc7a4"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/cultivation-pills.js",
+            "sha256": "f8aaa8ffd243b3e56863f48a8adcd255fcf0d76e3271b31a90516ce2351bf698"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/sites-cultivation-pills.test.js",
+            "sha256": "3499e5c568e29668f071137bb67a3a095ce1ef7f6c40a1addd4ab35e1669f121"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/sites-cultivation-pill-engine.test.js",
+            "sha256": "57610edbf5327bb62623778d97bc6fe20e74f5ec09f207b3449cc265faffd75a"
+          }
+        ],
+        "subsequentScopedEvidence": []
+      },
+      "acceptanceRemaining": [
+        "Divergent V0.5.0 pill catalog reconciliation remains a separate source task"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R10",
+      "title": "Linh thú/huyết mạch",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R10"
+      },
+      "approvedAcceptance": "Owner scope, swap, evolution, no duplicate growth, combat contribution",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R10"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "Owner growth, bloodline/stars/evolution costs and receipts",
+          "Six owner gear slots and real owned-skill casts",
+          "Exclusive expedition occupation tested"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/companion-development.js",
+            "sha256": "35f31998b57441a9c2645c874798ce5acc6d0ded4d5013627ffedc3fe4b07f03"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/pham-gioi/companions.js",
+            "sha256": "921b5b4a8df8c03b06e810f9ae6894723135519fc3817f9993001565a23ef4f6"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-owner-economy.test.js",
+            "sha256": "335fecfe4f6ac83949f0991afdcd07d9c78da64a4a4a70327213d26a9fce8a29"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-skills-runtime.test.js",
+            "sha256": "09a217f9f3cc4b51f68ad4a46b1410106772f40f322ac94c3824c9c2c408c7fa"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/pham-gioi-package-b.test.js",
+            "sha256": "eb25eb1fdff60ea507cebce25b624d2c2e4cb0483a99d0a4a39b6204ecade58f"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_COMPANION_INTEGRITY.md",
+            "sha256": "1266301e7e805fb67e20628365457cb2090eabf7c4993c9fff7be8abd5d18043"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "General production labor assignment not established"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R11",
+      "title": "Khôi lỗi",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R11"
+      },
+      "approvedAcceptance": "Energy bounds, repair cost, inactive action, offline parity",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R11"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "Six owner slots; original four retained",
+          "Actual active energy/durability payment, repair and recharge parity"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/companion-development.js",
+            "sha256": "35f31998b57441a9c2645c874798ce5acc6d0ded4d5013627ffedc3fe4b07f03"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/owner-catalog.js",
+            "sha256": "8f02aea03231027450e25779491873b820941de7f2c912ca81ef4e40f6a06f9b"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-owner-economy.test.js",
+            "sha256": "335fecfe4f6ac83949f0991afdcd07d9c78da64a4a4a70327213d26a9fce8a29"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/pham-gioi-package-b.test.js",
+            "sha256": "eb25eb1fdff60ea507cebce25b624d2c2e4cb0483a99d0a4a39b6204ecade58f"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_PUPPET_RECHARGE.md",
+            "sha256": "ebfa3b2c73f99ae4056bf2e1d50871722c5a3d3f7a1b1ede34abf6eb8bb63f49"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "Production puppet job assignment is not established"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R12",
+      "title": "Chiến linh",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R12"
+      },
+      "approvedAcceptance": "No proc recursion, soul cap, trigger deterministic",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R12"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "Soul capacity/payment, owner-specific stats and root-trigger receipts",
+          "Six owner slots"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/companion-development.js",
+            "sha256": "35f31998b57441a9c2645c874798ce5acc6d0ded4d5013627ffedc3fe4b07f03"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/skill-combat.js",
+            "sha256": "856bf06225c175a8101272f14317521127862dcd78bb504d80fb209330c9e48a"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-owner-economy.test.js",
+            "sha256": "335fecfe4f6ac83949f0991afdcd07d9c78da64a4a4a70327213d26a9fce8a29"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-skills-runtime.test.js",
+            "sha256": "09a217f9f3cc4b51f68ad4a46b1410106772f40f322ac94c3824c9c2c408c7fa"
+          }
+        ],
+        "subsequentScopedEvidence": []
+      },
+      "acceptanceRemaining": [
+        "Full per-spirit progression/balance matrix not certified"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R13",
+      "title": "Pháp bảo/trận pháp",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R13"
+      },
+      "approvedAcceptance": "Aura dedup, upkeep, swap out of combat, summon cap",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R13"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "Four gear slots each",
+          "Paid supports, exact expiry, highest shared aura and partition parity"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/companion-development.js",
+            "sha256": "35f31998b57441a9c2645c874798ce5acc6d0ded4d5013627ffedc3fe4b07f03"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/owner-equipment.js",
+            "sha256": "e7b68be2cbf9d1403a4f6302473ce79dcb722cb8a34068a455410a261dfd745d"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-owner-economy.test.js",
+            "sha256": "335fecfe4f6ac83949f0991afdcd07d9c78da64a4a4a70327213d26a9fce8a29"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-scheduler.test.js",
+            "sha256": "359d1a276f4d3abc5f5ca197a00fda9e24fd3b270e5d351301ba3e3fc8fcf37d"
+          }
+        ],
+        "subsequentScopedEvidence": []
+      },
+      "acceptanceRemaining": [
+        "Abode-context protection/production formation is not established"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R14",
+      "title": "Đạo thể/kinh mạch",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R14"
+      },
+      "approvedAcceptance": "No cycle, no bypass, no duplicate legacy bonus, cost atomic",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R14"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "20 meridians =12 primary+8 preserved legacy",
+          "Real physique XP and stat sources with prerequisite/resource guards"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/trait-sources.js",
+            "sha256": "280e02bffd73254af423a9d16b2c28c4de5aee8d006e02b0d1d0189791775460"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/progression.js",
+            "sha256": "0e34a67c11b08b7aa295e305922a6a42a913706fae0a7a58958525f6fbac6d24"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-stat-power.test.js",
+            "sha256": "c305e6f7e2c537a1bf81a1e46dd3c0173ee058d80b4652de5909b4e97a88e143"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/sites-master-progression.test.js",
+            "sha256": "b9c7146039af852f71be02c637409d7eb092f9646536ce898a5417fe3226f6f0"
+          }
+        ],
+        "subsequentScopedEvidence": []
+      },
+      "acceptanceRemaining": [
+        "Five-component root vector and complete potential/specialization systems are not established"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R15",
+      "title": "Bách Nghệ/kinh tế",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R15"
+      },
+      "approvedAcceptance": "Ledger conservation, reserve, failure costs, day1/7/30/90 simulation",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R15"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "1157 actual recipes with input/time/fee contracts",
+          "24 profession tool designs with isolated owner effects",
+          "Queue costs/failures/claim and bounded market spread tests"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/trades/production.js",
+            "sha256": "c1dcc5103dbb39e40a2f1c54baa369b6248794eeec1842d8b02a988dac3a6571"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/economy.js",
+            "sha256": "cd4f5fc097a687293b483ecd6205382570a9f0c4db002dc5ccc7810c3af8a979"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/MASTER_ECONOMY_SIMULATION.json",
+            "sha256": "40e2eaada18932cc513370896c16bb8cf6fbdf19d3216e1ba7eb43eb9a9b2619"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-owner-economy.test.js",
+            "sha256": "335fecfe4f6ac83949f0991afdcd07d9c78da64a4a4a70327213d26a9fce8a29"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/production.test.js",
+            "sha256": "6f209725821ad4d29a5867de7d121c4e96fe96e24eb14da0e25a989ed295ebde"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/economy.test.js",
+            "sha256": "243c4ec18effac6a87f028cf800f3c0e0371ae7329f3a9fa4e29062dffffe1b9"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_OPT_MATERIAL_INTEGRITY.md",
+            "sha256": "89efc3c4e0cd2f515a6f9c0d96948e9404ea7fc4f65a8795c7b9fe4b35f79a4a"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "Day1/7/30/90 report is a fixed late-game labor policy, not whole-game economic or 35% cultivation speed proof"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R16",
+      "title": "Sơn Hà/tông môn",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R16"
+      },
+      "approvedAcceptance": "Reachability, no orphan map, reward cap, no softlock",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R16"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "55 areas,300 enemies,110 trials,10 sects",
+          "22/110 sampled trials execute real battle completion and once-only payout"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/world-catalog.js",
+            "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/campaign.js",
+            "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/systems.js",
+            "sha256": "bb543aae03436e136e52e2fe6f50f6b572bd6d1958c72943d02bd18d92136bc2"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-campaign.test.js",
+            "sha256": "1463cd5f4d77daef8d2a2c4c22ba8d475987432c3ab641b17a4d4e34537ff86e"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/systems.test.js",
+            "sha256": "1f8666d80ec489b540ceb99aa95e7219114d0b8e8e18a27d8a16895154cf19d9"
+          }
+        ],
+        "subsequentScopedEvidence": []
+      },
+      "acceptanceRemaining": [
+        "Sect stipends/congress/resource wars and broader R4 NPC-faction relations remain unestablished"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R17",
+      "title": "Cốt truyện/đồ giám",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R17"
+      },
+      "approvedAcceptance": "Quest graph reachable, repeat dedup, old save unlock, no required unsupported owner",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R17"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "220 main,330 side,200 NPC runtime records",
+          "Whole FK/DAG check passes",
+          "44 main+66 side actual sampled event/claim/replay flows and40 actual NPC conversations pass"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/story.js",
+            "sha256": "ac01677d7994f131264660d7fc0355e7654881d02611b5d503ee3a5eb8413086"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/campaign-catalog.js",
+            "sha256": "a5b7ac28173ad5941160377bf88efaab15a33152ec7204411ce66f015eac5ce7"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/world-catalog.js",
+            "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/campaign.js",
+            "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-campaign.test.js",
+            "sha256": "1463cd5f4d77daef8d2a2c4c22ba8d475987432c3ab641b17a4d4e34537ff86e"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/sites-master-progression.test.js",
+            "sha256": "b9c7146039af852f71be02c637409d7eb092f9646536ce898a5417fe3226f6f0"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_STORY_ENDPOINTS.md",
+            "sha256": "ba078466744abce79cd809d985515fb69b322a6748ffe75f166174c75d728df2"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "Site still uses .04 completion and separate story/campaign namespaces",
+        "No certification of independently authored narratives, branching consequences or 200 relationship arcs",
+        "Candidate R17 IDs/versions are incompatible and require an explicit adapter"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R18",
+      "title": "Mỹ thuật",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R18"
+      },
+      "approvedAcceptance": "100% active IDs resolve, no missing file, cache update, license provenance",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R18"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "32 new WebP files hash/source/dimension checked",
+          "3591 logical bindings and lazy-cache/fallback guards verified"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/MASTER_ASSET_PACK_MANIFEST.json",
+            "sha256": "7e6ba3f87a9a24c47b68d5c02a889b325ae4272d0d1fcf3a887136801279dd2f"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/MASTER_ASSET_COVERAGE.json",
+            "sha256": "a366361f08e34d99b524d531793a4d4cdee9dd512737b3c3288668c3d1588aef"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/ui/master-art.js",
+            "sha256": "acd4a9441da250de3056e23d58b8f6d9747e58ed96984721e7fa94e0c4542769"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-assets.test.js",
+            "sha256": "b96f284361c855e7cd6b44899690e390be6f90a097936d0f976947f27f94a73f"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/master-asset-cache.test.js",
+            "sha256": "712b5c1c5742091f113111481ec457725fc0619481f5ba89f622e4c3b4895b17"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_R5_CHANGE_REVIEW.md",
+            "sha256": "0b7377db09c1866b1e9e1f7a76dd075fa3e39990f414a42942f199173d5e5164"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "377 candidate SVG mappings require additive integration, not replacing current role/region art",
+        "All16 puppet overlays and new audio/VFX not certified"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R19",
+      "title": "AUTO/offline/save",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R19"
+      },
+      "approvedAcceptance": "Crash/quota/future save/two tabs/clock jump/retry/step-vs-batch; no data loss",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R19"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "Save8, DB3, OPT6 and Beta ruleset fences",
+          "Unknown metadata and historical envelope preservation",
+          "Receipts, uneven partitions, forward-version rejection and failed-commit paths"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/storage.js",
+            "sha256": "d82625dc17551c9fa5a8ac0b6db3125950650b3530c86f5f968fc6d5448b571a"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/settle.js",
+            "sha256": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_V0426_BROWSER_QA.json",
+            "sha256": "347a299dfde45c6218f11f2525cd244affe9750b3b12fd43c63ce7c935ce8e13"
+          }
+        ],
+        "testFiles": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/sites-beta-storage.test.js",
+            "sha256": "b93926ded65c7227b9ab39351de4d21138d9c4caab79c8d03736849f160ac189"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/sites-beta-storage-offline.test.js",
+            "sha256": "31c5a069ce94eac63c2c45ff8f9f3b91d9d8d5d7049703e304744a0522ebbbe3"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/tests/sites-master-integration.test.js",
+            "sha256": "0d511eb93db4115b26783400cc7aaa2695d1f7bb482d4ec911bf973a366ea893"
+          }
+        ],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_MISSION_CLOCK.md",
+            "sha256": "5b75fedbeedb857cbafb32b427d9867172a2498cec02122e386837e43dcc49ed"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_R5_CHANGE_REVIEW.md",
+            "sha256": "0b7377db09c1866b1e9e1f7a76dd075fa3e39990f414a42942f199173d5e5164"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "Cross-reader Site/candidate compatibility fails",
+        "Historical browser two-client tests are not an OS-process crash guarantee",
+        "Do not transplant candidate storage.js or downgrade optimization6"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "MASTER-R20",
+      "title": "QA/Preview",
+      "namespace": "MASTER20",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_MASTER_V32_PARALLEL_01/master_v32/packages.tsv",
+        "sha256": "ea3a05a46102f8863270d81d922e7743c26be7e6fb832e462c4931ad30004593",
+        "section": "R20"
+      },
+      "approvedAcceptance": "No P0/P1, required CI green exact SHA, performance measured, backup readback, Preview verified; Beta not implied",
+      "implementationEvidence": {
+        "reusedAssessment": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/SITE_SCOPE_EVIDENCE.json",
+          "sha256": "dc57bc4edb89980ffe3fa4360fab98a82c2577337b1fb2b88935c2918c71e140",
+          "section": "master20.R20"
+        },
+        "assessmentSourceSHA": "89f45f209d249941141a7fed73ecb0fa2028c831",
+        "verifiedActualBehaviorAtAssessment": [
+          "Exact-HEAD full source suite rerun:702 pass,0 fail,0 skip",
+          "Independent20% catalog probes:172 actual event/receipt cases plus296 mapping cases all pass",
+          "Published runtime manifest and gameplay hash match source"
+        ],
+        "sourceFilesObservedNow": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/MASTER_20_ACCEPTANCE.md",
+            "sha256": "b7c448e13372163c69c4b08adbbf92fadb089768e6cb4efbe643005e855fa933"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/MASTER_20_RUNTIME_AUDIT.json",
+            "sha256": "2142511425ffaa6ba594e74fd46b48f5ce6863de0ca1c9470743f48db0ffaee4"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_V0426_WORKER_QA.json",
+            "sha256": "ce80ed38adea9ba968444dac73d8b86ebd1e21b23848881ca58ab4260a95d73b"
+          }
+        ],
+        "testFiles": [],
+        "subsequentScopedEvidence": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_R5_CHANGE_REVIEW.md",
+            "sha256": "0b7377db09c1866b1e9e1f7a76dd075fa3e39990f414a42942f199173d5e5164"
+          }
+        ]
+      },
+      "acceptanceRemaining": [
+        "No new deployment performed by this task",
+        "20 Master acceptance headings are not proof all400 later R4 records are complete",
+        "Current cross-branch migration and exact post-port Preview remain gates"
+      ],
+      "remainingCaveat": "These are limitations recorded by the immutable original assessment. Subsequent scoped evidence is listed separately and may close a specific defect; this report does not rerun or certify the entire Master package.",
+      "state": "IN_PROGRESS",
+      "historicalAssessmentStatus": "VERIFIED_EXISTING_FEATURES_WITH_LIMITS",
+      "wholePackageCompleteCertified": false,
+      "exactUltimateBacklogId": null
+    }
+  ],
+  "otherNamespaces": [
+    {
+      "id": "R17",
+      "title": "Cốt truyện Phàm Giới: 220 main /330 side /200 NPC",
+      "namespace": "MASTER_STORY_IMPLEMENTATION_BATCHES",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/repo/docs/master-v32/R17_FULL_IMPLEMENTATION.md",
+        "sha256": "7841b4b77a14212de8a1ba37983da187419c29ee2791e60e8b56b89aacdfe12e"
+      },
+      "implementationEvidence": {
+        "githubFork": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/master/story.js",
+            "sha256": "70b24b4b80b028a6ebb56ac0a94f2656ba6980c000eeeefef26bcb5e23417268"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/dist/game/master/story-r17-full.js",
+            "sha256": "7c39dd8f08ea54b2c626ae56b40aa9cf6a0525bb1dad0fdab3402fff9b71e32e"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/repo/tests/master-story-v3.test.js",
+            "sha256": "2bb03045a9d80f295c3fc055369b2067e005f7d311ad420b651685c969c0c182"
+          }
+        ],
+        "historicalCheckpoint": {
+          "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/library/TTPT_R17_1c2f783_CHECKPOINT(1).json",
+          "sha256": "3a04b0986fca45e4b15b039ba71ee8766698520d3ff6a0391263fce87c52c6b1"
+        },
+        "nativeSite": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/story.js",
+            "sha256": "ac01677d7994f131264660d7fc0355e7654881d02611b5d503ee3a5eb8413086"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/campaign-catalog.js",
+            "sha256": "a5b7ac28173ad5941160377bf88efaab15a33152ec7204411ce66f015eac5ce7"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/world-catalog.js",
+            "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/dist/game/site-master/chapter-policy.js",
+            "sha256": "fe2fb9dee5acfd23ee2950330e9a208857a7b5ebe87299bf645db028e5ca9c88"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r5/docs/SITES_R4_STORY_ENDPOINTS.md",
+            "sha256": "ba078466744abce79cd809d985515fb69b322a6748ffe75f166174c75d728df2"
+          }
+        ],
+        "currentEvidence": {
+          "path": "/workspace/scratch/1f6a0ee39d00/checkpoints/TTPT_SITE_d0176c8_20261211T102120+0700_EXECUTION_CHECKPOINT.json",
+          "sha256": "d595fcd3712a6b4d8c5f7ae7eb3bad29a8e042f884ef983732c42b33b8c19cd8"
+        },
+        "finding": "Fork R17 achieved the target catalog and its own story-v3 endpoint migration. Native Site uses its own44legacy+176campaign main IDs,330side and200NPC; the reviewed compatible adapter changes future chapter entitlement to existing .20 and preserves earned .04 rights. Do not replay old R17 content or replace Site namespaces with the fork."
+      },
+      "acceptanceRemaining": [
+        "Catalog count and endpoint compatibility are not a complete narrative-quality, natural pacing or full550quest acceptance certificate.",
+        "The Site and smaller GitHub fork remain distinct save/story architectures.",
+        "R4-17 in FEATURE_REGISTRY_400 is the AUTO/offline package; it is not this R17 story batch."
+      ],
+      "state": "VERIFIED",
+      "completionBoundary": "Reuse valid catalog/endpoint work; broader story acceptance remains open.",
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "R4-01-01..R4-20-20",
+      "title": "400 feature records in20R4 packages",
+      "namespace": "PHAM_GIOI_400_R4",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/expanded/TTPT_PHAM_GIOI_400_R4_MASTER_SPEC/TTPT-PHAM-GIOI-400-R4/FEATURE_REGISTRY_400.json",
+        "sha256": "285d552ffc3d60fe9fa85d6e81b8900c8bc49a8c1d5cedb076139690e60d7efe"
+      },
+      "implementationEvidence": {
+        "existingSemanticReports": [
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/R4_SEMANTIC_01_10_R3.json",
+            "sha256": "402847aaaa025d12c0e97b92db9eb025e2bb9c37cd9539ff43281d2d7bf06491"
+          },
+          {
+            "path": "/workspace/scratch/1f6a0ee39d00/release-audit/R4_SEMANTIC_11_20_R3.json",
+            "sha256": "59d26f129d484973cb77476916a425995008b50dba3a2aed67d2c2f412e0d7c5"
+          }
+        ],
+        "checkpointSummary": {
+          "semantic_reviewed": 400,
+          "unreviewed_exact_acceptances": 0,
+          "total_registry": 400,
+          "packages_reviewed": 20,
+          "classification_counts": {
+            "BLOCKED_MISSING_POLICY": 35,
+            "CONFLICT_REQUIRES_RECONCILIATION": 14,
+            "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME": 41,
+            "PARTIAL_RELATED_BEHAVIOR": 170,
+            "SUPPORTED_EXISTING_CONTRACT": 130,
+            "TEMPLATE_CONTENT_WITH_REAL_RUNTIME": 5,
+            "UNVERIFIED_ACCEPTANCE_DETAIL": 5
+          },
+          "full_feature_acceptance_certified_by_semantic_audit": 0,
+          "completion_percentage": null,
+          "note": "Every400record has a semantic review; none is automatically marked full acceptance by that read-only classification. Current implementation evidence is recorded separately. Original audit source SHAs preserved. Historical A-F/200/300 exact mapping remains incomplete."
+        }
+      },
+      "acceptanceRemaining": [
+        "All400 have a semantic review, not400 completed acceptance cases.",
+        "35 policy-blocked records and other partial/conflict/unverified classes remain; current scoped fixes are recorded separately.",
+        "The five design lanes A–E are not the six Ultimate A–F groups.",
+        "No authoritative task-by-task A–F→400 mapping recovered."
+      ],
+      "state": "IN_PROGRESS",
+      "exactUltimateBacklogId": null
+    },
+    {
+      "id": "HISTORICAL-A01/B01..B11/C01..C11",
+      "title": "Historical V0.1–V0.4.1 TASKS, not Ultimate",
+      "namespace": "LEGACY_VERSION_TASKS",
+      "source": {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/ultimate-af/DRIVE_TASKS_V041_READABLE.md",
+        "sha256": "88e55acb05b22709eb5d65447a1605c5cf1ca2eddebe5faccb0412b053a3584e"
+      },
+      "provider": {
+        "fileId": "19mLucO4X_DKZ1eeOXoUvk0klBDRFq2Yu",
+        "url": "https://drive.google.com/file/d/19mLucO4X_DKZ1eeOXoUvk0klBDRFq2Yu/view",
+        "representation": "Readable text returned by Drive; SHA256 binds that saved UTF-8 text, not an original archive byte claim."
+      },
+      "implementationEvidence": {
+        "finding": "Contains headings V0.4.0 A, B–C and D–F. Its A01 means V0.1.0 foundation/PWA; B and C IDs describe earlier releases. No A01.01/A01.02 or Ultimate definitions were found in the complete retrieved text."
+      },
+      "acceptanceRemaining": [
+        "Historical DONE/BLOCKED labels are not fresh acceptance of Ultimate work."
+      ],
+      "state": "VERIFIED",
+      "completionBoundary": "Verified namespace distinction only; do not reuse old A01 title for Ultimate A01.01."
+    }
+  ],
+  "namespaceRules": [
+    "Ultimate A–F task groups are not Gate A–I.",
+    "Ultimate A–F are not the R4 registry five lanes A–E.",
+    "MASTER-R01..20 are20Master packages, not the20R4 package IDs by numeric identity.",
+    "TTPT_POWER_001_300_catalog is300 stat definitions, not the missing300-upgrade proposal.",
+    "R17 story batches differ from R4-17 AUTO/offline and from old milestone counts in a historical checkpoint.",
+    "Historical V0.4.0 A/B–C/D–F headings do not establish the requested Ultimate backlog."
+  ],
+  "lookupEvidence": {
+    "path": "/workspace/scratch/1f6a0ee39d00/release-audit/ultimate-af/LOOKUP_RECEIPTS.json",
+    "sha256": "0a8de1994cddf5f82d88816c3c7ff18adb0a486c28f941e1d9687d6d170135eb"
+  },
+  "localSearchEvidence": {
+    "roots": [
+      "scope-audit",
+      "release-audit",
+      "checkpoints",
+      "repo/docs",
+      "scope-audit/baseline-d08d1b98/MASTER_PROMPT.md"
+    ],
+    "patterns": [
+      "A01[._]0[12]",
+      "backlog A[–-]F",
+      "Ultimate Completion",
+      "ULTIMATE_COMPLETION"
+    ],
+    "knownSourcesRead": [
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/repo/docs/master-v32/R4_SCOPE_RECONCILIATION.json",
+        "sha256": "340d312e17fa56b79379775dd13793efec058cbb7fa65797a49a6566c626d651",
+        "section": "backlogNamespaces.ultimateAF; reuseDecisions"
+      },
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/baseline-d08d1b98/MASTER_PROMPT.md",
+        "sha256": "f0f056e8b22e48bbb86e12c1f6319b577835981120503c0281e03b3644592ec4"
+      },
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/ultimate-af/DRIVE_HANDOVER_V041_READABLE.md",
+        "sha256": "3aebe015f609aadc7765e6851a881dfe8905b9b4ac77e731e96c97b70a676c18"
+      }
+    ],
+    "sourceLimit": "No private chat history was inferred. Broad ranked search is not absence proof; complete64nonmedia-file metadata inventory and identified Drive folders were also inspected. CURRENT.json default fetch supplied no readable content and is not counted as reviewed content."
+  },
+  "ciBoundary": {
+    "githubConsumerBatches": {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/ultimate-af/GITHUB_A01_SOURCE_CI_RECEIPT.json",
+      "sha256": "e9ac46cb722a6fc70b549865c2ccb070511fb7b70cf9a4710c105e4673a698ae"
+    },
+    "nativeSiteCandidate": {
+      "github_head": "240208315a878c18853387952482828ec32c2082",
+      "run_id": 48692588719,
+      "status": "SUCCESS freshly verified for GitHub240208; native Site does not inherit this CI verdict",
+      "site_remote_ci": "NOT_APPLICABLE: native Site repository has no configured remote GitHub Actions; local source/lint/build/Worker/browser gates recorded separately",
+      "do_not_reassign_github_ci_to_site_source": true,
+      "github_main_ref_verified": "dbf2566641b57ca17d4f0afd82e0be8283675577",
+      "refreshed_during_r5_checkpoint": true
+    },
+    "finding": "Native Site local/Worker/browser evidence is separate from GitHub Actions on the smaller R4 fork."
+  },
+  "verification": {
+    "runtimeEdits": 0,
+    "newTestsRun": 0,
+    "newCommits": 0,
+    "pushes": 0,
+    "publication": false,
+    "fullUltimateAFCompleted": false,
+    "fullMasterPackageAcceptanceAssigned": 0,
+    "full400AcceptanceAssigned": 0
+  },
+  "nextStep": "Retain completed bounded consumers and valid R17/asset work. Resume exact missing Ultimate task mapping only when the original A–F source is located or supplied; do not recreate its IDs from adjacent namespaces."
+}

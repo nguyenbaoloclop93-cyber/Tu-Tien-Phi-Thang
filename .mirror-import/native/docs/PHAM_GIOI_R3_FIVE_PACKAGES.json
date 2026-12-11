@@ -1,0 +1,235 @@
+{
+  "application_version": "0.4.24",
+  "release_id": "0.4.24-pham-gioi-r3-five-pack-r1",
+  "baseline_commit": "37432399c2d567ead107b140c9aa592e66245dc2",
+  "previous_runtime_commit": "e8ab50f2f1ced5fa9f7959565de64f6bf82adb94",
+  "scope": "Phàm Giới; existing systems and catalogs only; 65 remaining roadmap IDs",
+  "integration": "All five component packages are required together on the baseline; only the integrated full source is built and deployed. E owns common engine/storage/UI hooks. These are component archives, not five independent deployments.",
+  "save_contract": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 4,
+    "pham_gioi_version": 1,
+    "cultivation_ruleset": "beta-a69dd2d"
+  },
+  "packages": [
+    {
+      "id": "A",
+      "name": "Tu luyện, chiến đấu và trang bị",
+      "ids": [
+        "002",
+        "007",
+        "102",
+        "118",
+        "121",
+        "124",
+        "204"
+      ],
+      "description": "Dự báo có căn cứ, đo bạo kích, đầu tư và bảo vệ trang bị, tích lũy có điểm dừng.",
+      "requires": [
+        "B",
+        "C",
+        "D",
+        "E"
+      ],
+      "files": [
+        "dist/game/equipment.js",
+        "dist/game/pham-gioi/cultivation.js",
+        "dist/game/pham-gioi/cultivation-records.js",
+        "dist/game/pham-gioi/equipment.js",
+        "dist/game/pham-gioi/equipment-observations.js",
+        "dist/ui/pham-gioi-package-a.js",
+        "tests/pham-gioi-package-a.test.js",
+        "docs/PHAM_GIOI_R3_PACKAGE_A.md"
+      ]
+    },
+    {
+      "id": "B",
+      "name": "Điều hành đồng hành",
+      "ids": [
+        "027",
+        "030",
+        "036",
+        "040",
+        "125",
+        "131",
+        "133",
+        "137",
+        "139",
+        "141",
+        "143",
+        "146",
+        "147",
+        "225",
+        "227",
+        "228",
+        "229",
+        "232",
+        "233",
+        "240",
+        "241"
+      ],
+      "description": "Thân mật và hành vi, thám hiểm theo tuyến, năng lượng khôi lỗi, pháp bảo và thử thách có biên nhận.",
+      "requires": [
+        "A",
+        "C",
+        "D",
+        "E"
+      ],
+      "files": [
+        "dist/game/companions.js",
+        "dist/game/optimization/adapter.js",
+        "dist/game/pham-gioi/companions.js",
+        "dist/game/pham-gioi/companion-operations.js",
+        "dist/game/pham-gioi/companion-ledger.js",
+        "dist/ui/pham-gioi-package-b.js",
+        "tests/pham-gioi-package-b.test.js",
+        "docs/PHAM_GIOI_R3_PACKAGE_B.md"
+      ]
+    },
+    {
+      "id": "C",
+      "name": "Kinh tế và Tiên Đạo Các",
+      "ids": [
+        "055",
+        "059",
+        "063",
+        "150",
+        "153",
+        "160",
+        "163",
+        "256",
+        "264"
+      ],
+      "description": "Quan sát thu chi, kiểm chứng nguồn vật tư, dự báo kho, kế hoạch nâng hệ thống và thử thách vốn.",
+      "requires": [
+        "A",
+        "B",
+        "D",
+        "E"
+      ],
+      "files": [
+        "dist/game/pham-gioi/resources.js",
+        "dist/game/pham-gioi/economy-observations.js",
+        "dist/ui/pham-gioi-package-c.js",
+        "tests/pham-gioi-package-c.test.js",
+        "docs/PHAM_GIOI_R3_PACKAGE_C.md"
+      ]
+    },
+    {
+      "id": "D",
+      "name": "Kế hoạch, thử thách và tiến trình",
+      "ids": [
+        "067",
+        "072",
+        "076",
+        "077",
+        "079",
+        "080",
+        "083",
+        "085",
+        "088",
+        "165",
+        "178",
+        "183",
+        "186",
+        "274",
+        "276",
+        "286",
+        "287",
+        "295"
+      ],
+      "description": "Lịch Việt Nam, dự phòng, mẫu hiệu suất, mô phỏng, nhiệm vụ thích ứng và chuỗi sưu tập có chứng cứ.",
+      "requires": [
+        "A",
+        "B",
+        "C",
+        "E"
+      ],
+      "files": [
+        "dist/game/optimization/automation.js",
+        "dist/game/pham-gioi/workflows.js",
+        "dist/game/pham-gioi/workflow-policy.js",
+        "dist/game/pham-gioi/workflow-simulation.js",
+        "dist/game/pham-gioi/challenges.js",
+        "dist/game/pham-gioi/progress.js",
+        "dist/game/pham-gioi/progress-plans.js",
+        "dist/ui/pham-gioi-package-d.js",
+        "dist/ui/pham-gioi-package-d-progress.js",
+        "tests/pham-gioi-package-d-policy.test.js",
+        "tests/pham-gioi-package-d-progress.test.js",
+        "tests/pham-gioi-workflows.test.js",
+        "docs/PHAM_GIOI_R3_PACKAGE_D.md",
+        "docs/PHAM_GIOI_R3_PACKAGE_D_PROGRESS.md"
+      ]
+    },
+    {
+      "id": "E",
+      "name": "Trải nghiệm, dữ liệu và tích hợp",
+      "ids": [
+        "089",
+        "093",
+        "094",
+        "095",
+        "189",
+        "191",
+        "192",
+        "195",
+        "199",
+        "200"
+      ],
+      "description": "Tìm kiếm, thông báo, phím tắt, trình bày thích ứng, so sánh phục hồi và lớp tích hợp năm gói.",
+      "requires": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "files": [
+        "AGENTS.md",
+        "package.json",
+        "package-lock.json",
+        "dist/app.js",
+        "dist/index.html",
+        "dist/boot.js",
+        "dist/sw.js",
+        "dist/release.json",
+        "dist/game/data.js",
+        "dist/game/engine.js",
+        "dist/game/combat.js",
+        "dist/game/settle.js",
+        "dist/game/storage.js",
+        "dist/game/validate-adventure.js",
+        "dist/game/optimization/catalog.js",
+        "dist/game/optimization/state.js",
+        "dist/ui/views.js",
+        "dist/ui/pham-gioi-actions.js",
+        "dist/ui/pham-gioi-views.js",
+        "dist/ui/ui-assistance.js",
+        "dist/ui/pham-gioi-package-e.js",
+        "dist/pham-gioi-package-e.css",
+        "tests/pham-gioi-package-e.test.js",
+        "tests/pham-gioi-five-pack-save.test.js",
+        "tests/sites-beta-storage-browser.js",
+        "tests/sites-cultivation-data.test.js",
+        "scripts/package-five-packages.mjs",
+        "docs/PHAM_GIOI_R3_PACKAGE_E.md",
+        "docs/PHAM_GIOI_R3_PACKAGING.md",
+        "docs/PHAM_GIOI_R3_FIVE_PACKAGES.json",
+        "docs/PHAM_GIOI_R3_INDEX.md",
+        "docs/PHAM_GIOI_R3_TACTICS.md",
+        "docs/PHAM_GIOI_R3_RESOURCES.md",
+        "docs/PHAM_GIOI_R3_PROGRESS.md",
+        "docs/PHAM_GIOI_R3_CORE.md",
+        "docs/SITES_R3_FIVE_QA.md",
+        "docs/SITES_R3_FIVE_QA_BROWSER.json",
+        "docs/SITES_R3_FIVE_QA_WORKER.json",
+        "docs/SITES_R3_FIVE_QA_COVERAGE.json",
+        "docs/SITES_R3_FIVE_QA_TESTS.log",
+        "docs/SITES_RUNTIME_MANIFEST.json",
+        "docs/SITES_CHECKPOINT.json",
+        "docs/SITES_R3_FIVE_PUBLICATION.json"
+      ]
+    }
+  ]
+}

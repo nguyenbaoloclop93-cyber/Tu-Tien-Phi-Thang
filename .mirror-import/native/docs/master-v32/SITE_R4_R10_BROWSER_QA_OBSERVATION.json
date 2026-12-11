@@ -1,0 +1,1351 @@
+{
+  "kind": "SITE_R4_R10_RECOVERY_BROWSER_OBSERVATION",
+  "runtime_source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+  "qa_execution_head": "511e9520a653612828849149c8ac1d75f9b44c3f",
+  "release": "0.4.27-site-r4-r10-recovery",
+  "execution": {
+    "status": "PASS",
+    "attempt_on_new_recovery_source": 1,
+    "passed": 123,
+    "failed": 0,
+    "retained_r8_top_level": 115,
+    "new_grouped_checks": 8,
+    "started_at": "2026-12-11T04:14:41.184Z",
+    "finished_at": "2026-12-11T04:15:24.101Z",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "origin": "http://127.0.0.1:4173",
+    "runtime_prefix": "/site-r4-qa-cabd63cd7e752b68/",
+    "synthetic_only": true,
+    "separate_top_level_writer_tab": true,
+    "caught_runner_errors": [],
+    "browser_activity_closed": true
+  },
+  "source_start": {
+    "source": {
+      "sha256": "a5e1059778d8947858b846953437e33b6ef807a165aa7bcb06d06166b1e3f490",
+      "files": 620
+    },
+    "gitHead": "511e9520a653612828849149c8ac1d75f9b44c3f",
+    "harnessSHA256": "eda45aaec7d51fa3cd64c406196043f1a7dbbd178b7f0da32726acc662139b51",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T04:14:41.175Z"
+  },
+  "source_end": {
+    "source": {
+      "sha256": "a5e1059778d8947858b846953437e33b6ef807a165aa7bcb06d06166b1e3f490",
+      "files": 620
+    },
+    "gitHead": "511e9520a653612828849149c8ac1d75f9b44c3f",
+    "harnessSHA256": "eda45aaec7d51fa3cd64c406196043f1a7dbbd178b7f0da32726acc662139b51",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T04:15:24.309Z"
+  },
+  "runtime_binding": {
+    "direct_files": 620,
+    "direct_sha256": "a5e1059778d8947858b846953437e33b6ef807a165aa7bcb06d06166b1e3f490",
+    "http_hashed_manifest_files": 619,
+    "manifest_runtime_sha256": "82fcded463b3d6b70924b93b56283bfec3c11783c20a320df87ecda39e9e87d4",
+    "executed_harness_sha256": "eda45aaec7d51fa3cd64c406196043f1a7dbbd178b7f0da32726acc662139b51",
+    "storage_harness_sha256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "head_runtime_harness_unchanged_during_run": true,
+    "raw_report_sha256": "b6e80c4b293c2c38e7b30044114e97abc9f0977ffda017f9b34e3b2787b5fe73"
+  },
+  "delta_evidence": [
+    {
+      "name": "Companion material UI keeps crafted lots valid and refuses protected debits in real IndexedDB",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "crafted": {
+          "recipe": "brew_essence",
+          "produced": 2,
+          "quality": 2,
+          "marksBefore": [
+            5,
+            8
+          ],
+          "remainingMark": 8,
+          "fee": 180,
+          "oneEssenceConsumed": true,
+          "ownerLedgerValid": true,
+          "unchangedRNGAndProfessionXP": true,
+          "exactBackup": true,
+          "readReloadPreviewImportValid": true,
+          "originalImportSourceArchived": true,
+          "operationReceiptReplayNoWrite": true
+        },
+        "protectedCases": [
+          {
+            "op": "petBreak",
+            "item": "beastCore",
+            "protection": "locked",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "petBreak",
+            "item": "beastCore",
+            "protection": "star",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "petRarity",
+            "item": "beastCore",
+            "protection": "locked",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "petRarity",
+            "item": "beastCore",
+            "protection": "star",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "petGear",
+            "item": "mat01",
+            "protection": "locked",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "petGear",
+            "item": "mat01",
+            "protection": "star",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "puppetUnlock",
+            "item": "mat01",
+            "protection": "locked",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "puppetUnlock",
+            "item": "mat01",
+            "protection": "star",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "puppetTrain",
+            "item": "mat01",
+            "protection": "locked",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "puppetTrain",
+            "item": "mat01",
+            "protection": "star",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "puppetTier",
+            "item": "mat01",
+            "protection": "locked",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "puppetTier",
+            "item": "mat01",
+            "protection": "star",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "puppetRarity",
+            "item": "mat20",
+            "protection": "locked",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "puppetRarity",
+            "item": "mat20",
+            "protection": "star",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "puppetGear",
+            "item": "mat01",
+            "protection": "locked",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "puppetGear",
+            "item": "mat01",
+            "protection": "star",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "formUpgrade",
+            "item": "mat01",
+            "protection": "locked",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "formUpgrade",
+            "item": "mat01",
+            "protection": "star",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "artRefine",
+            "item": "mat01",
+            "protection": "locked",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "artRefine",
+            "item": "mat01",
+            "protection": "star",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "artAwaken",
+            "item": "essence",
+            "protection": "locked",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "op": "artAwaken",
+            "item": "essence",
+            "protection": "star",
+            "canonicalUIRefused": true,
+            "entireEnvelopeUnchanged": true
+          }
+        ],
+        "favoriteCraftedLotRefusedWithoutWrite": true,
+        "manualRare": [
+          {
+            "grade": 4,
+            "explicitManualAllowed": true,
+            "validLedgerAfterDebit": true
+          },
+          {
+            "grade": 5,
+            "explicitManualAllowed": true,
+            "validLedgerAfterDebit": true
+          }
+        ],
+        "mixedManualOrder": {
+          "ungradedThenGrades": [
+            1,
+            2
+          ],
+          "rareGradesKept": [
+            4,
+            5
+          ],
+          "fee": 540,
+          "qualityAndMarksValid": true
+        },
+        "unknownFieldsPreserved": true,
+        "path": "Actual companion controller via settleSlot for crafted/protected cases; explicit canonical manual mutations for rare/mixed controls. A new manual tap may advance again; only an identical DB operation receipt is asserted idempotent."
+      }
+    },
+    {
+      "name": "AUTO-18 crafted material debit saves once online and offline while stop conditions preserve gameplay",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "cases": [
+          {
+            "offline": false,
+            "fee": 180,
+            "consumed": 1,
+            "remainingQuality2": 1,
+            "remainingMark": 8,
+            "exactBackup": true,
+            "validReload": true,
+            "operationReceiptNoWrite": true,
+            "sameAndLowerTimeCurrentUnchanged": true,
+            "targetReachedPreventsNextDebit": true
+          },
+          {
+            "offline": true,
+            "fee": 180,
+            "consumed": 1,
+            "remainingQuality2": 1,
+            "remainingMark": 8,
+            "exactBackup": true,
+            "validReload": true,
+            "operationReceiptNoWrite": true,
+            "sameAndLowerTimeCurrentUnchanged": true,
+            "targetReachedPreventsNextDebit": true
+          }
+        ],
+        "stops": [
+          {
+            "condition": "paused",
+            "successfulActions": 0,
+            "noGameplayDebit": true,
+            "sameTimeCurrentUnchanged": true
+          },
+          {
+            "condition": "locked",
+            "successfulActions": 0,
+            "noGameplayDebit": true,
+            "sameTimeCurrentUnchanged": true
+          },
+          {
+            "condition": "star",
+            "successfulActions": 0,
+            "noGameplayDebit": true,
+            "sameTimeCurrentUnchanged": true
+          },
+          {
+            "condition": "favorite",
+            "successfulActions": 0,
+            "noGameplayDebit": true,
+            "sameTimeCurrentUnchanged": true
+          },
+          {
+            "condition": "rare",
+            "successfulActions": 0,
+            "noGameplayDebit": true,
+            "sameTimeCurrentUnchanged": true
+          }
+        ],
+        "saveVersion": 8,
+        "databaseVersion": 3,
+        "optimizationVersion": 6,
+        "fixture": "Existing recipe handlers produce the ordinary marked lots; rare stop stock is provisioned through canonical give. Scheduler control reasons and nextAt may change on a denied attempt; gameplay fields and successful counters are compared separately."
+      }
+    },
+    {
+      "name": "System material controls preserve crafted lots, reject locked inputs and retain explicit manual permissions",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "crafted": {
+          "recipe": "brew_essence",
+          "initial": 4,
+          "gradesBefore": {
+            "1": 2,
+            "2": 2
+          },
+          "marksBefore": {
+            "1": {
+              "3": 1,
+              "6": 1
+            },
+            "2": {
+              "9": 2
+            }
+          },
+          "firstFee": 18,
+          "firstRemaining": 3,
+          "lowestMark3Consumed": true,
+          "secondManualTapFee": 26,
+          "secondRemaining": 2,
+          "exactBackup": true,
+          "readerPreviewImportValid": true,
+          "sourceArchived": true,
+          "operationReceiptNoWrite": true,
+          "recipeReceiptRetryNoWrite": true,
+          "RNGAndProfessionXPUnchanged": true
+        },
+        "locked": [
+          {
+            "op": "rootRefine",
+            "item": "essence",
+            "disabled": true,
+            "forgedCommandNoWrite": true,
+            "readOnlyUI": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "op": "marrowCleanse",
+            "item": "herb",
+            "disabled": true,
+            "forgedCommandNoWrite": true,
+            "readOnlyUI": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "op": "caveUpgrade",
+            "item": "mat01",
+            "disabled": true,
+            "forgedCommandNoWrite": true,
+            "readOnlyUI": true,
+            "widths": [
+              320,
+              375
+            ]
+          }
+        ],
+        "manual": [
+          {
+            "op": "rootRefine",
+            "permission": "star",
+            "grade": 2,
+            "consumed": 1,
+            "fee": 18,
+            "manualAllowed": true,
+            "qualityAndMarksValid": true
+          },
+          {
+            "op": "rootRefine",
+            "permission": "favorite",
+            "grade": 2,
+            "consumed": 1,
+            "fee": 18,
+            "manualAllowed": true,
+            "qualityAndMarksValid": true
+          },
+          {
+            "op": "rootRefine",
+            "permission": "grade4",
+            "grade": 4,
+            "consumed": 1,
+            "fee": 18,
+            "manualAllowed": true,
+            "qualityAndMarksValid": true
+          },
+          {
+            "op": "rootRefine",
+            "permission": "grade5",
+            "grade": 5,
+            "consumed": 1,
+            "fee": 18,
+            "manualAllowed": true,
+            "qualityAndMarksValid": true
+          },
+          {
+            "op": "marrowCleanse",
+            "permission": "ungraded",
+            "grade": null,
+            "consumed": 2,
+            "fee": 20,
+            "manualAllowed": true,
+            "qualityAndMarksValid": true
+          },
+          {
+            "op": "marrowCleanse",
+            "permission": "star",
+            "grade": null,
+            "consumed": 2,
+            "fee": 20,
+            "manualAllowed": true,
+            "qualityAndMarksValid": true
+          },
+          {
+            "op": "caveUpgrade",
+            "permission": "ungraded",
+            "grade": null,
+            "consumed": 1,
+            "fee": 100,
+            "manualAllowed": true,
+            "qualityAndMarksValid": true
+          },
+          {
+            "op": "caveUpgrade",
+            "permission": "star",
+            "grade": null,
+            "consumed": 1,
+            "fee": 100,
+            "manualAllowed": true,
+            "qualityAndMarksValid": true
+          }
+        ],
+        "lowCave": [
+          {
+            "level": 0,
+            "materialConsumed": 0,
+            "lockedMaterialPreserved": true,
+            "fee": 25,
+            "enabled": true
+          },
+          {
+            "level": 1,
+            "materialConsumed": 0,
+            "lockedMaterialPreserved": true,
+            "fee": 50,
+            "enabled": true
+          },
+          {
+            "level": 2,
+            "materialConsumed": 0,
+            "lockedMaterialPreserved": true,
+            "fee": 75,
+            "enabled": true
+          }
+        ],
+        "insufficientCurrencyNoWrite": true,
+        "manualNotApplicable": [
+          {
+            "items": [
+              "herb",
+              "mat01"
+            ],
+            "permissions": [
+              "trades.favorite",
+              "grade4",
+              "grade5"
+            ],
+            "reason": "Base items are outside trades.catalog; their quality/favorite ledgers would be invalid. Ungraded and bagStars controls are tested."
+          }
+        ],
+        "policy": "Manual systems reject journey.locked only. Valid essence favorites/grades4/5 and all three bagStars controls remain permitted; catalog restrictions still apply. Companion protection policy is separate.",
+        "scope": "Actual systems view markup and systemsControls handlers via settleSlot/real editSlot. These are synthetic controller fixtures, not an end-to-end main-app click journey."
+      }
+    },
+    {
+      "name": "Expanded companion feeding and legacy eggs preserve graded inventory through real save transactions",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "food": "herb04_hoi_xuan",
+        "beast": "pet04_truc_thu",
+        "cases": [
+          {
+            "grade": 0,
+            "consumed": 2,
+            "fee": 2,
+            "bondGain": 5,
+            "qiGain": 50,
+            "validReader": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true
+          },
+          {
+            "grade": 2,
+            "consumed": 2,
+            "fee": 2,
+            "bondGain": 5,
+            "qiGain": 50,
+            "validReader": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true
+          },
+          {
+            "grade": 4,
+            "consumed": 2,
+            "fee": 2,
+            "bondGain": 5,
+            "qiGain": 50,
+            "validReader": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true
+          },
+          {
+            "grade": 5,
+            "consumed": 2,
+            "fee": 2,
+            "bondGain": 5,
+            "qiGain": 50,
+            "validReader": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true
+          }
+        ],
+        "refusals": [
+          {
+            "failure": "locked",
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "failure": "star",
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "failure": "missingFood",
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "failure": "missingSecondMaterial",
+            "entireEnvelopeUnchanged": true
+          },
+          {
+            "failure": "stones",
+            "entireEnvelopeUnchanged": true
+          }
+        ],
+        "mixedFavorite": {
+          "manualAllowed": true,
+          "ungradedThenGrade1Consumed": true,
+          "remaining": {
+            "3": 1,
+            "5": 2
+          },
+          "RNGUnchanged": true
+        },
+        "gradedLegacyEgg": {
+          "id": "egg_pet04_truc_thu",
+          "grade": 2,
+          "consumed": 1,
+          "noCurrencyCost": true,
+          "validQualityLedger": true,
+          "exactBackup": true,
+          "receiptNoWrite": true
+        },
+        "exportImportGrade2Valid": true,
+        "unknownFieldsPreserved": true,
+        "path": "Existing expansion handlers and shared debit through real settleSlot/editSlot. Stock/levels are provisioned; natural acquisition progression is not claimed."
+      }
+    },
+    {
+      "name": "Novice locked-material gates refuse writes and show the actual bag-unlock guidance",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "cases": [
+          {
+            "stage": 0,
+            "level": 0,
+            "locked": "herb",
+            "quoteNotReady": true,
+            "breakButtonDisabled": true,
+            "sourceLabel": "Mở khóa nguyên liệu trong Túi đồ",
+            "actualSourceControllerRoutesBag": true,
+            "wholeEnvelopeUnchanged": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "stage": 1,
+            "level": 4,
+            "locked": "mat01",
+            "quoteNotReady": true,
+            "breakButtonDisabled": true,
+            "sourceLabel": "Mở khóa nguyên liệu trong Túi đồ",
+            "actualSourceControllerRoutesBag": true,
+            "wholeEnvelopeUnchanged": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "stage": 1,
+            "level": 8,
+            "locked": "herb",
+            "quoteNotReady": true,
+            "breakButtonDisabled": true,
+            "sourceLabel": "Mở khóa nguyên liệu trong Túi đồ",
+            "actualSourceControllerRoutesBag": true,
+            "wholeEnvelopeUnchanged": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "stage": 1,
+            "level": 8,
+            "locked": "mat01",
+            "quoteNotReady": true,
+            "breakButtonDisabled": true,
+            "sourceLabel": "Mở khóa nguyên liệu trong Túi đồ",
+            "actualSourceControllerRoutesBag": true,
+            "wholeEnvelopeUnchanged": true,
+            "widths": [
+              320,
+              375
+            ]
+          }
+        ],
+        "controls": [
+          {
+            "fromLevel": 0,
+            "toLevel": 1,
+            "requirements": [
+              {
+                "id": "herb",
+                "count": 1
+              }
+            ],
+            "starredManualMaterialAllowed": true,
+            "unrelatedLockPreserved": true,
+            "currencyAndRNGUnchanged": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true
+          },
+          {
+            "fromLevel": 8,
+            "toLevel": 9,
+            "requirements": [
+              {
+                "id": "mat01",
+                "count": 3
+              },
+              {
+                "id": "herb",
+                "count": 1
+              }
+            ],
+            "starredManualMaterialAllowed": true,
+            "unrelatedLockPreserved": false,
+            "currencyAndRNGUnchanged": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true
+          }
+        ],
+        "saveVersion": 8,
+        "databaseVersion": 3,
+        "policy": "Only required journey.locked items block these novice manual gates; starred materials and unrelated locks preserve existing permissions.",
+        "scope": "Actual cultivation view and preparationSource controller for bag guidance; canonical breakthrough and novice spend through real DB transactions. No natural-progression duration claim."
+      }
+    },
+    {
+      "name": "Saved UTC7 countdown renders purely and fences only future-period controls across mobile widths",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "calendar": "UTC+7",
+        "legacyDisplayWithoutPersistedAdoption": true,
+        "renderDoesNotReadWallClock": true,
+        "deepFrozenCallerAndRawEnvelopePure": true,
+        "widths": [
+          320,
+          375,
+          768,
+          1366
+        ],
+        "dailyBoundary": {
+          "before": "00:00:01",
+          "after10000ms": "23:59:51"
+        },
+        "backwardTimeCurrentUnchanged": true,
+        "mondayBoundary": {
+          "daily": "1 ngày 00:00:00",
+          "weekly": "7 ngày 00:00:00"
+        },
+        "futureCases": [
+          {
+            "futureScope": "daily",
+            "disabledControls": 8,
+            "currentScopeControlsRemainEnabled": true,
+            "forgedFutureClaimNoWrite": true,
+            "currentClaimReward": 140,
+            "futureBucketPreserved": true,
+            "arrivalReenablesExistingDailyProgress": true
+          },
+          {
+            "futureScope": "weekly",
+            "disabledControls": 6,
+            "currentScopeControlsRemainEnabled": true,
+            "forgedFutureClaimNoWrite": true,
+            "currentClaimReward": 25,
+            "futureBucketPreserved": true,
+            "arrivalReenablesExistingDailyProgress": false
+          }
+        ],
+        "clockWarning": {
+          "text": "Đồng hồ đang lùi. Tiến trình sẽ tiếp tục từ mốc đã lưu.",
+          "canonicalBackwardSettlement": true,
+          "onceDuringBackwardEpisode": true,
+          "noGameplayRewardOrTimestampChange": true,
+          "actualLogViewVisibleAt": [
+            320,
+            375
+          ],
+          "readOnlyRender": true,
+          "fixtureWarmedThroughRealEditSlot": true,
+          "fullExpansionIncludedInEquality": true
+        },
+        "scope": "Actual codex markup and controller mutations with synthetic saved periods; natural waiting until midnight is not claimed. Fresh clock fixture receives its normal writer discovery initialization before the clock comparison."
+      }
+    },
+    {
+      "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "cases": [
+          {
+            "scenario": "future daily quest / current weekly quest",
+            "offline": false,
+            "previewPure": true,
+            "canonicalManualGameplayParity": true,
+            "manualControlUsesRealEditSlot": true,
+            "normalizedIdentityOnly": true,
+            "fullExpansionCompared": true,
+            "futureBucketUnchanged": true,
+            "oneSchedulerClaim": true,
+            "zeroCurrencyDebit": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true,
+            "sameAndLowerTimeCurrentUnchanged": true
+          },
+          {
+            "scenario": "future daily quest / current weekly quest",
+            "offline": true,
+            "previewPure": true,
+            "canonicalManualGameplayParity": true,
+            "manualControlUsesRealEditSlot": true,
+            "normalizedIdentityOnly": true,
+            "fullExpansionCompared": true,
+            "futureBucketUnchanged": true,
+            "oneSchedulerClaim": true,
+            "zeroCurrencyDebit": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true,
+            "sameAndLowerTimeCurrentUnchanged": true
+          },
+          {
+            "scenario": "future weekly quest / current daily chest",
+            "offline": false,
+            "previewPure": true,
+            "canonicalManualGameplayParity": true,
+            "manualControlUsesRealEditSlot": true,
+            "normalizedIdentityOnly": true,
+            "fullExpansionCompared": true,
+            "futureBucketUnchanged": true,
+            "oneSchedulerClaim": true,
+            "zeroCurrencyDebit": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true,
+            "sameAndLowerTimeCurrentUnchanged": true
+          },
+          {
+            "scenario": "future weekly quest / current daily chest",
+            "offline": true,
+            "previewPure": true,
+            "canonicalManualGameplayParity": true,
+            "manualControlUsesRealEditSlot": true,
+            "normalizedIdentityOnly": true,
+            "fullExpansionCompared": true,
+            "futureBucketUnchanged": true,
+            "oneSchedulerClaim": true,
+            "zeroCurrencyDebit": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true,
+            "sameAndLowerTimeCurrentUnchanged": true
+          },
+          {
+            "scenario": "future daily chest / current weekly chest",
+            "offline": false,
+            "previewPure": true,
+            "canonicalManualGameplayParity": true,
+            "manualControlUsesRealEditSlot": true,
+            "normalizedIdentityOnly": true,
+            "fullExpansionCompared": true,
+            "futureBucketUnchanged": true,
+            "oneSchedulerClaim": true,
+            "zeroCurrencyDebit": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true,
+            "sameAndLowerTimeCurrentUnchanged": true
+          },
+          {
+            "scenario": "future daily chest / current weekly chest",
+            "offline": true,
+            "previewPure": true,
+            "canonicalManualGameplayParity": true,
+            "manualControlUsesRealEditSlot": true,
+            "normalizedIdentityOnly": true,
+            "fullExpansionCompared": true,
+            "futureBucketUnchanged": true,
+            "oneSchedulerClaim": true,
+            "zeroCurrencyDebit": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true,
+            "sameAndLowerTimeCurrentUnchanged": true
+          },
+          {
+            "scenario": "future weekly chest / current legacy main",
+            "offline": false,
+            "previewPure": true,
+            "canonicalManualGameplayParity": true,
+            "manualControlUsesRealEditSlot": true,
+            "normalizedIdentityOnly": true,
+            "fullExpansionCompared": true,
+            "futureBucketUnchanged": true,
+            "oneSchedulerClaim": true,
+            "zeroCurrencyDebit": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true,
+            "sameAndLowerTimeCurrentUnchanged": true
+          },
+          {
+            "scenario": "future weekly chest / current legacy main",
+            "offline": true,
+            "previewPure": true,
+            "canonicalManualGameplayParity": true,
+            "manualControlUsesRealEditSlot": true,
+            "normalizedIdentityOnly": true,
+            "fullExpansionCompared": true,
+            "futureBucketUnchanged": true,
+            "oneSchedulerClaim": true,
+            "zeroCurrencyDebit": true,
+            "exactBackup": true,
+            "operationReceiptNoWrite": true,
+            "sameAndLowerTimeCurrentUnchanged": true
+          }
+        ],
+        "futureOnly": [
+          {
+            "scope": "daily",
+            "pureUnavailablePreview": true,
+            "noReward": true,
+            "noSuccessfulCounter": true,
+            "fullExpansionCompared": true
+          },
+          {
+            "scope": "weekly",
+            "pureUnavailablePreview": true,
+            "noReward": true,
+            "noSuccessfulCounter": true,
+            "fullExpansionCompared": true
+          }
+        ],
+        "arrival": {
+          "dailyReward": 25,
+          "once": true,
+          "purePreview": true,
+          "replayCurrentUnchanged": true
+        },
+        "settled": [
+          {
+            "offline": false,
+            "elapsedMs": 7500,
+            "weeklyReward": 140,
+            "futureDailyKept": true,
+            "oneClaim": true,
+            "exactBackup": true,
+            "repeatedEndpointCurrentUnchanged": true
+          },
+          {
+            "offline": true,
+            "elapsedMs": 7500,
+            "weeklyReward": 140,
+            "futureDailyKept": true,
+            "oneClaim": true,
+            "exactBackup": true,
+            "repeatedEndpointCurrentUnchanged": true
+          }
+        ],
+        "saveVersion": 8,
+        "databaseVersion": 3,
+        "fixture": "Provisioned mission progress and periods. Both compared manual/AUTO actions use real writers; only slot identity and scheduler automation/journal are normalized. Full expansion collections, rewards and all other gameplay fields remain in comparison. A no-op write initializes each fresh fixture before measurement."
+      }
+    },
+    {
+      "name": "Exact forest guide portrait decodes, preserves role fallback and renders without save writes",
+      "status": "PASS",
+      "detail": {
+        "id": "master.npc.forest.guide",
+        "path": "./assets/npc/tong-an-v1.webp",
+        "intrinsic": [
+          256,
+          256
+        ],
+        "card": 80,
+        "widths": [
+          {
+            "viewport": 320,
+            "frame": [
+              80,
+              80
+            ],
+            "image": [
+              78,
+              78
+            ],
+            "nameVisible": true
+          },
+          {
+            "viewport": 375,
+            "frame": [
+              80,
+              80
+            ],
+            "image": [
+              78,
+              78
+            ],
+            "nameVisible": true
+          }
+        ],
+        "checks": [
+          {
+            "name": "Actual forest NPC card and talk action remain available",
+            "status": "PASS"
+          },
+          {
+            "name": "Exact NPC marker is separate from item and enemy markers",
+            "status": "PASS"
+          },
+          {
+            "name": "Exact guide WebP naturally decodes to 256 by 256",
+            "status": "PASS"
+          },
+          {
+            "name": "Loaded exact portrait is visible",
+            "status": "PASS"
+          },
+          {
+            "name": "Loaded exact portrait hides its fallback glyph",
+            "status": "PASS"
+          },
+          {
+            "name": "Another guide retains the existing shared role portrait",
+            "status": "PASS"
+          },
+          {
+            "name": "Requested exact portrait is stored in the release cache",
+            "status": "PASS"
+          },
+          {
+            "name": "Failed exact portrait clears ready state and is hidden",
+            "status": "PASS"
+          },
+          {
+            "name": "Failed exact portrait restores its compass glyph",
+            "status": "PASS"
+          },
+          {
+            "name": "Failure retains the requested source without a secondary portrait retry",
+            "status": "PASS"
+          },
+          {
+            "name": "Cached redraw restores exact portrait visibility",
+            "status": "PASS"
+          },
+          {
+            "name": "Rendering and image lifecycle preserve character and raw envelope",
+            "status": "PASS"
+          }
+        ],
+        "passed": 12,
+        "failed": 0,
+        "cachedBeforeCheck": false,
+        "lazyOnly": true,
+        "cacheAfterRequestedDecode": true,
+        "stateUnchanged": true,
+        "existingRoleArtPreserved": true,
+        "expectedHTTPFailure": "/_qa/intentional-missing-tong-an-npc.webp",
+        "scope": "Explicit eager decode verifies the requested image and release cache. Earlier forest UI may already have requested it; this case does not assert an initially empty cache or natural viewport lazy activation. Only three NPCs have dedicated portraits."
+      }
+    },
+    {
+      "name": "Site PWA precaches shell and caches item SVG only after demand",
+      "status": "PASS",
+      "detail": {
+        "release": "0.4.27-site-r4-r10-recovery",
+        "cache": "tu-tien-shell-0.4.27-site-r4-r10-recovery",
+        "precacheCount": 191,
+        "lazySVG": 377,
+        "lazyWebP": 50,
+        "firstDemand": "./assets/items/anThanHuongNang.svg",
+        "identityExcluded": true
+      }
+    },
+    {
+      "name": "All377 Site item SVGs decode with overlay badges and broken-source fallback",
+      "status": "PASS",
+      "detail": {
+        "mappedIds": 377,
+        "decoded": 377,
+        "badgePreserved": true,
+        "missingImageFallback": true,
+        "expectedHTTPFailure": "/_qa/intentional-missing-site-item.svg"
+      }
+    },
+    {
+      "name": "Final Site runtime manifest and all declared bytes match browser HTTP hashes",
+      "status": "PASS",
+      "detail": {
+        "release": "0.4.27-site-r4-r10-recovery",
+        "checked": 619,
+        "runtimeSha256": "82fcded463b3d6b70924b93b56283bfec3c11783c20a320df87ecda39e9e87d4"
+      }
+    }
+  ],
+  "historical_failure_and_recovery": {
+    "historical_source": "475a853679033a19cd08273302e6623c176a8b37",
+    "historical_status": "FAILED",
+    "historical_passed": 118,
+    "historical_failed": 2,
+    "historical_original_raw_available": false,
+    "historical_observed_raw_sha256": "bd870ce01b10ee8b966296c8fbaaefef634b8386ce97d96ec96239e0328279ba",
+    "durable_recovery_base": "c9015d03bc3fc14dd35ce61784fc988395070a06",
+    "reconstructed_harness": true,
+    "node_writer_hook_diagnostic": {
+      "source": "c9015d03bc3fc14dd35ce61784fc988395070a06",
+      "clock_extra_paths": 13,
+      "manual_claim_extra_paths": 15,
+      "location": "expansion.codex.seen and expansion.quests daily/weekly",
+      "not_original_failed_rows": true
+    },
+    "qa_corrections": [
+      "Warm fresh clock fixture using actual no-op editSlot before measuring negative-time behavior.",
+      "Persist canonical manual AUTO12 comparison through a separate real IndexedDB slot with the same initial gameplay fields.",
+      "Keep entire expansion in equality; normalize only synthetic slot identity and scheduler automation/journal."
+    ],
+    "current_run_does_not_relabel_historical_failure": true,
+    "artifacts": {
+      "R9_BROWSER_BASELINE_RECOVERED_OBSERVATION.json": {
+        "path": "docs/master-v32/evidence/environment-recovery/R9_BROWSER_BASELINE_RECOVERED_OBSERVATION.json",
+        "sha256": "5ef88a04e42799ed46678383e49401d16c81784fc81c19029319bbecada3d34d",
+        "bytes": 4825
+      },
+      "R9_CANONICAL_WRITER_HOOK_DIAGNOSTIC.json": {
+        "path": "docs/master-v32/evidence/environment-recovery/R9_CANONICAL_WRITER_HOOK_DIAGNOSTIC.json",
+        "sha256": "997f01fbcfaf86cd7db1b307238f32bfa66d747ec2e75ee2239379b2427fdb37",
+        "bytes": 7598
+      },
+      "R10_HARNESS_FIXTURE_PREFLIGHT.json": {
+        "path": "docs/master-v32/evidence/environment-recovery/R10_HARNESS_FIXTURE_PREFLIGHT.json",
+        "sha256": "05e252043c48369cbeee3727d1ee73787f3e8b37e33f66bfa4f20a0fa939bcc9",
+        "bytes": 1491
+      },
+      "R10_ADDITIONAL_FIXTURE_PREFLIGHT.json": {
+        "path": "docs/master-v32/evidence/environment-recovery/R10_ADDITIONAL_FIXTURE_PREFLIGHT.json",
+        "sha256": "6a106b5963137771660369db3bf9bc9ea792c067566acd6809da10e5f48bf5fe",
+        "bytes": 414
+      }
+    }
+  },
+  "console_observation": {
+    "method": "Tab dev.logs error/warn, limit500, filtered to recorded execution timestamps",
+    "returned_all": 21,
+    "returned_within_run": 18,
+    "extension_metadata_errors_within_run": 18,
+    "non_extension_entries_within_run": 0,
+    "scope": "Only returned entries in this execution interval. The empty harness errors array records caught runner errors, not a global page-error listener."
+  },
+  "visual_observations": [
+    {
+      "artifact": "SITE_R4_R10_TONG_AN_MOBILE_375.jpg",
+      "fixture_width_css": 375,
+      "observed": "Exact Tống An portrait, name, guide role and talk control visible in the actual forest campaign card. Shared role portraits remain visible for neighboring NPCs.",
+      "intrinsic_image": [
+        256,
+        256
+      ],
+      "frame_css": [
+        80,
+        80
+      ],
+      "inner_image_css": [
+        78,
+        78
+      ]
+    },
+    {
+      "artifact": "SITE_R4_R10_CLOCK_WARNING_MOBILE_375.jpg",
+      "fixture_width_css": 375,
+      "observed": "Actual log-view row reads Đồng hồ đang lùi. Tiến trình sẽ tiếp tục từ mốc đã lưu.; wrapped text remains inside the narrow viewport.",
+      "warning_from": "Canonical negative-time settleSlot, not direct DOM insertion."
+    }
+  ],
+  "artifacts": {
+    "SITE_R4_R10_BROWSER_QA.json": {
+      "path": "docs/master-v32/SITE_R4_R10_BROWSER_QA.json",
+      "sha256": "b6e80c4b293c2c38e7b30044114e97abc9f0977ffda017f9b34e3b2787b5fe73",
+      "bytes": 102824
+    },
+    "SITE_R4_R10_TONG_AN_MOBILE_375.jpg": {
+      "path": "docs/master-v32/assets/SITE_R4_R10_TONG_AN_MOBILE_375.jpg",
+      "sha256": "9b069ad1a553607771e7e09bc97da3e973a2419b28afb87cbf0808de8032d72d",
+      "bytes": 56850,
+      "mime": "image/jpeg",
+      "capture": "Unedited bytes from Chromium screenshot API after completed run; synthetic same-origin iframe width375 CSS pixels.",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "harness_sha256": "eda45aaec7d51fa3cd64c406196043f1a7dbbd178b7f0da32726acc662139b51"
+    },
+    "SITE_R4_R10_CLOCK_WARNING_MOBILE_375.jpg": {
+      "path": "docs/master-v32/assets/SITE_R4_R10_CLOCK_WARNING_MOBILE_375.jpg",
+      "sha256": "f92bd6b711b87ed4586df5d18960009c348c331fc21f7a22b2d052f74c081be3",
+      "bytes": 52907,
+      "mime": "image/jpeg",
+      "capture": "Unedited bytes from Chromium screenshot API after completed run; synthetic same-origin iframe width375 CSS pixels.",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "harness_sha256": "eda45aaec7d51fa3cd64c406196043f1a7dbbd178b7f0da32726acc662139b51"
+    }
+  },
+  "prior_reports_preserved": [
+    {
+      "path": "docs/master-v32/SITE_R4_BROWSER_QA.json",
+      "sha256": "7fe46051a02ac064274736242f461d07fc81da9858cea62c63752fdc35bc8401",
+      "bytes": 25146,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_BROWSER_QA_OBSERVATION.json",
+      "sha256": "1759698780ef0c82d352509c6250ef9fbf93549309209dd2850a9bad8deda0d5",
+      "bytes": 6520,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_BROWSER_QA.md",
+      "sha256": "fdf9709cf360e157c78bfc04e604c215d01ca46c495d251cdf49a23741b94e04",
+      "bytes": 5659,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R2_BROWSER_QA.json",
+      "sha256": "8fdd5afd2cd40bf45bc16fd14c3f8f14bddcd891b3101547ba29ecb32fe894ba",
+      "bytes": 28780,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R2_BROWSER_QA_OBSERVATION.json",
+      "sha256": "bd6e4409ad17ee13ab3d806e80f0b195f398c6cb657fccad4f5af941f81879b2",
+      "bytes": 8088,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R2_BROWSER_QA.md",
+      "sha256": "13334aa76e4537c6f4403ab54fc4d5cf30b270e969c737cbd7b71f9ba93a7714",
+      "bytes": 5863,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R3_BROWSER_QA.json",
+      "sha256": "1d7a365a89562d03773aad681eee65e882be75bdba23b9f8314d270cbf006496",
+      "bytes": 38841,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R3_BROWSER_QA_OBSERVATION.json",
+      "sha256": "b088d25ff43812af6c60dc431ac33b701a0b0e48f30baa6826670c95af71c559",
+      "bytes": 16782,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R3_BROWSER_QA.md",
+      "sha256": "f18e78b44bc52df4b64ba4de6b15f8e070e488d4c08eb654b96dbd8bb27b2f64",
+      "bytes": 7605,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R4_BROWSER_QA.json",
+      "sha256": "1ddce0fe562800d0fe073ac8335737509f6b7ab199d3eecc9359b08d9696acb1",
+      "bytes": 47450,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R4_BROWSER_QA_OBSERVATION.json",
+      "sha256": "f58cc19d7dba9f1b2ba8fb3572ce622213b26538f2553ac8a6cafb0bbaf0d215",
+      "bytes": 16339,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R4_BROWSER_QA.md",
+      "sha256": "f44fd60a9f7ddb451596277894ac53646fc33d2543894e30c1b1b04ccac83b26",
+      "bytes": 10295,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R5_BROWSER_QA.json",
+      "sha256": "a87ab045961a56de0cc04f2284a73e5b28b089f9c05ee902501d9e86503e19b5",
+      "bytes": 54853,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R5_BROWSER_QA_OBSERVATION.json",
+      "sha256": "7d927c733a0b298088b96c5aee94d2e67fd9a9832d70bdb78995f51e348b3aaf",
+      "bytes": 15211,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R5_BROWSER_QA.md",
+      "sha256": "118e6fe5a541085f110c2153661c77d8c52b1a180afc24607f82d05a5c5b5747",
+      "bytes": 9330,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R6_BROWSER_QA.json",
+      "sha256": "a542131c57232cfa7cc4f917b55eca5d788fc26fc691b339636e3d012167ccd7",
+      "bytes": 58214,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R6_BROWSER_QA_OBSERVATION.json",
+      "sha256": "f467cd9a7c5e95f5e22d1d17a7242394d112a98f49d8f1de38a34c3bbc4d908a",
+      "bytes": 12481,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R6_BROWSER_QA.md",
+      "sha256": "4974048a0d3f325fb0e02592b7c33fe3160465660c860bd70decbc5c55978a47",
+      "bytes": 8884,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R7_BROWSER_QA.json",
+      "sha256": "93b3a410cfe48b7863bfdcefc7fc6232997f76c775fd51fc6c956ad5a17c5b25",
+      "bytes": 61895,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R7_BROWSER_QA_OBSERVATION.json",
+      "sha256": "0e0ab955140035f0dcc99ea4d015f70cbb316a466f1f5adcd512a9b85c58a021",
+      "bytes": 13034,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R7_BROWSER_QA.md",
+      "sha256": "6ac6018f3049eebcb3d2500fdaf4ce4ae84c8ef84b5f25b09257741af56f14d9",
+      "bytes": 9168,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R8_BROWSER_QA.json",
+      "sha256": "3b007b28fc911c72ff30bfc46afb22ba3749aea9bb0c043669cf4c6a71879bee",
+      "bytes": 71057,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R8_BROWSER_QA_OBSERVATION.json",
+      "sha256": "30ee48fcf6b801dd5ef9c83c541ca201d7c2cf71362159dd8f87a690470823ae",
+      "bytes": 17147,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R8_BROWSER_QA.md",
+      "sha256": "45d31221ecb94b416a5471ddc7d3cf2ba38baad9bd55c51977c47889a6363760",
+      "bytes": 9222,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    }
+  ],
+  "limitations": [
+    "Chromium cloud browser; responsive widths use same-origin iframe CSS viewport, not Android/iOS devices.",
+    "Writer peer is a separate top-level browser tab when opened as instructed; the report records the actual route.",
+    "Provisioned fixtures validate contracts, not natural progression or long-term economy balance.",
+    "PWA outage is server-side connection failure limited to the QA prefix; physical airplane-mode, service-worker upgrade across releases and Safari/Firefox are not verified.",
+    "Quota exception is deliberately injected into this dashboard realm; the IndexedDB transaction and rollback are real.",
+    "The retained115 R8 top-level checks plus8 new grouped checks total123. Nested material, automation, portrait and storage assertions are not added again to that top-level total.",
+    "The old R9 first run remains118PASS/2FAIL on475a853. Its original raw JSON was lost during the environment rollback. The preserved transcript observation and original observed hash are not a reconstructed raw report.",
+    "The13/15-path writer-hook diagnostic ran in Node against durable R8c901, not actual IndexedDB and not the unavailable original R9 failed rows. It supports a fixture-control mismatch but does not recover the exact old browser diff.",
+    "This recovery run is a new immutable source and reconstructed harness. Clock controls are warmed through actual editSlot; AUTO12 is compared with a separately persisted canonical manual claim. Only synthetic identity plus explicit automation/journal scheduler branches are normalized. Full expansion remains compared.",
+    "Protected companion, explicit manual system and novice-gate material permissions differ by their existing contracts. Herb and mat01 are outside the quality/favorite trade catalog; grade4/5 or trades.favorite combinations for those base items are NOT_APPLICABLE. Ungraded and bagStars controls are tested without weakening the reader.",
+    "Actual controller/FormData fixtures and canonical mutations use real IndexedDB but do not constitute complete main-app click journeys. Existing boot/create/import/reload DOM checks are reported separately.",
+    "OperationId replay is checked for whole-envelope equality. Same/lower elapsed endpoint or a gameplay receipt may be checked for current-character equality only; outer revision equality is not claimed for those paths.",
+    "Material stocks, stages and mission progress are provisioned. Existing recipe handlers produce marked essence lots. These checks do not certify natural acquisition duration, every content item or long-term balance.",
+    "All377 mapped SVGs decoded. All619 manifest-declared file responses were byte-hashed. This does not assert an individual decode test for every one of the50 WebPs.",
+    "The portrait and area fixtures explicitly force eager decode for bounded verification. Cache presence before/after requested decode is observed, but natural viewport-triggered lazy scheduling is not certified.",
+    "Only three NPCs have dedicated exact-ID portraits; the other197 retain existing shared role art. Tống An has12 nested portrait assertions, not12 additional top-level checks.",
+    "Screenshots are unedited viewport captures of a375px iframe within desktop Chromium. One optional screenshot locator initially matched two log paragraphs and was narrowed to the exact observed warning text; no gameplay mutation or suite rerun occurred.",
+    "Caught runner errors and returned console messages are scoped observations, not a global page-error listener.",
+    "Exact-byte local candidate QA does not establish official Site publication, protected Vercel gameplay, full-project acceptance, or acceptance of later isolated batches."
+  ],
+  "release_state": "NOT_RELEASED; scoped new recovery candidate QA only. No official Site, Beta, STABLE or main mutation by this QA run."
+}

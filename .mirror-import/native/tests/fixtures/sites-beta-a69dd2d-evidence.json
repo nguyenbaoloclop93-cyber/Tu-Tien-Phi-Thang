@@ -1,0 +1,63 @@
+{
+  "synthetic": true,
+  "sourceCommit": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+  "sourceVersion": "0.4.5-beta.1",
+  "sourceModule": "dist/game/engine.js:createCharacter",
+  "generatedDate": "2026-12-10",
+  "sourceActions": [
+    "createCharacter",
+    "acquireArtifact(artifact_bell_1)",
+    "assignArtifact(bound)",
+    "upgradeArtifact(level=2)",
+    "acquireFormation(formation_cultivation_1)",
+    "assignFormation(utility)",
+    "acquireBeast(pet04_truc_thu)",
+    "identifyCompanionEgg",
+    "advanceCompanions(600000)",
+    "hatchCompanion",
+    "deployCompanion(beast)",
+    "craftPuppet(puppet_1)",
+    "deployCompanion(puppet)"
+  ],
+  "fixtureNotes": "Character IDs, timestamps, seed, metadata and funding are synthetic. Both fixtures pass the exact Beta commit validator. No player/account data is included.",
+  "fixtures": [
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-base.json",
+      "sha256": "cac20675ce4ee2bfaf0e37e6b033ae413fd536e320dd1991e4f57c1f31517962",
+      "betaValidation": "PASS",
+      "betaVitals": {
+        "hp": 100,
+        "mana": 35
+      },
+      "siteVitals": {
+        "hp": 100,
+        "mana": 35
+      },
+      "siteImportPreview": {
+        "accepted": true
+      }
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-loadout.json",
+      "sha256": "f9e8bde7de84916428254daa73803db2f7e3448c7a6437d5f4e8c8f6cc29c2ce",
+      "betaValidation": "PASS",
+      "betaVitals": {
+        "hp": 441,
+        "mana": 153
+      },
+      "siteVitals": {
+        "hp": 436,
+        "mana": 153
+      },
+      "siteImportPreview": {
+        "accepted": false,
+        "code": "IMPORT_INCOMPATIBLE",
+        "issues": [
+          "vật phẩm chưa có trong danh mục Site: spiritEssence, formationInk, puppetCore",
+          "dữ liệu expansion cần chuyển sang hệ v0.4.9: pháp bảo, trận pháp, linh thú, khôi lỗi",
+          "HP 441 vượt mức 436 theo thuộc tính Site"
+        ]
+      }
+    }
+  ]
+}

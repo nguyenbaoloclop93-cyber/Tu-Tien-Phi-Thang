@@ -1,0 +1,72 @@
+{
+  "project": "Tu Tiên Phi Thăng",
+  "task_id": "SITE-R4-R3-OPT-MATERIAL-INTEGRITY",
+  "status": "LOCAL_TESTS_VERIFIED_INTEGRATION_PENDING",
+  "base_sha": "0b93f072497bf7f91ca540ea63d983729a0085eb",
+  "timestamp": "2026-12-11T09:21:35.537987+07:00",
+  "scope": [
+    "Canonical quantity/quality/mark debit for existing OPT resource consumers",
+    "Zero-quantity material entries are true no-ops",
+    "Shared OPT budget protects grade4/5 lots; only exact one selected AUTO02 gate pill may use existing explicit minimum-grade opt-in"
+  ],
+  "before": {
+    "tests": 18,
+    "passed": 2,
+    "failed": 16,
+    "skipped": 0,
+    "runtime_sha": "0b93f072497bf7f91ca540ea63d983729a0085eb",
+    "harness_sha256": "2203a8767aad200efb217e354c32c7f60a4c60a4bea6d40c7e1f09be26e3634e",
+    "log_sha256": "119672c9c2048bb795d5dee58cea3b806d4fe9f2c9edaf6b0377e587b3202c7c",
+    "runtime_files": {
+      "dist/game/optimization/resources.js": "244b8a75179f021a1a1cd315a616c975643c23b5d6c13dfec08d823689f3ff29",
+      "dist/game/optimization/budget.js": "2a851e8fcc8933d5c5e2efda212431a1270400965cdc16e62ea2df57ce34fbcb"
+    },
+    "note": "Detached exact base, only identical untracked test file added. Complete prior14-case preliminary log retained separately; this18-case run is the final reproduction."
+  },
+  "after": {
+    "new_test_cases": 18,
+    "targeted": {
+      "passed": 146,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "aa3ce6b4124b1dff7e6b15c6ddcc95c11b51bd11ab4d18f0f49debd17c0dd4fd"
+    },
+    "full": {
+      "passed": 777,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "a2a466191067f9061c79873b1aee5ced4180a5464127d13fc110390235b994bb"
+    },
+    "build": {
+      "status": "PASS",
+      "references": 1256,
+      "assets": 611,
+      "log_sha256": "3adaa959b58f138c52cc358bc987da93c853ffe32341ae66decaed9a4312e463"
+    },
+    "syntax_diff": "PASS",
+    "files": {
+      "dist/game/optimization/resources.js": "53ce8ecca6b4f9c0af104ed191acde5583bd44552c7cb9e632f2564b120f397b",
+      "dist/game/optimization/budget.js": "8c6e9af76314f0df1e3f76d0a519d1f0dfae91a233358974cf647ea5df72df05",
+      "tests/site-opt-material-integrity.test.js": "2203a8767aad200efb217e354c32c7f60a4c60a4bea6d40c7e1f09be26e3634e"
+    }
+  },
+  "rules": {
+    "manual": "Canonical take consumes ungraded then ascending grades, trims marks, same fixed cost/reward; locked/starred/favorite still rejected. All material preflight happens before debit.",
+    "auto": "Preflight preserves grade4/5 quantities and post-action validates actual lots before any candidate commit. Ordinary mixed lots remain usable.",
+    "gate_exception": "Only AUTO02 + real breakthrough flag + current effective minGrade4 or5 + ready nonnovice/nonminor selected grade4/5 + exact quote1 of matching item. Postdraft must use exactly one selected grade. Existing optional phase pills supported.",
+    "workflow": "Uses effective action options, including a temporary registered workflow override; action.enabled is not a permission gate. Stored options restoration remains owned by the existing scheduler.",
+    "unchanged": "No new option, schema, catalog ID, rate, price, RNG draw, legacy breakthrough formula or Beta oracle."
+  },
+  "storage": "The pre-fix invalid candidate was refused by strict readSave and the raw source remained. This repair restores a valid transaction, not recovery from observed player data loss.",
+  "save": {
+    "saveVersion": 8,
+    "DB": 3,
+    "OPT": 6,
+    "reader_edited": false
+  },
+  "next": [
+    "Review/cherry-pick together with the other isolated r3 batches.",
+    "Regenerate release and cache on the combined source.",
+    "Run full combined regression and real IndexedDB/browser checks before publication."
+  ]
+}

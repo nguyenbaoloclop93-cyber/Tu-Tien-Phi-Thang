@@ -1,0 +1,75 @@
+{
+  "kind": "SITE_R4_MASTER_CULTIVATION_RECORDS_INDEPENDENT_REVIEW",
+  "observed_at": "2026-12-11T02:34:50.632136+00:00",
+  "source_sha": "0a2cc40d3b10de8981590308b30ed5ab90b30c18",
+  "base_sha": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+  "status": "REVIEWED_NO_BLOCKER_FOUND",
+  "scope": "Read-only review of component validator, unchanged producer and rollback requirements. This review is not an additional runtime test result.",
+  "files": {
+    "dist/game/pham-gioi/cultivation-records.js": {
+      "sha256": "38c4b76556df1bb8dace1ba0ac26279069ad2f7706ccfbc9f98dbd90b72c88b9",
+      "bytes": 7116
+    },
+    "dist/game/engine.js": {
+      "sha256": "78e3d5ceb6379f55e98d4cb6ab3be9109b07b993817513a46a8f76216aedf885",
+      "bytes": 38325
+    },
+    "dist/game/site-master/stat-runtime.js": {
+      "sha256": "6d37e3a68380e3ae97834bde066a348bb029c51df32dea0b81848870061d388f",
+      "bytes": 9729
+    },
+    "tests/site-master-cultivation-records.test.js": {
+      "sha256": "3323b21079e6f6dbf8c93f351be01c0022f10c6adfa226542ba49e89c401b8dc",
+      "bytes": 6851
+    },
+    "docs/SITES_R4_MASTER_CULTIVATION_RECORDS.md": {
+      "sha256": "e592fb9a9a3fca92656eaf52d8c88ec3d91fac13644d72265d735b17eb125fdc",
+      "bytes": 2719
+    }
+  },
+  "findings": [
+    {
+      "id": "MASTER-OBS-01",
+      "status": "VERIFIED_SOURCE",
+      "finding": "Master bonuses are capped at a nonnegative lower bound. The existing engine adds realm base chance5..15 and bonus50..100, floors bonus percentage units, and caps at50/150; all emitted Master signatures fit the new validator."
+    },
+    {
+      "id": "MASTER-OBS-02",
+      "status": "VERIFIED_SOURCE",
+      "finding": "One validEffectKey function is called by both recordCultivationSlice before mutation and validCultivationRecords during save reads. Undefined and historical pill signatures retain exactly their prior accepted format."
+    },
+    {
+      "id": "MASTER-OBS-03",
+      "status": "VERIFIED_SOURCE",
+      "finding": "Canonical decimal Master key components are required; unknown namespaces, extra components, padded integers and out-of-range values remain rejected. Same-signature contradictory same-second results still fail before record mutation."
+    },
+    {
+      "id": "MASTER-OBS-04",
+      "status": "VERIFIED_SOURCE",
+      "finding": "The runtime diff changes only observation signature validation. Cultivation formulas, RNG seed/rolls, expiry scheduling, record counters, reward code, Save8, DB3 and namespace versions are unchanged."
+    },
+    {
+      "id": "MASTER-OBS-05",
+      "status": "VERIFIED_SOURCE",
+      "finding": "Rollback note correctly requires retaining the new Master observation reader with the story-v2-compatible reader. A historical reader refuses new Master signatures; stripping records or resetting progress is not a safe rollback."
+    }
+  ],
+  "browser_handoff": {
+    "status": "PENDING_INTEGRATED_SOURCE_FREEZE",
+    "harness": "qa/site-r4-browser.mjs",
+    "harness_sha256": "b0c81ca4da14a221a03c56a54e411443c91ddf9308b90e5fa40957251ae55255",
+    "new_top_level_checks": 2,
+    "expected_total_top_level_checks": 100,
+    "syntax_check": "PASS",
+    "diff_check": "PASS",
+    "cases": [
+      "Four Master chance/multiplier and online/offline scenarios with actual DB transactions, nine reloads, exact backups and duplicate receipt refusal.",
+      "Mid-second import of the exact raw envelope, unknown fields and archived text; two expiry boundaries; invalid signature abort and receipt retry."
+    ]
+  },
+  "limitations": [
+    "Read-only review does not establish complete Master coverage or long-term progression balance.",
+    "Full Node, Worker, manifest and actual browser execution belong to the later integrated release.",
+    "No persisted-data loss was demonstrated by the baseline engine exception."
+  ]
+}

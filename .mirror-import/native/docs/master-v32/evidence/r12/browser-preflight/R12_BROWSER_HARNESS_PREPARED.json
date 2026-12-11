@@ -1,0 +1,35 @@
+{
+  "kind": "R12_BROWSER_HARNESS_PREPARED",
+  "status": "PREPARED_NOT_EXECUTED",
+  "observedHEAD": "ef31eb91ee1c9e04d7b17064357819c91d333825",
+  "harness": {
+    "path": "qa/site-r4-browser.mjs",
+    "sha256": "906f01371e24e850b9748fcd23b0e33a90aad740a729191d0eba8a4d54ceff48",
+    "bytes": 270030
+  },
+  "expectedGroups": 130,
+  "retainedR11Groups": 127,
+  "newGroups": 3,
+  "preflight": {
+    "report": "docs/master-v32/evidence/r12/browser-preflight/R12_HARNESS_FIXTURE_PREFLIGHT.json",
+    "sha256": "eb4f20ba1367f99976cf91ee2d47f9369ef7e0c2b524d2ad7504ceaaedcc6204",
+    "script": "docs/master-v32/evidence/r12/browser-preflight/r12-fixture-preflight.mjs",
+    "scriptSHA256": "dac3d9d29cba3498c493d68cea9d532340d43214fe41f6c857cad5d709b11fc1",
+    "passed": 5,
+    "failed": 0,
+    "observedHEAD": "0f146fd28c549493a5b3a6b142d186f956a7ce1d",
+    "scope": "Node only: exact fixtures, strict reader, canonical controllers and collection hooks in surrogate transactional writers. No browser/IndexedDB/CSS/image-delivery claims."
+  },
+  "retainedSelectorCorrection": {
+    "selector": ".duel [data-enemy-art=\"ascensionkeeper\"]",
+    "reason": "New 32px enemy-grid art now precedes the existing 64px fighter. Both retained boss checks target their intended fighter scope; size, decode, error, cache and state assertions remain unchanged."
+  },
+  "newCoverage": [
+    "60/300 enemy details, four 20-opponent grids and actual focus controls against a separately persisted canonical writer, invalid/dormant target refusal.",
+    "Six codex portrait mappings across unseen/seen/claimed list+detail states, loaded/error/cached art and six canonical reward controls.",
+    "Twenty mountain main quests, actual main05 visit/talk/claim, canonical .20 endpoint and 508 chapter rewards; prior village/forest proofs preserved."
+  ],
+  "fixtureProvisioning": "Late-game stats, unlocks and objective counters are explicitly provisioned for bounded controller coverage; this is not a natural progression or balance run.",
+  "imageQualification": "Fixtures explicitly set eager loading before bounded decode; tests exercise HTTP/decode/readiness/fallback/cache, not natural lazy viewport triggering.",
+  "browserExecution": "PENDING immutable SOURCE and native push receipt; this artifact contains no browser PASS, IndexedDB, CSS or delivery claim."
+}

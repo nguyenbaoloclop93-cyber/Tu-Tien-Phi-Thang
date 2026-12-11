@@ -1,0 +1,123 @@
+{
+  "taskId": "R4-FORM-ART-DEPLOY-GUARD",
+  "BASE_SHA": "556b4462c232a1921999901073a04eff0d53bfb9",
+  "sourceHash": "63f8c2048b39ab7ebe45119acba33c0a840a8b8e278bdfd4e98f4d214909c929",
+  "synthetic": true,
+  "actualEngineUISettlement": true,
+  "realIndexedDB": false,
+  "generatedAt": "2026-12-11T02:21:16.119Z",
+  "rows": [
+    {
+      "op": "formDeploy",
+      "kind": "formation",
+      "target": "f_batQuai",
+      "operation": "recall",
+      "before": {
+        "active": "f_batQuai",
+        "battleActor": "f_batQuai",
+        "receipt": "363eee10-26ca-4800-b681-d7e096508359/1/1796954400000"
+      },
+      "attemptedDraft": {
+        "active": null,
+        "battleActor": "f_batQuai"
+      },
+      "after": {
+        "active": "f_batQuai",
+        "battleActor": "f_batQuai",
+        "receipt": "363eee10-26ca-4800-b681-d7e096508359/1/1796954400000"
+      },
+      "handled": null,
+      "error": "Trạng thái chiến đấu không hợp lệ.",
+      "commits": 0,
+      "messages": [],
+      "storedValid": true,
+      "currentAdapterRejected": true,
+      "currentAdapterError": "Hãy kết thúc chiến đấu, săn hoặc hoạt động chủ động trước."
+    },
+    {
+      "op": "formDeploy",
+      "kind": "formation",
+      "target": "f_tuLinh",
+      "operation": "switch",
+      "before": {
+        "active": "f_batQuai",
+        "battleActor": "f_batQuai",
+        "receipt": "4599ab35-c790-4265-9e04-1d023c83b2e1/1/1796954400000"
+      },
+      "attemptedDraft": {
+        "active": "f_tuLinh",
+        "battleActor": "f_batQuai"
+      },
+      "after": {
+        "active": "f_batQuai",
+        "battleActor": "f_batQuai",
+        "receipt": "4599ab35-c790-4265-9e04-1d023c83b2e1/1/1796954400000"
+      },
+      "handled": null,
+      "error": "Trạng thái chiến đấu không hợp lệ.",
+      "commits": 0,
+      "messages": [],
+      "storedValid": true,
+      "currentAdapterRejected": true,
+      "currentAdapterError": "Hãy kết thúc chiến đấu, săn hoặc hoạt động chủ động trước."
+    },
+    {
+      "op": "artDeploy",
+      "kind": "artifact",
+      "target": "na_coKinh",
+      "operation": "recall",
+      "before": {
+        "active": "na_coKinh",
+        "battleActor": "na_coKinh",
+        "receipt": "67d38960-3de1-4930-b93c-3fb4af3ed891/1/1796954400000"
+      },
+      "attemptedDraft": {
+        "active": null,
+        "battleActor": "na_coKinh"
+      },
+      "after": {
+        "active": null,
+        "battleActor": "na_coKinh",
+        "receipt": "67d38960-3de1-4930-b93c-3fb4af3ed891/1/1796954400000"
+      },
+      "handled": true,
+      "error": null,
+      "commits": 1,
+      "messages": [
+        "Thu hồi Pháp Bảo Riêng."
+      ],
+      "storedValid": true,
+      "currentAdapterRejected": true,
+      "currentAdapterError": "Hãy kết thúc chiến đấu, săn hoặc hoạt động chủ động trước."
+    },
+    {
+      "op": "artDeploy",
+      "kind": "artifact",
+      "target": "na_vanKiem",
+      "operation": "switch",
+      "before": {
+        "active": "na_coKinh",
+        "battleActor": "na_coKinh",
+        "receipt": "20009f96-e71c-4ae4-99f6-2e0f75d7415f/1/1796954400000"
+      },
+      "attemptedDraft": {
+        "active": "na_vanKiem",
+        "battleActor": "na_coKinh"
+      },
+      "after": {
+        "active": "na_vanKiem",
+        "battleActor": "na_coKinh",
+        "receipt": "20009f96-e71c-4ae4-99f6-2e0f75d7415f/1/1796954400000"
+      },
+      "handled": true,
+      "error": null,
+      "commits": 1,
+      "messages": [
+        "Kích hoạt Pháp Bảo Riêng Thanh Vân Bản Mệnh Kiếm."
+      ],
+      "storedValid": true,
+      "currentAdapterRejected": true,
+      "currentAdapterError": "Hãy kết thúc chiến đấu, săn hoặc hoạt động chủ động trước."
+    }
+  ]
+}

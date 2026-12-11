@@ -1,0 +1,70 @@
+{
+  "kind": "R4_COMPONENT_INDEPENDENT_SOURCE_REVIEW",
+  "observed_at": "2026-12-11T02:49:33.826909+00:00",
+  "components": [
+    {
+      "task_id": "SITE-R4-SUMMON-RESERVATION-01",
+      "source_sha": "5d36efb4f3a84c6031fa4a1f3b239ce4ba038ac5",
+      "worktree": "site-summon-reservation",
+      "status": "REVIEWED_NO_BLOCKER_FOUND",
+      "findings": [
+        "WeakMap reservations are scoped to a synchronous cast and released by finally on admission refusal or exceptions. Pending counts include both global and per-side capacity.",
+        "Each reservation is consumed immediately before pushing its summon. No callback occurs between consumption and insertion in the current implementation.",
+        "Hostile living native actors, including dormant actors, plus living hostile summons use capSnapshot bounded by20. Dead summon entries still count against the existing eight-entry array bound until normal cleanup.",
+        "The reader is unchanged; a historical battle above its lower cap remains readable while new casts are refused.",
+        "Independent catalog enumeration found14summon skills, all active with effects [summon,shield], distributed across character/enemy families. No current direct-pulse summon emitter is bypassed."
+      ],
+      "preflight": {
+        "kind": "Pure Node fixture check, not IndexedDB or browser evidence",
+        "result": "PASS",
+        "description": "The new browser fixture uses the actual scheduler to create one catalog summon, provisions eight entries, then compares the next actual scheduler step with an ordinary-action control. actionCount1→2; equal mana, enemy HP and RNG; no secondary debit or free shield."
+      },
+      "file_hashes": {
+        "dist/game/site-master/skill-combat.js": "856bf06225c175a8101272f14317521127862dcd78bb504d80fb209330c9e48a",
+        "tests/site-summon-reservation.test.js": "6c27d125b5804d7c6588ea3b19a4da56ae33f89968b42771969f72d68e495871",
+        "docs/SITES_R4_SUMMON_RESERVATION.md": "416a259287508fb3c520da402fb02365af6df09f387d78b5e2fafe27a1a4956e"
+      }
+    },
+    {
+      "task_id": "SITE-R4-MISSION-CLOCK-01",
+      "source_sha": "8c7cb75440d7d3a6c74aa3ce696ff18c6a56588b",
+      "worktree": "site-mission-clock",
+      "status": "REVIEWED_NO_BLOCKER_FOUND",
+      "findings": [
+        "Legacy UTC adoption anchors at saved lastAt before both engine target assignment and settleSlot capped-time rebasing. Existing current-period claimed/chest fields survive relabeling.",
+        "Mission at is monotonic; cultivatedAt prevents repeat/overlap credit and daily/weekly carries preserve fractional intervals independently.",
+        "Pure storage reads/import previews do not call ensureMissions. Codex projects discovery and adoption on a structured clone at saved time.",
+        "An unknown string policy throws NewerSave before general validation and before import compatibility handling; selectCopy cannot fall back to an older primary backup in that case.",
+        "Current gameplay rate/RNG code is unchanged; the cultivation wrapper reports only processed cultivation intervals."
+      ],
+      "rollback_requirement": "A rollback build must keep mission-clock handling; the unchanged Save8/OPT6 labels alone do not prove that older UTC clients understand the optional marker.",
+      "file_hashes": {
+        "dist/game/engine.js": "197d6aaa66109e4ff646058a3a8059f1c9b2a98cb8f841dab8247a9baff2511e",
+        "dist/game/missions.js": "206937abe82beeb5294cc46846446adf0c7f8a03de87e840952bbd504b20e325",
+        "dist/game/settle.js": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c",
+        "dist/game/storage.js": "d82625dc17551c9fa5a8ac0b6db3125950650b3530c86f5f968fc6d5448b571a",
+        "dist/ui/codex-views.js": "ee0cc097e89885038f9942c4e270fc27e7c0a4b42b2fa5b973c31160b7f87e79",
+        "tests/site-mission-clock.test.js": "1bee1a5d5adfc42e998f11fd6386cbe77b45878eb677e31c9e2ae4a6b05be0a2",
+        "docs/SITES_R4_MISSION_CLOCK.md": "5b75fedbeedb857cbafb32b427d9867172a2498cec02122e386837e43dcc49ed"
+      }
+    }
+  ],
+  "harness_handoff": {
+    "path": "site-compatible-r4/qa/site-r4-browser.mjs",
+    "sha256": "7c15085d3727ca1d858ea30a3d54d6e0a5f21d74d9cbffadb6146fe195a65250",
+    "expected_top_level_checks": 106,
+    "status": "FROZEN_WAITING_FOR_IMMUTABLE_INTEGRATED_SOURCE",
+    "actual_browser_executed": false
+  },
+  "additional_finding": {
+    "task": "Dao38 saved-build validator bound",
+    "component_reviewed": "3165c5f7aa94b3ac912c578a281c3b337cd8f613",
+    "finding": "Independent valid38-equipped-slot fixture passes readSave; manageBuild save copies38refs but old max30 bound rejects the output. No persisted loss established; transaction can roll back.",
+    "handoff": "Parent assigned scope agent a separate catalog-bound correction before final source freeze."
+  },
+  "limitations": [
+    "Source review is not an independent rerun of the authors full Node suites.",
+    "The prepared browser cases remain unexecuted until the combined source is frozen.",
+    "No publication, protected target change, access change or player-data operation performed."
+  ]
+}

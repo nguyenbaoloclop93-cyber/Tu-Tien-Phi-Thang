@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "tests": 1177,
+  "passed": 1177,
+  "failed": 0,
+  "skipped": 0,
+  "runtime_sha256": "ae38240c2a10fc4edd3bbcf43942fc2086064f6add75bd16bb2f7de872d7747e",
+  "logs": [
+    {
+      "file": "r13-final-node.tap",
+      "bytes": 223992,
+      "sha256": "7ef5cfb96f588a6a598f364955e5ee8a15777a0b77dc1fafd809073f850e810d",
+      "note": "Initial metadata version bump produced14 historical-state differences plus1new prose field; restored existing gameVersion. No gameplay change was made."
+    },
+    {
+      "file": "r13-final-node-stable-version.tap",
+      "bytes": 124660,
+      "sha256": "f4ea98478507dd0def7a781e64d7bbeebe79231567288d3d607c1b7fa26ba340",
+      "note": "1176/1177; only portrait-era quest fixture expected no desc. Retained original mechanical snapshot and checked new narrative field separately."
+    },
+    {
+      "file": "r13-final-node-verified.tap",
+      "bytes": 122566,
+      "sha256": "9042b739c80c6c7d22257685a5286d8e2d378cd17dc4a9d8667e7b03a406eea2",
+      "note": "1177/1177 on final maintained runtime;0failed,0skipped."
+    }
+  ],
+  "syntax": {
+    "modules": 347,
+    "imports": 1221
+  },
+  "build": {
+    "localReferences": 1318,
+    "packagedFiles": 634
+  },
+  "independentReview": [
+    "Preview adapter source/exclusions/save namespace reviewed",
+    "Audio mute preference persistence now asserted in real-browser harness",
+    "Mobile scope labelled8first-NPC cards",
+    "Browser guard verifies GitSHA/runtime/harness hashes and132groups"
+  ]
+}

@@ -1,0 +1,1589 @@
+{
+  "version": 1,
+  "scope": "Eight-profession production, fixed labor policy; not whole-game cultivation acceleration",
+  "policy": {
+    "stage": 40,
+    "realmLevel": 60,
+    "professionXP": 6000,
+    "legacyToolLevel": 9,
+    "initialStones": "100000000",
+    "initialInventoryEach": 1000000,
+    "dailyLaborPerJobMs": 900000,
+    "seed": "master-economy-policy-1",
+    "newToolPurchase": "24 tier-10 owner tools bought through official equipment shop; no free tools",
+    "mana": "Actual mpPill consumption including cooldown time",
+    "recipeIds": {
+      "alchemy": "brew_ascendGatePill",
+      "smith": "refine_ref04_thanh_dai",
+      "formation": "inscribe_form04_bat_dong",
+      "talisman": "inscribe_charm04_huyen_tuong",
+      "garden": "regional_wild04_huyetCanh",
+      "beast": "regional_wild04_loiMoc",
+      "appraise": "regional_wild04_daiVan",
+      "divine": "regional_wild04_haiNgoc"
+    }
+  },
+  "audit": {
+    "marketGradeQuotes": 8172,
+    "nonzeroRecipeTimes": true,
+    "recipes": 1157
+  },
+  "comparisons": [
+    {
+      "day": 1,
+      "baseline": {
+        "day": 1,
+        "investment": 0,
+        "stoneSpent": "6682",
+        "attempted": 543,
+        "success": 502,
+        "gradeTotal": 1131,
+        "producedValue": 33965.08,
+        "materialValue": 37922,
+        "fee": 6682,
+        "manaPills": 1,
+        "laborMs": 7132195,
+        "professions": {
+          "alchemy": {
+            "attempted": 59,
+            "success": 54,
+            "gradeTotal": 120,
+            "producedValue": 6360,
+            "materialValue": 10960,
+            "fee": 826,
+            "manaPills": 0,
+            "laborMs": 887950
+          },
+          "smith": {
+            "attempted": 59,
+            "success": 53,
+            "gradeTotal": 114,
+            "producedValue": 7640.760000000006,
+            "materialValue": 6844,
+            "fee": 826,
+            "manaPills": 0,
+            "laborMs": 887950
+          },
+          "formation": {
+            "attempted": 63,
+            "success": 56,
+            "gradeTotal": 123,
+            "producedValue": 13497.199999999997,
+            "materialValue": 4032,
+            "fee": 882,
+            "manaPills": 0,
+            "laborMs": 891261
+          },
+          "talisman": {
+            "attempted": 69,
+            "success": 64,
+            "gradeTotal": 142,
+            "producedValue": 4898.4,
+            "materialValue": 4416,
+            "fee": 828,
+            "manaPills": 0,
+            "laborMs": 893067
+          },
+          "garden": {
+            "attempted": 76,
+            "success": 75,
+            "gradeTotal": 166,
+            "producedValue": 264.84000000000003,
+            "materialValue": 2888,
+            "fee": 760,
+            "manaPills": 0,
+            "laborMs": 892164
+          },
+          "beast": {
+            "attempted": 69,
+            "success": 65,
+            "gradeTotal": 162,
+            "producedValue": 311.8399999999997,
+            "materialValue": 2967,
+            "fee": 828,
+            "manaPills": 0,
+            "laborMs": 893067
+          },
+          "appraise": {
+            "attempted": 63,
+            "success": 52,
+            "gradeTotal": 120,
+            "producedValue": 308,
+            "materialValue": 3024,
+            "fee": 882,
+            "manaPills": 0,
+            "laborMs": 891261
+          },
+          "divine": {
+            "attempted": 85,
+            "success": 83,
+            "gradeTotal": 184,
+            "producedValue": 684.0399999999996,
+            "materialValue": 2791,
+            "fee": 850,
+            "manaPills": 1,
+            "laborMs": 895475
+          }
+        }
+      },
+      "withTools": {
+        "day": 1,
+        "investment": 6696,
+        "stoneSpent": "13478",
+        "attempted": 551,
+        "success": 520,
+        "gradeTotal": 1209,
+        "producedValue": 36025.16,
+        "materialValue": 38620,
+        "fee": 6782,
+        "manaPills": 1,
+        "laborMs": 7130571,
+        "professions": {
+          "alchemy": {
+            "attempted": 61,
+            "success": 57,
+            "gradeTotal": 135,
+            "producedValue": 6780,
+            "materialValue": 11402,
+            "fee": 854,
+            "manaPills": 0,
+            "laborMs": 891332
+          },
+          "smith": {
+            "attempted": 59,
+            "success": 56,
+            "gradeTotal": 130,
+            "producedValue": 8167.200000000007,
+            "materialValue": 6844,
+            "fee": 826,
+            "manaPills": 0,
+            "laborMs": 887950
+          },
+          "formation": {
+            "attempted": 65,
+            "success": 58,
+            "gradeTotal": 134,
+            "producedValue": 14087.600000000002,
+            "materialValue": 4136,
+            "fee": 910,
+            "manaPills": 0,
+            "laborMs": 892775
+          },
+          "talisman": {
+            "attempted": 71,
+            "success": 69,
+            "gradeTotal": 173,
+            "producedValue": 5384.5999999999985,
+            "materialValue": 4520,
+            "fee": 852,
+            "manaPills": 0,
+            "laborMs": 892186
+          },
+          "garden": {
+            "attempted": 76,
+            "success": 73,
+            "gradeTotal": 165,
+            "producedValue": 258.59999999999997,
+            "materialValue": 2856,
+            "fee": 760,
+            "manaPills": 0,
+            "laborMs": 892164
+          },
+          "beast": {
+            "attempted": 69,
+            "success": 68,
+            "gradeTotal": 154,
+            "producedValue": 321.27999999999963,
+            "materialValue": 2967,
+            "fee": 828,
+            "manaPills": 0,
+            "laborMs": 893067
+          },
+          "appraise": {
+            "attempted": 63,
+            "success": 53,
+            "gradeTotal": 120,
+            "producedValue": 312.99999999999994,
+            "materialValue": 3024,
+            "fee": 882,
+            "manaPills": 0,
+            "laborMs": 891261
+          },
+          "divine": {
+            "attempted": 87,
+            "success": 86,
+            "gradeTotal": 198,
+            "producedValue": 712.8799999999998,
+            "materialValue": 2871,
+            "fee": 870,
+            "manaPills": 1,
+            "laborMs": 889836
+          }
+        }
+      },
+      "outputValueUplift": 0.06065288231324639,
+      "passes35Percent": true,
+      "professions": [
+        {
+          "job": "alchemy",
+          "baseline": {
+            "attempted": 59,
+            "success": 54,
+            "gradeTotal": 120,
+            "producedValue": 6360,
+            "materialValue": 10960,
+            "fee": 826,
+            "manaPills": 0,
+            "laborMs": 887950
+          },
+          "withTools": {
+            "attempted": 61,
+            "success": 57,
+            "gradeTotal": 135,
+            "producedValue": 6780,
+            "materialValue": 11402,
+            "fee": 854,
+            "manaPills": 0,
+            "laborMs": 891332
+          },
+          "outputValueUplift": 0.0660377358490567
+        },
+        {
+          "job": "smith",
+          "baseline": {
+            "attempted": 59,
+            "success": 53,
+            "gradeTotal": 114,
+            "producedValue": 7640.760000000006,
+            "materialValue": 6844,
+            "fee": 826,
+            "manaPills": 0,
+            "laborMs": 887950
+          },
+          "withTools": {
+            "attempted": 59,
+            "success": 56,
+            "gradeTotal": 130,
+            "producedValue": 8167.200000000007,
+            "materialValue": 6844,
+            "fee": 826,
+            "manaPills": 0,
+            "laborMs": 887950
+          },
+          "outputValueUplift": 0.06889890534449461
+        },
+        {
+          "job": "formation",
+          "baseline": {
+            "attempted": 63,
+            "success": 56,
+            "gradeTotal": 123,
+            "producedValue": 13497.199999999997,
+            "materialValue": 4032,
+            "fee": 882,
+            "manaPills": 0,
+            "laborMs": 891261
+          },
+          "withTools": {
+            "attempted": 65,
+            "success": 58,
+            "gradeTotal": 134,
+            "producedValue": 14087.600000000002,
+            "materialValue": 4136,
+            "fee": 910,
+            "manaPills": 0,
+            "laborMs": 892775
+          },
+          "outputValueUplift": 0.04374240583232125
+        },
+        {
+          "job": "talisman",
+          "baseline": {
+            "attempted": 69,
+            "success": 64,
+            "gradeTotal": 142,
+            "producedValue": 4898.4,
+            "materialValue": 4416,
+            "fee": 828,
+            "manaPills": 0,
+            "laborMs": 893067
+          },
+          "withTools": {
+            "attempted": 71,
+            "success": 69,
+            "gradeTotal": 173,
+            "producedValue": 5384.5999999999985,
+            "materialValue": 4520,
+            "fee": 852,
+            "manaPills": 0,
+            "laborMs": 892186
+          },
+          "outputValueUplift": 0.09925690021231404
+        },
+        {
+          "job": "garden",
+          "baseline": {
+            "attempted": 76,
+            "success": 75,
+            "gradeTotal": 166,
+            "producedValue": 264.84000000000003,
+            "materialValue": 2888,
+            "fee": 760,
+            "manaPills": 0,
+            "laborMs": 892164
+          },
+          "withTools": {
+            "attempted": 76,
+            "success": 73,
+            "gradeTotal": 165,
+            "producedValue": 258.59999999999997,
+            "materialValue": 2856,
+            "fee": 760,
+            "manaPills": 0,
+            "laborMs": 892164
+          },
+          "outputValueUplift": -0.023561395559583365
+        },
+        {
+          "job": "beast",
+          "baseline": {
+            "attempted": 69,
+            "success": 65,
+            "gradeTotal": 162,
+            "producedValue": 311.8399999999997,
+            "materialValue": 2967,
+            "fee": 828,
+            "manaPills": 0,
+            "laborMs": 893067
+          },
+          "withTools": {
+            "attempted": 69,
+            "success": 68,
+            "gradeTotal": 154,
+            "producedValue": 321.27999999999963,
+            "materialValue": 2967,
+            "fee": 828,
+            "manaPills": 0,
+            "laborMs": 893067
+          },
+          "outputValueUplift": 0.030271934325294847
+        },
+        {
+          "job": "appraise",
+          "baseline": {
+            "attempted": 63,
+            "success": 52,
+            "gradeTotal": 120,
+            "producedValue": 308,
+            "materialValue": 3024,
+            "fee": 882,
+            "manaPills": 0,
+            "laborMs": 891261
+          },
+          "withTools": {
+            "attempted": 63,
+            "success": 53,
+            "gradeTotal": 120,
+            "producedValue": 312.99999999999994,
+            "materialValue": 3024,
+            "fee": 882,
+            "manaPills": 0,
+            "laborMs": 891261
+          },
+          "outputValueUplift": 0.016233766233766156
+        },
+        {
+          "job": "divine",
+          "baseline": {
+            "attempted": 85,
+            "success": 83,
+            "gradeTotal": 184,
+            "producedValue": 684.0399999999996,
+            "materialValue": 2791,
+            "fee": 850,
+            "manaPills": 1,
+            "laborMs": 895475
+          },
+          "withTools": {
+            "attempted": 87,
+            "success": 86,
+            "gradeTotal": 198,
+            "producedValue": 712.8799999999998,
+            "materialValue": 2871,
+            "fee": 870,
+            "manaPills": 1,
+            "laborMs": 889836
+          },
+          "outputValueUplift": 0.04216127711829731
+        }
+      ]
+    },
+    {
+      "day": 7,
+      "baseline": {
+        "day": 7,
+        "investment": 0,
+        "stoneSpent": "46774",
+        "attempted": 3801,
+        "success": 3561,
+        "gradeTotal": 7887,
+        "producedValue": 241372.0399999999,
+        "materialValue": 265838,
+        "fee": 46774,
+        "manaPills": 21,
+        "laborMs": 49925365,
+        "professions": {
+          "alchemy": {
+            "attempted": 413,
+            "success": 381,
+            "gradeTotal": 816,
+            "producedValue": 44628,
+            "materialValue": 77314,
+            "fee": 5782,
+            "manaPills": 1,
+            "laborMs": 6215650
+          },
+          "smith": {
+            "attempted": 413,
+            "success": 379,
+            "gradeTotal": 815,
+            "producedValue": 54636.59999999985,
+            "materialValue": 47854,
+            "fee": 5782,
+            "manaPills": 2,
+            "laborMs": 6215650
+          },
+          "formation": {
+            "attempted": 441,
+            "success": 396,
+            "gradeTotal": 907,
+            "producedValue": 96054.79999999997,
+            "materialValue": 28104,
+            "fee": 6174,
+            "manaPills": 4,
+            "laborMs": 6238827
+          },
+          "talisman": {
+            "attempted": 483,
+            "success": 456,
+            "gradeTotal": 1029,
+            "producedValue": 34990.80000000007,
+            "materialValue": 30888,
+            "fee": 5796,
+            "manaPills": 2,
+            "laborMs": 6251469
+          },
+          "garden": {
+            "attempted": 532,
+            "success": 527,
+            "gradeTotal": 1178,
+            "producedValue": 1863.720000000009,
+            "materialValue": 20216,
+            "fee": 5320,
+            "manaPills": 1,
+            "laborMs": 6245148
+          },
+          "beast": {
+            "attempted": 483,
+            "success": 453,
+            "gradeTotal": 1033,
+            "producedValue": 2142.560000000008,
+            "materialValue": 20733,
+            "fee": 5796,
+            "manaPills": 4,
+            "laborMs": 6251469
+          },
+          "appraise": {
+            "attempted": 441,
+            "success": 388,
+            "gradeTotal": 828,
+            "producedValue": 2271.200000000003,
+            "materialValue": 21108,
+            "fee": 6174,
+            "manaPills": 1,
+            "laborMs": 6238827
+          },
+          "divine": {
+            "attempted": 595,
+            "success": 581,
+            "gradeTotal": 1281,
+            "producedValue": 4784.359999999971,
+            "materialValue": 19621,
+            "fee": 5950,
+            "manaPills": 6,
+            "laborMs": 6268325
+          }
+        }
+      },
+      "withTools": {
+        "day": 7,
+        "investment": 6696,
+        "stoneSpent": "54170",
+        "attempted": 3857,
+        "success": 3667,
+        "gradeTotal": 8269,
+        "producedValue": 254218.15999999992,
+        "materialValue": 270164,
+        "fee": 47474,
+        "manaPills": 21,
+        "laborMs": 49913997,
+        "professions": {
+          "alchemy": {
+            "attempted": 427,
+            "success": 410,
+            "gradeTotal": 925,
+            "producedValue": 48400,
+            "materialValue": 80144,
+            "fee": 5978,
+            "manaPills": 2,
+            "laborMs": 6239324
+          },
+          "smith": {
+            "attempted": 413,
+            "success": 396,
+            "gradeTotal": 917,
+            "producedValue": 57731.27999999978,
+            "materialValue": 47638,
+            "fee": 5782,
+            "manaPills": 2,
+            "laborMs": 6215650
+          },
+          "formation": {
+            "attempted": 455,
+            "success": 410,
+            "gradeTotal": 940,
+            "producedValue": 99466.00000000004,
+            "materialValue": 28616,
+            "fee": 6370,
+            "manaPills": 4,
+            "laborMs": 6249425
+          },
+          "talisman": {
+            "attempted": 497,
+            "success": 483,
+            "gradeTotal": 1155,
+            "producedValue": 37401.000000000095,
+            "materialValue": 31760,
+            "fee": 5964,
+            "manaPills": 1,
+            "laborMs": 6245302
+          },
+          "garden": {
+            "attempted": 532,
+            "success": 518,
+            "gradeTotal": 1151,
+            "producedValue": 1830.2400000000084,
+            "materialValue": 20040,
+            "fee": 5320,
+            "manaPills": 3,
+            "laborMs": 6245148
+          },
+          "beast": {
+            "attempted": 483,
+            "success": 457,
+            "gradeTotal": 975,
+            "producedValue": 2140.000000000005,
+            "materialValue": 20769,
+            "fee": 5796,
+            "manaPills": 3,
+            "laborMs": 6251469
+          },
+          "appraise": {
+            "attempted": 441,
+            "success": 397,
+            "gradeTotal": 892,
+            "producedValue": 2341.8000000000034,
+            "materialValue": 21128,
+            "fee": 6174,
+            "manaPills": 2,
+            "laborMs": 6238827
+          },
+          "divine": {
+            "attempted": 609,
+            "success": 596,
+            "gradeTotal": 1314,
+            "producedValue": 4907.839999999974,
+            "materialValue": 20069,
+            "fee": 6090,
+            "manaPills": 4,
+            "laborMs": 6228852
+          }
+        }
+      },
+      "outputValueUplift": 0.053221243023839904,
+      "passes35Percent": true,
+      "professions": [
+        {
+          "job": "alchemy",
+          "baseline": {
+            "attempted": 413,
+            "success": 381,
+            "gradeTotal": 816,
+            "producedValue": 44628,
+            "materialValue": 77314,
+            "fee": 5782,
+            "manaPills": 1,
+            "laborMs": 6215650
+          },
+          "withTools": {
+            "attempted": 427,
+            "success": 410,
+            "gradeTotal": 925,
+            "producedValue": 48400,
+            "materialValue": 80144,
+            "fee": 5978,
+            "manaPills": 2,
+            "laborMs": 6239324
+          },
+          "outputValueUplift": 0.08452092856502635
+        },
+        {
+          "job": "smith",
+          "baseline": {
+            "attempted": 413,
+            "success": 379,
+            "gradeTotal": 815,
+            "producedValue": 54636.59999999985,
+            "materialValue": 47854,
+            "fee": 5782,
+            "manaPills": 2,
+            "laborMs": 6215650
+          },
+          "withTools": {
+            "attempted": 413,
+            "success": 396,
+            "gradeTotal": 917,
+            "producedValue": 57731.27999999978,
+            "materialValue": 47638,
+            "fee": 5782,
+            "manaPills": 2,
+            "laborMs": 6215650
+          },
+          "outputValueUplift": 0.05664115263394742
+        },
+        {
+          "job": "formation",
+          "baseline": {
+            "attempted": 441,
+            "success": 396,
+            "gradeTotal": 907,
+            "producedValue": 96054.79999999997,
+            "materialValue": 28104,
+            "fee": 6174,
+            "manaPills": 4,
+            "laborMs": 6238827
+          },
+          "withTools": {
+            "attempted": 455,
+            "success": 410,
+            "gradeTotal": 940,
+            "producedValue": 99466.00000000004,
+            "materialValue": 28616,
+            "fee": 6370,
+            "manaPills": 4,
+            "laborMs": 6249425
+          },
+          "outputValueUplift": 0.03551306129417875
+        },
+        {
+          "job": "talisman",
+          "baseline": {
+            "attempted": 483,
+            "success": 456,
+            "gradeTotal": 1029,
+            "producedValue": 34990.80000000007,
+            "materialValue": 30888,
+            "fee": 5796,
+            "manaPills": 2,
+            "laborMs": 6251469
+          },
+          "withTools": {
+            "attempted": 497,
+            "success": 483,
+            "gradeTotal": 1155,
+            "producedValue": 37401.000000000095,
+            "materialValue": 31760,
+            "fee": 5964,
+            "manaPills": 1,
+            "laborMs": 6245302
+          },
+          "outputValueUplift": 0.06888096299598812
+        },
+        {
+          "job": "garden",
+          "baseline": {
+            "attempted": 532,
+            "success": 527,
+            "gradeTotal": 1178,
+            "producedValue": 1863.720000000009,
+            "materialValue": 20216,
+            "fee": 5320,
+            "manaPills": 1,
+            "laborMs": 6245148
+          },
+          "withTools": {
+            "attempted": 532,
+            "success": 518,
+            "gradeTotal": 1151,
+            "producedValue": 1830.2400000000084,
+            "materialValue": 20040,
+            "fee": 5320,
+            "manaPills": 3,
+            "laborMs": 6245148
+          },
+          "outputValueUplift": -0.017964071856287567
+        },
+        {
+          "job": "beast",
+          "baseline": {
+            "attempted": 483,
+            "success": 453,
+            "gradeTotal": 1033,
+            "producedValue": 2142.560000000008,
+            "materialValue": 20733,
+            "fee": 5796,
+            "manaPills": 4,
+            "laborMs": 6251469
+          },
+          "withTools": {
+            "attempted": 483,
+            "success": 457,
+            "gradeTotal": 975,
+            "producedValue": 2140.000000000005,
+            "materialValue": 20769,
+            "fee": 5796,
+            "manaPills": 3,
+            "laborMs": 6251469
+          },
+          "outputValueUplift": -0.001194832350087327
+        },
+        {
+          "job": "appraise",
+          "baseline": {
+            "attempted": 441,
+            "success": 388,
+            "gradeTotal": 828,
+            "producedValue": 2271.200000000003,
+            "materialValue": 21108,
+            "fee": 6174,
+            "manaPills": 1,
+            "laborMs": 6238827
+          },
+          "withTools": {
+            "attempted": 441,
+            "success": 397,
+            "gradeTotal": 892,
+            "producedValue": 2341.8000000000034,
+            "materialValue": 21128,
+            "fee": 6174,
+            "manaPills": 2,
+            "laborMs": 6238827
+          },
+          "outputValueUplift": 0.031084889045438713
+        },
+        {
+          "job": "divine",
+          "baseline": {
+            "attempted": 595,
+            "success": 581,
+            "gradeTotal": 1281,
+            "producedValue": 4784.359999999971,
+            "materialValue": 19621,
+            "fee": 5950,
+            "manaPills": 6,
+            "laborMs": 6268325
+          },
+          "withTools": {
+            "attempted": 609,
+            "success": 596,
+            "gradeTotal": 1314,
+            "producedValue": 4907.839999999974,
+            "materialValue": 20069,
+            "fee": 6090,
+            "manaPills": 4,
+            "laborMs": 6228852
+          },
+          "outputValueUplift": 0.025809094633347796
+        }
+      ]
+    },
+    {
+      "day": 30,
+      "baseline": {
+        "day": 30,
+        "investment": 0,
+        "stoneSpent": "200460",
+        "attempted": 16290,
+        "success": 15250,
+        "gradeTotal": 33703,
+        "producedValue": 1031166.679999991,
+        "materialValue": 1138620,
+        "fee": 200460,
+        "manaPills": 110,
+        "laborMs": 213965850,
+        "professions": {
+          "alchemy": {
+            "attempted": 1770,
+            "success": 1628,
+            "gradeTotal": 3537,
+            "producedValue": 191096,
+            "materialValue": 331440,
+            "fee": 24780,
+            "manaPills": 11,
+            "laborMs": 26638500
+          },
+          "smith": {
+            "attempted": 1770,
+            "success": 1618,
+            "gradeTotal": 3553,
+            "producedValue": 233975.51999999335,
+            "materialValue": 205032,
+            "fee": 24780,
+            "manaPills": 13,
+            "laborMs": 26638500
+          },
+          "formation": {
+            "attempted": 1890,
+            "success": 1696,
+            "gradeTotal": 3795,
+            "producedValue": 409917.999999999,
+            "materialValue": 120384,
+            "fee": 26460,
+            "manaPills": 16,
+            "laborMs": 26737830
+          },
+          "talisman": {
+            "attempted": 2070,
+            "success": 1942,
+            "gradeTotal": 4315,
+            "producedValue": 148667.99999999872,
+            "materialValue": 132168,
+            "fee": 24840,
+            "manaPills": 13,
+            "laborMs": 26792010
+          },
+          "garden": {
+            "attempted": 2280,
+            "success": 2237,
+            "gradeTotal": 4982,
+            "producedValue": 7906.67999999975,
+            "materialValue": 86560,
+            "fee": 22800,
+            "manaPills": 11,
+            "laborMs": 26764920
+          },
+          "beast": {
+            "attempted": 2070,
+            "success": 1955,
+            "gradeTotal": 4385,
+            "producedValue": 9223.199999999975,
+            "materialValue": 88812,
+            "fee": 24840,
+            "manaPills": 15,
+            "laborMs": 26792010
+          },
+          "appraise": {
+            "attempted": 1890,
+            "success": 1684,
+            "gradeTotal": 3668,
+            "producedValue": 9887.199999999932,
+            "materialValue": 90200,
+            "fee": 26460,
+            "manaPills": 13,
+            "laborMs": 26737830
+          },
+          "divine": {
+            "attempted": 2550,
+            "success": 2490,
+            "gradeTotal": 5468,
+            "producedValue": 20492.080000000293,
+            "materialValue": 84024,
+            "fee": 25500,
+            "manaPills": 18,
+            "laborMs": 26864250
+          }
+        }
+      },
+      "withTools": {
+        "day": 30,
+        "investment": 6696,
+        "stoneSpent": "210156",
+        "attempted": 16530,
+        "success": 15694,
+        "gradeTotal": 35524,
+        "producedValue": 1085453.7599999926,
+        "materialValue": 1157148,
+        "fee": 203460,
+        "manaPills": 112,
+        "laborMs": 213917130,
+        "professions": {
+          "alchemy": {
+            "attempted": 1830,
+            "success": 1754,
+            "gradeTotal": 4102,
+            "producedValue": 208216,
+            "materialValue": 343248,
+            "fee": 25620,
+            "manaPills": 11,
+            "laborMs": 26739960
+          },
+          "smith": {
+            "attempted": 1770,
+            "success": 1698,
+            "gradeTotal": 4004,
+            "producedValue": 248253.35999999323,
+            "materialValue": 203988,
+            "fee": 24780,
+            "manaPills": 15,
+            "laborMs": 26638500
+          },
+          "formation": {
+            "attempted": 1950,
+            "success": 1746,
+            "gradeTotal": 3875,
+            "producedValue": 421480.0000000002,
+            "materialValue": 122856,
+            "fee": 27300,
+            "manaPills": 14,
+            "laborMs": 26783250
+          },
+          "talisman": {
+            "attempted": 2130,
+            "success": 2063,
+            "gradeTotal": 4859,
+            "producedValue": 159361.79999999935,
+            "materialValue": 136152,
+            "fee": 25560,
+            "manaPills": 15,
+            "laborMs": 26765580
+          },
+          "garden": {
+            "attempted": 2280,
+            "success": 2223,
+            "gradeTotal": 4940,
+            "producedValue": 7854.599999999767,
+            "materialValue": 85488,
+            "fee": 22800,
+            "manaPills": 12,
+            "laborMs": 26764920
+          },
+          "beast": {
+            "attempted": 2070,
+            "success": 1944,
+            "gradeTotal": 4243,
+            "producedValue": 9133.759999999975,
+            "materialValue": 88902,
+            "fee": 24840,
+            "manaPills": 15,
+            "laborMs": 26792010
+          },
+          "appraise": {
+            "attempted": 1890,
+            "success": 1710,
+            "gradeTotal": 3802,
+            "producedValue": 10070.799999999934,
+            "materialValue": 90440,
+            "fee": 26460,
+            "manaPills": 13,
+            "laborMs": 26737830
+          },
+          "divine": {
+            "attempted": 2610,
+            "success": 2556,
+            "gradeTotal": 5699,
+            "producedValue": 21083.44000000028,
+            "materialValue": 86074,
+            "fee": 26100,
+            "manaPills": 17,
+            "laborMs": 26695080
+          }
+        }
+      },
+      "outputValueUplift": 0.052646270533103445,
+      "passes35Percent": true,
+      "professions": [
+        {
+          "job": "alchemy",
+          "baseline": {
+            "attempted": 1770,
+            "success": 1628,
+            "gradeTotal": 3537,
+            "producedValue": 191096,
+            "materialValue": 331440,
+            "fee": 24780,
+            "manaPills": 11,
+            "laborMs": 26638500
+          },
+          "withTools": {
+            "attempted": 1830,
+            "success": 1754,
+            "gradeTotal": 4102,
+            "producedValue": 208216,
+            "materialValue": 343248,
+            "fee": 25620,
+            "manaPills": 11,
+            "laborMs": 26739960
+          },
+          "outputValueUplift": 0.08958847908904422
+        },
+        {
+          "job": "smith",
+          "baseline": {
+            "attempted": 1770,
+            "success": 1618,
+            "gradeTotal": 3553,
+            "producedValue": 233975.51999999335,
+            "materialValue": 205032,
+            "fee": 24780,
+            "manaPills": 13,
+            "laborMs": 26638500
+          },
+          "withTools": {
+            "attempted": 1770,
+            "success": 1698,
+            "gradeTotal": 4004,
+            "producedValue": 248253.35999999323,
+            "materialValue": 203988,
+            "fee": 24780,
+            "manaPills": 15,
+            "laborMs": 26638500
+          },
+          "outputValueUplift": 0.061022794179494966
+        },
+        {
+          "job": "formation",
+          "baseline": {
+            "attempted": 1890,
+            "success": 1696,
+            "gradeTotal": 3795,
+            "producedValue": 409917.999999999,
+            "materialValue": 120384,
+            "fee": 26460,
+            "manaPills": 16,
+            "laborMs": 26737830
+          },
+          "withTools": {
+            "attempted": 1950,
+            "success": 1746,
+            "gradeTotal": 3875,
+            "producedValue": 421480.0000000002,
+            "materialValue": 122856,
+            "fee": 27300,
+            "manaPills": 14,
+            "laborMs": 26783250
+          },
+          "outputValueUplift": 0.028205641128228542
+        },
+        {
+          "job": "talisman",
+          "baseline": {
+            "attempted": 2070,
+            "success": 1942,
+            "gradeTotal": 4315,
+            "producedValue": 148667.99999999872,
+            "materialValue": 132168,
+            "fee": 24840,
+            "manaPills": 13,
+            "laborMs": 26792010
+          },
+          "withTools": {
+            "attempted": 2130,
+            "success": 2063,
+            "gradeTotal": 4859,
+            "producedValue": 159361.79999999935,
+            "materialValue": 136152,
+            "fee": 25560,
+            "manaPills": 15,
+            "laborMs": 26765580
+          },
+          "outputValueUplift": 0.0719307450157447
+        },
+        {
+          "job": "garden",
+          "baseline": {
+            "attempted": 2280,
+            "success": 2237,
+            "gradeTotal": 4982,
+            "producedValue": 7906.67999999975,
+            "materialValue": 86560,
+            "fee": 22800,
+            "manaPills": 11,
+            "laborMs": 26764920
+          },
+          "withTools": {
+            "attempted": 2280,
+            "success": 2223,
+            "gradeTotal": 4940,
+            "producedValue": 7854.599999999767,
+            "materialValue": 85488,
+            "fee": 22800,
+            "manaPills": 12,
+            "laborMs": 26764920
+          },
+          "outputValueUplift": -0.006586835435351546
+        },
+        {
+          "job": "beast",
+          "baseline": {
+            "attempted": 2070,
+            "success": 1955,
+            "gradeTotal": 4385,
+            "producedValue": 9223.199999999975,
+            "materialValue": 88812,
+            "fee": 24840,
+            "manaPills": 15,
+            "laborMs": 26792010
+          },
+          "withTools": {
+            "attempted": 2070,
+            "success": 1944,
+            "gradeTotal": 4243,
+            "producedValue": 9133.759999999975,
+            "materialValue": 88902,
+            "fee": 24840,
+            "manaPills": 15,
+            "laborMs": 26792010
+          },
+          "outputValueUplift": -0.0096972851071212
+        },
+        {
+          "job": "appraise",
+          "baseline": {
+            "attempted": 1890,
+            "success": 1684,
+            "gradeTotal": 3668,
+            "producedValue": 9887.199999999932,
+            "materialValue": 90200,
+            "fee": 26460,
+            "manaPills": 13,
+            "laborMs": 26737830
+          },
+          "withTools": {
+            "attempted": 1890,
+            "success": 1710,
+            "gradeTotal": 3802,
+            "producedValue": 10070.799999999934,
+            "materialValue": 90440,
+            "fee": 26460,
+            "manaPills": 13,
+            "laborMs": 26737830
+          },
+          "outputValueUplift": 0.018569463548831155
+        },
+        {
+          "job": "divine",
+          "baseline": {
+            "attempted": 2550,
+            "success": 2490,
+            "gradeTotal": 5468,
+            "producedValue": 20492.080000000293,
+            "materialValue": 84024,
+            "fee": 25500,
+            "manaPills": 18,
+            "laborMs": 26864250
+          },
+          "withTools": {
+            "attempted": 2610,
+            "success": 2556,
+            "gradeTotal": 5699,
+            "producedValue": 21083.44000000028,
+            "materialValue": 86074,
+            "fee": 26100,
+            "manaPills": 17,
+            "laborMs": 26695080
+          },
+          "outputValueUplift": 0.028857978301859877
+        }
+      ]
+    },
+    {
+      "day": 90,
+      "baseline": {
+        "day": 90,
+        "investment": 0,
+        "stoneSpent": "601380",
+        "attempted": 48870,
+        "success": 45689,
+        "gradeTotal": 101088,
+        "producedValue": 3076186.960000059,
+        "materialValue": 3415438,
+        "fee": 601380,
+        "manaPills": 345,
+        "laborMs": 641897550,
+        "professions": {
+          "alchemy": {
+            "attempted": 5310,
+            "success": 4878,
+            "gradeTotal": 10692,
+            "producedValue": 573336,
+            "materialValue": 994650,
+            "fee": 74340,
+            "manaPills": 42,
+            "laborMs": 79915500
+          },
+          "smith": {
+            "attempted": 5310,
+            "success": 4809,
+            "gradeTotal": 10654,
+            "producedValue": 696342.3600000205,
+            "materialValue": 614700,
+            "fee": 74340,
+            "manaPills": 40,
+            "laborMs": 79915500
+          },
+          "formation": {
+            "attempted": 5670,
+            "success": 5032,
+            "gradeTotal": 11241,
+            "producedValue": 1215912.400000024,
+            "materialValue": 361128,
+            "fee": 79380,
+            "manaPills": 49,
+            "laborMs": 80213490
+          },
+          "talisman": {
+            "attempted": 6210,
+            "success": 5850,
+            "gradeTotal": 13020,
+            "producedValue": 447954.0000000148,
+            "materialValue": 396480,
+            "fee": 74520,
+            "manaPills": 40,
+            "laborMs": 80376030
+          },
+          "garden": {
+            "attempted": 6840,
+            "success": 6708,
+            "gradeTotal": 14936,
+            "producedValue": 23708.639999999556,
+            "materialValue": 259520,
+            "fee": 68400,
+            "manaPills": 39,
+            "laborMs": 80294760
+          },
+          "beast": {
+            "attempted": 6210,
+            "success": 5869,
+            "gradeTotal": 12994,
+            "producedValue": 27634.079999997743,
+            "materialValue": 266292,
+            "fee": 74520,
+            "manaPills": 43,
+            "laborMs": 80376030
+          },
+          "appraise": {
+            "attempted": 5670,
+            "success": 5078,
+            "gradeTotal": 11088,
+            "producedValue": 29825.200000000008,
+            "materialValue": 270540,
+            "fee": 79380,
+            "manaPills": 45,
+            "laborMs": 80213490
+          },
+          "divine": {
+            "attempted": 7650,
+            "success": 7465,
+            "gradeTotal": 16463,
+            "producedValue": 61474.28000000224,
+            "materialValue": 252128,
+            "fee": 76500,
+            "manaPills": 47,
+            "laborMs": 80592750
+          }
+        }
+      },
+      "withTools": {
+        "day": 90,
+        "investment": 6696,
+        "stoneSpent": "617076",
+        "attempted": 49590,
+        "success": 46972,
+        "gradeTotal": 105960,
+        "producedValue": 3236506.160000067,
+        "materialValue": 3471740,
+        "fee": 610380,
+        "manaPills": 350,
+        "laborMs": 641751390,
+        "professions": {
+          "alchemy": {
+            "attempted": 5490,
+            "success": 5218,
+            "gradeTotal": 12217,
+            "producedValue": 619536,
+            "materialValue": 1030272,
+            "fee": 76860,
+            "manaPills": 41,
+            "laborMs": 80219880
+          },
+          "smith": {
+            "attempted": 5310,
+            "success": 5042,
+            "gradeTotal": 11805,
+            "producedValue": 736327.2000000253,
+            "materialValue": 612270,
+            "fee": 74340,
+            "manaPills": 44,
+            "laborMs": 79915500
+          },
+          "formation": {
+            "attempted": 5850,
+            "success": 5216,
+            "gradeTotal": 11561,
+            "producedValue": 1258880.4000000246,
+            "materialValue": 368520,
+            "fee": 81900,
+            "manaPills": 46,
+            "laborMs": 80349750
+          },
+          "talisman": {
+            "attempted": 6390,
+            "success": 6194,
+            "gradeTotal": 14380,
+            "producedValue": 477386.0000000174,
+            "materialValue": 408336,
+            "fee": 76680,
+            "manaPills": 44,
+            "laborMs": 80296740
+          },
+          "garden": {
+            "attempted": 6840,
+            "success": 6698,
+            "gradeTotal": 14747,
+            "producedValue": 23633.279999999588,
+            "materialValue": 256864,
+            "fee": 68400,
+            "manaPills": 40,
+            "laborMs": 80294760
+          },
+          "beast": {
+            "attempted": 6210,
+            "success": 5836,
+            "gradeTotal": 12796,
+            "producedValue": 27438.719999997764,
+            "materialValue": 266418,
+            "fee": 74520,
+            "manaPills": 43,
+            "laborMs": 80376030
+          },
+          "appraise": {
+            "attempted": 5670,
+            "success": 5093,
+            "gradeTotal": 11373,
+            "producedValue": 30014.199999999964,
+            "materialValue": 270880,
+            "fee": 79380,
+            "manaPills": 45,
+            "laborMs": 80213490
+          },
+          "divine": {
+            "attempted": 7830,
+            "success": 7675,
+            "gradeTotal": 17081,
+            "producedValue": 63290.36000000231,
+            "materialValue": 258180,
+            "fee": 78300,
+            "manaPills": 47,
+            "laborMs": 80085240
+          }
+        }
+      },
+      "outputValueUplift": 0.05211620817741358,
+      "passes35Percent": true,
+      "professions": [
+        {
+          "job": "alchemy",
+          "baseline": {
+            "attempted": 5310,
+            "success": 4878,
+            "gradeTotal": 10692,
+            "producedValue": 573336,
+            "materialValue": 994650,
+            "fee": 74340,
+            "manaPills": 42,
+            "laborMs": 79915500
+          },
+          "withTools": {
+            "attempted": 5490,
+            "success": 5218,
+            "gradeTotal": 12217,
+            "producedValue": 619536,
+            "materialValue": 1030272,
+            "fee": 76860,
+            "manaPills": 41,
+            "laborMs": 80219880
+          },
+          "outputValueUplift": 0.08058102055339278
+        },
+        {
+          "job": "smith",
+          "baseline": {
+            "attempted": 5310,
+            "success": 4809,
+            "gradeTotal": 10654,
+            "producedValue": 696342.3600000205,
+            "materialValue": 614700,
+            "fee": 74340,
+            "manaPills": 40,
+            "laborMs": 79915500
+          },
+          "withTools": {
+            "attempted": 5310,
+            "success": 5042,
+            "gradeTotal": 11805,
+            "producedValue": 736327.2000000253,
+            "materialValue": 612270,
+            "fee": 74340,
+            "manaPills": 44,
+            "laborMs": 79915500
+          },
+          "outputValueUplift": 0.05742123744992855
+        },
+        {
+          "job": "formation",
+          "baseline": {
+            "attempted": 5670,
+            "success": 5032,
+            "gradeTotal": 11241,
+            "producedValue": 1215912.400000024,
+            "materialValue": 361128,
+            "fee": 79380,
+            "manaPills": 49,
+            "laborMs": 80213490
+          },
+          "withTools": {
+            "attempted": 5850,
+            "success": 5216,
+            "gradeTotal": 11561,
+            "producedValue": 1258880.4000000246,
+            "materialValue": 368520,
+            "fee": 81900,
+            "manaPills": 46,
+            "laborMs": 80349750
+          },
+          "outputValueUplift": 0.03533807205190098
+        },
+        {
+          "job": "talisman",
+          "baseline": {
+            "attempted": 6210,
+            "success": 5850,
+            "gradeTotal": 13020,
+            "producedValue": 447954.0000000148,
+            "materialValue": 396480,
+            "fee": 74520,
+            "manaPills": 40,
+            "laborMs": 80376030
+          },
+          "withTools": {
+            "attempted": 6390,
+            "success": 6194,
+            "gradeTotal": 14380,
+            "producedValue": 477386.0000000174,
+            "materialValue": 408336,
+            "fee": 76680,
+            "manaPills": 44,
+            "laborMs": 80296740
+          },
+          "outputValueUplift": 0.06570317487956712
+        },
+        {
+          "job": "garden",
+          "baseline": {
+            "attempted": 6840,
+            "success": 6708,
+            "gradeTotal": 14936,
+            "producedValue": 23708.639999999556,
+            "materialValue": 259520,
+            "fee": 68400,
+            "manaPills": 39,
+            "laborMs": 80294760
+          },
+          "withTools": {
+            "attempted": 6840,
+            "success": 6698,
+            "gradeTotal": 14747,
+            "producedValue": 23633.279999999588,
+            "materialValue": 256864,
+            "fee": 68400,
+            "manaPills": 40,
+            "laborMs": 80294760
+          },
+          "outputValueUplift": -0.00317858805903537
+        },
+        {
+          "job": "beast",
+          "baseline": {
+            "attempted": 6210,
+            "success": 5869,
+            "gradeTotal": 12994,
+            "producedValue": 27634.079999997743,
+            "materialValue": 266292,
+            "fee": 74520,
+            "manaPills": 43,
+            "laborMs": 80376030
+          },
+          "withTools": {
+            "attempted": 6210,
+            "success": 5836,
+            "gradeTotal": 12796,
+            "producedValue": 27438.719999997764,
+            "materialValue": 266418,
+            "fee": 74520,
+            "manaPills": 43,
+            "laborMs": 80376030
+          },
+          "outputValueUplift": -0.007069531534974027
+        },
+        {
+          "job": "appraise",
+          "baseline": {
+            "attempted": 5670,
+            "success": 5078,
+            "gradeTotal": 11088,
+            "producedValue": 29825.200000000008,
+            "materialValue": 270540,
+            "fee": 79380,
+            "manaPills": 45,
+            "laborMs": 80213490
+          },
+          "withTools": {
+            "attempted": 5670,
+            "success": 5093,
+            "gradeTotal": 11373,
+            "producedValue": 30014.199999999964,
+            "materialValue": 270880,
+            "fee": 79380,
+            "manaPills": 45,
+            "laborMs": 80213490
+          },
+          "outputValueUplift": 0.006336923138820838
+        },
+        {
+          "job": "divine",
+          "baseline": {
+            "attempted": 7650,
+            "success": 7465,
+            "gradeTotal": 16463,
+            "producedValue": 61474.28000000224,
+            "materialValue": 252128,
+            "fee": 76500,
+            "manaPills": 47,
+            "laborMs": 80592750
+          },
+          "withTools": {
+            "attempted": 7830,
+            "success": 7675,
+            "gradeTotal": 17081,
+            "producedValue": 63290.36000000231,
+            "materialValue": 258180,
+            "fee": 78300,
+            "manaPills": 47,
+            "laborMs": 80085240
+          },
+          "outputValueUplift": 0.02954211094460968
+        }
+      ]
+    }
+  ]
+}
