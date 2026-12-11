@@ -6,6 +6,7 @@ import {autoPermitted} from '../dist/game/breakthrough-rules.js';
 import {perform} from '../dist/game/dao-play.js';
 import {startAscent,ascentChoice,ASCENSION_TRIALS} from '../dist/game/ascension-trials.js';
 import {readSave} from '../dist/game/storage.js';
+import {RULES} from '../dist/game/data.js';
 
 // The expected results below come from the immutable running Beta a69dd2d,
 // independently executed before the Site transfer. This file never calculates
@@ -15,6 +16,22 @@ assert.equal(fixture.sourceSha,'a69dd2daa50a2fb6d41175583e40cd285f788cd6');
 assert.equal(fixture.syntheticOnly,true);
 assert.equal(fixture.rows.length,38);
 const normalized=x=>JSON.parse(JSON.stringify(x??null,(_k,v)=>typeof v==='bigint'?String(v):v));
+// Fractional exponentiation in referenceRate can differ in its last bits
+// between V8's custom pow and std::pow (4 ULP in the frozen level-17 row).
+// This allowance applies only to the derived floating-point rate. The entire
+// persisted state and both integer settlement rates must still match exactly.
+const rateBits=new DataView(new ArrayBuffer(8));
+function positiveBits(value){rateBits.setFloat64(0,value);return rateBits.getBigUint64(0);}
+function assertCultivationState(actual,expected,message){
+ const {rate:actualRate,...actualState}=actual,{rate:expectedRate,...expectedState}=expected;
+ assert.deepEqual(actualState,expectedState,message);
+ assert(Number.isFinite(actualRate)&&actualRate>0&&Number.isFinite(expectedRate)&&expectedRate>0,message+' finite positive rate');
+ const distance=positiveBits(actualRate)-positiveBits(expectedRate);
+ assert(distance>=-4n&&distance<=4n,message+' derived rate within 4 ULP');
+ for(const efficiency of [1,RULES.offlineEfficiency])assert.equal(
+  Math.round(actualRate*efficiency*1000),Math.round(expectedRate*efficiency*1000),
+  message+' exact integer cultivation rate at efficiency '+efficiency);
+}
 function info(c,min=1){
  const a=advanceInfo(c,min);
  return normalized({chance:a.chance,novice:a.novice,materials:a.materials,minor:a.minor,next:a.next,cost:a.cost,need:a.need,final:a.final,prepared:a.prepared,ready:a.ready,trialReady:a.trialReady,id:a.id??null,grade:a.grade,usable:a.usable,required:a.required,loss:a.loss,components:Object.fromEntries(['base','build','pill','difficulty','penalty','pity'].map(k=>[k,a.components[k]])),blockers:a.blockers.map(x=>({id:x.id,met:x.met,current:x.current,target:x.target})),preparationSessions:a.guidance.preparationSessions,pity:a.guidance.pity,autoPermitted:autoPermitted(c,a)});
@@ -41,9 +58,9 @@ function apply(c,a){
  }
  throw Error('Unknown oracle action');
 }
-for(const row of fixture.rows)test('Beta a69dd2d exact cultivation: '+row.name,()=>{
+for(const row of fixture.rows)test('Beta a69dd2d cultivation parity: '+row.name,()=>{
  const c=make(row);
- assert.deepEqual(core(c),row.before.state,'same initial cultivation state and rate');
+ assertCultivationState(core(c),row.before.state,'same initial cultivation state and rate');
  assert.deepEqual(info(c,row.minGrade),row.before.info,'same initial gate contract');
  for(const step of row.steps){
   const before=structuredClone(c);let result=null,rejected=false;
@@ -51,7 +68,7 @@ for(const row of fixture.rows)test('Beta a69dd2d exact cultivation: '+row.name,(
   assert.equal(rejected,step.rejected,step.action.kind+' rejection');
   if(rejected)assert.deepEqual(c,before,'a rejected gate cannot consume resources or RNG');
   assert.deepEqual(normalized(result),step.result,step.action.kind+' result/report');
-  assert.deepEqual(core(c),step.state,step.action.kind+' exact state');
+  assertCultivationState(core(c),step.state,step.action.kind+' exact state');
   assert.deepEqual(info(c,row.minGrade),step.info,step.action.kind+' next gate contract');
  }
 });
@@ -66,7 +83,7 @@ for(const row of fixture.rows.filter(x=>x.name.startsWith('boundary-')))test('Be
   advance(c,start+elapsed,row.steps[0].action.offline);
   if(elapsed===300499||elapsed===300501)Object.assign(c,readSave(c));
  }
- assert.deepEqual(core(c),row.steps.at(-1).state,'slices/reloads retain exact Qi, carry, RNG and clocks');
+ assertCultivationState(core(c),row.steps.at(-1).state,'slices/reloads retain exact Qi, carry, RNG and clocks');
  assert.deepEqual(info(c,row.minGrade),row.steps.at(-1).info,'slices/reloads retain the same next gate');
 });
 
@@ -76,9 +93,21 @@ for(const row of fixture.rows.filter(x=>x.name.startsWith('automatic-')))test('B
   advance(c,start+elapsed,true);
   if(elapsed===10300){const restored=readSave(c);Object.assign(c,restored);}
  }
- assert.deepEqual(core(c),row.steps.at(-1).state,'100ms slices match the independent Beta bulk result');
+ assertCultivationState(core(c),row.steps.at(-1).state,'100ms slices match the independent Beta bulk result');
  const settled=structuredClone(c);assert.equal(advance(c,c.lastAt,true),null);
  assert.deepEqual(c,settled,'same time does not issue a second reward');
+});
+
+test('Beta rate comparison rejects changed ledgers, larger drift and settlement-boundary changes',()=>{
+ const expected=fixture.rows.find(x=>x.name==='minor-level-17').steps[0].state;
+ assertCultivationState({...expected,rate:14.885212305594756},expected,'observed V8 pow variant');
+ assert.throws(()=>assertCultivationState({...expected,carry:expected.carry+1},expected,'changed carry'));
+ rateBits.setBigUint64(0,positiveBits(expected.rate)+5n);
+ const fiveUlps=rateBits.getFloat64(0);
+ assert.throws(()=>assertCultivationState({...expected,rate:fiveUlps},expected,'five ULP drift'));
+ rateBits.setBigUint64(0,positiveBits(1.0005)-1n);
+ const belowBoundary=rateBits.getFloat64(0);
+ assert.throws(()=>assertCultivationState({rate:belowBoundary},{rate:1.0005},'integer boundary'));
 });
 
 test('Beta novice missing materials blocks manual and automatic gates without touching the slot',()=>{
