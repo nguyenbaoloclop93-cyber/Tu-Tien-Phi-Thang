@@ -20,13 +20,14 @@ export const GEMS = Object.freeze({
  obsidian: {id:'obsidian',name:'U Minh Ngọc',     color:'purple', perTier:{speed:2, leech:.006}, desc:'Tăng Tốc độ và Hút máu.'}
 });
 
+import {bagEnabled,bagSpaceRemaining,parkLoot} from './bag-space.js';
 const TEMPER_POOL=['crit','pierce','accuracy','statusResist','leech','dodge','elemental','critDamage','resist'];
 const PERCENT_FLAT_CHECK=new Set(['hp','mana','atk','def','speed','regen']);
 
 export const findGear=(c,id)=>c.journey.gear.find(g=>g.uid===id);
 export const wornSlot=(c,uid)=>Object.keys(c.journey?.equipped||{}).find(k=>c.journey.equipped[k]===uid)||null;
 export const worn=(c,g)=>!!g&&Object.values(c.journey?.equipped||{}).includes(g.uid);
-export const availableGear=c=>BALANCE.gearLimit-c.journey.gear.length;
+export const availableGear=c=>bagEnabled(c)?bagSpaceRemaining(c):BALANCE.gearLimit-c.journey.gear.length;
 // Inactive saved builds retain their gear too; destructive paths share this union.
 export const buildProtectedGear=(c,uid)=>(c.dao?.builds||[]).some(b=>Object.values(b.gear||{}).includes(uid));
 export const cleanGear=(c,g)=>!!g&&!favorite(c,g.uid)&&!g.locked&&!ownerAssignment(c,g.uid)&&!g.protected&&c.trades?.relic?.uid!==g.uid&&!buildProtectedGear(c,g.uid);
@@ -48,11 +49,12 @@ export function gearValues(g,plus=g.plus,refine=(g.refine||0)){
  for(const [k,v] of Object.entries(craftedStats(g)))out[k]=(out[k]||0)+v;
  return applyGearUpgrades(g,out);
 }
-export function makeGear(c,base,rarity,source,t,randomState=c){const spec=GEAR[base];if(!spec)throw Error('Mẫu trang bị không tồn tại.');const j=c.journey,affix={};
+export function makeGear(c,base,rarity,source,t,randomState=c,{park=false}={}){const spec=GEAR[base];if(!spec)throw Error('Mẫu trang bị không tồn tại.');const j=c.journey,affix={};
  const keys=['crit','pierce','accuracy','statusResist','leech'];if(rarity>0){const k=keys[Math.floor(rng(randomState)*keys.length)];affix[k]=Math.round((.01+.008*rarity+rng(randomState)*.015)*1000)/1000}
  const g={uid:'g'+(++j.serial),base,rarity,level:spec.stage+1,plus:0,affix,locked:false,protected:false,source,at:t};
  if(spec.ownerType)g.condition={max:100,left:100};
- j.gear.push(g);j.bestRarity=Math.max(j.bestRarity,rarity);if(rarity>=2){j.latestRare=spec.name;log(c,'item','Nhận trang bị hiếm · '+spec.name+'.',t)}
+ if(park)parkLoot(c,{kind:'gear',gear:g});else j.gear.push(g);
+ j.bestRarity=Math.max(j.bestRarity,rarity);if(rarity>=2){j.latestRare=spec.name;log(c,'item','Nhận trang bị hiếm · '+spec.name+'.',t)}
  if(c.phamGioi?.equipment?.dropFilter?.enabled){const wornGear=findGear(c,j.equipped[spec.slot]);observeGearAcquisition(c,g,gearValues(g),wornGear?gearValues(wornGear):{});}
  return g
 }

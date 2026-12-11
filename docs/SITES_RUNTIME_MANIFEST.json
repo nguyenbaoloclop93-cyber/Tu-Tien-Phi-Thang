@@ -1,7 +1,7 @@
 {
-  "release_id": "0.4.27-dev-combat-expansion-001-encounter-profiles",
+  "release_id": "0.4.27-dev-combat-expansion-001-bag-space",
   "hash_scope": "Sorted runtime path/bytes/SHA-256 records, excluding release.json and generated Worker",
-  "runtime_sha256": "cbe773c0f2531d35b068d6acb4969c1f2358ac133492eabc2a8c9c1396c5c9e2",
+  "runtime_sha256": "d70f3ebd5dea709a06774150b3b5d572ffa244960d3e9fed0cd7b3f8da70d5a6",
   "files": [
     {
       "path": "adventure.css",
@@ -2210,8 +2210,8 @@
     },
     {
       "path": "boot.js",
-      "bytes": 2237,
-      "sha256": "34c13dab80e77c7874e28d7eb10cf9469cff50f50d9c9cd0e7bd7acb155830c2"
+      "bytes": 2228,
+      "sha256": "31b4c07685b52c0dcf850d0123dd3480b3fbd70ac9dbb47dfd69d705a6d7c9ad"
     },
     {
       "path": "breakthrough-effects.css",
@@ -2244,6 +2244,11 @@
       "sha256": "d45f9c5f51367e79739b08ad6025fa7d27e992afaec7e73ff7ac4f82710ab4e4"
     },
     {
+      "path": "game/bag-space.js",
+      "bytes": 6513,
+      "sha256": "d07ed848bfe7aa7fb8a30a186ce92e8097ca699da2e428749d44b548d606da19"
+    },
+    {
       "path": "game/bag.js",
       "bytes": 8116,
       "sha256": "c20c82089d537ebc198079a6faf572949423117bc1c0279093f1138895904358"
@@ -2270,8 +2275,8 @@
     },
     {
       "path": "game/combat.js",
-      "bytes": 47419,
-      "sha256": "1868b4ee30b885fb6a7aa6fda484931f028ba69482838d585484cf7d0a74ef23"
+      "bytes": 48321,
+      "sha256": "ec5bde778b229e70258ecd729fc444e37f30be0b8e67adb42cc4a3ef5008d257"
     },
     {
       "path": "game/companions.js",
@@ -2340,8 +2345,8 @@
     },
     {
       "path": "game/equipment.js",
-      "bytes": 25542,
-      "sha256": "81e84fe351a63b3f5472ee2b587d6d51afcf7e56b7d9476d0ebba28ed0caf00b"
+      "bytes": 25711,
+      "sha256": "c4b4981cd8768d76629dcc754c2840aec57ee6c8714a934d5dc430e409b8a309"
     },
     {
       "path": "game/expanded-save.js",
@@ -3020,8 +3025,8 @@
     },
     {
       "path": "game/validate-adventure.js",
-      "bytes": 11153,
-      "sha256": "53d5ca4445f513c1b9ae86da906b12ff49789a7140d6592f7386b620d602eee5"
+      "bytes": 11466,
+      "sha256": "fefb3d28525a73a2ceb9cdd18137e03fb3a75d7be3749d800b0629914acbe1e6"
     },
     {
       "path": "game/validate-dao.js",
@@ -3035,8 +3040,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 2728,
-      "sha256": "b73ec91689ded735a2d7c7145d7ae2749b9f7626a5ead90c939453894e2f93fb"
+      "bytes": 2611,
+      "sha256": "f9c135edebf62028decc0254edf2f694ecdbb57abdbed3ddc71866318d2d8212"
     },
     {
       "path": "manifest.webmanifest",
@@ -3100,13 +3105,13 @@
     },
     {
       "path": "style.css",
-      "bytes": 30785,
-      "sha256": "aaa2d45f72a653b66a77fb2407b95fed6e9e6c6e9e4e1fa46697c2cdca5395df"
+      "bytes": 31322,
+      "sha256": "3a6c1359bfe09bf6b392c14ff6b7e7a2563332eca390375bb2885bb8beae9b39"
     },
     {
       "path": "sw.js",
-      "bytes": 27903,
-      "sha256": "784697830bd11b7dbc81772ffd6db5b263f659bc7c9c5a40ff1955ff23a8269e"
+      "bytes": 27919,
+      "sha256": "f0548e1dfddd7a5f5cf6c88489738aad9b26222984ebad59f57d6ba028b7a997"
     },
     {
       "path": "trades.css",
@@ -3115,13 +3120,13 @@
     },
     {
       "path": "ui/adventure-actions.js",
-      "bytes": 15235,
-      "sha256": "fdbc92959a331cad865305bb4b513b8231ded00d784965d31db0a3f7b5f74ecc"
+      "bytes": 17034,
+      "sha256": "82951fc25a93e4e3c004cb9b9d1d1b2c6b3decaa00769bc837c1f0e5dadbf9e3"
     },
     {
       "path": "ui/adventure-views.js",
-      "bytes": 46209,
-      "sha256": "1305ff6adcab885d350cffbd6d48914326bd484be74f2d9e128f06e0ea3b68cd"
+      "bytes": 46261,
+      "sha256": "76c47de1d01ccc7a7bdb0b5b3b1a3dafedb932db9b41b5424eb96dac76ee03c4"
     },
     {
       "path": "ui/area-art-map.js",
@@ -3140,8 +3145,8 @@
     },
     {
       "path": "ui/bag-view.js",
-      "bytes": 4426,
-      "sha256": "a23092f0eb6408d768a4b3135a282ab818e22f42a43d1fb2c301d27e218c6a60"
+      "bytes": 6620,
+      "sha256": "2b2d1b46087a84ccb6ec5024405b37ae0a48339018893a06b6b259d027da944c"
     },
     {
       "path": "ui/breakthrough-effects.js",

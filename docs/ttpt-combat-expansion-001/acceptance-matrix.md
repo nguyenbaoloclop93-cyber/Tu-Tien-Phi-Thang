@@ -89,3 +89,16 @@ Giai đoạn 1 hoàn thành việc đối chiếu. Cột tại cdedc63 là mốc
 | Phần thưởng, độc quyền và cân bằng dài hạn | PARTIAL | Công thức xác suất và linh thạch dùng hệ số đã chốt. Chưa đủ đồ độc quyền, nhiều lượt rơi và đối chiếu kinh tế tại các mốc dài hạn. |
 
 - Kiểm thử phân biệt hồ sơ quái với cấp và vai trò, kiểm tra giới hạn tân thủ, đủ chín phẩm, replay theo RNG, giữ hồ sơ khi tải lại/rút lui, từ chối đổi giữa trận và dữ liệu ngoài phạm vi.
+- Chromium 390 px chọn Tân thủ trên UI, xuất chiến, tạm dừng và tải lại với cùng hồ sơ. Build và 8.991 kiểm tra Worker đạt. Runtime SHA-256 `cbe773c0f2531d35b068d6acb4969c1f2358ac133492eabc2a8c9c1396c5c9e2`. [CI checkpoint giai đoạn 4](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48877551413).
+
+## Giai đoạn 5 — Dung lượng hành trang
+
+| Yêu cầu cập nhật | Trạng thái | Bằng chứng |
+| --- | --- | --- |
+| 11 mức, mua +10/+25/+50/+100 và giới hạn 2.000 ô | COMPLETED | Mở tự nguyện trong kho mở rộng. Giữ vật phẩm đang có và phần còn trống của túi trang bị cũ. Mốc khởi tạo Tụ Linh Túi. Giá tăng theo dung lượng, giao dịch recheck báo giá trước khi trừ linh thạch. |
+| Lô theo ID, phẩm, đan văn; cảnh báo, tìm kiếm và khóa | COMPLETED | Cùng dữ liệu với túi hiện hành, mỗi trang bị giữ ID và tính một ô. Trình đọc kiểm tra hồ sơ thử 2.000 ô và phân trang tối đa 48 hàng. |
+| Kho chờ và săn liên tục | COMPLETED | Phần thưởng trận tràn túi đưa vào kho chờ tối đa 200 lô. Trận tiếp theo chỉ bắt đầu khi giữ đủ chỗ cho mức thưởng tối đa. Kiểm thử trận thật, phục hồi slot, nhận và từ chối nhận lại. |
+| Toàn bộ nguồn vật phẩm ngoài chiến đấu | PARTIAL | Mua trang bị, nghề và rương dùng cổng kiểm tra trang bị hiện có. Một số nguồn cộng dồn ngoài chiến đấu vẫn có thể đưa túi vượt ngưỡng. Số lượng và lô cũ được giữ nguyên. |
+| Quota, nhiều tab và hiệu năng dài hạn | NOT_VERIFIED | Đã qua bộ kiểm thử đích. Cần chạy tích hợp trên kho 2.000 ô sử dụng dài hạn và khi đang có phiên săn. |
+
+- 14 bài kiểm thử túi đồ, độ khó và chiến đấu đạt. Kiểm tra giới hạn kho chờ đối chiếu bảng rơi của toàn bộ danh mục quái hiện hành và nhóm tối đa.

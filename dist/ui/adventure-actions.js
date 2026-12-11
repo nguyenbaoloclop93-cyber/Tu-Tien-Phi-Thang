@@ -7,6 +7,8 @@ import {AREAS,ENEMIES} from '../game/world.js';
 import {BALANCE,STRATEGIES,skillList,claim,log} from '../game/adventure.js';
 import {visit,startFarm,stopFarm,consume,setBattlePaused} from '../game/combat.js';
 import {setCombatDifficulty} from '../game/monster-profiles.js';
+import {bagQuote,claimPendingLoot,enrollBag,expandBag,enrollmentCapacity,MAX_BAG_SPACE} from '../game/bag-space.js';
+import {formatN} from '../game/data.js';
 import {findGear,cleanGear,salvageYield,saleValue,shopPrice,buy,dispose,sellStack,quickEquip,equip,unequipSlot,unequipAll,enhance} from '../game/equipment.js';
 import {trackMission} from '../game/missions.js';
 import {normalizeVitals} from '../game/stats.js';
@@ -47,6 +49,25 @@ export function adventureControls(api){
  if(a==='tactics'){prepare('tactics',tacticDialog(c));return true}if(a==='farmConfig'){prepare('farmConfig',farmDialog(c));return true}
  if(a==='farmStart'){await mutate(startFarm);refresh();return true}if(a==='farmStop'){await mutate((v,t)=>stopFarm(v,'Người chơi dừng phiên săn',t));refresh();return true}
  if(a==='claim'){await mutate((v,t)=>claim(v,id,t));refresh();notify('Đã nhận thưởng thành tựu.');return true}
+ if(a==='bagEnroll'){
+  const initial=enrollmentCapacity(c,BALANCE.gearLimit);
+  if(initial>MAX_BAG_SPACE)throw Error('Hành trang hiện cần hơn 2.000 ô theo cách đếm mới. Hãy dọn bớt trước khi mở túi.');
+  prepare('bagEnroll',dialogHead('Mở túi mở rộng','Cấp Tụ Linh Túi sẽ có '+formatN(initial)+' ô ban đầu để giữ vật phẩm và chỗ trang bị hiện có.')+
+   '<form id="bagenrollform">'+btn('Xác nhận mở túi')+'</form>');
+  return true;
+ }
+ if(a==='bagExpand'){
+  const q=bagQuote(c,id);
+  if(!q)throw Error('Dung lượng đã đạt giới hạn hoặc gói không còn khả dụng.');
+  const remaining=BigInt(c.stones)-q.cost;
+  prepare('bagExpand',dialogHead('Mở rộng hành trang')+details([
+   ['Dung lượng',formatN(q.from)+' → '+formatN(q.to)+' ô'],['Giá',formatN(q.cost)+' linh thạch'],
+   ['Số dư hiện tại',formatN(c.stones)],['Số dư sau giao dịch',remaining>=0n?formatN(remaining):'Chưa đủ linh thạch'],
+   ['Ô còn mở được',formatN(MAX_BAG_SPACE-q.to)]
+  ])+'<form id="bagexpandform"><button type="submit" class="btn primary" '+(remaining<0n?'disabled':'')+'>Xác nhận mua</button></form>',{request:id,key:q.key});
+  return true;
+ }
+ if(a==='bagClaim'){await mutate(c=>claimPendingLoot(c,Number(id)));refresh();notify('Đã chuyển chiến lợi phẩm vào túi.');return true}
  if(a==='bagPrev'||a==='bagNext'){ctx.bagPage=Math.max(1,(ctx.bagPage||1)+(a==='bagNext'?1:-1));refresh();return true}
  if(a==='bagReset'){Object.assign(ctx,bagDefaults,{bagPage:1});ctx.selected.clear();remember();render();return true}
  if(a==='bagLock'||a==='bagFavorite'){const ids=[...new Set([...ctx.selected].map(k=>k.split('@')[0]))];await mutate(v=>{for(const key of ids)markItem(v,key,a==='bagLock'?'locked':'favorite',true)});refresh();return true}
@@ -83,9 +104,11 @@ export function adventureControls(api){
  if(a==='backups'){const records=await preservedSlots(c.id);show(dialogHead('Bản sao cập nhật','Xuất bản gốc. Nhập lại JSON để phục hồi vào ô nhân vật riêng.')+(records.length?records.map(b=>'<div class="slot"><div><b>'+new Date(b.at).toLocaleString('vi-VN')+'</b><small>V'+esc(b.record.current?.gameVersion||'?')+'</small></div>'+action('backupFile:'+b.id,'Xuất JSON','download')+'</div>').join(''):'<p class="muted">Ô nhân vật này chưa trải qua chuyển đổi hoặc phục hồi.</p>'),'backups');return true}
  if(a==='backupFile'){const b=(await preservedSlots(c.id)).find(x=>x.id===id);if(!b)throw Error('Bản sao không còn khả dụng.');download(b.record.current,'tu-tien-ban-truoc-cap-nhat.json');return true}
  return false}
- const formIds=['tacticform','farmform','quantityform','enhanceform','bulkform','quickform'];
+ const formIds=['tacticform','farmform','quantityform','enhanceform','bulkform','quickform','bagenrollform','bagexpandform'];
  async function submit(id,d,p){let message='Đã lưu thiết lập.';
  await actionWithReceipt(p,(c,t)=>{const j=c.journey;
+  if(id==='bagenrollform'){enrollBag(c,BALANCE.gearLimit);message='Đã mở túi mở rộng.';}
+  if(id==='bagexpandform'){const slots=expandBag(c,p.request,p.key);message='Túi đã mở '+formatN(slots)+' ô.';}
   if(id==='tacticform'){const tactic=d.get('tactic'),priority=skillList(c).map((_,i)=>d.get('pr'+i));if(!Object.hasOwn(STRATEGIES,tactic)||new Set(priority).size!==priority.length||priority.some(k=>!skillList(c).includes(k)))throw Error('Mỗi kỹ năng cần một vị trí ưu tiên riêng.');j.tactic=tactic;j.strategy={priority,hp:num(d,'hp',0,100),mp:num(d,'mp',0,100),retreat:num(d,'retreat',0,100),maxPills:num(d,'maxPills',0,20),guard:num(d,'guard',0,100)}}
   if(id==='farmform'){const f=j.farm;const mode=d.get('mode'),area=d.get('area'),item=d.get('item');
    if(!Object.hasOwn(huntModes,mode)||!Object.hasOwn(AREAS,area)||!Object.hasOwn(GOODS,item))throw Error('Thiết lập săn không hợp lệ.');

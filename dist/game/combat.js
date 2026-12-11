@@ -35,6 +35,8 @@ import {newJourney,SKILLS,skillList,BALANCE,EFFECTS,rng,log,clip,session,addQi} 
 import {addStack,makeGear,availableGear,dispose,relicEffect,relicEffects,sellStack} from './equipment.js';
 import {expandedStorage} from '../scope.js';
 import {encounterReward,MAX_PROFILE_STAT,MONSTER_QUALITIES,rollEncounter,tuneEncounterStats} from './monster-profiles.js';
+import {bagEnabled,BATTLE_LOOT_RESERVE,parkLoot,plainStackRoom,reserveLootSpace,stackLimit} from './bag-space.js';
+export const hasBattleLootRoom=c=>bagEnabled(c)?reserveLootSpace(c,BATTLE_LOOT_RESERVE):availableGear(c)>0;
 const battleCharacters=new WeakMap();
 const masterHooks={strike,applyFx,record};
 const LEGACY_SLOTS=new Set(['weapon','relic','head','armor','boots','neck','ring','jade','charm']);
@@ -52,7 +54,7 @@ function actor(s,hp,mp,element){return {s,hp,mp,element,fx:{},cd:{}}}
 function record(b,text){b.last=text;b.lines.push({ms:b.elapsed,text});if(b.lines.length>90)b.lines.shift()}
 export function startBattle(c,id,t=Date.now(),auto=false,count=c.journey.packSize||1){if(!auto&&(c.trades?.mine||c.trades?.queue.some(z=>z.mode==='active'&&['RUNNING','QUEUED'].includes(z.status))))throw Error('Hãy kết thúc hoạt động nghề chủ động.');if(c.dao?.study)throw Error('Hãy kết thúc bế quan trước.');const e=ENEMIES[id];const msg=gate(c,e,t);if(msg)throw Error(msg);
  const ch=c.trades?.charm;if(ch?.auto&&ch.ready<=c.trades.clock&&c.inventory[ch.id]&&!c.journey.locked[ch.id])charmEffect(c,ch.id,true);
- if(c.battle||(!auto&&c.journey.farm.active))throw Error('Đã có hoạt động săn quái.');const s=stats(c,t,{includeTemporary:true});if(c.hp<Math.ceil(s.hp*BALANCE.lowHP))throw Error('Cần ít nhất 25% sinh mệnh.');if(availableGear(c)<=0)throw Error('Túi trang bị đã đầy.');
+ if(c.battle||(!auto&&c.journey.farm.active))throw Error('Đã có hoạt động săn quái.');const s=stats(c,t,{includeTemporary:true});if(c.hp<Math.ceil(s.hp*BALANCE.lowHP))throw Error('Cần ít nhất 25% sinh mệnh.');if(!hasBattleLootRoom(c))throw Error(bagEnabled(c)?'Giải phóng kho chờ để đủ chỗ giữ toàn bộ phần thưởng trận mới.':'Túi trang bị đã đầy.');
  const f=foeStats(c,id),j=c.journey;const b={model:2,id,elapsed:0,nextP:600,nextE:900,nextPulse:1000,rng:Math.floor(rng(c)*4294967296),p:actor(s,c.hp,j.mp,c.root),e:actor(f,f.hp,f.mana,e.element),pills:0,turns:0,phase:1,lines:[],last:'',started:t,tactic:j.tactic,strategy:structuredClone(j.strategy),factor:{...difficulty(c)},talent:c.talent,relic:relicEffect(c),relics:relicEffects(c),relicAt:0,farming:auto,low:false};
  const profile=rollEncounter(c,AREAS[j.area],e,()=>rng(b));
  if(profile){
@@ -341,9 +343,18 @@ function grant(c,b,t){const j=c.journey,e=ENEMIES[b.id],area=AREAS[b.areaId||e.a
  if(row.id==='stones'){out.stones+=Math.max(1,Math.round(n*reward*(b.talent==='duyen'?1.25:1)*(1+masterBonus(c,'stone_gain'))));continue}
  if(row.id==='qi'){out.qi=String(BigInt(out.qi)+addQi(c,BigInt(n)*1000n));continue}
  if(row.id==='gear'||row.id==='relic'){const pool=Object.values(GEAR).filter(g=>!g.ownerType&&g.stage<=Math.min(40,e.stage+2)&&(g.slot==='relic')===(row.id==='relic')&&(b.turnRules||LEGACY_SLOTS.has(g.slot)));
-  if(pool.length)for(let i=0;i<n;i++){const g=makeGear(c,pick(pool,b).id,Math.max(row.rarity||0,chooseQuality(b,e)),e.name,t,b);out.items.push(GEAR[g.base].name);out.count++;if(c.phamGioi&&out.quantities)out.quantities[row.id]=(out.quantities[row.id]||0)+1;
-   if(b.farming&&g.rarity<=j.farm.salvage)dispose(c,[g.uid],'salvage',t);else if(b.farming&&g.rarity<=j.farm.sell)dispose(c,[g.uid],'sell',t)}
- }else if(GOODS[row.id]){addStack(c,row.id,n,e.name,t);if(b.turnRules){out.quantities??={};out.quantities[row.id]=(out.quantities[row.id]||0)+n}out.items.push(n+' '+GOODS[row.id].name);out.count+=n}
+  if(pool.length)for(let i=0;i<n;i++){const park=bagEnabled(c)&&availableGear(c)<=0;const g=makeGear(c,pick(pool,b).id,Math.max(row.rarity||0,chooseQuality(b,e)),e.name,t,b,{park});if(park)out.parked=(out.parked||0)+1;out.items.push(GEAR[g.base].name);out.count++;if(c.phamGioi&&out.quantities)out.quantities[row.id]=(out.quantities[row.id]||0)+1;
+   if(!park&&b.farming&&g.rarity<=j.farm.salvage)dispose(c,[g.uid],'salvage',t);else if(!park&&b.farming&&g.rarity<=j.farm.sell)dispose(c,[g.uid],'sell',t)}
+ }else if(GOODS[row.id]){
+  const inBag=bagEnabled(c)?Math.min(n,plainStackRoom(c,row.id)):n;
+  if(inBag>0)addStack(c,row.id,inBag,e.name,t);
+  for(let waiting=n-inBag;waiting>0;){
+   const count=Math.min(waiting,stackLimit(row.id));
+   parkLoot(c,{kind:'stack',id:row.id,count,at:t,source:e.name});
+   out.parked=(out.parked||0)+count;
+   waiting-=count;
+  }
+  if(b.turnRules){out.quantities??={};out.quantities[row.id]=(out.quantities[row.id]||0)+n}out.items.push(n+' '+GOODS[row.id].name);out.count+=n}
  }
  c.stones=String(BigInt(c.stones)+BigInt(out.stones));j.earned=String(BigInt(j.earned)+BigInt(out.stones));j.rewardQi=String(BigInt(j.rewardQi)+BigInt(out.qi));return out
 }
@@ -373,14 +384,14 @@ function finish(c,result,t){const b=c.battle;if(!b?.model)return;if(b.simulation
  if(f.policy){s.kills=(s.kills||0)+(j.lastFight.kills||0);s.bosses=(s.bosses||0)+Number(boss(e)&&result==='win');s.actions=(s.actions||0)+(b.actionCount||0);s.damage=(s.damage||0)+(b.damageDealt||0);s.bestStreak=Math.max(s.bestStreak||0,s.winStreak=result==='win'?(s.winStreak||0)+1:0);s.collected=(s.collected||0)+(out.quantities?.[f.policy.item]||0)}
  s.battles++;s.wins+=Number(result==='win');s.losses+=Number(result==='loss');s.retreats+=Number(result==='retreat');s.streak=result==='win'?0:s.streak+1;s.stones=String(BigInt(s.stones)+BigInt(out.stones));s.qi=String(BigInt(s.qi)+BigInt(out.qi));s.drops+=out.count;s.spent=String(BigInt(s.spent)+lost);f.wait=BALANCE.delay;
  if(s.battles>=f.max)stopFarm(c,'Đủ số trận đã đặt',t);else if(s.streak>=f.losses)stopFarm(c,'Đạt giới hạn thua hoặc rút lui liên tiếp',t);else if(haltHunt(c))stopFarm(c,haltHunt(c),t)}
- if(availableGear(c)<=0){log(c,'item','Túi trang bị đã đầy. Chiến lợi phẩm cuối trận đã được giữ lại.',t);stopFarm(c,'Túi trang bị đầy',t)}
+ if(!hasBattleLootRoom(c)){const reason=bagEnabled(c)?'Kho chờ thiếu chỗ cho toàn bộ thưởng trận tiếp theo':'Túi trang bị đầy';log(c,'item',reason+'. Chiến lợi phẩm cuối trận đã được giữ lại.',t);stopFarm(c,reason,t)}
  settleTower(c,t);
  recordBattleResult(c);
  settleChallenges(c,t);
 }
 export function retreat(c,t){if(!c.battle)return;stopFarm(c,'Chủ động rút lui',t);if(!c.battle.model){log(c,'combat','Rút lui khỏi trận Khởi Nguyên.',t);c.battle=null}else finish(c,'retreat',t)}
-export function startFarm(c,t){const j=c.journey,f=j.farm;if(c.trades?.mine||c.trades?.queue.some(z=>z.mode==='active'&&['QUEUED','RUNNING'].includes(z.status))||c.dao?.study||f.active||c.battle||availableGear(c)<=0)throw Error('Chưa thể bắt đầu phiên săn.');f.active=true;f.wait=0;f.session=session();log(c,'combat','Bắt đầu săn liên tục tại '+AREAS[j.area].name+'.',t)}
-export function farmEncounter(c,t){const j=c.journey,f=j.farm;if(availableGear(c)<=0){stopFarm(c,'Túi trang bị đầy',t);return}
+export function startFarm(c,t){const j=c.journey,f=j.farm;if(c.trades?.mine||c.trades?.queue.some(z=>z.mode==='active'&&['QUEUED','RUNNING'].includes(z.status))||c.dao?.study||f.active||c.battle||!hasBattleLootRoom(c))throw Error('Chưa thể bắt đầu phiên săn.');f.active=true;f.wait=0;f.session=session();log(c,'combat','Bắt đầu săn liên tục tại '+AREAS[j.area].name+'.',t)}
+export function farmEncounter(c,t){const j=c.journey,f=j.farm;if(!hasBattleLootRoom(c)){stopFarm(c,bagEnabled(c)?'Kho chờ thiếu chỗ bảo đảm phần thưởng':'Túi trang bị đầy',t);return}
  if(f.needPills&&(!(c.inventory.hpPill>(f.policy?.reserve||0))||j.locked.hpPill)){stopFarm(c,'Hết Hồi Xuân Đan khả dụng',t);return}
  const policy=f.policy,reason=haltHunt(c);if(reason){stopFarm(c,reason,t);return}
  const s=stats(c);if(policy&&(c.hp<s.hp*policy.minHp/100||j.mp<s.mana*policy.minMp/100)){

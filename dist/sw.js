@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-dev-combat-expansion-001-encounter-profiles';
+const RELEASE = '0.4.27-dev-combat-expansion-001-bag-space';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",
@@ -16,6 +16,7 @@ const ASSETS = [
   "./game/adventure.js",
   "./game/arts.js",
   "./game/ascension-trials.js",
+  "./game/bag-space.js",
   "./game/bag.js",
   "./game/breakthrough-receipts.js",
   "./game/breakthrough-rules.js",

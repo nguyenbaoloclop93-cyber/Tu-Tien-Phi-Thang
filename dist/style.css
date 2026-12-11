@@ -1638,3 +1638,11 @@ html:not([data-gate=signin]) #enter-account,html:not([data-gate=unavailable]) #r
 .encounter-quality[data-quality=pink]{color:#f8a8e4}
 .encounter-quality[data-quality=rainbow]{color:#f5f4ee;border-color:#eaa9df;box-shadow:0 0 0 1px #7edbbe inset}
 .encounter-tools>p{margin:.25rem 0}
+
+.bag-space>progress{display:block;width:100%}
+.bag-space [data-capacity-warning=notice]{color:#a6d6bc}
+.bag-space [data-capacity-warning=yellow]{color:#ffe798}
+.bag-space [data-capacity-warning=orange]{color:#ffb77e}
+.bag-space [data-capacity-warning=full]{color:#ffa4a4}
+.pending-loot-list{list-style:none;padding:0;margin:0;display:grid;gap:.35rem;max-height:26rem;overflow:auto}
+.pending-loot-list li{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.3rem;border-bottom:1px solid var(--edge,#414947)}
