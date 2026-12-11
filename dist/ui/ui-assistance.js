@@ -40,15 +40,20 @@ export function updateUiPreferences(previous,patch){
 export function normalizeNoticeQueue(raw){
  const x=parse(raw);if(!obj(x)||x.version!==1||!Array.isArray(x.entries))return {version:1,entries:[]};
  const seen=new Set(),entries=[];
- for(const r of x.entries){if(entries.length>=160)break;if(!obj(r)||!text(r.id,600)||!r.id||seen.has(r.id)||!text(r.message,600)||!r.message||!own(NOTICE_CATEGORIES,r.category)||!own(NOTICE_PRIORITIES,r.priority)||!integer(r.at)||typeof r.read!=='boolean'||r.route!==null&&!own(UI_ROUTES,r.route))continue;seen.add(r.id);entries.push({id:r.id,message:r.message,category:r.category,priority:r.priority,at:r.at,read:r.read,route:r.route});}
+ for(const r of x.entries){if(entries.length>=160)break;if(!obj(r)||!text(r.id,600)||!r.id||seen.has(r.id)||!text(r.message,600)||!r.message||!own(NOTICE_CATEGORIES,r.category)||!own(NOTICE_PRIORITIES,r.priority)||!integer(r.at)||typeof r.read!=='boolean'||r.route!==null&&!own(UI_ROUTES,r.route))continue;seen.add(r.id);entries.push({id:r.id,message:r.message,category:r.category,priority:r.priority,at:r.at,read:r.read,route:r.route,count:integer(r.count,1)?r.count:1});}
  return {version:1,entries};
 }
-export function addNotice(previous,event){
+export function addNotice(previous,event,{repeat=true}={}){
  const queue=normalizeNoticeQueue(previous);if(!obj(event)||!text(event.id,600)||!event.id||!text(event.message,600)||!event.message||!own(NOTICE_CATEGORIES,event.category)||!own(NOTICE_PRIORITIES,event.priority)||!integer(event.at)||event.route!==null&&!own(UI_ROUTES,event.route))throw Error('Thông báo không hợp lệ.');
- if(queue.entries.some(x=>x.id===event.id))return {queue,added:false};
- queue.entries.unshift({...event,read:false});
- while(queue.entries.length>160){let at=-1;for(let i=queue.entries.length-1;i>=0;i--)if(queue.entries[i].read&&queue.entries[i].priority!=='critical'){at=i;break;}queue.entries.splice(at<0?queue.entries.length-1:at,1);}
- return {queue,added:true};
+ const index=queue.entries.findIndex(x=>x.id===event.id),old=queue.entries[index];
+ // State-log delivery is idempotent. Explicit notifications can recur while
+ // sharing one event key, and retain the most severe message in that group.
+ if(old&&!repeat)return {queue,added:false,grouped:false,notice:old};
+ const source=old&&NOTICE_PRIORITIES[old.priority]>NOTICE_PRIORITIES[event.priority]?old:event;
+ const notice={id:event.id,message:source.message,category:source.category,priority:source.priority,at:Math.max(old?.at||0,event.at),route:source.route,read:false,count:old?Math.min(Number.MAX_SAFE_INTEGER,old.count+1):1};
+ if(old)queue.entries.splice(index,1);queue.entries.unshift(notice);
+ while(queue.entries.length>160){let at=-1;for(let i=queue.entries.length-1;i>=0;i--)if(queue.entries[i].read&&queue.entries[i].priority!=='critical'){at=i;break;}if(at<0)for(let i=queue.entries.length-1;i>=0;i--)if(queue.entries[i].priority!=='critical'){at=i;break;}queue.entries.splice(at<0?queue.entries.length-1:at,1);}
+ return {queue,added:!old,grouped:!!old,notice};
 }
 export function markNoticesRead(previous,id=null){const q=normalizeNoticeQueue(previous);for(const row of q.entries)if(id===null||row.id===id)row.read=true;return q;}
 export function canToast(notice,prefs,now=notice.at){

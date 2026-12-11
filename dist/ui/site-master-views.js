@@ -1,3 +1,4 @@
+import {questGateHintsView} from './quest-gate-hints.js';
 import {REALMS,formatN} from '../game/data.js';
 import {AREAS,ENEMIES} from '../game/world.js';
 import {stats} from '../game/stats.js';
@@ -26,6 +27,7 @@ export function storyPanel(c,{pinStore=questPinStore}={}){
  const target=q=>q.event==='areaEntered'?'Đến '+AREAS[q.areaId].name:q.event.includes('Defeated')?'Hạ '+ENEMIES[q.targetId].name+' tại '+AREAS[q.areaId].name:'Nhận thưởng mốc hành trình rồi tiếp tục chính tuyến Sơn Hà để kết chương.';
  return questPinsPanel(c,{rows:pinned})+'<section class="panel spaced" aria-label="Hành trình Phàm Giới"><div class="panelhead"><h2>Hành trình Phàm Giới</h2><span>'+mainDone+' / '+(rows.length+extraMain.length)+' nhiệm vụ chính</span></div><p>11 chương nối tiếp những vùng đất trên đường tu tiên. Hoàn tất chính tuyến Sơn Hà của chương để mở chương kế tiếp.</p><p>'+canonical+' / 11 chương đã hoàn tất chính tuyến'+(retained?' · Giữ quyền mở chương đã kiếm ở '+retained+' chương trước đây.':'.')+'</p>'+
  (!c.missions?.story?'<p>Bắt đầu ghi lại hành trình từ khu vực hiện tại.</p>'+button('siteStoryInit','Bắt đầu hành trình'):available.length?available.map(q=>'<article class="panel spaced"><small>'+esc(q.chapter)+'</small><h3>'+esc(q.objective)+'</h3>'+lore(q)+'<p>'+esc(target(q))+'</p><p>'+q.progress+' / '+q.goal+' · Thưởng '+q.rewardStones+' linh thạch</p>'+button('siteStoryClaim:'+q.id,'Nhận thưởng',!q.ready)+' '+questPinButton(q.id,pinIds)+'</article>').join(''):'<p class="muted">'+(canonical===STORY_CHAPTERS.length?'Đã hoàn thành chính tuyến 11 chương.':'Tiếp tục các mục chính tuyến trong Sơn Hà Vạn Tượng và đạt cảnh giới yêu cầu để mở mốc kế tiếp.')+'</p>')+
+ (c.missions?.story?questGateHintsView(c,{kind:'story',rows,visibleQuestIds:available.map(q=>q.id)}):'')+
  (done?'<details><summary>Các mốc đã hoàn thành</summary>'+rows.filter(q=>q.claimed).map(q=>'<p>✓ '+esc(q.objective)+'</p>'+lore(q)).join('')+'</details>':'')+'</section>';
 }
 

@@ -1,4 +1,6 @@
 import {masterSkillControls} from './ui/master-skill-views.js';
+import {restoreEnemyDetailFocus} from './ui/enemy-detail-sheet.js';
+import {npcNotebookControls} from './ui/npc-notebook.js';
 import {reconcileMasterArt} from './ui/master-art.js';
 import {createSkillEffects} from './ui/skill-effects.js';
 import {createBreakthroughEffects} from './ui/breakthrough-effects.js';
@@ -17,7 +19,7 @@ import {packageDProgressControls} from './ui/pham-gioi-package-d-progress.js';
 import {createUiAssistance} from './ui/pham-gioi-package-e.js';
 import {siteMasterControls} from './ui/site-master-views.js';
 import {shortcutCommand} from './ui/ui-assistance.js';
-import {createUiAudio,uiAudioPanel,UI_AUDIO_PREF_KEY} from './ui/ui-audio.js';
+import {createUiAudio,uiAudioPanel,UI_AUDIO_PREF_KEY,R19_UI_AUDIO_PREF_KEY} from './ui/ui-audio.js';
 import {createCombatAudioObserver} from './ui/combat-audio.js';
 import {COMBAT_AUDIO_PREF_KEY} from './ui/combat-audio-tokens.js';
 import {accountPref} from './scope.js';
@@ -65,7 +67,7 @@ let importPreview=null,recoveryPreview=null,lastPassiveSave=0,refreshFrame=0;
 const skillEffects=createSkillEffects({get:()=>character,context:()=>ctx,page:()=>page});
 const breakthroughEffects=createBreakthroughEffects({get:()=>character,context:()=>ctx,page:()=>page});
 const uiAudio=createUiAudio({
- read:()=>localStorage.getItem(accountPref(UI_AUDIO_PREF_KEY)),
+ read:()=>localStorage.getItem(accountPref(UI_AUDIO_PREF_KEY))??localStorage.getItem(accountPref(R19_UI_AUDIO_PREF_KEY)),
  write:value=>setPref(UI_AUDIO_PREF_KEY,value),
  readCombat:()=>localStorage.getItem(accountPref(COMBAT_AUDIO_PREF_KEY)),
  writeCombat:value=>setPref(COMBAT_AUDIO_PREF_KEY,value),isAllowed:sessionOpen,
@@ -115,7 +117,12 @@ const expansion=adventureControls({ctx,get:()=>character,show,close,mutate,rende
 const optimizationUI=optimizationControls({ctx,get:()=>character,mutate,refresh:()=>refresh(true),notify,show,close,enqueue,go,setPerformance,towerHooks:{startBattle,retreat}});
 const phamGioiUI=phamGioiControls({ctx,get:()=>character,mutate,refresh,notify,show,close,go,source:id=>codexUI.handle('codexItem:goods:'+id),codex:(category,id)=>codexUI.handle('codexItem:'+category+':'+id)});
 const packageUIs=[packageAControls,packageBControls,packageCControls,packageDControls,packageDProgressControls].map(create=>create({ctx,get:()=>character,mutate,refresh,notify,show,close,go,source:id=>codexUI.handle('codexItem:goods:'+id)}));
-packageUIs.push(masterSkillControls({ctx,get:()=>character,show,mutate,refresh,notify}));
+const masterSkillUI=masterSkillControls({ctx,get:()=>character,show,mutate,refresh,notify,enemyDialog:{
+ update:updateEnemyDialog,close,isOpen:()=>modal.open&&screen==='masterEnemyDetail',rememberFocus:()=>document.activeElement,
+ restoreFocus:(selection,origin)=>restoreEnemyDetailFocus({selection,origin,get:()=>character,document,dialog:modal})
+}});
+packageUIs.push(masterSkillUI);
+packageUIs.push(npcNotebookControls({get:()=>character,ctx,refresh}));
 packageUIs.push(ownerEquipmentControls({ctx,get:()=>character,mutate,refresh,notify}));
 packageUIs.push(campaignControls({ctx,get:()=>character,mutate,refresh,notify,show,close,go}),masterQuickControls({ctx,get:()=>character,mutate,refresh,notify,show,close,go}));
 const siteMasterUI=siteMasterControls({get:()=>character,mutate,refresh,notify,show,isDialogOpen:()=>screen==='siteStory'});
@@ -182,6 +189,7 @@ function render() {
   assistanceUI.sampleRender(performance.now()-renderStarted);
   skillEffects.sync();
   breakthroughEffects.sync();
+  masterSkillUI.syncEnemyDetail();
 }
 function patch(el, newEl) {
   if (!el || el.nodeType !== newEl.nodeType || el.nodeName !== newEl.nodeName) {
@@ -232,6 +240,7 @@ function refreshNow(force=false) {
   assistanceUI.sampleRender(performance.now()-renderStarted);
   skillEffects.sync();
   breakthroughEffects.sync();
+  masterSkillUI.syncEnemyDetail();
 }
 function go(id) {
   if (!Object.hasOwn(navs, id))return;
@@ -251,17 +260,27 @@ window.addEventListener('hashchange', () => {
   window.scrollTo(0, 0)
 });
 function show(html, name) {
+  if(name!=='masterEnemyDetail')masterSkillUI.discardEnemyDetail();
   screen = name;
   modal.innerHTML = html;
   reconcileMasterArt(modal);
   if (!modal.open)modal.showModal();
   modal.scrollTop = 0
 }
+function updateEnemyDialog(html) {
+  const next=modal.cloneNode(false);next.innerHTML=html;patch(modal,next);
+  reconcileMasterArt(modal);
+  if(!modal.contains(document.activeElement)||document.activeElement?.disabled)modal.querySelector('[data-act="close"]')?.focus({preventScroll:true});
+}
 function close() {
+  const enemySheet=screen==='masterEnemyDetail';
   if (modal.open)modal.close();
-  screen = ''
+  screen = '';
+  if(enemySheet)masterSkillUI.closeEnemyDetail();
 }
 modal.addEventListener('close', () => {
+  if(modal.open)return;
+  masterSkillUI.closeEnemyDetail();
   expansion.stopReplay();screen = '';
   if (report)showReport()
 });
@@ -534,7 +553,7 @@ function goAfterSelection() {
   showReport()
 }
 document.addEventListener('click',e=>{if(uiAudio.handleClick(e))e.preventDefault();},true);
-window.addEventListener('storage',e=>{try{if(e.key===null||e.key===accountPref(UI_AUDIO_PREF_KEY)||e.key===accountPref(COMBAT_AUDIO_PREF_KEY))uiAudio.syncPreference();}catch{}});
+window.addEventListener('storage',e=>{try{if(e.key===null||e.key===accountPref(UI_AUDIO_PREF_KEY)||e.key===accountPref(R19_UI_AUDIO_PREF_KEY)||e.key===accountPref(COMBAT_AUDIO_PREF_KEY))uiAudio.syncPreference();}catch{}});
 document.addEventListener('click', e => {
   if(!sessionOpen())return;
   if(tradeUI.act(e))return;
@@ -546,6 +565,8 @@ document.addEventListener('click', e => {
   }
   if (b.tagName === 'BUTTON')e.preventDefault();
   const command=b.dataset.act;
+  const enemyCommand=masterSkillUI.prepare(command);
+  if(enemyCommand){enqueueForCharacter(enemyCommand);return;}
   const globalAction=/^(close|theme|motion|more|slots|create|create-back|choose|import|raw|install|signout|changes|open-cult)(:|$)/.test(command);
   if(command==='masterQuickCancel'){ctx.masterCancel=true;notify('Sẽ dừng sau thao tác đang ghi.');return;}
   (globalAction?enqueue:enqueueForCharacter)(()=>doAct(command));

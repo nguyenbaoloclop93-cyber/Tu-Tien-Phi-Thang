@@ -60,6 +60,18 @@ test('explicit canonical add and remove persist and reread without touching char
  const html=worldView(c,{mapPinStore:m.store});assert.match(tag(html,'siteMapPin:village'),/aria-pressed="true"/);assert.match(tag(html,'siteMapPin:'+road),/aria-pressed="false"/);assert.equal((html.match(/data-pinned-area="village"/g)||[]).length,1);
 });
 
+test('R19 map markers persist through an upgrade until the character saves a new pin preference',()=>{
+ const m=memory(),c=mapPinFixture(),legacyKey='map-markers-v1:'+c.id;
+ m.data.set(legacyKey,encode(['village',road]));
+ assert.deepEqual(m.store.ids(c),['village',road]);
+ assert.equal(m.writes.length,0);
+ m.store.toggle(c,road);
+ m.store.toggle(c,'village');
+ assert.deepEqual(m.store.ids(c),[]);
+ assert.equal(m.data.get(legacyKey),encode(['village',road]));
+ assert.equal(m.data.get(key(c)),encode([]));
+});
+
 test('all55 existing visible areas can be marked once and do not create new map or game IDs',()=>{
  const m=memory(),c=mapPinFixture('all55LegacyClaims'),before=structuredClone(c),ids=Object.keys(AREAS);freeze(c);
  for(const id of ids)assert(m.store.toggle(c,id).pinned);

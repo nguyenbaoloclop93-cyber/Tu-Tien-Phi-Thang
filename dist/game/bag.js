@@ -1,7 +1,7 @@
 import {GEAR, GOODS, SLOTS, EQUIP_SLOTS} from './items.js';
 import {catalog} from './trades/catalog.js';
 import {RECIPES} from './trades/production.js';
-import {score, saleValue, wornSlot,ownerAssignment} from './equipment.js';
+import {score, saleValue, wornSlot,ownerAssignment,cleanGear} from './equipment.js';
 import {STAGES} from './data.js';
 
 const folded = value => String(value ?? '').normalize('NFD').replace(/\p{M}/gu,'').toLowerCase().replaceAll('đ','d');
@@ -21,6 +21,25 @@ export function protectedStack(c,id){
  return !m||!!(c.journey.locked[id]||favorite(c,id)||requirements().has(id)||['quest','special','treasure'].includes(m.category));
 }
 export function favorite(c,id){return !!(c.trades?.favorite[id]||c.journey.bagStars?.[id]);}
+// The manual bag sale route uses the catalog price for every stack lot and
+// saleValue for each gear UID. This projection does not include cash, escrow
+// or protected holdings, and never performs a sale or initializes save data.
+export function inventorySaleEstimate(c){
+ const rows=[],excluded=[];let stacks=0n,gear=0n;
+ for(const [id,quantity] of Object.entries(c.inventory)){
+  if(!Number.isSafeInteger(quantity)||quantity<=0)continue;
+  const item=Object.hasOwn(GOODS,id)?GOODS[id]:null,row={id,kind:'stack',name:item?.name||id,quantity};
+  if(!item||protectedStack(c,id)){excluded.push({...row,reason:item?'protected':'unknown'});continue;}
+  const unitValue=BigInt(item.price),amount=unitValue*BigInt(quantity);stacks+=amount;
+  rows.push({...row,unitValue:String(unitValue),amount:String(amount)});
+ }
+ for(const g of c.journey.gear){
+  const item=Object.hasOwn(GEAR,g.base)?GEAR[g.base]:null,row={id:g.uid,kind:'gear',name:item?.name||g.base,quantity:1};
+  if(!item||!cleanGear(c,g)){excluded.push({...row,reason:item?'protected':'unknown'});continue;}
+  const amount=BigInt(saleValue(g));gear+=amount;rows.push({...row,unitValue:String(amount),amount:String(amount)});
+ }
+ return {total:String(stacks+gear),stacks:String(stacks),gear:String(gear),rows,excluded,note:'Theo giá bán tại Túi đồ; các lô phẩm chất và đan văn dùng cùng đơn giá tại đây. Vật phẩm đang dùng, khóa, yêu thích hoặc được bảo vệ được loại riêng. Đây là ước tính, không cộng linh thạch vào số dư; giá Thương hội có thể khác.'};
+}
 export function markItem(c,id,flag,on){
  const g=c.journey.gear.find(x=>x.uid===id);
  if(!g&&(!Object.hasOwn(GOODS,id)||!c.inventory[id]))return;

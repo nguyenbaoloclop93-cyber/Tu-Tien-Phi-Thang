@@ -2,6 +2,8 @@ import {masterSkillView} from './master-skill-views.js';
 import {uiAudioPanel} from './ui-audio.js';
 import {ownerEquipmentView} from './owner-equipment-views.js';
 import {campaignPanel} from './campaign-views.js';
+import {campaignQuestHints} from './quest-gate-hints.js';
+import {npcNotebookView} from './npc-notebook.js';
 import {masterQuickBar} from './master-quick-views.js';
 import {ranked,itemText} from './item-label.js';
 import {withStatsSnapshot} from '../game/stats.js';
@@ -160,6 +162,9 @@ export function customFields(custom, prefix) {
 function settings(c, ctx) {
   return (c?'<section class="panel"><h2>Trải nghiệm cá nhân</h2><p>Cỡ chữ, bố cục, thông báo, phím tắt và tìm kiếm toàn game.</p><button class="btn primary" data-act="pge:open">Mở tùy chỉnh và thông báo</button></section>':'') + uiAudioPanel(ctx.uiAudio) + '<div class="twogrid"><section class="panel"><h2>Trải nghiệm</h2><div class="settingline"><div><b>Giao diện sáng</b><small>Đổi tông màu của đạo quán.</small></div><input type="checkbox" data-act="theme" aria-label="Giao diện sáng" ' + (ctx.light?'checked': '') + '></div><div class="settingline"><div><b>Giảm chuyển động</b><small>Tắt hiệu ứng chuyển tiếp.</small></div><input type="checkbox" data-act="motion" aria-label="Giảm chuyển động" ' + (ctx.motion?'checked': '') + '></div>' + performanceSettings(ctx) + '<h3 class="below">Chơi ngoại tuyến</h3><p>' + esc(ctx.offline) + '</p>' + (ctx.install?action('install', 'Cài đặt game', 'download'): '') + '</section><section class="panel"><h2>Dữ liệu nhân vật</h2><p>Tiến trình tự lưu trên trình duyệt này. Xuất tệp JSON để giữ một bản sao hoặc chuyển sang thiết bị khác.</p><div class="rowbuttons">' + action('slots', 'Ô nhân vật', 'user') + action('import', 'Nhập JSON', 'upload') + action('signout',c?'Lưu và đăng xuất':'Đăng xuất ChatGPT','user') + (c?action('export', 'Xuất JSON', 'download') + action('save', 'Lưu ngay', 'check')+action('backups','Bản sao cập nhật','layers'): '') + '</div></section></div><section class="panel spaced"><div class="panelhead"><h2>Độ khó</h2>'+action('changes','Nhật ký cập nhật','scroll')+'</div>' + (c?'<form id="difficultyform"><label>Chế độ<select name="difficulty">' + options(DIFFICULTIES, c.difficulty) + '</select></label><div id="customarea">' + (c.difficulty === 'custom'?customFields(c.custom, 'custom_'): '') + '</div><p class="muted">Cấu hình áp dụng cho nhân vật hiện tại từ thời điểm lưu.</p><button class="btn primary" type="submit">Lưu độ khó</button></form>': '<p>Chọn độ khó khi tạo nhân vật. Bạn có thể thay đổi trong lúc chơi.</p>' + action('create', 'Tạo nhân vật', 'plus')) + '</section>'
 }
+export function campaignContent(c,ctx){
+ return campaignPanel(c,ctx)+npcNotebookView(c,ctx)+campaignQuestHints(c,ctx);
+}
 export function content(page, c, ctx) {
   return withStatsSnapshot(c,()=>renderContent(page,c,ctx));
 }
@@ -169,7 +174,7 @@ function renderContent(page,c,ctx) {
   if(OPT_PAGES.includes(page))return heading+(c?optimizationPage(page,c,ctx):guest(navs[page][0],'Tạo hoặc chọn nhân vật để mở tính năng.',navs[page][1]));
   if(page==='dao')return heading+readonly+daoView(c,ctx)+masterSkillView(c,ctx);
   const newPages={systems:systemsView,companions:companionsView,forge:lazyForgeView,codex:codexView,professions:(c,ctx)=>tradeView(c,ctx),market:(c,ctx)=>tradeView(c,ctx,true),combat:combatView,bag:bagView,world:worldView,equipment:equipmentView,shop:shopView,achievements:achievementView};
-  if(newPages[page])return heading+readonly+(c||page==='world'?newPages[page](c,ctx)+(page==='achievements'?daoAwards(c)+achievementTrades(c):'')+(page==='combat'&&c?combatInsights(c):'')+siteMasterPanel(c,page)+(c&&['equipment','companions','professions'].includes(page)?ownerEquipmentView(c,ctx,{group:page==='equipment'?undefined:page}):'')+(['world','codex'].includes(page)?campaignPanel(c,ctx):''):guest(navs[page][0],'Tạo hoặc chọn nhân vật để sử dụng '+navs[page][0].toLocaleLowerCase('vi')+'.',navs[page][1]));
+  if(newPages[page])return heading+readonly+(c||page==='world'?newPages[page](c,ctx)+(page==='achievements'?daoAwards(c)+achievementTrades(c):'')+(page==='combat'&&c?combatInsights(c):'')+siteMasterPanel(c,page)+(c&&['equipment','companions','professions'].includes(page)?ownerEquipmentView(c,ctx,{group:page==='equipment'?undefined:page}):'')+(['world','codex'].includes(page)?campaignContent(c,ctx):''):guest(navs[page][0],'Tạo hoặc chọn nhân vật để sử dụng '+navs[page][0].toLocaleLowerCase('vi')+'.',navs[page][1]));
   const pages={overview,character,cultivate:cultivation,realms,log:logs,settings};
   const supplement=page==='character'&&c?daoHeader(c)+statSources(c)+siteMasterStats(c):page==='cultivate'&&c?cultivationInsights(c):page==='settings'?(c?storageHealthPanel(c,ctx):'')+(c?.difficulty==='custom'?advancedForm(c):''):'';
   return heading+readonly+pages[page](c,ctx)+supplement;

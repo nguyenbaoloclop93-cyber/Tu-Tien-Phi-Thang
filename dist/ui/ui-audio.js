@@ -3,6 +3,7 @@ import {COMBAT_AUDIO_TOKENS,COMBAT_AUDIO_PREVIEW} from './combat-audio-tokens.js
 
 // Original procedural UI earcons. No recording, sample, network or game RNG.
 export const UI_AUDIO_PREF_KEY='audio-v1';
+export const R19_UI_AUDIO_PREF_KEY='ui-audio-v1';
 export const UI_AUDIO_MAX_VOICES=4;
 export const UI_AUDIO_MASTER_GAIN=.035;
 export const UI_AUDIO_TOKENS=Object.freeze({

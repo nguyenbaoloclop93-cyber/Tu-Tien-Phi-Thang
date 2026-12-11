@@ -1,5 +1,6 @@
 import {formatN} from '../game/data.js';
 import {GOODS} from '../game/items.js';
+import {inventorySaleEstimate} from '../game/bag.js';
 import {RECIPES} from '../game/trades/production.js';
 import {CAVE_CHAMBERS} from '../game/systems.js';
 import {DOMICILE_BUILDINGS} from '../game/optimization/catalog.js';
@@ -23,10 +24,24 @@ const buildingName=id=>id.startsWith('cave.')?CAVE_CHAMBERS[id.slice(5)]?.name:D
 const dialog=(title,body,confirm=false)=>'<div class="modalhead"><h2>'+e(title)+'</h2>'+button('close','Đóng')+'</div>'+body+(confirm?'<div class="rowbuttons">'+button('confirm','Thực hiện và lưu')+'</div>':'');
 const money=v=>{v=String(v??'').trim();if(!/^(0|[1-9]\d{0,499})$/.test(v))throw Error('Ngân sách phải là số nguyên không âm.');return v;};
 const int=(v,min,max)=>{const n=Number(v);if(!String(v??'').trim()||!Number.isSafeInteger(n)||n<min||n>max)throw Error('Nhập số nguyên từ '+min+' đến '+max+'.');return n;};
+const signedQuantity=value=>{const n=BigInt(value);return n>0n?'+'+n:n<0n?'−'+(-n):'0';};
+function observedProduction(audit){
+ const title='Sản lượng ròng đã ghi';
+ if(!audit.enabled)return panel(title,'<p>Bật ghi sổ ở trên để theo dõi biến động vật phẩm từ thời điểm đó.</p>');
+ const rows=Object.entries(audit.totals.itemNet);
+ const body=rows.length?table(rows.map(([id,net])=>[
+  '<span data-economy-net-item="'+e(id)+'">'+e(GOODS[id]?.name||id)+'</span>',
+  '<span data-economy-net-value="'+e(net)+'">'+e(signedQuantity(net))+'</span>',
+  audit.sources.filter(x=>Object.hasOwn(x.itemNet,id)).map(x=>e(x.name)+': '+e(signedQuantity(x.itemNet[id]))).join('<br>')||'Chưa có nguồn tương ứng trong sổ'
+ ]),['Vật phẩm','Ròng · đơn vị vật phẩm','Theo nguồn trong cùng khoảng ghi sổ']):'<p>Chưa ghi nhận biến động vật phẩm trong khoảng này.</p>';
+ return panel(title,'<div data-economy-production data-observed-from="'+e(audit.startedAt)+'" data-observed-to="'+e(audit.lastAt)+'"><p>Từ '+e(date(audit.startedAt))+' đến lần ghi gần nhất '+e(date(audit.lastAt))+'.</p><p class="muted">Số dương là tăng kho; số âm là giảm kho. Mỗi nguồn ghi biến động ròng tại giao dịch, không suy lượng sản xuất hoặc tiêu hao gộp. Dự báo và phần thưởng chưa nhận không được cộng.</p>'+body+'</div>');
+}
 
 export function renderPackageC(c,ctx={}){
- const audit=economyAuditView(c),warehouse=warehouseForecast(c),catalog=daoActionCatalog(c),plan=daoPlanView(c),income=sourceIncomeComparison(c),recipes=Object.values(RECIPES).filter(r=>r.type==='stack'&&c.trades.learned[r.id]).map(r=>({id:r.id,name:r.name}));
+ const audit=economyAuditView(c),warehouse=warehouseForecast(c),catalog=daoActionCatalog(c),plan=daoPlanView(c),income=sourceIncomeComparison(c),inventoryValue=inventorySaleEstimate(c),recipes=Object.values(RECIPES).filter(r=>r.type==='stack'&&c.trades.learned[r.id]).map(r=>({id:r.id,name:r.name}));
  let out=panel('Sổ thu chi toàn bộ hoạt động',audit.enabled?'<p>Ghi từ '+e(date(audit.startedAt))+'. Thu '+e(formatN(audit.totals.income))+' · chi '+e(formatN(audit.totals.expense))+' · ròng '+e(formatN(audit.totals.net))+' linh thạch.</p>'+table(audit.sources.map(x=>[e(x.name),e(formatN(x.income)),e(formatN(x.expense)),e(formatN(x.net)),x.netPerHour===null?'Chưa có thời lượng':e(formatN(x.netPerHour)),e(duration(x.elapsedMs))]),['Nguồn','Thu quan sát','Chi quan sát','Ròng','Ròng/giờ theo dõi','Thời lượng'])+'<p class="muted">'+e(audit.note)+'</p>':e(audit.note)+'<div class="rowbuttons">'+button('track','Bắt đầu ghi sổ và công trình')+'</div>');
+ out+=observedProduction(audit);
+ out+=panel('Ước tính giá bán kho đồ','<p data-inventory-sale-value="'+e(inventoryValue.total)+'">Có thể bán: <strong>'+e(formatN(inventoryValue.total))+' linh thạch</strong> · vật phẩm '+e(formatN(inventoryValue.stacks))+' · trang bị '+e(formatN(inventoryValue.gear))+'.</p><p class="muted">'+e(inventoryValue.note)+'</p>'+(inventoryValue.rows.length?'<details><summary>Chi tiết phần có thể bán ('+e(inventoryValue.rows.length)+')</summary>'+table(inventoryValue.rows.map(x=>[e(x.name),e(x.quantity),e(x.unitValue),e(x.amount)]),['Vật phẩm','Số lượng','Đơn giá','Ước tính linh thạch'])+'</details>':'<p>Chưa có vật phẩm đủ điều kiện bán.</p>')+(inventoryValue.excluded.length?'<details><summary>Không cộng vào ước tính ('+e(inventoryValue.excluded.length)+')</summary>'+table(inventoryValue.excluded.map(x=>[e(x.name),e(x.quantity),x.reason==='unknown'?'Chưa có trong danh mục':'Được bảo vệ hoặc đang sử dụng']),['Vật phẩm','Số lượng','Lý do'])+'</details>':''));
  if(audit.enabled)out+=panel('Giao dịch và công trình đã quan sát','<details><summary>Giao dịch gần đây</summary>'+table(audit.events.slice(0,20).map(x=>[e(date(x.at)),e(x.label)+(x.buildings?'<p>'+Object.entries(x.buildings).map(([id,b])=>e(buildingName(id))+' '+e(b.from)+' → '+e(b.to)).join(' · ')+'</p>':''),e(formatN(x.net)),items(x.items)]),['Thời điểm','Hoạt động','Linh thạch ròng','Vật phẩm thay đổi'])+'</details>'+table(audit.buildings.filter(x=>x.level>0||x.upgrades>0).map(x=>[e(x.id.startsWith('cave.')?CAVE_CHAMBERS[x.id.slice(5)]?.name:DOMICILE_BUILDINGS[x.id.slice(9)]?.name),e(x.initialLevel)+' → '+e(x.level),e(x.upgrades),e(duration(x.observedMs))]),['Công trình','Cấp khi bắt đầu / hiện tại','Cấp nâng đã ghi','Thời gian vận hành đã ghi'])+'<p class="muted">Thời gian vận hành chỉ cộng khi công trình đã có trước khoảng quyết toán. Không hồi tố thời gian hoặc phí trước ngày bật.</p>');
  out+=panel('Sức chứa và phần thưởng sắp về',warehouse.rows.length?table(warehouse.rows.map(x=>[e(x.name),e(formatN(x.free)),e(x.pendingMaximum),x.possibleOverflow?'<strong>Có thể vượt '+e(x.possibleOverflow)+'</strong>':'Còn chỗ',x.etaMs===null?'Không dự báo tràn':e(duration(x.etaMs))+' online / '+e(duration(x.offlineEtaMs))+' offline']),['Ngăn','Chỗ trống','Sắp về tối đa','Tình trạng','Mốc có thể đầy'])+'<p class="muted">'+e(warehouse.note)+(warehouse.paused.length?' '+e(warehouse.paused.length)+' mẻ đang tạm dừng, chưa gán ETA.':'')+'</p>':'<p>Chưa có mẻ hoặc phần thưởng chờ. Sản lượng chỉ xuất hiện sau hoạt động thật.</p>');
  const buildings=[...Object.values(DOMICILE_BUILDINGS).map(x=>({id:'domicile|'+x.id,name:'Động phủ · '+x.name})),...Object.values(CAVE_CHAMBERS).map(x=>({id:'cave|'+x.id,name:'Tiên Đạo Các · '+x.name}))];

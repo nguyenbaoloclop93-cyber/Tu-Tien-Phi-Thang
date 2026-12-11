@@ -34,7 +34,7 @@ export function toggleMapPinIds(ids,id,visibleIds){
 
 export function createMapPinStore({read=pref,write=setPref}={}){
  const key=c=>'map-pins-v1:'+c.id;
- const current=c=>!c?.id?{ids:[],readOnly:false}:decode(read(key(c),''));
+ const current=c=>!c?.id?{ids:[],readOnly:false}:decode(read(key(c),null)??read('map-markers-v1:'+c.id,''));
  const requireProfile=c=>{if(!c?.id)throw Error('Hãy chọn nhân vật trước.');const data=current(c);if(data.readOnly)throw Error(blockedMessage(data.reason));return data;};
  const persist=(c,ids)=>{
   const encoded=JSON.stringify({version:1,ids});

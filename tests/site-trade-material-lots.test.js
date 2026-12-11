@@ -7,6 +7,7 @@ import {readSave} from '../dist/game/storage.js';
 import {learnJob,give} from '../dist/game/trades/state.js';
 import {RECIPES,obtain,learn,enqueueJob,stepJob,queueAction} from '../dist/game/trades/production.js';
 import {tradeView,tradeScreen} from '../dist/ui/trade-views.js';
+import {materialGradeSummary,tradeMaterialLots} from '../dist/ui/trade-materials.js';
 
 const T=1796967600000,recipe=RECIPES.brew_essence,[herb,ore]=Object.keys(recipe.input);
 function fixture(kind='mixed',stock=1){
@@ -38,7 +39,32 @@ test('actual escrow displays known grade0 separately from unrecorded lots and pr
  assert(html.includes('data-material-grade="3">Thượng phẩm ×1'));
  assert(html.includes('data-material-grade="ungraded">Chưa ghi phẩm ×2'));
  assert(html.includes('data-material-grade="2">Trung phẩm ×2'));
- assert(!/NaN|undefined|materialQualityBps|Phẩm trung bình/.test(html));assert.deepEqual(c,before);assert.deepEqual(readSave(c),before);
+ assert(!/NaN|undefined|materialQualityBps/.test(html));
+ assert(html.includes('data-material-known="4" data-material-total="6" data-material-mean-bps="17500"'));
+ assert(html.includes('Phẩm trung bình đã ghi: 1,75 / 5.'));assert(html.includes('4 / 6 nguyên liệu có ghi phẩm · 2 chưa ghi phẩm'));
+ assert.deepEqual(c,before);assert.deepEqual(readSave(c),before);
+});
+
+test('recorded input grades use quantity weights and distinguish unrecorded material from known grade zero',()=>{
+ const rows=Object.freeze([Object.freeze([herb,2,1]),Object.freeze([herb,2,3])]);
+ assert.deepEqual(materialGradeSummary(rows),{known:4,total:4,unknown:0,meanBps:20000});
+ assert.deepEqual(materialGradeSummary([...rows,[ore,4,null]]),{known:4,total:8,unknown:4,meanBps:20000});
+ assert.deepEqual(materialGradeSummary([...rows,[ore,4,0]]),{known:8,total:8,unknown:0,meanBps:10000});
+ assert.deepEqual(materialGradeSummary([[herb,2,1],[herb,1,3]]),{known:3,total:3,unknown:0,meanBps:16666});
+ assert.deepEqual(materialGradeSummary([[herb,4,null]]),{known:0,total:4,unknown:4,meanBps:null});
+ assert.deepEqual(materialGradeSummary([[herb,4,0]]),{known:4,total:4,unknown:0,meanBps:0});
+ assert.deepEqual(materialGradeSummary([]),{known:0,total:0,unknown:0,meanBps:null});
+ const unknown=tradeMaterialLots({id:'unknown',escrow:[[herb,4,null]]});assert(unknown.includes('Chưa có phẩm nguyên liệu được ghi'));assert(!unknown.includes('data-material-mean-bps'));
+ const waste=tradeMaterialLots({id:'waste',escrow:[[herb,4,0]]});assert(waste.includes('Phẩm trung bình đã ghi: 0 / 5.'));assert(waste.includes('data-material-grade="0">Phế phẩm ×4'));
+});
+
+test('the recorded grade statistic remains historical across bag changes, refunds and claims without changing output rolls',()=>{
+ const c=fixture('graded');enqueueJob(c,recipe.id,2);const job=c.trades.queue[0],outcomes=structuredClone(job.outcomes),initial=structuredClone(c);
+ assert.equal(materialGradeSummary(job.escrow).meanBps,20000);render(c);assert.deepEqual(c,initial);
+ give(c,herb,20,5);const stocked=structuredClone(c);assert(details(render(c))[0].html.includes('Phẩm trung bình đã ghi: 2 / 5.'));assert.deepEqual(c,stocked);
+ queueAction(c,job.id,'cancel');const cancelled=structuredClone(c);render(c);assert.deepEqual(c,cancelled);assert.deepEqual(job.outcomes,outcomes);assert.equal(materialGradeSummary(job.escrow).meanBps,20000);
+ const completed=fixture('graded');enqueueJob(completed,recipe.id,2);const outputBefore=structuredClone(completed.trades.queue[0].outcomes);stepJob(completed,completed.trades.queue[0].ms);queueAction(completed,completed.trades.queue[0].id,'claim');
+ const claimed=structuredClone(completed);render(completed);assert.deepEqual(completed,claimed);assert.deepEqual(completed.trades.queue[0].outcomes,outputBefore);assert.deepEqual(readSave(completed),completed);
 });
 
 test('queue labels follow the consumed snapshot rather than better grades still present in the bag',()=>{

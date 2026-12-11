@@ -1,7 +1,7 @@
 {
   "release_id": "0.4.27-site-r4-r22",
   "hash_scope": "Sorted runtime path/bytes/SHA-256 records, excluding release.json and generated Worker",
-  "runtime_sha256": "79b561f0829ddf30ef1d84985285b008866dcbc3cadec01dc10ef6d9a6cc2e11",
+  "runtime_sha256": "402dd38d219a519f089b47e02f983d4b11e47168315c492f4a5e4f425b286447",
   "files": [
     {
       "path": "adventure.css",
@@ -10,8 +10,8 @@
     },
     {
       "path": "app.js",
-      "bytes": 40326,
-      "sha256": "aca1e19bc5d72d4364e975a0f728b6884f41ecd6ec3233d888374c45c5042fdc"
+      "bytes": 41647,
+      "sha256": "5f1a9734bc4973e5c2fcc91bf34fd722dc6087d24ea3da98fb695ee3a8071d93"
     },
     {
       "path": "asset-studio.css",
@@ -2245,8 +2245,8 @@
     },
     {
       "path": "game/bag.js",
-      "bytes": 6517,
-      "sha256": "cfae93f43f5f3ffa852706177dc49f0a221431443383d19340494ee96e8fdcce"
+      "bytes": 8116,
+      "sha256": "c20c82089d537ebc198079a6faf572949423117bc1c0279093f1138895904358"
     },
     {
       "path": "game/breakthrough-receipts.js",
@@ -3095,8 +3095,8 @@
     },
     {
       "path": "sw.js",
-      "bytes": 27667,
-      "sha256": "7f390636786c57dc58a12d861a45cf3b2c871b0f35c150260b8e0b5e5f0ce5b0"
+      "bytes": 27755,
+      "sha256": "080c95ad03cd212b0b60457265bd09d0ca493c168011f7e238618df4d59bf417"
     },
     {
       "path": "trades.css",
@@ -3194,6 +3194,11 @@
       "sha256": "cf8c47e9e8f754086fa34e82a8c155ba48eebd48e571ed67ace8840c5b03405a"
     },
     {
+      "path": "ui/enemy-detail-sheet.js",
+      "bytes": 2632,
+      "sha256": "6aece30decfba2c3dc3eb73fd2b16585e96f26f0bfc369a41fed85b8f1276379"
+    },
+    {
       "path": "ui/enemy-portrait-map.js",
       "bytes": 734,
       "sha256": "576ef906d674216e4e34f88d93475e6ce16d015648b2b3672b76d96e7526c119"
@@ -3225,8 +3230,8 @@
     },
     {
       "path": "ui/map-pins.js",
-      "bytes": 5611,
-      "sha256": "060ca46949408561909c3394bf61b783677deb1ed33d8b207b685253b690e184"
+      "bytes": 5646,
+      "sha256": "bffabc483a0ce9ee9ca42aeeac78bcc50d3348680b426b0a973928fd0e362105"
     },
     {
       "path": "ui/master-art-data.js",
@@ -3245,8 +3250,13 @@
     },
     {
       "path": "ui/master-skill-views.js",
-      "bytes": 12296,
-      "sha256": "d607edc8a85ce8faf923b956ce66516c1a2dbd6e09dac5600012f087fc73b3cf"
+      "bytes": 13153,
+      "sha256": "961aada505c74efe696774286fa5afcd5e939f6dee40f6d11c14b9de99e53147"
+    },
+    {
+      "path": "ui/npc-notebook.js",
+      "bytes": 4899,
+      "sha256": "fd1039c7a81efefea7ed971347ef0028234360091241228b797b042bd99c7fef"
     },
     {
       "path": "ui/npc-portrait-map.js",
@@ -3290,8 +3300,8 @@
     },
     {
       "path": "ui/pham-gioi-package-c.js",
-      "bytes": 15029,
-      "sha256": "6e4053857f4b4080077d77756f9fa2afea6d369eb65b6eda090c9b7bdbb4672f"
+      "bytes": 17657,
+      "sha256": "a64c0200a0ebaf0e421949fd2d3f6a497ab0f30ead9890a99849eb6d775ba906"
     },
     {
       "path": "ui/pham-gioi-package-d-progress.js",
@@ -3305,13 +3315,18 @@
     },
     {
       "path": "ui/pham-gioi-package-e.js",
-      "bytes": 22243,
-      "sha256": "4e4c29f78393831c0b48c764e6f00761ca8154abe9da69edbf1f9887e4961eb2"
+      "bytes": 22921,
+      "sha256": "37ffd66e9702f54120b15694850d7229b9f7fd746ab0c3928f594cef08fc50f9"
     },
     {
       "path": "ui/pham-gioi-views.js",
       "bytes": 35985,
       "sha256": "526dcc6b61fa35803ea7b026a6a613fc2895724ad15388abac41541daa459cab"
+    },
+    {
+      "path": "ui/quest-gate-hints.js",
+      "bytes": 4619,
+      "sha256": "bdc7c9767badda71213af3741203d670c8c7fcc0937dae8d8d67777568f6fa09"
     },
     {
       "path": "ui/quest-pins.js",
@@ -3320,8 +3335,8 @@
     },
     {
       "path": "ui/site-master-views.js",
-      "bytes": 8026,
-      "sha256": "084cf00d868a4027552e418fd4864147ff8fc6a391be2940d5a09e3a8edb4eff"
+      "bytes": 8190,
+      "sha256": "80094680dec86020d641faf183b7571264a02f9eff2cd1f2f0580c0b8c7ef196"
     },
     {
       "path": "ui/skill-effects.js",
@@ -3345,28 +3360,28 @@
     },
     {
       "path": "ui/trade-materials.js",
-      "bytes": 1056,
-      "sha256": "2a319d72ee1462766ee47f9d9cbf77e24a32cd64ee838ab21b132282aef5c96a"
+      "bytes": 2235,
+      "sha256": "c1e1ab9560a661e4db2dae87bf42b1106f83e7acad3d5ba14276c4e6ddc20ccf"
     },
     {
       "path": "ui/trade-views.js",
-      "bytes": 18954,
-      "sha256": "35494c99271583dba791861ee911d7f83579d42af4c108452059133f3ba58ee7"
+      "bytes": 19076,
+      "sha256": "c96b0099e05e322a277eee8f339585708e771c0cad87ad6b8c819a53865629b6"
     },
     {
       "path": "ui/ui-assistance.js",
-      "bytes": 21737,
-      "sha256": "87fcca75aa6d2b804f4ecdee5048c9a659758bea098dd6e62381ca2705b9368e"
+      "bytes": 22492,
+      "sha256": "5a346bf94a533cd43019788eae419382b24adb17ae3b0fcd8b745a0d9dfd27ba"
     },
     {
       "path": "ui/ui-audio.js",
-      "bytes": 13144,
-      "sha256": "e64394f0d57e1251747be75db87a8a6f9e3e0d4c531fa4de0b619aa08ea33942"
+      "bytes": 13194,
+      "sha256": "f6544ba564d35709d2b76e92ee6c9c2cce3fa005dcabda6a32309072cd89819b"
     },
     {
       "path": "ui/views.js",
-      "bytes": 26110,
-      "sha256": "b9ed80617cf864dfca9dc69c85a27303c4d210fa414beaa38a4b8030f3675f4a"
+      "bytes": 26342,
+      "sha256": "b201419e44d44a624e6cb8a003704366466cc7cd0a8ffcb075a1f8869edcb2da"
     }
   ]
 }
