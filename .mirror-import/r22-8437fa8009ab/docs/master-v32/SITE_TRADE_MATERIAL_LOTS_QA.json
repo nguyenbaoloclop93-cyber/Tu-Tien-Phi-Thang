@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-R13-TRADE-MATERIAL-LOTS-01",
+  "relatedSpecId": "R4-08-02",
+  "status": "IMPLEMENTED_NODE_VERIFIED_BROWSER_PENDING",
+  "baseSHA": "0f146fd28c549493a5b3a6b142d186f956a7ce1d",
+  "sourceSHA": "COMMIT_CONTAINING_THIS_REPORT",
+  "time": "2026-12-11T05:09:11.914319+00:00",
+  "scope": "Read-only display of the existing queue escrow. Full R4-08-02 material quality scalar and quality effects remain unresolved; this lot does not invent either.",
+  "fileOwnership": [
+    "dist/ui/trade-materials.js",
+    "dist/ui/trade-views.js",
+    "tests/site-trade-material-lots.test.js"
+  ],
+  "dependency": [
+    "Existing canonical production escrow tuples",
+    "Save8 strict reader and DB3",
+    "Existing production queue lifecycle and QLABEL"
+  ],
+  "acceptance": {
+    "exactHistoricalEscrow": true,
+    "knownGradeZeroDistinctFromNull": true,
+    "unrecordedGradeLabel": "Chưa ghi phẩm",
+    "historicalLabel": "Nguyên liệu khi đặt mẻ",
+    "collapsedNativeDetails": true,
+    "equivalentRowsGroupedWithoutMutation": true,
+    "eightRealBatches": true,
+    "refundPauseResumeClaimReplayPreserved": true,
+    "readSaveRoundTrip": true,
+    "currentBagNotSubstituted": true,
+    "actualBrowser": "PENDING_R13_INTEGRATION"
+  },
+  "tests": {
+    "baseline": {
+      "tests": 5,
+      "passed": 1,
+      "failed": 4,
+      "reason": "Pure rendering passed; four new markup acceptance checks failed before implementation.",
+      "rawLogSHA256": "6a906184c8b04e22de16d0294955e08dbac9e06e8e636b8d76b342ccbc90a8c3"
+    },
+    "affected": {
+      "tests": 36,
+      "passed": 36,
+      "failed": 0,
+      "skipped": 0,
+      "newTests": 5,
+      "command": "node --test tests/site-trade-material-lots.test.js tests/production.test.js tests/r4-trade-auto-protection.test.js tests/site-trade-global-reserves.test.js",
+      "evidence": "Direct executor result captured in this execution; no separately retained raw log is claimed."
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 317,
+      "relativeImports": 1206
+    },
+    "diffCheck": "PASS"
+  },
+  "protected": {
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "gameFilesChanged": [],
+    "idsChanged": 0,
+    "schemaChanged": false,
+    "productionActionsChanged": false,
+    "pricesOrRngChanged": false,
+    "assetBytesChanged": false
+  },
+  "ownerSHA256": {
+    "dist/ui/trade-materials.js": "2a319d72ee1462766ee47f9d9cbf77e24a32cd64ee838ab21b132282aef5c96a",
+    "dist/ui/trade-views.js": "8260d56ea456611df52e94f243f0b0eda7799ead7cf5d328ce1f952044081051",
+    "tests/site-trade-material-lots.test.js": "9d4df6e8d73c6cf12a902650b5036975a541a60152ade5bc186ce30d7d65a1a3"
+  },
+  "limits": [
+    "Queue is only the existing at-most-eight active/history rows retained by canonical enqueue. It is not a new durable historical ledger.",
+    "No materialQualityBps, weighted mean or effects on output quality. Such rules lack an established native runtime contract.",
+    "Browser/real IndexedDB interactions are pending the frozen R13 integration candidate.",
+    "No production publication performed."
+  ]
+}

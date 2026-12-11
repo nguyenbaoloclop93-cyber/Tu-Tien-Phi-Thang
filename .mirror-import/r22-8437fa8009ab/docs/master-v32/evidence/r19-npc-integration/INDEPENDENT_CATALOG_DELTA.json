@@ -1,0 +1,114 @@
+{
+  "taskId": "SITE-R19-NPC-INTEGRATION",
+  "base": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "component": "8240e2edf9d06e6a60556b18c87ff44048a906bd",
+  "status": "VERIFIED_EXACT_EIGHT_DIALOGUE_STRING_DELTA",
+  "independentBeforeRuntimeFilesCompared": 656,
+  "runtimeFilesChanged": [
+    "dist/game/site-master/campaign-catalog.js",
+    "dist/game/site-master/village-npc-dialogue.js"
+  ],
+  "baselineFixtureSha256": "d86bd4e80695d28948484739d36e190d85df8ab1a2e4b07fe2dabb69f6ef28ec",
+  "counts": {
+    "beforeNPC": 200,
+    "afterNPC": 200,
+    "untouchedNPC": 196,
+    "changedNPC": 4,
+    "changedStrings": 8,
+    "unchangedQuests": 550
+  },
+  "beforeNPC200Sha256": "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+  "afterNPC200Sha256": "d4f0686786636c84224c09e657459b4f013c1c31ff1867c337323f39ccb7694a",
+  "all550QuestRecordsSha256": "dc6662951b27ad0091f49fe7642f317dd375ef026b74b9399f183763a50bc953",
+  "oldFixtureNPCMatchesPristineF1fc": true,
+  "deltas": [
+    {
+      "path": [
+        "NPCS",
+        "0",
+        "dialogue",
+        "0"
+      ],
+      "before": "Dẫn đường Lâm An tại Bến Trúc: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+      "after": "Từ Bến Trúc, lối sau lũy trúc nối ruộng thuốc với Miếu Cổ. Những nhánh nhỏ ấy đều có đường về thôn; cứ nhớ nơi mình đã qua.",
+      "npcId": "master.npc.village.guide"
+    },
+    {
+      "path": [
+        "NPCS",
+        "0",
+        "dialogue",
+        "1"
+      ],
+      "before": "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây.",
+      "after": "Ta ghi các lối đã mở và những việc đạo hữu làm cho thôn. Ngọc giản mở đầu chuyến đi, còn bước kế tiếp nằm trên đường trước mặt.",
+      "npcId": "master.npc.village.guide"
+    },
+    {
+      "path": [
+        "NPCS",
+        "4",
+        "dialogue",
+        "0"
+      ],
+      "before": "Dược sư Lâm Lan tại Ruộng Ngọc Sương: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+      "after": "Mỗi linh thảo có mùa và phẩm. Ở Ruộng Ngọc Sương, công chăm cây còn trông vào lối đi yên ổn cho người hái thuốc.",
+      "npcId": "master.npc.village.herbalist"
+    },
+    {
+      "path": [
+        "NPCS",
+        "4",
+        "dialogue",
+        "1"
+      ],
+      "before": "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây.",
+      "after": "Khi giao vật tư, món đã khóa hoặc đánh dấu yêu thích vẫn được giữ lại. Đừng lẫn phần muốn gửi đi với phần đạo hữu đang dành riêng.",
+      "npcId": "master.npc.village.herbalist"
+    },
+    {
+      "path": [
+        "NPCS",
+        "9",
+        "dialogue",
+        "0"
+      ],
+      "before": "Luyện khí sư Lâm Khôi tại Gò Thiết Sa: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+      "after": "Vật tư từ Gò Thiết Sa đến lò cũng qua đường người đi. Ta giữ tay nghề ở đây; đạo hữu giữ yên tuyến ấy thì việc rèn mới liền mạch.",
+      "npcId": "master.npc.village.smith"
+    },
+    {
+      "path": [
+        "NPCS",
+        "9",
+        "dialogue",
+        "1"
+      ],
+      "before": "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây.",
+      "after": "Đồ rèn phải đúng chủ thể, đúng vị trí mới dùng được. Trước khi cường hóa, đạo hữu nhớ bảo vệ phần vật liệu quý còn muốn để dành.",
+      "npcId": "master.npc.village.smith"
+    },
+    {
+      "path": [
+        "NPCS",
+        "13",
+        "dialogue",
+        "0"
+      ],
+      "before": "Người giữ ấn Lâm Ấn tại Miếu Cổ: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+      "after": "Miếu Cổ còn dấu chữ và ấn cũ, nhưng lời hứa của người tới đây phải được giữ bằng việc làm. Khảo nghiệm đang ghi trong nhật ký có mục tiêu nào thì hãy hoàn tất đúng mục tiêu ấy.",
+      "npcId": "master.npc.village.keeper"
+    },
+    {
+      "path": [
+        "NPCS",
+        "13",
+        "dialogue",
+        "1"
+      ],
+      "before": "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây.",
+      "after": "Người trước để lại dấu trên bia; người sau nối câu chuyện bằng những việc đã làm. Ta giữ ấn, còn nhật ký sẽ nhắc đạo hữu phần việc đang mở.",
+      "npcId": "master.npc.village.keeper"
+    }
+  ]
+}

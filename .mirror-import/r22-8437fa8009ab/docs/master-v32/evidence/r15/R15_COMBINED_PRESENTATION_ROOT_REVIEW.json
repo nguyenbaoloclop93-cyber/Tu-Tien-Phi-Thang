@@ -1,0 +1,67 @@
+{
+  "task_id": "SITE-R15-COMBINED-PRESENTATION-REVIEW",
+  "status": "VERIFIED_SCOPED_NODE",
+  "created_at": "2026-12-11T06:03:36.518039+00:00",
+  "base_sha": "b684463c9aaab01c4a06c4cf8b8dc3a8b27d5e2b",
+  "implementation_head": "9d804c7f4b987c397a29144116340e856f9ea8a0",
+  "glow_original_commit": "c917b7528fbb10c3f6bcdc15ecbd97be9feaf3ac",
+  "core_component_sha": "f94e479a9a43ec9c3e8d5512f06c3bd6bce007b0",
+  "skill_effects_component_sha": "70e268d9677ece3ac2de424606ceaa706fb5e40a",
+  "integration_decisions": [
+    "Kept local trusted UI-audio panel-only update and original audio preference fences.",
+    "Kept both skillEffects.reset() and breakthroughEffects.reset() after actual selectSlot settlement; do not replay offline/recovered receipts.",
+    "The actual-app observer fixture instantiates both real presentation observers. Its two existing slot-reload regressions are retained.",
+    "Preserved prior stylesheet links; release preparation will refresh asset queries and precache.",
+    "No combat-event ledger or combat audio imported."
+  ],
+  "glow_contract": {
+    "observes": "Newest valid successful committed receipt matching current character owner and advancement position",
+    "deduplication": "Presentation high-water baseline, reset on slot load/recovery/routes; no cross-restored-lineage global uniqueness claim",
+    "bounds": "One presentation burst per observed committed advancement; 950ms cleanup; quality particle cap via existing budget; no effect for hidden/economy/reduced-motion modes",
+    "gameplay": "No gameplay state or RNG writes"
+  },
+  "combined_validation": {
+    "command": "node --test --test-reporter=tap tests/site-skill-effects-app.test.js tests/site-breakthrough-effects.test.js tests/site-breakthrough-receipt-review.test.js tests/site-ui-audio.test.js",
+    "tests": 36,
+    "pass": 36,
+    "fail": 0,
+    "skipped": 0,
+    "groups": {
+      "actual_app_slot_reload": 2,
+      "breakthrough_glow": 7,
+      "receipt_corrections": 10,
+      "trusted_ui_audio": 17
+    },
+    "log": {
+      "file": "presentation-integration.tap",
+      "bytes": 9788,
+      "sha256": "80185055572137647623ab9a10a598382e78647d75691a8c21ecd4924a46db85"
+    },
+    "claim": "Node/DOM-surrogate integration proof; not actual browser, AudioContext activation or IndexedDB proof"
+  },
+  "rollback_boundary": {
+    "required_owners": [
+      "Corrected optional receipt reader permitting AUTO selector6 on non-prepared canonical attempts",
+      "Canonical prepare/attempt/stabilize engine owner",
+      "Three-step cultivation controller and prepared-grade quote",
+      "Existing AUTO Qi reserve guard"
+    ],
+    "not_lossless": [
+      "Unpatched3d6 receipt reader rejects selector6 and may select older backup",
+      "Older pre-receipt candidate does not own the new receipt guarantees"
+    ],
+    "permitted_scope": "Decorative effects, text, image presentation may be reverted only with compatible reader/owner retained."
+  },
+  "actual_browser": {
+    "status": "NOT_EXECUTED",
+    "reason": "Managed Preview lock ownership unresolved; do not reuse foreign458681 results."
+  },
+  "full_integrated_suite": {
+    "status": "PASS",
+    "tests": 1288,
+    "passed": 1288,
+    "failed": 0,
+    "skipped": 0,
+    "evidence": "R15_LOCAL_GATES.json"
+  }
+}

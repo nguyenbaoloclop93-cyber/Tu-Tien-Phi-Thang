@@ -1,0 +1,398 @@
+{
+  "taskId": "SITE-R18-SEA-SIDE-01",
+  "project": "Tu Tiên Phi Thăng",
+  "status": "COMPONENT_VERIFIED_INTEGRATION_PENDING",
+  "baseSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceBinding": "Exact source hashes below; final Git commit contains this evidence and tested source. No release claim.",
+  "branch": "development/site-sea-side-story-r18",
+  "scope": {
+    "realm": 7,
+    "areaId": "sea",
+    "canonicalAreaName": "Vô Tận Hải",
+    "firstId": "master.quest.07.side.01",
+    "lastId": "master.quest.07.side.30",
+    "count": 30,
+    "allowedFields": [
+      "nameVi",
+      "desc"
+    ],
+    "oldTitlePolicy": "shared sideNames template",
+    "oldDescriptionsPresent": 0,
+    "newTitles": 30,
+    "newDescriptions": 30,
+    "noNewQuestIds": true,
+    "noNewMechanics": true
+  },
+  "runtimeFiles": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 5479,
+      "sha256": "ff3f371fc3136cc479ff6a083ed0c9b1194c5248512236d529f96d377026e092"
+    },
+    {
+      "path": "dist/game/site-master/sea-side-story-copy.js",
+      "bytes": 8867,
+      "sha256": "a9389c75ec4a0ab5b0f03685356b6b3f209c4066e4500bc749e99fa86a7c43aa"
+    }
+  ],
+  "ownedValidationFiles": [
+    {
+      "path": "tests/fixtures/site-sea-side-baseline.json",
+      "bytes": 18993,
+      "sha256": "98dcb4a3f917a0fb69bd46d1578b041af8fe5e872f88321eb7fe028f2bba0b6f"
+    },
+    {
+      "path": "tests/fixtures/site-sea-side-canonical-before.json",
+      "bytes": 78846,
+      "sha256": "835ed70fc09709a552bfb0d43007913b26d64e75a3179d3803269823558cb3a0"
+    },
+    {
+      "path": "tests/helpers/sea-side-story-contract.js",
+      "bytes": 2727,
+      "sha256": "bb8ba93ca3d40c1b6ae3a587c8f7f3880a5629498d8416e12ba1e27bc91d9067"
+    },
+    {
+      "path": "tests/helpers/sea-side-story-fixture.js",
+      "bytes": 4313,
+      "sha256": "0e773e68dc5b5422daa1b73d430acd4444b0028c97cdf88bbc4ab544b6db903a"
+    },
+    {
+      "path": "tests/site-sea-side-story-copy.test.js",
+      "bytes": 14636,
+      "sha256": "7717cdeae42d120ed7bdbb8c045d97d54724e7bf874ff75cd1854d66bf9ef4df"
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "dist/game/site-master/campaign.js",
+      "bytes": 9449,
+      "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "bytes": 20938,
+      "sha256": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/sea-story-copy.js",
+      "bytes": 5288,
+      "sha256": "b507c7a392086607f7e5a1458c3e62d83f649451ff65a9d4ec8692f4a60ddeb6",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/world-catalog.js",
+      "bytes": 9193,
+      "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/combat.js",
+      "bytes": 44121,
+      "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/engine.js",
+      "bytes": 39704,
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "bytes": 42114,
+      "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "bytes": 10481,
+      "sha256": "1aecd0000e9c93e57b952f4090fee05a769f781514769ad17abcdc0e10754cc9",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/systems.js",
+      "bytes": 28227,
+      "sha256": "2ed6d8f61ac1cb824a76646701c445ff80327704f422a70d6dc664e8342dccf1",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/ui/campaign-views.js",
+      "bytes": 7343,
+      "sha256": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 38818,
+      "sha256": "59fefa03be2b7e83efcefcdbb4793261efa89fe4441bd23b751bef11021c8d8c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/sw.js",
+      "bytes": 26178,
+      "sha256": "79a82c396589df8bcd9dea84a39a331d043072531511ed5d62d4d69e45870e73",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/release.json",
+      "bytes": 2559,
+      "sha256": "2d4367ec62a54ebdb906aa3b0439b72a25060e4740f37f389672acd49c9a7f0b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/helpers/seven-chapter-contract.js",
+      "bytes": 4055,
+      "sha256": "4fd2d344f7b66f50c464a3da76748f6773def7151309fbe3f7946e8f8cc28381",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/fixtures/site-seven-chapter-baseline.json",
+      "bytes": 84773,
+      "sha256": "b1c29bfb0854a72c96359fa847360811f9dd7281a23aca5873b17f214af93866",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "baseline": {
+    "capturedBeforeCatalogWrapper": true,
+    "fixtures": [
+      {
+        "path": "tests/fixtures/site-sea-side-baseline.json",
+        "bytes": 18993,
+        "sha256": "98dcb4a3f917a0fb69bd46d1578b041af8fe5e872f88321eb7fe028f2bba0b6f"
+      },
+      {
+        "path": "tests/fixtures/site-sea-side-canonical-before.json",
+        "bytes": 78846,
+        "sha256": "835ed70fc09709a552bfb0d43007913b26d64e75a3179d3803269823558cb3a0"
+      }
+    ],
+    "actualCalls": "visit/talk/startBattle/advance/startWorldTrial/claimCampaignQuest; prior chapters use provisioned objectives with canonical claims",
+    "syntheticSetup": {
+      "stage": 40,
+      "material": {
+        "id": "mat15",
+        "count": 100
+      },
+      "initialStones": "10000",
+      "previousChapters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ]
+    },
+    "naturalProgressionCertified": false
+  },
+  "preservation": {
+    "gameplayQuestRows": 550,
+    "mainQuestFullRows": 220,
+    "outsideSideFullRows": 300,
+    "npcFullRows": 200,
+    "trialsFullRows": 110,
+    "areaFullRows": 55,
+    "enemyFullRows": 300,
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "schemaChanged": false,
+    "unknownCharacterFieldPreserved": true,
+    "rawEnvelopeImportPreviewPure": true,
+    "actualBattleKills": 20,
+    "actualTrialBattles": 9,
+    "canonicalSideClaims": 30,
+    "canonicalSideRewardStones": 835,
+    "duplicateClaimsTested": 30,
+    "wholeStateDiffCount": 30,
+    "wholeStateDiffPaths": "c.logs.N.text only",
+    "projectionRequiresApprovedTitlesExactSuffixAndExactly30Changes": true,
+    "newChapter7EndingProof": false,
+    "actualEliteKills": {
+      "id": "sea_elite_1",
+      "count": 6,
+      "rank": "elite"
+    }
+  },
+  "deliveryGuards": {
+    "realKey": "mat15",
+    "rows": 5,
+    "validSaveCases": [
+      "insufficient count",
+      "journey.locked via markItem",
+      "journey.bagStars via markItem favorite",
+      "Master reserve6 when surplus5",
+      "OPT reserve6 when surplus5"
+    ],
+    "exactBoundaryReserve": 5,
+    "allRejectionsFullStateNoChange": true,
+    "allAcceptedDebitsExact": true,
+    "rngPreserved": true,
+    "invalidTradeFavoriteIsNegativeReaderTestOnly": true
+  },
+  "ui": {
+    "runtimeChanged": false,
+    "actualCampaignPanel": true,
+    "descriptionOnceActiveAndHistory": true,
+    "rendererPure": true,
+    "oldHtmlParityExceptApprovedText": true,
+    "hostileStringsEscapedInActualRendererBody": true,
+    "actualControllerClaims": 30,
+    "strictDraftWriter": true,
+    "actualIndexedDB": false
+  },
+  "commands": {
+    "baseline": "node --test --test-reporter=tap tests/site-sea-side-story-copy.test.js (before wrapper)",
+    "focused": "node --test --test-reporter=tap tests/site-sea-side-story-copy.test.js",
+    "affected": "node --test --test-reporter=tap tests/site-sea-side-story-copy.test.js tests/master-campaign.test.js tests/site-campaign-receipts.test.js tests/site-story-endpoints.test.js",
+    "historical": "node --test --test-reporter=tap tests/site-seven-chapter-copy.test.js",
+    "lint": "npm run lint"
+  },
+  "testLogs": [
+    {
+      "file": "baseline-before-wrapper.tap",
+      "localOnly": true,
+      "bytes": 11272,
+      "sha256": "5b9d67adb3c240ab976e7cbc793063d351ea9c9ae338ff387dd3e7356ec05092",
+      "role": "same13test suite before wrapper; missing authored runtime text",
+      "summary": {
+        "tests": 13,
+        "pass": 9,
+        "fail": 4,
+        "skipped": 0,
+        "duration_ms": 2144.780218
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "candidate-focused.tap",
+      "localOnly": true,
+      "bytes": 3747,
+      "sha256": "52223be36f9f4987a1d8351dcf2496e5726db908120f574942ac6da1404e4052",
+      "role": "candidate focused",
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 1924.246508
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "affected.tap",
+      "localOnly": true,
+      "bytes": 10117,
+      "sha256": "ccf5020e6fdacacf005cfe9ef09c6ad77f4b5d82be149d82303cdebec92960ae",
+      "role": "candidate affected; includes focused",
+      "summary": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 2427.543814
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "historical-main-contract.tap",
+      "localOnly": true,
+      "bytes": 11411,
+      "sha256": "63a3b8d759eaa3127fff0f00ac66aa99cb9d3d58192357a9f36ebd5c0a5f74a2",
+      "role": "historical seven-main chapter suite; common text adapter pending",
+      "summary": {
+        "tests": 26,
+        "pass": 24,
+        "fail": 2,
+        "skipped": 0,
+        "duration_ms": 1649.936861
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "lint.log",
+      "localOnly": true,
+      "bytes": 286,
+      "sha256": "e2d9d093b29ac25514611ed6625ffce85ee37c910bd7d01705b1ced448fd000b",
+      "role": "source lint",
+      "summary": {},
+      "reporter": "text"
+    }
+  ],
+  "lint": {
+    "status": "PASS",
+    "modules": 363,
+    "relativeImports": 1251
+  },
+  "editorialReview": {
+    "status": "VERIFIED_SCOPED_READ_ONLY",
+    "reviewer": "root",
+    "sampleCount": 6,
+    "total": 30,
+    "sampleIds": [
+      "master.quest.07.side.04",
+      "master.quest.07.side.06",
+      "master.quest.07.side.09",
+      "master.quest.07.side.15",
+      "master.quest.07.side.27",
+      "master.quest.07.side.29"
+    ],
+    "blockingFindings": [],
+    "receipt": {
+      "path": "docs/master-v32/evidence/sea-side-r18/ROOT_EDITORIAL_REVIEW.json",
+      "bytes": 2042,
+      "sha256": "cc878329fea7fd89b22a4164898886b58532a3e963bfe6128b7c7df294dd5e77"
+    }
+  },
+  "evidence": [
+    {
+      "path": "docs/master-v32/evidence/sea-side-r18/BASELINE_SOURCE_BINDING.json",
+      "bytes": 1955,
+      "sha256": "ca6b999656a981d203c5b990091219b8d383a50f708775327a3fcf044bf94162"
+    },
+    {
+      "path": "docs/master-v32/evidence/sea-side-r18/CANONICAL_TARGETS.json",
+      "bytes": 93175,
+      "sha256": "f0ce0a7a3f36604a2c9e9f74d64eb88965d25c7bb98f1db6f5f2bdea1be90416"
+    },
+    {
+      "path": "docs/master-v32/evidence/sea-side-r18/CANONICAL_BEFORE_AFTER_DELTA.json",
+      "bytes": 7689,
+      "sha256": "0edc6fe636615932456bc72e1acced745d36fd767f66a9927f75c1c04515b73e"
+    }
+  ],
+  "integration": {
+    "status": "PENDING",
+    "owner": "root",
+    "historicalContractFailure": {
+      "tests": [
+        "reused140 text records retain550 mechanics,410 full outside rows,our80 earlier mains and200 NPCs",
+        "historical projection refuses unverified gameplay,priorValley or scopedtext changes before normalization"
+      ],
+      "anchor": "tests/helpers/seven-chapter-contract.js:assertSevenChapterPreservation",
+      "assertion": "all410 outside records retained",
+      "cause": "approved30 sea side presentation delta is included in immutable historical full-record hash; second negative test stops at same gate before its expected projection error",
+      "currentResult": "24 PASS /2 FAIL",
+      "expectedGoldenChanged": false
+    },
+    "needed": [
+      "Extend independently verified common side-text projection to sea; keep all old goldens unchanged",
+      "If combat producer is present, prove exact optional final-battle journal delta before normalizing that field in new canonical full-state fixture",
+      "Run combined Node/build/cache/browser against final immutable integration source"
+    ],
+    "browser": "PENDING",
+    "build": "PENDING_ROOT",
+    "release": "NOT_RELEASED"
+  },
+  "provenanceNotes": [
+    "Baseline catalog and full-state fixtures captured from exact116 before connecting the module; same13test suite used before and after wrapper.",
+    "No raw logs committed; structured hashes and named outcomes only.",
+    "Only this region30 was authored; outside300 side records preserved, not certified authored.",
+    "Canonical mat15 Tinh Thiết Chiến Hồn and its mild-touch ringing description retained; no invented tidal effect or buff.",
+    "Exact target sea_elite_1 rankelite is killed6times in the actual20kill fixture; not replaced by normal enemies.",
+    "Actual enemy roles distinguish poison/fortify Yêu Thiềm, healer Thạch Khôi and mage elite; tablet reefshark and timed brinejelly75s preserved.",
+    "Final logs reach bounded180 and still retain all30 claim titles; all other fields remain compared."
+  ]
+}

@@ -1,0 +1,229 @@
+{
+  "taskId": "SITE-R19-AUTO11-RARE-CAPACITY",
+  "status": "COUNTEREXAMPLE_REPRODUCED_BEFORE_FIX",
+  "source": "935d38f8d66cffc48350d21699ec318f304dde7d",
+  "fixture": {
+    "seed": "auto11-gather-capacity-23",
+    "item": "herb04_lo_chau",
+    "rareItem": "tre04_thach_nhu",
+    "started": {
+      "id": "herb04_lo_chau",
+      "area": "forest",
+      "rareItem": "tre04_thach_nhu",
+      "left": 6019,
+      "quantity": 3,
+      "rare": true
+    },
+    "elapsed": 6019,
+    "readSaveValid": true,
+    "mainCapacityAvailable": true,
+    "rareStackFull": true
+  },
+  "preview": {
+    "id": "AUTO-11",
+    "ready": true,
+    "reason": "Đủ điều kiện",
+    "stones": "0",
+    "items": {}
+  },
+  "result": {
+    "ran": true,
+    "executed": 1,
+    "nextAt": 1796971211019
+  },
+  "before": {
+    "pendingMine": {
+      "id": "herb04_lo_chau",
+      "area": "forest",
+      "rareItem": "tre04_thach_nhu",
+      "left": 0,
+      "quantity": 3,
+      "rare": true
+    },
+    "material": 0,
+    "rare": 999999999,
+    "tradeCounts": {
+      "professions": 1
+    },
+    "action": {
+      "enabled": true,
+      "options": {},
+      "lastAt": 0,
+      "count": 0,
+      "reason": "Chờ chu kỳ kế tiếp"
+    },
+    "ledger": {
+      "day": 20798,
+      "opening": "12",
+      "spent": "0",
+      "byCategory": {
+        "cultivation": "0",
+        "combat": "0",
+        "equipment": "0",
+        "companions": "0"
+      },
+      "items": {},
+      "counts": {},
+      "farmBattles": 0
+    },
+    "journal": {
+      "serial": 2,
+      "entries": [
+        {
+          "id": 2,
+          "at": 1796971206019,
+          "type": "automation",
+          "title": "Cập nhật tự động hóa",
+          "detail": "Cân bằng · đang bật"
+        },
+        {
+          "id": 1,
+          "at": 1796971206019,
+          "type": "automation",
+          "title": "Thu hoạch hoạt động hoàn tất",
+          "detail": "Đã bật"
+        }
+      ],
+      "observedAt": 1796971206019,
+      "daily": [
+        {
+          "day": 20798,
+          "elapsed": 6019,
+          "qiNet": "0",
+          "stonesNet": "0",
+          "wins": 0,
+          "battles": 0
+        }
+      ]
+    }
+  },
+  "after": {
+    "pendingMine": {
+      "id": "herb04_lo_chau",
+      "area": "forest",
+      "rareItem": "tre04_thach_nhu",
+      "left": 0,
+      "quantity": 3,
+      "rare": true
+    },
+    "material": 0,
+    "rare": 999999999,
+    "tradeCounts": {
+      "professions": 1
+    },
+    "action": {
+      "enabled": true,
+      "options": {},
+      "lastAt": 1796971206019,
+      "count": 1,
+      "reason": "Đã thực hiện"
+    },
+    "ledger": {
+      "day": 20798,
+      "opening": "12",
+      "spent": "0",
+      "byCategory": {
+        "cultivation": "0",
+        "combat": "0",
+        "equipment": "0",
+        "companions": "0"
+      },
+      "items": {},
+      "counts": {
+        "AUTO-11": 1
+      },
+      "farmBattles": 0
+    },
+    "journal": {
+      "serial": 3,
+      "entries": [
+        {
+          "id": 3,
+          "at": 1796971206019,
+          "type": "automation",
+          "title": "Thu hoạch hoạt động hoàn tất",
+          "detail": "−0 linh thạch"
+        },
+        {
+          "id": 2,
+          "at": 1796971206019,
+          "type": "automation",
+          "title": "Cập nhật tự động hóa",
+          "detail": "Cân bằng · đang bật"
+        },
+        {
+          "id": 1,
+          "at": 1796971206019,
+          "type": "automation",
+          "title": "Thu hoạch hoạt động hoàn tất",
+          "detail": "Đã bật"
+        }
+      ],
+      "observedAt": 1796971206019,
+      "daily": [
+        {
+          "day": 20798,
+          "elapsed": 6019,
+          "qiNet": "0",
+          "stonesNet": "0",
+          "wins": 0,
+          "battles": 0
+        }
+      ]
+    }
+  },
+  "manualFinishWholeStateUnchanged": true,
+  "workflow": {
+    "result": {
+      "ran": true,
+      "executed": 1,
+      "nextAt": 1796971211019
+    },
+    "status": "done",
+    "enabled": false,
+    "step": {
+      "id": "harvest",
+      "name": "Thu hoạch hoạt động hoàn tất",
+      "action": "AUTO-11",
+      "options": {},
+      "until": {
+        "kind": "actions",
+        "target": 1
+      },
+      "after": [],
+      "priority": 50,
+      "maxRuns": 1,
+      "status": "done",
+      "runs": 1,
+      "completedAt": 1796971206019,
+      "reason": "Đã đạt mục tiêu",
+      "blockedCount": 0
+    },
+    "pendingMine": {
+      "id": "herb04_lo_chau",
+      "area": "forest",
+      "rareItem": "tre04_thach_nhu",
+      "left": 0,
+      "quantity": 3,
+      "rare": true
+    }
+  },
+  "afterFreeOneRareSlot": {
+    "result": {
+      "ran": false,
+      "executed": 0
+    },
+    "workflowStatus": "done",
+    "pendingMine": {
+      "id": "herb04_lo_chau",
+      "area": "forest",
+      "rareItem": "tre04_thach_nhu",
+      "left": 0,
+      "quantity": 3,
+      "rare": true
+    },
+    "rare": 999999998
+  },
+  "severityScope": "False ready/success/count and prematurely completed actions-target workflow; no item loss or duplicate reward. Actual pending gather remains intact but the workflow disables AUTO before harvesting.",
+  "actualBrowser": false
+}

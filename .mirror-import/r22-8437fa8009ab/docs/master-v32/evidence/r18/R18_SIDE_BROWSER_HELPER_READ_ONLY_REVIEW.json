@@ -1,0 +1,76 @@
+{
+  "task": "R18_SIDE_BROWSER_HELPER_READ_ONLY_REVIEW",
+  "status": "VERIFIED_SCOPED_NO_BLOCKER",
+  "reviewedAt": "2026-12-11T07:10:53Z",
+  "reviewer": "scope_audit",
+  "checkout": "/workspace/scratch/1f6a0ee39d00/site-r18-regional-browser-qa",
+  "head": "adf9cb60b2eee58ab8c3e277edbe44cb6f2d8dec",
+  "runtimeBase": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "files": {
+    "qa/r18-side-story-browser.js": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401",
+    "qa/r18-side-story-fixtures.js": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042",
+    "qa/r16-side-story-fixtures.js": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb",
+    "qa/r15-combat-events-browser.js": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44"
+  },
+  "scope": {
+    "realms": [
+      5,
+      6,
+      7,
+      8,
+      9,
+      10
+    ],
+    "sideRows": 180,
+    "provisionedStartingStage": 40,
+    "purpose": "Read-only review of the six prepared regional browser groups and their shared pure fixture/identity dependencies."
+  },
+  "checks": [
+    {
+      "contract": "Source admission before writes",
+      "finding": "assertR18SideBaselines runs before any addSlot and requires exact current source from cfg.expected.source, exact six region keys, exact immutable row-source revisions and thirty rows per region. The manifest then compares every non-presentation field and ordered ID/prerequisite."
+    },
+    {
+      "contract": "Independent live and canonical control",
+      "finding": "Each slot is added and warmed through the real writer. Side objectives use the same canonical gameplay handlers in separate slots. Completed battle journals remain intact in both states, rather than comparing current combat against old character fixtures."
+    },
+    {
+      "contract": "Restricted presentation/identity projection",
+      "finding": "The control historical title rewrite requires the same successful canonical receipt and reward. Live projection admits exact canonical title plus exact reward suffix, a real claimed flag and no duplicate title row. Comparison normalizes only known fixture identity references and retains all other economy, RNG, expansion and combat-event fields."
+    },
+    {
+      "contract": "Claim rewards and delivery protection",
+      "finding": "All thirty claims use campaignControls through settleSlot/editSlot; backups are compared to the pre-claim character. Per-claim and aggregate stones, all five delivery amounts, locked/favorite refusal, both reserve owners and equality boundaries are asserted against real raw envelopes."
+    },
+    {
+      "contract": "Replay semantics",
+      "finding": "Storage operation replay uses the original operationId, a throwing callback and whole-envelope equality. Canonical repeated quest claim separately checks unchanged current gameplay and the already-claimed notice. The two guarantees are not conflated."
+    },
+    {
+      "contract": "Progression and compatibility",
+      "finding": "Prior main-ending proofs and receipts are asserted for every earlier realm; side claims never grant the current main ending. Actual fight/trial counters, strict readSave, unknown extension, import-preview purity and a second-document raw read are checked."
+    },
+    {
+      "contract": "UI and rendering",
+      "finding": "Active/completed descriptions are checked exactly once, NPC dialogue follows the actual target NPC area, and mobile widths320/375 check text/button horizontal clipping. Rendering compares entire raw envelopes before/after. Scope does not claim full navigation, timing, accessibility or natural progression."
+    }
+  ],
+  "findings": [],
+  "execution": {
+    "reviewerRanTests": false,
+    "reviewerRanBrowser": false,
+    "reviewerEditedReviewedFiles": false,
+    "reportedPreparation": {
+      "source": "release_audit message",
+      "nodeCases": 9,
+      "passed": 9,
+      "firstRun": true
+    },
+    "actualBrowserStatus": "PENDING"
+  },
+  "limitations": [
+    "This is a bounded source review, not actual IndexedDB/browser execution by the reviewer.",
+    "Initial stage, stock and prior chapter objective progress are synthetic QA provisioning.",
+    "Baseline source revisions supply old quest rows/titles only; this does not certify restoring old runtime or player snapshots."
+  ]
+}

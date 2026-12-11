@@ -1,0 +1,264 @@
+{
+  "taskId": "R20-CENTRAL72-RELEASE-AUDIT-EDITORIAL",
+  "reviewer": "/root/release_audit",
+  "createdAtUTC": "2026-12-11T07:55:05.275764+00:00",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "baseSha": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "scope": {
+    "npcCount": 72,
+    "dialogueStringCount": 144,
+    "regions": [
+      "forest",
+      "mountain",
+      "valley",
+      "ember"
+    ],
+    "fieldsReviewed": [
+      "dialogue"
+    ],
+    "readCoverage": "All144 original strings read individually, followed by all3 exact replacement strings; the other141 final strings were verified unchanged.",
+    "noPeerFilesEdited": true
+  },
+  "dossier": {
+    "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-central/EDITORIAL_REVIEWED_7e2cbdf4cc9a.json",
+    "bytes": 352754,
+    "sha256": "7e2cbdf4cc9a0a4c2fc0bbc5aac3e284e3163ec7b4be89ae2687e0d527b5a231"
+  },
+  "peerDossierPath": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-central/docs/master-v32/evidence/r20-central/EDITORIAL_DOSSIER.json",
+  "finalPayloadSha256": "cb29a7e00943a26a16e9211de56a19279c1d708260a217b19a9b0dfc1e9acb37",
+  "moduleHashes": {
+    "dist/game/site-master/forest-npc-dialogue.js": "9f34d0edbc5ff3b51773ffbadce5ce761be66dd9341e6c3b2ca7f040c51a74ee",
+    "dist/game/site-master/mountain-npc-dialogue.js": "8543f5cd51bed0402944df1cd4d0e35f7c4722afcc1b5b4d082991ff0d7afb6c",
+    "dist/game/site-master/valley-npc-dialogue.js": "65ab5de349497754b32967ce4277d77634f117db68f0feb7dfd7e5e5d4f01ca4",
+    "dist/game/site-master/ember-npc-dialogue.js": "d4410a74237843b865d47f73fed88a6b4b1700d8457a230390a17c50669bb098"
+  },
+  "sourceCrossCheck": {
+    "status": "SOURCE_ANCHORS_MATCH_FROZEN_BASE",
+    "counts": {
+      "npcs": 72,
+      "lines": 144,
+      "questAnchors": 232,
+      "areaAnchors": 72,
+      "roleAnchors": 72,
+      "entityAnchors": 135,
+      "trialAnchors": 13
+    },
+    "entityKinds": {
+      "area": 86,
+      "enemy": 35,
+      "item": 9,
+      "npc": 5
+    },
+    "countQualification": "Counts are checked anchor occurrences, not deduplicated entities or gameplay tests.",
+    "evidence": {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-central/RELEASE_AUDIT_SOURCE_ANCHOR_COMPARISON.json",
+      "bytes": 1437,
+      "sha256": "013768cf2cf859f5098e1bf0e9b4d06a26b0c31d3a3b6aefedeb2393d6f09510"
+    },
+    "finalAnchorsUnchanged": true,
+    "sourceHashes": {
+      "dist/game/site-master/world-catalog.js": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+      "dist/game/items.js": "d9754ff686a25454387d387aec2f994abf1c7ffd1bdd0e36f34a8f34d5502166",
+      "dist/game/site-master/campaign.js": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37",
+      "dist/game/combat.js": "2f2f5608ce0ea9f4f39121bd6d303d123fbf2ab14c7ef98b7745a15cbe82a249"
+    }
+  },
+  "literalDelta": {
+    "status": "FINAL_THREE_LINE_DELTA_VERIFIED",
+    "evidence": {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-central/RELEASE_AUDIT_FINAL_DELTA_COMPARISON.json",
+      "bytes": 2950,
+      "sha256": "17dfbb0e9a52fc39addbe63b5e08bfed26379e43407ed846e70a1635fa3e320c"
+    },
+    "only3DialogueStringsChanged": true,
+    "remainingStringsUnchanged": 141,
+    "runtimeFinalDialoguesMatchDossier": true,
+    "other128NPCsUnchanged": true,
+    "all200NPCMetadataUnchanged": true,
+    "all550QuestRecordsUnchanged": true
+  },
+  "editorialCriteria": {
+    "distinctVoice": "No blocker found: all18 roles in each region use individual sentences and concrete local details; repeated role responsibilities match the existing role contract, without a paragraph reused by substituting only names.",
+    "canonicalAnchors": "All72 identity/location/before-dialogue records,232quest anchors,72area anchors,72role anchors,135entity occurrences and13trial occurrences matched frozen f1fc source.",
+    "temporalAccuracy": "Three early-talk assumptions were found and corrected to conditional wording; exact gate/source basis and replacement text retained below.",
+    "rewardsAndGates": "No additional promised reward, required side-quest completion, solo-battle rule, recipe substitution, currency amount, unlock or capability is introduced. Merchant replay language matches the existing once-only owner contract.",
+    "scope": "Existing Pham Gioi places, enemies, roles, quests and trials only. Ordinary descriptive impressions do not introduce a new world, actor or mechanic.",
+    "keeperInterpretation": "Self-reliance language is flavor from the existing role; it is not evidence of a new solo-only combat or companion prohibition."
+  },
+  "findings": [
+    {
+      "id": "CENTRAL-TEMPORAL-1",
+      "severity": "P2_EDITORIAL",
+      "status": "RESOLVED",
+      "sourceBasis": "world-catalog.extendWorld districts require only v31.quest.<realm>.01; combat.areaOpen uses that requirement; campaign.talkToNpc checks stage, location and active battle, without .03/.04 completion.",
+      "issue": "Static dialogue could describe an uncompleted later story event as already completed.",
+      "resolution": "Conditional/future wording; no change to gate or gameplay.",
+      "npcId": "master.npc.mountain.elder",
+      "lineIndex": 1,
+      "before": "Phù văn đã được lần đọc, nhưng đường thuốc và cửa động vẫn có người trông vào. Khép chặng Thanh Vân Nhập Đạo mà còn giữ được lời hứa với họ thì lời xin ban đầu mới có trọng lượng.",
+      "after": "Khi lần đọc được phù văn, đừng quên người vẫn trông vào đường thuốc và cửa động. Khép chặng Thanh Vân Nhập Đạo mà giữ được lời hứa với họ, lời xin ban đầu mới có trọng lượng."
+    },
+    {
+      "id": "CENTRAL-TEMPORAL-2",
+      "severity": "P2_EDITORIAL",
+      "status": "RESOLVED",
+      "sourceBasis": "world-catalog.extendWorld districts require only v31.quest.<realm>.01; combat.areaOpen uses that requirement; campaign.talkToNpc checks stage, location and active battle, without .03/.04 completion.",
+      "issue": "Static dialogue could describe an uncompleted later story event as already completed.",
+      "resolution": "Conditional/future wording; no change to gate or gameplay.",
+      "npcId": "master.npc.valley.elder",
+      "lineIndex": 1,
+      "before": "Trước Trụ Tam Xà, hãy nhớ căn cơ đã giúp mình qua độc và băng của thú vương. Khi khép ký sự Thái Cổ Bí Cảnh, giữ cả chuyện con người trong cốc bên những dấu tích xưa.",
+      "after": "Trước Trụ Tam Xà, hãy giữ căn cơ vững nếu phải đương đầu với độc và băng của thú vương. Khi khép ký sự Thái Cổ Bí Cảnh, giữ cả chuyện con người trong cốc bên những dấu tích xưa."
+    },
+    {
+      "id": "CENTRAL-TEMPORAL-3",
+      "severity": "P2_EDITORIAL",
+      "status": "RESOLVED",
+      "sourceBasis": "world-catalog.extendWorld districts require only v31.quest.<realm>.01; combat.areaOpen uses that requirement; campaign.talkToNpc checks stage, location and active battle, without .03/.04 completion.",
+      "issue": "Static dialogue could describe an uncompleted later story event as already completed.",
+      "resolution": "Conditional/future wording; no change to gate or gameplay.",
+      "npcId": "master.npc.ember.elder",
+      "lineIndex": 0,
+      "before": "Giao kèo được lập lại sau trận lửa còn phải sống trong việc đạo hữu làm tiếp. Căn cơ và lời hứa đều cần bền, với linh thú bên mình lẫn người đang ở lại dưới núi.",
+      "after": "Nếu lập lại giao kèo sau trận lửa, đạo hữu còn phải giữ nó qua những việc về sau. Căn cơ và lời hứa đều cần bền, với linh thú bên mình lẫn người ở lại dưới núi."
+    }
+  ],
+  "regions": [
+    {
+      "region": "forest",
+      "reviewedNpcIds": [
+        "master.npc.forest.guide",
+        "master.npc.forest.scout",
+        "master.npc.forest.courier",
+        "master.npc.forest.guard",
+        "master.npc.forest.herbalist",
+        "master.npc.forest.gardener",
+        "master.npc.forest.physician",
+        "master.npc.forest.alchemist",
+        "master.npc.forest.miner",
+        "master.npc.forest.smith",
+        "master.npc.forest.artisan",
+        "master.npc.forest.merchant",
+        "master.npc.forest.scribe",
+        "master.npc.forest.keeper",
+        "master.npc.forest.historian",
+        "master.npc.forest.ritualist",
+        "master.npc.forest.wanderer",
+        "master.npc.forest.elder"
+      ],
+      "npcCount": 18,
+      "stringCount": 36,
+      "notes": [
+        "The guide, scout and courier distinguish usable paths from claw marks, wind and poisonous webs; named places and enemies are canonical.",
+        "Guard/keeper/ritualist references match 75-second ironwoodbear, 45-second thornspider and 60-second Viem Su trials; role comments do not add solo or escort gates.",
+        "Moc Tam delivery quantities and once-only reward language refer to existing orders; no drop source, new material or automatic reward is promised."
+      ]
+    },
+    {
+      "region": "mountain",
+      "reviewedNpcIds": [
+        "master.npc.mountain.guide",
+        "master.npc.mountain.scout",
+        "master.npc.mountain.courier",
+        "master.npc.mountain.guard",
+        "master.npc.mountain.herbalist",
+        "master.npc.mountain.gardener",
+        "master.npc.mountain.physician",
+        "master.npc.mountain.alchemist",
+        "master.npc.mountain.miner",
+        "master.npc.mountain.smith",
+        "master.npc.mountain.artisan",
+        "master.npc.mountain.merchant",
+        "master.npc.mountain.scribe",
+        "master.npc.mountain.keeper",
+        "master.npc.mountain.historian",
+        "master.npc.mountain.ritualist",
+        "master.npc.mountain.wanderer",
+        "master.npc.mountain.elder"
+      ],
+      "npcCount": 18,
+      "stringCount": 36,
+      "notes": [
+        "Cloud, exposed spiritual veins, steps, copper feathers and pine-cone attacks give the18 roles distinct local observations rather than region-name substitution.",
+        "The herbalist explicitly says linh thu Van Hac; this denotes cloudcrane, not the elder NPC with the same name.",
+        "Rang Nanh Thu remains the actual delivery item despite its description referring to valley beasts; dialogue does not substitute horns or copper feathers.",
+        "The elder inscription sentence is now conditional after the temporal finding; no .04 completion is asserted on early talk."
+      ]
+    },
+    {
+      "region": "valley",
+      "reviewedNpcIds": [
+        "master.npc.valley.guide",
+        "master.npc.valley.scout",
+        "master.npc.valley.courier",
+        "master.npc.valley.guard",
+        "master.npc.valley.herbalist",
+        "master.npc.valley.gardener",
+        "master.npc.valley.physician",
+        "master.npc.valley.alchemist",
+        "master.npc.valley.miner",
+        "master.npc.valley.smith",
+        "master.npc.valley.artisan",
+        "master.npc.valley.merchant",
+        "master.npc.valley.scribe",
+        "master.npc.valley.keeper",
+        "master.npc.valley.historian",
+        "master.npc.valley.ritualist",
+        "master.npc.valley.wanderer",
+        "master.npc.valley.elder"
+      ],
+      "npcCount": 18,
+      "stringCount": 36,
+      "notes": [
+        "Wet tracks, toxin, seasonal shedding, amber and relic research remain within existing area/chapter descriptions.",
+        "Hydra uses canonical runtime name Van Thu Chi Vuong; its three spirit streams, poison/frost and marsh imagery match the existing enemy record.",
+        "Vay Hoa Tich orders remain mat07 without invented drop or alchemy substitution.",
+        "The elder now advises preparation if facing the beast king, instead of assuming the player already survived it."
+      ]
+    },
+    {
+      "region": "ember",
+      "reviewedNpcIds": [
+        "master.npc.ember.guide",
+        "master.npc.ember.scout",
+        "master.npc.ember.courier",
+        "master.npc.ember.guard",
+        "master.npc.ember.herbalist",
+        "master.npc.ember.gardener",
+        "master.npc.ember.physician",
+        "master.npc.ember.alchemist",
+        "master.npc.ember.miner",
+        "master.npc.ember.smith",
+        "master.npc.ember.artisan",
+        "master.npc.ember.merchant",
+        "master.npc.ember.scribe",
+        "master.npc.ember.keeper",
+        "master.npc.ember.historian",
+        "master.npc.ember.ritualist",
+        "master.npc.ember.wanderer",
+        "master.npc.ember.elder"
+      ],
+      "npcCount": 18,
+      "stringCount": 36,
+      "notes": [
+        "Molten rock, abandoned furnaces, herb beds and letters distinguish the region; named skill descriptions match the cited enemies.",
+        "Han Ngoc Tho remains mat09 even in a hot region; the alchemist explicitly separates delivery orders from recipe ingredients.",
+        "The keeper and ritualist quote existing45/60-second trial limits without new reward or gate.",
+        "The elder pact sentence is now conditional; static dialogue does not assert current .04 completion."
+      ]
+    }
+  ],
+  "executions": {
+    "gameplayTests": 0,
+    "browserRuns": 0,
+    "actualIndexedDB": 0,
+    "previewActions": 0,
+    "sourceEdits": 0,
+    "readOnlySourceComparisons": 2
+  },
+  "limitations": [
+    "This receipt is independent editorial and literal source-binding review. It does not certify canonical gameplay tests, actual IndexedDB, mobile rendering, Preview, deployment or full project completion.",
+    "Author focused tests and parent union/golden adapters remain separate evidence. Historical expected hashes must be preserved; this review does not authorize widening their normalization.",
+    "No additional tests were repeated for count. Final acceptance requires the parent integrated source and its mandatory gates."
+  ]
+}

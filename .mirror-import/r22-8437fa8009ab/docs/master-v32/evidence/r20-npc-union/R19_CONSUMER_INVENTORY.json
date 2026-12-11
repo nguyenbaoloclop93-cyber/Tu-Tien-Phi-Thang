@@ -1,0 +1,491 @@
+{
+  "taskId": "R20-NPC-UNION-READONLY-REVIEW",
+  "status": "INVENTORY_ONLY_WAITING_UNION_FREEZE",
+  "baseSha": "3e2439111e1a1b553eff0924642a6793af61d1c9",
+  "createdAtUTC": "2026-12-11T07:59:14.582417+00:00",
+  "existingProjectionConsumers": [
+    {
+      "path": "tests/helpers/abyss-side-story-contract.js",
+      "gitBlob": "4a996b18381fb905fa61054102e613e038b61402",
+      "sha256": "77b1385d5cd4a8efe5b7f18ead0eef21b6d81398ad67b5e0d66dc9cb84658e38",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/altar-side-story-contract.js",
+      "gitBlob": "302084fc0eb4941b7a242c4cd05bf9e26e8646b4",
+      "sha256": "e818f0a5970b0dde6d5e80e7d7b0ea21ff55ce428e0a0445626fdc50fa57bc35",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/battlefield-side-story-contract.js",
+      "gitBlob": "265f958f04da68d3d0d46adc970719ca2c0f1ebf",
+      "sha256": "d9b2b8233964944b08d4b54ea941be7b79161f3952f27a1e6cbc191c00f29ab1",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/blackwolfking-art-contract.js",
+      "gitBlob": "1add5b1b0832fac2d174d504255a7113ef2d2d00",
+      "sha256": "94b937a15ece38df24b800113929906db42158b12de70f4e627ba5559313069c",
+      "parameterizedNpcInput": false,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/combined-side-story-contract.js",
+      "gitBlob": "4f9ed73ec03c75d0c7d77be6d991cb9df034d9db",
+      "sha256": "3270a2bff3caa9db36526ccdfc48b527d8d0c7d5bb6fe58d2b87b8201debbf3f",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/ember-side-story-contract.js",
+      "gitBlob": "a4fc0ab76aa442380326ff74179e7579d0924d41",
+      "sha256": "5720475f20f2d4b59b32d56b1613b42b0c503e486b44164a60b3d6724b6d0f37",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/forest-side-story-contract.js",
+      "gitBlob": "7850126a18f6cc84b13f4638539d35f63c2ca044",
+      "sha256": "a61a8cc60d44a4f7b402daa3524fcb4407768924dc9d6ad63510e893239d135a",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/forest-story-contract.js",
+      "gitBlob": "9ef51077b3cf5884c96dbb037e43f018cb3041c2",
+      "sha256": "2a4afcaa6a65d0a04cc0a1c743e5d9f2f352ed9cd9d60fb78456df9d8c78b34a",
+      "parameterizedNpcInput": false,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/glacier-side-story-contract.js",
+      "gitBlob": "d4b7ce55c33dea232926f21484dcdff36b1a149a",
+      "sha256": "196c8f6d91997b5db0d9b12ce230532e7503fc26ea21ff9e7d07ef1bad93c1a8",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/hydra-art-contract.js",
+      "gitBlob": "e25b14ebdc6f57fa1d86d8f60f86a695516727f5",
+      "sha256": "2491b827308b08c05e6564a786788ed41f45b1d04ad47b314db75449561c9a58",
+      "parameterizedNpcInput": false,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/mountain-side-story-contract.js",
+      "gitBlob": "fc67b949d91c0a945c41ead4f09e54e79ea17de1",
+      "sha256": "41128cda208f55cc206216c0759c00860421c70dfaffa2ef6297d0092989ff0f",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/mountain-story-contract.js",
+      "gitBlob": "637cae835560e780e335ca921fd9102dcf5197b3",
+      "sha256": "8113cce34f8661f74bf5500b144e90fb47a9fc5b074f955f269c51eacad5b24d",
+      "parameterizedNpcInput": false,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/r17-regional-side-contract.js",
+      "gitBlob": "0e03ee637d606441c661d40b1649ee005bd73ffd",
+      "sha256": "7b820a8f533b7bd33b1ee53bdb899b33d82db1c566dc369ff9ce15eaf5ed6058",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/r18-regional-side-contract.js",
+      "gitBlob": "f762bec44c708031c9af745e886145df2c660b10",
+      "sha256": "8daca4e432809f9c2353fbe0af026100033c50d5b08031401d637bed5cc4b144",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/sea-side-story-contract.js",
+      "gitBlob": "29d9e85decd00ba907416f6b197eb81f3ed92f68",
+      "sha256": "32647052a8aed41d78f6c131e3462d866f391bdc172320c25db9565a3656084d",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/seven-chapter-contract.js",
+      "gitBlob": "d5ca280bc5a704752b531b8f5e254b683ca8dabd",
+      "sha256": "34b21117e25d3be52fea4e329423d1df0d2bebc2028186694501a9b01137e3ab",
+      "parameterizedNpcInput": false,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/shadow-side-story-contract.js",
+      "gitBlob": "58b5821b0a8b667cf7f1599b57fa674853440d67",
+      "sha256": "4ee095a2b1def1a9d4d4bbba6923e58e0638c02f3c86f047591b27f80299319a",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/valley-side-story-contract.js",
+      "gitBlob": "44a50f1f903e01fc52d91db74d56267fc021e350",
+      "sha256": "2cf3ca3c1057a4d6d99b5b8b85e57e0902b7aa0e837c9d6e78ed597e2a464923",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/valley-story-contract.js",
+      "gitBlob": "10389d82a7717ef36bdf89176fd556a77ddd606f",
+      "sha256": "9c6fefec00a57c5cf2fda09db8c00c57a97dbfd6b7088286e196185a9cbab394",
+      "parameterizedNpcInput": false,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/village-npc-dialogue-contract.js",
+      "gitBlob": "96b0010e3ca4f64f4197ba61ae9295aab8eec733",
+      "sha256": "c261ea9d1bb6155d0e8ae002bc5dd8352ecabf9b4db89d3079dc89c837323de8",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/village-side-story-contract.js",
+      "gitBlob": "65fd01769c17a4237b76099de124dae8565bc71b",
+      "sha256": "ff7489ca63f75e48c63609172ffff23acf51c1c020d501be153716eb3846729b",
+      "parameterizedNpcInput": false,
+      "directGuard": false
+    },
+    {
+      "path": "tests/helpers/village-story-contract.js",
+      "gitBlob": "fdcca23c1d39186e36156bc1bb3450d4335535bd",
+      "sha256": "ff0bc2dd5c51fbbdbb8d1f4e4816765064a322f5f38c791d854d49f5d621079a",
+      "parameterizedNpcInput": false,
+      "directGuard": false
+    },
+    {
+      "path": "tests/site-npc-tong-an.test.js",
+      "gitBlob": "6d3fb753bd5c4130753c49abe53434224c453055",
+      "sha256": "3ebfa1498a831883904271fd1c0429e6d2044d0281629380640002155f06137c",
+      "parameterizedNpcInput": false,
+      "directGuard": false
+    },
+    {
+      "path": "tests/site-r19-npc-integration.test.js",
+      "gitBlob": "ddb1880cd22e66ea8d2d4c0f224f6a8f5eaac8cc",
+      "sha256": "5eab9421bcbfa43ccbb42b3207802737ae1980c1decaa3bd055b49ac458e0a6f",
+      "parameterizedNpcInput": true,
+      "directGuard": false
+    },
+    {
+      "path": "tests/site-village-npc-dialogue.test.js",
+      "gitBlob": "dca4b8f9c0067bb32d9013fc2d699f7597bae51a",
+      "sha256": "0e4d6d9447665fd227c67204dec581e29fae57bb16e4884ba57f5e6e3a7d13c8",
+      "parameterizedNpcInput": false,
+      "directGuard": false
+    }
+  ],
+  "consumerCount": 25,
+  "helperCount": 22,
+  "historicalFixtureFiles": [
+    {
+      "path": "tests/fixtures/auto11-gather-normal-before.json.gz",
+      "gitBlob": "719c09f0279f0334942f4e3f64f67506800c0b71"
+    },
+    {
+      "path": "tests/fixtures/blackwolfking-art-baseline.json",
+      "gitBlob": "365143fe538df60841cb5b762cacc2ca2b901cf6"
+    },
+    {
+      "path": "tests/fixtures/codex-art-baseline.json",
+      "gitBlob": "3a2d1422706ed246a01919fa167920c3bb7e5007"
+    },
+    {
+      "path": "tests/fixtures/combat-auto-item-r16-baseline.json",
+      "gitBlob": "2bfc765ffce4cf9985719151f99566ece85711cf"
+    },
+    {
+      "path": "tests/fixtures/combat-events-r15-baseline.json",
+      "gitBlob": "ec7ad57015252c4140a4b5eccd1145f5690f03b2"
+    },
+    {
+      "path": "tests/fixtures/companion-material-recovery-golden.json",
+      "gitBlob": "f02c90af625cf745f793acd6ed86dc46f191ccd1"
+    },
+    {
+      "path": "tests/fixtures/enemy-art-baseline.json",
+      "gitBlob": "edf02f361b26ea9bbbab66f4ded160dd71948792"
+    },
+    {
+      "path": "tests/fixtures/hydra-art-baseline.json",
+      "gitBlob": "37b8739c450e3b4221aad6853b8dd5b1caaf081d"
+    },
+    {
+      "path": "tests/fixtures/map-pin-world-baseline.json",
+      "gitBlob": "09e7b91bd0d7bbc8f80e8e5eb3446e1db15aa2a3"
+    },
+    {
+      "path": "tests/fixtures/npc-tong-an-art-baseline.json",
+      "gitBlob": "2415c2850311c86f0b2d0d7646776c9abb7f43bf"
+    },
+    {
+      "path": "tests/fixtures/r16-combined-side-baseline.json",
+      "gitBlob": "043ccb01ab854bfff413060715af96614fd22059"
+    },
+    {
+      "path": "tests/fixtures/r16-village-side-combat-journal.json",
+      "gitBlob": "9e3eb3751aea0a25d7cb2cef65d1d81012bd3a64"
+    },
+    {
+      "path": "tests/fixtures/r17-ember-side-combat-journal.json",
+      "gitBlob": "34768b65b64c2b3abae44777f8b804e689528e18"
+    },
+    {
+      "path": "tests/fixtures/r17-mountain-side-combat-journal.json",
+      "gitBlob": "6a62de4f76e14521ff4e4500a083ac3f9cec24c3"
+    },
+    {
+      "path": "tests/fixtures/r17-regional-side-baseline.json",
+      "gitBlob": "c8bddfa8da62e8b3810f68f92e7d6c509bb52f21"
+    },
+    {
+      "path": "tests/fixtures/r17-valley-side-combat-journal.json",
+      "gitBlob": "2b087db180cd74aa9ac6ba3eaf31369cf97f5718"
+    },
+    {
+      "path": "tests/fixtures/r18-battlefield-side-combat-journal.json",
+      "gitBlob": "129f827070336f9884eb81fefa792586db3a6526"
+    },
+    {
+      "path": "tests/fixtures/r18-glacier-side-combat-journal.json",
+      "gitBlob": "4c658ec7a00cfed51c98a73ac08295ad1be234b7"
+    },
+    {
+      "path": "tests/fixtures/r18-regional-side-baseline.json",
+      "gitBlob": "49b8dbd19c5394b62f10858afcd3992ebfddb487"
+    },
+    {
+      "path": "tests/fixtures/r18-sea-side-combat-journal.json",
+      "gitBlob": "9c9ab8a806f3ab7a5dd620969d8ccaca3d650b4a"
+    },
+    {
+      "path": "tests/fixtures/r18-shadow-side-combat-journal.json",
+      "gitBlob": "c2f026294df6739a193dd3c649e05c248274b760"
+    },
+    {
+      "path": "tests/fixtures/remaining-material-positive.json",
+      "gitBlob": "2da79466214877ec872cbb15866cc5aec1d751ce"
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-baseline.json",
+      "gitBlob": "fc73593ebce9c9f53da978f478b0d86f8fb1c1bc"
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-canonical-before.json",
+      "gitBlob": "b6790db7908e8d1c980a29e28020549cb685a80f"
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-baseline.json",
+      "gitBlob": "898cf061ae959b00cd58cd4f3175eee3d4395b35"
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-canonical-before.json",
+      "gitBlob": "9d9dcb1d1c995fc9eec69d1c7dd0225f9bb5b3d5"
+    },
+    {
+      "path": "tests/fixtures/site-battlefield-side-baseline.json",
+      "gitBlob": "873f250fcd8b1f21903e94fb45d540ed728da0ed"
+    },
+    {
+      "path": "tests/fixtures/site-battlefield-side-canonical-before.json",
+      "gitBlob": "9c11db762113d27d9eaf3b7565012fec430fd0e9"
+    },
+    {
+      "path": "tests/fixtures/site-ember-side-baseline.json",
+      "gitBlob": "aa44eb1fde1363d0b85a351c5a05558f3fc1f69c"
+    },
+    {
+      "path": "tests/fixtures/site-ember-side-canonical-before.json",
+      "gitBlob": "acf7a188809a5f8629903a7d1d0772b3f1dff34e"
+    },
+    {
+      "path": "tests/fixtures/site-forest-side-baseline.json",
+      "gitBlob": "0771d8b7192e968575a33385cb525ce23554af34"
+    },
+    {
+      "path": "tests/fixtures/site-forest-story-baseline.json",
+      "gitBlob": "2886ee0cf961fdbb6601fe1232971ee6f0bf33d5"
+    },
+    {
+      "path": "tests/fixtures/site-glacier-side-baseline.json",
+      "gitBlob": "98dfb8da34976ae544c8012335dd8b722683d7a2"
+    },
+    {
+      "path": "tests/fixtures/site-glacier-side-canonical-before.json",
+      "gitBlob": "603c6f88c45cb4e8fd63ad5066b52fe0eec05f08"
+    },
+    {
+      "path": "tests/fixtures/site-mountain-side-baseline.json",
+      "gitBlob": "b7953416a20d074b3dedaae8c5bd6f8b0d286531"
+    },
+    {
+      "path": "tests/fixtures/site-mountain-side-canonical-before.json",
+      "gitBlob": "27048bd2253952a528c9595b9d04cc81df3efd7e"
+    },
+    {
+      "path": "tests/fixtures/site-mountain-story-baseline.json",
+      "gitBlob": "8cf79291e8b0068949e5ea5252b84eaf20e4b018"
+    },
+    {
+      "path": "tests/fixtures/site-sea-side-baseline.json",
+      "gitBlob": "d0dde894e6f20bbd836ce381a3a97b2889c11228"
+    },
+    {
+      "path": "tests/fixtures/site-sea-side-canonical-before.json",
+      "gitBlob": "022d4ff893377f81ce882b1bfb0ee2ce805413e5"
+    },
+    {
+      "path": "tests/fixtures/site-seven-chapter-baseline.json",
+      "gitBlob": "9a0fb9a03648d84940ed27104a7db6158773cfb1"
+    },
+    {
+      "path": "tests/fixtures/site-shadow-side-baseline.json",
+      "gitBlob": "1094bb95c4938ad6c361f2f627e020d1e497134f"
+    },
+    {
+      "path": "tests/fixtures/site-shadow-side-canonical-before.json",
+      "gitBlob": "262eed9f4874193687902fa1c5951a70f93b8fb1"
+    },
+    {
+      "path": "tests/fixtures/site-valley-side-baseline.json",
+      "gitBlob": "defeccc3caab3065507007e9404f156b4d3df10c"
+    },
+    {
+      "path": "tests/fixtures/site-valley-side-canonical-before.json",
+      "gitBlob": "b982f5d75442c27e75e41db4d987b9f1599874af"
+    },
+    {
+      "path": "tests/fixtures/site-valley-story-baseline.json",
+      "gitBlob": "17bb0a777471489b3e265e203f094e71ea693049"
+    },
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-baseline.json",
+      "gitBlob": "bd611d2f221fa5508bc83d19ad2fa3c1ff29161c"
+    },
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-canonical-before.json.gz",
+      "gitBlob": "8f071311aa2a25eb29439692c69d35e58edd6af2"
+    },
+    {
+      "path": "tests/fixtures/site-village-side-baseline.json",
+      "gitBlob": "ece7ed345cecceed8d87220f0f1f182597ff822b"
+    },
+    {
+      "path": "tests/fixtures/site-village-side-canonical-before.json",
+      "gitBlob": "939ffa3f3f7fbdfbe81a0d5f82a69c0992c19633"
+    },
+    {
+      "path": "tests/fixtures/site-village-story-baseline.json",
+      "gitBlob": "e41f2e809f76a183914834fe19eda33c9c2a286f"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-base.json",
+      "gitBlob": "66a718ba169fdecc0ae6f57b359fcf26c496eaf1"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-evidence.json",
+      "gitBlob": "22c07ad9f0a031ce9500e84094a96ece2c55c8e1"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-loadout.json",
+      "gitBlob": "cb2cd9550338c55ccc3d98caab5637d4f490e72e"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-cultivation-a69dd2d.json",
+      "gitBlob": "09781618abda0d41aec1f41ba001f6d623749a64"
+    },
+    {
+      "path": "tests/fixtures/skill-art-baseline.json",
+      "gitBlob": "b7ae61dfe2400c87aad8f1c5b363035501002ccc"
+    },
+    {
+      "path": "tests/fixtures/system-material-positive-baseline.json",
+      "gitBlob": "f949bee2fd93a0dfcb880810b0d5ab749097d059"
+    },
+    {
+      "path": "tests/fixtures/ui-audio-settings-baseline.json",
+      "gitBlob": "0dd53bb5b53f7aaced695c7ab1d282963021a8ad"
+    },
+    {
+      "path": "tests/fixtures/v0.1.0.json",
+      "gitBlob": "29b468d036f1f9634c6ae72cad658fb7228e2223"
+    },
+    {
+      "path": "tests/fixtures/v0.2.0-settled.json",
+      "gitBlob": "1c002689b0ac7cc06b7fdfd11f096b15122158ba"
+    },
+    {
+      "path": "tests/fixtures/v0.2.0.json",
+      "gitBlob": "ed9d756685b84facaa0b93695e258311763912dd"
+    },
+    {
+      "path": "tests/fixtures/v0.3.0.json",
+      "gitBlob": "3f82da1449796a2e3a48b1fbba124d9e901925f3"
+    },
+    {
+      "path": "tests/fixtures/v0.4.0.json",
+      "gitBlob": "198b347ea4fd3912c475c820f7ec932ede41a3a7"
+    }
+  ],
+  "historicalFixtureCount": 62,
+  "directAssertionsToRetainOrProject": [
+    {
+      "path": "tests/site-npc-tong-an.test.js",
+      "assertion": "assert.deepEqual(npc,manifest.target)",
+      "requiredAction": "Validate complete R20 input, then derive exact historical target for this assertion. Preserve manifest and all metadata checks; Tong An belongs to central72."
+    },
+    {
+      "path": "tests/site-npc-portrait.test.js",
+      "assertion": "assert.deepEqual(npc.dialogue,manifest.target.dialogue)",
+      "requiredAction": "Leave unchanged: altar.witness is outside194 approved NPCs."
+    },
+    {
+      "path": "tests/site-npc-storyteller.test.js",
+      "assertion": "assert.deepEqual(npc.dialogue,manifest.target.dialogue)",
+      "requiredAction": "Leave unchanged: village.storyteller is outside194 approved NPCs."
+    },
+    {
+      "path": "tests/site-r19-npc-integration.test.js",
+      "assertion": "exact8 changed leaves and outside196 unchanged",
+      "requiredAction": "Use explicit validated R20-to-R19 view before the old exact assertions, keeping every original expected8/hash value and caller-tamper checks."
+    }
+  ],
+  "componentContracts": {
+    "village14": {
+      "path": "tests/helpers/village-community-npc-contract.js",
+      "payloadSha256": "e7820dafd6e8a8c5c20c26988f64292dd94f89c000b23d6f5ec733804eb988ed"
+    },
+    "central72": {
+      "path": "tests/helpers/r20-central-npc-contract.js",
+      "payloadSha256": "cb29a7e00943a26a16e9211de56a19279c1d708260a217b19a9b0dfc1e9acb37"
+    },
+    "northSea54": {
+      "path": "tests/helpers/r20-north-sea-npc-contract.js",
+      "payloadSha256": "2bdf3daa4118c7cbc89987fe26c19240de3fd3ddb129c73044196ae1c7895411"
+    },
+    "late54": {
+      "path": "tests/helpers/r20-late-realms-npc-contract.js",
+      "payloadSha256": "833af13421ca47e58d81821f782d337dae5276d43ef0b59f96bacddd4ef2880f"
+    }
+  },
+  "pendingReview": [
+    "Frozen independent R19 before and full R20 after catalog pins",
+    "Exact194disjoint NPC/388leaf union and preservation of4R19/2special NPC",
+    "Global full-state source contract before any projection",
+    "One-way import graph with no dependency cycles",
+    "Caller-supplied NPC/quest/world tamper rejection without mutation",
+    "Historical fixture bytes and expected constants unchanged",
+    "No character-state or combat-journal projection",
+    "Runtime changes limited to approved dialogue modules and narrow catalog composition"
+  ],
+  "executions": {
+    "gameplayTests": 0,
+    "browser": 0,
+    "peerEdits": 0
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "taskId": "R20-CENTRAL72-RELEASE-AUDIT-EDITORIAL",
+  "status": "SOURCE_ANCHORS_MATCH_FROZEN_BASE",
+  "baseSha": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "dossier": {
+    "path": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-central/docs/master-v32/evidence/r20-central/EDITORIAL_DOSSIER.json",
+    "sha256": "1346c426f7d2f5d3f54707940e5e5ebb1c13e5de044983c6d7b9ea836c648016",
+    "bytes": 352742,
+    "payloadSha256": "073d28cf979af496a5bf68e770282a2a395d1136756c49e94b123d5cf3f916b1"
+  },
+  "counts": {
+    "npcs": 72,
+    "lines": 144,
+    "questAnchors": 232,
+    "areaAnchors": 72,
+    "roleAnchors": 72,
+    "entityAnchors": 135,
+    "trialAnchors": 13
+  },
+  "entityKinds": {
+    "area": 86,
+    "enemy": 35,
+    "item": 9,
+    "npc": 5
+  },
+  "sourceHashes": {
+    "dist/game/site-master/world-catalog.js": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+    "dist/game/items.js": "d9754ff686a25454387d387aec2f994abf1c7ffd1bdd0e36f34a8f34d5502166",
+    "dist/game/site-master/campaign.js": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37",
+    "dist/game/combat.js": "2f2f5608ce0ea9f4f39121bd6d303d123fbf2ab14c7ef98b7745a15cbe82a249"
+  },
+  "failures": [],
+  "execution": "Read-only literal catalog/source comparison; zero gameplay tests or browser execution.",
+  "editorialStatus": "144 lines read; three temporal findings sent to author; final corrected payload review pending."
+}

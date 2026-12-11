@@ -1,0 +1,68 @@
+{
+  "capture_source_sha": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "baseline_source_sha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "baseline_file_sha256": "0434cc8ba498a765af4964bb740ceab51de3526f36784cc4ced3a28054508ade",
+  "fixture_owner": "qa-battlefield-side-r18",
+  "completed_receipt": "qa-battlefield-side-r18/29/1796967652000",
+  "expectedJournal": {
+    "version": 1,
+    "battleId": "qa-battlefield-side-r18/29/1796967652000",
+    "serial": 4,
+    "sourcePills": 0,
+    "roots": [
+      {
+        "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"action\",1]",
+        "characterId": "qa-battlefield-side-r18",
+        "serial": 1,
+        "kind": "action",
+        "ordinal": 1,
+        "actor": "character",
+        "at": 600,
+        "cues": [
+          "strike",
+          "status"
+        ],
+        "casts": []
+      },
+      {
+        "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"action\",2]",
+        "characterId": "qa-battlefield-side-r18",
+        "serial": 2,
+        "kind": "action",
+        "ordinal": 2,
+        "actor": "hostile:0",
+        "at": 900,
+        "cues": [
+          "strike",
+          "critical"
+        ],
+        "casts": []
+      },
+      {
+        "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"pulse\",1000]",
+        "characterId": "qa-battlefield-side-r18",
+        "serial": 3,
+        "kind": "pulse",
+        "ordinal": 1000,
+        "actor": "field",
+        "at": 1000,
+        "cues": [],
+        "casts": []
+      },
+      {
+        "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"action\",3]",
+        "characterId": "qa-battlefield-side-r18",
+        "serial": 4,
+        "kind": "action",
+        "ordinal": 3,
+        "actor": "character",
+        "at": 1039,
+        "cues": [
+          "strike"
+        ],
+        "casts": []
+      }
+    ]
+  },
+  "journal_sha256": "9d13953ec0fd73a28d6b8652ba6d7a88b19392b50f84b5b5a36b6ff01da37ed0"
+}

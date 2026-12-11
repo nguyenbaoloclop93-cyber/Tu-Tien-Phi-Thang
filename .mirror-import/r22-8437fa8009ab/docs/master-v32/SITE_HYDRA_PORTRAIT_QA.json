@@ -1,0 +1,103 @@
+{
+  "task_id": "ASSET-SITE-HYDRA-001",
+  "status": "IMPLEMENTED_NODE_VERIFIED_BROWSER_PENDING",
+  "BASE_SHA": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "SOURCE_SHA": "COMMIT_CONTAINING_THIS_REPORT",
+  "file_ownership": [
+    "dist/ui/enemy-portrait-map.js",
+    "dist/assets/enemies/hydra-v1.webp",
+    "art-source/master-r4/hydra-v1.png",
+    "art-source/prompts/hydra-v1.txt",
+    "tests/fixtures/hydra-art-baseline.json",
+    "tests/helpers/hydra-art-contract.js",
+    "tests/site-hydra-portrait.test.js",
+    "tests/site-boss-portrait.test.js",
+    "tests/site-codex-entity-art.test.js",
+    "tests/site-enemy-art-identity.test.js",
+    "docs/master-v32/SITE_HYDRA_PORTRAIT_MANIFEST.json"
+  ],
+  "dependencies": [
+    "Existing R12 focused enemy and codex renderers",
+    "Current strict Save8reader and art fallback lifecycle",
+    "Existing enemyhydra/valley/storyID"
+  ],
+  "tests": {
+    "focused_and_related": {
+      "total": 22,
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "new_tests": 5,
+      "command": "node --test tests/site-hydra-portrait.test.js tests/site-boss-portrait.test.js tests/site-codex-entity-art.test.js tests/site-enemy-art-identity.test.js",
+      "log_sha256": "931293b94a94df54b2620f15220ac53893283ef082c1e3e266290a70fdf1f959"
+    },
+    "syntax_and_imports": "VERIFIED byactualNodeexecutionofallchangedtestandruntimeimports",
+    "full_lint_and_build": "PENDING_INTEGRATION; no heavy execution during exclusive combat stress measurement",
+    "actual_browser": "PENDING_INTEGRATION"
+  },
+  "acceptance": {
+    "new_master": 1,
+    "new_webp": 1,
+    "webp_bytes": 23088,
+    "webp_size": [
+      256,
+      256
+    ],
+    "prior_images_preserved": 429,
+    "prior_svg_preserved": 377,
+    "prior_webp_preserved": 50,
+    "enemy_contracts_preserved": 300,
+    "area_contracts_preserved": 55,
+    "quest_mechanics_preserved": 550,
+    "npc_contracts_preserved": 200,
+    "prior_enemy_bindings_exact": 299,
+    "combat_view_baseline_cases": 12,
+    "codex_view_baseline_cases": 6,
+    "canonical_codex_reward_and_replay": "PASS",
+    "read_only_render_full_character": "PASS",
+    "unknown_ids_rejected": "PASS"
+  },
+  "baseline_policy": "Original boss/codex/enemy baseline files remain immutable. Existing tests permit exactly hydra newpreferredimage and explicit5enemy/7codex image totals, while new300-binding and18HTML-state comparisons prove no other changes.",
+  "protected": {
+    "saveVersion": 8,
+    "DB": 3,
+    "OPT": 6,
+    "new_gameplay_ids": 0,
+    "gameplay_changed": false,
+    "prior_assets_overwritten": false
+  },
+  "owner_sha256": {
+    "dist/ui/enemy-portrait-map.js": "88ccaadf98d6f7cfc1ec90a9d3905c45faac0c2a089371d048b916ef30b47ee5",
+    "dist/assets/enemies/hydra-v1.webp": "9d09f585cc06e23db7087f85326f01705553b9a2ab1d354fba76612cd6c47e76",
+    "art-source/master-r4/hydra-v1.png": "5d4c13566813f4a09260ba33c28bae80a1ec0cde33ab33b7c83abcc09bd81340",
+    "art-source/prompts/hydra-v1.txt": "bea924fa6530fd9f98b8d86abed5708a14881b643e18ff051d1d3898a42514e7",
+    "tests/fixtures/hydra-art-baseline.json": "84c5c79b2d2595dd96231bae26a92a01f0d252986c497da1c619e7a5617abdfb",
+    "tests/helpers/hydra-art-contract.js": "658609f622fe316bfedbc85ef34198445224797551fcd25b2733b1b81140f2b9",
+    "tests/site-hydra-portrait.test.js": "f602e23e7bd7433281c94d283f46184af7718b7639585e435d39fe30d14b54b7",
+    "tests/site-boss-portrait.test.js": "867e7b3c8d5a4dcc79934d4cf327249ae9dcf9e1c336a027033a1770a3aeb619",
+    "tests/site-codex-entity-art.test.js": "b987f658bc79c5e253447f0d38e28bca4e83319639f9dbf057f0e0a7a71eeb79",
+    "tests/site-enemy-art-identity.test.js": "03c59d33cfe7c811d6acf0f8761c0b1846e411ec30bfc843a6d489aed430e51e",
+    "docs/master-v32/SITE_HYDRA_PORTRAIT_MANIFEST.json": "25445a1cc6b4fb0a7070953120a38a7bcf0bbb89e3e4333ae4ebe545d9cc7ade"
+  },
+  "visual_review": {
+    "root_original_and_runtime": "VERIFIED: exactlythree separated serpent heads,poisonleft,icywaterright,mutedjadegold,notext/noextrahead",
+    "independent": {
+      "status": "VERIFIED_SCOPED",
+      "reviewer": "assets",
+      "scope": "Original1254square and runtime256square viewed; exactly3heads/coherentbody/poisonleft/ice right/readable256; actual32/64UI pending",
+      "source_sha256": "5d4c13566813f4a09260ba33c28bae80a1ec0cde33ab33b7c83abcc09bd81340",
+      "runtime_sha256": "9d09f585cc06e23db7087f85326f01705553b9a2ab1d354fba76612cd6c47e76"
+    },
+    "browser32and64": "PENDING_INTEGRATION"
+  },
+  "remaining": [
+    "RefreshSW/release manifest atR13integration; explicitWebPexpectation50→51",
+    "Run integratedNode/lint/build/Worker andactualdecode/fallback/lazycache/mobile checks",
+    "No dedicatedartclaimforremaining295enemies"
+  ],
+  "released": false,
+  "independent_visual_review": {
+    "path": "docs/master-v32/evidence/r13/HYDRA_VISUAL_REVIEW.json",
+    "sha256": "6cd057e664654cf51d2dcd8f3fce2cdd1f0105b761fda7e6feb8cc424add1355"
+  }
+}

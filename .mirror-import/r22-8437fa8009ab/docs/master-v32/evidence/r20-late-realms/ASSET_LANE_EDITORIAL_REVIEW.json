@@ -1,0 +1,623 @@
+{
+  "taskId": "R20-LATE-REALMS-ASSET-LANE-EDITORIAL-REVIEW",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "sourceSHA": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "reviewer": "assets independent lane",
+  "dossier": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-late-realms/EDITORIAL_DOSSIER_DRAFT.json",
+  "dossierSHA256": "9e065d8361dffc527279feda0263b2396dbcef09ec91e62ad0d3c32124484947",
+  "payloadSHA256": "e68a8bf571e2bfcc34d684fab29088a914ba0e1c7384f91212877f9d34df26f2",
+  "scope": {
+    "npcs": 54,
+    "dialogueLinesRead": 108,
+    "uniqueDialogueLines": 108,
+    "canonicalQuestReferencesCompared": 110,
+    "canonicalTrialReferencesCompared": 138,
+    "roleMetadataAreaBaselineCompared": 54,
+    "specialAltarWitnessExcluded": true
+  },
+  "sourceFiles": [
+    {
+      "path": "dist/game/site-master/world-catalog.js",
+      "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37"
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "sha256": "40511f8b1e029c4f75c5867b5d67cb77e4ce508f4ecf58d65dae67c56fecba74"
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "sha256": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef"
+    },
+    {
+      "path": "dist/game/world.js",
+      "sha256": "197fff4f0881eaf82a4d8a4513a9e80f9cadc1fabc43e8a5b24f896b4f361039"
+    },
+    {
+      "path": "dist/game/site-master/battlefield-story-copy.js",
+      "sha256": "30cd1c40fb19ec7b29aec035a42c1d65fededdc75ab979d845f47bb75162d9d3"
+    },
+    {
+      "path": "dist/game/site-master/battlefield-side-story-copy.js",
+      "sha256": "692bb929d5e5da8e71fd824084bc6081067a9e0317d2824e01e977070fc25f5b"
+    },
+    {
+      "path": "dist/game/site-master/abyss-story-copy.js",
+      "sha256": "4772a59db5384d97112302c10632159e324b8a006cbfa640aef03de245ad736e"
+    },
+    {
+      "path": "dist/game/site-master/abyss-side-story-copy.js",
+      "sha256": "882eb17f55289693d2c1ca1a4360bf650bee58fc99fdb1862c810529acb8e65d"
+    },
+    {
+      "path": "dist/game/site-master/altar-story-copy.js",
+      "sha256": "66026d3d7301b73efe22ef9928ed7adc0d6b0b7749398ee3782e0eb7a29187f2"
+    },
+    {
+      "path": "dist/game/site-master/altar-side-story-copy.js",
+      "sha256": "e1eb21288cc33a81d998b4446b4dfaeb89583e96eae7ab2ec392b862ed404e01"
+    }
+  ],
+  "method": "Read-only editorial review of all 108 strings and supplied grounding. Canonical NPC/area/quest/trial snapshots from immutable f1fc803 were compared by exact value. No runtime edits, tests or browser run in this review.",
+  "findings": [],
+  "observations": [
+    "Names and locations retain Lục/Mặc/Thiên regional identities; Mặc Vân Man remains the eel, and Vệ Binh Vân Ngọc and named trial targets are not relabelled.",
+    "Tiên phong remains one minute and Tuần bốn lối remains 75 seconds; delivery counts and once-only reward language match canonical contracts.",
+    "Repeat role advice is used with distinct local imagery and actual objectives; no full dialogue pair is merely the regional name substituted.",
+    "References to a completed route are advice, general work descriptions or conditional after-route guidance; no string grants a reward, unconditionally certifies player completion or opens a new realm."
+  ],
+  "nonBlockingEditorialNotes": [
+    {
+      "npcId": "master.npc.altar.keeper",
+      "line": 1,
+      "note": "The speaker says Thiên Ấn in the third person; Ta would sound more direct. This does not alter meaning or create a mechanic and is optional."
+    }
+  ],
+  "acceptanceNotClaimed": [
+    "runtime integration",
+    "handler parity",
+    "IndexedDB persistence",
+    "actual browser QA"
+  ],
+  "records": [
+    {
+      "npcId": "master.npc.battlefield.guide",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "625bf93f2430dd55feb041ee7650e52b01d6bc550ffab762232a03d90d604fed",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.scout",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "a26878303562e074669841f18b6e1d9d14ae535b0835d65e70505e79710d705e",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.courier",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "68614344c80b6130ff14ab7c6f4554272dffef079833131f1fc6219b126a91ef",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.guard",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "920deb5eb80cc5dbe6761f166720c3757b7f6dbb3f78f8a7cddfc30eb58e39e5",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.herbalist",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "f066822539fd01157ee43226174af6fc00c4b2a0aedf7e70cf785c0ddbc9a19d",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.gardener",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "2a6fcdb5bc862400b2726066b367ab17c0294bcc685e40e2236fc40a9e31ed7a",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.physician",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "fadcb0e6d481a3d740c8103169787a96aed1b98ffd36b2748d939d0c0e417d4f",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.alchemist",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "7d0a3f9b5bd8c2bba9a693ba9b9f25a4856ec506dfe057550265bc539fef7e6d",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.miner",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "122ce5a45fb46b09f5eebd9814943032ba36958509a2d6e2d53bd68f66337844",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.smith",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "ed5c42898ab75a2f6895ee95ccc53a0fedac3afb215ba4dba41ffdf2477720f3",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.artisan",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "dcbeccd405f44d7cd025efc68cab9c257bf6486cecc4ee68a343df79cbe4a508",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.merchant",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "c23a2a1f7738fb54642a175cc760dcf18ac81d8318eadafa89ff76dd0ccf1f2e",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.scribe",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "1588677d0e4115bc5c393e0bd2cd9ace6f048b60030b06b4e324accd771841a1",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.keeper",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "1c943701403553c2159ad8b85fa369156d459c28487154e65034da46fa68529f",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.historian",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "7126a60f62f08b340290d85e21eb70110a660fbf5a50c7e68bdf601957dd230c",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.ritualist",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "f301ec40bb82f7e9df7bd9bcec7352cdaa4e51dd2d2cc9903b0174e4dfc7a6e1",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.wanderer",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "351f88549003f0c2ab4dba857b0eceaa775bc0253edc166e5dee3bf10042d7d2",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.battlefield.elder",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "1a1821f80c3c64e3d7d678239258ec661c4ce47aeafd00ec31a826d26bd45b4a",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.guide",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "3681b9823317e3f92078c7289db406d7d988d5e7dc043a68b77b3bd594eb334e",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.scout",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "7074a0fbb961b204eaeaf7caabe313f8a3dea6031756cd07a835c68263ce94c3",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.courier",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "40b352708f207aa21b8223dfbe3e73e04d8e4957e5cc7726b34838eb6c094f1e",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.guard",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "46ab4117a77433f2e17f3fc581f3eb7e6f926aada7aa9e02bac38adc4cd95218",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.herbalist",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "f77c8b29cbfecdb90b5bd1cde054e37e9eca7464e068ff72a89320a1b123065b",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.gardener",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "21fa132c990ffaa3a4f5a58508f6dcf50309896c943883e569e9bc0f14fc3ddd",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.physician",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "b8269302e8f49ee08134d7e5756d9b9cacd4dc7604281f27c984507ec5bfabd6",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.alchemist",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "4257382e1a148f49d726a4ea82fe17f241e86198b6b049c91907b7105cd59ad5",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.miner",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "f08ab21aec3be2a61c899a65fc5686114564ee2f5099b591e635c9b0c2086ca0",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.smith",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "40a39a86a0f09b23547a47248603cb05ce60a64b534c386e653532be3b332f3a",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.artisan",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "e0b3b0459d610cb4dd73faf2e4f993fe795218c2a8281e6dbced80e1a996f32c",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.merchant",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "2c1170cc4ee08f65b003effcbbddac88d86539ee30d5683625060380dacd7660",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.scribe",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "0a7544092074cc024f1f8c5a9d1682506fa4174df81f952da6b4b99b94ad9d7d",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.keeper",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "c194f7a19e8c565fb75531c38818c05259bdc6b5a786e0ff1a584c00a35be40c",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.historian",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "24b8efcbf0081652602b52ff01902d57b4b39db91591d2d0f1a0f7783f549206",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.ritualist",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "e831583d02f01ca0220fd6a2f93f405d9a20c7167d5bb53fe5810476c53281fd",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.wanderer",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "0eca3632b4219f7a846bbb979a8d615f7b397b1a0df1b9af02c8273ecdf7a613",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.abyss.elder",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "bdd0b1817527a22c6771fe24fd874ec59b8b5ff26615ac4ed360c3622f5a29ad",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.guide",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "a87f2f98da207ad138c8f255d4851a80938f60369a9340b1256e8267774c8160",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.scout",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "2e4266cacb5825306ea56ab63173467b44e818455a576489adbaa7c3cd50a8b0",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.courier",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "726f342e2af6e64978215f76b7fe8af6274c28ae5f5e10976884e6c9e2850eeb",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.guard",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "378ddbade9b37043f9404acf3021f3b25cf7bd83ab78339ef4616a977f056548",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.herbalist",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "5238ccacd1cf8e44cd429797e5bea33e26066289be244401aa458779063d4e6d",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.gardener",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "d86d5d738704787f2afd41e4c1ce04f8f3b3a7ed25111ec159b333aab04f47c2",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.physician",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "2de7d79924ab26772eb59a69794023c2fc3905a6700b82d4d6ae1b453cf27318",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.alchemist",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "76a0b58c357c51f4d2d7cc4bce79d8227ec43384c177a8af82ed3af112237193",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.miner",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "4f9f68441385399bfaa7299cd75adfd1f532901a13a48d899ccee3cf7b2f7a8f",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.smith",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "554e4233fbcea1fc680e6500155e710bdfeb2fdcc4e395ab4ca27eff59c5d4df",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.artisan",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "9d8e271190e136b5d2d767334bac0ecf96e9e530df719925d1cfc920d117569c",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.merchant",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "af6b06cf496f10abfc25402a056cf69d3879b9f9f561845d740a7fc01604b980",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.scribe",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "99427b1f251e2943d49c7891b8960baca54518b70c621e81845fd3c3d86aa930",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.keeper",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "f8b1a23af1b0bca6749cf57b9927552e1f23ee8405bee33602d87d878764284a",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.historian",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "d01b4ee7fec61b36bb46f8cf30a02525333d79ce833de28033f31edf89427e3a",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.ritualist",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "0026252a47d063daca3f686c0120739a0659df87b8fd3e2222346d8ef9b0832c",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.wanderer",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "da005e7964f81e65d7dd116dc861f4434770a42529c6c995e43ec05b1c74b995",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    },
+    {
+      "npcId": "master.npc.altar.elder",
+      "reviewedLines": [
+        1,
+        2
+      ],
+      "dialogueSHA256": "c5f76405d2c19dcac741b709174870d898b2d76a8121b52597671112c5669c79",
+      "status": "SCOPED_NO_BLOCKER_FOUND",
+      "grounding": "Manually read both strings against role, region/district and all supplied quest descriptions; canonical snapshots compared by value."
+    }
+  ]
+}

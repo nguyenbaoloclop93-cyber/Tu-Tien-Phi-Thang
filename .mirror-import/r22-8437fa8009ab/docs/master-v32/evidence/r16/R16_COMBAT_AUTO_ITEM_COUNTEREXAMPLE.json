@@ -1,0 +1,122 @@
+{
+  "sourceSha": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+  "classification": "REPRODUCED_MISSING_OBSERVATION_NOT_GAMEPLAY_LOSS",
+  "rows": [
+    {
+      "action": "AUTO-06",
+      "item": "hpPill",
+      "inputReaderValid": true,
+      "previewPure": true,
+      "preview": {
+        "id": "AUTO-06",
+        "ready": true,
+        "reason": "Đủ điều kiện",
+        "stones": "0",
+        "items": {
+          "hpPill": 1
+        }
+      },
+      "result": {
+        "ran": true,
+        "executed": 1,
+        "nextAt": 1796983205000
+      },
+      "before": {
+        "hp": 1655,
+        "mp": 2318,
+        "pills": 0,
+        "itemCount": 2
+      },
+      "paid": {
+        "hp": 3974,
+        "mp": 2318,
+        "pills": 1,
+        "itemCount": 1,
+        "journal": null
+      },
+      "afterFirstAction": {
+        "journal": {
+          "version": 1,
+          "battleId": "qa-combat-events-AUTO-06/1/1796983200000",
+          "serial": 1,
+          "sourcePills": 1,
+          "roots": [
+            {
+              "id": "[\"qa-combat-events-AUTO-06\",\"qa-combat-events-AUTO-06/1/1796983200000\",\"action\",1]",
+              "characterId": "qa-combat-events-AUTO-06",
+              "serial": 1,
+              "kind": "action",
+              "ordinal": 1,
+              "actor": "character",
+              "at": 600,
+              "cues": [
+                "strike"
+              ],
+              "casts": []
+            }
+          ]
+        },
+        "itemCuePresent": false
+      },
+      "outputReaderValid": true
+    },
+    {
+      "action": "AUTO-07",
+      "item": "mpPill",
+      "inputReaderValid": true,
+      "previewPure": true,
+      "preview": {
+        "id": "AUTO-07",
+        "ready": true,
+        "reason": "Đủ điều kiện",
+        "stones": "0",
+        "items": {
+          "mpPill": 1
+        }
+      },
+      "result": {
+        "ran": true,
+        "executed": 1,
+        "nextAt": 1796983205000
+      },
+      "before": {
+        "hp": 6623,
+        "mp": 0,
+        "pills": 0,
+        "itemCount": 2
+      },
+      "paid": {
+        "hp": 6623,
+        "mp": 812,
+        "pills": 1,
+        "itemCount": 1,
+        "journal": null
+      },
+      "afterFirstAction": {
+        "journal": {
+          "version": 1,
+          "battleId": "qa-combat-events-AUTO-07/1/1796983200000",
+          "serial": 1,
+          "sourcePills": 1,
+          "roots": [
+            {
+              "id": "[\"qa-combat-events-AUTO-07\",\"qa-combat-events-AUTO-07/1/1796983200000\",\"action\",1]",
+              "characterId": "qa-combat-events-AUTO-07",
+              "serial": 1,
+              "kind": "action",
+              "ordinal": 1,
+              "actor": "character",
+              "at": 600,
+              "cues": [
+                "strike"
+              ],
+              "casts": []
+            }
+          ]
+        },
+        "itemCuePresent": false
+      },
+      "outputReaderValid": true
+    }
+  ]
+}

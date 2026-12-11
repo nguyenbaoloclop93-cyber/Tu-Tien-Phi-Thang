@@ -1,0 +1,26 @@
+{
+  "stage": "GUARD_CORRECTION_TARGETED",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern=ordered complete IDs|component selection",
+    "tests/site-r20-npc-union.test.js"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 3.9924743930005206,
+  "counts": {
+    "tests": 2,
+    "suites": 0,
+    "pass": 2,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failedTitles": [],
+  "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/guard_correction_targeted.tap",
+  "rawSHA256": "5445e3b56c5f851488211d7c1c7d91d848d80da3ad5ebf5384ec9607e271ac29",
+  "helperSHA256": "c4ecc357e8e9df13cd2571dc301dfd959198f8c2ab98ec0dcec9730ebbc126fe",
+  "testSHA256": "cc8d03a168c3b9ec5a46bcadc56b260c8d88b493e6c9a98750e29cd2374da606"
+}

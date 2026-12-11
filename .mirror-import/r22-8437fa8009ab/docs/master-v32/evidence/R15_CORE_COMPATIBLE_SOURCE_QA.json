@@ -1,0 +1,416 @@
+{
+  "taskId": "R15-CORE-COMPATIBLE-SOURCE",
+  "project": "Tu Tiên Phi Thăng",
+  "createdAt": "2026-12-11T12:54:43.061510+07:00",
+  "timezone": "Asia/Saigon",
+  "status": "VERIFIED_NODE_AND_LINT_PENDING_RELEASE_GATES",
+  "baseSha": "118c7060524e4315656d3d1faa4189d51efcf03e",
+  "testedCodeHeadSha": "1f69a47e850e0d7784c8b10de50449831033a6fd",
+  "branch": "development/site-core-compatible-r15",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-core-compatible-r15",
+  "orderedCommits": [
+    {
+      "originalSha": "8bf86b03dc0a4fbc22e5395c86d904643d7e6432",
+      "integratedSha": "b09f2e16bdb8f969725d12ad586b42ed5c2222a9",
+      "subject": "Add canonical cultivation breakthrough receipts and three-step flow"
+    },
+    {
+      "originalSha": "b89a090b66c6f735a8fc656a5ca737b4ba467a30",
+      "integratedSha": "2d81eebc736aa161d6cd4a493101fc73f010e9ef",
+      "subject": "Verify prepared grades and debit-only breakthrough chain"
+    },
+    {
+      "originalSha": "5650343371d96c7aa16ef692ebbca5b68e0d9dc1",
+      "integratedSha": "2446467dce055fef836c8a1ce9db490d2781e021",
+      "subject": "fix: preserve automatic selectors and prepared breakthrough quotes"
+    },
+    {
+      "originalSha": "c9ddd1a292299df3ec84a741010dc51e911a6470",
+      "integratedSha": "1f69a47e850e0d7784c8b10de50449831033a6fd",
+      "subject": "test: preserve R8 gameplay hashes while verifying additive breakthrough receipts"
+    }
+  ],
+  "sourceScope": {
+    "runtimeFiles": [
+      {
+        "path": "dist/app.js",
+        "bytes": 38068,
+        "sha256": "be0f68fbf7e6ba4f826a783d70c13e1ba8f8f839c3afb13749fa798c3c40dbc0"
+      },
+      {
+        "path": "dist/game/breakthrough-receipts.js",
+        "bytes": 9283,
+        "sha256": "53fb799bb4d1be203bb6f52a1e7e46b69699f243c4cd5dfda5eee73ec232f1f5"
+      },
+      {
+        "path": "dist/game/engine.js",
+        "bytes": 39704,
+        "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61"
+      },
+      {
+        "path": "dist/game/storage.js",
+        "bytes": 42114,
+        "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135"
+      },
+      {
+        "path": "dist/game/validate-dao.js",
+        "bytes": 6268,
+        "sha256": "91ecb39917ddbf47332746a9d1b43cca4a5deb8ec143173f85b2dd6cdbb7a346"
+      },
+      {
+        "path": "dist/ui/adventure-views.js",
+        "bytes": 39286,
+        "sha256": "9b88cf2dc485997a1d0fa65650eff974897f169de3f20d7a0f3e2f9230f6eab0"
+      },
+      {
+        "path": "dist/ui/breakthrough-steps.js",
+        "bytes": 2485,
+        "sha256": "7df7d8145a26c9b8ac38251797c1aebdf47b9a804bb6209ea56e88c19a4f2ac1"
+      },
+      {
+        "path": "dist/ui/cultivate-view.js",
+        "bytes": 11299,
+        "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac"
+      },
+      {
+        "path": "dist/ui/cultivation-actions.js",
+        "bytes": 6289,
+        "sha256": "7cd8c7c3581e764ffb6365f5056c0581e196091c531dc26f7de42f5ceaf7825b"
+      }
+    ],
+    "runtimeCount": 9,
+    "excludedFeatureLayers": [
+      "receipt glow/VFX",
+      "combat events",
+      "audio changes",
+      "story/catalog changes",
+      "art changes",
+      "release/cache metadata changes"
+    ],
+    "appConflictResolution": "Only remove the old direct breakthrough import and branch; keep existing cultivationUI.handle dispatch, root audio and route behavior. All cherry-picks applied without unresolved conflicts.",
+    "saveVersions": {
+      "saveVersion": 8,
+      "database": "DB3",
+      "optimizationVersion": 6,
+      "changed": false
+    },
+    "optionalReceiptNamespace": "dao.breakthroughs.version=1 with strict reader; automatic selector 6 is allowed, manual prepared and actual consumed pill grades remain 1..5."
+  },
+  "bytePreservation": [
+    {
+      "path": "dist/ui/ui-audio.js",
+      "sha256": "b41e739657b1b897a052f1897563b3ea13cf02e3274f7605467131d097830aaa",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/optimization/automation.js",
+      "sha256": "4407e8d52571f77e49dc8cfdb58f7744bbc600ec2251d4cc0c153b9fc51ccf93",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/release.json",
+      "sha256": "f378390a1201b98ab72430650122a2f584a54011b81e774d77c37aa3f1346a96",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/sw.js",
+      "sha256": "1d7a2aaee71f2c698cbe2a0b4475cace772a2c6c71c2a48f49956bd433870657",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/index.html",
+      "sha256": "e956adfd127651cb51f894451bf9d57294d46ea33bb816f249455f48fa8c9bc9",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/fixtures/remaining-material-positive.json",
+      "sha256": "195dee32eae026816a18d5e08a2eaa7ddf28addaa73dcd9ffa279c93bac7b6d7",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "verification": {
+    "beforeGoldenAdapter": {
+      "command": "node --test --test-reporter=tap tests/site-breakthrough-receipt-review.test.js tests/breakthrough-receipts.test.js tests/site-auto02-qi-reserve.test.js tests/sites-beta-cultivation-parity.test.js tests/sites-cultivation-ui.test.js tests/sites-beta-gameplay.test.js tests/site-opt-material-integrity.test.js tests/site-remaining-material-debits.test.js tests/sites-beta-storage-offline.test.js",
+      "cases": 178,
+      "pass": 177,
+      "fail": 1,
+      "failure": "Historical full-state hash included the new optional dao.breakthroughs namespace. Exact full-state comparison was required and completed before the adapter.",
+      "log": {
+        "localPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/core-compatible-r15/affected-before-adapter.tap",
+        "bytes": 40073,
+        "sha256": "f1fd7170c345163221fab7c75111de2627bc414f279cad1301be956da89ad36f",
+        "tracked": false
+      }
+    },
+    "goldenDelta": {
+      "artifact": "docs/master-v32/evidence/R15_CORE_MATERIAL_GOLDEN_DELTA.json",
+      "sha256": "bbb309f00e6190d58aae638574b4720ea8c39c5c3cc587fa4ca07ab21c76810d",
+      "baseSha": "118c7060524e4315656d3d1faa4189d51efcf03e",
+      "candidateSha": "2446467dce055fef836c8a1ce9db490d2781e021",
+      "cases": 4,
+      "feedAndEggFullStateIdentical": true,
+      "noviceBreakthroughOnlyNewNamespace": "/dao/breakthroughs",
+      "receiptChecks": "Exact owner/id/serial/revision/time/quote signature/selected inputs/debits/success/from/to verified before projecting only this namespace. Full candidate reader remains required.",
+      "historicalExpectedHashesUnchanged": true
+    },
+    "fullNode": {
+      "command": "npm test",
+      "sourceSha": "1f69a47e850e0d7784c8b10de50449831033a6fd",
+      "status": "PASS",
+      "tests": 1226,
+      "pass": 1226,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "durationMs": 29058.796766,
+      "reporter": "Node SPEC despite local .tap suffix",
+      "log": {
+        "localPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/core-compatible-r15/full-node.tap",
+        "bytes": 127828,
+        "sha256": "c0ce0f83e10795debafa02cf4960d2b511bee54bd1d5471ae40ad2a5cc91469a",
+        "tracked": false
+      }
+    },
+    "affectedCasesInFullRun": {
+      "count": 178,
+      "allPass": true,
+      "missingNames": [],
+      "method": "Compared all 178 names from the affected baseline run with actual PASS names in the full run; the single historical golden test has the explicit new name below. No redundant re-run performed.",
+      "renamedGoldenCase": {
+        "before": "positive full-state outcomes preserve existing prices, RNG and progress against exact R8",
+        "after": "positive full-state outcomes preserve exact R8 mechanics and add only the verified breakthrough receipt"
+      },
+      "names": [
+        "prepare/attempt/stabilize uses the original debit once, preserves remainder and duplicate tx has no second effect",
+        "legacy boolean calls and several attempts at the same timestamp each produce a distinct canonical receipt",
+        "failed real gate consumes the original grade/pity/Qi once, and replay neither rolls RNG nor retries",
+        "canonical receipts identify exact loose, marked and unmarked pill inputs without changing their existing consumption order",
+        "phase and rendered attempt use the prepared minGrade after reload even with a cheaper eligible lot present",
+        "the actual legacy attempt chain grants no items and its observation agrees with exact receipt debits on every branch",
+        "changed quote, grade, mark, character, revision or superseded stage rejects without additional debit or RNG",
+        "growing balances do not invalidate a quote while missing funds or invalid preparation are non-mutating",
+        "prepared metadata never blocks existing engine automation and automatic partitions keep exact receipts",
+        "AUTO-02 calls the canonical engine owner through the existing budget transaction",
+        "an existing preparation never bypasses automatic Qi, stone or pill reserves",
+        "reviewed personal-goal breakthrough uses the same receipt owner and its preview never commits a receipt",
+        "a previous unacknowledged receipt cannot invalidate a newer preparation, including after reload",
+        "bounded monotonic receipt identities cannot be reused after eviction with an old request",
+        "serialization/import preview preserve receipts and extension fields; importing never replays or grants a historical attempt",
+        "future receipt policy in primary refuses read/import and never falls back to a valid older backup",
+        "strict reader rejects duplicate or out-of-order preparation/receipt identities and inconsistent input lots",
+        "real cultivation controller traverses three inline steps without popups; stale character actions fail before engine execution",
+        "settlement retry of the same attempt returns receipt without duplicate-loop or another cost",
+        "AUTO-02 preview honours the existing milli-Qi reserve and is pure",
+        "canonical AUTO-02 refuses below-reserve spending with the full idle state intact: online",
+        "canonical AUTO-02 refuses below-reserve spending with the full idle state intact: offline",
+        "AUTO-02 preserves gate costs and accepts exact boundary",
+        "AUTO-02 preserves gate costs and accepts explicit zero",
+        "AUTO-02 preserves gate costs and accepts absent legacy field",
+        "large valid reserve is compared as BigInt without rounding the boundary",
+        "material-only novice gate keeps its existing no-Qi exemption: 0/0",
+        "material-only novice gate keeps its existing no-Qi exemption: 1/1",
+        "a major gate cannot roll or debit its selected pill while the full-gate Qi reserve is short",
+        "manual breakthrough still spends the canonical quote regardless of the AUTO reserve",
+        "AUTO-02 keeps its own chance/grade options and the existing offline opt-in",
+        "blocked AUTO resumes after surplus arrives, survives pure import/reload, and the same scheduler instant is a no-op",
+        "actual multi-slice settlement keeps the reserve across interrupted resume, reload and replay",
+        "reader-valid AUTO minimum selector 6 still runs a pill-free minor gate: online",
+        "reader-valid AUTO minimum selector 6 still runs a pill-free minor gate: offline",
+        "selector 6 preserves material-only novice gates without creating a quality-six item",
+        "selector 6 leaves optional pills untouched and still refuses a required pill gate",
+        "the entire prepared quote shows the same chance and input grade as the actual attempt: 3",
+        "the entire prepared quote shows the same chance and input grade as the actual attempt: 5",
+        "minimum selector 6 round-trips while actual input grade 6 and future namespaces remain refused",
+        "a real canonical receipt in a rejected budget draft cannot leak into the parent state",
+        "multiple accepted AUTO drafts in one advance have distinct identities and identical uneven-partition state",
+        "offline slice interruption retains committed owner receipts and resume/replay never creates duplicates",
+        "manual OPT food consumes canonical lots and leaves a readable save: null",
+        "manual OPT food consumes canonical lots and leaves a readable save: 0",
+        "manual OPT food consumes canonical lots and leaves a readable save: 1",
+        "manual OPT food consumes canonical lots and leaves a readable save: 2",
+        "manual OPT food consumes canonical lots and leaves a readable save: 3",
+        "manual OPT food consumes canonical lots and leaves a readable save: 4",
+        "manual OPT food consumes canonical lots and leaves a readable save: 5",
+        "OPT material debit follows canonical ungraded/low-quality ordering and pill mark trimming",
+        "OPT debit preflights every material and protection before changing currency or any lot",
+        "graded food succeeds through the strict settlement boundary and a subsequent save reload",
+        "OPT AUTO food accepts ordinary lots, retains rare lots and records one real payment online or offline",
+        "OPT AUTO refuses rare food atomically while explicit manual feeding remains available",
+        "AUTO breakthrough rare opt-in is bound to its selected gate pill and minimum grade",
+        "allowing one rare gate pill never authorizes other rare materials or a second pill",
+        "AUTO preview refuses a rare selected gate pill even when a lower ineligible grade is present",
+        "AUTO post-action validation rejects rare consumption hidden by an otherwise affordable quote",
+        "a rare gate minimum never allows rare novice materials and uses current workflow options",
+        "existing optional phase pills retain the same narrow explicit AUTO grade opt-in",
+        "expanded beast feeding keeps valid graded food totals at quality 0",
+        "expanded beast feeding keeps valid graded food totals at quality 2",
+        "expanded beast feeding keeps valid graded food totals at quality 4",
+        "expanded beast feeding keeps valid graded food totals at quality 5",
+        "expanded debit consumes ungraded then low grades while manual favorites remain allowed",
+        "expanded legacy egg acquisition consumes a valid graded egg without stale quality entries",
+        "expanded debit preflights every material and currency before any mutation",
+        "novice gate refuses locked herb at level 0 with actionable guidance and unchanged save",
+        "novice gate refuses locked mat01 at level 4 with actionable guidance and unchanged save",
+        "novice gate refuses locked herb at level 8 with actionable guidance and unchanged save",
+        "novice gate refuses locked mat01 at level 8 with actionable guidance and unchanged save",
+        "novice manual stars and unrelated locks do not introduce a new prohibition",
+        "positive full-state outcomes preserve exact R8 mechanics and add only the verified breakthrough receipt",
+        "Beta a69dd2d exact cultivation: boundary-2147483648-r0-online",
+        "Beta a69dd2d exact cultivation: boundary-2147483648-r0-offline",
+        "Beta a69dd2d exact cultivation: boundary-2147483648-r1-online",
+        "Beta a69dd2d exact cultivation: boundary-2147483648-r1-offline",
+        "Beta a69dd2d exact cultivation: boundary-2147483648-r10-online",
+        "Beta a69dd2d exact cultivation: boundary-2147483648-r10-offline",
+        "Beta a69dd2d exact cultivation: boundary-4294967296-r0-online",
+        "Beta a69dd2d exact cultivation: boundary-4294967296-r0-offline",
+        "Beta a69dd2d exact cultivation: boundary-4294967296-r1-online",
+        "Beta a69dd2d exact cultivation: boundary-4294967296-r1-offline",
+        "Beta a69dd2d exact cultivation: boundary-4294967296-r10-online",
+        "Beta a69dd2d exact cultivation: boundary-4294967296-r10-offline",
+        "Beta a69dd2d exact cultivation: offline-cap-6",
+        "Beta a69dd2d exact cultivation: offline-cap-8",
+        "Beta a69dd2d exact cultivation: offline-cap-12",
+        "Beta a69dd2d exact cultivation: novice-0",
+        "Beta a69dd2d exact cultivation: novice-3",
+        "Beta a69dd2d exact cultivation: novice-6",
+        "Beta a69dd2d exact cultivation: novice-9",
+        "Beta a69dd2d exact cultivation: minor-level-11",
+        "Beta a69dd2d exact cultivation: minor-level-14",
+        "Beta a69dd2d exact cultivation: minor-level-17",
+        "Beta a69dd2d exact cultivation: minor-level-54",
+        "Beta a69dd2d exact cultivation: minor-level-59",
+        "Beta a69dd2d exact cultivation: phase-success",
+        "Beta a69dd2d exact cultivation: phase-failure",
+        "Beta a69dd2d exact cultivation: major-trial-and-grade",
+        "Beta a69dd2d exact cultivation: pity-ten-guarantees",
+        "Beta a69dd2d exact cultivation: busy-battle",
+        "Beta a69dd2d exact cultivation: busy-farm",
+        "Beta a69dd2d exact cultivation: busy-study",
+        "Beta a69dd2d exact cultivation: busy-mine",
+        "Beta a69dd2d exact cultivation: busy-activeJob",
+        "Beta a69dd2d exact cultivation: perfect-free-preparation",
+        "Beta a69dd2d exact cultivation: automatic-novice",
+        "Beta a69dd2d exact cultivation: automatic-minor-reserve",
+        "Beta a69dd2d exact cultivation: automatic-reserve-blocked",
+        "Beta a69dd2d exact cultivation: automatic-major-pill-reserve",
+        "Beta wall-second boundary slicing and reload: boundary-2147483648-r0-online",
+        "Beta wall-second boundary slicing and reload: boundary-2147483648-r0-offline",
+        "Beta wall-second boundary slicing and reload: boundary-2147483648-r1-online",
+        "Beta wall-second boundary slicing and reload: boundary-2147483648-r1-offline",
+        "Beta wall-second boundary slicing and reload: boundary-2147483648-r10-online",
+        "Beta wall-second boundary slicing and reload: boundary-2147483648-r10-offline",
+        "Beta wall-second boundary slicing and reload: boundary-4294967296-r0-online",
+        "Beta wall-second boundary slicing and reload: boundary-4294967296-r0-offline",
+        "Beta wall-second boundary slicing and reload: boundary-4294967296-r1-online",
+        "Beta wall-second boundary slicing and reload: boundary-4294967296-r1-offline",
+        "Beta wall-second boundary slicing and reload: boundary-4294967296-r10-online",
+        "Beta wall-second boundary slicing and reload: boundary-4294967296-r10-offline",
+        "Beta automatic gate partitions and reload: automatic-novice",
+        "Beta automatic gate partitions and reload: automatic-minor-reserve",
+        "Beta automatic gate partitions and reload: automatic-reserve-blocked",
+        "Beta automatic gate partitions and reload: automatic-major-pill-reserve",
+        "Beta novice missing materials blocks manual and automatic gates without touching the slot",
+        "Beta natural foundation route is free and keeps inherited stronger foundation",
+        "OPT starts disabled, has 24 controls and six complete budget strategies",
+        "AUTO-01 executes its real canonical Site action",
+        "AUTO-02 executes its real canonical Site action",
+        "AUTO-03 executes its real canonical Site action",
+        "AUTO-04 executes its real canonical Site action",
+        "AUTO-05 executes its real canonical Site action",
+        "AUTO-06 executes its real canonical Site action",
+        "AUTO-07 executes its real canonical Site action",
+        "AUTO-08 executes its real canonical Site action",
+        "AUTO-09 executes its real canonical Site action",
+        "AUTO-10 executes its real canonical Site action",
+        "AUTO-11 executes its real canonical Site action",
+        "AUTO-12 executes its real canonical Site action",
+        "AUTO-13 executes its real canonical Site action",
+        "AUTO-14 executes its real canonical Site action",
+        "AUTO-15 executes its real canonical Site action",
+        "AUTO-16 executes its real canonical Site action",
+        "AUTO-17 executes its real canonical Site action",
+        "AUTO-18 executes its real canonical Site action",
+        "AUTO-19 executes its real canonical Site action",
+        "AUTO-20 executes its real canonical Site action",
+        "AUTO-21 executes its real canonical Site action",
+        "AUTO-22 executes its real canonical Site action",
+        "AUTO-23 executes its real canonical Site action",
+        "AUTO-24 executes its real canonical Site action",
+        "shared budget, reserve materials and inaccurate quotes reject without spending or advancing RNG",
+        "safe salvage respects gear, favorites, builds, socket state and existing expansion ownership",
+        "scheduler respects offline opt-in and selected action limit without replaying the same instant",
+        "domicile levels pay once, respect realm caps, add bounded stats and harvest once per Vietnam day",
+        "daily encounters are deterministic, independent of combat RNG and one-time even after reload",
+        "canonical companion expedition has a real timer, deployment guard, reward receipt and manual claim",
+        "Vấn Đạo tower uses real combat, conserves a single floor reward and supports retreat",
+        "combat telemetry sums seven actual sources, retaining companion and artifact actions",
+        "a proved tower victory remains pending with a full stack and survives later ordinary combat",
+        "optional damage telemetry rejects malformed counters without rejecting historical records",
+        "legacy paid automations yield to the manager budget while keeping their saved switches",
+        "Site skill targets reach ten while incompatible imported choices are retained with a clear reason",
+        "journal records exact deltas across the Vietnam midnight and preserves bounded histories",
+        "render stats snapshot is scoped and does not cache later gameplay changes",
+        "offline aggregate uses newest-first bounded logs and a repeated settlement logs nothing",
+        "interrupted offline slices resume into one receipt log and preserve exact credited resources",
+        "Beta novice screen shows actual materials, variable critical chance and no legacy free-minor or midcombat claims",
+        "major gate UI exposes every missing prerequisite and reachable free preparation",
+        "free preparation uses engine transaction and completes before perfect breakthrough is available",
+        "trial buttons execute the real three-step Beta trial and persist a single completion",
+        "busy and read-only screens disable breakthrough and trial actions",
+        "source links use the selected gate and delayed preparation cannot target another character",
+        "combat screen follows the same Beta breakthrough and preparation restrictions"
+      ]
+    },
+    "lint": {
+      "command": "npm run lint",
+      "status": "PASS",
+      "syntaxModules": 340,
+      "relativeImportsResolved": 1231,
+      "log": {
+        "localPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/core-compatible-r15/lint.log",
+        "bytes": 286,
+        "sha256": "1ef46d4d08dcdb6542c7ea30ff278479f8580e1f322d17b11612e538a71d710c",
+        "tracked": false
+      }
+    },
+    "diffCheck": {
+      "command": "git diff BASE HEAD --check",
+      "status": "PASS"
+    },
+    "browser": {
+      "status": "PENDING_FOR_THIS_SOURCE",
+      "note": "Existing parallel-source browser reports are documented separately in the receipt review. They are not claimed as a new browser pass for this core-only integration."
+    },
+    "buildReleaseManifestAndCache": {
+      "status": "PENDING_ROOT_INTEGRATION",
+      "note": "Release metadata is byte-identical to frozen R14 and has not been prepared for publication by this component."
+    }
+  },
+  "rollback": {
+    "status": "CORE_COMPATIBLE_SOURCE_NODE_VERIFIED_NOT_RELEASED",
+    "mustRetain": [
+      "Fixed receipt reader and validator including AUTO minGrade 6 selector",
+      "Canonical breakthrough receipt owner and engine wrapper",
+      "Compatible prepare/attempt/stabilize controller and routes",
+      "Prepared-grade full-panel quote",
+      "Root AUTO-02 milli-Qi reserve guard"
+    ],
+    "safeScopeAfterReleaseGates": "UI decoration, text or visual assets may be reverted while the retained core remains compatible. No release was performed by this component.",
+    "forbiddenLosslessClaims": [
+      "Unpatched 3d6 receipt reader accepts selector-6 receipts",
+      "Legacy engine with unknown-field preservation maintains new receipt guarantees",
+      "One-button legacy renderer remains usable with a prepare-only break route",
+      "Explicit old snapshot restore keeps receipt IDs globally unique",
+      "Backup/envelope restoration is a data-preserving code-only rollback"
+    ],
+    "identityBoundary": "Receipt IDs are monotonic within the current saved history; explicit snapshot restoration can rewind revision/serial. No global uniqueness across recovery is claimed.",
+    "dataAction": "No player data, envelope, backup or schema reset, restore or rewrite was performed."
+  },
+  "limitations": [
+    "This is a core-only fallback source and not a deployed or production-certified rollback.",
+    "No whole-feature or whole-backlog completion is inferred from these scoped changes and tests.",
+    "Historical failed evidence remains preserved; immutable fixture expected hashes were not replaced.",
+    "Raw logs are retained only outside Git; this publishable handoff records summaries and hashes."
+  ]
+}

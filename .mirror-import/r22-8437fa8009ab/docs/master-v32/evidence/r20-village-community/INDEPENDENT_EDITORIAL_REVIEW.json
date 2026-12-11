@@ -1,0 +1,269 @@
+{
+  "taskId": "SITE-R20-VILLAGE-COMMUNITY-NPC-14-INDEPENDENT-EDITORIAL-REVIEW",
+  "reviewer": "/root/scope_audit",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "baseSha": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "modulePath": "dist/game/site-master/village-community-npc-dialogue.js",
+  "moduleSha256": "53a59c41db5dd2011699efc88c349b7ba2b353fc93bdfd8d75ec229d24690b99",
+  "dossierSha256": "4856e1ef63bfde08b0ba903cc7b069ab94eacd6d3e97c29e8ef9916bd9e9691d",
+  "reviewedNPCs": 14,
+  "reviewedStrings": 28,
+  "coverage": "100% of supplied14NPC/28dialogue strings read; all dossier identities, original dialogue and quest anchors independently matched actual frozen base catalog.",
+  "sourceBindings": [
+    {
+      "path": "dist/game/site-master/world-catalog.js",
+      "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37"
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "sha256": "40511f8b1e029c4f75c5867b5d67cb77e4ce508f4ecf58d65dae67c56fecba74"
+    },
+    {
+      "path": "dist/game/site-master/village-story-copy.js",
+      "sha256": "cb4909eb820fd65941595df45931fa5771cf57c4bdc37a94915c167370b44d0e"
+    },
+    {
+      "path": "dist/game/site-master/village-side-story-copy.js",
+      "sha256": "5ee1cf55b44a04a544db35b469045a1b2521bb969b8125b4813a854f0463541e"
+    },
+    {
+      "path": "dist/game/world.js",
+      "sha256": "197fff4f0881eaf82a4d8a4513a9e80f9cadc1fabc43e8a5b24f896b4f361039"
+    },
+    {
+      "path": "dist/game/site-master/campaign.js",
+      "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37"
+    }
+  ],
+  "entries": [
+    {
+      "id": "master.npc.village.scout",
+      "name": "Lâm Dực",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Ở Bến Trúc, ta nhìn dấu chân bên đường tiếp tế trước khi nhìn bóng thú trong lùm cây. Một lối người còn phải đi mỗi ngày thì chưa thể bỏ mặc chỉ vì vừa yên được một lúc.",
+        "Thiết Giáp Trùng Thanh Diệp dùng pháp công; vẻ nặng nề của lớp giáp dễ làm người ta đoán sai cách đối phó. Đọc rõ mục tiêu trong nhật ký rồi mới bước vào lượt tuần tiếp theo."
+      ],
+      "anchors": [
+        "master.quest.00.main.06",
+        "master.quest.00.side.02",
+        "master.quest.00.side.21"
+      ],
+      "assessment": "Bến Trúc supply-route observation; Thiết Giáp Trùng Thanh Diệp really has mage role and ember/sunder skills. No new objective or promised benefit."
+    },
+    {
+      "id": "master.npc.village.courier",
+      "name": "Lâm Thanh",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Thư tín qua Bến Trúc đi cùng những chuyến vật tư. Một chặng bị nghẽn thì người chờ thuốc và người chờ tin đều phải chờ; bởi vậy ta cứ hỏi mãi chuyện đường có thông hay chưa.",
+        "Khi lối khai thông, ta lại nối chuyến từ bến với Ruộng Ngọc Sương. Đạo hữu có thể chỉ thấy một con đường nhỏ, nhưng việc trong thôn đều phải qua đó."
+      ],
+      "anchors": [
+        "master.quest.00.main.07",
+        "master.quest.00.main.16",
+        "master.quest.00.side.03",
+        "master.quest.00.side.22"
+      ],
+      "assessment": "Existing Bến Trúc courier and main16 after khai lộ; Ruộng Ngọc Sương supply connection is already in main07 and area lore."
+    },
+    {
+      "id": "master.npc.village.guard",
+      "name": "Lâm Khang",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Người hái thuốc phải có đường về, người tiếp tế phải có lối qua bến. Đó là việc ta giữ ở Thanh Vân Thôn, dù trước mặt là một Thanh Lang hay cả lượt tuần dài.",
+        "Chiến bia tại Miếu Cổ đi cùng khảo nghiệm trước Thiết Giáp Trùng Thanh Diệp. Hãy đọc điều kiện của thử thách; một lời kể về chiến thắng không thay được phần việc cần hoàn tất."
+      ],
+      "anchors": [
+        "master.quest.00.main.08",
+        "master.quest.00.side.04",
+        "master.quest.00.side.23"
+      ],
+      "assessment": "Existing protection role and village tablet trial at Miếu Cổ against village_normal_4. Prose does not alter the actual90-second trial condition."
+    },
+    {
+      "id": "master.npc.village.gardener",
+      "name": "Lâm Nhu",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Ta chăm phần nước dưới luống, còn rễ làm phần việc không ai nhìn thấy. Ruộng Ngọc Sương nuôi người trong thôn bằng cả những công nhỏ như vậy.",
+        "Người tới đây thường hỏi linh thảo đã tốt chưa. Ta còn hỏi đường hái thuốc có yên không; cây được chăm mà người không mang về được thì lòng vẫn chưa yên."
+      ],
+      "anchors": [
+        "master.quest.00.main.10",
+        "master.quest.00.side.06",
+        "master.quest.00.side.25"
+      ],
+      "assessment": "Existing water/root role and side25 dialogue objective; personal concern about returning harvesters fits area lore."
+    },
+    {
+      "id": "master.npc.village.physician",
+      "name": "Lâm Tâm",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Giữa Ruộng Ngọc Sương, điều ta muốn nghe nhất là người đi săn vẫn trở về. Giữ được sinh mệnh rồi mới tính chuyện đem thêm bao nhiêu vật tư về thôn.",
+        "Độc và hồi phục là hai việc cần cân nhắc riêng. Trước Cự Mãng Thanh Diệp, đừng vì nóng lòng khép một lượt tuần mà tiêu hết phần đan dược đã dành cho chặng sau."
+      ],
+      "anchors": [
+        "master.quest.00.main.09",
+        "master.quest.00.main.11",
+        "master.quest.00.side.07",
+        "master.quest.00.side.18",
+        "master.quest.00.side.26"
+      ],
+      "assessment": "Existing physician advice on poison/recovery; Cự Mãng Thanh Diệp has poison role and venom. No free healing or new medical mechanic promised."
+    },
+    {
+      "id": "master.npc.village.alchemist",
+      "name": "Lâm Đan",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Ruộng thuốc cho nguyên liệu, nhưng vào lò thì vẫn phải theo đúng đan phương. Ta xem từng món ghi trong đơn; hương thơm của một nắm linh thảo không thay được phần còn thiếu.",
+        "Ba dòng đan tu luyện có tác dụng khác nhau. Đạo hữu cứ đọc công dụng trước khi dùng, để công người chăm Ruộng Ngọc Sương không thành một lượt thử vội."
+      ],
+      "anchors": [
+        "master.quest.00.main.12",
+        "master.quest.00.side.08",
+        "master.quest.00.side.27"
+      ],
+      "assessment": "The old NPC role already distinguishes three cultivation-pill lines and written recipes. No new recipe, item or success rule promised."
+    },
+    {
+      "id": "master.npc.village.miner",
+      "name": "Lâm Sơn",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Vết đục ở Gò Thiết Sa còn nằm trên lối mạch khoáng. Đạo hữu tìm dấu ngọc giản, còn ta nhìn những vân quặng ấy để nhớ cửa hầm và đường vận chuyển.",
+        "Điền Thử Răng Sắt quấy lối hầm thì việc thợ mỏ lẫn lò của Lâm Khôi đều vướng. Giữ yên tuyến vật tư cũng là giữ cho bàn tay làm việc trong thôn khỏi phải dừng."
+      ],
+      "anchors": [
+        "master.quest.00.main.13",
+        "master.quest.00.side.09",
+        "master.quest.00.side.28"
+      ],
+      "assessment": "Existing Gò Thiết Sa marks and fieldrat threat from main10/main12; smith Lâm Khôi is the current village smith."
+    },
+    {
+      "id": "master.npc.village.artisan",
+      "name": "Lâm Cơ",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Ở Gò Thiết Sa, một cơ quan muốn chạy phải có vật liệu, năng lượng và lúc sửa chữa. Ta không coi sự im lặng của nó là dấu hiệu rằng nó chẳng cần gì.",
+        "Từ lối hầm tới ruộng thuốc, việc giữ đường cuối cùng vẫn cần người thực hiện. Cơ quan giúp được phần nào thì dùng đúng phần ấy; đừng gửi cả chuyến đi vào một thứ chưa chuẩn bị đủ."
+      ],
+      "anchors": [
+        "master.quest.00.main.15",
+        "master.quest.00.side.11",
+        "master.quest.00.side.30"
+      ],
+      "assessment": "Material, energy and repair language is inherited from the actual artisan role. The second line adds perspective without an automated travel or infinite-production promise."
+    },
+    {
+      "id": "master.npc.village.merchant",
+      "name": "Lâm Bảo",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Vật tư qua Gò Thiết Sa còn phải nối được với chuyến ở Bến Trúc. Ta đọc số lượng trên đơn rồi nhìn lại đường đi; thiếu một trong hai thì việc giao hàng vẫn còn dang dở.",
+        "Phần giao nào, số lượng ấy và phần thưởng ấy đều có ghi trong nhiệm vụ. Món đã nhận thưởng một lần thì sổ không mở thêm chỉ vì ta kể lại chuyện giao hàng."
+      ],
+      "anchors": [
+        "master.quest.00.main.16",
+        "master.quest.00.side.12"
+      ],
+      "assessment": "The actual old merchant text and campaign quests have once-only rewards. Dialogue states the existing written-order scope, with no additional payment."
+    },
+    {
+      "id": "master.npc.village.scribe",
+      "name": "Lâm Văn",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Trên bia Miếu Cổ, có nét dễ đọc và nét phải nhìn lâu mới nhận ra. Ta chép lại lời giải để người sau còn có chỗ đối chiếu, không phải đoán từ một câu truyền miệng.",
+        "Ngọc giản mở đầu chuyến đi, nhưng dấu khắc chưa kể hết chuyện của thôn. Đạo hữu cứ đọc lại những lời đã lưu; mỗi lần trở về từ đường thuốc hay cửa hầm, chúng lại gần gũi hơn."
+      ],
+      "anchors": [
+        "master.quest.00.main.17",
+        "master.quest.00.side.06",
+        "master.quest.00.side.13",
+        "master.quest.00.side.24"
+      ],
+      "assessment": "Miếu Cổ tablets and saved/repeatable dialogue are existing scribe lore, reflected in side06/13/24."
+    },
+    {
+      "id": "master.npc.village.historian",
+      "name": "Lâm Sử",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Một dấu tích quanh Miếu Cổ có thể được kể theo nhiều cách. Ta nối lời người ở bến với việc trong ruộng thuốc và cửa hầm, để câu chuyện không chỉ còn tiếng của riêng một người.",
+        "Lâm Hạc nhắc giữ căn cơ và lời hứa; ta ghi cả những việc nhỏ làm nên lời ấy. Một lượt giữ đường cho xe lương cũng có chỗ trong ký sự Thanh Vân."
+      ],
+      "anchors": [
+        "master.quest.00.main.19",
+        "master.quest.00.side.15"
+      ],
+      "assessment": "Main19 names Lâm Hạc; side15 describes Ô Nha Đầu Đàn following supply carts. Multiple local accounts fit the historian role."
+    },
+    {
+      "id": "master.npc.village.ritualist",
+      "name": "Lâm Trận",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Trước Miếu Cổ, ta thường nhắc chuyện linh lực duy trì trước chuyện trận pháp hỗ trợ được bao nhiêu. Đội hình còn đứng vững mà tài nguyên đã cạn thì chặng kế vẫn khó đi.",
+        "Giữ đường cần sức bền qua từng lượt khảo nghiệm. Đạo hữu hãy nhìn cả sinh mệnh lẫn linh lực của mình, rồi mới chọn nhịp trận phù hợp với phần việc đang mở."
+      ],
+      "anchors": [
+        "master.quest.00.main.17",
+        "master.quest.00.main.20",
+        "master.quest.00.side.16"
+      ],
+      "assessment": "The old role and main17 already require attention to sustaining spiritual energy and health. No numerical resource rule or new formation effect added."
+    },
+    {
+      "id": "master.npc.village.wanderer",
+      "name": "Lâm Du",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Ta ghé Bến Trúc rồi lại lần theo lối quanh thôn. Người mới tới thường vội nhìn chân trời; đường nối ruộng thuốc với Miếu Cổ đã đủ chuyện để nghe chậm một lần.",
+        "Những khu vực ta đi qua vẫn thuộc Phàm Giới. Mỗi lối mới là một chặng trên vùng đất này, chưa phải lời hứa có cánh cửa sang một giới khác."
+      ],
+      "anchors": [
+        "master.quest.00.side.17"
+      ],
+      "assessment": "Local Bến Trúc/ruins connection and Phàm Giới boundary come from the existing wanderer and area lore; no outside-world unlock promised."
+    },
+    {
+      "id": "master.npc.village.elder",
+      "name": "Lâm Hạc",
+      "reviewedStrings": 2,
+      "status": "SCOPED_EDITORIAL_PASS",
+      "dialogue": [
+        "Lời hứa giữ đường không ở trên miệng người nhập đạo mãi được. Nó nằm trong việc đã làm cho đường thuốc, cửa hầm và những người đang chờ đạo hữu trở về.",
+        "Khi nhìn lại ngọc giản dưới mái Miếu Cổ, hãy nhìn cả phần việc còn ghi trong nhật ký. Giữ căn cơ, giữ lời hứa, rồi hãy khép ký sự Thanh Vân và luận chặng tiếp theo."
+      ],
+      "anchors": [
+        "master.quest.00.main.19",
+        "master.quest.00.side.18"
+      ],
+      "assessment": "The existing elder, main19 and main20 link foundations, promises and completion of the local chronicle. No new chapter gate or automatic completion claimed."
+    }
+  ],
+  "findings": [],
+  "limits": [
+    "Editorial/source consistency review only; no new test or actual browser run claimed.",
+    "Existing quantities, gates, rewards and all persistent-state behavior are verified by the component owner separately."
+  ],
+  "sourceMutationsByReviewer": false
+}

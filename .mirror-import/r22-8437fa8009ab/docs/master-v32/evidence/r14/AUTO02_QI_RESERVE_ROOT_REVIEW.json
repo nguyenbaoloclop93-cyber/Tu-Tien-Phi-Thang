@@ -1,0 +1,61 @@
+{
+  "task_id": "SITE-AUTO02-QI-RESERVE-ROOT-REVIEW",
+  "status": "VERIFIED_SCOPED_SOURCE_REVIEW",
+  "reviewed_at": "2026-12-11T05:38:01.369961+00:00",
+  "component_sha": "bef13abaa7df079d7a3dc36e32905eced2f149f9",
+  "base_sha": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+  "runtime_files_changed": [
+    "dist/game/optimization/automation.js"
+  ],
+  "findings": [
+    {
+      "case": "Canonical ledger units",
+      "result": "PASS",
+      "basis": "Existing autoPermitted compares remainingQi against BigInt qiReserve; new candidate uses advanceInfo.need and the same ledger before material/budget candidate construction."
+    },
+    {
+      "case": "Novice exemption",
+      "result": "PASS",
+      "basis": "Material-only novice gates skip reserve comparison, as the existing autoPermitted contract does."
+    },
+    {
+      "case": "Option ownership",
+      "result": "PASS",
+      "basis": "AUTO-02 retains its own minChance/minGrade and offline policy; no wholesale call to separate legacy autoPermitted toggles."
+    },
+    {
+      "case": "Boundary and purity coverage",
+      "result": "PASS",
+      "basis": "14 focused cases cover one milli-Qi short, exact reserve, absent/zero field, MAX_SAFE_INTEGER, novice, major pill/RNG preservation, pure preview, manual parity, import and actual multi-slice interrupted settlement."
+    },
+    {
+      "case": "Durability proof limits",
+      "result": "QUALIFIED",
+      "basis": "Node settlement uses a strict memory writer with actual settleSlot and readers, not real browser IndexedDB. Actual browser acceptance remains pending."
+    }
+  ],
+  "baseline": {
+    "tests": 14,
+    "pass": 7,
+    "fail": 7,
+    "sha256": "bd2ff7fbcc2b093efd5697a2e43b5463a5c90bfb5e04486b036acdcbf6f8a3e0"
+  },
+  "focused": {
+    "tests": 14,
+    "pass": 14,
+    "fail": 0,
+    "sha256": "689f5d3d2eab991e998249936d0a5b5d2d3342c8ed45a5426699d2ce1355cc1d"
+  },
+  "related": {
+    "tests": 144,
+    "pass": 144,
+    "fail": 0,
+    "sha256": "67521fa4d33a5bb7d8b02be3de728b22cb76999d78438af264a074636156ecfc"
+  },
+  "source_hashes": {
+    "dist/game/optimization/automation.js": "4407e8d52571f77e49dc8cfdb58f7744bbc600ec2251d4cc0c153b9fc51ccf93",
+    "tests/site-auto02-qi-reserve.test.js": "393ec6ae84438a7780090ea85effd370f51f89026d7fd0e5240c7c8344f670f2"
+  },
+  "review_did_not_rerun_component_tests": true,
+  "next_step": "Integrate after parallel branch reconciliation; run combined local regression once on final source."
+}

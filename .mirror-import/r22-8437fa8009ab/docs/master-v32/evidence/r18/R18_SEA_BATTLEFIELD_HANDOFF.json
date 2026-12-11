@@ -1,0 +1,126 @@
+{
+  "components": [
+    {
+      "region": "sea",
+      "worktree": "/workspace/scratch/1f6a0ee39d00/site-sea-side-story-r18",
+      "commit": "4d708da0a78c51b24bf945649adb93d33022c9cd",
+      "base": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+      "clean": true,
+      "files": [
+        "dist/game/site-master/campaign-catalog.js",
+        "dist/game/site-master/sea-side-story-copy.js",
+        "docs/master-v32/SITE_SEA_SIDE_STORY_R18.md",
+        "docs/master-v32/SITE_SEA_SIDE_STORY_R18_QA.json",
+        "docs/master-v32/evidence/sea-side-r18/BASELINE_SOURCE_BINDING.json",
+        "docs/master-v32/evidence/sea-side-r18/CANONICAL_BEFORE_AFTER_DELTA.json",
+        "docs/master-v32/evidence/sea-side-r18/CANONICAL_TARGETS.json",
+        "docs/master-v32/evidence/sea-side-r18/ROOT_EDITORIAL_REVIEW.json",
+        "tests/fixtures/site-sea-side-baseline.json",
+        "tests/fixtures/site-sea-side-canonical-before.json",
+        "tests/helpers/sea-side-story-contract.js",
+        "tests/helpers/sea-side-story-fixture.js",
+        "tests/site-sea-side-story-copy.test.js"
+      ],
+      "runtimeFiles": [
+        {
+          "path": "dist/game/site-master/campaign-catalog.js",
+          "bytes": 5479,
+          "sha256": "ff3f371fc3136cc479ff6a083ed0c9b1194c5248512236d529f96d377026e092"
+        },
+        {
+          "path": "dist/game/site-master/sea-side-story-copy.js",
+          "bytes": 8867,
+          "sha256": "a9389c75ec4a0ab5b0f03685356b6b3f209c4066e4500bc749e99fa86a7c43aa"
+        }
+      ],
+      "qa": {
+        "path": "docs/master-v32/SITE_SEA_SIDE_STORY_R18_QA.json",
+        "sha256": "8a529130e9e18b61252db35f07b836495896ed8e21063089c5f8892b4569a5a3"
+      },
+      "testResults": {
+        "focused": "13/13 PASS",
+        "affected": "37/37 PASS",
+        "lint": "363 modules /1251 imports PASS",
+        "historicalMainContract": "24PASS/2FAIL: unchanged all410outside hash needs root common projection"
+      },
+      "canonicalClaims": 30,
+      "canonicalReward": 835,
+      "fullStateDelta": "Exactly30 c.logs.N.text, old/new title and reward checked before projection",
+      "editorialReceipt": {
+        "path": "docs/master-v32/evidence/sea-side-r18/ROOT_EDITORIAL_REVIEW.json",
+        "bytes": 2042,
+        "sha256": "cc878329fea7fd89b22a4164898886b58532a3e963bfe6128b7c7df294dd5e77"
+      },
+      "integrationNeeded": [
+        "Common validated text projection into root helper; immutable historical goldens kept",
+        "Exact optional combat journal proof at integration before normalization",
+        "Root combined Node/build/browser/cache/release gates"
+      ],
+      "noCommonHelperEdits": true,
+      "noRawLogFilesTracked": true,
+      "browser": "PENDING",
+      "release": "NOT_RELEASED"
+    },
+    {
+      "region": "battlefield",
+      "worktree": "/workspace/scratch/1f6a0ee39d00/site-battlefield-side-story-r18",
+      "commit": "33956dd3f4bce1e59b6876421e804788bea9f2b7",
+      "base": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+      "clean": true,
+      "files": [
+        "dist/game/site-master/battlefield-side-story-copy.js",
+        "dist/game/site-master/campaign-catalog.js",
+        "docs/master-v32/SITE_BATTLEFIELD_SIDE_STORY_R18.md",
+        "docs/master-v32/SITE_BATTLEFIELD_SIDE_STORY_R18_QA.json",
+        "docs/master-v32/evidence/battlefield-side-r18/BASELINE_SOURCE_BINDING.json",
+        "docs/master-v32/evidence/battlefield-side-r18/CANONICAL_BEFORE_AFTER_DELTA.json",
+        "docs/master-v32/evidence/battlefield-side-r18/CANONICAL_TARGETS.json",
+        "docs/master-v32/evidence/battlefield-side-r18/ROOT_EDITORIAL_REVIEW.json",
+        "tests/fixtures/site-battlefield-side-baseline.json",
+        "tests/fixtures/site-battlefield-side-canonical-before.json",
+        "tests/helpers/battlefield-side-story-contract.js",
+        "tests/helpers/battlefield-side-story-fixture.js",
+        "tests/site-battlefield-side-story-copy.test.js"
+      ],
+      "runtimeFiles": [
+        {
+          "path": "dist/game/site-master/campaign-catalog.js",
+          "bytes": 5503,
+          "sha256": "be79494a125203c109f5d2a09b83a7494feea2411382e5a9b973f7135e86a77c"
+        },
+        {
+          "path": "dist/game/site-master/battlefield-side-story-copy.js",
+          "bytes": 8951,
+          "sha256": "692bb929d5e5da8e71fd824084bc6081067a9e0317d2824e01e977070fc25f5b"
+        }
+      ],
+      "qa": {
+        "path": "docs/master-v32/SITE_BATTLEFIELD_SIDE_STORY_R18_QA.json",
+        "sha256": "2fed72647335b247291d42ea22c284f863686c55cf4a3c127155a2a615f52f45"
+      },
+      "testResults": {
+        "focused": "13/13 PASS",
+        "affected": "37/37 PASS",
+        "lint": "363 modules /1251 imports PASS",
+        "historicalMainContract": "24PASS/2FAIL: unchanged all410outside hash needs root common projection"
+      },
+      "canonicalClaims": 30,
+      "canonicalReward": 915,
+      "fullStateDelta": "Exactly30 c.logs.N.text, old/new title and reward checked before projection",
+      "editorialReceipt": {
+        "path": "docs/master-v32/evidence/battlefield-side-r18/ROOT_EDITORIAL_REVIEW.json",
+        "bytes": 2016,
+        "sha256": "66a26d21360d27c9e8bf74bbb051a9727a4dd01a9d66a569bfc156889155f95b"
+      },
+      "integrationNeeded": [
+        "Common validated text projection into root helper; immutable historical goldens kept",
+        "Exact optional combat journal proof at integration before normalization",
+        "Root combined Node/build/browser/cache/release gates"
+      ],
+      "noCommonHelperEdits": true,
+      "noRawLogFilesTracked": true,
+      "browser": "PENDING",
+      "release": "NOT_RELEASED"
+    }
+  ]
+}

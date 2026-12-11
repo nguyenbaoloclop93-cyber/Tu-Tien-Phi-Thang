@@ -1,0 +1,810 @@
+{
+  "taskId": "SITE-AUTO02-QI-RESERVE",
+  "generatedAt": "2026-12-11T05:34:12Z",
+  "baseSha": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+  "sourceBinding": "Candidate tree over the named base; runtime and test hashes below identify the tested change before its component commit.",
+  "status": "VERIFIED_NODE_COMPONENT",
+  "releaseStatus": "PENDING",
+  "contractIds": [
+    "R4-01-06"
+  ],
+  "clause": "AUTO-02 retains the existing breakPlan.qiReserve in milli-Qi after the full canonical gate cost, except material-only novice gates.",
+  "sourceFiles": [
+    {
+      "path": "dist/game/optimization/automation.js",
+      "sha256": "4407e8d52571f77e49dc8cfdb58f7744bbc600ec2251d4cc0c153b9fc51ccf93",
+      "baseSHA256": "68934ab6b93a25aab4d977bba2c5b2884070c513e723730a2acd495c9942c1f3"
+    },
+    {
+      "path": "tests/site-auto02-qi-reserve.test.js",
+      "sha256": "393ec6ae84438a7780090ea85effd370f51f89026d7fd0e5240c7c8344f670f2"
+    },
+    {
+      "path": "docs/master-v32/R15_AUTO02_QI_RESERVE.md",
+      "sha256": "7729bf7f0633bd3365929f1a0bd4c3c7449b6fbbf06ea1abb40554818d3b9398"
+    }
+  ],
+  "unchangedOwners": [
+    {
+      "path": "dist/game/engine.js",
+      "sha256": "6d3faae3d7d9b18a6a5042fc538d1e1255369c63aff1907064d8dfa64beafafc",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/breakthrough-rules.js",
+      "sha256": "6830b5f09785da2aa6fbbaeadc356f1c0967fd44ef5c6a040e215d5a8fd0e05d",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/qi-ledger.js",
+      "sha256": "be5da13e6013c07c13638d38f6182989358ddb2aea280803d17a8bcbf18deb63",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "d82625dc17551c9fa5a8ac0b6db3125950650b3530c86f5f968fc6d5448b571a",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/settle.js",
+      "sha256": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/optimization/budget.js",
+      "sha256": "8c6e9af76314f0df1e3f76d0a519d1f0dfae91a233358974cf647ea5df72df05",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/fixtures/sites-beta-cultivation-a69dd2d.json",
+      "sha256": "ef7cab76868e6abbb962255be6bf1253b89e0f078196af41e85bc1196751179f",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "counterexample": {
+    "synthetic": true,
+    "validInput": true,
+    "validOutput": true,
+    "stage": 13,
+    "levelBefore": 1,
+    "levelAfter": 2,
+    "qiBefore": "85732905",
+    "gateQi": "85732405",
+    "reserveMilliQi": 600,
+    "remainingAfterSuccess": "500",
+    "legacyPermitted": false,
+    "baselinePreviewReady": true,
+    "baselineAutoExecuted": 1,
+    "stonesBefore": "100000",
+    "stonesAfter": "99997",
+    "rngBefore": 659604469,
+    "rngAfter": 659604469
+  },
+  "baseline": {
+    "localOnlyPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/auto02-qi-reserve/baseline-valid.tap",
+    "sha256": "bd2ff7fbcc2b093efd5697a2e43b5463a5c90bfb5e04486b036acdcbf6f8a3e0",
+    "tests": 14,
+    "pass": 7,
+    "fail": 7,
+    "cases": [
+      {
+        "name": "AUTO-02 preview honours the existing milli-Qi reserve and is pure",
+        "status": "FAILED"
+      },
+      {
+        "name": "canonical AUTO-02 refuses below-reserve spending with the full idle state intact: online",
+        "status": "FAILED"
+      },
+      {
+        "name": "canonical AUTO-02 refuses below-reserve spending with the full idle state intact: offline",
+        "status": "FAILED"
+      },
+      {
+        "name": "AUTO-02 preserves gate costs and accepts exact boundary",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 preserves gate costs and accepts explicit zero",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 preserves gate costs and accepts absent legacy field",
+        "status": "PASSED"
+      },
+      {
+        "name": "large valid reserve is compared as BigInt without rounding the boundary",
+        "status": "FAILED"
+      },
+      {
+        "name": "material-only novice gate keeps its existing no-Qi exemption: 0/0",
+        "status": "PASSED"
+      },
+      {
+        "name": "material-only novice gate keeps its existing no-Qi exemption: 1/1",
+        "status": "PASSED"
+      },
+      {
+        "name": "a major gate cannot roll or debit its selected pill while the full-gate Qi reserve is short",
+        "status": "FAILED"
+      },
+      {
+        "name": "manual breakthrough still spends the canonical quote regardless of the AUTO reserve",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 keeps its own chance/grade options and the existing offline opt-in",
+        "status": "PASSED"
+      },
+      {
+        "name": "blocked AUTO resumes after surplus arrives, survives pure import/reload, and the same scheduler instant is a no-op",
+        "status": "FAILED"
+      },
+      {
+        "name": "actual multi-slice settlement keeps the reserve across interrupted resume, reload and replay",
+        "status": "FAILED"
+      }
+    ]
+  },
+  "focused": {
+    "localOnlyPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/auto02-qi-reserve/candidate-focused.tap",
+    "sha256": "689f5d3d2eab991e998249936d0a5b5d2d3342c8ed45a5426699d2ce1355cc1d",
+    "tests": 14,
+    "pass": 14,
+    "fail": 0,
+    "cases": [
+      {
+        "name": "AUTO-02 preview honours the existing milli-Qi reserve and is pure",
+        "status": "PASSED"
+      },
+      {
+        "name": "canonical AUTO-02 refuses below-reserve spending with the full idle state intact: online",
+        "status": "PASSED"
+      },
+      {
+        "name": "canonical AUTO-02 refuses below-reserve spending with the full idle state intact: offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 preserves gate costs and accepts exact boundary",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 preserves gate costs and accepts explicit zero",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 preserves gate costs and accepts absent legacy field",
+        "status": "PASSED"
+      },
+      {
+        "name": "large valid reserve is compared as BigInt without rounding the boundary",
+        "status": "PASSED"
+      },
+      {
+        "name": "material-only novice gate keeps its existing no-Qi exemption: 0/0",
+        "status": "PASSED"
+      },
+      {
+        "name": "material-only novice gate keeps its existing no-Qi exemption: 1/1",
+        "status": "PASSED"
+      },
+      {
+        "name": "a major gate cannot roll or debit its selected pill while the full-gate Qi reserve is short",
+        "status": "PASSED"
+      },
+      {
+        "name": "manual breakthrough still spends the canonical quote regardless of the AUTO reserve",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 keeps its own chance/grade options and the existing offline opt-in",
+        "status": "PASSED"
+      },
+      {
+        "name": "blocked AUTO resumes after surplus arrives, survives pure import/reload, and the same scheduler instant is a no-op",
+        "status": "PASSED"
+      },
+      {
+        "name": "actual multi-slice settlement keeps the reserve across interrupted resume, reload and replay",
+        "status": "PASSED"
+      }
+    ]
+  },
+  "affected": {
+    "localOnlyPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/auto02-qi-reserve/candidate-affected.tap",
+    "sha256": "67521fa4d33a5bb7d8b02be3de728b22cb76999d78438af264a074636156ecfc",
+    "tests": 144,
+    "pass": 144,
+    "fail": 0,
+    "cases": [
+      {
+        "name": "missing, ruined and locked pills cannot mutate the slot or advance RNG",
+        "status": "PASSED"
+      },
+      {
+        "name": "grade selection, reserves and deterministic failure survive a reload",
+        "status": "PASSED"
+      },
+      {
+        "name": "workflow dependency validation rejects loops and input mutation",
+        "status": "PASSED"
+      },
+      {
+        "name": "automation observation never modifies live RNG, metadata, wallets or time",
+        "status": "PASSED"
+      },
+      {
+        "name": "stock workflow executes one action per boundary and survives reload without duplicate purchase",
+        "status": "PASSED"
+      },
+      {
+        "name": "offline workflow opt-out waits without running other enabled spenders",
+        "status": "PASSED"
+      },
+      {
+        "name": "named funds and item reserves block automated spending and cannot double allocate",
+        "status": "PASSED"
+      },
+      {
+        "name": "deadline pauses at the exact boundary without starting another purchase",
+        "status": "PASSED"
+      },
+      {
+        "name": "step dependencies complete once and next paid action waits for next boundary",
+        "status": "PASSED"
+      },
+      {
+        "name": "stock hysteresis waits above low threshold and refills to high after activation",
+        "status": "PASSED"
+      },
+      {
+        "name": "policy2 legacy read is exact, current policy upgrade preserves all unknown data",
+        "status": "PASSED"
+      },
+      {
+        "name": "future Pham Gioi schema blocks fallback to older backup",
+        "status": "PASSED"
+      },
+      {
+        "name": "bounded personal library and readonly workflow views survive JSON roundtrip",
+        "status": "PASSED"
+      },
+      {
+        "name": "workflow failure budget uses cumulative observed failures even after pity counter resets",
+        "status": "PASSED"
+      },
+      {
+        "name": "cultivation target stops training on the first scheduler boundary that meets the goal",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 preview honours the existing milli-Qi reserve and is pure",
+        "status": "PASSED"
+      },
+      {
+        "name": "canonical AUTO-02 refuses below-reserve spending with the full idle state intact: online",
+        "status": "PASSED"
+      },
+      {
+        "name": "canonical AUTO-02 refuses below-reserve spending with the full idle state intact: offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 preserves gate costs and accepts exact boundary",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 preserves gate costs and accepts explicit zero",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 preserves gate costs and accepts absent legacy field",
+        "status": "PASSED"
+      },
+      {
+        "name": "large valid reserve is compared as BigInt without rounding the boundary",
+        "status": "PASSED"
+      },
+      {
+        "name": "material-only novice gate keeps its existing no-Qi exemption: 0/0",
+        "status": "PASSED"
+      },
+      {
+        "name": "material-only novice gate keeps its existing no-Qi exemption: 1/1",
+        "status": "PASSED"
+      },
+      {
+        "name": "a major gate cannot roll or debit its selected pill while the full-gate Qi reserve is short",
+        "status": "PASSED"
+      },
+      {
+        "name": "manual breakthrough still spends the canonical quote regardless of the AUTO reserve",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 keeps its own chance/grade options and the existing offline opt-in",
+        "status": "PASSED"
+      },
+      {
+        "name": "blocked AUTO resumes after surplus arrives, survives pure import/reload, and the same scheduler instant is a no-op",
+        "status": "PASSED"
+      },
+      {
+        "name": "actual multi-slice settlement keeps the reserve across interrupted resume, reload and replay",
+        "status": "PASSED"
+      },
+      {
+        "name": "manual OPT food consumes canonical lots and leaves a readable save: null",
+        "status": "PASSED"
+      },
+      {
+        "name": "manual OPT food consumes canonical lots and leaves a readable save: 0",
+        "status": "PASSED"
+      },
+      {
+        "name": "manual OPT food consumes canonical lots and leaves a readable save: 1",
+        "status": "PASSED"
+      },
+      {
+        "name": "manual OPT food consumes canonical lots and leaves a readable save: 2",
+        "status": "PASSED"
+      },
+      {
+        "name": "manual OPT food consumes canonical lots and leaves a readable save: 3",
+        "status": "PASSED"
+      },
+      {
+        "name": "manual OPT food consumes canonical lots and leaves a readable save: 4",
+        "status": "PASSED"
+      },
+      {
+        "name": "manual OPT food consumes canonical lots and leaves a readable save: 5",
+        "status": "PASSED"
+      },
+      {
+        "name": "OPT material debit follows canonical ungraded/low-quality ordering and pill mark trimming",
+        "status": "PASSED"
+      },
+      {
+        "name": "OPT debit preflights every material and protection before changing currency or any lot",
+        "status": "PASSED"
+      },
+      {
+        "name": "graded food succeeds through the strict settlement boundary and a subsequent save reload",
+        "status": "PASSED"
+      },
+      {
+        "name": "OPT AUTO food accepts ordinary lots, retains rare lots and records one real payment online or offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "OPT AUTO refuses rare food atomically while explicit manual feeding remains available",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO breakthrough rare opt-in is bound to its selected gate pill and minimum grade",
+        "status": "PASSED"
+      },
+      {
+        "name": "allowing one rare gate pill never authorizes other rare materials or a second pill",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO preview refuses a rare selected gate pill even when a lower ineligible grade is present",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO post-action validation rejects rare consumption hidden by an otherwise affordable quote",
+        "status": "PASSED"
+      },
+      {
+        "name": "a rare gate minimum never allows rare novice materials and uses current workflow options",
+        "status": "PASSED"
+      },
+      {
+        "name": "existing optional phase pills retain the same narrow explicit AUTO grade opt-in",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-2147483648-r0-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-2147483648-r0-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-2147483648-r1-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-2147483648-r1-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-2147483648-r10-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-2147483648-r10-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-4294967296-r0-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-4294967296-r0-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-4294967296-r1-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-4294967296-r1-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-4294967296-r10-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: boundary-4294967296-r10-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: offline-cap-6",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: offline-cap-8",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: offline-cap-12",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: novice-0",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: novice-3",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: novice-6",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: novice-9",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: minor-level-11",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: minor-level-14",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: minor-level-17",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: minor-level-54",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: minor-level-59",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: phase-success",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: phase-failure",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: major-trial-and-grade",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: pity-ten-guarantees",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: busy-battle",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: busy-farm",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: busy-study",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: busy-mine",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: busy-activeJob",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: perfect-free-preparation",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: automatic-novice",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: automatic-minor-reserve",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: automatic-reserve-blocked",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta a69dd2d exact cultivation: automatic-major-pill-reserve",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-2147483648-r0-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-2147483648-r0-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-2147483648-r1-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-2147483648-r1-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-2147483648-r10-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-2147483648-r10-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-4294967296-r0-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-4294967296-r0-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-4294967296-r1-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-4294967296-r1-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-4294967296-r10-online",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta wall-second boundary slicing and reload: boundary-4294967296-r10-offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta automatic gate partitions and reload: automatic-novice",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta automatic gate partitions and reload: automatic-minor-reserve",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta automatic gate partitions and reload: automatic-reserve-blocked",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta automatic gate partitions and reload: automatic-major-pill-reserve",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta novice missing materials blocks manual and automatic gates without touching the slot",
+        "status": "PASSED"
+      },
+      {
+        "name": "Beta natural foundation route is free and keeps inherited stronger foundation",
+        "status": "PASSED"
+      },
+      {
+        "name": "OPT starts disabled, has 24 controls and six complete budget strategies",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-01 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-03 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-04 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-05 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-06 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-07 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-08 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-09 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-10 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-11 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-12 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-13 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-14 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-15 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-16 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-17 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-18 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-19 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-20 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-21 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-22 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-23 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-24 executes its real canonical Site action",
+        "status": "PASSED"
+      },
+      {
+        "name": "shared budget, reserve materials and inaccurate quotes reject without spending or advancing RNG",
+        "status": "PASSED"
+      },
+      {
+        "name": "safe salvage respects gear, favorites, builds, socket state and existing expansion ownership",
+        "status": "PASSED"
+      },
+      {
+        "name": "scheduler respects offline opt-in and selected action limit without replaying the same instant",
+        "status": "PASSED"
+      },
+      {
+        "name": "domicile levels pay once, respect realm caps, add bounded stats and harvest once per Vietnam day",
+        "status": "PASSED"
+      },
+      {
+        "name": "daily encounters are deterministic, independent of combat RNG and one-time even after reload",
+        "status": "PASSED"
+      },
+      {
+        "name": "canonical companion expedition has a real timer, deployment guard, reward receipt and manual claim",
+        "status": "PASSED"
+      },
+      {
+        "name": "Vấn Đạo tower uses real combat, conserves a single floor reward and supports retreat",
+        "status": "PASSED"
+      },
+      {
+        "name": "combat telemetry sums seven actual sources, retaining companion and artifact actions",
+        "status": "PASSED"
+      },
+      {
+        "name": "a proved tower victory remains pending with a full stack and survives later ordinary combat",
+        "status": "PASSED"
+      },
+      {
+        "name": "optional damage telemetry rejects malformed counters without rejecting historical records",
+        "status": "PASSED"
+      },
+      {
+        "name": "legacy paid automations yield to the manager budget while keeping their saved switches",
+        "status": "PASSED"
+      },
+      {
+        "name": "Site skill targets reach ten while incompatible imported choices are retained with a clear reason",
+        "status": "PASSED"
+      },
+      {
+        "name": "journal records exact deltas across the Vietnam midnight and preserves bounded histories",
+        "status": "PASSED"
+      },
+      {
+        "name": "render stats snapshot is scoped and does not cache later gameplay changes",
+        "status": "PASSED"
+      },
+      {
+        "name": "offline aggregate uses newest-first bounded logs and a repeated settlement logs nothing",
+        "status": "PASSED"
+      },
+      {
+        "name": "interrupted offline slices resume into one receipt log and preserve exact credited resources",
+        "status": "PASSED"
+      }
+    ]
+  },
+  "affectedCommand": "node --test --test-reporter=tap tests/site-auto02-qi-reserve.test.js tests/breakthrough-rules.test.js tests/sites-beta-cultivation-parity.test.js tests/sites-beta-gameplay.test.js tests/site-opt-material-integrity.test.js tests/pham-gioi-workflows.test.js tests/sites-beta-storage-offline.test.js",
+  "syntaxAndDiffCheck": "PASSED",
+  "scopeLimits": [
+    "No actual IndexedDB/browser run for this component yet. The settlement regression uses real settleSlot plus a strict memory writer.",
+    "No new player fields or database/schema versions.",
+    "No certification of all R4-01-06 UI clauses, R4-01-07 attempt FSM, or R4-19-16 animation receipts.",
+    "No deployment or protected branch mutation."
+  ],
+  "discardedHarnessDraft": {
+    "sha256": "b0c6e1c8b4eedb9fdf965f45fde822928b5860bb4a35675c7bc4bdeabfdee49c",
+    "reason": "Two novice tests assigned grade2 to a legacy herb without a grade-aware catalog contract; corrected to actual ungraded stock before the authoritative baseline."
+  }
+}

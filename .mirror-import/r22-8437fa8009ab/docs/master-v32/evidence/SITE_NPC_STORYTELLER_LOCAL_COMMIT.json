@@ -1,0 +1,185 @@
+{
+  "project": "Tu Tiên Phi Thăng",
+  "task_id": "ASSET-SITE-NPC-002",
+  "status": "COMMITTED_LOCALLY_INTEGRATION_GATES_PENDING",
+  "branch": "development/site-npc-storyteller-r4",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-npc-storyteller",
+  "base_sha": "0b93f072497bf7f91ca540ea63d983729a0085eb",
+  "head_sha": "da094e588ed23f1661a22f610e946a160857fcde",
+  "source_sha": "da094e588ed23f1661a22f610e946a160857fcde",
+  "worktree_clean": true,
+  "files": [
+    {
+      "path": "art-source/master-r4/ky-vong-v1.png",
+      "bytes": 2803580,
+      "sha256": "a3fdcb7054ec4d163be676c18278e6d8867a28f2993d1493871e663b4bc3c1cf"
+    },
+    {
+      "path": "art-source/master-r4/ky-vong-v1.prompt.txt",
+      "bytes": 2243,
+      "sha256": "c76f0de4a357c7ee9b70360ec33b8bcbb901d3f4ff3290aad357f2fa1f557149"
+    },
+    {
+      "path": "dist/assets/npc/ky-vong-v1.webp",
+      "bytes": 16626,
+      "sha256": "3044e547f6e099ee46bfb0abd0efbeeb5b8e103d5226be84b38c0d747efc3af3"
+    },
+    {
+      "path": "dist/ui/npc-portrait-map.js",
+      "bytes": 583,
+      "sha256": "ad1b15005ef9de73eae63cbc1b6c5595a0a64f82b24e6b9480c87ed7c8de894b"
+    },
+    {
+      "path": "docs/master-v32/SITE_NPC_STORYTELLER.md",
+      "bytes": 3461,
+      "sha256": "ebef9e44cce1d0d990618478653e3d3fb2eb037892d745f1edc490ea6cd049b4"
+    },
+    {
+      "path": "docs/master-v32/SITE_NPC_STORYTELLER_MANIFEST.json",
+      "bytes": 5570,
+      "sha256": "02603d23db66d9021480f30627ff6230ecb022fe3da454782c279f4dd0aa07f7"
+    },
+    {
+      "path": "docs/master-v32/SITE_NPC_STORYTELLER_QA.json",
+      "bytes": 3648,
+      "sha256": "65090d4dff641488ce53b0f9cae13733833ab340ef782e78ea2a33296b6c0c6d"
+    },
+    {
+      "path": "docs/master-v32/assets/ky-vong-v1.scale-review.png",
+      "bytes": 173347,
+      "sha256": "3d544325a8b18afa1d3571c3f9bb6d66216e1a4a09f76cb12945941ec535b48b"
+    },
+    {
+      "path": "tests/site-npc-portrait.test.js",
+      "bytes": 4850,
+      "sha256": "d0a4ab8ed0884ae3fc7583216ce82fe8d52bbfe6991091f3f66940873ca08984"
+    },
+    {
+      "path": "tests/site-npc-storyteller.test.js",
+      "bytes": 5504,
+      "sha256": "aa198cd40e57a0e2066a8ab11bce3de24ba97e04ebe5c7d777ef706f1807280d"
+    }
+  ],
+  "qa": {
+    "project": "Tu Tiên Phi Thăng",
+    "task_id": "ASSET-SITE-NPC-002",
+    "status": "INTEGRATED_DEVELOPMENT_RELEASE_GATES_PENDING",
+    "base_sha": "0b93f072497bf7f91ca540ea63d983729a0085eb",
+    "branch": "development/site-npc-storyteller-r4",
+    "observed_at_utc": "2026-12-11T02:17:07.736Z",
+    "scope": {
+      "new_original_portraits": 1,
+      "integrated_npc_ids": [
+        "master.npc.village.storyteller"
+      ],
+      "total_dedicated_npc_portraits": 2,
+      "unchanged_shared_npc_portraits": 198,
+      "all_200_dedicated_portraits_complete": false,
+      "prior_webp_preserved": 45,
+      "total_webp": 46,
+      "save_version_changed": false,
+      "db_version_changed": false,
+      "catalog_or_rewards_changed": false,
+      "renderer_or_fallback_changed": false
+    },
+    "runtime_files": [
+      {
+        "path": "dist/ui/npc-portrait-map.js",
+        "bytes": 583,
+        "sha256": "ad1b15005ef9de73eae63cbc1b6c5595a0a64f82b24e6b9480c87ed7c8de894b"
+      },
+      {
+        "path": "dist/assets/npc/ky-vong-v1.webp",
+        "bytes": 16626,
+        "sha256": "3044e547f6e099ee46bfb0abd0efbeeb5b8e103d5226be84b38c0d747efc3af3"
+      }
+    ],
+    "runtime_files_digest": "f39f60b183c7fee2b1d543cd6236e34a4bceea3b6cd1f60ca1948df14f378c1b",
+    "checks": [
+      {
+        "name": "Targeted unit/integration tests",
+        "status": "PASS",
+        "command": "node --test tests/site-npc-storyteller.test.js tests/site-npc-portrait.test.js tests/master-assets.test.js tests/site-item-assets.test.js",
+        "tests": 25,
+        "passed": 25,
+        "failed": 0,
+        "skipped": 0
+      },
+      {
+        "name": "Changed runtime syntax",
+        "status": "PASS",
+        "command": "node --check dist/ui/npc-portrait-map.js"
+      },
+      {
+        "name": "Whitespace diff check",
+        "status": "PASS",
+        "command": "git diff --check"
+      },
+      {
+        "name": "Build preflight",
+        "status": "PASS",
+        "command": "npm run build",
+        "local_references": 1255,
+        "packaged_files": 612,
+        "log_sha256": "27f533e53ed32d1885288dcaf4c52182c98a355530e1f6dfe4fbabd309733b0b",
+        "note": "Release/cache lists intentionally await root regeneration after merge."
+      },
+      {
+        "name": "Runtime WebP pixel decode",
+        "status": "PASS",
+        "decoder": "Pillow/libwebp",
+        "width": 256,
+        "height": 256,
+        "unique_rgb_colors": 20681,
+        "sha256": "3044e547f6e099ee46bfb0abd0efbeeb5b8e103d5226be84b38c0d747efc3af3",
+        "semantic_edits": false
+      },
+      {
+        "name": "Visual review",
+        "status": "PASS",
+        "sizes": [
+          64,
+          128,
+          256
+        ],
+        "artifact": "docs/master-v32/assets/ky-vong-v1.scale-review.png"
+      },
+      {
+        "name": "Cloud browser on final combined source",
+        "status": "PENDING",
+        "owner": "release_audit/root"
+      },
+      {
+        "name": "Regenerated release/cache and full combined regression",
+        "status": "PENDING",
+        "owner": "root",
+        "required": [
+          "Add ./assets/npc/ky-vong-v1.webp to lazy images.",
+          "Expected WebP count46; preserve master-folder32 and SVG377.",
+          "Bind browser and complete regression to the final combined SOURCE_SHA."
+        ]
+      }
+    ],
+    "prior_test_adaptation": "NPC001 tests still lock its original one-ID manifest and original image bytes. The registry singleton assumption becomes presence of its owned ID; the new suite locks the complete current mapping to exactly the witness and storyteller, and checks every one of the remaining198 shared NPCs. No image/fallback or catalog assertions were removed from the combined coverage.",
+    "publication": {
+      "pushed": false,
+      "released": false,
+      "official_site_changed": false
+    }
+  },
+  "browser_handoff": {
+    "npc_id": "master.npc.village.storyteller",
+    "path": "./assets/npc/ky-vong-v1.webp",
+    "selector": "[data-npc-art=\"master.npc.village.storyteller\"] img.master-art-image",
+    "card_selector": ".master-npc-card",
+    "talk_action": "campaignTalk:master.npc.village.storyteller",
+    "render_function": "campaignPanel",
+    "setup": "ensureCampaign(c); c.journey.area=\"village\"; stage>=0",
+    "intrinsic": [
+      256,
+      256
+    ],
+    "fallback": "codex glyph; existing master-art lifecycle unchanged"
+  },
+  "next_step": "Root may cherry-pick after R2 QA; regenerate release/cache with46WebP then run full combined regression and browser on the final SHA. No push or publication from this child branch."
+}

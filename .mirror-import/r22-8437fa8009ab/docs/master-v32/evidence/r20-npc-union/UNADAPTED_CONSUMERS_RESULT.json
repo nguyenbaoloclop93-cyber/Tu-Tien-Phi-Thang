@@ -1,0 +1,41 @@
+{
+  "stage": "APPROVED_RUNTIME_UNION_BEFORE_HISTORICAL_GUARD_ADAPTATION",
+  "source": "f89068edd431f777687a9b7bee8ee6ff73cf6f39",
+  "command": [
+    "node",
+    "--test",
+    "--test-concurrency=1",
+    "--test-reporter=tap",
+    "--test-name-pattern=exact4NPC dialogue|central72 catalog|village community changes only|R20 catalog integrates exactly|late54 exact|R19 projection binds|Tong An is the existing",
+    "tests/site-village-npc-dialogue.test.js",
+    "tests/site-r20-central-npc-dialogue.test.js",
+    "tests/site-village-community-npc.test.js",
+    "tests/r20-north-sea-npc-dialogue.test.js",
+    "tests/site-r20-late-realms-npc.test.js",
+    "tests/site-r19-npc-integration.test.js",
+    "tests/site-npc-tong-an.test.js"
+  ],
+  "exitCode": 1,
+  "durationSeconds": 5.169944810999368,
+  "counts": {
+    "tests": 7,
+    "suites": 0,
+    "pass": 0,
+    "fail": 7,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failedTitles": [
+    "R20 catalog integrates exactly 54 dialogue-only NPC changes and retains all 550 quests",
+    "Tong An is the existing forest guide and retains his real once-only quest and full NPC contracts",
+    "R19 projection binds the immutable independent200NPC fixture and changes exactly the eight reviewed dialogue leaves",
+    "central72 catalog changes exactly144 dialogue strings and preserves128other NPCs plus200metadata/full550quests",
+    "late54 exact108strings preserve146otherNPCs, all200metadata,550quests,110trials,55areas and300enemies",
+    "village community changes only exact14 dialogue arrays and preserves entire200NPC and550quest records",
+    "exact4NPC dialogue payload changes only8strings and retains196others/200mechanics/all550quests"
+  ],
+  "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/unadapted-consumers.tap",
+  "rawSHA256": "efa0b3943e6498f1b743851ae2e5f02f2dc1ab3688f0c8df1f2ea04b6d738e95",
+  "qualification": "Runtime union already independently matches exact388 approved text leaves. These expected failures show historical views have not yet been adapted; they are not gameplay/data failures."
+}

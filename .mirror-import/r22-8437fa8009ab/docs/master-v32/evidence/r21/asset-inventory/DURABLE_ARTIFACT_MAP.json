@@ -1,0 +1,35 @@
+{
+  "source_sha": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+  "gzip": "R21_RUNTIME_ASSET_INVENTORY.json.gz",
+  "compressed_sha256": "2716bae8400a983cc771b6338c880c044fda6f2d48b009e2dc0c306bc617762f",
+  "uncompressed_filename": "R21_RUNTIME_ASSET_INVENTORY.json",
+  "uncompressed_bytes": 4811136,
+  "uncompressed_sha256": "90b1f079e576df8807444a901bfebd118e6ce6ef860649da3d787a837e14a97a",
+  "verified_exact_decompression": true,
+  "summary": "R21_ASSET_IDENTITY_SUMMARY.json",
+  "summary_sha256": "5c3c7bf279586ea7e851118b01feb4432bd550c6b1992c68ab86e21f0551942c",
+  "prior_inventory_commit": "97004699e4bcba1704c2f5ee59d73380964aac42",
+  "prior_inventory_path": "docs/master-v32/evidence/r20/asset-inventory/R20_RUNTIME_ASSET_INVENTORY.json.gz",
+  "prior_inventory_sha256": "c5cb0f9800cb21a315380d7511d7c05a5d9abdeab97ab8a7dcf11a2e5b6aa63d",
+  "prior_pixel_XML_evidence": "docs/master-v32/evidence/r15/asset-inventory/R15_ASSET_DECODE_SAFETY.json.gz",
+  "prior_decode_sha256": "6271b1df19c0ea15b5d019a7100f70c7f258904c370041e09a32e968baac1958",
+  "decode_attribution": "R15 XML/pixel evidence reused for retained431 exact bytes. Four new WebP files and their preserved masters were decoded locally in this audit; no browser decode claim.",
+  "reproductionScripts": [
+    {
+      "path": "audit-runtime.mjs",
+      "bytes": 17323,
+      "sha256": "597ea22e5a968f5a57dc320755e32764ad6d8204323f423642630b9a80dd5dd0"
+    },
+    {
+      "path": "finalize-inventory.mjs",
+      "bytes": 16789,
+      "sha256": "aeb97c876998f43ce32076de854c40ab1dd6597c7c60f3e0f46a763c3e5615d5"
+    },
+    {
+      "path": "decode-added.py",
+      "bytes": 3691,
+      "sha256": "67d04504aaad110f1142314e6a8ed92febfe8922c034fe931a139428805892a7"
+    }
+  ],
+  "command": "node audit-runtime.mjs <checkout> 3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70 <new-output-directory> 6ce98f096e007f14751ab1fb2f6693817710ad0b"
+}

@@ -1,0 +1,48 @@
+{
+  "task_id": "R18-COMBINED-NARRATIVE-PREFLIGHT",
+  "status": "PASS_SCOPED",
+  "functional_source": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "runtime_packaging": "R18 development metadata prepared separately; no game-owner changes since functional source",
+  "runs": [
+    {
+      "suite": "prose-integration-first.log",
+      "tests": 3,
+      "pass": 3,
+      "fail": 0,
+      "skipped": 0,
+      "sha256": "3c14e3cbc7ef0bfe24f2ccf5bc193ad9ef4b727d04dc5461f1716ff0723d1d74",
+      "artifact": "scratch raw log; structured summary committed"
+    },
+    {
+      "suite": "prior-and-new-baselines-first.log",
+      "tests": 64,
+      "pass": 64,
+      "fail": 0,
+      "skipped": 0,
+      "sha256": "a6ad5af0b7e09602edbbb5d9db339b215a228335171f16914b8a78d6cc8c80f7",
+      "artifact": "scratch raw log; structured summary committed"
+    },
+    {
+      "suite": "browser-preflight-main.log",
+      "tests": 29,
+      "pass": 29,
+      "fail": 0,
+      "skipped": 0,
+      "sha256": "0d632f80bde58270dfb962fd988707b1a8a47ac04fb4a6d4de3ea22f915ab74b",
+      "artifact": "scratch raw log; structured summary committed"
+    }
+  ],
+  "counts_are_separate_runs_not_unique_tests": true,
+  "prose": {
+    "new_side_records": 180,
+    "total_authored_side_records": 330,
+    "retained_main_records": 220,
+    "all550_mechanics_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "full_r17_before_sha256": "7d5a730466d5460a64b53b62fd5487bcbd339a6eddfe9f201e567b739f8c8f9a",
+    "full_r18_after_sha256": "d818c6575567b41998d543b70da88a7aa7f7755d1439afc6a8108292d504ee13",
+    "all200_npc_110_trials_55_areas_300_enemies_unchanged": true
+  },
+  "historical_fixtures": "No old golden or source baseline hash updated. New180 presentation delta is validated before composing older60/90 proofs. Four pre-producer regional journals have separately pinned proofs; two later regional baselines already contain journals.",
+  "browser": "PREPARED_NOT_EXECUTED",
+  "full_candidate_qa": "PENDING"
+}

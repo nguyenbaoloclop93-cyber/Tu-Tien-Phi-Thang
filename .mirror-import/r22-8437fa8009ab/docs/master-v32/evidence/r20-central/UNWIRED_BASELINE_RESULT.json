@@ -1,0 +1,54 @@
+{
+  "taskId": "R20-NPC-FOREST-MOUNTAIN-VALLEY-EMBER-72",
+  "baseSha": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "stage": "AUTHORED_MODULES_PRESENT_BUT_CATALOG_NOT_WIRED",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "--test-name-pattern=central72 catalog|canonical central dialogue trace.*master\\.npc\\.(forest|mountain|valley|ember)\\.guide$",
+    "tests/site-r20-central-npc-dialogue.test.js"
+  ],
+  "exitCode": 1,
+  "durationSeconds": 1.5057479909992253,
+  "counts": {
+    "tests": 5,
+    "suites": 0,
+    "pass": 0,
+    "fail": 5,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failedTitles": [
+    "central72 catalog changes exactly144 dialogue strings and preserves128other NPCs plus200metadata/full550quests",
+    "canonical central dialogue trace preserves complete gameplay/reader/renderer contract for master.npc.forest.guide",
+    "canonical central dialogue trace preserves complete gameplay/reader/renderer contract for master.npc.mountain.guide",
+    "canonical central dialogue trace preserves complete gameplay/reader/renderer contract for master.npc.valley.guide",
+    "canonical central dialogue trace preserves complete gameplay/reader/renderer contract for master.npc.ember.guide"
+  ],
+  "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-central/unwired-baseline.tap",
+  "rawLogSha256": "4886aaf2fb50825a4a12b2ca68c4fdea09e367b2979dd942ea6a88fe442af324",
+  "runtimeSourceBindings": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "sha256": "40511f8b1e029c4f75c5867b5d67cb77e4ce508f4ecf58d65dae67c56fecba74"
+    },
+    {
+      "path": "dist/game/site-master/ember-npc-dialogue.js",
+      "sha256": "69d3260abe1dbef8becc8c251efb9c91c8043e048ea11df18d149d095ae739ad"
+    },
+    {
+      "path": "dist/game/site-master/forest-npc-dialogue.js",
+      "sha256": "9f34d0edbc5ff3b51773ffbadce5ce761be66dd9341e6c3b2ca7f040c51a74ee"
+    },
+    {
+      "path": "dist/game/site-master/mountain-npc-dialogue.js",
+      "sha256": "e9aaae39ca418dd429836ca033170a88999780fc7041c849330ce148f869b56d"
+    },
+    {
+      "path": "dist/game/site-master/valley-npc-dialogue.js",
+      "sha256": "458987f8786e7983d0b1b3a2236c55a50dd39b7453a1aa1bc3de95f57338eddd"
+    }
+  ]
+}

@@ -1,0 +1,378 @@
+{
+  "task_id": "SITE-R20-SOURCE-INTEGRATION",
+  "status": "BLOCKED",
+  "implementation_status": "COMPLETED_SCOPED_LOCAL_GATES",
+  "created_at": "2026-12-11T15:22:22.887279+07:00",
+  "base_sha": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+  "functional_source_sha": "f0c94ab737327eca977139b8e73bd034c246c01f",
+  "runtime_implementation_sha": "3b5d189c494e9341bf9675836a285259220f4b78",
+  "source_sha": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "source_tree": "8282992b802e6707ff4939388392b2e9582f38e2",
+  "release_id": "0.4.27-site-r4-r20",
+  "runtime_sha256": "d8c8172f6b5be4c12c32fb8455cb5de271998e2a0c75a9cdd28146a403055565",
+  "source_direct_runtime_sha256": "403d05f05839757302c7abe093ab303eb8627a71a477434a2377f3dfa748589e",
+  "qa": {
+    "task_id": "R20-EXACT-LOCAL-GATES",
+    "status": "PASS_LOCAL_ONLY",
+    "created_at": "2026-12-11T08:18:57.903695+00:00",
+    "implementation_source": "3b5d189c494e9341bf9675836a285259220f4b78",
+    "functional_source": "f0c94ab737327eca977139b8e73bd034c246c01f",
+    "release_id": "0.4.27-site-r4-r20",
+    "node": {
+      "runner": "npm test",
+      "total": 1744,
+      "passed": 1744,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "c6dd728b5d137c14164e48aa1e42eafef9d34b50ece126507e32fe4d27c03b16",
+      "cancelled": 0,
+      "duration_ms": 70558.092402,
+      "platform_runtime": "v24.24.0"
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 475,
+      "relative_imports": 1294,
+      "log_sha256": "551ed1d574d726f0be37f0a2a725549c2f532343d649d63a351ff2878e2b4bc4"
+    },
+    "build": {
+      "status": "PASS",
+      "local_references": 1414,
+      "packaged_files": 668,
+      "log_sha256": "587fc374b952a768144fce2ac62deb9417c5392ce6ea8f008498e3745b94043a"
+    },
+    "worker": {
+      "status": "PASS",
+      "checks": 8822,
+      "generated_bytes": 9213029,
+      "generated_sha256": "c575b397e7c8f96b5fcfd16fba1eb234ea154fb1ee3d181ff31938b9c36489fd",
+      "proof_sha256": "2774f98311b8e6d04d273af260a47a54c165caea62a638ef13088f03541c52e5"
+    },
+    "runtime": {
+      "manifest_sha256": "d8c8172f6b5be4c12c32fb8455cb5de271998e2a0c75a9cdd28146a403055565",
+      "direct_sha256": "403d05f05839757302c7abe093ab303eb8627a71a477434a2377f3dfa748589e",
+      "direct_files": 668,
+      "precache": 237,
+      "lazy_images": 429,
+      "lazy_master_rasters": 32
+    },
+    "prepared_browser": {
+      "main_groups": 160,
+      "retained_ui_audio_groups": 14,
+      "combat_audio_groups": 10,
+      "actual_groups_executed": 0,
+      "harness_sha256": {
+        "qa/site-r4-browser.mjs": "561f199bf7b7d7bb7e3a934f2c04d50ab85e7eba955f04083544493f3cc04353",
+        "qa/site-audio-browser.mjs": "20245e0d622080ace1c4d690beaa2b9eea053ea5883dd3d7b670561a9c127028",
+        "qa/r16-source-binding.js": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132",
+        "qa/r14-breakthrough-browser.js": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78",
+        "qa/r15-browser-fixtures.js": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691",
+        "qa/r15-combat-events-browser.js": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44",
+        "qa/r16-combat-auto-item-browser.js": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54",
+        "qa/r16-side-story-browser.js": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca",
+        "qa/r16-side-story-fixtures.js": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb",
+        "qa/r17-side-story-browser.js": "18b1585c5d7ba6e558d9bdbb0f2d7151b086c66bb47b28b740d4d414e230416b",
+        "qa/r17-side-story-fixtures.js": "9793d5737dd4ca37108f0488614599986e0f40a8530f82380f41ca621e15fb62",
+        "qa/r18-side-story-browser.js": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401",
+        "qa/r18-side-story-fixtures.js": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042",
+        "qa/combat-audio-browser.mjs": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47",
+        "qa/combat-audio-dashboard.mjs": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62"
+      }
+    },
+    "mandatory_contracts": {
+      "save_version": 8,
+      "database_version": 3,
+      "optimization_version": 6,
+      "main_beta_stable_mutated": false
+    },
+    "limitations": [
+      "Full Node and compiledWorker validation are local, not actual browser/CI/deployment/deviceaudio evidence.",
+      "All436union/component affected cases are included in1744 and not counted twice.",
+      "Build returned exit0 before Worker verification; Worker returned exit0 before this proof.",
+      "ExactGitHubCI andmanagedPreview remainblocked; no execution workaround.",
+      "Initial lint shell could not open a logpath; lint did not run in that attempt. Successful retry afterdirectory creation is bound here; noNode restart or ignoredfailingtest."
+    ]
+  },
+  "components": [
+    {
+      "task_id": "R20-VILLAGE-COMMUNITY-14",
+      "component_sha": "50a5526e48ec8bef558827e18e1416fa8dc652a6",
+      "integration_sha": "3372263588dc75940b7a5aec0ae587914b1ab991",
+      "NPCs": 14,
+      "strings": 28,
+      "regions": [
+        "village"
+      ],
+      "scope": "Author individual dialogue for existing exactNPC IDs; preserve metadata and actual canonical quest/dialogue state/HTML except approved text.",
+      "evidence": "SITE_VILLAGE_COMMUNITY_NPC_R20_QA.json",
+      "evidence_sha256": "177e75ce21a5e89f197d08dd6070cf55823b52f6b66532bd081f89982126bce9"
+    },
+    {
+      "task_id": "R20-CENTRAL-72",
+      "component_sha": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+      "integration_sha": "e8377ee138d64be14d7944cdcdc733836b80f408",
+      "NPCs": 72,
+      "strings": 144,
+      "regions": [
+        "forest",
+        "mountain",
+        "valley",
+        "ember"
+      ],
+      "scope": "Author individual dialogue for existing exactNPC IDs; preserve metadata and actual canonical quest/dialogue state/HTML except approved text.",
+      "evidence": "SITE_R20_CENTRAL_NPC_DIALOGUE_QA.json",
+      "evidence_sha256": "be9a4220d29ce6aa8d9965a73fa064d5d95aed819e9909bce1b4c0185994dc66"
+    },
+    {
+      "task_id": "R20-NORTH-SEA-54",
+      "component_sha": "b4ac82136ed4a233cc90d82fa897b01e8729b37f",
+      "integration_sha": "e3c5473be1dba4e063d2f935f9b9f232091e61c1",
+      "NPCs": 54,
+      "strings": 108,
+      "regions": [
+        "glacier",
+        "shadow",
+        "sea"
+      ],
+      "scope": "Author individual dialogue for existing exactNPC IDs; preserve metadata and actual canonical quest/dialogue state/HTML except approved text.",
+      "evidence": "r20-north-sea-npc-verification.json",
+      "evidence_sha256": "1054671df24587a8400e52f1f594eafac1d17bc355f32661edc3ced6ce01118e"
+    },
+    {
+      "task_id": "R20-LATE-54",
+      "component_sha": "b195ea9878d19fb614acbab91d749aa9a0fefb2b",
+      "integration_sha": "7022fcc6f85c38207bba71e69534988bebc29e9f",
+      "NPCs": 54,
+      "strings": 108,
+      "regions": [
+        "battlefield",
+        "abyss",
+        "altar"
+      ],
+      "scope": "Author individual dialogue for existing exactNPC IDs; preserve metadata and actual canonical quest/dialogue state/HTML except approved text.",
+      "evidence": "SITE_R20_LATE_REALMS_NPC_QA.json",
+      "evidence_sha256": "742f7992c49f86f76212d39e28b548e7994710cdcbc85183e92d30f76ae06c34"
+    },
+    {
+      "task_id": "R20-NPC-UNION",
+      "component_sha": "9cd7ef12699b8932c2fd85c0c7a12c9824ad8183",
+      "integration_sha": "f0c94ab737327eca977139b8e73bd034c246c01f",
+      "scope": "Strict full200NPC/550quest guard before approved dialogue-only historical projection. Retain all62R19fixtures and71pre-adapterfixtures, alloldgoldenhashes; never normalize character/save/economy/RNG/journal.",
+      "evidence": "SITE_R20_NPC_UNION_QA.json",
+      "evidence_sha256": "82eac9e0afc0ada6ba09603942d546934d5c30c5253c8df9d6b79cb501acd8fc",
+      "distinct_affected_tests": 436,
+      "counted_in_full1744": true
+    }
+  ],
+  "protected": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "schema_version_changed": false,
+    "legacy_ids_changed": false,
+    "player_data_reset": false,
+    "all550_quest_records_changed": false,
+    "all200_NPC_metadata_changed": false,
+    "changed_NPC_dialogue_arrays": 194,
+    "old_expected_fixture_hashes_changed": false,
+    "expected_gameplay_delta": "None. Exactly388dialogue strings differ, all6retainedNPCs and200metadata preserved. Existing canonical NPC actions/rewards/gates/state are unchanged.",
+    "main_beta_stable_mutated_by_this_work": false,
+    "runtime_new_dialogue_modules": 11,
+    "world_areas_unchanged": 55,
+    "enemies_unchanged": 300,
+    "trials_unchanged": 110
+  },
+  "assets": {
+    "status": "VERIFIED_LOCAL_BINDINGS_AND_BYTE_IDENTITY",
+    "logical_bindings": 3591,
+    "physical_images": 431,
+    "svg": 377,
+    "webp": 52,
+    "png": 2,
+    "fonts": 2,
+    "owner_hashes": 224,
+    "new_owners": 11,
+    "new_images_this_lot": 0,
+    "all_images_equal_R19_and_retained_R15_decode": true,
+    "art_routing_changes": 0,
+    "label_changes": 0,
+    "summary": "evidence/r20/asset-inventory/R20_ASSET_IDENTITY_SUMMARY.json",
+    "summary_sha256": "0f8d7a3adb49f8b44451a0598d099838dfa04ce12f6e32067e0fc524b03fec06",
+    "inventory": "evidence/r20/asset-inventory/R20_RUNTIME_ASSET_INVENTORY.json.gz",
+    "inventory_sha256": "819a70b2caa4ba9d985051992accad8a2ed373847b37091183fa3526645ad98c",
+    "inventory_raw_sha256": "c5cb0f9800cb21a315380d7511d7c05a5d9abdeab97ab8a7dcf11a2e5b6aa63d",
+    "actual_browser_decode": "NOT_EXECUTED_ON_THIS_SOURCE",
+    "full_asset_pack_acceptance_certified": false
+  },
+  "story": {
+    "main_count": 220,
+    "authored_main": 220,
+    "side_count": 330,
+    "authored_side": 330,
+    "new_quest_text_this_lot": 0,
+    "npc_count": 200,
+    "new_authored_NPC_dialogues": 194,
+    "new_authored_strings": 388,
+    "dedicated_existing_NPC_dialogue_count": 200,
+    "role_template_NPC_dialogues_remaining_at_this_source": 0,
+    "new_quest_or_NPC_ids": 0,
+    "npc_full_narrative_acceptance": "All200existingNPCs have individually authored dialogue atthissource. This doesnotcertify newbranchingchoices/favor/relations or actualbrowser/device acceptance.",
+    "retained_authored_NPCs": 6,
+    "current_catalog_sha256": "477fdce5097ef76e42eca4d1063f3728dff54f222c9cdd790c1de9000f3cb51f"
+  },
+  "audio": {
+    "R18_optional_combat_audio_retained": true,
+    "default_enabled": false,
+    "shared_voice_cap": 4,
+    "physical_audition": "NOT_EXECUTED"
+  },
+  "ci": {
+    "status": "BLOCKED_EXACT_SOURCE_TRANSFER_AUTHORIZATION",
+    "source_sha": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+    "source_tree": "8282992b802e6707ff4939388392b2e9582f38e2",
+    "native_site_development": "NO_NATIVE_CI_CONFIGURED",
+    "prior_R18_blocker": {
+      "status": "BLOCKED_BY_AUTOMATIC_APPROVAL_REVIEW",
+      "native_site_development": "NO_NATIVE_CI_CONFIGURED",
+      "source_sha": "935d38f8d66cffc48350d21699ec318f304dde7d",
+      "target_exact_tree": "b288056b82934ea83e73a59ddd708c6ac71765c5",
+      "transport_branch": "development/site-compatible-r18-ci-import",
+      "target_branch": "development/site-compatible-r18-ci",
+      "verified_reuse_source": "74b7c483204a5b8cc953e831676b420b88140bf3",
+      "verified_reuse_tree": "564618c47a48682543ddfcad3b0c8bcdcad43d3a",
+      "method": "Exact missing Git objects in SHA-verified bounded chunks; strict index-pack and full native tree verification before a separate CI commit. No tracked source omission or other branch overwrite.",
+      "local_two_chunk_pilot": "PASS with reordered/truncated/byte-flipped negative controls; remote exact-source CI not yet executed.",
+      "old_r15_transport_attempt": "Historical unknown large-blob API outcome retained; superseded only if this complete import succeeds.",
+      "other_source_ci": "Parallel74b7 Node1296pass/1fail exactBeta minor17 rate comparison. Not this candidate CI; no oracle/runtime test weakened.",
+      "verified_chunks_uploaded": 2,
+      "total_prepared_chunks": 49,
+      "remote_refs_created": [],
+      "remote_source_commits_created": 0,
+      "ci_runs_started": 0,
+      "blocked_action": "github.create_blob: chunk 2, 180000 bytes",
+      "block_reason": "Automatic review requires explicit end-user authorization for this exact source payload and named private repository; broad GitHub/development authorization was not accepted.",
+      "destination": "nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+      "response": "Stopped without retry, alternate transfer or indirect importer; specific async authorization request is unanswered. Independent local/native work continues.",
+      "evidence": [
+        {
+          "path": "evidence/r18/ci-transfer/R18_GITHUB_TRANSFER_BLOCKED_CHECKPOINT.json",
+          "sha256": "b943f981ce28e9acf7de6b1fa30e3de796f42f5e71ce44938a6c5d680e1080a8"
+        },
+        {
+          "path": "evidence/r18/ci-transfer/LOCAL_TWO_CHUNK_PACK_PILOT.json",
+          "sha256": "817e93284b1689f3c4d0512d28afb8e82063950b5a23e5b38133c49c67b96bf4"
+        },
+        {
+          "path": "evidence/r18/ci-transfer/R18_GITHUB_IMPORT_ASSET_LANE_REVIEW.json",
+          "sha256": "8ae9cb9a4423bd7123b775c95a6772047b2d13048791d25c8d5ea89665c735a8"
+        }
+      ]
+    },
+    "note": "The pending specific authorization request names R18 source935. No permission or CI result is inferred for another payload. No transfer retry/alternate path/indirect importer was attempted. Existing GitHub CI belongs to its exact other source.",
+    "R20_transfer_attempted": false
+  },
+  "release_status": {
+    "native_development_push": {
+      "status": "PENDING_FINAL_DOCS_PUSH",
+      "expected_before": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+      "target": "development/site-compatible-r4",
+      "runtime_source_sha": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+      "force_push": false
+    },
+    "official_site": "NOT_RELEASED; latestread officialSitev13/main89f45 unchanged. No publication inthisbatch.",
+    "preview": "BLOCKED_SHARED_MANAGED_LOCK_OWNERSHIP; no retry/stop or wrong-source Run",
+    "main_stable_target_exception": "UNANSWERED",
+    "beta": "UNCHANGED_BY_THIS_WORK"
+  },
+  "fallback": {
+    "status": "VERIFIED_SCOPED_LOCAL_AND_NEW_NATIVE_REF",
+    "source_sha": "d205a904471e769a2a55257e0d0896e0f57f5861",
+    "source_tree": "51910205612bab03494d857e4164617980fdd37f",
+    "branch": "development/site-r19-compatible-fallback",
+    "release_id": "0.4.27-site-r4-r19-fallback",
+    "full_node": {
+      "total": 1344,
+      "passed": 1344,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 36374.483994,
+      "log_sha256": "6485c230475a231ccab2dc0543de7d3fdcac1b1eacfd1472a1ca8d98f96750ef",
+      "runtime": "v24.24.0"
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 370,
+      "imports": 1256,
+      "log_sha256": "36e7a7510d36d16b5aa30216002c04b25c718e2c454589a9de4d041baceb1808"
+    },
+    "worker_checks": 8497,
+    "packaged_files": 643,
+    "direct_runtime_sha256": "7a43c949f2d1295382db0d78c6e02da45e19daa4827568afcf6ce3d897ff2f2e",
+    "manifest_sha256": "85c9447a2c0d817d47d9735ab395a90688e3e79a42d3c22f372ae49e17e76cd8",
+    "identical_owners": 16,
+    "expected_UI_audio_owner_differences": 2,
+    "AUTO11_correction_retained": true,
+    "all550_quest_mechanics_and200NPC_metadata_retained": true,
+    "current_progress_and_historical_journal_preserved": true,
+    "side_presentation_rows_reverted": 330,
+    "NPC_dialogue_arrays_reverted": 198,
+    "new_combat_audio_available": false,
+    "evidence": "evidence/r19/fallback/R19_CURRENT_PROGRESS_READER_QA.json",
+    "push_evidence": "evidence/r19/fallback/SITE_R19_FALLBACK_PUSH_D205A904.json",
+    "old_fbd473_and_fe5_refs": "PRESERVED_HISTORICAL; old fbd lacks the new AUTO11 guard",
+    "actual_browser_rollback": "NOT_EXECUTED",
+    "R19_current_source_reader_checks_historical": 237,
+    "R19_reader_cases_historical": 27,
+    "R20_status": "PASS_SCOPED_PURE_READER",
+    "qualification": "Immutable d205fullNode1344/Worker8497 retained fromR19; no redundant fallback suite. FreshR20canonical producers44traces/242envelopes produce3740successfulreader operations,176importCopy and88future-fence refusals.8924assertionchecks include2644sourcebindings; notNode test count. ActualDB/cache/audio rollback notexecuted.",
+    "R20_counts": {
+      "eligibleNewNPCs": 194,
+      "selectedNPCs": 44,
+      "representedRegions": 11,
+      "representedRoles": 18,
+      "canonicalProducerTraces": 44,
+      "ordinaryEnvelopeCases": 242,
+      "distinctEnvelopeSHA256s": 202,
+      "distinctCurrentStateSHA256s": 145,
+      "successfulReaderOperations": 3740,
+      "importCopyOperations": 176,
+      "futurePolicyEnvelopeCases": 11,
+      "negativeReaderOperations": 88,
+      "assertionChecks": 8924,
+      "assertionChecksByGroup": {
+        "sourceBinding": 2644,
+        "ownerIdentity": 84,
+        "catalog": 13,
+        "sampling": 243,
+        "ordinaryReaders": 4840,
+        "importCopies": 792,
+        "futurePolicyFences": 132,
+        "traceEvidence": 176
+      },
+      "nodeTestsExecuted": 0
+    },
+    "R20_evidence": "evidence/r20/fallback/R20_FALLBACK_PURE_READER_QA.json",
+    "R20_evidence_sha256": "c0299aeb755f67e4520c15767f05af18c357b3fbb72ffdcd85c598ecccd5e464",
+    "R20_source": "6ce98f096e007f14751ab1fb2f6693817710ad0b"
+  },
+  "gates": {
+    "A": "VERIFIED_SCOPED; historical exact A–F/200/300 mapping remains incomplete",
+    "B": "VERIFIED_SCOPED_NODE",
+    "C": "LOCAL_INTEGRATION_PASS; ACTUAL_BROWSER_BLOCKED",
+    "D": "SCOPED_V8_DB3_FULL_NODE_PLUS_FRESH_R20_FALLBACK_READERS_PASS; ACTUAL_DATABASE_ON_THIS_SOURCE_NOT_EXECUTED",
+    "E": "IN_PROGRESS_NATURAL_BALANCE_NOT_CERTIFIED",
+    "F": "BLOCKED_ACTUAL_BROWSER_PREVIEW_OWNERSHIP",
+    "G": "LOCAL1744_NODE_LINT_BUILD_WORKER_PASS; EXACT_GITHUB_CI_BLOCKED",
+    "H": "BLOCKED_PREVIEW_AND_UNRESOLVED_OFFICIAL_MAIN_STABLE_EXCEPTION",
+    "I": "PENDING_NO_PRODUCTION_RELEASE"
+  },
+  "known_limits": [
+    "160main+14UIaudio+10combataudio browsergroups are prepared but not executed on this source.",
+    "Exact-source CI remains unavailable; other branches CI are not assigned to this source.",
+    "400semantic audit records are reviewed, but full400acceptance and historical exactA-F/200/300crosswalk remain incomplete.",
+    "Natural1/7/30/90/180/365/730/1095-day balance and physical-phone boot/heap/audio acceptance remain uncertified.",
+    "No claim that all P0/P1 defects across the entire scope have been ruled out.",
+    "All200NPC authored text is scopedcontent completion, not complete dialogue branches/relations/profileacceptance. No new NPC/quest/world IDs."
+  ],
+  "next_step": "Push finaldocsevidenceHEAD topermittednative development afterfresh15ffexpectedHEAD check, appendDrivecheckpoint. Continue isolatedR21inventoryquote andfourportraitcomponents. ExactCI/managedPreview/officialmainSTABLEtarget gates remainblocked."
+}

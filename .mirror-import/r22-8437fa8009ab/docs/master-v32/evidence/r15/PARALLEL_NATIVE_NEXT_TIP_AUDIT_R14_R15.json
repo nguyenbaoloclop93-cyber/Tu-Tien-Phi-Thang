@@ -1,0 +1,1467 @@
+{
+  "schemaVersion": 1,
+  "task": "READ_ONLY_PARALLEL_NATIVE_NEXT_TIP_AUDIT",
+  "observedAtUtc": "2026-12-11T05:52:09.000226+00:00",
+  "status": "COMPLETE_NO_MERGE",
+  "auditRepository": "/workspace/scratch/1f6a0ee39d00/site-native-branch-audit/r14-r15-next.git",
+  "refs": {
+    "previousParallelR14": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+    "observedPreviewSource": "458681ee4b5ba2012dd72f4cb8c0fadeeae7bf4a",
+    "parallelR14Pinned": "987f3f94379b3698202b8e486e78eff36e29a20f",
+    "parallelR15Pinned": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+    "ourR14": "118c7060524e4315656d3d1faa4189d51efcf03e"
+  },
+  "commitsFrom3d6": {
+    "parallelR14Pinned": [
+      {
+        "sha": "bb61f8a9993170b9130b0e5331de92d65e0d7910",
+        "parents": [
+          "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7"
+        ],
+        "committerTime": "2026-12-11T05:26:19Z",
+        "subject": "fix(cultivation): display the prepared pill grade quote after reload"
+      },
+      {
+        "sha": "458681ee4b5ba2012dd72f4cb8c0fadeeae7bf4a",
+        "parents": [
+          "bb61f8a9993170b9130b0e5331de92d65e0d7910"
+        ],
+        "committerTime": "2026-12-11T05:27:43Z",
+        "subject": "release: freeze R14.1 prepared quote correction after passing regression"
+      },
+      {
+        "sha": "f215f5245ce227a0bbed01bf44d970fda46be7b0",
+        "parents": [
+          "458681ee4b5ba2012dd72f4cb8c0fadeeae7bf4a"
+        ],
+        "committerTime": "2026-12-11T05:31:41Z",
+        "subject": "qa: retain overlapping run evidence and await actual skill effect CSS"
+      },
+      {
+        "sha": "6583be27a3937224c5ef2a01f8438ff7ad0dc3d7",
+        "parents": [
+          "f215f5245ce227a0bbed01bf44d970fda46be7b0"
+        ],
+        "committerTime": "2026-12-11T05:32:05Z",
+        "subject": "docs: map R14 lane evidence and remaining acceptance without global completion claims"
+      },
+      {
+        "sha": "58f3d8fca419f5496aa4c5dad0676d982d35fe5c",
+        "parents": [
+          "6583be27a3937224c5ef2a01f8438ff7ad0dc3d7"
+        ],
+        "committerTime": "2026-12-11T05:35:34Z",
+        "subject": "test(browser): lease each QA scope and accept only its owned final report"
+      },
+      {
+        "sha": "feb234b815ebc6ccc87feefbad5eddb4019b1ed1",
+        "parents": [
+          "58f3d8fca419f5496aa4c5dad0676d982d35fe5c"
+        ],
+        "committerTime": "2026-12-11T05:36:22Z",
+        "subject": "qa: freeze R14.1 with exclusive browser scope after 1212 passing tests"
+      },
+      {
+        "sha": "987f3f94379b3698202b8e486e78eff36e29a20f",
+        "parents": [
+          "feb234b815ebc6ccc87feefbad5eddb4019b1ed1"
+        ],
+        "committerTime": "2026-12-11T05:39:08Z",
+        "subject": "qa: retain verified R14.1 browser, quote and exclusive-run evidence"
+      }
+    ],
+    "parallelR15Pinned": [
+      {
+        "sha": "bb61f8a9993170b9130b0e5331de92d65e0d7910",
+        "parents": [
+          "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7"
+        ],
+        "committerTime": "2026-12-11T05:26:19Z",
+        "subject": "fix(cultivation): display the prepared pill grade quote after reload"
+      },
+      {
+        "sha": "458681ee4b5ba2012dd72f4cb8c0fadeeae7bf4a",
+        "parents": [
+          "bb61f8a9993170b9130b0e5331de92d65e0d7910"
+        ],
+        "committerTime": "2026-12-11T05:27:43Z",
+        "subject": "release: freeze R14.1 prepared quote correction after passing regression"
+      },
+      {
+        "sha": "f215f5245ce227a0bbed01bf44d970fda46be7b0",
+        "parents": [
+          "458681ee4b5ba2012dd72f4cb8c0fadeeae7bf4a"
+        ],
+        "committerTime": "2026-12-11T05:31:41Z",
+        "subject": "qa: retain overlapping run evidence and await actual skill effect CSS"
+      },
+      {
+        "sha": "6583be27a3937224c5ef2a01f8438ff7ad0dc3d7",
+        "parents": [
+          "f215f5245ce227a0bbed01bf44d970fda46be7b0"
+        ],
+        "committerTime": "2026-12-11T05:32:05Z",
+        "subject": "docs: map R14 lane evidence and remaining acceptance without global completion claims"
+      },
+      {
+        "sha": "58f3d8fca419f5496aa4c5dad0676d982d35fe5c",
+        "parents": [
+          "6583be27a3937224c5ef2a01f8438ff7ad0dc3d7"
+        ],
+        "committerTime": "2026-12-11T05:35:34Z",
+        "subject": "test(browser): lease each QA scope and accept only its owned final report"
+      },
+      {
+        "sha": "feb234b815ebc6ccc87feefbad5eddb4019b1ed1",
+        "parents": [
+          "58f3d8fca419f5496aa4c5dad0676d982d35fe5c"
+        ],
+        "committerTime": "2026-12-11T05:36:22Z",
+        "subject": "qa: freeze R14.1 with exclusive browser scope after 1212 passing tests"
+      },
+      {
+        "sha": "987f3f94379b3698202b8e486e78eff36e29a20f",
+        "parents": [
+          "feb234b815ebc6ccc87feefbad5eddb4019b1ed1"
+        ],
+        "committerTime": "2026-12-11T05:39:08Z",
+        "subject": "qa: retain verified R14.1 browser, quote and exclusive-run evidence"
+      },
+      {
+        "sha": "592ee43b12e93aef06969cd27591124fa551982d",
+        "parents": [
+          "987f3f94379b3698202b8e486e78eff36e29a20f"
+        ],
+        "committerTime": "2026-12-11T05:40:47Z",
+        "subject": "Record bounded canonical combat root observations"
+      },
+      {
+        "sha": "3012bfae4b34efc86e91f856d66f5945ceef1fc9",
+        "parents": [
+          "592ee43b12e93aef06969cd27591124fa551982d"
+        ],
+        "committerTime": "2026-12-11T05:40:48Z",
+        "subject": "Keep legacy combat item receipts self-contained"
+      },
+      {
+        "sha": "57d33797017314331cf38d41ad6cbb4bcd991628",
+        "parents": [
+          "3012bfae4b34efc86e91f856d66f5945ceef1fc9"
+        ],
+        "committerTime": "2026-12-11T05:40:48Z",
+        "subject": "Add isolated browser groups for combat root receipts"
+      },
+      {
+        "sha": "e9413b14379fc52361060585ad608d7f0dd8fe6c",
+        "parents": [
+          "57d33797017314331cf38d41ad6cbb4bcd991628"
+        ],
+        "committerTime": "2026-12-11T05:44:47Z",
+        "subject": "qa: compose R15 browser gate and preserve first integration findings"
+      },
+      {
+        "sha": "e1182223509529244b4afa47d0f1e5b829b66de1",
+        "parents": [
+          "e9413b14379fc52361060585ad608d7f0dd8fe6c"
+        ],
+        "committerTime": "2026-12-11T05:44:48Z",
+        "subject": "test(browser): isolate lease report output from release filenames"
+      },
+      {
+        "sha": "645d23ffa905879d6b03b2419f68628a3b55e6e4",
+        "parents": [
+          "e1182223509529244b4afa47d0f1e5b829b66de1"
+        ],
+        "committerTime": "2026-12-11T05:45:36Z",
+        "subject": "Keep historical campaign fixtures free of newer combat journals"
+      },
+      {
+        "sha": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+        "parents": [
+          "645d23ffa905879d6b03b2419f68628a3b55e6e4"
+        ],
+        "committerTime": "2026-12-11T05:46:38Z",
+        "subject": "qa: freeze R15 combat events after 1236 passing tests"
+      }
+    ]
+  },
+  "changedOwners": {
+    "parallelR14Pinned": [
+      {
+        "path": "dist/boot.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/boot.js",
+          "gitBlob": "4d1d377213b11fd22cd0cc76085b9f6e49ed5c00",
+          "bytes": 2030,
+          "sha256": "ec7ff204555a19d2ffe20c7d3e0ad545c4cb38a64393c47d9e6bb8f1d39b4f31"
+        },
+        "after": {
+          "path": "dist/boot.js",
+          "gitBlob": "fee7698f2a94daaacb6a038d38a585df29e2124c",
+          "bytes": 2032,
+          "sha256": "edd0f9a0f590c701e0e67033e82b1a702856d92540f5bccacd0449571ea51b07"
+        }
+      },
+      {
+        "path": "dist/index.html",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/index.html",
+          "gitBlob": "0f2ba89f5f99dbe1b72185dc34abefe64fbdede6",
+          "bytes": 2312,
+          "sha256": "7937d2540ae4722689d5bafe52dfff5f166cb6363f55e099a88d292674e96d4b"
+        },
+        "after": {
+          "path": "dist/index.html",
+          "gitBlob": "04e3b6d9b7ebbaa47fa0201d05cf823d7fa68bac",
+          "bytes": 2338,
+          "sha256": "349741dc5b805893262499c7242a76129b6b6546ed021d6ec3319fcb692b1985"
+        }
+      },
+      {
+        "path": "dist/release.json",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/release.json",
+          "gitBlob": "0c5285ddb6ffe894af22cf14925df619ae6046cc",
+          "bytes": 2283,
+          "sha256": "2c9484c488e6ab5bfb8cadc8b49614f97ef5a11aa265c410cbf60a4b0b165f22"
+        },
+        "after": {
+          "path": "dist/release.json",
+          "gitBlob": "2d3bdd04585f1a2c98641842200ca70e18afec0a",
+          "bytes": 2422,
+          "sha256": "780de7befe142879f8b31e99734cecc0b516251fab444f01201477022c71e380"
+        }
+      },
+      {
+        "path": "dist/sw.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/sw.js",
+          "gitBlob": "426453b956b0ff23e0888fad231f692bb11ef793",
+          "bytes": 26047,
+          "sha256": "ecca0cdd2d48d5918467a84c720b584489cbd83bbe1e2a35a20f6bacf49c1b9b"
+        },
+        "after": {
+          "path": "dist/sw.js",
+          "gitBlob": "e85d90b76019b19ef0676494052215428d94325b",
+          "bytes": 26049,
+          "sha256": "202e32acd4d9558ec6cc64bd5870d7a1cedbd44f07cc0a8161863fe23431d30f"
+        }
+      },
+      {
+        "path": "dist/ui/cultivate-view.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/ui/cultivate-view.js",
+          "gitBlob": "8071ddedaade70c0a386243f617647e9cfe6acbe",
+          "bytes": 11256,
+          "sha256": "5f83d180d14abbf4c9a89703fd0e61c3dcbb68d026f580d14ebe03459615f1d5"
+        },
+        "after": {
+          "path": "dist/ui/cultivate-view.js",
+          "gitBlob": "adb97bdc7cea93f73b8a586efc1afa993d01e402",
+          "bytes": 11299,
+          "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac"
+        }
+      },
+      {
+        "path": "docs/SITES_RUNTIME_MANIFEST.json",
+        "status": "MODIFIED",
+        "before": {
+          "path": "docs/SITES_RUNTIME_MANIFEST.json",
+          "gitBlob": "1591eae5c2273b51d4ac88f2d2b8ef448ba2c3d2",
+          "bytes": 104245,
+          "sha256": "2bd89b39a55425fdd4ff6b81afdc2df660d107d7460c2e0864ecfaf70fbd006c"
+        },
+        "after": {
+          "path": "docs/SITES_RUNTIME_MANIFEST.json",
+          "gitBlob": "e97ee81a42bb073d269d7ac4a0bf41a9d6b7c806",
+          "bytes": 104247,
+          "sha256": "039327b0dd831363998c09d05ab8a541238320aa0ec3610f719e23d98ad33dc9"
+        }
+      },
+      {
+        "path": "docs/master-v32/R14_LANE_EVIDENCE_MAP.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/R14_LANE_EVIDENCE_MAP.json",
+          "gitBlob": "4db2d4169c6d2d249332dcfa7ee90da8f3e69598",
+          "bytes": 35279,
+          "sha256": "eb22afbcd05cd65ec2699d59dd92a7830825f529ff8804b9f1638fb724903e40"
+        }
+      },
+      {
+        "path": "docs/master-v32/R14_LANE_EVIDENCE_MAP.md",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/R14_LANE_EVIDENCE_MAP.md",
+          "gitBlob": "7c158983c666e895bef23efcc3ac3a2fc511cabe",
+          "bytes": 26388,
+          "sha256": "967ca2bf8788402527e462948824deb4a3c50dac69bfc47c1cd5a2e0984d6f81"
+        }
+      },
+      {
+        "path": "docs/master-v32/RESUME_MASTER_CHECKPOINT.json",
+        "status": "MODIFIED",
+        "before": {
+          "path": "docs/master-v32/RESUME_MASTER_CHECKPOINT.json",
+          "gitBlob": "6a20d1302e0dcbcac7f2cba5cff7647052003e63",
+          "bytes": 15297,
+          "sha256": "262492b2fda099a142b46c5323b9e71952f4760ff1a4043943cb9ce61857216e"
+        },
+        "after": {
+          "path": "docs/master-v32/RESUME_MASTER_CHECKPOINT.json",
+          "gitBlob": "7faadcac11175d987242096487c701e124349c47",
+          "bytes": 17083,
+          "sha256": "a583ccaca49a88d9be320b48d37f07918c95c74516fe09a33a27ba72b10a189f"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_BROWSER_FIRST_FAILURE_SUMMARY.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_BROWSER_FIRST_FAILURE_SUMMARY.json",
+          "gitBlob": "90403bee51d987425590a1115ef7b67273d58958",
+          "bytes": 1030,
+          "sha256": "0100eb0583d89df2fa0416d30df21823f1b39ef9ba5b5226329955e405108943"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_BROWSER_LEASE_GUARD_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_BROWSER_LEASE_GUARD_QA.json",
+          "gitBlob": "64ecbd6a4e2216dfc2b66ce7c4ce0f05548c402c",
+          "bytes": 848,
+          "sha256": "55950abef8c37582cedc55b865bf9663b1093c2661af6f751ffe1ee475bb28a5"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_BROWSER_OVERLAP_FAILURE.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_BROWSER_OVERLAP_FAILURE.json",
+          "gitBlob": "d450f4dfb6548c515831cd45e0f942d6fdd54b1d",
+          "bytes": 138791,
+          "sha256": "d20d63cd2d90067fc3852a50ea3cbc089d91c245b264f629d3ec2bafbaf10d67"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_NODE_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_NODE_QA.json",
+          "gitBlob": "9ea53b346353636de5a61e9c14edb28562f389f8",
+          "bytes": 1396,
+          "sha256": "8fa09059310daf1ed8e7308810bc60e3aa1d510fb2e02d7a01781b93f7c36820"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_VERIFIED_CHECKPOINT.md",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_VERIFIED_CHECKPOINT.md",
+          "gitBlob": "82fdf80c82eb1d08c2b946944ec819b0f1848581",
+          "bytes": 2035,
+          "sha256": "2d072f6a9e1f93f422e2fefaa01653d3a3113fef69b56a802f1ed83192a941e4"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_WORKER_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_WORKER_QA.json",
+          "gitBlob": "51c3b52d3f6997decfe666b61f588b0e4ffb528e",
+          "bytes": 954,
+          "sha256": "d22bd0e2f68804ba45c3194970c60e5746186528914f5779d1613291a821e68b"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_QA_RUN_LEASE_NODE.log",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_QA_RUN_LEASE_NODE.log",
+          "gitBlob": "703bf9a2eff226fc80f9354bbdc7586294c7cf55",
+          "bytes": 806,
+          "sha256": "41d8861f30932d6ae97ae914c03e9449b2d51409146ac5ec1e44e49ee99ecb74"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_QA_RUN_LEASE_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_QA_RUN_LEASE_QA.json",
+          "gitBlob": "70ab51ec6a84325deb7da91849327d0966f63187",
+          "bytes": 4750,
+          "sha256": "e28437b8b7c56238a5e890759be3c5395bb306d6543ddc41378d74701e4ed5bc"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R4_R14_1_BROWSER_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R4_R14_1_BROWSER_QA.json",
+          "gitBlob": "122da618e5875f95565351ab8e2d453238858f5d",
+          "bytes": 163764,
+          "sha256": "b21a90be821d603b9d69dbb7fd4e9582aa20c7c5b9d17c6a89bccc11d787f0eb"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_UI_AUDIO_R14_1_BROWSER_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_UI_AUDIO_R14_1_BROWSER_QA.json",
+          "gitBlob": "13b894ab96cb4935d422ec62f29f3680a085db37",
+          "bytes": 3020,
+          "sha256": "cef404d9a495a445bd70c009617f9d74f70826b8117d2c0fc4a3bf5e5e712517"
+        }
+      },
+      {
+        "path": "qa/browser-run-lease.mjs",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "qa/browser-run-lease.mjs",
+          "gitBlob": "c47655d2f67b78495a27f014df2b12656e122cee",
+          "bytes": 2498,
+          "sha256": "2b540f7ca97efb1503a50544f362018965a111201694cbfbf462910605be265b"
+        }
+      },
+      {
+        "path": "qa/r14-breakthrough-browser.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "qa/r14-breakthrough-browser.js",
+          "gitBlob": "e41b2669fc233f301e5befc7a64c92b6ed3705d4",
+          "bytes": 24343,
+          "sha256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78"
+        },
+        "after": {
+          "path": "qa/r14-breakthrough-browser.js",
+          "gitBlob": "c6ea69bda39243634682a4cdc0d172421a818042",
+          "bytes": 27840,
+          "sha256": "40ecc3bb1c861eac5d6487135565a3fa08f9edda03115c5217cf78203e700ed1"
+        }
+      },
+      {
+        "path": "qa/site-r4-browser.mjs",
+        "status": "MODIFIED",
+        "before": {
+          "path": "qa/site-r4-browser.mjs",
+          "gitBlob": "c4ec74b32f79820b2d003adc3033d0739b26ac8f",
+          "bytes": 281594,
+          "sha256": "eb54cbdb4ca82d0d53c60fd82cb32518d5ee756c076d284e9223c5146f2c75fc"
+        },
+        "after": {
+          "path": "qa/site-r4-browser.mjs",
+          "gitBlob": "43fbcbf616babc253b53a42ef43b661e4500ae76",
+          "bytes": 284654,
+          "sha256": "6dbaa7cc0863977c2a2e23ab3841bebc988fe6fe5b2e3c9f13d5f15054199531"
+        }
+      },
+      {
+        "path": "tests/breakthrough-receipts.test.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "tests/breakthrough-receipts.test.js",
+          "gitBlob": "a2c7611a80c500b1ac21999cbf391971b7ba4709",
+          "bytes": 18859,
+          "sha256": "a784699d245e02c5a0daa9c113eb732e7acaa463255b1288a7b6024de134aac4"
+        },
+        "after": {
+          "path": "tests/breakthrough-receipts.test.js",
+          "gitBlob": "e6b83c44f76a9c01ee83b47d4f63680989828c5b",
+          "bytes": 19338,
+          "sha256": "728c3bd3d9df6850ebf9bf35434c832076a4c289aa8c961c3ea95c0a282f5940"
+        }
+      },
+      {
+        "path": "tests/browser-run-lease.test.js",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "tests/browser-run-lease.test.js",
+          "gitBlob": "0fcbb0967e5873b3fe4aa66336eb40c22407423e",
+          "bytes": 7468,
+          "sha256": "a22d0288953bdcbf7c23a193fec2709aae477172d48f364f8dc0ddf6322b8c65"
+        }
+      }
+    ],
+    "parallelR15Pinned": [
+      {
+        "path": "dist/boot.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/boot.js",
+          "gitBlob": "4d1d377213b11fd22cd0cc76085b9f6e49ed5c00",
+          "bytes": 2030,
+          "sha256": "ec7ff204555a19d2ffe20c7d3e0ad545c4cb38a64393c47d9e6bb8f1d39b4f31"
+        },
+        "after": {
+          "path": "dist/boot.js",
+          "gitBlob": "6dc93786de38035e90ecfe2d0083cacba37e1d52",
+          "bytes": 2030,
+          "sha256": "71362885eaf054e2ec89133a96530c487b42f559d34223a2825e94d2e58e8746"
+        }
+      },
+      {
+        "path": "dist/game/combat-events.js",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "dist/game/combat-events.js",
+          "gitBlob": "d8b1c9d96d090f99eb29abffa7d135d1bc595d20",
+          "bytes": 6058,
+          "sha256": "24fb072df25e8b687d3bb3e2198f88ff888b3a5968d02d247e05d505bd686422"
+        }
+      },
+      {
+        "path": "dist/game/combat.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/game/combat.js",
+          "gitBlob": "c8853942a4ac6bd2f8b0ca132d1bec9def1fadcf",
+          "bytes": 44121,
+          "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e"
+        },
+        "after": {
+          "path": "dist/game/combat.js",
+          "gitBlob": "ae1c9ef3eb5677e3b1f295689db6af91f920ad8b",
+          "bytes": 45320,
+          "sha256": "aa4acecb6f9112bb8d694bc0bee81745c34a67d7da44cd976b02c903edadb4cf"
+        }
+      },
+      {
+        "path": "dist/game/site-master/combat-stats.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/game/site-master/combat-stats.js",
+          "gitBlob": "8b27105dde306068057879f2045d37526b652bb6",
+          "bytes": 7922,
+          "sha256": "0d076cb7cd708edf78a17f26918a948ecd360c90b9644268308854810833efff"
+        },
+        "after": {
+          "path": "dist/game/site-master/combat-stats.js",
+          "gitBlob": "ca2312c549e5863698db6b99018b5f7d1c8681e2",
+          "bytes": 8016,
+          "sha256": "4e65d4854907f497ef4f3268f109017549d3320a07aa61a75c81aa1da3ae8715"
+        }
+      },
+      {
+        "path": "dist/game/site-master/skill-combat.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/game/site-master/skill-combat.js",
+          "gitBlob": "b9acaa5e01f918de9d4ba38c3dae734d8c305e92",
+          "bytes": 17273,
+          "sha256": "856bf06225c175a8101272f14317521127862dcd78bb504d80fb209330c9e48a"
+        },
+        "after": {
+          "path": "dist/game/site-master/skill-combat.js",
+          "gitBlob": "8e1a69da6856a801d4856acc0c9fc66eb384dad3",
+          "bytes": 17351,
+          "sha256": "99fcdd956b2ca8700fa4d5805986109e1b3bf5551771f600e0e912715e90fb18"
+        }
+      },
+      {
+        "path": "dist/game/storage.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/game/storage.js",
+          "gitBlob": "d0be52bdd9b9d885790c700b08500ba292b18c08",
+          "bytes": 42114,
+          "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135"
+        },
+        "after": {
+          "path": "dist/game/storage.js",
+          "gitBlob": "4d2295f6473528b4abfd43f7e63bddab3084e390",
+          "bytes": 42437,
+          "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa"
+        }
+      },
+      {
+        "path": "dist/game/validate-adventure.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/game/validate-adventure.js",
+          "gitBlob": "5780fb0269dea338c87314a76a82ddca6efa7335",
+          "bytes": 10481,
+          "sha256": "1aecd0000e9c93e57b952f4090fee05a769f781514769ad17abcdc0e10754cc9"
+        },
+        "after": {
+          "path": "dist/game/validate-adventure.js",
+          "gitBlob": "e714a9df6a3201a2810d4a301301e16ece879ff0",
+          "bytes": 10611,
+          "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613"
+        }
+      },
+      {
+        "path": "dist/index.html",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/index.html",
+          "gitBlob": "0f2ba89f5f99dbe1b72185dc34abefe64fbdede6",
+          "bytes": 2312,
+          "sha256": "7937d2540ae4722689d5bafe52dfff5f166cb6363f55e099a88d292674e96d4b"
+        },
+        "after": {
+          "path": "dist/index.html",
+          "gitBlob": "a441bb9e65d07dd942e394d3488c20babf86764b",
+          "bytes": 2312,
+          "sha256": "ea65482a5b278e394fa739431a96e02c81afaf255eb1e56e41bca7d73641d02b"
+        }
+      },
+      {
+        "path": "dist/release.json",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/release.json",
+          "gitBlob": "0c5285ddb6ffe894af22cf14925df619ae6046cc",
+          "bytes": 2283,
+          "sha256": "2c9484c488e6ab5bfb8cadc8b49614f97ef5a11aa265c410cbf60a4b0b165f22"
+        },
+        "after": {
+          "path": "dist/release.json",
+          "gitBlob": "678a09bcbaa1998c3dbaf0ff4f12a0d5a6fa10b1",
+          "bytes": 2325,
+          "sha256": "31e7a3994dca8c148a196484d2c88163a4bb3c645f5c4eab906765a27d888288"
+        }
+      },
+      {
+        "path": "dist/sw.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/sw.js",
+          "gitBlob": "426453b956b0ff23e0888fad231f692bb11ef793",
+          "bytes": 26047,
+          "sha256": "ecca0cdd2d48d5918467a84c720b584489cbd83bbe1e2a35a20f6bacf49c1b9b"
+        },
+        "after": {
+          "path": "dist/sw.js",
+          "gitBlob": "21ea1b3caacd025dea5db958ab6c2f9384cb2e63",
+          "bytes": 26076,
+          "sha256": "4c69a70fa5a2fe3a3c57759df9281f00000f917e8bdfc02bb80b47e7c0e271c2"
+        }
+      },
+      {
+        "path": "dist/ui/cultivate-view.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/ui/cultivate-view.js",
+          "gitBlob": "8071ddedaade70c0a386243f617647e9cfe6acbe",
+          "bytes": 11256,
+          "sha256": "5f83d180d14abbf4c9a89703fd0e61c3dcbb68d026f580d14ebe03459615f1d5"
+        },
+        "after": {
+          "path": "dist/ui/cultivate-view.js",
+          "gitBlob": "adb97bdc7cea93f73b8a586efc1afa993d01e402",
+          "bytes": 11299,
+          "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac"
+        }
+      },
+      {
+        "path": "docs/SITES_RUNTIME_MANIFEST.json",
+        "status": "MODIFIED",
+        "before": {
+          "path": "docs/SITES_RUNTIME_MANIFEST.json",
+          "gitBlob": "1591eae5c2273b51d4ac88f2d2b8ef448ba2c3d2",
+          "bytes": 104245,
+          "sha256": "2bd89b39a55425fdd4ff6b81afdc2df660d107d7460c2e0864ecfaf70fbd006c"
+        },
+        "after": {
+          "path": "docs/SITES_RUNTIME_MANIFEST.json",
+          "gitBlob": "945547a4e16d390d5ba108ffd092dc72e293a540",
+          "bytes": 104401,
+          "sha256": "495f6e2516f24638b0a9b2c039d1e20203a9d4ab81f85ecc323af2872c8f7c45"
+        }
+      },
+      {
+        "path": "docs/master-v32/R14_1_PRIVATE_PREVIEW_DEPLOYED_CHECKPOINT.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/R14_1_PRIVATE_PREVIEW_DEPLOYED_CHECKPOINT.json",
+          "gitBlob": "73235bc7cf3412065790df02c2f95e903069b474",
+          "bytes": 2166,
+          "sha256": "d63e40def1f916a3674babd28256b49f573a694347fced0392c60eec36303925"
+        }
+      },
+      {
+        "path": "docs/master-v32/R14_LANE_EVIDENCE_MAP.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/R14_LANE_EVIDENCE_MAP.json",
+          "gitBlob": "4db2d4169c6d2d249332dcfa7ee90da8f3e69598",
+          "bytes": 35279,
+          "sha256": "eb22afbcd05cd65ec2699d59dd92a7830825f529ff8804b9f1638fb724903e40"
+        }
+      },
+      {
+        "path": "docs/master-v32/R14_LANE_EVIDENCE_MAP.md",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/R14_LANE_EVIDENCE_MAP.md",
+          "gitBlob": "7c158983c666e895bef23efcc3ac3a2fc511cabe",
+          "bytes": 26388,
+          "sha256": "967ca2bf8788402527e462948824deb4a3c50dac69bfc47c1cd5a2e0984d6f81"
+        }
+      },
+      {
+        "path": "docs/master-v32/RESUME_MASTER_CHECKPOINT.json",
+        "status": "MODIFIED",
+        "before": {
+          "path": "docs/master-v32/RESUME_MASTER_CHECKPOINT.json",
+          "gitBlob": "6a20d1302e0dcbcac7f2cba5cff7647052003e63",
+          "bytes": 15297,
+          "sha256": "262492b2fda099a142b46c5323b9e71952f4760ff1a4043943cb9ce61857216e"
+        },
+        "after": {
+          "path": "docs/master-v32/RESUME_MASTER_CHECKPOINT.json",
+          "gitBlob": "bcd453214af368359a27f93b1ba8725569ab9f23",
+          "bytes": 17918,
+          "sha256": "83c05791c758806376ec6a20f9181d38d1ba3bf52bc1f79de99d4c232654d034"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_COMBAT_EVENTS_R15.md",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_COMBAT_EVENTS_R15.md",
+          "gitBlob": "4f3a4fab3e2d1c6a39a1207ef2957489739afe8a",
+          "bytes": 11921,
+          "sha256": "05789cb79796b4158b314dacce26dd476048dc2629d9099a69e063f8748663da"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_COMBAT_EVENTS_R15_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_COMBAT_EVENTS_R15_QA.json",
+          "gitBlob": "fff770637cc35b0b9d8355058f7e6de8a23e6b4d",
+          "bytes": 7436,
+          "sha256": "04aa8a1d29931cc41287ca0671dca4895e48b76f11defc70606b4cae1358767c"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_BROWSER_FIRST_FAILURE_SUMMARY.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_BROWSER_FIRST_FAILURE_SUMMARY.json",
+          "gitBlob": "90403bee51d987425590a1115ef7b67273d58958",
+          "bytes": 1030,
+          "sha256": "0100eb0583d89df2fa0416d30df21823f1b39ef9ba5b5226329955e405108943"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_BROWSER_LEASE_GUARD_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_BROWSER_LEASE_GUARD_QA.json",
+          "gitBlob": "64ecbd6a4e2216dfc2b66ce7c4ce0f05548c402c",
+          "bytes": 848,
+          "sha256": "55950abef8c37582cedc55b865bf9663b1093c2661af6f751ffe1ee475bb28a5"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_BROWSER_OVERLAP_FAILURE.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_BROWSER_OVERLAP_FAILURE.json",
+          "gitBlob": "d450f4dfb6548c515831cd45e0f942d6fdd54b1d",
+          "bytes": 138791,
+          "sha256": "d20d63cd2d90067fc3852a50ea3cbc089d91c245b264f629d3ec2bafbaf10d67"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_NODE_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_NODE_QA.json",
+          "gitBlob": "9ea53b346353636de5a61e9c14edb28562f389f8",
+          "bytes": 1396,
+          "sha256": "8fa09059310daf1ed8e7308810bc60e3aa1d510fb2e02d7a01781b93f7c36820"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_VERIFIED_CHECKPOINT.md",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_VERIFIED_CHECKPOINT.md",
+          "gitBlob": "82fdf80c82eb1d08c2b946944ec819b0f1848581",
+          "bytes": 2035,
+          "sha256": "2d072f6a9e1f93f422e2fefaa01653d3a3113fef69b56a802f1ed83192a941e4"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_1_WORKER_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_1_WORKER_QA.json",
+          "gitBlob": "51c3b52d3f6997decfe666b61f588b0e4ffb528e",
+          "bytes": 954,
+          "sha256": "d22bd0e2f68804ba45c3194970c60e5746186528914f5779d1613291a821e68b"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_QA_RUN_LEASE_NODE.log",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_QA_RUN_LEASE_NODE.log",
+          "gitBlob": "703bf9a2eff226fc80f9354bbdc7586294c7cf55",
+          "bytes": 806,
+          "sha256": "41d8861f30932d6ae97ae914c03e9449b2d51409146ac5ec1e44e49ee99ecb74"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R14_QA_RUN_LEASE_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R14_QA_RUN_LEASE_QA.json",
+          "gitBlob": "70ab51ec6a84325deb7da91849327d0966f63187",
+          "bytes": 4750,
+          "sha256": "e28437b8b7c56238a5e890759be3c5395bb306d6543ddc41378d74701e4ed5bc"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R15_FIRST_NODE_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R15_FIRST_NODE_QA.json",
+          "gitBlob": "d0dd71e6e646b6e7e4e9d3f450b8fdc5e56d7ca4",
+          "bytes": 789,
+          "sha256": "846e776f61aa5b0b7f4f87894f28351081d5f43108f31db4242cf1cccdeed6ad"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R15_FIRST_NODE_QA.log",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R15_FIRST_NODE_QA.log",
+          "gitBlob": "53708b168b5a1c5b3cf3411a17999b97d4484358",
+          "bytes": 132017,
+          "sha256": "f4af84a0919adebb300e6baa3fb2d6bd2af36a2c5d5cdb0dd7031346d49c9e15"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R15_NODE_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R15_NODE_QA.json",
+          "gitBlob": "6f4b5cf94dcb8f2e868dff4fdda502cd6737e56b",
+          "bytes": 1113,
+          "sha256": "dadca8cf76cc0e5f1416c6b418767e0fbc68ed0fb82fbd14d6b5131c7f8139cf"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R15_NODE_QA.log",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R15_NODE_QA.log",
+          "gitBlob": "77d2c8ab844e5cfb22974e43a63302a1933bd94b",
+          "bytes": 129552,
+          "sha256": "35297a3859a559dd058590555f3785ddd1466c7f4bebb65ce985e9dba01e3309"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R15_WORKER_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R15_WORKER_QA.json",
+          "gitBlob": "1d2c6863baab8b64d2939b311984b98a8e6f2a96",
+          "bytes": 952,
+          "sha256": "12446fbb2faac074639298c06385ff79115428aa2ecd92adcf779fca1f2b590e"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_R4_R14_1_BROWSER_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_R4_R14_1_BROWSER_QA.json",
+          "gitBlob": "122da618e5875f95565351ab8e2d453238858f5d",
+          "bytes": 163764,
+          "sha256": "b21a90be821d603b9d69dbb7fd4e9582aa20c7c5b9d17c6a89bccc11d787f0eb"
+        }
+      },
+      {
+        "path": "docs/master-v32/SITE_UI_AUDIO_R14_1_BROWSER_QA.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/SITE_UI_AUDIO_R14_1_BROWSER_QA.json",
+          "gitBlob": "13b894ab96cb4935d422ec62f29f3680a085db37",
+          "bytes": 3020,
+          "sha256": "cef404d9a495a445bd70c009617f9d74f70826b8117d2c0fc4a3bf5e5e712517"
+        }
+      },
+      {
+        "path": "docs/master-v32/evidence/r15/COMBAT_EVENTS_BROWSER_FIXTURES_NODE.log",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/evidence/r15/COMBAT_EVENTS_BROWSER_FIXTURES_NODE.log",
+          "gitBlob": "3f621f7fa6846427dc34c58f718c709981b4f62f",
+          "bytes": 358,
+          "sha256": "80d969ec9e822205e1527f8356a3025c84ce44487ed113d935d530ec1804b535"
+        }
+      },
+      {
+        "path": "docs/master-v32/evidence/r15/COMBAT_EVENTS_CAMPAIGN_COMPAT_TESTS.log",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/evidence/r15/COMBAT_EVENTS_CAMPAIGN_COMPAT_TESTS.log",
+          "gitBlob": "b8276e6848486d1b622cb4566726dce42439f714",
+          "bytes": 3344,
+          "sha256": "ffe2e1e076fe7d3dc506b668f2abd29fa2837be31486efd48895dab3d989a88d"
+        }
+      },
+      {
+        "path": "docs/master-v32/evidence/r15/COMBAT_EVENTS_CAMPAIGN_PRE_FIX.log",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/evidence/r15/COMBAT_EVENTS_CAMPAIGN_PRE_FIX.log",
+          "gitBlob": "fd3d4f4b5a1f61f7463705b5c3bef2813841583c",
+          "bytes": 2599,
+          "sha256": "d23557b9d2216ea11855e2665900601f8b0e88127bf04b17ef0a1d514ed817e9"
+        }
+      },
+      {
+        "path": "docs/master-v32/evidence/r15/COMBAT_EVENTS_TARGETED_TESTS.log",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/evidence/r15/COMBAT_EVENTS_TARGETED_TESTS.log",
+          "gitBlob": "3ceca7fbb11ba92b52e355f65055af1948cc7470",
+          "bytes": 9779,
+          "sha256": "8f735abc2cc770bf24485c9cb53ccb3b87b947c50c9dbf99e05761fab0eb7d11"
+        }
+      },
+      {
+        "path": "docs/master-v32/evidence/r15/COMBAT_ROOT_EVENT_BASELINE.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "docs/master-v32/evidence/r15/COMBAT_ROOT_EVENT_BASELINE.json",
+          "gitBlob": "5f118f98153abab75be4fb980425bec845f23c86",
+          "bytes": 2748,
+          "sha256": "52d7695c5b4398f5aca1252fb07c31a0588a97f2ffc877b28f08e344af038e1d"
+        }
+      },
+      {
+        "path": "qa/browser-run-lease.mjs",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "qa/browser-run-lease.mjs",
+          "gitBlob": "c47655d2f67b78495a27f014df2b12656e122cee",
+          "bytes": 2498,
+          "sha256": "2b540f7ca97efb1503a50544f362018965a111201694cbfbf462910605be265b"
+        }
+      },
+      {
+        "path": "qa/r14-breakthrough-browser.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "qa/r14-breakthrough-browser.js",
+          "gitBlob": "e41b2669fc233f301e5befc7a64c92b6ed3705d4",
+          "bytes": 24343,
+          "sha256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78"
+        },
+        "after": {
+          "path": "qa/r14-breakthrough-browser.js",
+          "gitBlob": "c6ea69bda39243634682a4cdc0d172421a818042",
+          "bytes": 27840,
+          "sha256": "40ecc3bb1c861eac5d6487135565a3fa08f9edda03115c5217cf78203e700ed1"
+        }
+      },
+      {
+        "path": "qa/r15-combat-events-browser.js",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "qa/r15-combat-events-browser.js",
+          "gitBlob": "3e8ab13e88ba8e508bf3676bdf735a7c6bfe4b5d",
+          "bytes": 14086,
+          "sha256": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44"
+        }
+      },
+      {
+        "path": "qa/site-r4-browser.mjs",
+        "status": "MODIFIED",
+        "before": {
+          "path": "qa/site-r4-browser.mjs",
+          "gitBlob": "c4ec74b32f79820b2d003adc3033d0739b26ac8f",
+          "bytes": 281594,
+          "sha256": "eb54cbdb4ca82d0d53c60fd82cb32518d5ee756c076d284e9223c5146f2c75fc"
+        },
+        "after": {
+          "path": "qa/site-r4-browser.mjs",
+          "gitBlob": "04cec5f1707b88b301899e0590265a25b72486c1",
+          "bytes": 285473,
+          "sha256": "ec224126fd527e3bc80b4a318f1748bc6284cf5c9c9fde9799a72e6d9b101c32"
+        }
+      },
+      {
+        "path": "tests/breakthrough-receipts.test.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "tests/breakthrough-receipts.test.js",
+          "gitBlob": "a2c7611a80c500b1ac21999cbf391971b7ba4709",
+          "bytes": 18859,
+          "sha256": "a784699d245e02c5a0daa9c113eb732e7acaa463255b1288a7b6024de134aac4"
+        },
+        "after": {
+          "path": "tests/breakthrough-receipts.test.js",
+          "gitBlob": "e6b83c44f76a9c01ee83b47d4f63680989828c5b",
+          "bytes": 19338,
+          "sha256": "728c3bd3d9df6850ebf9bf35434c832076a4c289aa8c961c3ea95c0a282f5940"
+        }
+      },
+      {
+        "path": "tests/browser-run-lease.test.js",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "tests/browser-run-lease.test.js",
+          "gitBlob": "5fd7bbdc5ef7f3eb8d03fccd7882d09c7e899ff5",
+          "bytes": 7603,
+          "sha256": "b5df9076ef400bc1d807f994c9aef0d9e9a99349dd0d212a68f0eaad1f3dea40"
+        }
+      },
+      {
+        "path": "tests/combat-events.test.js",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "tests/combat-events.test.js",
+          "gitBlob": "d77fe1ed69f4fcce2ad77526d1c79a1829a9b8d9",
+          "bytes": 14277,
+          "sha256": "4f87956a3f874fc2c2703f4b9dd6ed7c60dbf7054553622c9b7d78d659b05c43"
+        }
+      },
+      {
+        "path": "tests/fixtures/combat-events-r15-baseline.json",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "tests/fixtures/combat-events-r15-baseline.json",
+          "gitBlob": "ec7ad57015252c4140a4b5eccd1145f5690f03b2",
+          "bytes": 1788,
+          "sha256": "5bdf339c08b89fe7198f21ffc629cfda481cc990657b7f9f3abc5586bbbb483e"
+        }
+      },
+      {
+        "path": "tests/helpers/combat-event-fixture.js",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "tests/helpers/combat-event-fixture.js",
+          "gitBlob": "00aeac30f01b707f214c1994d7291915e73fe00a",
+          "bytes": 3629,
+          "sha256": "e275543265beb9714a4d8965257a5505adb5f60b5e7bbc950aa40e81aa75a686"
+        }
+      },
+      {
+        "path": "tests/site-campaign-receipts.test.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "tests/site-campaign-receipts.test.js",
+          "gitBlob": "4170ace95d36a011927e6cc215b83c9ceabb8a08",
+          "bytes": 5940,
+          "sha256": "19f18ac0e9412805f31cd80af00e7cf1fb9db4bb024187ed257a61557fd91adb"
+        },
+        "after": {
+          "path": "tests/site-campaign-receipts.test.js",
+          "gitBlob": "df49f2024f4644fc7146d0bf2320a6a3e631e64b",
+          "bytes": 7041,
+          "sha256": "4cfa87e5d487b8f4936c92e770f3403b725b7c6cd759b907e0922df4a16ab95a"
+        }
+      },
+      {
+        "path": "tests/site-combat-events-browser-fixture.test.js",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "tests/site-combat-events-browser-fixture.test.js",
+          "gitBlob": "3d8f39b23a5e7dfc8730884d1b7850e5ff1c7834",
+          "bytes": 2863,
+          "sha256": "71bdd978aafd34fde23d78ff391fc58753a552561751343b191da74d19a9c3e8"
+        }
+      }
+    ]
+  },
+  "runtimeSources": {
+    "previousParallelR14": {
+      "sha256": "e82e4a3f70f99645df2936261a3a38301a5569fca93a31065c8b6ae7aea6feaa",
+      "files": 638
+    },
+    "observedPreviewSource": {
+      "sha256": "abbc26dfa5ffefec03b61ec8fe9d088cf0396d17447a04fbe2cb46b46db55569",
+      "files": 638
+    },
+    "parallelR14Pinned": {
+      "sha256": "73b6a19ddae01a58c44557670556c9746277475b6de336f6c648bb4bb1093adb",
+      "files": 638
+    },
+    "parallelR15Pinned": {
+      "sha256": "c382013209c0500bac23911b7a1cc8d1b644b9f80b287896fa2deface49e3e81",
+      "files": 639
+    },
+    "ourR14": {
+      "sha256": "fed184fe87d25e88b32293268e8ec9e771b2d4439fcbe266e2d40862b97c6c0f",
+      "files": 628
+    }
+  },
+  "sourceBinding458681": {
+    "status": "RESOLVED_TO_FETCHED_PARALLEL_COMMIT",
+    "observedSourceSHA": "458681ee4b5ba2012dd72f4cb8c0fadeeae7bf4a",
+    "observedRuntime": {
+      "sha256": "abbc26dfa5ffefec03b61ec8fe9d088cf0396d17447a04fbe2cb46b46db55569",
+      "files": 638
+    },
+    "recomputedRuntime": {
+      "sha256": "abbc26dfa5ffefec03b61ec8fe9d088cf0396d17447a04fbe2cb46b46db55569",
+      "files": 638
+    },
+    "observedHarnessSHA256": "eb54cbdb4ca82d0d53c60fd82cb32518d5ee756c076d284e9223c5146f2c75fc",
+    "recomputedHarnessSHA256": "eb54cbdb4ca82d0d53c60fd82cb32518d5ee756c076d284e9223c5146f2c75fc",
+    "allThreeSourceIdentifiersMatch": true,
+    "observedRelease": "0.4.27-site-r4-r14.1",
+    "ancestorOfPinnedR14": true,
+    "originalSanitizedEvidence": {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r13/docs/master-v32/evidence/r13/R13_PREVIEW_BINDING_SANITIZED.json",
+      "sha256": "3f429a5208ec75cedbc468cc7ef6eb40aa586a82c5719b65a180d74c9269222a",
+      "changed": false
+    },
+    "foreignRun": {
+      "groups": 137,
+      "passed": 125,
+      "failed": 12,
+      "assignedToOurSource": false
+    },
+    "routeOwnershipStatus": "BLOCKED_UNRESOLVED",
+    "scope": "This resolves which Git tree and harness were served. It does not establish or repair the shared managed preview/lock owner, and is not a new browser acceptance run."
+  },
+  "preparedQuoteAndReceiptPolicy": {
+    "receiptModuleByteIdenticalFromPrevious": true,
+    "engineByteIdenticalFromPrevious": true,
+    "receiptFile": {
+      "path": "dist/game/breakthrough-receipts.js",
+      "gitBlob": "7a77e90febd3cc9779e88aa9d1c70ee3493e100f",
+      "bytes": 9016,
+      "sha256": "febc19440825a4914a10cb096e63b267c86cab62f163f39b3e722554da8039c3"
+    },
+    "preparedQuoteFixedUpstream": true,
+    "preparedQuoteExactExpression": "advanceInfo(c,c.dao.breakthroughs?.prepared?.minGrade??1)",
+    "quoteFixCommit": "bb61f8a9993170b9130b0e5331de92d65e0d7910",
+    "quoteFixMatchesReviewed565Clause": true,
+    "quoteChangeScope": "Only cultivation view uses the prepared grade; chance quote display correction is present.",
+    "minGrade6ContractFixedUpstream": false,
+    "minGradeBoundaryEvidence": [
+      {
+        "line": 30,
+        "source": "if(!obj(r)||!text(r.ownerId,1,100)||!int(r.serial,1,state.serial)||!int(r.revision,1,state.revision)||!int(txNumber(r.id),1,r.revision)||!time(r.at)||!int(r.minGrade,1,5)||!text(r.signature,1)||!position(r.from)||!position(r.to)||typeof r.success!=='boolean'||!obj(r.spent)||!decimal(r.spent.qi)||!decimal(r.spent.stones)||!items(r.spent.items)||!inputsValid(r.spent.inputs,r.spent.items))return false;"
+      },
+      {
+        "line": 40,
+        "source": "return p===null||obj(p)&&text(p.ownerId,1,100)&&p.revision===s.revision&&p.revision>(s.receipts[0]?.revision||0)&&txNumber(p.id)===p.revision&&time(p.at)&&int(p.minGrade,1,5)&&text(p.signature,1)&&position(p.from);"
+      },
+      {
+        "line": 63,
+        "source": "if(expectedRevision!==s.revision||!int(minGrade,1,5)||!time(now))throw Error('Lần chuẩn bị đã thay đổi. Hãy xem lại đột phá.');"
+      },
+      {
+        "line": 77,
+        "source": "if(!time(now)||!int(minGrade,1,5))throw Error('Thời điểm hoặc phẩm đan không hợp lệ.');"
+      }
+    ],
+    "minGradeConclusion": "The receipt module still bounds grades to1..5; parent/scope own the minGrade6 compatibility fix. No probe was rerun in this read-only audit."
+  },
+  "assets": {
+    "before": 429,
+    "after": 429,
+    "all429OriginalImageBytesEqual": true,
+    "counts": {
+      "svg": 377,
+      "webp": 50,
+      "png": 2
+    },
+    "newDedicatedBear": false,
+    "newHydra": false,
+    "enemyMap": {
+      "path": "dist/ui/enemy-portrait-map.js",
+      "gitBlob": "e1caacdc1cff3bc7e2e85ecaea8c554da7e03ccc",
+      "bytes": 340,
+      "sha256": "357523126bc6c534269d0c107e10d6f046a4bb75686389476309c1ee77d19f0d"
+    },
+    "enemyMapByteIdenticalFromPrevious": true,
+    "scope": "No new physical art or enemy mapping in either pinned tip. Existing shared-role/family art remains valid."
+  },
+  "chapters": {
+    "sevenReusedModuleFilesUnchangedAtBothNewTips": true,
+    "files": [
+      {
+        "path": "dist/game/site-master/ember-story-copy.js",
+        "gitBlob": "2880ad6fe7b19aec65993cacdeed6e2f372b445e",
+        "bytes": 5145,
+        "sha256": "283b940b9db1e1a22619818be2a80ed75bff0668f2e0e3a202ecfd3e13aeb2e2"
+      },
+      {
+        "path": "dist/game/site-master/glacier-story-copy.js",
+        "gitBlob": "3a7b926803a2edc4181f14f05cba9665c0b712c3",
+        "bytes": 5228,
+        "sha256": "cd1ef638969cb620a52156a4e73f8826e9d5526942dc071b5dd35aa112618c60"
+      },
+      {
+        "path": "dist/game/site-master/shadow-story-copy.js",
+        "gitBlob": "92fb9fb8ef5280fc3e63c322c909dc01329d2d71",
+        "bytes": 5179,
+        "sha256": "9bf6ac9361f9b5908651aa931ae4a8e9241aac5c338dfc8ef391f3f6bb4ccf4e"
+      },
+      {
+        "path": "dist/game/site-master/sea-story-copy.js",
+        "gitBlob": "5c541fcbfa3a1b292d486d47498cccdbb4cf3e87",
+        "bytes": 5288,
+        "sha256": "b507c7a392086607f7e5a1458c3e62d83f649451ff65a9d4ec8692f4a60ddeb6"
+      },
+      {
+        "path": "dist/game/site-master/battlefield-story-copy.js",
+        "gitBlob": "f7063b99f076b6a413fe2d42a37bca5304cdfd58",
+        "bytes": 5396,
+        "sha256": "30cd1c40fb19ec7b29aec035a42c1d65fededdc75ab979d845f47bb75162d9d3"
+      },
+      {
+        "path": "dist/game/site-master/abyss-story-copy.js",
+        "gitBlob": "fc3d48e04d53074b6770ba4fd9ea8d0dd42fde1e",
+        "bytes": 5345,
+        "sha256": "4772a59db5384d97112302c10632159e324b8a006cbfa640aef03de245ad736e"
+      },
+      {
+        "path": "dist/game/site-master/altar-story-copy.js",
+        "gitBlob": "0a8fe4d4a86c3ba840da39876ac0a78cb841b337",
+        "bytes": 5370,
+        "sha256": "66026d3d7301b73efe22ef9928ed7adc0d6b0b7749398ee3782e0eb7a29187f2"
+      }
+    ],
+    "ourComponent": "c723750dedf9a8716a0cad26097775464b27238c",
+    "ourHistoricalBossAdapter": "fe94d3f16c6057c3b98a9e903e581ef9b27697ab"
+  },
+  "combatEvents": {
+    "status": "PENDING_REVIEW_NOT_IMPORTED",
+    "declaredStatus": "CANONICAL_ROOT_PREREQUISITE_NODE_VERIFIED_COMBAT_AUDIO_NOT_IMPLEMENTED",
+    "specId": "R4-19-18",
+    "newOwner": "dist/game/combat-events.js",
+    "newOwnerHash": {
+      "path": "dist/game/combat-events.js",
+      "gitBlob": "d8b1c9d96d090f99eb29abffa7d135d1bc595d20",
+      "bytes": 6058,
+      "sha256": "24fb072df25e8b687d3bb3e2198f88ff888b3a5968d02d247e05d505bd686422"
+    },
+    "changedProducersAndReaders": [
+      {
+        "path": "dist/game/combat-events.js",
+        "status": "ADDED",
+        "before": null,
+        "after": {
+          "path": "dist/game/combat-events.js",
+          "gitBlob": "d8b1c9d96d090f99eb29abffa7d135d1bc595d20",
+          "bytes": 6058,
+          "sha256": "24fb072df25e8b687d3bb3e2198f88ff888b3a5968d02d247e05d505bd686422"
+        }
+      },
+      {
+        "path": "dist/game/combat.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/game/combat.js",
+          "gitBlob": "c8853942a4ac6bd2f8b0ca132d1bec9def1fadcf",
+          "bytes": 44121,
+          "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e"
+        },
+        "after": {
+          "path": "dist/game/combat.js",
+          "gitBlob": "ae1c9ef3eb5677e3b1f295689db6af91f920ad8b",
+          "bytes": 45320,
+          "sha256": "aa4acecb6f9112bb8d694bc0bee81745c34a67d7da44cd976b02c903edadb4cf"
+        }
+      },
+      {
+        "path": "dist/game/site-master/combat-stats.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/game/site-master/combat-stats.js",
+          "gitBlob": "8b27105dde306068057879f2045d37526b652bb6",
+          "bytes": 7922,
+          "sha256": "0d076cb7cd708edf78a17f26918a948ecd360c90b9644268308854810833efff"
+        },
+        "after": {
+          "path": "dist/game/site-master/combat-stats.js",
+          "gitBlob": "ca2312c549e5863698db6b99018b5f7d1c8681e2",
+          "bytes": 8016,
+          "sha256": "4e65d4854907f497ef4f3268f109017549d3320a07aa61a75c81aa1da3ae8715"
+        }
+      },
+      {
+        "path": "dist/game/site-master/skill-combat.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/game/site-master/skill-combat.js",
+          "gitBlob": "b9acaa5e01f918de9d4ba38c3dae734d8c305e92",
+          "bytes": 17273,
+          "sha256": "856bf06225c175a8101272f14317521127862dcd78bb504d80fb209330c9e48a"
+        },
+        "after": {
+          "path": "dist/game/site-master/skill-combat.js",
+          "gitBlob": "8e1a69da6856a801d4856acc0c9fc66eb384dad3",
+          "bytes": 17351,
+          "sha256": "99fcdd956b2ca8700fa4d5805986109e1b3bf5551771f600e0e912715e90fb18"
+        }
+      },
+      {
+        "path": "dist/game/storage.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/game/storage.js",
+          "gitBlob": "d0be52bdd9b9d885790c700b08500ba292b18c08",
+          "bytes": 42114,
+          "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135"
+        },
+        "after": {
+          "path": "dist/game/storage.js",
+          "gitBlob": "4d2295f6473528b4abfd43f7e63bddab3084e390",
+          "bytes": 42437,
+          "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa"
+        }
+      },
+      {
+        "path": "dist/game/validate-adventure.js",
+        "status": "MODIFIED",
+        "before": {
+          "path": "dist/game/validate-adventure.js",
+          "gitBlob": "5780fb0269dea338c87314a76a82ddca6efa7335",
+          "bytes": 10481,
+          "sha256": "1aecd0000e9c93e57b952f4090fee05a769f781514769ad17abcdc0e10754cc9"
+        },
+        "after": {
+          "path": "dist/game/validate-adventure.js",
+          "gitBlob": "e714a9df6a3201a2810d4a301301e16ece879ff0",
+          "bytes": 10611,
+          "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613"
+        }
+      }
+    ],
+    "declaredBudgets": {
+      "rootReceipts": 64,
+      "managedCastsPerRoot": 32,
+      "cueTypes": 9
+    },
+    "declaredTargetedNode": {
+      "command": "node --test --test-concurrency=1 tests/combat-events.test.js tests/master-skills-runtime.test.js tests/sites-master-combat.test.js tests/site-legacy-skill-resources.test.js tests/pham-gioi-battle-records.test.js tests/pham-gioi-save-boundaries.test.js tests/pham-gioi-five-pack-save.test.js tests/sites-beta-storage-offline.test.js tests/sites-beta-gameplay-golden.test.js",
+      "tests": 92,
+      "passed": 92,
+      "failed": 0,
+      "newCases": 21
+    },
+    "declaredNotClaimed": [
+      "R4-19-18 DONE",
+      "combat audio toggle or mixer",
+      "trusted browser gesture or max-four-voices playback",
+      "browser IndexedDB atomicity",
+      "browser performance",
+      "full suite/build/CI/deployment"
+    ],
+    "independentReviewHere": false,
+    "reason": "New durable optional combat-event journal, producers and reader fences require separate semantics/cross-reader review before they can be used as a stable audio event feed. Not part of our R15 narrative/art component."
+  },
+  "storedNodeReports": [
+    {
+      "file": {
+        "path": "docs/master-v32/SITE_R14_1_NODE_QA.json",
+        "gitBlob": "9ea53b346353636de5a61e9c14edb28562f389f8",
+        "bytes": 1396,
+        "sha256": "8fa09059310daf1ed8e7308810bc60e3aa1d510fb2e02d7a01781b93f7c36820"
+      },
+      "declared": {
+        "status": "PASS",
+        "tests": 1212,
+        "passed": 1212,
+        "failed": 0,
+        "skipped": 0,
+        "release_id": "0.4.27-site-r4-r14.1",
+        "runtime_sha256": "29538bb286f49f561951a9780dcfc052bb3928d2d89115946c85d29d6fd4cc21"
+      },
+      "rerunHere": false
+    },
+    {
+      "file": {
+        "path": "docs/master-v32/SITE_R15_NODE_QA.json",
+        "gitBlob": "6f4b5cf94dcb8f2e868dff4fdda502cd6737e56b",
+        "bytes": 1113,
+        "sha256": "dadca8cf76cc0e5f1416c6b418767e0fbc68ed0fb82fbd14d6b5131c7f8139cf"
+      },
+      "declared": {
+        "status": "PASS",
+        "tests": 1236,
+        "passed": 1236,
+        "failed": 0,
+        "skipped": 0,
+        "release_id": "0.4.27-site-r4-r15",
+        "runtime_sha256": "f3c696ed1dcc5b703329784385a0bdb2e879de57ad30c1102aa3dff8d1e4ed27"
+      },
+      "rerunHere": false
+    }
+  ],
+  "nativeFetchReceipt": {
+    "path": "/workspace/scratch/1f6a0ee39d00/release-audit/SITE_NATIVE_BRANCH_FETCH_R14_R15_NEXT.json",
+    "sha256": "fdc3b0d2675513c5b26be758459b802b4e646ef1ab1df529b0c829126bbe21b5"
+  },
+  "latestObservedButNotFetched": "2f0efcc1f8ad90eb732c00c91eaa30b92f24b4c0",
+  "stopBoundary": "Do not chase2f0 or newer tips without a new bounded task. Do not operate managed preview locks/routes.",
+  "preservation": {
+    "olderAuditRefsUnchanged": true,
+    "olderAuditReportsUnchanged": true,
+    "primaryCheckoutChanged": false,
+    "remoteRefChanged": false,
+    "merge": false,
+    "cherryPick": false,
+    "newImagesGenerated": false,
+    "testsExecuted": false,
+    "browserExecuted": false,
+    "publication": false
+  },
+  "fullR4AcceptanceCertified": false
+}

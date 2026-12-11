@@ -1,0 +1,442 @@
+{
+  "taskId": "SITE-R16-VILLAGE-SIDE-01",
+  "status": "COMPONENT_VERIFIED_INTEGRATION_PENDING",
+  "observedAt": "2026-12-11T06:15:03Z",
+  "baseSha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "observedHead": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "sourceBinding": "Verified worktree file hashes below; immutable component SHA is recorded in the handoff after commit.",
+  "authorizedScope": "Exactly 30 existing realm-0 side quest names/descriptions, expanded from the earlier six-row eligibility pilot by the current parent work assignment; no new gameplay scope.",
+  "scopeIds": [
+    "master.quest.00.side.01",
+    "master.quest.00.side.02",
+    "master.quest.00.side.03",
+    "master.quest.00.side.04",
+    "master.quest.00.side.05",
+    "master.quest.00.side.06",
+    "master.quest.00.side.07",
+    "master.quest.00.side.08",
+    "master.quest.00.side.09",
+    "master.quest.00.side.10",
+    "master.quest.00.side.11",
+    "master.quest.00.side.12",
+    "master.quest.00.side.13",
+    "master.quest.00.side.14",
+    "master.quest.00.side.15",
+    "master.quest.00.side.16",
+    "master.quest.00.side.17",
+    "master.quest.00.side.18",
+    "master.quest.00.side.19",
+    "master.quest.00.side.20",
+    "master.quest.00.side.21",
+    "master.quest.00.side.22",
+    "master.quest.00.side.23",
+    "master.quest.00.side.24",
+    "master.quest.00.side.25",
+    "master.quest.00.side.26",
+    "master.quest.00.side.27",
+    "master.quest.00.side.28",
+    "master.quest.00.side.29",
+    "master.quest.00.side.30"
+  ],
+  "runtimeOwners": [
+    "dist/game/site-master/campaign-catalog.js",
+    "dist/game/site-master/village-side-story-copy.js"
+  ],
+  "files": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 5487,
+      "sha256": "c28b07b60cea46e0bf5ba18e88e1f80e930f9ff6ce65a329ec27265b217a8da5"
+    },
+    {
+      "path": "dist/game/site-master/village-side-story-copy.js",
+      "bytes": 7785,
+      "sha256": "5ee1cf55b44a04a544db35b469045a1b2521bb969b8125b4813a854f0463541e"
+    },
+    {
+      "path": "tests/site-village-side-story-copy.test.js",
+      "bytes": 13091,
+      "sha256": "bbcc492a34553ca278e3e43a618dafc61219d823e88f1593955d73646df8dbd0"
+    },
+    {
+      "path": "tests/helpers/village-side-story-contract.js",
+      "bytes": 2663,
+      "sha256": "407f2b677f3567b6acd8986f1bedd47dbde8e0d4f5f403f867fa2560d8e5ad37"
+    },
+    {
+      "path": "tests/helpers/village-side-story-fixture.js",
+      "bytes": 3538,
+      "sha256": "85be819418c19e107d884b44572e1989412ba1a54946d2f1d34ea2cd03333edc"
+    },
+    {
+      "path": "tests/fixtures/site-village-side-baseline.json",
+      "bytes": 87481,
+      "sha256": "dd904e811729d125a315242a9621d8dcc3c303fefda42cc28ca7939b2b30110c"
+    },
+    {
+      "path": "tests/fixtures/site-village-side-canonical-before.json",
+      "bytes": 56902,
+      "sha256": "455c8efb85eaea32d522b89eee4d543a864e5459bb9ad7d51d8810f7e88f2f3b"
+    }
+  ],
+  "fileSetDigest": "c2f8ad77969fb6e7260644ac8b3f1ab0429ec7bb294a0d43e1563112822d253e",
+  "preserved": {
+    "all550Mechanics": "5ce4f3c7d52fb65f4c3dbcbb5aa02a9ee7dfe9b64bbdd36974ad202abc6dea3c",
+    "all220Main": "ba7db2523920ed02ee385a0060215929986ed04a1b62ba215b1146131ac38dad",
+    "all300OtherSide": "a6f9913ab2b707636680e69bc0304cc458e40c6db11e3311a07bd0b98a149243",
+    "all200NPC": "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+    "all110Trials": "ed3a2ff4a4ffbf20240df0c714130270fdc925a8843c97bdeb08e06637715a92",
+    "all55Areas": "3f0b4d5635f82887b76bacfb5c525b4562abd007de78066156ad3def82c58f7d",
+    "all300Enemies": "fcf6a86adec9df219445085740434db421d109dd39c97dd9bec2a41b6ff77ae2",
+    "counts": {
+      "chapters": 11,
+      "main": 220,
+      "side": 330,
+      "npc": 200,
+      "areas": 55,
+      "trials": 110
+    },
+    "saveVersion": 8,
+    "database": "DB3",
+    "gameplayHandlers": "unchanged",
+    "schema": "unchanged",
+    "assets": "unchanged"
+  },
+  "canonicalFlow": {
+    "fixture": "Provisioned stage40, material stock100 and stones10000; synthetic character. Every objective after setup earned by actual visit/talk/battle/trial handlers, every claim canonical. This is not a natural progression or balance test.",
+    "claims": 30,
+    "questRewardStones": 275,
+    "enemyKillReceipts": 20,
+    "trialBattleReceipts": 9,
+    "trialRewardClaims": 0,
+    "eventCount": 44,
+    "deliveryUnits": 15,
+    "deliveryItem": "mat01",
+    "finalMat01": 99,
+    "finalMat01Note": "Includes normal battle loot; not simply initial100 minus delivery15.",
+    "all30Replay": "current full state unchanged",
+    "beforeFileSHA256": "455c8efb85eaea32d522b89eee4d543a864e5459bb9ad7d51d8810f7e88f2f3b",
+    "beforeObjectSHA256": "20783e403e1182f47e0769d28b5b9141ceb6c761419715c97881fbde7c7e4b18",
+    "candidateObjectSHA256": "ad442e5a0da09b076bf070cdd15582f27a23c431aab0f2ebba9b378d140dc336",
+    "exactFieldDeltaCount": 30,
+    "exactFieldDeltas": [
+      {
+        "path": "$.c.logs.0.text",
+        "before": "Tạ ơn người giữ vùng · Thanh Vân Thôn · +12 linh thạch.",
+        "after": "Lời cuối lượt tuần ở bến · +12 linh thạch."
+      },
+      {
+        "path": "$.c.logs.1.text",
+        "before": "Khảo nghiệm địa phương · Thanh Vân Thôn · +12 linh thạch.",
+        "after": "Tuần bốn lối trong hạn · +12 linh thạch."
+      },
+      {
+        "path": "$.c.logs.7.text",
+        "before": "Dấu tích được nối lại · Thanh Vân Thôn · +5 linh thạch.",
+        "after": "Phần đá cho lượt tuần cuối · +5 linh thạch."
+      },
+      {
+        "path": "$.c.logs.8.text",
+        "before": "Tin báo biên lộ · Thanh Vân Thôn · +12 linh thạch.",
+        "after": "Sáu lượt chặn cự mãng · +12 linh thạch."
+      },
+      {
+        "path": "$.c.logs.22.text",
+        "before": "Bổ sung kho vật tư · Thanh Vân Thôn · +12 linh thạch.",
+        "after": "Từ ruộng thuốc ra bến · +12 linh thạch."
+      },
+      {
+        "path": "$.c.logs.23.text",
+        "before": "Dược liệu cứu thương · Thanh Vân Thôn · +12 linh thạch.",
+        "after": "Chuyện nước cùng rễ · +12 linh thạch."
+      },
+      {
+        "path": "$.c.logs.24.text",
+        "before": "Hộ vệ thợ mỏ · Thanh Vân Thôn · +11 linh thạch.",
+        "after": "Mấy dòng sau chiến bia · +11 linh thạch."
+      },
+      {
+        "path": "$.c.logs.25.text",
+        "before": "Chuyến thư cuối ngày · Thanh Vân Thôn · +11 linh thạch.",
+        "after": "Khảo nghiệm bên chiến bia · +11 linh thạch."
+      },
+      {
+        "path": "$.c.logs.32.text",
+        "before": "Ghi dấu bốn phương · Thanh Vân Thôn · +5 linh thạch.",
+        "after": "Bốn viên đá cho việc làng · +5 linh thạch."
+      },
+      {
+        "path": "$.c.logs.33.text",
+        "before": "Giao quặng hộ thành · Thanh Vân Thôn · +11 linh thạch.",
+        "after": "Năm lượt trừ giáp trùng · +11 linh thạch."
+      },
+      {
+        "path": "$.c.logs.49.text",
+        "before": "Nguồn nước dược điền · Thanh Vân Thôn · +11 linh thạch.",
+        "after": "Mái miếu cuối lối trúc · +11 linh thạch."
+      },
+      {
+        "path": "$.c.logs.50.text",
+        "before": "Vật tư tuần vệ · Thanh Vân Thôn · +11 linh thạch.",
+        "after": "Kỷ Vọng kể việc làng · +11 linh thạch."
+      },
+      {
+        "path": "$.c.logs.51.text",
+        "before": "Lời hẹn trưởng lão · Thanh Vân Thôn · +10 linh thạch.",
+        "after": "Hỏi y sư sau khảo nghiệm · +10 linh thạch."
+      },
+      {
+        "path": "$.c.logs.52.text",
+        "before": "Lộ trình vân du · Thanh Vân Thôn · +10 linh thạch.",
+        "after": "Khảo nghiệm Trấn mạch · +10 linh thạch."
+      },
+      {
+        "path": "$.c.logs.59.text",
+        "before": "Canh di tích · Thanh Vân Thôn · +5 linh thạch.",
+        "after": "Phần góp sau chuyến tuần · +5 linh thạch."
+      },
+      {
+        "path": "$.c.logs.60.text",
+        "before": "Lời chép sử quan · Thanh Vân Thôn · +10 linh thạch.",
+        "after": "Bốn lượt xua quạ · +10 linh thạch."
+      },
+      {
+        "path": "$.c.logs.72.text",
+        "before": "Dấu ấn lưu lạc · Thanh Vân Thôn · +10 linh thạch.",
+        "after": "Theo vân quặng Thiết Sa · +10 linh thạch."
+      },
+      {
+        "path": "$.c.logs.74.text",
+        "before": "Bản dập văn bia · Thanh Vân Thôn · +10 linh thạch.",
+        "after": "Dấu khắc chưa kể hết · +10 linh thạch."
+      },
+      {
+        "path": "$.c.logs.75.text",
+        "before": "Giữ cửa mạch khoáng · Thanh Vân Thôn · +9 linh thạch.",
+        "after": "Nhật ký lối về của Lâm An · +9 linh thạch."
+      },
+      {
+        "path": "$.c.logs.76.text",
+        "before": "Vân quặng cổ · Thanh Vân Thôn · +9 linh thạch.",
+        "after": "Khảo nghiệm hộ dược · +9 linh thạch."
+      },
+      {
+        "path": "$.c.logs.81.text",
+        "before": "Ánh lửa lò rèn · Thanh Vân Thôn · +5 linh thạch.",
+        "after": "Hai viên đá góp chung · +5 linh thạch."
+      },
+      {
+        "path": "$.c.logs.82.text",
+        "before": "Vật tư mở hầm · Thanh Vân Thôn · +9 linh thạch.",
+        "after": "Ba vệt đuôi đỏ · +9 linh thạch."
+      },
+      {
+        "path": "$.c.logs.89.text",
+        "before": "Dập ổ thú phá vườn · Thanh Vân Thôn · +9 linh thạch.",
+        "after": "Lối nước Ngọc Sương · +9 linh thạch."
+      },
+      {
+        "path": "$.c.logs.90.text",
+        "before": "Ghi chú người hái thuốc · Thanh Vân Thôn · +9 linh thạch.",
+        "after": "Lời y sư giữa ruộng thuốc · +9 linh thạch."
+      },
+      {
+        "path": "$.c.logs.92.text",
+        "before": "Thuốc cho khách lữ hành · Thanh Vân Thôn · +8 linh thạch.",
+        "after": "Lời bia ở Miếu Cổ · +8 linh thạch."
+      },
+      {
+        "path": "$.c.logs.94.text",
+        "before": "Đơn dược điền · Thanh Vân Thôn · +8 linh thạch.",
+        "after": "Thử sức trên lối bến · +8 linh thạch."
+      },
+      {
+        "path": "$.c.logs.97.text",
+        "before": "Dấu thú bên đường · Thanh Vân Thôn · +5 linh thạch.",
+        "after": "Viên đá góp việc thôn · +5 linh thạch."
+      },
+      {
+        "path": "$.c.logs.98.text",
+        "before": "Người gác lối về · Thanh Vân Thôn · +8 linh thạch.",
+        "after": "Hai bóng sói bên suối · +8 linh thạch."
+      },
+      {
+        "path": "$.c.logs.103.text",
+        "before": "Tin từ bến dịch · Thanh Vân Thôn · +8 linh thạch.",
+        "after": "Một lượt qua Bến Trúc · +8 linh thạch."
+      },
+      {
+        "path": "$.c.logs.104.text",
+        "before": "Đường thuốc bình yên · Thanh Vân Thôn · +8 linh thạch.",
+        "after": "Lâm An chỉ lối bến · +8 linh thạch."
+      }
+    ],
+    "excludedGameplayFields": [],
+    "normalization": "Only exact new quest-claim log title prefixes map to their original catalog title after strict presentation verification. Entire remaining state, RNG, receipts and events equal the pre-edit baseline."
+  },
+  "tests": {
+    "initialBeforeIntegration": {
+      "pass": 4,
+      "fail": 9,
+      "status": "FAILED_FIXTURE_AND_MISSING_TEXT",
+      "note": "Five delivery fixture failures attempted to write absent optional bagStars. Replaced that setup with the existing canonical markItem favorite operation; no runtime or reader change. First raw log retained locally."
+    },
+    "correctedBeforeIntegration": {
+      "pass": 9,
+      "fail": 4,
+      "status": "EXPECTED_MISSING_PRESENTATION_INTEGRATION",
+      "testHash": "bbcc492a34553ca278e3e43a618dafc61219d823e88f1593955d73646df8dbd0"
+    },
+    "focused": {
+      "pass": 13,
+      "fail": 0,
+      "skipped": 0
+    },
+    "affected": {
+      "pass": 37,
+      "fail": 0,
+      "skipped": 0,
+      "command": "node --test tests/site-village-side-story-copy.test.js tests/master-campaign.test.js tests/site-campaign-receipts.test.js tests/site-story-endpoints.test.js"
+    },
+    "historicalProjectionImpact": {
+      "pass": 44,
+      "fail": 6,
+      "status": "INTEGRATION_ADAPTER_REQUIRED",
+      "rootCause": "tests/helpers/seven-chapter-contract.js: all410 outside records retained. Those rows now include this independently verified30-side presentation delta.",
+      "command": "node --test tests/site-village-story-copy.test.js tests/site-forest-story-copy.test.js tests/site-mountain-story-copy.test.js tests/site-valley-story-copy.test.js tests/site-seven-chapter-copy.test.js",
+      "unchangedHistoricalGoldens": true,
+      "owner": "root",
+      "affectedCallers": [
+        "village-story-contract",
+        "forest-story-contract",
+        "mountain-story-contract",
+        "valley-story-contract",
+        "seven-chapter-contract"
+      ],
+      "additionalImporters": [
+        "site-npc-portrait.test.js",
+        "site-npc-storyteller.test.js",
+        "site-boss-portrait.test.js",
+        "site-quest-pins.test.js",
+        "site-r15-browser-fixtures.test.js"
+      ],
+      "requiredNextStep": "Verify village30 and forest30 together against their exact reviewed text payloads and the original330-side baseline before projecting only those60 records for historical main/asset goldens. Do not loosen unknown deltas."
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 363,
+      "relativeImports": 1251
+    },
+    "diffCheck": "PASS",
+    "build": "DEFERRED_TO_INTEGRATION_RELEASE_METADATA",
+    "fullSuite": "NOT_RUN_COMPONENT_SCOPE",
+    "browser": "NOT_RUN_PREVIEW_OWNERSHIP_BLOCKED"
+  },
+  "deliveryPolicy": {
+    "targets": [
+      {
+        "id": "master.quest.00.side.04",
+        "target": "mat01",
+        "goal": 1
+      },
+      {
+        "id": "master.quest.00.side.10",
+        "target": "mat01",
+        "goal": 2
+      },
+      {
+        "id": "master.quest.00.side.16",
+        "target": "mat01",
+        "goal": 3
+      },
+      {
+        "id": "master.quest.00.side.22",
+        "target": "mat01",
+        "goal": 4
+      },
+      {
+        "id": "master.quest.00.side.28",
+        "target": "mat01",
+        "goal": 5
+      }
+    ],
+    "validDeniedConditions": [
+      "canonical bag lock",
+      "canonical bag favorite stored in bagStars",
+      "master itemReserve leaves shortage of1",
+      "OPT itemReserve leaves shortage of1"
+    ],
+    "positive": "Removing the flag and leaving exactly reserve5 permits one exact debit and the existing reward. Replay does not debit or reward again.",
+    "tradeFavoriteMat01": "NOT_APPLICABLE: mat01 is a legacy base item, not a trades.catalog favorite. A separate negative reader assertion retains this invalid-fixture refusal."
+  },
+  "ui": {
+    "activeAndHistory": "actual renderer pure; after projecting exact title/description additions, actions/objectives/rewards are byte-identical to baseline presentation",
+    "escapedText": "actual renderer body tested with hostile injected query strings for active and history views; caller/save unchanged",
+    "controller": "actual campaignControls for all30 claims, strict clone/readSave writer and canonical whole-state parity; not realIndexedDB"
+  },
+  "editorial": {
+    "scopeCount": 30,
+    "authorReadAllTargets": true,
+    "independentRequestedIds": [
+      "master.quest.00.side.04",
+      "master.quest.00.side.06",
+      "master.quest.00.side.11",
+      "master.quest.00.side.17",
+      "master.quest.00.side.21",
+      "master.quest.00.side.29"
+    ],
+    "independentStatus": "VERIFIED_SCOPED_READ_ONLY",
+    "reviewer": "root",
+    "reviewedIds": [
+      "master.quest.00.side.04",
+      "master.quest.00.side.06",
+      "master.quest.00.side.11",
+      "master.quest.00.side.17",
+      "master.quest.00.side.21",
+      "master.quest.00.side.29"
+    ],
+    "blockingFindings": [],
+    "reviewPath": "docs/master-v32/evidence/village-side-r16/ROOT_EDITORIAL_REVIEW.json",
+    "reviewSHA256": "e34ffd0e51f33e5a4a176518b94cd59f4cbb84cacbf2885df4b0397b341ea1de",
+    "reviewModuleSHA256": "5ee1cf55b44a04a544db35b469045a1b2521bb969b8125b4813a854f0463541e"
+  },
+  "logs": [
+    {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/village-side-r16/before-integration.tap",
+      "bytes": 13372,
+      "sha256": "c6be70b3e4b5f07ff639778f6a0be3792e7b50a3b246c6853c40af30216ef9fc"
+    },
+    {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/village-side-r16/before-integration-corrected.tap",
+      "bytes": 9335,
+      "sha256": "1c01e588b9464c420d5bd9ba016b3ef1cc51ea5d2bbc736562ef534a1221efb2"
+    },
+    {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/village-side-r16/focused-candidate.tap",
+      "bytes": 1733,
+      "sha256": "e97ccfba7b8769bc11760efcc6931b3a0f92e400bfd7ae0f36c8f79a636bd523"
+    },
+    {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/village-side-r16/affected-candidate.tap",
+      "bytes": 4488,
+      "sha256": "c9dc970db4484807a5bedd286dfce5929da0e344f7d585437ad55eeefba6cb89"
+    },
+    {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/village-side-r16/historical-contract-impact.tap",
+      "bytes": 16613,
+      "sha256": "a965c142d84600328b535f01c7ace034a784f2635b1d7e4f6e892878ce0bb0bb"
+    },
+    {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/village-side-r16/lint.log",
+      "bytes": 286,
+      "sha256": "e2d9d093b29ac25514611ed6625ffce85ee37c910bd7d01705b1ced448fd000b"
+    }
+  ],
+  "limitations": [
+    "No actual browser, mobile viewport or IndexedDB observation for this component.",
+    "No full integration PASS: historical main-text projection requires the parent-owned strict village+forest adapter.",
+    "No build/manifest/cache regeneration in an isolated prose component; parent owns final release source.",
+    "No branch push, Site/Vercel deployment, player data mutation, or protected target change performed.",
+    "Tests use synthetic provisioned characters and current handlers; they do not prove natural progression speed or balance."
+  ]
+}

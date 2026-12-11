@@ -1,0 +1,26 @@
+{
+  "kind": "R11_QA_ONLY_CORRECTION_BINDING",
+  "runtimeSourceSHA": "639bf1bb33b389aabd010ee3496f1664efd57bc2",
+  "observedHEAD": "639bf1bb33b389aabd010ee3496f1664efd57bc2",
+  "oldHarnessSHA256": "9048f21ac1e6a2bdcc7e9e4ac1cf2281b5992a595f02340f6d9e1cfddd011674",
+  "newHarnessSHA256": "318369e6c78e706220d80cc7dff7652ee1a4cf1157295cf6a0111406d1a1678c",
+  "newHarnessBytes": 242538,
+  "directRuntime": {
+    "sha256": "916b08bcb1e6adbc09a6f5a026dcfefca29faedbe997b6711d948c1a20312304",
+    "files": 622
+  },
+  "emptyRuntimeDiff": true,
+  "runtimeDiffSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "literalCheckNamesUnchanged": true,
+  "literalCheckNames": 64,
+  "expectedGroups": 127,
+  "syntax": "PASS",
+  "gitDiffCheck": "PASS",
+  "runtimeChanges": 0,
+  "corrections": [
+    "Synthetic name of route-away-and-back fixture shortened from28 to20 characters; scenario name and reader untouched.",
+    "Asset timing separates CSS fonts from images and unknown asset types; 0image/0unknown asserted, 0img and600SVG assertions retained. URLs, initiatorType and times included in final group detail."
+  ],
+  "browserStatus": "PENDING_FINAL_FROZEN_SOURCE_RUN",
+  "historicalFirstAttempt": "125PASS/2FAIL remains unchanged; fresh diagnostic reproduced both causes without replacing original evidence."
+}

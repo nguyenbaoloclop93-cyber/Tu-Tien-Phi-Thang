@@ -1,0 +1,216 @@
+{
+  "taskId": "SITE-R18-SIX-REGION-BROWSER-PREPARE",
+  "status": "PREPARED_NODE_PREFLIGHT_PASS_BROWSER_NOT_EXECUTED",
+  "observedSourceSHA": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "runtimeBinding": {
+    "files": 656,
+    "sha256": "4ea84d36ee5838d650f2db8f9cb4484fbbe9183bd6b96770e51fd11daa4650f0",
+    "algorithm": "SHA256 of lexically sorted dist paths plus NUL + bytes + NUL, excluding server/.openai/qa-*; matches main QA source().",
+    "limitation": "Preflight runtime at 1ac28e46. Parent may regenerate release packaging metadata and must bind the final immutable source before Run."
+  },
+  "scope": {
+    "newBrowserGroups": 6,
+    "existingBrowserGroupsUntouched": 154,
+    "expectedCombinedFunctionalGroupsAfterParentWiring": 160,
+    "audioSeparateGroups": 14,
+    "mainHarnessEdited": false,
+    "audioHarnessEdited": false,
+    "runtimeEdited": false
+  },
+  "ownedCode": [
+    {
+      "path": "qa/r18-side-story-browser.js",
+      "bytes": 11920,
+      "sha256": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401"
+    },
+    {
+      "path": "qa/r18-side-story-fixtures.js",
+      "bytes": 4906,
+      "sha256": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042"
+    },
+    {
+      "path": "tests/site-r18-side-browser-fixtures.test.js",
+      "bytes": 12527,
+      "sha256": "42a09cbbe5f938e38f015d6579f895f552ad9e5b6b421476af57d1c2100e5f87"
+    }
+  ],
+  "baselineFiles": [
+    {
+      "path": "tests/fixtures/site-glacier-side-baseline.json",
+      "bytes": 19454,
+      "sha256": "de66e883443b15cf24942d876689484649392712649ce8bdc4d472af52332f49"
+    },
+    {
+      "path": "tests/fixtures/site-shadow-side-baseline.json",
+      "bytes": 19370,
+      "sha256": "14d87b872730942ad665aeb1c85ba171eab37a5a7de407bfc317a2128a7bbcfe"
+    },
+    {
+      "path": "tests/fixtures/site-sea-side-baseline.json",
+      "bytes": 18993,
+      "sha256": "98dcb4a3f917a0fb69bd46d1578b041af8fe5e872f88321eb7fe028f2bba0b6f"
+    },
+    {
+      "path": "tests/fixtures/site-battlefield-side-baseline.json",
+      "bytes": 20184,
+      "sha256": "f7bf5ee59c967a0983e6aeac002da0fe6ca789710fb07b395ef1328beab235b2"
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-baseline.json",
+      "bytes": 19172,
+      "sha256": "9cb9ac8a37d35f075389bf2a4261ec29fe6d9071c81815fd260c83de3ad0767b"
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-baseline.json",
+      "bytes": 19351,
+      "sha256": "697fdc26f9a2b23074824e4b3605fc094a68a40522741c10b6c72443cf2a0559"
+    }
+  ],
+  "regions": [
+    {
+      "realm": 5,
+      "areaId": "glacier",
+      "material": "mat11",
+      "questStones": 675,
+      "materialUnits": 15,
+      "claims": 30,
+      "enemyKillReceipts": 20,
+      "trialBattleReceipts": 9,
+      "trialRewardClaims": 0,
+      "priorMainEndings": 5,
+      "currentMainEndingGranted": false,
+      "beforeTextSource": "11658275e6bf77bb47cc396e8d846f2e42dd8178"
+    },
+    {
+      "realm": 6,
+      "areaId": "shadow",
+      "material": "mat13",
+      "questStones": 755,
+      "materialUnits": 15,
+      "claims": 30,
+      "enemyKillReceipts": 20,
+      "trialBattleReceipts": 9,
+      "trialRewardClaims": 0,
+      "priorMainEndings": 6,
+      "currentMainEndingGranted": false,
+      "beforeTextSource": "11658275e6bf77bb47cc396e8d846f2e42dd8178"
+    },
+    {
+      "realm": 7,
+      "areaId": "sea",
+      "material": "mat15",
+      "questStones": 835,
+      "materialUnits": 15,
+      "claims": 30,
+      "enemyKillReceipts": 20,
+      "trialBattleReceipts": 9,
+      "trialRewardClaims": 0,
+      "priorMainEndings": 7,
+      "currentMainEndingGranted": false,
+      "beforeTextSource": "11658275e6bf77bb47cc396e8d846f2e42dd8178"
+    },
+    {
+      "realm": 8,
+      "areaId": "battlefield",
+      "material": "mat17",
+      "questStones": 915,
+      "materialUnits": 15,
+      "claims": 30,
+      "enemyKillReceipts": 20,
+      "trialBattleReceipts": 9,
+      "trialRewardClaims": 0,
+      "priorMainEndings": 8,
+      "currentMainEndingGranted": false,
+      "beforeTextSource": "11658275e6bf77bb47cc396e8d846f2e42dd8178"
+    },
+    {
+      "realm": 9,
+      "areaId": "abyss",
+      "material": "mat19",
+      "questStones": 995,
+      "materialUnits": 15,
+      "claims": 30,
+      "enemyKillReceipts": 20,
+      "trialBattleReceipts": 9,
+      "trialRewardClaims": 0,
+      "priorMainEndings": 9,
+      "currentMainEndingGranted": false,
+      "beforeTextSource": "b9619a908037b8582b1ad622008315c7bd970851"
+    },
+    {
+      "realm": 10,
+      "areaId": "altar",
+      "material": "mat20",
+      "questStones": 1075,
+      "materialUnits": 15,
+      "claims": 30,
+      "enemyKillReceipts": 20,
+      "trialBattleReceipts": 9,
+      "trialRewardClaims": 0,
+      "priorMainEndings": 10,
+      "currentMainEndingGranted": false,
+      "beforeTextSource": "b9619a908037b8582b1ad622008315c7bd970851"
+    }
+  ],
+  "executed": {
+    "command": "node --test tests/site-r18-side-browser-fixtures.test.js",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 11419.003002,
+    "nodePreflightOnly": true,
+    "syntax": [
+      "node --check qa/r18-side-story-fixtures.js",
+      "node --check qa/r18-side-story-browser.js",
+      "node --check tests/site-r18-side-browser-fixtures.test.js"
+    ],
+    "diffCheck": "PASS",
+    "fullSuite": "NOT_EXECUTED_BY_THIS_COMPONENT",
+    "rawLog": {
+      "localOnly": "/workspace/scratch/1f6a0ee39d00/release-audit/r18-side-browser-preflight/first-focused.log",
+      "bytes": 1416,
+      "sha256": "81960c162c1befa70f24c8152a87fa33466e5f14fc169835ca2b606c80d6e076"
+    }
+  },
+  "sourcePreservation": {
+    "retainedMain": {
+      "path": "qa/site-r4-browser.mjs",
+      "bytes": 365606,
+      "sha256": "1b6cf10c3d6526ada9669b42cae1c8f2625e65c856c3beb0ceb9d2b66816da7f"
+    },
+    "retainedAudio": {
+      "path": "qa/site-audio-browser.mjs",
+      "bytes": 33479,
+      "sha256": "25db73d86249887c3162a1562a0bb92319bce0fd735365673b57c9225498c920"
+    },
+    "reusedR16Fixture": {
+      "path": "qa/r16-side-story-fixtures.js",
+      "bytes": 8034,
+      "sha256": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb"
+    },
+    "reusedCombatIdentityNormalizer": {
+      "path": "qa/r15-combat-events-browser.js",
+      "bytes": 14086,
+      "sha256": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44"
+    },
+    "gitDiffAgainstObservedSourceForDistMainAudio": []
+  },
+  "assertionCoverage": [
+    "Six live/control fixture flows through actual campaignControls, settleSlot, engine, campaign and strict reader with in-memory writer hooks; each30claims/20kills/9trials.",
+    "Each live/control writer is warmed through syncCollections/syncGrades/ensureOptimization before baseline.",
+    "Five delivery guard strategies use valid legacy mat11/13/15/17/19/20: lock, bag star, Master reserve, OPT reserve and both reserves at the exact boundary; no artificial quality lots are added.",
+    "All prior earned main proof IDs and claims remain exact, no current main ending is granted.",
+    "Only exact new title plus exact reward string is replaced in a control log; duplicate/unclaimed/malformed/reward-changed/proof-changed projections reject.",
+    "Full state parity retains economics, RNG, expansion, unknown fields and current combat journals. Deliberately deleting a journal remains a visible delta.",
+    "Baseline route contract requires current source plus exactly six pre-text source keys. Sources116 apply only to realms5–8; sourcesb961 only9–10. No old character fixture or journal stripping is used.",
+    "Browser plan uses native storage operationId receipts for all180claims and checks whole-envelope replay; separate canonical replay checks current-only, with accurate distinction.",
+    "Browser plan includes320/375 actual iframe rendering, strict stored reads, import preview and a second browser document; these have not executed."
+  ],
+  "limitations": [
+    "No browser, IndexedDB, real DOM measurement, native operation receipt store, Preview or release was executed. Node strict writer hooks are a surrogate and do not establish browser PASS.",
+    "Stage40, stock100 and stones10000 are provisioned. Prior main objective progress is provisioned then canonically claimed. Current side objectives use actual handlers; not natural progression or play-time balance evidence.",
+    "The browser route/source hash lists and main count remain parent-owned and require final integration preflight.",
+    "Root shared Preview ownership is unresolved; no start/stop/retry or Run.",
+    "Authored prose hashes and complete550mechanics/200NPC invariance belong to source-bound component/integration proofs, not inferred from unique/nonempty text checks."
+  ]
+}

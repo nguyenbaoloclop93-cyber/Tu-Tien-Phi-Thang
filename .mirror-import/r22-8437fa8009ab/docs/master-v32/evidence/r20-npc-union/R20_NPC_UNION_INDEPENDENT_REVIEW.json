@@ -1,0 +1,263 @@
+{
+  "taskId": "R20-NPC-UNION-INDEPENDENT-REVIEW",
+  "reviewer": "/root/release_audit",
+  "createdAtUTC": "2026-12-11T08:11:24.042603+00:00",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "BASE_SHA": "3e2439111e1a1b553eff0924642a6793af61d1c9",
+  "observedHEAD": "f89068edd431f777687a9b7bee8ee6ff73cf6f39",
+  "sourceBinding": "Runtime composition is committed at the observed cherry HEAD. New union helper, 9 adapters and dedicated test are reviewed as exact working-tree hashes below; no claim that those uncommitted QA bytes ran at HEAD. Parent/component owner must commit and bind them.",
+  "reviewedFiles": {
+    "tests/helpers/r20-npc-union-contract.js": {
+      "bytes": 8996,
+      "sha256": "c4ecc357e8e9df13cd2571dc301dfd959198f8c2ab98ec0dcec9730ebbc126fe"
+    },
+    "tests/helpers/r20-central-npc-contract.js": {
+      "bytes": 4589,
+      "sha256": "76450b4d8c02c8403d8951422706b2c4612869a36c7925adb87bd1800e508055"
+    },
+    "tests/helpers/r20-late-realms-npc-contract.js": {
+      "bytes": 2959,
+      "sha256": "546ec1268bb0b76a2bb7fb788bff15e67fff9e9cf8a25baf2b1731e29970cd4d"
+    },
+    "tests/helpers/r20-north-sea-npc-contract.js": {
+      "bytes": 3632,
+      "sha256": "3420a211d394bc33c9d7de16d93ac344af06b60ed5e6be017a88f8b32a9f17c6"
+    },
+    "tests/helpers/village-community-npc-contract.js": {
+      "bytes": 2374,
+      "sha256": "9f6498b15fbc13c0d70533e0d13576b8573bc4e8e34da68d2994b073592433d7"
+    },
+    "tests/helpers/village-npc-dialogue-contract.js": {
+      "bytes": 3011,
+      "sha256": "09e56dd07f59f5fae77006a249f3328d90871d23bc624c00caf2718136ec9389"
+    },
+    "tests/r20-north-sea-npc-dialogue.test.js": {
+      "bytes": 12157,
+      "sha256": "45d74b526d5be572a3ecd7596637b840cd169f18acdc7524609eb3b2719ad2ab"
+    },
+    "tests/site-npc-tong-an.test.js": {
+      "bytes": 8465,
+      "sha256": "e88f73b3bf4551c2a64d9c87f23576433844c2e5c648b50a3d15515a6a1f9d8f"
+    },
+    "tests/site-r19-npc-integration.test.js": {
+      "bytes": 6256,
+      "sha256": "28c888cff3d43a102c61e3802f930c4c67d2f870232e0539391691dbd68c4278"
+    },
+    "tests/site-r20-central-npc-dialogue.test.js": {
+      "bytes": 10518,
+      "sha256": "1f471dd8f5236aa1476d639ec11e417727c6023f24de6f07080853571f0a2148"
+    },
+    "tests/site-r20-npc-union.test.js": {
+      "bytes": 11403,
+      "sha256": "cc8d03a168c3b9ec5a46bcadc56b260c8d88b493e6c9a98750e29cd2374da606"
+    }
+  },
+  "reviewScope": {
+    "unionHelper": 1,
+    "existingAdapters": 9,
+    "dedicatedNegativeTestGroupsRead": 23,
+    "historicalFixturesUnchanged": 71,
+    "approvedRuntimeModulesByteExact": 11,
+    "runtimeCatalogChanges": "11 imports plus explicit ordered mapping chain; all other runtime source remains base except the 11 approved dialogue modules.",
+    "approvedDelta": {
+      "actors": 194,
+      "dialogueLeaves": 388,
+      "retainedPriorR19Actors": 4,
+      "retainedSpecialActors": 2,
+      "metadataNPCsUnchanged": 200,
+      "questsUnchanged": 550,
+      "areasUnchanged": 55,
+      "enemiesUnchanged": 300,
+      "trialsUnchanged": 110
+    }
+  },
+  "findings": [],
+  "resolvedOwnerFindings": [
+    {
+      "id": "R20-UNION-GROUP-COERCION",
+      "initialEvidence": "UNION_FIRST_RESULT.json: component selection group failed",
+      "beforeHelperSha256": "edd0f36d3a3d7e2886d631394a29b4a5ac2de83f0c32e2d066047f36476caa97",
+      "problem": "Object.hasOwn coerced [central] into the allowed string key.",
+      "resolution": "typeof group === string is required before Object.hasOwn; unknown and prototype-name keys remain rejected.",
+      "status": "RESOLVED_IN_REVIEWED_FINAL_BYTES"
+    },
+    {
+      "id": "R20-UNION-PROTOTYPE",
+      "initialEvidence": "UNION_FIRST_RESULT.json: complete IDs/metadata group failed",
+      "problem": "The observed Node comparison did not reject a caller record with a noncanonical prototype.",
+      "resolution": "Recursive plain object/array prototype verification now covers supplied NPC, quest, area, enemy and trial trees before projection or clone. Full deep comparisons remain.",
+      "status": "RESOLVED_IN_REVIEWED_FINAL_BYTES"
+    }
+  ],
+  "assessment": {
+    "independentOracle": "Expected catalogs were derived independently from immutable f1 plus the unchanged R19 four payload and four exact approved components, before reading union output. Current 200 records and exact 388 changed leaves match.",
+    "beforeAndPayloadPins": "Frozen R19 source tree and 4 source file hashes match Git 3e; before gzip/raw, original 200 fixture, approved 388 payload,11 runtime modules and original R19 module are pinned. No generated fixture or old expected hash was replaced.",
+    "callerInputs": "All projection entry points require complete current union; supplied inputs are checked before normalization. Stale, partial, reordered, duplicate, unknown-field and sibling changes remain guarded; component key is string-only.",
+    "R20ToR19": "Only 194 new dialogue arrays revert, preserving the exact earlier 4 NPC layer and the two special NPCs.",
+    "componentToF1": "Validate full current union first, retain the requested reviewed component and restore only other verified dialogue arrays to the frozen original catalog, including the earlierR19 four. No permissive already-projected path is accepted.",
+    "dependencies": "Five historical/component adapters point to union; union imports runtime and pinned data, not those contracts. No helper cycle.",
+    "oldOracles": "All 71 pre-adapter fixture files and every existing 64-hex hash pin in 9 modified consumers remain byte/value identical. Two special portrait assertions stay unchanged; TongAn comparison uses validated historical view before the old manifest assertion.",
+    "noStateProjection": "The new adapter accepts catalogs only. No character, save, economy, RNG, combat receipt or journal fields are normalized. Existing canonical state traces remain separate tests.",
+    "questHashPrecheck": "The new 550-quest digest precheck avoids expensive full mismatch formatting. It does not replace full deepEqual, so the exact structural guard remains."
+  },
+  "ownerTestEvidence": {
+    "UNION_FIRST_RESULT.json": {
+      "receipt": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/UNION_FIRST_RESULT.json",
+        "bytes": 764,
+        "sha256": "a85902eb08993110f99161d4be4e5b3dca2a4d789be5098503472312426da246"
+      },
+      "ownerResult": {
+        "stage": "UNION_DEDICATED_FIRST_RUN",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "tests/site-r20-npc-union.test.js"
+        ],
+        "exitCode": 1,
+        "durationSeconds": 61.21563590799997,
+        "counts": {
+          "tests": 23,
+          "suites": 0,
+          "pass": 21,
+          "fail": 2,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "failedTitles": [
+          "ordered complete IDs, metadata, nested costs/effects and unknown fields are checked before any projection",
+          "component selection is explicit and rejects unknown, prototype and arbitrary keep-scope values"
+        ],
+        "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/union-negative-first.tap",
+        "rawSHA256": "c1c717382d57fca1b025d3b745c47964ef1e9a99dd22ffd92a7f5a7fc02e8708"
+      },
+      "rawLogHashVerified": true,
+      "tapCountsVerified": true
+    },
+    "GUARD_CORRECTION_TARGETED_RESULT.json": {
+      "receipt": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/GUARD_CORRECTION_TARGETED_RESULT.json",
+        "bytes": 789,
+        "sha256": "d74e2397979311d50bf44bfa3e220df2b1c2fdcfadf68b129244de7e0bfceced"
+      },
+      "ownerResult": {
+        "stage": "GUARD_CORRECTION_TARGETED",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "--test-name-pattern=ordered complete IDs|component selection",
+          "tests/site-r20-npc-union.test.js"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 3.9924743930005206,
+        "counts": {
+          "tests": 2,
+          "suites": 0,
+          "pass": 2,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "failedTitles": [],
+        "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/guard_correction_targeted.tap",
+        "rawSHA256": "5445e3b56c5f851488211d7c1c7d91d848d80da3ad5ebf5384ec9607e271ac29",
+        "helperSHA256": "c4ecc357e8e9df13cd2571dc301dfd959198f8c2ab98ec0dcec9730ebbc126fe",
+        "testSHA256": "cc8d03a168c3b9ec5a46bcadc56b260c8d88b493e6c9a98750e29cd2374da606"
+      },
+      "rawLogHashVerified": true,
+      "tapCountsVerified": true
+    },
+    "UNION_FINAL_RESULT.json": {
+      "receipt": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/UNION_FINAL_RESULT.json",
+        "bytes": 693,
+        "sha256": "d7d2a281ca94a613213391872fa0005644c137a337370fa67bd5eff3fe460b7f"
+      },
+      "ownerResult": {
+        "stage": "UNION_FINAL",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "tests/site-r20-npc-union.test.js"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 9.40128815099888,
+        "counts": {
+          "tests": 23,
+          "suites": 0,
+          "pass": 23,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "failedTitles": [],
+        "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/union_final.tap",
+        "rawSHA256": "932103f1239b51f9d5a1761b14d622d5af89886eff3a554751d16999c677fc35",
+        "helperSHA256": "c4ecc357e8e9df13cd2571dc301dfd959198f8c2ab98ec0dcec9730ebbc126fe",
+        "testSHA256": "cc8d03a168c3b9ec5a46bcadc56b260c8d88b493e6c9a98750e29cd2374da606"
+      },
+      "rawLogHashVerified": true,
+      "tapCountsVerified": true
+    }
+  },
+  "testReviewCoverage": [
+    "Exact 200 NPC and 388-leaf diff; preserved 6 actors",
+    "Four component views, independent copies and unchanged input",
+    "Every 388 approved line mutation and every retained dialogue line",
+    "Ordered IDs, missing/duplicate/extra actors, nested metadata and array properties",
+    "Stale, partial and twice-projected input refusal",
+    "Explicit string group selection and prototype guard",
+    "All 550 quest text/mechanics/unknown-field edits across 7 owners",
+    "Caller-supplied areas/enemies/trials through direct component owners",
+    "Sibling-scope mutations through four component contracts",
+    "TongAn historical target with current dialogue/metadata validation",
+    "Directed helper dependency graph without a cycle"
+  ],
+  "evidence": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-npc-union/R19_CONSUMER_INVENTORY.json",
+      "bytes": 18438,
+      "sha256": "5319e3b42793072bb0f89abc51193628848f7434dabffc8dadf4c7d7faf52180"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-npc-union/EXPECTED_UNION_FROM_APPROVED_COMPONENTS.json",
+      "bytes": 453388,
+      "sha256": "77745f46fc86692f66ef0e53eda62ae7bc6844971bbd2be1f65625c9f315ef0a"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-npc-union/UNION_SOURCE_BINDING_REVIEW.json",
+      "bytes": 17302,
+      "sha256": "429d1d2cdc8961d9c8069f519f2e06ab2e14d484c4b55319f731593c721a0a60"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-npc-union/UNION_INDEPENDENT_RUNTIME_CATALOG_COMPARISON.json",
+      "bytes": 9882,
+      "sha256": "0f5aa5aa11348ad4b400190c858195f84c21d0ad1f7455b548178bbd20fde467"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-npc-union/ALL_PRE_ADAPTER_FIXTURES_REVIEW.json",
+      "bytes": 10951,
+      "sha256": "15155caa5d3cb3fd30992ebbedb54585760c154ea30ff605947e854e1bb7e716"
+    }
+  ],
+  "verificationFailures": [],
+  "executionsByReviewer": {
+    "gameplayTests": 0,
+    "testSuiteRuns": 0,
+    "browserRuns": 0,
+    "actualIndexedDB": 0,
+    "previewActions": 0,
+    "peerSourceEdits": 0
+  },
+  "limitations": [
+    "The 23 final and 2 targeted runs were executed by scope_audit; this reviewer read their test source and verified recorded TAP counts/hash, without repeating them.",
+    "The retained 21 PASS / 2 FAIL first run remains separate historical evidence. Initial source binding observations did not certify those failed negative cases.",
+    "Affected integration/full project tests,release preparation,CI and actual browser are parent/component-owner gates. This receipt does not mark those gates passed or claim Site release."
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "task_id": "SITE-R16-SOURCE-QA",
+  "status": "BLOCKED",
+  "implementation_status": "COMPLETED_SCOPED_LOCAL",
+  "base_sha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "runtime_implementation_sha": "2d1cd90c89b549a5cba9d8b6ca238d88e2694903",
+  "source_sha": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+  "release_id": "0.4.27-site-r4-r16",
+  "runtime_sha256": "e23fc548c51c912b8d96d03d64198072e190437b0d2d5e922bcf786bf5a2961a",
+  "source_direct_runtime_sha256": "934e8868b36aff3e4b6b333a4888687b8f6e78e86966d392a38298f6f66c2983",
+  "qa": {
+    "node": {
+      "runner": "npm test",
+      "total": 1358,
+      "passed": 1358,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "3da8ea907eb1fbe235e4fac9c63263149f6bae1578c817f32dda75ae8967c0ac",
+      "duration_ms": 25605.962795,
+      "evidence": {
+        "file": "node-full.log",
+        "bytes": 143776,
+        "sha256": "3da8ea907eb1fbe235e4fac9c63263149f6bae1578c817f32dda75ae8967c0ac"
+      },
+      "scope": "All tests/*.test.js once on integrated R16; includes pure QA fixture preflights, not actual browser execution."
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 382,
+      "relative_imports": 1260,
+      "evidence": {
+        "file": "lint.log",
+        "bytes": 286,
+        "sha256": "14c2970a407a6564bae14374c8565ba66011af705d0cf84766cc020876d5f4b1"
+      }
+    },
+    "build": {
+      "status": "PASS",
+      "references": 1365,
+      "packaged_files": 645,
+      "evidence": {
+        "file": "build.log",
+        "bytes": 302,
+        "sha256": "66c1bee679ad057d87a7543ffde94c054d249eab8aebad93e1f03bf83c57228c"
+      }
+    },
+    "worker": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T06:31:07.958Z",
+      "releaseId": "0.4.27-site-r4-r16",
+      "applicationVersion": "0.4.27",
+      "runtimeSha256": "e23fc548c51c912b8d96d03d64198072e190437b0d2d5e922bcf786bf5a2961a",
+      "generatedWorkerSha256": "9fcf8b69f41169935639d911861fb6ce33323ad6980e193668cf8e11374de1cc",
+      "generatedWorkerBytes": 8966824,
+      "runtimeAssetsCompared": 645,
+      "staticHeadRequests": 646,
+      "precacheAssets": 214,
+      "lazyAssets": 429,
+      "lazyMasterRasters": 32,
+      "excludedRoutesChecked": 21,
+      "syntheticUsers": 2,
+      "distinctAccountScopes": true,
+      "networkRequests": 0,
+      "checkCount": 8523,
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "browser": {
+      "functional_prepared": 151,
+      "audio_prepared": 14,
+      "status": "NOT_EXECUTED",
+      "blocker": "Managed Preview lock ownership remains unresolved; exact source/harness/runtime gate required before Run."
+    }
+  },
+  "components": [
+    {
+      "task_id": "R16-COMBAT-PRODUCER-COMPATIBLE-PORT",
+      "ids": [
+        "R4-19-18"
+      ],
+      "scope": "Canonical bounded optional combat journal foundation, externalAUTO06/AUTO07 item-root correction; no combat audio consumer enabled. Six runtime owners, canonical save reader and event identity; original costs/RNG/combat outcomes unchanged.",
+      "component_sha": "c17a3ea11c9955f6cde15056f9c51f4e6273570a",
+      "integration_sha": "2d53e17316b43a89c10c6164fb912f9931ef4a33",
+      "component_evidence": "evidence/r16/R16_COMBAT_PRODUCER_COMPATIBLE_QA.json",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "source_sha": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+      "node_integration": "1358/1358 full PASS; pure QA preflights included in total",
+      "browser_integration": "NOT_EXECUTED; MANAGED_PREVIEW_LOCK_OWNERSHIP_UNRESOLVED",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "evidence": "SITE_R16_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-R16-VILLAGE-SIDE-01",
+      "ids": [],
+      "scope_ids": [
+        "master.quest.00.side.01",
+        "master.quest.00.side.02",
+        "master.quest.00.side.03",
+        "master.quest.00.side.04",
+        "master.quest.00.side.05",
+        "master.quest.00.side.06",
+        "master.quest.00.side.07",
+        "master.quest.00.side.08",
+        "master.quest.00.side.09",
+        "master.quest.00.side.10",
+        "master.quest.00.side.11",
+        "master.quest.00.side.12",
+        "master.quest.00.side.13",
+        "master.quest.00.side.14",
+        "master.quest.00.side.15",
+        "master.quest.00.side.16",
+        "master.quest.00.side.17",
+        "master.quest.00.side.18",
+        "master.quest.00.side.19",
+        "master.quest.00.side.20",
+        "master.quest.00.side.21",
+        "master.quest.00.side.22",
+        "master.quest.00.side.23",
+        "master.quest.00.side.24",
+        "master.quest.00.side.25",
+        "master.quest.00.side.26",
+        "master.quest.00.side.27",
+        "master.quest.00.side.28",
+        "master.quest.00.side.29",
+        "master.quest.00.side.30"
+      ],
+      "scope": "Thirty existing village side quests receive distinct nameVi/desc; real30claims,20enemywins,9trialwins,275queststones,15mat01 deliveries; no mechanics/gate/reward/ID changes.",
+      "component_sha": "d443fc472d65ac6629b1907dae2f6f458b2a1e3e",
+      "integration_sha": "bde5770af360cde1f3345b48ae2779789480c1ec",
+      "component_evidence": "SITE_VILLAGE_SIDE_STORY_R16_QA.json",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "source_sha": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+      "node_integration": "1358/1358 full PASS; pure QA preflights included in total",
+      "browser_integration": "NOT_EXECUTED; MANAGED_PREVIEW_LOCK_OWNERSHIP_UNRESOLVED",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "evidence": "SITE_R16_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-R16-FOREST-SIDE-01",
+      "ids": [],
+      "scope_ids": [
+        "master.quest.01.side.01",
+        "master.quest.01.side.02",
+        "master.quest.01.side.03",
+        "master.quest.01.side.04",
+        "master.quest.01.side.05",
+        "master.quest.01.side.06",
+        "master.quest.01.side.07",
+        "master.quest.01.side.08",
+        "master.quest.01.side.09",
+        "master.quest.01.side.10",
+        "master.quest.01.side.11",
+        "master.quest.01.side.12",
+        "master.quest.01.side.13",
+        "master.quest.01.side.14",
+        "master.quest.01.side.15",
+        "master.quest.01.side.16",
+        "master.quest.01.side.17",
+        "master.quest.01.side.18",
+        "master.quest.01.side.19",
+        "master.quest.01.side.20",
+        "master.quest.01.side.21",
+        "master.quest.01.side.22",
+        "master.quest.01.side.23",
+        "master.quest.01.side.24",
+        "master.quest.01.side.25",
+        "master.quest.01.side.26",
+        "master.quest.01.side.27",
+        "master.quest.01.side.28",
+        "master.quest.01.side.29",
+        "master.quest.01.side.30"
+      ],
+      "scope": "Thirty existing Hắc Phong Lâm side quests receive distinct nameVi/desc; real30claims,20enemywins,9trialwins,355queststones,15mat03 deliveries; no mechanics/gate/reward/ID changes.",
+      "component_sha": "4d2cec1e0527a6b9c9d46ed4b5ddaf78cd4309e1",
+      "integration_sha": "debca1a16374168470d118ea241c552085c340cc",
+      "component_evidence": "SITE_FOREST_SIDE_STORY_R16_QA.json",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "source_sha": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+      "node_integration": "1358/1358 full PASS; pure QA preflights included in total",
+      "browser_integration": "NOT_EXECUTED; MANAGED_PREVIEW_LOCK_OWNERSHIP_UNRESOLVED",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "evidence": "SITE_R16_SOURCE_QA.json"
+    }
+  ],
+  "integration_evidence": "evidence/r16/R16_COMBINED_INTEGRATION_QA.json",
+  "protected": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "legacy_ids_changed": false,
+    "player_data_reset": false,
+    "schema_version_changed": false,
+    "optional_save_metadata": "combatEvents v1 on active/completed battles; bounded64roots/32castsperroot; future unsupported versions rejected without backup downgrade",
+    "catalog_main": 220,
+    "catalog_side": 330,
+    "catalog_npc": 200,
+    "catalog_trials": 110,
+    "all550_quest_mechanical_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "all550_quest_mechanics_changed": false,
+    "prior220_main_text_changed": false,
+    "all200_NPC_records_changed": false,
+    "prior431_image_bytes_changed": false,
+    "gameplay_cost_reward_rng_changed": false,
+    "breakthrough_receipt_quote_and_AUTO_Qi_guard": "retained",
+    "historical_expected_fixture_hashes_changed": false
+  },
+  "assets": {
+    "physical_images": 431,
+    "svg": 377,
+    "webp": 52,
+    "pwa_png": 2,
+    "created_this_lot": 0,
+    "integrated_this_lot": 0,
+    "original_377_pack_sha256": "7c426dd4f48d5acd1850bccff06a199ccf9ad6feef64d256e9d48873dce195e0",
+    "current_source_audit": "VERIFIED_LOCAL_BINDINGS_AND_BYTE_IDENTITY",
+    "prior_full_decode_source": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+    "prior_inventory_evidence": "evidence/r15/asset-inventory/DURABLE_ARTIFACT_MAP.json",
+    "prior431_images_preserved": {
+      "filesCompared": 431,
+      "modified": 0,
+      "removed": 0,
+      "added": 0
+    },
+    "logical_bindings": 3591,
+    "owner_files_verified": {
+      "count": 201,
+      "allMatchSourceBeforeAfter": true
+    },
+    "fresh_render_probes": {
+      "skillCards": {
+        "cards": 18,
+        "svg": 18,
+        "images": 0,
+        "markers": 18,
+        "htmlSHA256": "cf1de954f13d46446510fddc64696ad9af30af260c34de5738b5997a8fed3c16",
+        "unchangedSave": true
+      },
+      "details": 120,
+      "mutationCalls": 0,
+      "fullSaveUnchanged": true
+    },
+    "decode_evidence_reused": {
+      "sourceSHA": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/asset-inventory-r15/R15_ASSET_DECODE_SAFETY.json",
+      "sha256": "6271b1df19c0ea15b5d019a7100f70c7f258904c370041e09a32e968baac1958",
+      "counts": {
+        "svgParsed": 377,
+        "webpDecoded": 52,
+        "pngDecoded": 2,
+        "documentedGeneratedWebp": 46,
+        "referencedMasterFiles": 29,
+        "legacyWebpRetainedWithoutNewLicenseClaim": 6,
+        "errors": 0,
+        "dimensionMismatches": 0
+      },
+      "reason": "All431 current images have identical bytes and hashes to the exact R15 pixel/XML decode evidence. No repeated pixel decode was needed.",
+      "pixelDecodeRerunThisAudit": false,
+      "isNewBrowserDecode": false
+    },
+    "summary": "evidence/r16/asset-inventory/R16_ASSET_IDENTITY_SUMMARY.json",
+    "summary_sha256": "5e47e4232fa79049df99c01a3977927f520b82168e7d70e081c18ef622b69699",
+    "full_inventory": "evidence/r16/asset-inventory/DURABLE_ARTIFACT_MAP.json",
+    "actual_browser_decode": "NOT_EXECUTED"
+  },
+  "story": {
+    "main_count": 220,
+    "authored_main": 220,
+    "new_authored_main_this_lot": 0,
+    "side_count": 330,
+    "side_authored_desc": 60,
+    "new_authored_side_this_lot": 60,
+    "unreworked_side_rows": 270,
+    "npc_count": 200,
+    "npc_narrative_acceptance": "IN_PROGRESS; numeric count does not certify authoredquality",
+    "narrative_delta_only": [
+      "nameVi",
+      "desc"
+    ],
+    "quest_log_projection": "Exactly30claimtitlechanges and independently validated4root optionaljournal in fixed village oldwhole-state oracle; allothercharacter/receipts/events identical",
+    "historical_golden_policy": "Exact current60text payload/mechanics/NPC/trials checked before any strict historical text projection; old expected hashes never regenerated"
+  },
+  "ci": {
+    "native_site_development": "NO_NATIVE_CI_CONFIGURED",
+    "github_exact_tree_mirror": "BLOCKED_BY_LARGE_BLOB_TRANSPORT_UNRESOLVED",
+    "target_branch": "development/site-compatible-r15-ci",
+    "mirror_source_sha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+    "mirror_exact_tree_sha": "d0795e64216ff8cac7f8ebf027eb0d461a9b5e5c",
+    "verified_blobs": 2,
+    "verified_bytes": 55499,
+    "largest_blob_outcome": "UNKNOWN_API_OUTCOME after about10minutes; rootGET404observed06:32Z; no observed approval denial",
+    "mirror_commit_ref_created": false,
+    "existing_github_ci_not_assigned": true,
+    "transport_evidence": "evidence/r16/R15_GITHUB_TRANSPORT_TIMEOUT_CHECKPOINT.json"
+  },
+  "release_status": {
+    "native_development_push": {
+      "status": "VERIFIED",
+      "source_sha": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+      "target": "development/site-compatible-r4",
+      "before": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+      "after": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+      "evidence": "evidence/r16/SITE_DEVELOPMENT_PUSH_b9e9f590aebb.json",
+      "force_push": false,
+      "main_changed": false,
+      "publication": false
+    },
+    "official_site": "NOT_RELEASED; lastobservedv13/nativeMain89f45",
+    "preview": "BLOCKED_SHARED_MANAGED_LOCK_OWNERSHIP; no retry/stop or wrongsourceRun",
+    "beta": "UNCHANGED",
+    "main_stable_target_exception": "UNANSWERED; existingSite publishes protected native main and is registered STABLE"
+  },
+  "fallback": {
+    "status": "IN_PROGRESS_ISOLATED_COMPATIBLE_PACKAGE",
+    "candidate_base": "c17a3ea11c9955f6cde15056f9c51f4e6273570a",
+    "requirements": "Retain R16 canonical event reader+producer plus fixed R15 breakthrough/quote/AUTO/UI owners; run independentfullNode/build/Worker; no actualbrowserclaim",
+    "older_r15_fe5_fallback": "Historical R15 only; older engine may drop completedcombatjournal so not lossless R16fallback",
+    "restore_boundary": "Restoredbackup can reuse historical eventIDtuple; consumer must reset/baseline on load/import/recovery/offline; no permanentglobaluniquenessclaim"
+  },
+  "gates": {
+    "A": "VERIFIED_SCOPED; historical exact A–F/200/300 crosswalk remains incomplete",
+    "B": "VERIFIED_SCOPED_NODE",
+    "C": "LOCAL_INTEGRATION_PASS; ACTUAL_BROWSER_BLOCKED",
+    "D": "SCOPED_COMPATIBILITY_NODE_PASS; ACTUAL_DB_ON_THIS_SOURCE_NOT_EXECUTED",
+    "E": "IN_PROGRESS_NATURAL_BALANCE_NOT_CERTIFIED",
+    "F": "BLOCKED_ACTUAL_BROWSER_PREVIEW_OWNERSHIP",
+    "G": "LOCAL_NODE_LINT_BUILD_WORKER_PASS; EXACT_GITHUB_CI_BLOCKED_TRANSPORT",
+    "H": "BLOCKED_PREVIEW_AND_UNRESOLVED_OFFICIAL_MAIN_STABLE_EXCEPTION",
+    "I": "PENDING_NO_PRODUCTION_RELEASE"
+  },
+  "parallel_reconciliation": {
+    "original_combat_source": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+    "auto_item_correction": "eaeff34bb010114d68185d025280874ea45545e2",
+    "no_whole_branch_merge": true,
+    "other_sessions_refs": "Read-only advertisedvalues retained; no reset/overwrite"
+  },
+  "known_limits": [
+    "Actual151main+14audio browsergroups preparedbutnotexecuted",
+    "Combat strikecue is acceptedactionattempt; no hit/damage/death/actor audio claim",
+    "No natural1/7/30/90/180/365/730/1095daybalanceacceptance",
+    "No all400fullfeatureacceptance; historical exactA-F/200/300scope map incomplete"
+  ],
+  "next_step": "Verify native development FF and current431assetidentity, finish compatiblefallback, persist append-only checkpoint; integrate alreadyverified mountain/valley30sidecomponents on nextisolatedsource while sharedPreview remainsblocked."
+}

@@ -1,0 +1,82 @@
+{
+  "kind": "R13_PREVIEW_BINDING_SANITIZED",
+  "status": "BLOCKED",
+  "browserAcceptance": "NOT_VERIFIED",
+  "time": "2026-12-11T05:34:13.273039+00:00",
+  "expected": {
+    "sourceSHA": "b6100cf2c5bf95fffecf2caa92ecc6b344f27126",
+    "gitStatus": "",
+    "runtimeFiles": 627,
+    "runtimeDirectSHA256": "e003963b2133f193fc991b31412a21b5776ac05c9890cd6efb3e00ffea767a60",
+    "harnessSHA256": "7103fad6b0531f019cb8bfadee5045711293a3de57855e06ab65062d6c4ed05d",
+    "expectedGroups": 134,
+    "release": "0.4.27-site-r4-r13",
+    "releaseFileSHA256": "757047169da8ab9289c7e53c0ca3a03e38b0edbc51d1409e04cd44c2f8c9bea5",
+    "releaseManifestExpected": "ad70592822d8c60e4ccb28c0e6a53a777d81832dc1ae3d793deda5f620a12672"
+  },
+  "observed": {
+    "kind": "SITE_R4_R14_REAL_BROWSER_QA",
+    "sourceSHA": "458681ee4b5ba2012dd72f4cb8c0fadeeae7bf4a",
+    "harnessSHA256": "eb54cbdb4ca82d0d53c60fd82cb32518d5ee756c076d284e9223c5146f2c75fc",
+    "runtime": {
+      "sha256": "abbc26dfa5ffefec03b61ec8fe9d088cf0396d17447a04fbe2cb46b46db55569",
+      "files": 638
+    },
+    "groups": 137,
+    "pass": 125,
+    "fail": 12,
+    "prefix": "/site-r4-qa-ec860dc5d38437e5/",
+    "startedAt": "2026-12-11T05:28:19.859Z",
+    "finishedAt": "2026-12-11T05:29:15.008Z"
+  },
+  "rawEvidence": [
+    {
+      "file": "DOM_REPORT.json",
+      "bytes": 138790,
+      "sha256": "68853dd17be34fafef2c0019b6b8e10485ce06ecb0d0db7e9cfbd34d343c0310"
+    },
+    {
+      "file": "OBSERVATION.json",
+      "bytes": 2021,
+      "sha256": "6d503481a3246a1e24d4620699976e3183224dc3bca88449f353bd386b3cd63e"
+    },
+    {
+      "file": "PAGE.jpg",
+      "bytes": 57603,
+      "sha256": "5b655ddfbb24028214a5ea32331adb34ee22e4b9dadb80f32921d4efe67b81a3"
+    }
+  ],
+  "boundary": "Observed output belongs to a different served source. It is neither R13 PASS nor evidence of an R13 runtime failure. Raw report and screenshot stay outside Git.",
+  "supportedDiagnostics": {
+    "help": "usage: sites-preview <start SITE_ROOT [--project-id ID]|status [--json]|stop>",
+    "statusAfterStop": {
+      "launch_id": null,
+      "version": 1,
+      "work_listening": false
+    },
+    "logsCommandAdvertised": false,
+    "hostDevScript": "node /workspace/scratch/1f6a0ee39d00/site-compatible-r13/qa/site-r4-browser.mjs",
+    "hostConfigSHA256": "db89f12d8e42d279a50cb8ad4b5af24278766988aa6a27bb153bb2364238f5fb",
+    "localQaProcesses": 0,
+    "localMetadataAfterStop": "Connection refused",
+    "browserMetadataAfterStop": "net::ERR_CONNECTION_REFUSED",
+    "errorPageInspection": "Blocked by URL protocol policy; stopped without workaround",
+    "sourceObjectObservedPresentInR13": false,
+    "cause": "UNDETERMINED",
+    "furtherStartOrRun": "NOT_ATTEMPTED_AFTER_PARENT_BOUNDARY"
+  },
+  "preservation": {
+    "r13SourceUnmodified": true,
+    "harnessUnmodified": true,
+    "databaseOrCacheCleared": false,
+    "networkOrProxyChanges": false,
+    "alternateServerStarted": false,
+    "productionTargetsChanged": false
+  },
+  "resumeRequirements": [
+    "Concrete supported infrastructure repair or evidence of recovery.",
+    "Before Run, browser live /_qa/metadata matches authorized source and harness hashes.",
+    "Fresh synthetic run prefix; preserve existing namespaces."
+  ],
+  "nextIndependentWork": "Prepare R14 audio standalone QA and Node fixture preflight; no actual-browser claim."
+}

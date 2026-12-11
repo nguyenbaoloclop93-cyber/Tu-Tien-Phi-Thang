@@ -1,0 +1,15 @@
+{
+  "status": "PASS_EXACT_REVIEWED_PROSE_FINAL_LOOKUP_GUARD",
+  "reviewReceiptSHA256": "ec67098fdc68ba5cb5d476fe1fd3a058f061f714d78a2c2ac8e373ab0543a15e",
+  "reviewedModuleSHA256": "a162f284c14b904eb5058026ee0d1d62a1408cd9e8faed9fb1a3f265c21e5d85",
+  "candidateModuleSHA256": "450354c990c60fc32640e2ec2fb9fc8057d52487c853693d113fd7025eabc318",
+  "unchanged8StringPayloadSHA256": "f773f3bb82b8f3774c1901e6b38e347f05c8c91bd4a52dfc320001a0b88ecb6f",
+  "onlyModuleDifferenceAfterEditorial": "Add Object.hasOwn before lookup so prototype IDs cannot receive an inherited property as dialogue. The inverse one-line edit recreates the reviewed module byte-for-byte.",
+  "regression": "New focused immutable/pure wrapper test includes unknown/toString/constructor/__proto__ input IDs.",
+  "editorialCoverage": {
+    "reviewedNPCs": 4,
+    "totalNPCsInBatch": 4,
+    "reviewedStrings": 8,
+    "totalStrings": 8
+  }
+}

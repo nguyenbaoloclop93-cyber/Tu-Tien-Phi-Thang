@@ -1,0 +1,165 @@
+{
+  "status": "FROZEN_LOCAL_CANDIDATE_READY_FOR_PARENT_REVIEW",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-r16-compatible-fallback",
+  "branch": "development/site-r16-compatible-fallback",
+  "baseSHA": "c17a3ea11c9955f6cde15056f9c51f4e6273570a",
+  "sourceSHA": "fbd473bab4a3e9927c597ba8461e2989bf635555",
+  "treeSHA": "e5807f75f8ea48217644785b0c3b50d75596f54f",
+  "releaseId": "0.4.27-site-r4-r16-fallback",
+  "sourceBinding": {
+    "gitStatusClean": true,
+    "immutableObjectBytesMatchObservedFinalRuntime": true,
+    "directRuntime": {
+      "files": 643,
+      "sha256": "1bfee5b2a5ebb709a035200c52fe1abda698bb439ff24562c7ce847b236e6b9a",
+      "algorithm": "SHA-256 of sorted dist-relative path, NUL, bytes, NUL; excludes generated server, .openai and qa-*"
+    },
+    "manifestSHA256": "d7981750cb7692660a5274a7c7198f35df00a900d3bcbb4c711ca00548152c30",
+    "testExecutionNote": {
+      "fullTest": "Executed on prepared fallback gameplay/source at base HEAD with uncommitted four-file release packaging; the later qa-log stamp changes release.json test evidence only. Manifest excluding release.json is equal before/after.",
+      "fullNodeManifest": "d7981750cb7692660a5274a7c7198f35df00a900d3bcbb4c711ca00548152c30",
+      "finalBuildAndWorkerDirectRuntime": {
+        "files": 643,
+        "sha256": "1bfee5b2a5ebb709a035200c52fe1abda698bb439ff24562c7ce847b236e6b9a",
+        "algorithm": "SHA-256 of sorted dist-relative path, NUL, bytes, NUL; excludes generated server, .openai and qa-*"
+      },
+      "immutableCommitBinding": "Added in external post-commit handoff; no claim that npm test executed on a future commit."
+    }
+  },
+  "gates": {
+    "fullNode": {
+      "status": "PASS",
+      "passed": 1329,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 23916.506745,
+      "rawLogSHA256": "226bd49d82bdc64cd66e45198dd54e3e7381e3dc3d4df4bbd487a292eeb777f2"
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 368,
+      "relativeImports": 1256
+    },
+    "build": {
+      "status": "PASS",
+      "localReferences": 1361,
+      "packagedFiles": 643
+    },
+    "worker": {
+      "status": "PASS",
+      "checks": 8497,
+      "generatedWorkerSHA256": "5fb9c2b00083d7f424b86d103e6ad78fb5687b9033837ee31798391e0f160f55",
+      "generatedWorkerBytes": 8945932,
+      "eagerAssets": 212,
+      "lazyAssets": 429,
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "candidateToFallbackReader": {
+      "status": "PASS_SCOPED_NODE_CROSS_READER",
+      "checks": 80,
+      "syntheticFixtures": 4
+    },
+    "catalog": {
+      "status": "PASS_SCOPED_CATALOG_COMPARISON",
+      "allQuestMechanics": 550,
+      "allMainTexts": 220,
+      "existingSideIds": 330,
+      "excludedSidePresentationRows": 60,
+      "unaffectedSidePresentationRows": 270,
+      "npcRows": 200
+    },
+    "browser": "NOT_VERIFIED",
+    "preview": "NOT_EXECUTED",
+    "deployment": "NOT_PERFORMED",
+    "remoteRef": "NOT_PUSHED"
+  },
+  "ownerIdentity": {
+    "path": "docs/master-v32/evidence/r16-fallback/OWNER_IDENTITY.json",
+    "sha256": "e6ee88627038cb441fd5b6c87a02e2fc03a18e6e2a99083a998676510db1140f",
+    "producerOwners": 6,
+    "priorReceiptCoreOwners": 10,
+    "visualOwners": 3,
+    "uniqueOwners": 18,
+    "allMatchCandidate": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3"
+  },
+  "files": [
+    {
+      "path": "dist/boot.js",
+      "bytes": 2039,
+      "sha256": "289f348de4c664e236c4f4378d2ce8fcde945ee1d002a4b5a2dbec5dad597a18"
+    },
+    {
+      "path": "dist/index.html",
+      "bytes": 2429,
+      "sha256": "668c427d7f5fceba99c24f74d12c1944f75ebd04a4e2309e8589f1664663ccef"
+    },
+    {
+      "path": "dist/release.json",
+      "bytes": 2924,
+      "sha256": "54d66d4cc8d77958aa80cbc561da5f4f975761c3e0c1f92693f2bb82bb16c374"
+    },
+    {
+      "path": "dist/sw.js",
+      "bytes": 26216,
+      "sha256": "5119e915f0d4f9fb4798232f774aea0a0b7eb8c73a94dbde29838ff6a6a492d7"
+    },
+    {
+      "path": "docs/SITES_RUNTIME_MANIFEST.json",
+      "bytes": 105051,
+      "sha256": "aaedef2210503223165b7625940ffcab62ddc0bf6e54399783a606c272950c84"
+    },
+    {
+      "path": "docs/master-v32/SITE_R16_COMPATIBLE_FALLBACK.md",
+      "bytes": 4632,
+      "sha256": "4b03a6722984cf4dc5843e38394d630e1d6acfc2cd3a19042732e87d4210ae81"
+    },
+    {
+      "path": "docs/master-v32/evidence/r16-fallback/CATALOG_PRESERVATION.json",
+      "bytes": 7081,
+      "sha256": "311f6ebe58064136a7492b4f816872c9ef27faa6b7ad933197922145c7577432"
+    },
+    {
+      "path": "docs/master-v32/evidence/r16-fallback/CROSS_READER_QA.json",
+      "bytes": 3389,
+      "sha256": "e7f7b8ecebdfd622f246645a63a3101e383e38e840c3ea1956aa5d26ccd79563"
+    },
+    {
+      "path": "docs/master-v32/evidence/r16-fallback/LOCAL_QA.json",
+      "bytes": 5129,
+      "sha256": "9f865550d9c541d85c82f9100ca22865268e0c64afc304f472bdfc861b2cb026"
+    },
+    {
+      "path": "docs/master-v32/evidence/r16-fallback/OWNER_IDENTITY.json",
+      "bytes": 6054,
+      "sha256": "e6ee88627038cb441fd5b6c87a02e2fc03a18e6e2a99083a998676510db1140f"
+    },
+    {
+      "path": "docs/master-v32/evidence/r16-fallback/WORKER_QA.json",
+      "bytes": 961,
+      "sha256": "89250f825d1f45798940e78adbce220e1de6e7ac20992f6eaeafde0dc7dabd5a"
+    },
+    {
+      "path": "docs/master-v32/evidence/r16-fallback/catalog-probe.mjs.txt",
+      "bytes": 2200,
+      "sha256": "37563babc8dfc599cf4902bab4c907b6833d7d53d29e88b6eae1aef5ab461c52"
+    },
+    {
+      "path": "docs/master-v32/evidence/r16-fallback/reader-probe-first.mjs.txt",
+      "bytes": 5437,
+      "sha256": "519411e17035e6b918c0bdd48ae80f2fe84898287710b050c776ac3dd59492a3"
+    },
+    {
+      "path": "docs/master-v32/evidence/r16-fallback/reader-probe.mjs.txt",
+      "bytes": 6528,
+      "sha256": "658d6f6f19f58988ade8e6dcf9e2ae4d17de127de7675e40a5710fb48bba9c2f"
+    }
+  ],
+  "limitations": [
+    "This fallback reverts only 60 new side-quest presentation rows. It retains every ID, objective, prerequisite, reward and saved progress. Existing saved log text is not rewritten.",
+    "All six current combat producer/reader owners and ten earlier receipt/core owners match R16 candidate bytes. Three visual controllers also match. Four release-packaging files intentionally have a fallback label/cache.",
+    "The fallback has its own executed 1329-test suite; the R16 candidate result 1358 is not assigned to it.",
+    "Cross-reader tests are pure Node on four synthetic states. They do not certify browser IndexedDB transactions, same-origin cache rollout or actual player rollback.",
+    "No browser/Preview acceptance is available for this exact source. Release remains gated by ownership/access and exact source-bound Preview/postrelease verification."
+  ],
+  "requestedNextAction": "Parent review, then create a new development ref only. No preview/publication has been performed. Preserve main/Beta/STABLE/history and old R15 fallback."
+}

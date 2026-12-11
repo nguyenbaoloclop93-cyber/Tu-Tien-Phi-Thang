@@ -1,0 +1,969 @@
+{
+  "task_id": "R10-RECOVERY-RECONCILE-R4-12-16-R4-20-12",
+  "created_at": "2026-12-11T11:22:40.016237+07:00",
+  "kind": "NEW_SOURCE_BOUND_EVIDENCE_RECONCILIATION",
+  "status": "VERIFIED_SCOPED",
+  "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+  "observed_qa_docs_head": "7f542da90ed414c4346bbacb5cc7e3252bf7bf7b",
+  "observed_head_runtime_identical_to_source": true,
+  "release": "0.4.27-site-r4-r10-recovery",
+  "source_binding": {
+    "direct_files": 620,
+    "direct_sha256": "a5e1059778d8947858b846953437e33b6ef807a165aa7bcb06d06166b1e3f490",
+    "http_hashed_manifest_files": 619,
+    "manifest_runtime_sha256": "82fcded463b3d6b70924b93b56283bfec3c11783c20a320df87ecda39e9e87d4",
+    "executed_harness_sha256": "eda45aaec7d51fa3cd64c406196043f1a7dbbd178b7f0da32726acc662139b51",
+    "storage_harness_sha256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "head_runtime_harness_unchanged_during_run": true,
+    "raw_report_sha256": "b6e80c4b293c2c38e7b30044114e97abc9f0977ffda017f9b34e3b2787b5fe73"
+  },
+  "baseline_matrix": {
+    "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/mission-countdown/R9_REPEAT_QUEST_OFFLINE_ACCEPTANCE_RECOVERED.json",
+    "sha256": "75cc69f0b95583a779a4a51e0e8785bad137c38c453f7cd819506191325d26cb",
+    "bytes": 25206
+  },
+  "historical_failure": {
+    "source": "475a853679033a19cd08273302e6623c176a8b37",
+    "status": "FAILED_UNDIAGNOSED",
+    "passed": 118,
+    "failed": 2,
+    "original_raw_available": false,
+    "reconstructed_matrix_not_rewritten": true,
+    "original_failure_not_reclassified": true,
+    "diagnostic_limit": "R8 writer-hook13/15path evidence supports QA-control correction but is not a recovered diff of the missing original failed browser rows."
+  },
+  "new_evidence": {
+    "browser": {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-recovery-r10/docs/master-v32/SITE_R4_R10_BROWSER_QA.json",
+      "sha256": "b6e80c4b293c2c38e7b30044114e97abc9f0977ffda017f9b34e3b2787b5fe73",
+      "bytes": 102824,
+      "passed": 123,
+      "failed": 0,
+      "new_source_first_run": true,
+      "started_at": "2026-12-11T04:14:41.184Z",
+      "finished_at": "2026-12-11T04:15:24.101Z"
+    },
+    "browser_observation": {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-recovery-r10/docs/master-v32/SITE_R4_R10_BROWSER_QA_OBSERVATION.json",
+      "sha256": "2e6f0e76da5068fb7a683d3b074a8b3e495e00f902d4c607589a66f39592998c",
+      "bytes": 50104
+    },
+    "clock_warning_screenshot": {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-recovery-r10/docs/master-v32/assets/SITE_R4_R10_CLOCK_WARNING_MOBILE_375.jpg",
+      "sha256": "f92bd6b711b87ed4586df5d18960009c348c331fc21f7a22b2d052f74c081be3",
+      "bytes": 52907
+    },
+    "node": {
+      "local_log_path": "/workspace/scratch/1f6a0ee39d00/release-audit/R10_RECOVERY_NODE_FINAL.tap",
+      "sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef",
+      "bytes": 107385,
+      "tests": 1042,
+      "passed": 1042,
+      "failed": 0,
+      "skipped": 0,
+      "source_qa_implementation_reference_head": "06cdef9582d7650e477c7908c2931069df3d1a51",
+      "binding": "Every matrix test and listed runtime owner is byte-identical between the source-QA implementation reference and immutable SOURCE. This binds the relevant bytes without claiming that the full final release tree or browser SOURCE was the Node execution HEAD. Only master-asset-cache test changed in tests during release preparation; it is outside this matrix.",
+      "raw_log_not_copied_or_uploaded": true
+    }
+  },
+  "summary": {
+    "reviewed_clauses": 17,
+    "current_executed_evidence_for_clauses": 17,
+    "directly_supported_with_scoped_browser_and_node": 13,
+    "node_supported_with_explicit_missing_browser_sequence": 4,
+    "current_failed_browser_groups": 0,
+    "new_tests_run_for_this_reconciliation": 0,
+    "features": [
+      {
+        "id": "R4-12-16",
+        "status": "VERIFIED_SCOPED",
+        "full_project_acceptance": false,
+        "released": false
+      },
+      {
+        "id": "R4-20-12",
+        "status": "VERIFIED_SCOPED",
+        "full_project_acceptance": false,
+        "released": false
+      }
+    ]
+  },
+  "rows": [
+    {
+      "id": "R4-12-16.CLOCK",
+      "requirement": "UTC+7 monotonic day/week keys and existing limits",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "UTC+7 day and ISO Monday boundaries, lower-time retention and future-bucket preservation have exact current-source browser assertions. Year transitions also have current passing Node cases.",
+      "browser_evidence": [
+        {
+          "name": "Actual DB mission settlement partitions cultivation across UTC+7 day and Monday boundaries",
+          "status": "PASS",
+          "report_pointer": "/checks/35"
+        },
+        {
+          "name": "Saved UTC7 countdown renders purely and fences only future-period controls across mobile widths",
+          "status": "PASS",
+          "report_pointer": "/checks/39"
+        },
+        {
+          "name": "Legacy mission adoption preserves DB claims and raw imports while future policy fences recovery",
+          "status": "PASS",
+          "report_pointer": "/checks/36"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/site-mission-clock.test.js",
+          "passing_case_names": [
+            "missions use UTC+7 midnight and ISO Monday boundaries across year transitions",
+            "monotonic mission clock cannot restore a completed prior period on a backward event"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-12-16.UNLOCK",
+      "requirement": "Current period, objective/activity threshold, one claim",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Current scopes remain eligible, future scopes reject forged claims without writes, arrival grants once, and legacy duplicate claims are refused. Node retains canonical thresholds and priority.",
+      "browser_evidence": [
+        {
+          "name": "Saved UTC7 countdown renders purely and fences only future-period controls across mobile widths",
+          "status": "PASS",
+          "report_pointer": "/checks/39"
+        },
+        {
+          "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+          "status": "PASS",
+          "report_pointer": "/checks/40"
+        },
+        {
+          "name": "Legacy mission adoption preserves DB claims and raw imports while future policy fences recovery",
+          "status": "PASS",
+          "report_pointer": "/checks/36"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/site-mission-clock.test.js",
+          "passing_case_names": [
+            "legacy unclaimed eligible reward remains claimable exactly once after migration with unchanged payout"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        },
+        {
+          "test_file": "tests/site-auto-quest-cycles.test.js",
+          "passing_case_names": [
+            "existing eligible priority remains daily quest, weekly quest, daily chest, weekly chest and legacy main"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-12-16.COUNTDOWN",
+      "requirement": "Countdown reset UI",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Actual codex render is pure against frozen state/raw envelope and a Date.now trap; exact daily/Monday text, future-scope controls and four CSS widths pass.",
+      "browser_evidence": [
+        {
+          "name": "Saved UTC7 countdown renders purely and fences only future-period controls across mobile widths",
+          "status": "PASS",
+          "report_pointer": "/checks/39"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/site-mission-countdown.test.js",
+          "passing_case_names": [
+            "daily and Monday reset instants follow UTC+7 at midnight, year rollover and leap day",
+            "at the exact Monday boundary the new cycles have one day and seven days remaining",
+            "countdown uses the saved monotonic mission clock even after a backward request",
+            "legacy display projects clock adoption without changing raw save, claims or extension fields",
+            "saved future daily bucket disables only its claims and chests until the same day arrives",
+            "saved future weekly bucket leaves current daily reward usable without inventing a reset estimate",
+            "pure helper rejects an absent or future clock policy instead of creating one"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-12-16.OPT_IN",
+      "requirement": "AUTO quest claims opt-in",
+      "status": "VERIFIED_WITH_BROWSER_QUALIFICATION",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "The current Node suite directly verifies master-off, action-off, offline-off and existing defaults; browser exercises explicitly configured AUTO12 and positive online/offline settlement.",
+      "browser_evidence": [
+        {
+          "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+          "status": "PASS",
+          "report_pointer": "/checks/40"
+        },
+        {
+          "name": "AUTO-18 crafted material debit saves once online and offline while stop conditions preserve gameplay",
+          "status": "PASS",
+          "report_pointer": "/checks/22"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/site-auto-quest-cycles.test.js",
+          "passing_case_names": [
+            "the existing master/action/offline permission controls and defaults are unchanged"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        },
+        {
+          "test_file": "tests/pham-gioi-workflows.test.js",
+          "passing_case_names": [
+            "offline workflow opt-out waits without running other enabled spenders"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [
+        "AUTO12 master/action/offline negative switches were not independently toggled through the actual browser settings UI in this run. Their guards are verified by current Node assertions, not by that missing UI sequence."
+      ],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-12-16.SELECTOR",
+      "requirement": "Skip future period without starving later eligible reward",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Four future/current routes in both modes use separately persisted canonical manual controls. Full expansion and all nonscheduler gameplay remain compared. Future-only and arrival controls pass.",
+      "browser_evidence": [
+        {
+          "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+          "status": "PASS",
+          "report_pointer": "/checks/40"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/site-auto-quest-cycles.test.js",
+          "passing_case_names": [
+            "existing eligible priority remains daily quest, weekly quest, daily chest, weekly chest and legacy main",
+            "future progress becomes claimable when the existing monotonic mission period catches up",
+            "the existing master/action/offline permission controls and defaults are unchanged"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-12-16.OFFLINE",
+      "requirement": "Existing opt-in, legacy cap, same validation and receipt, no new scheduler",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Actual7500ms online/offline settleSlot routes claim weekly140 exactly once and keep future daily; repeated endpoint and operation-ID behavior are distinct. Existing cap is additionally verified by Node.",
+      "browser_evidence": [
+        {
+          "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+          "status": "PASS",
+          "report_pointer": "/checks/40"
+        },
+        {
+          "name": "Offline settlement in real IndexedDB does not reward the same interval twice",
+          "status": "PASS",
+          "report_pointer": "/checks/8"
+        },
+        {
+          "name": "Actual DB mission settlement partitions cultivation across UTC+7 day and Monday boundaries",
+          "status": "PASS",
+          "report_pointer": "/checks/35"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/site-auto-quest-cycles.test.js",
+          "passing_case_names": [
+            "actual offline settlement claims the current period once and preserves the future bucket",
+            "actual online settlement claims the current period once and preserves the future bucket"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-12-16.DATA",
+      "requirement": "Existing claims; Save8/DB3 audit; never grant on import",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Actual DB legacy adoption retains earned claims and backup; raw import archive and pure preview/read hold; future mission policy refuses fallback. No import-triggered reward is observed.",
+      "browser_evidence": [
+        {
+          "name": "Legacy mission adoption preserves DB claims and raw imports while future policy fences recovery",
+          "status": "PASS",
+          "report_pointer": "/checks/36"
+        },
+        {
+          "name": "JSON export/import keeps original slot and unknown fields",
+          "status": "PASS",
+          "report_pointer": "/checks/4"
+        },
+        {
+          "name": "Site real IndexedDB migration suite includes v1 exact archive, failed commit and replay",
+          "status": "PASS",
+          "report_pointer": "/checks/34"
+        },
+        {
+          "name": "UI JSON import previews a new slot and preserves the original",
+          "status": "PASS",
+          "report_pointer": "/checks/43"
+        },
+        {
+          "name": "Corrupt current recovers backup and future current refuses all writes",
+          "status": "PASS",
+          "report_pointer": "/checks/6"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/site-mission-clock.test.js",
+          "passing_case_names": [
+            "legacy raw save and envelope previews do not adopt the clock or overwrite any source field",
+            "future mission clock policy fences read, import, and current-to-backup recovery without touching raw data"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-12-16.REWARD",
+      "requirement": "Actual catalog outputs and one receipt; no implicit rewards",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Actual manual/AUTO parity includes rewards, inventory, RNG and expansion. Successful claims count once with zero currency debit; future bucket has no implicit reward.",
+      "browser_evidence": [
+        {
+          "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+          "status": "PASS",
+          "report_pointer": "/checks/40"
+        },
+        {
+          "name": "Saved UTC7 countdown renders purely and fences only future-period controls across mobile widths",
+          "status": "PASS",
+          "report_pointer": "/checks/39"
+        },
+        {
+          "name": "Legacy mission adoption preserves DB claims and raw imports while future policy fences recovery",
+          "status": "PASS",
+          "report_pointer": "/checks/36"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/site-auto-quest-cycles.test.js",
+          "passing_case_names": [
+            "existing eligible priority remains daily quest, weekly quest, daily chest, weekly chest and legacy main"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-12-16.GUARDS",
+      "requirement": "TC-R4-12-16 clock rollback same day no extra claim; invalid/repeated tx rejects/idempotent",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Backward/same endpoint cannot reopen claims; operation-ID replay, stale revision/writer and quota abort preserve the asserted receipt/envelope boundaries.",
+      "browser_evidence": [
+        {
+          "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+          "status": "PASS",
+          "report_pointer": "/checks/40"
+        },
+        {
+          "name": "Saved UTC7 countdown renders purely and fences only future-period controls across mobile widths",
+          "status": "PASS",
+          "report_pointer": "/checks/39"
+        },
+        {
+          "name": "Legacy mission adoption preserves DB claims and raw imports while future policy fences recovery",
+          "status": "PASS",
+          "report_pointer": "/checks/36"
+        },
+        {
+          "name": "Operation receipt rejects duplicate credit and stale revision",
+          "status": "PASS",
+          "report_pointer": "/checks/2"
+        },
+        {
+          "name": "Quota failure aborts current, backup and operation receipt together",
+          "status": "PASS",
+          "report_pointer": "/checks/3"
+        },
+        {
+          "name": "Two browser documents: live writer, takeover and stale writer fencing",
+          "status": "PASS",
+          "report_pointer": "/checks/7"
+        },
+        {
+          "name": "Twenty concurrent IndexedDB writes retain all credits and backups",
+          "status": "PASS",
+          "report_pointer": "/checks/1"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/site-mission-clock.test.js",
+          "passing_case_names": [
+            "monotonic mission clock cannot restore a completed prior period on a backward event"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        },
+        {
+          "test_file": "tests/site-auto-quest-cycles.test.js",
+          "passing_case_names": [
+            "existing eligible priority remains daily quest, weekly quest, daily chest, weekly chest and legacy main",
+            "future progress becomes claimable when the existing monotonic mission period catches up",
+            "the existing master/action/offline permission controls and defaults are unchanged"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-20-12.MONOTONIC",
+      "requirement": "TC-R4-20-12 now<lastAt gives0 elapsed gain, no cycle reroll",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Canonical negative-time settle preserves all gameplay fields including expansion after normal writer initialization; only warning log/flag are excluded. Same/lower AUTO times grant nothing.",
+      "browser_evidence": [
+        {
+          "name": "Saved UTC7 countdown renders purely and fences only future-period controls across mobile widths",
+          "status": "PASS",
+          "report_pointer": "/checks/39"
+        },
+        {
+          "name": "Actual DB mission settlement partitions cultivation across UTC+7 day and Monday boundaries",
+          "status": "PASS",
+          "report_pointer": "/checks/35"
+        },
+        {
+          "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+          "status": "PASS",
+          "report_pointer": "/checks/40"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/engine.test.js",
+          "passing_case_names": [
+            "backwards clocks do not award resources or erase progress"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        },
+        {
+          "test_file": "tests/site-mission-clock.test.js",
+          "passing_case_names": [
+            "zero-time migration and backwards advance do not move saved lastAt or award anything"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-20-12.CAP",
+      "requirement": "Elapsed clamp to source cap",
+      "status": "VERIFIED_WITH_BROWSER_QUALIFICATION",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Current executed Node cases assert24h absence capped at8h, custom2h cap and legacy anchor preservation before capped slicing. Browser confirms real sliced settlement and replay for its shorter intervals.",
+      "browser_evidence": [
+        {
+          "name": "Offline settlement in real IndexedDB does not reward the same interval twice",
+          "status": "PASS",
+          "report_pointer": "/checks/8"
+        },
+        {
+          "name": "Actual DB mission settlement partitions cultivation across UTC+7 day and Monday boundaries",
+          "status": "PASS",
+          "report_pointer": "/checks/35"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/engine.test.js",
+          "passing_case_names": [
+            "eight hour limit, eighty percent rate, and idempotent return",
+            "custom difficulty influences activity and respects the selected offline cap"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        },
+        {
+          "test_file": "tests/site-mission-clock.test.js",
+          "passing_case_names": [
+            "legacy migration retains the original anchor before capped multi-transaction offline settlement shifts lastAt"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [
+        "No fresh actual IndexedDB browser case advances a24h absence to assert the8h cap or custom2h cap. Those exact long-cap cases are current Node evidence only."
+      ],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-20-12.EXPIRY",
+      "requirement": "Split expiry and preserve step/batch parity",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Actual DB Master signature expiry/import and uneven partitions pass; current Node verifies timed modifier boundaries and multi-transaction midnight parity.",
+      "browser_evidence": [
+        {
+          "name": "Master observation imports mid-second, survives expiry and rejects malformed writes atomically",
+          "status": "PASS",
+          "report_pointer": "/checks/10"
+        },
+        {
+          "name": "Master critical observation commits and reloads equally across online and offline partitions",
+          "status": "PASS",
+          "report_pointer": "/checks/9"
+        },
+        {
+          "name": "Actual DB mission settlement partitions cultivation across UTC+7 day and Monday boundaries",
+          "status": "PASS",
+          "report_pointer": "/checks/35"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/master-scheduler.test.js",
+          "passing_case_names": [
+            "timed cultivation modifiers expire at the same boundary online, offline, and after a save reload"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        },
+        {
+          "test_file": "tests/site-mission-clock.test.js",
+          "passing_case_names": [
+            "a multi-transaction settleSlot crossing midnight matches direct offline elapsed missions"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [
+        "Only representative existing boundary mechanisms are covered; this does not certify every possible combination of all gameplay systems."
+      ],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-20-12.WARNING",
+      "requirement": "Clock warning UI, no negative-time income",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "The canonical backward settlement emits the exact warning once. The actual log view displays it at320/375 and stays read-only. The375px unedited screenshot provides direct visual evidence.",
+      "browser_evidence": [
+        {
+          "name": "Saved UTC7 countdown renders purely and fences only future-period controls across mobile widths",
+          "status": "PASS",
+          "report_pointer": "/checks/39"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/engine.test.js",
+          "passing_case_names": [
+            "backwards clocks do not award resources or erase progress"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-20-12.OWNER_OPT_IN",
+      "requirement": "Engine-only; existing opt-in; no new offline scheduler",
+      "status": "VERIFIED_WITH_BROWSER_QUALIFICATION",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Existing scheduler/engine ownership and master/action/offline/workflow flags are source-reviewed and pass current Node cases. Actual browser uses the canonical engine and settleSlot path.",
+      "browser_evidence": [
+        {
+          "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+          "status": "PASS",
+          "report_pointer": "/checks/40"
+        },
+        {
+          "name": "AUTO-18 crafted material debit saves once online and offline while stop conditions preserve gameplay",
+          "status": "PASS",
+          "report_pointer": "/checks/22"
+        },
+        {
+          "name": "Shared trade reserves reject online and offline AUTO drafts with full real DB idle parity",
+          "status": "PASS",
+          "report_pointer": "/checks/29"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/sites-beta-gameplay.test.js",
+          "passing_case_names": [
+            "scheduler respects offline opt-in and selected action limit without replaying the same instant"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        },
+        {
+          "test_file": "tests/site-auto-quest-cycles.test.js",
+          "passing_case_names": [
+            "the existing master/action/offline permission controls and defaults are unchanged"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [
+        "Actual settings UI interaction for every independent scheduler/workflow offline opt-out is not part of this browser run. Current Node tests cover their declared guards."
+      ],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-20-12.PERSISTENCE",
+      "requirement": "Existing lastAt/offlineRun owner; no importgrant; interrupted resume once",
+      "status": "VERIFIED_WITH_BROWSER_QUALIFICATION",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Current Node interrupted second-slice write resumes to the same resources and exactly one aggregate log. Browser confirms real transaction abort, retained backup/import, ordinary sliced settlement and replay.",
+      "browser_evidence": [
+        {
+          "name": "Offline settlement in real IndexedDB does not reward the same interval twice",
+          "status": "PASS",
+          "report_pointer": "/checks/8"
+        },
+        {
+          "name": "Quota failure aborts current, backup and operation receipt together",
+          "status": "PASS",
+          "report_pointer": "/checks/3"
+        },
+        {
+          "name": "JSON export/import keeps original slot and unknown fields",
+          "status": "PASS",
+          "report_pointer": "/checks/4"
+        },
+        {
+          "name": "Legacy mission adoption preserves DB claims and raw imports while future policy fences recovery",
+          "status": "PASS",
+          "report_pointer": "/checks/36"
+        },
+        {
+          "name": "Site real IndexedDB migration suite includes v1 exact archive, failed commit and replay",
+          "status": "PASS",
+          "report_pointer": "/checks/34"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/sites-beta-storage-offline.test.js",
+          "passing_case_names": [
+            "interrupted offline slices resume into one receipt log and preserve exact credited resources"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        },
+        {
+          "test_file": "tests/sites-beta-storage-offline.test.js",
+          "passing_case_names": [
+            "offline aggregate uses newest-first bounded logs and a repeated settlement logs nothing"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [
+        "The specific interrupted second offline slice followed by resume was not failure-injected inside real IndexedDB in this run; that exact scenario uses the current Node strict writer surrogate. General DB rollback is separately exercised in Chromium."
+      ],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-20-12.GUARDS",
+      "requirement": "Invalid ownership/revision/reserve or repeat rejects/idempotent, no extra debit/grant",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Real DB operation receipts, writer/revision fences, concurrent writes, resource reserve refusal and surplus/resume behavior pass without the asserted duplicate grant/debit.",
+      "browser_evidence": [
+        {
+          "name": "Operation receipt rejects duplicate credit and stale revision",
+          "status": "PASS",
+          "report_pointer": "/checks/2"
+        },
+        {
+          "name": "Quota failure aborts current, backup and operation receipt together",
+          "status": "PASS",
+          "report_pointer": "/checks/3"
+        },
+        {
+          "name": "Two browser documents: live writer, takeover and stale writer fencing",
+          "status": "PASS",
+          "report_pointer": "/checks/7"
+        },
+        {
+          "name": "Twenty concurrent IndexedDB writes retain all credits and backups",
+          "status": "PASS",
+          "report_pointer": "/checks/1"
+        },
+        {
+          "name": "Shared trade reserves reject online and offline AUTO drafts with full real DB idle parity",
+          "status": "PASS",
+          "report_pointer": "/checks/29"
+        },
+        {
+          "name": "Trade AUTO spends only surplus, resumes after fund release and preserves explicit manual commands in real DB",
+          "status": "PASS",
+          "report_pointer": "/checks/30"
+        },
+        {
+          "name": "AUTO-12 skips saved future periods and settles eligible claims once through real IndexedDB",
+          "status": "PASS",
+          "report_pointer": "/checks/40"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/master-scheduler.test.js",
+          "passing_case_names": [
+            "automatic upgrades share the same due times, reserves and receipt ledger across step and batch settlement"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        },
+        {
+          "test_file": "tests/sites-beta-gameplay.test.js",
+          "passing_case_names": [
+            "shared budget, reserve materials and inaccurate quotes reject without spending or advancing RNG"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    },
+    {
+      "id": "R4-20-12.DEPENDENCY",
+      "requirement": "R4-20-07 needed SaveV8 dependency slice",
+      "status": "VERIFIED",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "evidence_assessment": "Relevant Save8/DB3 migration/import/future-policy dependency slice has actual DB coverage, with current Node carry-conversion and unknown-field assertions.",
+      "browser_evidence": [
+        {
+          "name": "Site real IndexedDB migration suite includes v1 exact archive, failed commit and replay",
+          "status": "PASS",
+          "report_pointer": "/checks/34"
+        },
+        {
+          "name": "Corrupt current recovers backup and future current refuses all writes",
+          "status": "PASS",
+          "report_pointer": "/checks/6"
+        },
+        {
+          "name": "Legacy mission adoption preserves DB claims and raw imports while future policy fences recovery",
+          "status": "PASS",
+          "report_pointer": "/checks/36"
+        },
+        {
+          "name": "JSON export/import keeps original slot and unknown fields",
+          "status": "PASS",
+          "report_pointer": "/checks/4"
+        }
+      ],
+      "current_node_evidence": [
+        {
+          "test_file": "tests/sites-upgrade.test.js",
+          "passing_case_names": [
+            "v5 and v6 carry converts once, while v7 and v8 retain exact basis point fractions"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        },
+        {
+          "test_file": "tests/sites-upgrade.test.js",
+          "passing_case_names": [
+            "future saves are never replaced with an older backup and extension data survives v8 reads"
+          ],
+          "execution_log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+        }
+      ],
+      "unproven_or_scope_limits": [
+        "This is the needed SaveV8 dependency slice; it does not certify all of feature R4-20-07."
+      ],
+      "historical_acceptance_preserved": "FAILED_UNDIAGNOSED_PENDING_SOURCE_RECOVERY_AND_BROWSER_DIAGNOSIS"
+    }
+  ],
+  "current_test_file_bindings": {
+    "tests/site-mission-clock.test.js": {
+      "path": "tests/site-mission-clock.test.js",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "sha256": "1bee1a5d5adfc42e998f11fd6386cbe77b45878eb677e31c9e2ae4a6b05be0a2",
+      "identical_to_node_implementation_head": "06cdef9582d7650e477c7908c2931069df3d1a51"
+    },
+    "tests/site-auto-quest-cycles.test.js": {
+      "path": "tests/site-auto-quest-cycles.test.js",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "sha256": "c3138b04cfe610d0a2a47e102c6e284f5343b59c2d023a8981751c8b3eb1b7f6",
+      "identical_to_node_implementation_head": "06cdef9582d7650e477c7908c2931069df3d1a51"
+    },
+    "tests/site-mission-countdown.test.js": {
+      "path": "tests/site-mission-countdown.test.js",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "sha256": "63d30f7f1b6367715ec37294da47ff7713e51bee84e51d15929d9ec0fe0b14d3",
+      "identical_to_node_implementation_head": "06cdef9582d7650e477c7908c2931069df3d1a51"
+    },
+    "tests/pham-gioi-workflows.test.js": {
+      "path": "tests/pham-gioi-workflows.test.js",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "sha256": "1899d02ad6c01ab09e1c9c3ab035d3c8be759d1f64ce9f5a8e03c4e374659aed",
+      "identical_to_node_implementation_head": "06cdef9582d7650e477c7908c2931069df3d1a51"
+    },
+    "tests/engine.test.js": {
+      "path": "tests/engine.test.js",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "sha256": "873978f964af68addda29deadb5f01cc03fa3499bad900291f7908c4dc8a0d17",
+      "identical_to_node_implementation_head": "06cdef9582d7650e477c7908c2931069df3d1a51"
+    },
+    "tests/master-scheduler.test.js": {
+      "path": "tests/master-scheduler.test.js",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "sha256": "359d1a276f4d3abc5f5ca197a00fda9e24fd3b270e5d351301ba3e3fc8fcf37d",
+      "identical_to_node_implementation_head": "06cdef9582d7650e477c7908c2931069df3d1a51"
+    },
+    "tests/sites-beta-gameplay.test.js": {
+      "path": "tests/sites-beta-gameplay.test.js",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "sha256": "94b94bdd16dd427e7b6814a53c044833dcc71cf2dcefd1723cb1bad1c69e1815",
+      "identical_to_node_implementation_head": "06cdef9582d7650e477c7908c2931069df3d1a51"
+    },
+    "tests/sites-beta-storage-offline.test.js": {
+      "path": "tests/sites-beta-storage-offline.test.js",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "sha256": "31c5a069ce94eac63c2c45ff8f9f3b91d9d8d5d7049703e304744a0522ebbbe3",
+      "identical_to_node_implementation_head": "06cdef9582d7650e477c7908c2931069df3d1a51"
+    },
+    "tests/sites-upgrade.test.js": {
+      "path": "tests/sites-upgrade.test.js",
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "sha256": "2d13ee86ea7e2c1f296c35bc7bb98551ce0bd97c4d7d79cb4b09bea3e859285b",
+      "identical_to_node_implementation_head": "06cdef9582d7650e477c7908c2931069df3d1a51"
+    }
+  },
+  "current_runtime_owner_bindings": {
+    "dist/game/missions.js": {
+      "sha256": "1ba567be7500292663f86432c5f56b4ebb5e47a1ac045b4f331624f1e65bad2d",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/game/engine.js": {
+      "sha256": "6d3faae3d7d9b18a6a5042fc538d1e1255369c63aff1907064d8dfa64beafafc",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/game/settle.js": {
+      "sha256": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/game/storage.js": {
+      "sha256": "d82625dc17551c9fa5a8ac0b6db3125950650b3530c86f5f968fc6d5448b571a",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/game/save-session.js": {
+      "sha256": "a50edd89d2883ce8ae9b331f97d3b45815db3ad9e315c4c0d935cc8c2e1577bb",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/game/optimization/automation.js": {
+      "sha256": "68934ab6b93a25aab4d977bba2c5b2884070c513e723730a2acd495c9942c1f3",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/game/optimization/state.js": {
+      "sha256": "d5714bb96b0bfab402498ac46ebd66b7baa4567a7541dc19f1c455762f76490b",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/game/optimization/catalog.js": {
+      "sha256": "0a81936c56b55dd6ab0369036f453e8b452f84ec8d8eb4a4fef1b7f23c5c3b2f",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/game/optimization/budget.js": {
+      "sha256": "8c6e9af76314f0df1e3f76d0a519d1f0dfae91a233358974cf647ea5df72df05",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/game/pham-gioi/workflows.js": {
+      "sha256": "c24cd3b9c498c9cd8faad2a55e4b9cf15d3a21470d5e9ff3b2d0e0c96d83adb0",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/game/site-master/modifiers.js": {
+      "sha256": "b73aa4ca7a4e3282d6b47f259bced8fea8ed8915bef3e341c229ec5b3542dde1",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/game/site-master/companion-development.js": {
+      "sha256": "35f31998b57441a9c2645c874798ce5acc6d0ded4d5013627ffedc3fe4b07f03",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/ui/codex-views.js": {
+      "sha256": "e5cb1bd5b8e2b27499de22e2a55b83b2b78c8a0da4b8f3cbd3281f17b57dabd4",
+      "identical_to_node_implementation_head": true
+    },
+    "dist/ui/views.js": {
+      "sha256": "2310d566639dca8872e13123d7b30f8610d3da20bc0ed5d9fa715e0f217ecc13",
+      "identical_to_node_implementation_head": true
+    }
+  },
+  "unproven_or_limited_details": [
+    {
+      "id": "R4-12-16.OPT_IN",
+      "limits": [
+        "AUTO12 master/action/offline negative switches were not independently toggled through the actual browser settings UI in this run. Their guards are verified by current Node assertions, not by that missing UI sequence."
+      ]
+    },
+    {
+      "id": "R4-20-12.CAP",
+      "limits": [
+        "No fresh actual IndexedDB browser case advances a24h absence to assert the8h cap or custom2h cap. Those exact long-cap cases are current Node evidence only."
+      ]
+    },
+    {
+      "id": "R4-20-12.EXPIRY",
+      "limits": [
+        "Only representative existing boundary mechanisms are covered; this does not certify every possible combination of all gameplay systems."
+      ]
+    },
+    {
+      "id": "R4-20-12.OWNER_OPT_IN",
+      "limits": [
+        "Actual settings UI interaction for every independent scheduler/workflow offline opt-out is not part of this browser run. Current Node tests cover their declared guards."
+      ]
+    },
+    {
+      "id": "R4-20-12.PERSISTENCE",
+      "limits": [
+        "The specific interrupted second offline slice followed by resume was not failure-injected inside real IndexedDB in this run; that exact scenario uses the current Node strict writer surrogate. General DB rollback is separately exercised in Chromium."
+      ]
+    },
+    {
+      "id": "R4-20-12.DEPENDENCY",
+      "limits": [
+        "This is the needed SaveV8 dependency slice; it does not certify all of feature R4-20-07."
+      ]
+    }
+  ],
+  "interpretation": [
+    "All seventeen reconstructed clauses now map to actually executed current-source evidence. Four specific actual-browser sequences remain unobserved, while their contracts have passing current Node assertions. These are explicit evidence limits, not discovered runtime failures.",
+    "No test was rerun solely to increase counts. A passing suite total was not used without matching named checks and exact file hashes.",
+    "The new scoped verdict belongs only to511e9520. It does not erase or relabel the historical118/2 or reconstruct its missing raw JSON.",
+    "This is reconciliation of the recovered seventeen-clause matrix, not independent re-derivation of every original specification or a full-project completion certificate.",
+    "Physical devices, every long-session combination, production publication, protected Vercel gameplay and every upstream dependency remain outside this reconciliation."
+  ],
+  "release_state": "NOT_RELEASED_BY_THIS_RECONCILIATION"
+}

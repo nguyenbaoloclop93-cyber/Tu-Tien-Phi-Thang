@@ -1,0 +1,140 @@
+{
+  "taskId": "SITE-R19-AUTO11-RARE-CAPACITY-INDEPENDENT-REVIEW",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "createdAtUTC": "2026-12-11T07:30:12.242904+00:00",
+  "baseSHA": "935d38f8d66cffc48350d21699ec318f304dde7d",
+  "checkout": "/workspace/scratch/1f6a0ee39d00/site-r19-auto11-capacity",
+  "runtimeDiffSHA256": "7fa7d43f05520445964abfe40af17dc611af89ee38bc5d23a84a1bc30eaa112e",
+  "runtimeChangedFiles": [
+    "dist/game/optimization/automation.js"
+  ],
+  "reviewedFiles": [
+    {
+      "path": "dist/game/optimization/automation.js",
+      "bytes": 18689,
+      "sha256": "aef93909ec3017b1399871ebe833351fa7704c91a9e682574371e653f4bf4714"
+    },
+    {
+      "path": "dist/game/trades/land.js",
+      "bytes": 10208,
+      "sha256": "caa8776680b75577697256579efb214f6bc114ae4f14f36b4ca73ee64effa3ef"
+    },
+    {
+      "path": "dist/game/trades/validate.js",
+      "bytes": 7376,
+      "sha256": "0e50995a52f2c8cdfeeaafb74a946edcb6731eeb125543de15dcdf7be9621f72"
+    },
+    {
+      "path": "dist/game/optimization/budget.js",
+      "bytes": 7044,
+      "sha256": "8c6e9af76314f0df1e3f76d0a519d1f0dfae91a233358974cf647ea5df72df05"
+    },
+    {
+      "path": "dist/game/pham-gioi/workflows.js",
+      "bytes": 18726,
+      "sha256": "c24cd3b9c498c9cd8faad2a55e4b9cf15d3a21470d5e9ff3b2d0e0c96d83adb0"
+    },
+    {
+      "path": "dist/game/pham-gioi/workflow-policy.js",
+      "bytes": 15948,
+      "sha256": "966878e34ab82088e31586322332ace091586bb2b3b79b52b7b5297cb8df5b1d"
+    },
+    {
+      "path": "tests/site-auto11-gather-capacity.test.js",
+      "bytes": 11201,
+      "sha256": "30efd8de69d7e1ca719b58f31af5e5a73d9b919fbb6a7da50187ccb73f5b92d4"
+    },
+    {
+      "path": "tests/helpers/auto11-gather-capacity-fixture.js",
+      "bytes": 3477,
+      "sha256": "5bc7b73057352e207bbb03b8fd20ef1c3e97782542e0274579d75edf2a397fc6"
+    },
+    {
+      "path": "tests/fixtures/auto11-gather-normal-before.json.gz",
+      "bytes": 7614,
+      "sha256": "b8889934c802c62212da28177104c6cf0fcf1546f78d8448499c71a2c71824bd"
+    }
+  ],
+  "findings": [],
+  "observations": [
+    {
+      "area": "Canonical capacity predicate",
+      "evidence": [
+        "optimization/automation.js:candidate AUTO-11",
+        "trades/land.js:finishGather",
+        "trades/validate.js:mine validator"
+      ],
+      "conclusion": "For accepted mine records, the new rare && rareItem && stock >=999999999 predicate is equivalent to the canonical owner’s derived rare key. The existing main-item quantity check is unchanged. No output, cap, RNG or reader rule changes."
+    },
+    {
+      "area": "Pending and other harvest ordering",
+      "evidence": [
+        "optimization/automation.js:candidate AUTO-11 ordered returns"
+      ],
+      "conclusion": "Completed mine remains first, followed by completed/failed production job, mature field, companion expedition, domicile. A full rare stack holds the same pending gather rather than falling through or claiming another harvest; this matches the existing full-main-stack behavior."
+    },
+    {
+      "area": "Blocked counters, spending and workflow state",
+      "evidence": [
+        "optimization/automation.js:runAutomation",
+        "optimization/budget.js:executeBudgeted",
+        "pham-gioi/workflows.js:recordWorkflowStep",
+        "pham-gioi/workflow-policy.js:workflowDispatchResult"
+      ],
+      "conclusion": "A blocked candidate bypasses executeBudgeted, so it cannot increment action count/lastAt, cost ledger counts/spending or success journal. Existing scheduler clocks and workflow blocked observations may advance as designed; action runs/success metrics do not. Thus an actions-target workflow cannot finish because an unchanged finishGather returned undefined."
+    },
+    {
+      "area": "Retry and engine settlement",
+      "evidence": [
+        "tests/site-auto11-gather-capacity.test.js:freeing one rare slot",
+        "tests/site-auto11-gather-capacity.test.js:actual elapsed online/offline engine"
+      ],
+      "conclusion": "Tests distinguish direct scheduler retry, which counts one successful AUTO claim, from the actual engine where elapsed settlement can receive the reward before AUTO and correctly keeps AUTO count at zero. Both preserve the original pending roll and award once."
+    },
+    {
+      "area": "Grades, protection and accepted old saves",
+      "evidence": [
+        "tests/site-auto11-gather-capacity.test.js:quality loop and existing-save boundaries",
+        "tests/helpers/auto11-gather-capacity-fixture.js"
+      ],
+      "conclusion": "Capacity is checked on total inventory, independent of grades0..5. Existing unrelated locked/favorite pills and marks remain intact. Accepted legacy stock1000000000 is held without clamping/migration; invalid records are rejected by the unchanged strict reader. Tests provision through actual startGather/advance and canonical give/take."
+    },
+    {
+      "area": "Scope of golden projections",
+      "evidence": [
+        "tests/helpers/auto11-gather-capacity-fixture.js:auto11IdleComparable/auto11Gameplay",
+        "tests/fixtures/auto11-gather-normal-before.json.gz"
+      ],
+      "conclusion": "Blocked-vs-disabled full-state comparison normalizes only AUTO11 enabled/reason. Positive manual comparison separately checks action/ledger/journal semantics. Four unchanged normal cases retain full before/after states from exact SOURCE935 rather than replacing historical expected outputs."
+    }
+  ],
+  "reviewedLaneEvidence": {
+    "baselineFinalTests": {
+      "passed": 5,
+      "failed": 10
+    },
+    "candidateFocused": {
+      "passed": 15,
+      "failed": 0
+    },
+    "candidateAffected": {
+      "passed": 206,
+      "failed": 0
+    },
+    "lint": {
+      "modules": 442,
+      "imports": 1282
+    },
+    "evidenceOrigin": "Existing release_audit logs read; no independent rerun by assets agent."
+  },
+  "independentExecution": {
+    "testsRun": false,
+    "browserRun": false,
+    "runtimeChanged": false,
+    "otherFilesChanged": false,
+    "publicationPerformed": false
+  },
+  "scopeLimits": [
+    "Read-only source/test/evidence review; root integration and any browser result remain separate gates."
+  ]
+}

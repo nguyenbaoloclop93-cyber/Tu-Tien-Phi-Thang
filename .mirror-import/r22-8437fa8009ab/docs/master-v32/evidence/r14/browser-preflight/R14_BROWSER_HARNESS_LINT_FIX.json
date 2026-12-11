@@ -1,0 +1,65 @@
+{
+  "kind": "R14_BROWSER_HARNESS_LINT_URL_CORRECTION",
+  "status": "VERIFIED_QA_PREFLIGHT_ONLY",
+  "createdAt": "2026-12-11T05:46:37.353114+00:00",
+  "observedHEAD": "96b8ca5da6478d6d5e6e5f7d7682f432ba142e2c",
+  "cause": "The source checker interpreted literal imports embedded in the iframe module template as imports relative to qa/. They are now built from the actual cfg.base runtime prefix. The linter itself was not changed.",
+  "change": "A shared reserveReadbackScript(base,id) emits explicit dynamic import URLs under the fresh QA runtime prefix. Both fixture preflights parse the emitted module body and assert the exact session/storage URLs and their existing dist targets.",
+  "files": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "bytes": 329632,
+      "sha256": "72acc5344cfc7d7174a82ed50788f0308e331099fe1e4e2b244346873ba5a934"
+    },
+    {
+      "path": "tests/helpers/auto02-reserve-browser-fixture.js",
+      "bytes": 1909,
+      "sha256": "d4d426fdfecfc445c9a9c85f24ef56ec43168ce61b63a2839be5806a5e122d7a"
+    },
+    {
+      "path": "tests/site-auto02-reserve-browser-fixture.test.js",
+      "bytes": 5060,
+      "sha256": "169d103f0ffa0ef46486a7613d8d4d21f208fcb07fa5e43e4887ea3e85fb45cb"
+    }
+  ],
+  "standaloneAudio": {
+    "path": "qa/site-audio-browser.mjs",
+    "sha256": "d3185100d43ffaea9ed6352049c3a5b93ce6e21f6fda748197e87315b9a9441f",
+    "changedByThisFix": false,
+    "rootReviewStillBinds": true
+  },
+  "retained134": {
+    "byteExactAfterRemovingNewGroupAndMetadata": true,
+    "restoredSHA256": "7103fad6b0531f019cb8bfadee5045711293a3de57855e06ab65062d6c4ed05d",
+    "expectedFunctionalGroups": 135
+  },
+  "verification": {
+    "affectedCommand": "node --test tests/site-audio-browser-harness.test.js tests/site-auto02-reserve-browser-fixture.test.js",
+    "affectedPassed": 10,
+    "affectedFailed": 0,
+    "affectedSkipped": 0,
+    "affectedExitCode": 0,
+    "lintCommand": "npm run lint",
+    "lintExitCode": 0,
+    "lintModules": 336,
+    "lintRelativeImports": 1219,
+    "lintLogSHA256": "6e77c7aa22b3253704bc7a4354407e76fbc287c33b97f984c789bc8d8810896b",
+    "initialLintFailureLogSHA256": "ad3742c84e389afe256056bcde7e4b8d4647fdbc9e9859cc1bcb9368f25b4cb9",
+    "diffCheck": "PASS",
+    "fullSuite1197": "Parent reported1197/1197 PASS before this QA URL correction; not rerun or relabeled as executed on the corrected harness. Runtime bytes were not changed by this correction.",
+    "actualBrowser": "NOT_EXECUTED; managed preview source mismatch remains a blocker."
+  },
+  "preservation": {
+    "runtimeChanged": false,
+    "linterChanged": false,
+    "existing134AssertionsChanged": false,
+    "schemaChanged": false,
+    "saveOrCacheCleared": false,
+    "previewStarted": false
+  },
+  "previousPreflight": {
+    "path": "R14_BROWSER_HARNESS_PREFLIGHT.json",
+    "sha256": "604627c445c984da8fdf052c5a90acb98aad9bc9d9b6f0ae585670e0a49868ab",
+    "status": "Retained as historical preflight for the previous QA hash."
+  }
+}

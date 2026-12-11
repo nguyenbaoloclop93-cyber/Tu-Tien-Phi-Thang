@@ -1,0 +1,103 @@
+{
+  "kind": "R14_BROWSER_HARNESS_PREFLIGHT",
+  "status": "PREPARED_NODE_PREFLIGHT_PASS_BROWSER_NOT_EXECUTED",
+  "createdAt": "2026-12-11T05:43:53.401549+00:00",
+  "observedHEADBeforeAndAfter": "96b8ca5da6478d6d5e6e5f7d7682f432ba142e2c",
+  "finalImmutableSource": "PENDING_PARENT_RELEASE_COMMIT",
+  "runtimeReleaseMetadata": "Parent-owned and pending; not used as a frozen runtime binding in this preflight.",
+  "files": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "bytes": 330163,
+      "sha256": "1100d738da79be88c9193972afc8b1a98ffd5136af3dc1dfa260bb031b04719d"
+    },
+    {
+      "path": "qa/site-audio-browser.mjs",
+      "bytes": 33459,
+      "sha256": "d3185100d43ffaea9ed6352049c3a5b93ce6e21f6fda748197e87315b9a9441f"
+    },
+    {
+      "path": "tests/site-audio-browser-harness.test.js",
+      "bytes": 7151,
+      "sha256": "5556c9c301b8dae58324d1912bfe759364fdec4fe3033932b8963324fd19fd78"
+    },
+    {
+      "path": "tests/site-auto02-reserve-browser-fixture.test.js",
+      "bytes": 4450,
+      "sha256": "ca60c743c8ea21f632b8778339a42ca0fe0ddba94a0f0c682a6d98ca53f48e21"
+    },
+    {
+      "path": "tests/helpers/auto02-reserve-browser-fixture.js",
+      "bytes": 1097,
+      "sha256": "07a0b9840f119becb14d2f3b1d36400d0a07c8ede3f9bd2091c9516151036e33"
+    }
+  ],
+  "retainedFunctionalAssertions": {
+    "baselineSource": "b6100cf2c5bf95fffecf2caa92ecc6b344f27126",
+    "baselineSHA256": "7103fad6b0531f019cb8bfadee5045711293a3de57855e06ab65062d6c4ed05d",
+    "retainedGroups": 134,
+    "newGroups": 1,
+    "expectedGroups": 135,
+    "verification": "Byte-exact baseline after removing only the new AUTO-02 group, its fixture route and R14 report metadata.",
+    "baselineActualBrowserStatus": "BLOCKED_BY_MANAGED_PREVIEW_SOURCE_MISMATCH",
+    "foreignObserved137": "EXCLUDED_FROM_R13_AND_R14_ACCEPTANCE"
+  },
+  "nodePreflight": {
+    "command": "node --test tests/site-audio-browser-harness.test.js tests/site-auto02-reserve-browser-fixture.test.js",
+    "exitCode": 0,
+    "passed": 10,
+    "failed": 0,
+    "skipped": 0,
+    "audioHarnessCases": 8,
+    "reserveFixtureCases": 2,
+    "syntax": [
+      "qa/site-r4-browser.mjs",
+      "qa/site-audio-browser.mjs"
+    ],
+    "diffCheck": "PASS",
+    "scope": "Synthetic fixture readSave; pure actual settings render; generated JavaScript syntax; strict expected source binding; telemetry passthrough using a Node native-API surrogate; below/exact/resume AUTO-02 fixtures through actual writer hooks in a memory transaction double. No IndexedDB, DOM layout, native browser audio, trusted UI input or audibility was tested."
+  },
+  "preparedActualBrowser": {
+    "functional135": "NOT_EXECUTED",
+    "standaloneAudioGroups": 14,
+    "audioGroupNames": [
+      "Fresh synthetic account and real IndexedDB readonly app binding",
+      "Default mute creates no native AudioContext or oscillator",
+      "Untrusted initial click cannot enable preference or create audio",
+      "Trusted enable updates the actual settings panel and preserves its draft",
+      "Enabled programmatic preview and toggle stay silent",
+      "Trusted preview starts one native oscillator without a gameplay write",
+      "Trusted mute closes native context and keeps settings draft",
+      "Native storage changes retain focused input and never autoplay",
+      "Persisted enable reload is silent and preserves the character envelope",
+      "Actual hidden and visible events stop context without replay",
+      "Actual pagehide closes native context without saving through the readonly app",
+      "Future audio preference remains byte-exact with disabled actual controls",
+      "Audio controls and notice stay inside 320 and 375 CSS viewports",
+      "Final source, retained functional harness and character bytes are unchanged"
+    ],
+    "standaloneAudio": "NOT_EXECUTED",
+    "infrastructure": "BLOCKED: parent is reconciling managed preview source mismatch; no further preview start was attempted.",
+    "positiveAudioInput": "Requires actual trusted browser clicks. Programmatic controls are negative cases.",
+    "fixtureIsolation": "Fresh independent synthetic account and runtime prefix; host retains writer lease, actual app observes readonly; no data/cache clears.",
+    "noWriteAssertion": "Character raw envelope current/backup/revision only. Host renews separate lease metadata.",
+    "sourceGate": "Standalone server requires exact --expect-source and --expect-main-harness. Dashboard rechecks live metadata before preparation; CUA must verify the binding before any Run.",
+    "nativeTelemetry": "AudioContext and oscillator methods are wrapped with passthrough; native results, exceptions and trust flags are retained. No mock audio on the actual page.",
+    "reload": "AUTO-02 group loads and reloads a fresh read-only iframe document, importing actual session/storage modules; pure selection, full envelope and receipt assertions remain separate.",
+    "audioLimitations": [
+      "Native calls do not prove audible quality or physical device behavior.",
+      "Mobile320/375 are CSS iframe viewports.",
+      "Foreign preference control is an owned synthetic key, not full account switching.",
+      "No combat/event sound requirement is claimed."
+    ]
+  },
+  "protected": {
+    "runtimeEditsByQa": false,
+    "schemaChange": false,
+    "playerDataRead": false,
+    "playerDataReset": false,
+    "mainBetaStableChanged": false,
+    "previewStarted": false,
+    "published": false
+  }
+}

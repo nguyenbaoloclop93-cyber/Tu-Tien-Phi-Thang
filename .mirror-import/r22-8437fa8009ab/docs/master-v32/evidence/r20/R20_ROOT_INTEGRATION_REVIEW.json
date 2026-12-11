@@ -1,0 +1,43 @@
+{
+  "task_id": "R20-ROOT-INTEGRATION-REVIEW",
+  "created_at": "2026-12-11T08:15:47.633365+00:00",
+  "status": "VERIFIED_SOURCE_BINDING_PENDING_FULL_LOCAL_GATES",
+  "root_base": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+  "root_functional_source": "f0c94ab737327eca977139b8e73bd034c246c01f",
+  "union_source": "9cd7ef12699b8932c2fd85c0c7a12c9824ad8183",
+  "dist_qa_tests_identical_to_approved_union_before_release_preparation": true,
+  "union_qa_sha256": "82eac9e0afc0ada6ba09603942d546934d5c30c5253c8df9d6b79cb501acd8fc",
+  "independent_review_sha256": "69bba600416c95b53c8f469bc74e5aa31a494a0b20b0db141762e9d81ec950e1",
+  "strict_union_helper_sha256": "c4ecc357e8e9df13cd2571dc301dfd959198f8c2ab98ec0dcec9730ebbc126fe",
+  "NPCs_changed": 194,
+  "dialogue_leaves_changed": 388,
+  "NPCs_retained": 6,
+  "all_NPC_metadata_preserved": 200,
+  "all_quest_records_preserved": 550,
+  "old_R19_fixtures_preserved": 62,
+  "all_pre_adapter_fixtures_preserved": 71,
+  "cherries": [
+    {
+      "sha": "3372263588dc75940b7a5aec0ae587914b1ab991",
+      "subject": "feat(story): author fourteen existing village community NPC dialogues"
+    },
+    {
+      "sha": "e8377ee138d64be14d7944cdcdc733836b80f408",
+      "subject": "feat(story): author 72 central-region NPC dialogues with exact state guards"
+    },
+    {
+      "sha": "e3c5473be1dba4e063d2f935f9b9f232091e61c1",
+      "subject": "Author 108 grounded lines for northern and sea NPCs"
+    },
+    {
+      "sha": "7022fcc6f85c38207bba71e69534988bebc29e9f",
+      "subject": "feat(story): author dialogue for 54 late-region NPCs"
+    },
+    {
+      "sha": "f0c94ab737327eca977139b8e73bd034c246c01f",
+      "subject": "test(story): verify the complete R20 NPC union before historical projections"
+    }
+  ],
+  "browser": "NOT_EXECUTED",
+  "source_semantic_scope": "Dialogue content only; no character/save/economy/RNG/journal projection or gameplay handler edit."
+}

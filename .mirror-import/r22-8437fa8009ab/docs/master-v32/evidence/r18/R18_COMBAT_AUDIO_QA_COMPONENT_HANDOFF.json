@@ -1,0 +1,65 @@
+{
+  "taskId": "SITE-COMBAT-AUDIO-NATIVE-QA-PREFLIGHT-01",
+  "status": "COMPONENT_FROZEN_BROWSER_PREPARED_NOT_EXECUTED",
+  "generatedAt": "2026-12-11T07:14:15.753115+00:00",
+  "branch": "development/site-combat-audio-r17",
+  "checkout": "/workspace/scratch/1f6a0ee39d00/site-combat-audio-r17",
+  "commit": "6ddcf4ca0e084419adad7816d3b0bd44d9aeba05",
+  "parent": "fbd05585595b9e085011f4f270c5db14a0dd55c5",
+  "clean": true,
+  "files": [
+    {
+      "path": "docs/master-v32/COMBAT_AUDIO_BROWSER_HANDOFF.md",
+      "bytes": 13148,
+      "sha256": "cea85fbdba28cbc454522bf1c58487bc762449c8a3092222b40d71776077c7ea"
+    },
+    {
+      "path": "docs/master-v32/evidence/combat-audio/COMBAT_AUDIO_BROWSER_PREFLIGHT.json",
+      "bytes": 6362,
+      "sha256": "be94a70d391d9642f5329b1d446af1eb8003695a6e97b8c834769608156b3934"
+    },
+    {
+      "path": "qa/combat-audio-browser.mjs",
+      "bytes": 27003,
+      "sha256": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47"
+    },
+    {
+      "path": "qa/combat-audio-dashboard.mjs",
+      "bytes": 14274,
+      "sha256": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62"
+    },
+    {
+      "path": "tests/combat-audio-browser-preflight.test.js",
+      "bytes": 13675,
+      "sha256": "b19d552c9c9408fdc088582a4a22d63efa062c821afd41781b069ce69ea10c7b"
+    },
+    {
+      "path": "tests/combat-audio-dashboard-preflight.test.js",
+      "bytes": 12172,
+      "sha256": "799299b73f1daf1a576758b96abb934e5cd3564fdb9ced9c192d00c097e3c348"
+    }
+  ],
+  "tests": {
+    "passed": 24,
+    "failed": 0,
+    "new": 16,
+    "retained": 8
+  },
+  "lint": {
+    "passed": true,
+    "modules": 391,
+    "imports": 1268
+  },
+  "runtimeChanged": false,
+  "existingMainAndUiHarnessChanged": false,
+  "browserGroupsPrepared": 10,
+  "browserGroupsExecuted": 0,
+  "httpFactory": "createCombatAudioQaHandler({root,getMetadata,expected:{source,runtime}})",
+  "handlerContract": "async (req,res,pathname) => boolean; no socket opened",
+  "route": "/_qa/combat-audio/",
+  "reportPath": "docs/master-v32/SITE_COMBAT_AUDIO_NATIVE_<runId>.json",
+  "parentIntegration": "Import factory, create once after frozen expected source/runtime, call before existing HTTP routes and add a dashboard link. Keep old14 UI-audio bodies unchanged.",
+  "actualBrowser": "NOT_EXECUTED",
+  "physicalAudition": "NOT_PERFORMED",
+  "publicationPerformed": false
+}

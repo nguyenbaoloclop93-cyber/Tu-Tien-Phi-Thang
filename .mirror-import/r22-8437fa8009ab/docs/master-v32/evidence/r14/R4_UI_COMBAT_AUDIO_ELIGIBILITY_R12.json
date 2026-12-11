@@ -1,0 +1,311 @@
+{
+  "taskId": "SITE-R4-AUDIO-ELIGIBILITY-01",
+  "mode": "READ_ONLY_SOURCE_AUDIT",
+  "sourceSHA": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "observedHEAD": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "time": "2026-12-11T12:04:55.023008+07:00",
+  "sourceFileHashes": {
+    "dist/app.js": "63dd2d9caaad46c13767d45ef26617068da58a3a3f2488b44e57a8086f8adddc",
+    "dist/ui/views.js": "3dfd6fe52da3a0be50ef6502384bdbbc0d7d13cd0b7b34f71074223eea827fe5",
+    "dist/ui/ui-assistance.js": "87fcca75aa6d2b804f4ecdee5048c9a659758bea098dd6e62381ca2705b9368e",
+    "dist/ui/pham-gioi-package-e.js": "4e4c29f78393831c0b48c764e6f00761ca8154abe9da69edbf1f9887e4961eb2",
+    "dist/ui/adventure-actions.js": "02843d402b0c25126b052a6128d10cf38e9f8fa9f696fc2d72b4a508b77917e1",
+    "dist/ui/icons.js": "55dfb086dc3ffc5a0e9ddbf5dc9a42ca1911ffc4d293aefe924ba7c13a4dcea9",
+    "dist/scope.js": "928e0e1bdc677b33292f9e2e891157f345a62be015fd26301671b65f6053da86",
+    "dist/game/storage.js": "d82625dc17551c9fa5a8ac0b6db3125950650b3530c86f5f968fc6d5448b571a",
+    "dist/game/combat.js": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e",
+    "dist/game/site-master/skill-contract.js": "c4f14784cce37dfc9b2b2f2d1c78a77fe758e2dabe51b603945d905ccd41aa51",
+    "dist/game/site-master/skill-combat.js": "856bf06225c175a8101272f14317521127862dcd78bb504d80fb209330c9e48a",
+    "dist/game/pham-gioi/battle-records.js": "6a24b4f52e8972379efcefa4394e5e836fd565f6cdb0383b15ad76d9c4806487",
+    "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json": "59d26f129d484973cb77476916a425995008b50dba3a2aed67d2c2f412e0d7c5"
+  },
+  "contracts": {
+    "R4-18-18": {
+      "name": "Chế độ tiết kiệm pin",
+      "formula": "graphics mode reduces particle/animation/refresh UI, never changes simulation timing or yield",
+      "unlock": "setting available",
+      "acceptance": {
+        "caseId": "TC-R4-18-18",
+        "givenWhenThen": "same seed low/high gameplay state equal",
+        "guardCase": "Read/preview/render does not change gameplay state or grant reward.",
+        "testStatus": "NOT_RUN_GAME_QA",
+        "evidence": null
+      },
+      "dataContract": {
+        "semanticKey": "graphicsMode",
+        "typeProposal": "legacy setting",
+        "scope": "UI_LOCAL",
+        "storagePolicy": "Not a new persisted player field; use owner scope."
+      },
+      "dependencies": [
+        "R4-20-14"
+      ],
+      "previousClassification": "SUPPORTED_EXISTING_CONTRACT"
+    },
+    "R4-19-17": {
+      "name": "Âm thanh giao diện",
+      "formula": "sound tokens, mute default per user setting; no autoplay before gesture; licensed originals",
+      "unlock": "user enables",
+      "acceptance": {
+        "caseId": "TC-R4-19-17",
+        "givenWhenThen": "mute true=>no playback",
+        "guardCase": "Read/preview/render does not change gameplay state or grant reward.",
+        "testStatus": "NOT_RUN_GAME_QA",
+        "evidence": null
+      },
+      "dataContract": {
+        "semanticKey": "uiAudioPrefs",
+        "typeProposal": "ui local",
+        "scope": "UI_LOCAL",
+        "storagePolicy": "Not a new persisted player field; use owner scope."
+      },
+      "dependencies": [
+        "R4-18-18"
+      ],
+      "previousClassification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME"
+    },
+    "R4-19-18": {
+      "name": "Âm thanh chiến đấu",
+      "formula": "max simultaneous proposed4 channels, dedup root events, mute respected; no timing coupling",
+      "unlock": "audio enabled",
+      "acceptance": {
+        "caseId": "TC-R4-19-18",
+        "givenWhenThen": "5 concurrent effects play<=4, game unchanged",
+        "guardCase": "Read/preview/render does not change gameplay state or grant reward.",
+        "testStatus": "NOT_RUN_GAME_QA",
+        "evidence": null
+      },
+      "dataContract": {
+        "semanticKey": "combatAudioPrefs",
+        "typeProposal": "ui local",
+        "scope": "UI_LOCAL",
+        "storagePolicy": "Not a new persisted player field; use owner scope."
+      },
+      "dependencies": [
+        "R4-19-17"
+      ],
+      "previousClassification": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME"
+    }
+  },
+  "runtimeDiffAgainstSource": [],
+  "worktreeNote": "Other agents are adding R12 QA/docs while runtime is frozen; those changes are not this audit. No checkout files were written by this task.",
+  "findings": [
+    {
+      "id": "AUDIO-OWNER-01",
+      "status": "VERIFIED_SOURCE",
+      "files": [
+        "dist/app.js",
+        "dist/ui/views.js"
+      ],
+      "symbols": [
+        "document click listener at app.js:495",
+        "settings at views.js:159",
+        "enqueue/enqueueForCharacter"
+      ],
+      "finding": "A synchronous trusted click owner exists before asynchronous gameplay dispatch. Audio enable/create/resume belongs there, not after queued doAct or inside mutation."
+    },
+    {
+      "id": "AUDIO-PREF-01",
+      "status": "VERIFIED_SOURCE",
+      "files": [
+        "dist/scope.js",
+        "dist/game/storage.js",
+        "dist/ui/ui-assistance.js",
+        "dist/ui/pham-gioi-package-e.js"
+      ],
+      "symbols": [
+        "accountPref",
+        "pref",
+        "setPref",
+        "defaultUiPreferences",
+        "updateUiPreferences",
+        "storePreferences"
+      ],
+      "finding": "Account-scoped local preference ownership exists. uir3 has a closed allowed-field list with no audio settings; use a separate versioned audio preference key and read-back confirmation, retaining Save8/DB3 and all character schemas."
+    },
+    {
+      "id": "AUDIO-ABSENCE-01",
+      "status": "NOT_ESTABLISHED_IN_REVIEWED_RUNTIME",
+      "files": [
+        "dist/app.js",
+        "dist/ui"
+      ],
+      "searchTerms": [
+        "AudioContext",
+        "webkitAudioContext",
+        "new Audio(",
+        "createOscillator"
+      ],
+      "finding": "No current sound producer, audio preference, or mixer was found in the reviewed UI/app sources. Existing volume glyph is reusable; no physical sound assets are required for authored procedural tokens."
+    },
+    {
+      "id": "AUDIO-ROOT-01",
+      "status": "VERIFIED_SOURCE",
+      "files": [
+        "dist/game/site-master/skill-contract.js",
+        "dist/game/combat.js",
+        "dist/game/site-master/skill-combat.js"
+      ],
+      "symbols": [
+        "beginEffectRoot",
+        "admitEffect",
+        "decide",
+        "phase",
+        "squadSlice",
+        "battleSliceInternal"
+      ],
+      "finding": "beginEffectRoot replaces b.effectRoot with {count:0,seen:[]}. It is not a WeakMap and not an emitted event queue. The scope bounds gameplay effects within the current root (32 effects, depth4), but has no root sequence ID or typed sound event. decide increments actionCount; potion, phase, and pulse roots can reset without the same action counter increment. actionCount alone cannot identify every root."
+    },
+    {
+      "id": "AUDIO-LOG-01",
+      "status": "VERIFIED_SOURCE",
+      "files": [
+        "dist/game/combat.js",
+        "dist/app.js",
+        "dist/ui/adventure-actions.js"
+      ],
+      "symbols": [
+        "record",
+        "paintBattleLine",
+        "replay"
+      ],
+      "finding": "Battle feedback contains bounded {ms,text} lines, displayed through JSON([ms,text]) fingerprints at a presentation speed. Replays reuse those lines. Free text, timestamp, last line, summon serial, or skill cast totals are not an authoritative causal root-event audio contract."
+    },
+    {
+      "id": "AUDIO-RECEIPT-01",
+      "status": "PARTIAL_RELATED_BEHAVIOR",
+      "files": [
+        "dist/game/combat.js",
+        "dist/game/pham-gioi/battle-records.js",
+        "dist/app.js"
+      ],
+      "symbols": [
+        "startBattle receipt assignment",
+        "finish",
+        "recordBattleResult",
+        "remember",
+        "mutate"
+      ],
+      "finding": "battle.receipt and lastFight.receipt can identify whole battle start/result. They do not enumerate per-hit/status roots or identify whether a loaded/settled snapshot is a new audible live event. remember serves mutation and loading/observation paths. A future receipt-only start/end observer would need separate explicit live-session provenance and replay/offline suppression; it cannot certify all R4-19-18 now."
+    },
+    {
+      "id": "AUDIO-LIFECYCLE-01",
+      "status": "VERIFIED_SOURCE",
+      "files": [
+        "dist/app.js"
+      ],
+      "symbols": [
+        "visibilitychange handler",
+        "pagehide handler",
+        "freeze handler"
+      ],
+      "finding": "Existing lifecycle handlers settle saves. An audio cleanup hook must be isolated, synchronous and exception-contained; no audio promise can gate or alter save/tick/lease work."
+    }
+  ],
+  "eligibleComponent": {
+    "specId": "R4-19-17",
+    "state": "ELIGIBLE_FOR_ISOLATED_IMPLEMENTATION_AFTER_PARENT_BASE",
+    "scope": "UI-only short, original deterministic oscillator tokens; default mute; neutral user intent feedback.",
+    "proposedOwners": [
+      "new dist/ui/ui-audio.js",
+      "dist/app.js only trusted click enable/intent and lifecycle hooks",
+      "dist/ui/views.js only settings audio panel",
+      "new focused tests and provenance/acceptance docs"
+    ],
+    "excludedOwners": [
+      "dist/game/**",
+      "player state/save namespaces",
+      "battle logs/root counters",
+      "simulation clocks/RNG",
+      "release/cache metadata owned by integration"
+    ],
+    "preferencePolicy": [
+      "Separate account-scoped audio-v1 key; no character ID required for user preference.",
+      "Default disabled. Persisted enable state does not create/resume a context on load.",
+      "Read preferences without writes; corrupt/future/oversized values remain protected from incidental overwrite.",
+      "Explicit successful read-back before presenting a persisted toggle as saved; storage failure leaves effective mute safe.",
+      "If cross-tab preference changes are observed, a remote mute stops audio; remote enable never arms or starts audio."
+    ],
+    "playbackPolicy": [
+      "Create/resume only in the dedicated trusted user activation callback while session is valid and page visible, before an async queue boundary.",
+      "Single root listener per click intent; a WeakSet of accepted Event objects may deduplicate multiple internal paths. Do not combine pointerdown and click playback.",
+      "Native button click activation includes keyboard activation; do not grant activation for arbitrary focus, dispatchEvent or HTMLElement.click().",
+      "Use a small documented immutable token table of oscillator type, frequency/envelope/duration. No samples or external network requests.",
+      "Use one oscillator voice per token with a GainNode envelope and one shared master gain. Limit to four active voices; ignore a fifth simultaneous request rather than queueing stale feedback. This voice cap is distinct from hardware channelCount.",
+      "Token scheduling uses AudioContext.currentTime only; fixed parameters and no Math.random or gameplay RNG.",
+      "Sounds signal neutral UI intent such as navigation/control, not an unconfirmed successful gameplay action. Rendering, refresh, notification text, timers, automatic actions and replay never produce UI tokens.",
+      "Disable/hidden/pagehide/freeze stops and disconnects active/pending voices, invalidates pending resume via a generation marker, then closes/releases the context safely. Re-arming requires a new trusted gesture; no delayed catch-up sounds.",
+      "Unsupported/blocked audio is a contained UI state, never an exception or await dependency in simulation/actions/saving."
+    ],
+    "boundedAcceptancePlan": [
+      "Default and persisted-enable page load create no context; untrusted click cannot arm.",
+      "Trusted enable creates/resumes at most one context; muted/disabled/hidden events produce no voices.",
+      "Five concurrent requests yield at most four active voices; each onended releases/disconnects exactly once.",
+      "Mute while resume is pending, close rejection, source start failure and hidden-to-visible races cannot leak audio or replay a stale request.",
+      "Account separation, stored read-back failure, future/oversized preference preservation, and no incidental preference writes.",
+      "Snapshot full character state, RNG, receipts, Save8 envelope, IndexedDB current/backup/revision before/after render and UI audio paths; unchanged.",
+      "Actual browser uses a real trusted user gesture for arming. Harness-created button.click alone is an intentional negative test. Inspect context/voice lifecycle plus audition separately; do not claim a perceptual listening result from DOM or mocked tests."
+    ],
+    "completedAcceptance": false
+  },
+  "combatDecision": {
+    "specId": "R4-19-18",
+    "state": "PENDING_TYPED_LIVE_EVENT_INTEGRATION",
+    "reason": "Existing gameplay root dedup is not an ordered/public audiovisual event contract. No free-text matching or stateful sound marks will be added to the save.",
+    "safeBoundary": "Complete UI-only producer/mute/mixer first. Any future combat cue adapter needs an explicit typed event identity, bounded dedup, committed/live-session source and offline/load/replay suppression; receipt-only start/end cues must be labelled partial scope.",
+    "fullR4AcceptanceCertified": false
+  },
+  "officialReferences": [
+    {
+      "url": "https://www.w3.org/TR/webaudio-1.0/",
+      "retrievalRef": "turn552607166view0",
+      "section": "AudioContext allowed-to-start, resume, scheduled source start",
+      "appliedInference": "Create or resume only from an explicitly enabled trusted activation; context permission is not implied by a stored preference."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API/Best_practices",
+      "retrievalRef": "turn552607166view1",
+      "section": "Generating sound; autoplay policy; user control",
+      "appliedInference": "Original OscillatorNode waveforms can supply short UI sounds without external samples; user controls remain authoritative."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/AudioContext/close",
+      "retrievalRef": "turn552607166view2",
+      "section": "Description",
+      "appliedInference": "Close releases system audio resources; also stop/disconnect voices and release references. Close alone is not claimed to free every referenced object."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Event/isTrusted",
+      "retrievalRef": "turn552607166view3",
+      "section": "Value/description",
+      "appliedInference": "Check both trusted status and the allowed click activation path. Programmatic click/dispatch cannot arm audio; an arbitrary trusted focus event is not an enable gesture."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Document/visibilitychange_event",
+      "retrievalRef": "turn406872850view0",
+      "section": "Usage notes",
+      "appliedInference": "Stop pending/active audio as soon as the page becomes hidden, independently of gameplay settlement."
+    },
+    {
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/pagehide_event",
+      "retrievalRef": "turn406872850view1",
+      "section": "Usage notes",
+      "appliedInference": "Use pagehide as an additional disposal path; do not promise unload/pagehide always fires, particularly on mobile."
+    }
+  ],
+  "executionEvidence": {
+    "runtimeEdits": 0,
+    "testsRun": 0,
+    "browserRuns": 0,
+    "audioGenerated": 0,
+    "audioPlayed": 0,
+    "publicationActions": 0,
+    "stressWindowRespected": true
+  },
+  "limitations": [
+    "This is source eligibility, not acceptance PASS or implementation.",
+    "No new UI or audio engine exists from this task.",
+    "The immutable gameplay effect guard is preserved; its numbers 32/depth4 are not reused as audio channel policy.",
+    "Exact R13 integration base/ownership is awaited from parent before code."
+  ]
+}

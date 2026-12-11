@@ -1,0 +1,618 @@
+{
+  "taskId": "R21-FINAL-DOCS-INDEPENDENT-ASSET-LANE-REVIEW",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "reviewedAtUTC": "2026-12-11T08:51:22.679503+00:00",
+  "sourceSHA": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+  "sourceTree": "b699bfa8c6b204df507c66e8f38558c60be8ebfc",
+  "reviewedDocuments": [
+    {
+      "path": "docs/master-v32/SITE_R21_SOURCE_QA.json",
+      "sha256": "04e778b5525862d9d213903a296aba134098b324174aa98eedf148ce13675b36",
+      "bytes": 17825
+    },
+    {
+      "path": "docs/master-v32/SITE_R21_HANDOFF.md",
+      "sha256": "9a68fda946789c6c33eb8f8716f6ea6d0f0693c33278176fa2d114c6cc103f19",
+      "bytes": 4296
+    },
+    {
+      "path": "docs/master-v32/R4_SEMANTIC_400_INDEX.json",
+      "sha256": "111223023fe6a454935948cf7f756b72e45efc0ed37a5ffbbcbfee9f84b68320",
+      "bytes": 191553
+    }
+  ],
+  "method": "Read-only document/source/history/hash consistency review. No test, asset audit, image decode, browser, build, deployment or network operation executed. Raw prior proofs read only.",
+  "checks": [
+    {
+      "name": "current HEAD remains frozen SOURCE",
+      "pass": true,
+      "actual": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+      "expected": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70"
+    },
+    {
+      "name": "source tree",
+      "pass": true,
+      "actual": "b699bfa8c6b204df507c66e8f38558c60be8ebfc",
+      "expected": "b699bfa8c6b204df507c66e8f38558c60be8ebfc"
+    },
+    {
+      "name": "dist/qa/tests/scripts/package unchanged since SOURCE",
+      "pass": true,
+      "actual": "",
+      "expected": ""
+    },
+    {
+      "name": "final Vietnamese handoff reviewed",
+      "pass": true,
+      "actual": "9a68fda946789c6c33eb8f8716f6ea6d0f0693c33278176fa2d114c6cc103f19",
+      "expected": "9a68fda946789c6c33eb8f8716f6ea6d0f0693c33278176fa2d114c6cc103f19"
+    },
+    {
+      "name": "component QA R21-INVENTORY-SURPLUS-QUOTE",
+      "pass": true,
+      "actual": "dd98f47701ba964d6224aa0df2bd82468c7709f99988deb814637caba0c17614",
+      "expected": "dd98f47701ba964d6224aa0df2bd82468c7709f99988deb814637caba0c17614"
+    },
+    {
+      "name": "integrated component is ancestor R21-INVENTORY-SURPLUS-QUOTE",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "component QA R21-NPC-VILLAGE-PORTRAITS-04",
+      "pass": true,
+      "actual": "8235ddbc1c571f0a17370098d2330060caedbcb1bf767b7bde368d57921e0726",
+      "expected": "8235ddbc1c571f0a17370098d2330060caedbcb1bf767b7bde368d57921e0726"
+    },
+    {
+      "name": "integrated component is ancestor R21-NPC-VILLAGE-PORTRAITS-04",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "fresh asset summary",
+      "pass": true,
+      "actual": "5c3c7bf279586ea7e851118b01feb4432bd550c6b1992c68ab86e21f0551942c",
+      "expected": "5c3c7bf279586ea7e851118b01feb4432bd550c6b1992c68ab86e21f0551942c"
+    },
+    {
+      "name": "fresh asset inventory",
+      "pass": true,
+      "actual": "2716bae8400a983cc771b6338c880c044fda6f2d48b009e2dc0c306bc617762f",
+      "expected": "2716bae8400a983cc771b6338c880c044fda6f2d48b009e2dc0c306bc617762f"
+    },
+    {
+      "name": "asset source",
+      "pass": true,
+      "actual": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+      "expected": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70"
+    },
+    {
+      "name": "asset counts",
+      "pass": true,
+      "actual": [
+        3591,
+        435,
+        377,
+        225
+      ],
+      "expected": [
+        3591,
+        435,
+        377,
+        225
+      ]
+    },
+    {
+      "name": "exact four routing changes",
+      "pass": true,
+      "actual": [
+        "npc:master.npc.village.guide",
+        "npc:master.npc.village.herbalist",
+        "npc:master.npc.village.keeper",
+        "npc:master.npc.village.smith"
+      ],
+      "expected": [
+        "npc:master.npc.village.guide",
+        "npc:master.npc.village.herbalist",
+        "npc:master.npc.village.keeper",
+        "npc:master.npc.village.smith"
+      ]
+    },
+    {
+      "name": "retained images",
+      "pass": true,
+      "actual": 431,
+      "expected": 431
+    },
+    {
+      "name": "asset handoff copied byte exact",
+      "pass": true,
+      "actual": "7ede53199e803e3a7def0b485153cdbdfad247ae64f4ca58b59212aa2e5795c9",
+      "expected": "7ede53199e803e3a7def0b485153cdbdfad247ae64f4ca58b59212aa2e5795c9"
+    },
+    {
+      "name": "prepared helper qa/combat-audio-browser.mjs",
+      "pass": true,
+      "actual": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47",
+      "expected": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47"
+    },
+    {
+      "name": "prepared helper qa/combat-audio-dashboard.mjs",
+      "pass": true,
+      "actual": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62",
+      "expected": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62"
+    },
+    {
+      "name": "prepared helper qa/r14-breakthrough-browser.js",
+      "pass": true,
+      "actual": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78",
+      "expected": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78"
+    },
+    {
+      "name": "prepared helper qa/r15-browser-fixtures.js",
+      "pass": true,
+      "actual": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691",
+      "expected": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691"
+    },
+    {
+      "name": "prepared helper qa/r15-combat-events-browser.js",
+      "pass": true,
+      "actual": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44",
+      "expected": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44"
+    },
+    {
+      "name": "prepared helper qa/r16-combat-auto-item-browser.js",
+      "pass": true,
+      "actual": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54",
+      "expected": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54"
+    },
+    {
+      "name": "prepared helper qa/r16-side-story-browser.js",
+      "pass": true,
+      "actual": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca",
+      "expected": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca"
+    },
+    {
+      "name": "prepared helper qa/r16-side-story-fixtures.js",
+      "pass": true,
+      "actual": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb",
+      "expected": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb"
+    },
+    {
+      "name": "prepared helper qa/r16-source-binding.js",
+      "pass": true,
+      "actual": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132",
+      "expected": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132"
+    },
+    {
+      "name": "prepared helper qa/r17-side-story-browser.js",
+      "pass": true,
+      "actual": "18b1585c5d7ba6e558d9bdbb0f2d7151b086c66bb47b28b740d4d414e230416b",
+      "expected": "18b1585c5d7ba6e558d9bdbb0f2d7151b086c66bb47b28b740d4d414e230416b"
+    },
+    {
+      "name": "prepared helper qa/r17-side-story-fixtures.js",
+      "pass": true,
+      "actual": "9793d5737dd4ca37108f0488614599986e0f40a8530f82380f41ca621e15fb62",
+      "expected": "9793d5737dd4ca37108f0488614599986e0f40a8530f82380f41ca621e15fb62"
+    },
+    {
+      "name": "prepared helper qa/r18-side-story-browser.js",
+      "pass": true,
+      "actual": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401",
+      "expected": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401"
+    },
+    {
+      "name": "prepared helper qa/r18-side-story-fixtures.js",
+      "pass": true,
+      "actual": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042",
+      "expected": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042"
+    },
+    {
+      "name": "prepared helper qa/site-audio-browser.mjs",
+      "pass": true,
+      "actual": "a26afa8d3c3164dfd48e4e42b8b259e1e866a8e354cf333313c4c6e714485f96",
+      "expected": "a26afa8d3c3164dfd48e4e42b8b259e1e866a8e354cf333313c4c6e714485f96"
+    },
+    {
+      "name": "prepared helper qa/site-r4-browser.mjs",
+      "pass": true,
+      "actual": "274c67ee828066dd522c1593c6c91b87f95f14554bdf335d147ff10e176868b1",
+      "expected": "274c67ee828066dd522c1593c6c91b87f95f14554bdf335d147ff10e176868b1"
+    },
+    {
+      "name": "actual browser groups executed",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "new source CI transfer attempted",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "full asset acceptance certified",
+      "pass": true,
+      "actual": false,
+      "expected": false
+    },
+    {
+      "name": "raw proof retained node-full.log",
+      "pass": true,
+      "actual": "a8102c4a881965d9ea4fd2e8e4d83d9608b9e06c1bc424c6af7cceff658c2d72",
+      "expected": "a8102c4a881965d9ea4fd2e8e4d83d9608b9e06c1bc424c6af7cceff658c2d72"
+    },
+    {
+      "name": "raw proof retained node-full-first.log",
+      "pass": true,
+      "actual": "54dd2e2b16a9ef2730cf3119a56ca96d1f56fb7aecc3936d79fcbf5b7e3e720d",
+      "expected": "54dd2e2b16a9ef2730cf3119a56ca96d1f56fb7aecc3936d79fcbf5b7e3e720d"
+    },
+    {
+      "name": "raw proof retained lint.log",
+      "pass": true,
+      "actual": "c72de92bac294f80a73a5eeaf59ad45e97c286f46047d529aff163a0a2143054",
+      "expected": "c72de92bac294f80a73a5eeaf59ad45e97c286f46047d529aff163a0a2143054"
+    },
+    {
+      "name": "raw proof retained build.log",
+      "pass": true,
+      "actual": "dbebf58e01caccdb99f34555a3ad90c1fd3b4c719259ecd1075064f4d92d6355",
+      "expected": "dbebf58e01caccdb99f34555a3ad90c1fd3b4c719259ecd1075064f4d92d6355"
+    },
+    {
+      "name": "raw proof retained worker.log",
+      "pass": true,
+      "actual": "7fca3960c69f2ac730e9c6790042a22a4e54c4d727057a27a23f52bfe4c6d7ac",
+      "expected": "7fca3960c69f2ac730e9c6790042a22a4e54c4d727057a27a23f52bfe4c6d7ac"
+    },
+    {
+      "name": "first full retained counts",
+      "pass": true,
+      "actual": [
+        1782,
+        1780,
+        2
+      ],
+      "expected": [
+        1782,
+        1780,
+        2
+      ]
+    },
+    {
+      "name": "final full counts",
+      "pass": true,
+      "actual": [
+        1782,
+        1782,
+        0,
+        0
+      ],
+      "expected": [
+        1782,
+        1782,
+        0,
+        0
+      ]
+    },
+    {
+      "name": "compiled Worker proof counts",
+      "pass": true,
+      "actual": [
+        8887,
+        673,
+        9315916
+      ],
+      "expected": [
+        8887,
+        673,
+        9315916
+      ]
+    },
+    {
+      "name": "Worker proof source digest",
+      "pass": true,
+      "actual": "25bcd6cc737ae64b7dd9ab132d9724d8808016d2afd374e424a3718bcfc94d68",
+      "expected": "25bcd6cc737ae64b7dd9ab132d9724d8808016d2afd374e424a3718bcfc94d68"
+    },
+    {
+      "name": "Worker network requests",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "fallback report",
+      "pass": true,
+      "actual": "60cbe61e054a716902e3fe5c334a62c26792254bdb3e7c32cc6f7e53b149899b",
+      "expected": "60cbe61e054a716902e3fe5c334a62c26792254bdb3e7c32cc6f7e53b149899b"
+    },
+    {
+      "name": "fallback handoff",
+      "pass": true,
+      "actual": "a1028049852a2990cb184be508d744973b4d8a3ff1f2e402fb34fe51fd918b2d",
+      "expected": "a1028049852a2990cb184be508d744973b4d8a3ff1f2e402fb34fe51fd918b2d"
+    },
+    {
+      "name": "fresh fallback source",
+      "pass": true,
+      "actual": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+      "expected": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70"
+    },
+    {
+      "name": "fallback counts attribution",
+      "pass": true,
+      "actual": {
+        "tradeSnapshots": 8,
+        "freshPortraitNPCTraces": 4,
+        "ordinaryEnvelopeCases": 32,
+        "distinctEnvelopeSHA256s": 32,
+        "distinctCurrentStateSHA256s": 24,
+        "successfulReaderOperations": 544,
+        "importCopyOperations": 48,
+        "futurePolicyEnvelopeCases": 2,
+        "negativeReaderOperations": 16,
+        "canonicalEconomicParityPairs": 30,
+        "pureInventoryRenderComparisons": 45,
+        "assertionChecks": 4116,
+        "assertionChecksByGroup": {
+          "sourceBinding": 2655,
+          "ownerIdentity": 61,
+          "tradeCompatibility": 185,
+          "presentationPurity": 264,
+          "portraitProducers": 38,
+          "ordinaryReaders": 673,
+          "importCopies": 217,
+          "futurePolicyFences": 23
+        },
+        "nodeTestsExecuted": 0
+      },
+      "expected": {
+        "tradeSnapshots": 8,
+        "freshPortraitNPCTraces": 4,
+        "ordinaryEnvelopeCases": 32,
+        "distinctEnvelopeSHA256s": 32,
+        "distinctCurrentStateSHA256s": 24,
+        "successfulReaderOperations": 544,
+        "importCopyOperations": 48,
+        "futurePolicyEnvelopeCases": 2,
+        "negativeReaderOperations": 16,
+        "canonicalEconomicParityPairs": 30,
+        "pureInventoryRenderComparisons": 45,
+        "assertionChecks": 4116,
+        "assertionChecksByGroup": {
+          "sourceBinding": 2655,
+          "ownerIdentity": 61,
+          "tradeCompatibility": 185,
+          "presentationPurity": 264,
+          "portraitProducers": 38,
+          "ordinaryReaders": 673,
+          "importCopies": 217,
+          "futurePolicyFences": 23
+        },
+        "nodeTestsExecuted": 0
+      }
+    },
+    {
+      "name": "fallback tests rerun",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "component source/fixture dist/game/pham-gioi/inventory-value.js",
+      "pass": true,
+      "actual": "441f3cc92524a2436a35b164b12592656e61d5a5393cfd0a9a7e2f5c3f56ee55",
+      "expected": "441f3cc92524a2436a35b164b12592656e61d5a5393cfd0a9a7e2f5c3f56ee55"
+    },
+    {
+      "name": "component source/fixture dist/game/trades/market.js",
+      "pass": true,
+      "actual": "f863896fee0a3ccc895c0a918037b885d7a4231764ef9e0de655637dbf62b8cf",
+      "expected": "f863896fee0a3ccc895c0a918037b885d7a4231764ef9e0de655637dbf62b8cf"
+    },
+    {
+      "name": "component source/fixture dist/ui/trade-views.js",
+      "pass": true,
+      "actual": "35494c99271583dba791861ee911d7f83579d42af4c108452059133f3ba58ee7",
+      "expected": "35494c99271583dba791861ee911d7f83579d42af4c108452059133f3ba58ee7"
+    },
+    {
+      "name": "component source/fixture tests/site-inventory-value.test.js",
+      "pass": true,
+      "actual": "99b9af2ebdefa01e367ddeafbc8f62660a20b489a56e298ff511cfcc8a29ccd9",
+      "expected": "99b9af2ebdefa01e367ddeafbc8f62660a20b489a56e298ff511cfcc8a29ccd9"
+    },
+    {
+      "name": "component source/fixture tests/site-inventory-value-counterexamples.test.js",
+      "pass": true,
+      "actual": "bb3b933c68d07b577929b32a0b1747034b1770630425d3efa9bf7d9da9f2280d",
+      "expected": "bb3b933c68d07b577929b32a0b1747034b1770630425d3efa9bf7d9da9f2280d"
+    },
+    {
+      "name": "component source/fixture tests/helpers/inventory-value-fixture.js",
+      "pass": true,
+      "actual": "09f2bbed075361ee710adeb0fdc617ce9a4eb0038774152386d8f84d8d413f69",
+      "expected": "09f2bbed075361ee710adeb0fdc617ce9a4eb0038774152386d8f84d8d413f69"
+    },
+    {
+      "name": "inventory before compressed fixture",
+      "pass": true,
+      "actual": "411b31451c2a6850dc062bd313988c0ab30a9e8d06fed058e8be07ce6e5d499a",
+      "expected": "411b31451c2a6850dc062bd313988c0ab30a9e8d06fed058e8be07ce6e5d499a"
+    },
+    {
+      "name": "inventory before uncompressed fixture",
+      "pass": true,
+      "actual": "64db26d9786d6746e06abafb45474b955741e117e23d2d2fab6004c935bc7484",
+      "expected": "64db26d9786d6746e06abafb45474b955741e117e23d2d2fab6004c935bc7484"
+    },
+    {
+      "name": "inventory independent review",
+      "pass": true,
+      "actual": "8b2bc8e7965fe96601fc82fd9862d517399b5334bfd2be0b385b9861d5781e35",
+      "expected": "8b2bc8e7965fe96601fc82fd9862d517399b5334bfd2be0b385b9861d5781e35"
+    },
+    {
+      "name": "component source/fixture dist/ui/npc-portrait-map.js",
+      "pass": true,
+      "actual": "3a8dc1e6f4f2da84590d25b90de5fd0ccb7902b698e5a1becc60ca9f4e67b4f3",
+      "expected": "3a8dc1e6f4f2da84590d25b90de5fd0ccb7902b698e5a1becc60ca9f4e67b4f3"
+    },
+    {
+      "name": "component source/fixture tests/helpers/r21-village-portrait-contract.js",
+      "pass": true,
+      "actual": "d65c77eb587c4660dd7375a417c29ee07e9c17939ff70484ead479e35816c705",
+      "expected": "d65c77eb587c4660dd7375a417c29ee07e9c17939ff70484ead479e35816c705"
+    },
+    {
+      "name": "component source/fixture tests/helpers/capture-r21-village-portrait-baseline.mjs",
+      "pass": true,
+      "actual": "7b0db0853b8f8b9e5c871b180129d01188b63276240cbc20537e791ada2bbb0a",
+      "expected": "7b0db0853b8f8b9e5c871b180129d01188b63276240cbc20537e791ada2bbb0a"
+    },
+    {
+      "name": "component source/fixture tests/site-village-portraits.test.js",
+      "pass": true,
+      "actual": "4b6bf02d9ea284f3a93dcae2836669b293fd1e4a87e8d8f5aed43f6481f75be0",
+      "expected": "4b6bf02d9ea284f3a93dcae2836669b293fd1e4a87e8d8f5aed43f6481f75be0"
+    },
+    {
+      "name": "component source/fixture tests/site-npc-storyteller.test.js",
+      "pass": true,
+      "actual": "e5fac85b7bd1ca4ed8ad1e1aa0e5679e4a7d4851136809813e3d8997ddb22c05",
+      "expected": "e5fac85b7bd1ca4ed8ad1e1aa0e5679e4a7d4851136809813e3d8997ddb22c05"
+    },
+    {
+      "name": "component source/fixture tests/site-npc-tong-an.test.js",
+      "pass": true,
+      "actual": "ab277b74d7b24653857ff6eed8af7d1f8dd7265440bb67e65f3e3ce925afe696",
+      "expected": "ab277b74d7b24653857ff6eed8af7d1f8dd7265440bb67e65f3e3ce925afe696"
+    },
+    {
+      "name": "component source/fixture tests/site-r20-central-npc-dialogue.test.js",
+      "pass": true,
+      "actual": "cde650ec04d9de16a37b8ff7963d70bc15062dc1483074ba980099f36902d8b0",
+      "expected": "cde650ec04d9de16a37b8ff7963d70bc15062dc1483074ba980099f36902d8b0"
+    },
+    {
+      "name": "component source/fixture tests/site-village-npc-dialogue.test.js",
+      "pass": true,
+      "actual": "dc14e87f32fd506b183c28f005d2269992a695fe10c825de4dbff48117a2b608",
+      "expected": "dc14e87f32fd506b183c28f005d2269992a695fe10c825de4dbff48117a2b608"
+    },
+    {
+      "name": "component source/fixture tests/site-village-community-npc.test.js",
+      "pass": true,
+      "actual": "6c5e98db7f8d4d891af1dcc30f10173a93d16892c5ab7b1da1cad2cc70b45835",
+      "expected": "6c5e98db7f8d4d891af1dcc30f10173a93d16892c5ab7b1da1cad2cc70b45835"
+    },
+    {
+      "name": "component source/fixture tests/fixtures/r21-village-portrait-baseline.json",
+      "pass": true,
+      "actual": "f89ccc330675bb0351ec48dbe4225b1814eebc05f8e013d74b66421f77617d3b",
+      "expected": "f89ccc330675bb0351ec48dbe4225b1814eebc05f8e013d74b66421f77617d3b"
+    },
+    {
+      "name": "component source/fixture tests/fixtures/r21-village-portrait-before.json.gz",
+      "pass": true,
+      "actual": "308ccef201280a06d3ccfd0bb8fd71b3061c1f38b0b31f859403ae63d1634f0f",
+      "expected": "308ccef201280a06d3ccfd0bb8fd71b3061c1f38b0b31f859403ae63d1634f0f"
+    },
+    {
+      "name": "old fixtures unchanged",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "semantic reviewed record count",
+      "pass": true,
+      "actual": 400,
+      "expected": 400
+    },
+    {
+      "name": "semantic full acceptance remains zero",
+      "pass": true,
+      "actual": 0,
+      "expected": 0
+    },
+    {
+      "name": "semantic delta count",
+      "pass": true,
+      "actual": [
+        60,
+        60
+      ],
+      "expected": [
+        60,
+        60
+      ]
+    },
+    {
+      "name": "index current source evidence",
+      "pass": true,
+      "actual": "SITE_R21_SOURCE_QA.json",
+      "expected": "SITE_R21_SOURCE_QA.json"
+    },
+    {
+      "name": "two R21 delta records remain explicitly incomplete",
+      "pass": true,
+      "actual": true,
+      "expected": true
+    },
+    {
+      "name": "first audit buffer failure preserved",
+      "pass": true,
+      "actual": "dff34150436e4ad487acf22fcac62167a44b3c453490ce90b968ef79c2437edc",
+      "expected": "dff34150436e4ad487acf22fcac62167a44b3c453490ce90b968ef79c2437edc"
+    }
+  ],
+  "checksCount": 75,
+  "mismatches": [],
+  "correctedDocumentationNits": [
+    {
+      "topic": "Buffer attribution",
+      "observedBefore": "The local audit buffer was described as a Git buffer.",
+      "final": "Clarifies Node default subprocess buffer while reading a Git blob.",
+      "resolved": true
+    },
+    {
+      "topic": "CI rejection attribution",
+      "observedBefore": "Handoff wording could imply a new R21 transfer rejection.",
+      "final": "R21 transfer not attempted; exact R18 rejection and unanswered permission are historical blockers.",
+      "resolved": true
+    }
+  ],
+  "reviewedClaims": {
+    "components": 2,
+    "node": 1782,
+    "workerChecks": 8887,
+    "runtimeFiles": 673,
+    "physicalImages": 435,
+    "retainedSVG": 377,
+    "semanticRecordsReviewed": 400,
+    "deltaTasks": 60,
+    "full400AcceptanceClaim": false,
+    "actualR21BrowserClaim": false,
+    "exactR21CIPassClaim": false,
+    "publicationClaim": false,
+    "firstFullFailurePreserved": true,
+    "firstAuditHarnessFailurePreserved": true,
+    "historicalFixturesRewritten": false
+  },
+  "postFullNodeQaDiff": "Read Git diff0b640e0..3c4e1b3: only one retained previous-harness SHA was corrected; no assertion/runtime hunk changed.",
+  "limitations": [
+    "This review does not rerun1782 tests or8887Worker checks.",
+    "Prepared160+14+10 browser groups do not establish the new portrait/quote behavior in a browser.",
+    "Native push result and final docs HEAD are future append-only checkpoint evidence; not fabricated here."
+  ],
+  "sourceMutatedByReviewer": false,
+  "rootHeadMutatedByReviewer": false
+}

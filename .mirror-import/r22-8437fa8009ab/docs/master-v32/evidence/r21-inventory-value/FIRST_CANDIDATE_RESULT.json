@@ -1,0 +1,25 @@
+{
+  "command": "node --test --test-reporter=tap tests/site-inventory-value-counterexamples.test.js tests/site-inventory-value.test.js",
+  "exitCode": 1,
+  "tests": 26,
+  "pass": 25,
+  "fail": 1,
+  "skipped": 0,
+  "durationMs": 1555.871203,
+  "rawLog": {
+    "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21/inventory-value-first-candidate.tap",
+    "bytes": 7906,
+    "sha256": "78bd67d90c313a94d2531d540825eb8ed4137dc0b82fd745bca0bc696ba83296",
+    "committed": false
+  },
+  "status": "FAILED",
+  "classification": "QA_EXPECTATION_ERROR_ON_RETAINED_UNKNOWN_ITEM",
+  "diagnostic": {
+    "readerBehavior": "Non-Beta readSave retains a positive safe unknown inventory key; full character equality verified in a separate probe and final test.",
+    "rootCause": "The test expected unknown inventory to throw. checkBetaImport missingGoods applies only to Beta-labeled saves.",
+    "correction": "Assert readSave(c) equals c, unknown quantity is separately excluded, UI cannot interpolate the unknown ID, no credit or state mutation.",
+    "readerRuntimeChanged": false,
+    "firstIterationRuntimeHashesCaptured": false,
+    "additionalNewModuleHardening": "Reject explicit null quality partition, invalid source price and non-integer effective reserve rather than treating them as absent."
+  }
+}

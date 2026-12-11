@@ -1,0 +1,17 @@
+import fs from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {gzipSync} from 'node:zlib';
+import {execFileSync} from 'node:child_process';
+import {NPCS,CAMPAIGN_QUESTS,WORLD_TRIALS} from '../../dist/game/site-master/campaign-catalog.js';
+import {STORY_QUESTS} from '../../dist/game/site-master/story.js';
+import {COMMUNITY_IDS,communityTrace} from './village-community-npc-fixture.js';
+const source='f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1';
+if(execFileSync('git',['rev-parse','HEAD'],{encoding:'utf8'}).trim()!==source||execFileSync('git',['diff','HEAD','--name-only','--','dist'],{encoding:'utf8'}).trim()||execFileSync('git',['ls-files','--others','--exclude-standard','--','dist'],{encoding:'utf8'}).trim())throw Error('Baseline is not immutable source');
+const sha=x=>createHash('sha256').update(typeof x==='string'||Buffer.isBuffer(x)?x:JSON.stringify(x)).digest('hex');
+const traces=[];for(const id of COMMUNITY_IDS)traces.push(await communityTrace(id));
+const data={source,capture:'Before runtime edits; actual campaign controls plus settleSlot with synchronous readSave writer model, not native IndexedDB or naturally earned progression.',ids:COMMUNITY_IDS,npcs:NPCS,quests:[...STORY_QUESTS,...CAMPAIGN_QUESTS],trials:WORLD_TRIALS,traces};
+const bytes=Buffer.from(JSON.stringify(data)),gzip=gzipSync(bytes,{level:9});
+await fs.writeFile('tests/fixtures/site-village-community-npc-before.json.gz',gzip,{flag:'wx'});
+const manifest={source,gzipSha256:sha(gzip),payloadSha256:sha(bytes),npcCount:NPCS.length,questCount:STORY_QUESTS.length+CAMPAIGN_QUESTS.length,trialCount:WORLD_TRIALS.length,ids:COMMUNITY_IDS,traces:traces.length,states:traces.reduce((n,t)=>n+t.states.length,0),npcsSHA256:sha(NPCS),questsSHA256:sha([...STORY_QUESTS,...CAMPAIGN_QUESTS]),trialsSHA256:sha(WORLD_TRIALS)};
+await fs.writeFile('tests/fixtures/site-village-community-npc-baseline.json',JSON.stringify(manifest,null,2)+'\n',{flag:'wx'});
+console.log(JSON.stringify({traces:manifest.traces,states:manifest.states,gzipBytes:gzip.length,gzipSha256:manifest.gzipSha256,payloadSha256:manifest.payloadSha256}));

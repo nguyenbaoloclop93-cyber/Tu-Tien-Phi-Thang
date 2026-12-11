@@ -1,0 +1,147 @@
+{
+  "task_id": "SITE-R16-FOREST-SIDE-01",
+  "status": "COMPLETED_SCOPED_COMPONENT_PENDING_COMBINED_GOLDEN_ADAPTER",
+  "created_at": "2026-12-11T06:17:58.132629+00:00",
+  "base_sha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "branch": "development/site-r16-forest-side",
+  "runtime_ownership": [
+    "dist/game/site-master/forest-side-story-copy.js",
+    "dist/game/site-master/campaign-catalog.js"
+  ],
+  "scope_ids": [
+    "master.quest.01.side.01",
+    "master.quest.01.side.02",
+    "master.quest.01.side.03",
+    "master.quest.01.side.04",
+    "master.quest.01.side.05",
+    "master.quest.01.side.06",
+    "master.quest.01.side.07",
+    "master.quest.01.side.08",
+    "master.quest.01.side.09",
+    "master.quest.01.side.10",
+    "master.quest.01.side.11",
+    "master.quest.01.side.12",
+    "master.quest.01.side.13",
+    "master.quest.01.side.14",
+    "master.quest.01.side.15",
+    "master.quest.01.side.16",
+    "master.quest.01.side.17",
+    "master.quest.01.side.18",
+    "master.quest.01.side.19",
+    "master.quest.01.side.20",
+    "master.quest.01.side.21",
+    "master.quest.01.side.22",
+    "master.quest.01.side.23",
+    "master.quest.01.side.24",
+    "master.quest.01.side.25",
+    "master.quest.01.side.26",
+    "master.quest.01.side.27",
+    "master.quest.01.side.28",
+    "master.quest.01.side.29",
+    "master.quest.01.side.30"
+  ],
+  "scope": "Thirty existing Hắc Phong Lâm side quests receive distinct nameVi/desc only. No new quest, NPC, route, reward, gate, resource scalar, schema, RNG or realm.",
+  "preservation": {
+    "all550_mechanics_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "all220_main_sha256": "1d0e76e0240b9d06b13d88a23a4984cca08efd00e85a37442ad77202d9d94663",
+    "other300_side_sha256": "94a10df3cf41c2f07be3aae2d307d8d7ef361890d07ef7acbe5c676e7d2786d8",
+    "all200_npc_sha256": "dec6908e2270b5eff7d956775ec6fe8b0e14417ce1f2174ed70e58d92101283e",
+    "all_legacy_ids_unchanged": true,
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "all431_images_unchanged": true
+  },
+  "presentation": {
+    "module": {
+      "file": "forest-side-story-copy.js",
+      "bytes": 7721,
+      "sha256": "f35fac84b27be69397f4c2cacef36f813a7c74fa95664cd2ce379c2ed42a2992"
+    },
+    "payload_sha256": "3571238d94e766c1ad1d0017ec13fc74e86e5a4c4af27739d1bc775732cb6d10",
+    "expected_selected_after_sha256": "7d8d7d553b7658e1205cd9cde09de6fbe10a67c5c3df8562b66791e6dc9d4f6c",
+    "editorial_sample": {
+      "file": "FOREST_SIDE_R16_EDITORIAL_REVIEW.json",
+      "bytes": 2430,
+      "sha256": "05adaac49618082fe9de7a854832e820b802a87645c270c74ebf0ff92c042714"
+    },
+    "claims": "Sample6/30 reviewed independently against actual NPC locations, mat03MộcTâm, enemy counts and trial targets/time; no mandatory return to metadata giver."
+  },
+  "validation": {
+    "baseline_final_before_runtime_hook": {
+      "tests": 6,
+      "pass": 3,
+      "fail": 3,
+      "skipped": 0,
+      "log": {
+        "file": "baseline-final.tap",
+        "bytes": 4722,
+        "sha256": "457dc3b787367af956a3263531b4bce2a208d637da25858a76e5846ad6506c1e"
+      }
+    },
+    "candidate_same_six_tests": {
+      "tests": 6,
+      "pass": 6,
+      "fail": 0,
+      "skipped": 0,
+      "log": {
+        "file": "candidate.tap",
+        "bytes": 1841,
+        "sha256": "91798a072c7c44f2f130f509bbbc514066a0da071ff1a5a59ab88a4f072ca269"
+      }
+    },
+    "affected_including_six_new": {
+      "tests": 20,
+      "pass": 20,
+      "fail": 0,
+      "skipped": 0,
+      "log": {
+        "file": "affected.tap",
+        "bytes": 5592,
+        "sha256": "1203470bcd4f78f3636913dcb03311ce5dcbce9720dfb00bdb40e6358956a4b1"
+      }
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 362,
+      "relative_imports": 1251,
+      "log": {
+        "file": "lint.log",
+        "bytes": 286,
+        "sha256": "dc924b611e09b8663ce97b7e32c2a4859c53b6777f9495123739f54b2572724c"
+      }
+    },
+    "runtime_actions": {
+      "canonical_quest_claims": 30,
+      "real_enemy_battles": 20,
+      "real_trial_battles": 9,
+      "quest_only_stones_for_fixture": 355,
+      "MocTam_delivered": 15,
+      "claim_replays": "All30 unchanged full state/no payout",
+      "pure_render": "30 active-description and30 completed-description assertions;31 render calls, no state mutation",
+      "real_controller_parity": "Five event-kind claims through existing writer/strict reader equal direct canonical full save",
+      "guards": "25 missing chain prerequisites;20 valid insufficient/lock/bagStars/itemReserve rejections;5 exact-reserve acceptance cases; strict reader rejects unsupported mat03 trade-favorite key"
+    },
+    "fixture_note": "The first fixture attempts exposed test-only setup errors (missing bagStars map and invalid base-good trade favorite). Preserved raw iterations are not product failures or successful baseline proof; baseline-final and candidate use the identical corrected fixture.",
+    "historical_projection_review": {
+      "tests": 50,
+      "pass": 44,
+      "fail": 6,
+      "skipped": 0,
+      "log": {
+        "file": "historical-projection-review.tap",
+        "bytes": 23921,
+        "sha256": "aad0f747a514034f3c74ffeadba6b7cdfa35eeb3311d2dbf0ab198479692c99a"
+      },
+      "reason": "Six old main-text checks hash outside410 rows; these now contain the separately verified30 side text changes. No historical expected hash or helper is changed in this component. Combined village+forest integration must validate all60 before projecting them for historical assertions.",
+      "required_adapter_owner": "Root R16 integration"
+    },
+    "full_node": "NOT_RUN_FOR_ISOLATED_COMPONENT; combined release gate pending",
+    "actual_browser": "NOT_EXECUTED; shared Preview ownership blocked"
+  },
+  "limitations": [
+    "Synthetic advanced character and prior main progression setup; not natural progression/balance certification.",
+    "No new portrait or NPC dialogue acceptance implied.",
+    "Historical projection adaptation and combined full regression remain required before final R16 development push/release."
+  ]
+}

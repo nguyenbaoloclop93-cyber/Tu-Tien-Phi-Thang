@@ -1,0 +1,206 @@
+{
+  "taskId": "R21-FALLBACK-CURRENT-PROGRESS-READER",
+  "status": "PASS_SCOPED_PURE_READER",
+  "startedAt": "2026-12-11T08:44:30.072Z",
+  "completedAt": "2026-12-11T08:44:33.589Z",
+  "candidateSource": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+  "candidateObservedHEAD": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+  "candidateTree": "b699bfa8c6b204df507c66e8f38558c60be8ebfc",
+  "fallbackSource": "d205a904471e769a2a55257e0d0896e0f57f5861",
+  "fallbackObservedHEAD": "d205a904471e769a2a55257e0d0896e0f57f5861",
+  "fallbackTree": "51910205612bab03494d857e4164617980fdd37f",
+  "scriptSHA256": "919a9bb856e5c9bdb689d95632fbb08e158298e0c04b57bb2f19b17c741578aa",
+  "componentSource": "90d7d347ccbfd78b3b84ebe9817ca8a44fd2e381",
+  "counts": {
+    "tradeSnapshots": 8,
+    "freshPortraitNPCTraces": 4,
+    "ordinaryEnvelopeCases": 32,
+    "distinctEnvelopeSHA256s": 32,
+    "distinctCurrentStateSHA256s": 24,
+    "successfulReaderOperations": 544,
+    "importCopyOperations": 48,
+    "futurePolicyEnvelopeCases": 2,
+    "negativeReaderOperations": 16,
+    "canonicalEconomicParityPairs": 30,
+    "pureInventoryRenderComparisons": 45,
+    "assertionChecks": 4116,
+    "assertionChecksByGroup": {
+      "sourceBinding": 2655,
+      "ownerIdentity": 61,
+      "tradeCompatibility": 185,
+      "presentationPurity": 264,
+      "portraitProducers": 38,
+      "ordinaryReaders": 673,
+      "importCopies": 217,
+      "futurePolicyFences": 23
+    },
+    "nodeTestsExecuted": 0
+  },
+  "identicalOwners": [
+    {
+      "path": "dist/game/breakthrough-receipts.js",
+      "sha256": "53fb799bb4d1be203bb6f52a1e7e46b69699f243c4cd5dfda5eee73ec232f1f5"
+    },
+    {
+      "path": "dist/game/combat-events.js",
+      "sha256": "24fb072df25e8b687d3bb3e2198f88ff888b3a5968d02d247e05d505bd686422"
+    },
+    {
+      "path": "dist/game/combat.js",
+      "sha256": "2f2f5608ce0ea9f4f39121bd6d303d123fbf2ab14c7ef98b7745a15cbe82a249"
+    },
+    {
+      "path": "dist/game/engine.js",
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61"
+    },
+    {
+      "path": "dist/game/optimization/automation.js",
+      "sha256": "aef93909ec3017b1399871ebe833351fa7704c91a9e682574371e653f4bf4714"
+    },
+    {
+      "path": "dist/game/site-master/combat-stats.js",
+      "sha256": "4e65d4854907f497ef4f3268f109017549d3320a07aa61a75c81aa1da3ae8715"
+    },
+    {
+      "path": "dist/game/site-master/skill-combat.js",
+      "sha256": "99fcdd956b2ca8700fa4d5805986109e1b3bf5551771f600e0e912715e90fb18"
+    },
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa"
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613"
+    },
+    {
+      "path": "dist/game/validate-dao.js",
+      "sha256": "91ecb39917ddbf47332746a9d1b43cca4a5deb8ec143173f85b2dd6cdbb7a346"
+    },
+    {
+      "path": "dist/ui/adventure-views.js",
+      "sha256": "9b88cf2dc485997a1d0fa65650eff974897f169de3f20d7a0f3e2f9230f6eab0"
+    },
+    {
+      "path": "dist/ui/breakthrough-effects.js",
+      "sha256": "67d76732bce4cf27ba6a71516e975ace71f2dedb325a761a1b25f7cfaa6bd00d"
+    },
+    {
+      "path": "dist/ui/breakthrough-steps.js",
+      "sha256": "7df7d8145a26c9b8ac38251797c1aebdf47b9a804bb6209ea56e88c19a4f2ac1"
+    },
+    {
+      "path": "dist/ui/cultivate-view.js",
+      "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac"
+    },
+    {
+      "path": "dist/ui/cultivation-actions.js",
+      "sha256": "7cd8c7c3581e764ffb6365f5056c0581e196091c531dc26f7de42f5ceaf7825b"
+    },
+    {
+      "path": "dist/ui/skill-effects.js",
+      "sha256": "5e35426ee7cf528b57997a5e3910adf5a349940fa3a95352a629418381c73754"
+    }
+  ],
+  "historicalPresentationDifferences": [
+    {
+      "path": "dist/app.js",
+      "fallbackSHA256": "59fefa03be2b7e83efcefcdbb4793261efa89fe4441bd23b751bef11021c8d8c",
+      "currentSHA256": "aca1e19bc5d72d4364e975a0f728b6884f41ecd6ec3233d888374c45c5042fdc",
+      "scope": "Retained R20 combat-audio presentation difference, not re-executed."
+    },
+    {
+      "path": "dist/ui/ui-audio.js",
+      "fallbackSHA256": "b41e739657b1b897a052f1897563b3ea13cf02e3274f7605467131d097830aaa",
+      "currentSHA256": "e64394f0d57e1251747be75db87a8a6f9e3e0d4c531fa4de0b619aa08ea33942",
+      "scope": "Retained R20 combat-audio presentation difference, not re-executed."
+    }
+  ],
+  "historicalCorrections": [
+    {
+      "path": "dist/game/optimization/automation.js",
+      "r16SHA256": "4407e8d52571f77e49dc8cfdb58f7744bbc600ec2251d4cc0c153b9fc51ccf93",
+      "retainedR19SHA256": "aef93909ec3017b1399871ebe833351fa7704c91a9e682574371e653f4bf4714"
+    }
+  ],
+  "expectedR21OwnerChanges": {
+    "market": "Exact shared-price helper extraction verified by inverse patch; canonical transaction parity additionally checked.",
+    "newInventoryValue": "Pure derived value absent in fallback; not a persisted player field.",
+    "tradeView": "Current quoted surplus differs from fallback reference-price display; full C and economic actions preserved.",
+    "portraits": "Four exact images appear only in current presentation; NPC metadata and full stored data remain compatible."
+  },
+  "historical": {
+    "status": "HISTORICAL_EXECUTION_RETAINED_NOT_RERUN",
+    "source": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+    "evidenceCommit": "97004699e4bcba1704c2f5ee59d73380964aac42",
+    "report": "docs/master-v32/evidence/r20/fallback/R20_FALLBACK_PURE_READER_QA.json",
+    "reportSHA256": "c0299aeb755f67e4520c15767f05af18c357b3fbb72ffdcd85c598ecccd5e464",
+    "originalCounts": {
+      "eligibleNewNPCs": 194,
+      "selectedNPCs": 44,
+      "representedRegions": 11,
+      "representedRoles": 18,
+      "canonicalProducerTraces": 44,
+      "ordinaryEnvelopeCases": 242,
+      "distinctEnvelopeSHA256s": 202,
+      "distinctCurrentStateSHA256s": 145,
+      "successfulReaderOperations": 3740,
+      "importCopyOperations": 176,
+      "futurePolicyEnvelopeCases": 11,
+      "negativeReaderOperations": 88,
+      "assertionChecks": 8924,
+      "assertionChecksByGroup": {
+        "sourceBinding": 2644,
+        "ownerIdentity": 84,
+        "catalog": 13,
+        "sampling": 243,
+        "ordinaryReaders": 4840,
+        "importCopies": 792,
+        "futurePolicyFences": 132,
+        "traceEvidence": 176
+      },
+      "nodeTestsExecuted": 0
+    },
+    "addedToFreshCaseOrCheckCounts": 0,
+    "scope": "R20 44 NPC traces and prior AUTO11 proof remain historical. Current game/catalog source differs only in the two explicitly checked R21 pricing owners."
+  },
+  "artifacts": [
+    {
+      "file": "R21_CURRENT_READER_FIXTURES.json.gz",
+      "bytes": 16104,
+      "sha256": "c79e7d9716dc333698de30067a368a9a08d8b0c89b3cf7a943fae12c2b17a878",
+      "uncompressedBytes": 748799,
+      "uncompressedSHA256": "77d056d565b4c454ddf724fb31d52918a50ce952a5c021f84c539a7e0309eef5"
+    },
+    {
+      "file": "R21_READER_SOURCE_BINDINGS.json.gz",
+      "bytes": 194374,
+      "sha256": "e78317a151d13511ed82dab632d05e5bfb1bdb6f0f7f87968bd9a3006e935892",
+      "uncompressedBytes": 495259,
+      "uncompressedSHA256": "40d02c434e5f640647501250d86ae2cf1c21bed94c37c009725fd2e60d64af65"
+    },
+    {
+      "file": "R21_READER_CASES.json",
+      "bytes": 116746,
+      "sha256": "2a7ccf75ce96ede1551369ad279ad9426ac9e7a75659f23e9c6e49628a6f6a76"
+    }
+  ],
+  "limitations": [
+    "This is a bounded pure-reader audit, not a rerun of R20 or the full project test suite.",
+    "Synthetic current/backup envelopes and Node canonical handlers only; four NPC traces use existing settleSlot with an in-memory strict writer and provisioned prerequisites.",
+    "ImportCopy intentionally changes only top-level character identity. Original raw envelopes, backups, revisions and extension data remain unchanged; no projection or truncation of character state is allowed.",
+    "Portrait mapping and pure HTML are checked; no actual image decode, browser, IndexedDB/importSlot write, cache/SW rollout, audio/preferences or production rollback is exercised.",
+    "Displayed estimates use the current quote snapshot and are not guaranteed sequential liquidation proceeds. Fallback intentionally retains its prior UI valuation and presentation.",
+    "Historical R20 44 traces/242 envelopes, historical AUTO11 and old fallback full Node/Worker results are not included as fresh executions."
+  ],
+  "notPerformed": [
+    "runtime/source edits",
+    "native push",
+    "GitHub mutation",
+    "Preview",
+    "browser",
+    "publication",
+    "real player data access",
+    "actual rollback"
+  ]
+}

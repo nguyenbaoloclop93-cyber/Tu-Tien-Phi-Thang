@@ -1,0 +1,65 @@
+{
+  "kind": "R15_BROWSER_QA_CODE_DOCS_FROZEN",
+  "status": "PREPARED_NOT_BROWSER_EXECUTED",
+  "expectedFunctionalGroups": 143,
+  "standaloneAudioGroups": 14,
+  "nodePreflight": {
+    "pass": 25,
+    "fail": 0,
+    "skip": 0
+  },
+  "diffCheck": "PASS",
+  "files": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "bytes": 359838,
+      "sha256": "f3d38457815033cebb297696907045348a80535c10da3eaeba135848f7f3ecef"
+    },
+    {
+      "path": "qa/site-audio-browser.mjs",
+      "bytes": 33459,
+      "sha256": "79e99a893e7b22aeb84b74ce6020e8d05b8e79020c30ca96aaee5416078097c7"
+    },
+    {
+      "path": "qa/r14-breakthrough-browser.js",
+      "bytes": 24343,
+      "sha256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78"
+    },
+    {
+      "path": "qa/r15-browser-fixtures.js",
+      "bytes": 3229,
+      "sha256": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691"
+    },
+    {
+      "path": "tests/site-r15-browser-fixtures.test.js",
+      "bytes": 12243,
+      "sha256": "24082243d42646687b2aefab469328002f7c9c1498dcc58be7951649548896bc"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R15_BROWSER_PREPARED.md",
+      "bytes": 4370,
+      "sha256": "bf79cd18890f3637166e3ed519ee303a3e0ec478211e188a3879900f16bdb3b9"
+    },
+    {
+      "path": "docs/master-v32/evidence/r15/browser-preflight/PREFLIGHT.json",
+      "bytes": 8615,
+      "sha256": "4eff94684f94edca9d865fa37e485be10efcdb789847651f00b39fd881a17db3"
+    },
+    {
+      "path": "docs/master-v32/evidence/r15/browser-preflight/RETAINED_PROJECTION.json",
+      "bytes": 1376,
+      "sha256": "c4860c4338de19f97f78e03168637c76d8a5032dc78e56f8452fc23012c327f1"
+    }
+  ],
+  "actualBrowser": "BLOCKED_SHARED_PREVIEW_OWNERSHIP",
+  "parentOwnsCommit": true,
+  "nodeResultNotClaimedAsBrowser": true,
+  "noPreviewOrCUAStarted": true,
+  "limitations": [
+    "Same135 assertions retained with explicit exact-image delta only.",
+    "Five receipt helper groups preserve historical R14 names but must bind new R15 SOURCE.",
+    "Selector6 and mixed-grade prepared5 bug corrections remain Node-only coverage in this browser package.",
+    "Synchronous20s skill simulation is not a performance benchmark.",
+    "Audio behavior retained, labels advanced; native trusted gesture pending."
+  ]
+}

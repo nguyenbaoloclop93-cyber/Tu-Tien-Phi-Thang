@@ -1,0 +1,79 @@
+{
+  "status": "PASS_SCOPED_NODE_CROSS_READER",
+  "candidateSource": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+  "fallbackBase": "c17a3ea11c9955f6cde15056f9c51f4e6273570a",
+  "checks": 80,
+  "fixtures": [
+    {
+      "name": "village30-current",
+      "sideClaims": 30,
+      "reward": 275,
+      "rawSHA256": "5313a70300d6f147570287b97d15123f0d45e61409b364d5f2a556e7150171d1",
+      "journalLocation": "lastFight",
+      "journalVersion": 1,
+      "journalRoots": 1,
+      "wholeObjectAndEnvelopeReadEqual": true,
+      "jsonPreviewEqualsExactSerializedInput": true,
+      "jsonSerializationRemovedUndefined": [],
+      "previewPure": true,
+      "newImportIdentityKeepsHistoricalJournal": true,
+      "futureJournalFencedBeforeBackup": true
+    },
+    {
+      "name": "forest30-current",
+      "sideClaims": 30,
+      "reward": 355,
+      "rawSHA256": "3887d2ecfd7b5f8b703c028d46577786a100f063931a875b0e353de3b4bafaef",
+      "journalLocation": "lastFight",
+      "journalVersion": 1,
+      "journalRoots": 1,
+      "wholeObjectAndEnvelopeReadEqual": true,
+      "jsonPreviewEqualsExactSerializedInput": true,
+      "jsonSerializationRemovedUndefined": [],
+      "previewPure": true,
+      "newImportIdentityKeepsHistoricalJournal": true,
+      "futureJournalFencedBeforeBackup": true
+    },
+    {
+      "name": "active-managed-journal",
+      "rawSHA256": "cec351dadacaf502d8f82ad0d31f8ec478fdd26f6bbc1b9ebe6edf74bc839f06",
+      "journalLocation": "battle",
+      "journalVersion": 1,
+      "journalRoots": 19,
+      "wholeObjectAndEnvelopeReadEqual": true,
+      "jsonPreviewEqualsExactSerializedInput": true,
+      "jsonSerializationRemovedUndefined": [
+        "battle.masterRuntime.owners.pet.actor.s.masterStats"
+      ],
+      "previewPure": true,
+      "newImportIdentityKeepsHistoricalJournal": true,
+      "futureJournalFencedBeforeBackup": true
+    },
+    {
+      "name": "completed-legacy-item-journal",
+      "rawSHA256": "ff884e434be7cde2439334b0b9ade3145b0414199ef8ca3080c09266136e37fe",
+      "journalLocation": "lastFight",
+      "journalVersion": 1,
+      "journalRoots": 1,
+      "wholeObjectAndEnvelopeReadEqual": true,
+      "jsonPreviewEqualsExactSerializedInput": true,
+      "jsonSerializationRemovedUndefined": [],
+      "previewPure": true,
+      "newImportIdentityKeepsHistoricalJournal": true,
+      "futureJournalFencedBeforeBackup": true
+    }
+  ],
+  "scriptSHA256": "658d6f6f19f58988ade8e6dcf9e2ae4d17de127de7675e40a5710fb48bba9c2f",
+  "firstAttempt": {
+    "status": "FAILED_QA_EXPECTATION",
+    "scriptSHA256": "519411e17035e6b918c0bdd48ae80f2fe84898287710b050c776ac3dd59492a3",
+    "rawLogSHA256": "446484b1703697155fa425e78db63649f6db8bc45c0c7721d9d8e63e7b0e0cce",
+    "stage": "active-managed-journal JSON-string preview compared against in-memory object",
+    "cause": "JSON serialization removes an explicitly undefined masterStats field. Object reads remain exact; string reads now compare to the exact JSON input. No reader/runtime changes."
+  },
+  "limitations": [
+    "Synthetic provisioned fixtures only; no player data or browser database accessed.",
+    "ImportCopy/preview/read are pure Node API probes, not IndexedDB transaction or actual browser rollback evidence.",
+    "Future journal fencing is checked on both active and completed observations; other save contracts are covered by the separately recorded full fallback suite."
+  ]
+}

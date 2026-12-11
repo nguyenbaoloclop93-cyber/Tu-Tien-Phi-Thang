@@ -1,0 +1,173 @@
+{
+  "kind": "SITE_SKILL_EFFECTS_R15_RECONCILIATION",
+  "recordedAt": "2026-12-11T05:55:15.968069+00:00",
+  "taskId": "R15-SKILL-FX",
+  "specId": "R4-19-15",
+  "status": "IMPLEMENTED_NODE_VERIFIED_BROWSER_PENDING",
+  "baseSha": "118c7060524e4315656d3d1faa4189d51efcf03e",
+  "componentOriginSha": "1541ef45bd6ff1cef7ff0ae8fa2be68dd8a2e201",
+  "sourceProjection": {
+    "kind": "R15_SKILL_FX_SOURCE_PROJECTION",
+    "baseSha": "118c7060524e4315656d3d1faa4189d51efcf03e",
+    "reusedSourceSha": "1541ef45bd6ff1cef7ff0ae8fa2be68dd8a2e201",
+    "appHooks": 7,
+    "appProjectionMatchesBase": true,
+    "htmlProjectionMatchesBase": true,
+    "exactReusedFiles": {
+      "dist/ui/skill-effects.js": "5e35426ee7cf528b57997a5e3910adf5a349940fa3a95352a629418381c73754",
+      "dist/skill-effects.css": "192553cc5e6fddf63a19c42e41596607888492a2d0d6ef2af2d2dedee006c324",
+      "tests/site-skill-effects.test.js": "6109cd110db59894191a54bc4a810e8646854247c21154c85506a354ac34d82a"
+    },
+    "protectedOwnersUnchanged": {
+      "dist/ui/ui-audio.js": "b41e739657b1b897a052f1897563b3ea13cf02e3274f7605467131d097830aaa",
+      "dist/game/site-master/skill-combat.js": "856bf06225c175a8101272f14317521127862dcd78bb504d80fb209330c9e48a",
+      "dist/game/storage.js": "d82625dc17551c9fa5a8ac0b6db3125950650b3530c86f5f968fc6d5448b571a",
+      "dist/game/settle.js": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c",
+      "dist/ui/ui-assistance.js": "87fcca75aa6d2b804f4ecdee5048c9a659758bea098dd6e62381ca2705b9368e"
+    },
+    "trackedRuntimeChanged": [
+      "dist/app.js",
+      "dist/index.html"
+    ],
+    "newRuntime": [
+      "dist/skill-effects.css",
+      "dist/ui/skill-effects.js"
+    ],
+    "gameAndAssetTreesUnchanged": true,
+    "runtimeFileCount": 630,
+    "runtimeDigestConvention": "SHA256 sorted path + NUL + SHA256 + LF",
+    "runtimeDigest": "624330376f31884bfba0231de27b8dc480497877ba0e8d4e1fb9b962a3bd9676",
+    "candidateFileHashes": {
+      "dist/app.js": "5561ad3ef352bfdd26fdea413570a962e421e4856ab2a6cfb693458a4d09a7d5",
+      "dist/index.html": "6a2fce89a43da0f58600c23a91a40c8c0e686f8371e10a92c017b2a2e42ed139",
+      "dist/ui/skill-effects.js": "5e35426ee7cf528b57997a5e3910adf5a349940fa3a95352a629418381c73754",
+      "dist/skill-effects.css": "192553cc5e6fddf63a19c42e41596607888492a2d0d6ef2af2d2dedee006c324",
+      "tests/site-skill-effects.test.js": "6109cd110db59894191a54bc4a810e8646854247c21154c85506a354ac34d82a",
+      "tests/site-skill-effects-app.test.js": "0ea0fa766eeba256395ba17d6dce08b89be7fde6a6faf18f6c091987b97acbbc"
+    }
+  },
+  "contract": {
+    "source": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json#R4-19-15",
+    "observedIdentity": [
+      "character.id",
+      "battle.receipt",
+      "battle.masterRuntime.casts[knownSkillId]"
+    ],
+    "catalogBindings": 600,
+    "maximumParticles": 32,
+    "budgets": {
+      "quality": 32,
+      "balanced": 16,
+      "economyReducedMotionPausedOrHidden": 0
+    },
+    "tokenFamilies": [
+      "summon",
+      "domain",
+      "heal",
+      "shield",
+      "fire",
+      "poison",
+      "control",
+      "strike",
+      "aura"
+    ],
+    "ownership": "Presentation only. Cast counters are read after canonical scheduler admission/cost/effect execution; a cast need not hit a target. No actor or damage identity is inferred."
+  },
+  "tests": {
+    "focusedOriginal": {
+      "pass": 7,
+      "fail": 0,
+      "skip": 0,
+      "file": "tests/site-skill-effects.test.js",
+      "rerunOnFinalApp": true
+    },
+    "appRegressionBaseline": {
+      "pass": 0,
+      "fail": 2,
+      "skip": 0,
+      "file": "tests/site-skill-effects-app.test.js",
+      "baseline": "Reused six-hook app before the additional slot-selection reset; runtime module and CSS identical to origin"
+    },
+    "finalFocusedAndAudio": {
+      "pass": 26,
+      "fail": 0,
+      "skip": 0,
+      "files": [
+        "tests/site-skill-effects.test.js",
+        "tests/site-skill-effects-app.test.js",
+        "tests/site-ui-audio.test.js"
+      ],
+      "command": "node --test tests/site-skill-effects-app.test.js tests/site-skill-effects.test.js tests/site-ui-audio.test.js"
+    },
+    "priorRelated": {
+      "pass": 44,
+      "fail": 0,
+      "skip": 0,
+      "files": [
+        "tests/site-ui-audio.test.js",
+        "tests/master-skills-runtime.test.js",
+        "tests/sites-master-combat.test.js",
+        "tests/site-summon-reservation.test.js"
+      ],
+      "binding": "Executed before the one added selectSlot reset; 17 app/audio tests rerun on final candidate. The other 27 tests import unchanged game/catalog owners, verified by exact base projection."
+    },
+    "uniquePassingTests": 53,
+    "fullSuiteRunByThisComponent": false,
+    "writerScope": "Actual selected app functions and settleSlot/engine/readSave executed with an in-memory strict writer and DOM model. No real IndexedDB or browser execution is claimed.",
+    "localLogHashes": {
+      "reproducedAppFailure": {
+        "name": "app-baseline.log",
+        "bytes": 1794,
+        "sha256": "864dcdd81d87034e4e505a3601eecd2bbd491c322acbacfaf69b85de0645b846"
+      },
+      "priorRelated": {
+        "name": "affected.log",
+        "bytes": 4926,
+        "sha256": "0f52af087b77c28164d0e709c6f82b8c155d1bca16b6e59e0b52d4ce0435f4df"
+      },
+      "finalFocusedAndAudio": {
+        "name": "final-focused.log",
+        "bytes": 3078,
+        "sha256": "af244ab6fa8959f60826dbf457847f17e2b9b9d6f67ceb70f20072dbad4ad0f5"
+      }
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 339,
+      "relativeImports": 1221,
+      "command": "node scripts/check-source.mjs",
+      "log": {
+        "name": "lint.log",
+        "bytes": 70,
+        "sha256": "31e42df1604c5f810d8dfd6bd06491bfcff1db4968783d1a3c5c93cc1b511950"
+      }
+    },
+    "diffCheck": "PASS"
+  },
+  "discoveredAndFixed": {
+    "kind": "presentation-replay-on-same-slot-takeover",
+    "before": "selectSlot settles with forceOffline=true but same character ID/receipt skipped remember reset, allowing one old cast burst and retaining old particles on equal-time reload.",
+    "fix": "Reset skillEffects after successful selectSlot remember for every slot load, including same-slot takeover and read-only copy. Future live casts remain enabled.",
+    "statePreservation": "Strict-reader final state equals separately settled canonical control; same-time reload leaves whole character unchanged."
+  },
+  "acceptance": {
+    "disabledFxSameFullStateAndRng": "VERIFIED_NODE_REAL_ENGINE_DOM_MODEL",
+    "saveVersion8AndDb3SchemaUnchanged": "VERIFIED_SOURCE_AND_READER",
+    "audioAndSettingsBindingCompatible": "VERIFIED_NODE_17_AUDIO_TESTS",
+    "actualBrowserAnimationMobileReducedMotion": "PENDING_PREVIEW_OWNERSHIP",
+    "actualIndexedDbRoundtrip": "PENDING",
+    "pwaAndNewReleaseMetadata": "PENDING_INTEGRATION_OWNER",
+    "ci": "NOT_RUN_COMPONENT",
+    "productionReleased": false,
+    "fullSpecAcceptanceCertified": false
+  },
+  "limits": [
+    "A burst reflects aggregate committed cast counters, not a guessed caster, target or damage event.",
+    "A battle removed by its finishing action has no active receipt snapshot and produces no after-battle effect.",
+    "Counts reset on route/character/receipt changes, hidden/reduced-motion/pause/economy transitions, recovery, offline harvest and explicit slot load.",
+    "Node DOM/timer models establish bounded construction and state purity, not browser frame rate, physical audio, visible particle rendering or device performance.",
+    "Manifest, Service Worker and release version remain the R14 base until parent prepares integrated R15.",
+    "No Preview start/stop/retry occurred for this component; shared preview ownership remains blocked."
+  ],
+  "rollback": "Revert this isolated presentation component; it adds no saved fields, IDs, migration, gameplay effect or reward."
+}

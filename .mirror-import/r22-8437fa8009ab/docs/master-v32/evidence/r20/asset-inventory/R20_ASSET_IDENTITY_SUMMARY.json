@@ -1,0 +1,246 @@
+{
+  "taskId": "R20-FRESH-ASSET-BINDING-AND-IDENTITY",
+  "status": "VERIFIED_LOCAL_BINDINGS_AND_BYTE_IDENTITY",
+  "sourceSHA": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "comparisonSourceSHA": "3e2439111e1a1b553eff0924642a6793af61d1c9",
+  "comparisonEvidenceCommit": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+  "createdUTC": "2026-12-11T08:19:27.725Z",
+  "runtime": {
+    "sha256": "403d05f05839757302c7abe093ab303eb8627a71a477434a2377f3dfa748589e",
+    "files": 668
+  },
+  "summary": {
+    "logicalBindings": 3591,
+    "descriptorCount": 117,
+    "catalogCounts": {
+      "item": 1257,
+      "skill": 600,
+      "enemy": 300,
+      "area": 55,
+      "npc": 200,
+      "quest": 550,
+      "trial": 110,
+      "beast": 44,
+      "puppet": 16,
+      "formation": 12,
+      "artifact": 8,
+      "spirit": 5,
+      "meridian": 20,
+      "stat": 300,
+      "scroll": 100,
+      "effect": 10,
+      "avatar": 4
+    },
+    "effectiveImageBindings": 640,
+    "effectiveGlyphBindings": 2951,
+    "effectiveImageFiles": 419,
+    "declaredInlineGlyphs": 60,
+    "physicalFileCounts": {
+      "webp": 52,
+      "png": 2,
+      "svg": 377,
+      "woff": 2
+    },
+    "physicalBytesByType": {
+      "webp": 3021586,
+      "png": 29467,
+      "svg": 550476,
+      "woff": 151512
+    },
+    "problems": 0,
+    "duplicatePhysicalByteGroups": 0
+  },
+  "logicalBindings": 3591,
+  "physicalImages": 431,
+  "physicalImageIdentitySHA256": "6af412085ec0641209cbdcd64a85b0fcb0d07fa2ebdc3225530fb27f4cb9bead",
+  "physicalIdentityHashDefinition": "SHA256 of UTF-8 JSON.stringify(sorted path rows [{path,bytes,sha256}])",
+  "retention": {
+    "filesCompared": 431,
+    "modified": 0,
+    "removed": 0,
+    "added": 0,
+    "fontsCompared": 2
+  },
+  "ownerHashes": {
+    "count": 224,
+    "allMatchSourceBeforeAfter": true,
+    "added": [
+      {
+        "path": "dist/game/site-master/abyss-npc-dialogue.js",
+        "bytes": 7463,
+        "sha256": "7296a9724ea3bfdc72031e965cbae25f2cf2bfdf68f04d0eec144a50794c5d71",
+        "gitBlobSHA256": "7296a9724ea3bfdc72031e965cbae25f2cf2bfdf68f04d0eec144a50794c5d71"
+      },
+      {
+        "path": "dist/game/site-master/altar-npc-dialogue.js",
+        "bytes": 7597,
+        "sha256": "45542193c5f66709cbec366568fd625346558e753d761f4703f1a9e579752878",
+        "gitBlobSHA256": "45542193c5f66709cbec366568fd625346558e753d761f4703f1a9e579752878"
+      },
+      {
+        "path": "dist/game/site-master/battlefield-npc-dialogue.js",
+        "bytes": 7544,
+        "sha256": "e67e3bdb2676aea396987389e45c0ed0e316b2de58d2d931e122b818ae03cb4f",
+        "gitBlobSHA256": "e67e3bdb2676aea396987389e45c0ed0e316b2de58d2d931e122b818ae03cb4f"
+      },
+      {
+        "path": "dist/game/site-master/ember-npc-dialogue.js",
+        "bytes": 8789,
+        "sha256": "d4410a74237843b865d47f73fed88a6b4b1700d8457a230390a17c50669bb098",
+        "gitBlobSHA256": "d4410a74237843b865d47f73fed88a6b4b1700d8457a230390a17c50669bb098"
+      },
+      {
+        "path": "dist/game/site-master/forest-npc-dialogue.js",
+        "bytes": 8573,
+        "sha256": "9f34d0edbc5ff3b51773ffbadce5ce761be66dd9341e6c3b2ca7f040c51a74ee",
+        "gitBlobSHA256": "9f34d0edbc5ff3b51773ffbadce5ce761be66dd9341e6c3b2ca7f040c51a74ee"
+      },
+      {
+        "path": "dist/game/site-master/glacier-npc-dialogue.js",
+        "bytes": 7331,
+        "sha256": "02b2658472621e34cba0442609bda4cd6cc18c7bc7f23e5976b0b152be288436",
+        "gitBlobSHA256": "02b2658472621e34cba0442609bda4cd6cc18c7bc7f23e5976b0b152be288436"
+      },
+      {
+        "path": "dist/game/site-master/mountain-npc-dialogue.js",
+        "bytes": 8787,
+        "sha256": "8543f5cd51bed0402944df1cd4d0e35f7c4722afcc1b5b4d082991ff0d7afb6c",
+        "gitBlobSHA256": "8543f5cd51bed0402944df1cd4d0e35f7c4722afcc1b5b4d082991ff0d7afb6c"
+      },
+      {
+        "path": "dist/game/site-master/sea-npc-dialogue.js",
+        "bytes": 7553,
+        "sha256": "261715124e0a7d8eaff2105ad94936b7484bacfe0627eb539a65090775b0a223",
+        "gitBlobSHA256": "261715124e0a7d8eaff2105ad94936b7484bacfe0627eb539a65090775b0a223"
+      },
+      {
+        "path": "dist/game/site-master/shadow-npc-dialogue.js",
+        "bytes": 7487,
+        "sha256": "60191a89a53bcfd77ac94c77fe72adae71da9cc46e8bdee874e2a058552b563f",
+        "gitBlobSHA256": "60191a89a53bcfd77ac94c77fe72adae71da9cc46e8bdee874e2a058552b563f"
+      },
+      {
+        "path": "dist/game/site-master/valley-npc-dialogue.js",
+        "bytes": 8864,
+        "sha256": "65ab5de349497754b32967ce4277d77634f117db68f0feb7dfd7e5e5d4f01ca4",
+        "gitBlobSHA256": "65ab5de349497754b32967ce4277d77634f117db68f0feb7dfd7e5e5d4f01ca4"
+      },
+      {
+        "path": "dist/game/site-master/village-community-npc-dialogue.js",
+        "bytes": 7245,
+        "sha256": "53a59c41db5dd2011699efc88c349b7ba2b353fc93bdfd8d75ec229d24690b99",
+        "gitBlobSHA256": "53a59c41db5dd2011699efc88c349b7ba2b353fc93bdfd8d75ec229d24690b99"
+      }
+    ],
+    "changed": [
+      {
+        "path": "dist/game/site-master/campaign-catalog.js",
+        "bytes": 7620,
+        "sha256": "381a5bbeedea28b54cc38e3f654a643a94153936b7fbd244bee2021de63e3c97",
+        "gitBlobSHA256": "381a5bbeedea28b54cc38e3f654a643a94153936b7fbd244bee2021de63e3c97",
+        "previousSHA256": "b390d5620ac18778f7b770ec7c5425d5e45ed8b511e41c5ae9a1dd06c7961465"
+      }
+    ],
+    "removed": []
+  },
+  "bindingChanges": {
+    "routingChanges": [],
+    "removedBindings": [],
+    "labelChanges": 0,
+    "catalogChanges": [
+      {
+        "kind": "npc",
+        "currentSHA256": "65feac79928d7d6cdfeabe156fd05e408d86a93fc52813b00ef8b1bba127ec0f",
+        "previousSHA256": "6273dd5606a34e62945c964486d932be735ad8f1679bfec05bde53de27c0cce5"
+      }
+    ]
+  },
+  "source377": {
+    "hashByteIdPathMatches": true,
+    "zipRefetched": false
+  },
+  "freshRenderProbes": {
+    "skillCards": {
+      "cards": 18,
+      "svg": 18,
+      "images": 0,
+      "markers": 18,
+      "htmlSHA256": "cf1de954f13d46446510fddc64696ad9af30af260c34de5738b5997a8fed3c16",
+      "unchangedSave": true
+    },
+    "details": 120,
+    "mutationCalls": 0,
+    "fullSaveUnchanged": true,
+    "lifecycle": [
+      {
+        "kind": "item",
+        "id": "kiemTruc",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "npc",
+        "id": "master.npc.forest.guide",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "enemy",
+        "id": "ascensionkeeper",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "area",
+        "id": "master.area.village.ruins",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      }
+    ]
+  },
+  "decodeEvidenceReused": {
+    "sourceSHA": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+    "path": "docs/master-v32/evidence/r15/asset-inventory/R15_ASSET_DECODE_SAFETY.json.gz",
+    "compressedSHA256": "7f5f1003d01f2655882d1bf7dc77508b67317c7ad4d5d4249c393ba9571f47f2",
+    "uncompressedSHA256": "6271b1df19c0ea15b5d019a7100f70c7f258904c370041e09a32e968baac1958",
+    "counts": {
+      "svgParsed": 377,
+      "webpDecoded": 52,
+      "pngDecoded": 2,
+      "documentedGeneratedWebp": 46,
+      "referencedMasterFiles": 29,
+      "legacyWebpRetainedWithoutNewLicenseClaim": 6,
+      "errors": 0,
+      "dimensionMismatches": 0
+    },
+    "reason": "All 431 fresh R20 image paths, sizes and SHA256 values match the committed R19 inventory and the exact R15 XML/pixel-decoded bytes. Current raster descriptor dimensions were compared to those retained decode results.",
+    "pixelDecodeRerunThisAudit": false,
+    "isNewBrowserDecode": false
+  },
+  "noRuntime404Claim": true,
+  "sourceMutation": false,
+  "imageGeneration": false,
+  "publicationPerformed": false,
+  "fullAssetPackAcceptanceCertified": false,
+  "remaining": "Actual R20 HTTP/cache/browser/audio/VFX acceptance is a separate gate. Shared role/parent art and valid glyph fallback remain allowed; no unique portrait quota or complete Asset Pack certification is inferred."
+}

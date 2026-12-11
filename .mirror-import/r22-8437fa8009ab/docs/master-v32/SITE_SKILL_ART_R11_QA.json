@@ -1,0 +1,247 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-R4-19-06-SKILL-ART",
+  "baseSHA": "06cdef9582d7650e477c7908c2931069df3d1a51",
+  "sourceCommitAtAudit": "06cdef9582d7650e477c7908c2931069df3d1a51",
+  "sourceBinding": "Uncommitted component at stated base, identified by exact owned-file hashes; final component commit recorded in handoff.",
+  "createdAtUtc": "2026-12-11T04:21:30.639Z",
+  "status": "VERIFIED_SOURCE_COMPONENT_BROWSER_PENDING",
+  "spec": {
+    "id": "R4-19-06",
+    "title": "Icon công pháp",
+    "path": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json",
+    "sha256": "59d26f129d484973cb77476916a425995008b50dba3a2aed67d2c2f412e0d7c5"
+  },
+  "ownedFiles": [
+    {
+      "path": "dist/ui/master-skill-views.js",
+      "bytes": 11198,
+      "sha256": "7b9e3824d092abb592090aefee7c052065c19d3e5ad0c627bcaa3acc3af648ff"
+    },
+    {
+      "path": "tests/site-skill-art.test.js",
+      "bytes": 8260,
+      "sha256": "90ad5b9b417eee8f13411e181cfbcf8a5859e61e1350b15ea8d7f44b622a8d0e"
+    },
+    {
+      "path": "tests/helpers/skill-art-fixture.js",
+      "bytes": 2004,
+      "sha256": "7e2ded8b0b167374e70a6be195299a1c07c6b26330b44e5d092d4cae3b065173"
+    },
+    {
+      "path": "tests/fixtures/skill-art-baseline.json",
+      "bytes": 55706,
+      "sha256": "d3684b67f3c9dde6c0ed743d3721cf8547a01ed82f026b4bfb13391d50837baf"
+    },
+    {
+      "path": "docs/master-v32/SITE_SKILL_ART_R11.md",
+      "bytes": 5883,
+      "sha256": "36a64c914c7d1ffaefb58959f2cac8829a5c4037d75b02176e1806f0c97073c9"
+    }
+  ],
+  "preservedSourceFiles": [
+    {
+      "path": "dist/game/site-master/skill-catalog.js",
+      "baseSha256": "dfb6a6b4d8c09d1eb92505621dd5f134160fd1aaef53bccee9ac07400140f96f",
+      "candidateSha256": "dfb6a6b4d8c09d1eb92505621dd5f134160fd1aaef53bccee9ac07400140f96f",
+      "unchanged": true
+    },
+    {
+      "path": "dist/game/site-master/skill-state.js",
+      "baseSha256": "37ba28660f24f1df88a3e335b9c07f1ffdbca80bfb3fb7cf2682c8ed1dff90a5",
+      "candidateSha256": "37ba28660f24f1df88a3e335b9c07f1ffdbca80bfb3fb7cf2682c8ed1dff90a5",
+      "unchanged": true
+    },
+    {
+      "path": "dist/game/site-master/skill-contract.js",
+      "baseSha256": "c4f14784cce37dfc9b2b2f2d1c78a77fe758e2dabe51b603945d905ccd41aa51",
+      "candidateSha256": "c4f14784cce37dfc9b2b2f2d1c78a77fe758e2dabe51b603945d905ccd41aa51",
+      "unchanged": true
+    },
+    {
+      "path": "dist/ui/master-art-data.js",
+      "baseSha256": "352f66a31df254381675d06d73d5db82621f69fe7e3161c551115ba4cbe45140",
+      "candidateSha256": "352f66a31df254381675d06d73d5db82621f69fe7e3161c551115ba4cbe45140",
+      "unchanged": true
+    },
+    {
+      "path": "dist/ui/master-art.js",
+      "baseSha256": "42c115c0aba31e34203d2918636e6cc7bf02daa1e001967bc844a6141bb5aafa",
+      "candidateSha256": "42c115c0aba31e34203d2918636e6cc7bf02daa1e001967bc844a6141bb5aafa",
+      "unchanged": true
+    },
+    {
+      "path": "dist/ui/icons.js",
+      "baseSha256": "55dfb086dc3ffc5a0e9ddbf5dc9a42ca1911ffc4d293aefe924ba7c13a4dcea9",
+      "candidateSha256": "55dfb086dc3ffc5a0e9ddbf5dc9a42ca1911ffc4d293aefe924ba7c13a4dcea9",
+      "unchanged": true
+    },
+    {
+      "path": "dist/style.css",
+      "baseSha256": "047344e7d805782f79b82eb7f801b4663809e117ec163305419d10655e2e12ce",
+      "candidateSha256": "047344e7d805782f79b82eb7f801b4663809e117ec163305419d10655e2e12ce",
+      "unchanged": true
+    },
+    {
+      "path": "dist/master-assets.css",
+      "baseSha256": "3d10ca60d8446b72b0f67c56557df0c21da063652cf98a93d2b271d88a62c22a",
+      "candidateSha256": "3d10ca60d8446b72b0f67c56557df0c21da063652cf98a93d2b271d88a62c22a",
+      "unchanged": true
+    }
+  ],
+  "baseline": {
+    "path": "tests/fixtures/skill-art-baseline.json",
+    "sha256": "d3684b67f3c9dde6c0ed743d3721cf8547a01ed82f026b4bfb13391d50837baf",
+    "sourceSHA": "06cdef9582d7650e477c7908c2931069df3d1a51",
+    "freshPage": {
+      "sha256": "bb4972683eb15efefe4228436bf563144d82df47248b55d1fe432a65a7df1e94",
+      "articles": 18,
+      "svg": 0,
+      "images": 0
+    },
+    "artifactCapturedBeforeRuntimeEdit": true,
+    "projection": "Only remove the added decorative skill heading and restore the original h2/h3; hash all remaining HTML bytes."
+  },
+  "coverage": {
+    "catalogIds": 600,
+    "glyphFamilies": 14,
+    "glyphHistogram": {
+      "sword": 49,
+      "flame": 29,
+      "poison": 4,
+      "frost": 24,
+      "lightning": 71,
+      "weaken": 103,
+      "brokenShield": 75,
+      "shield": 86,
+      "formation": 6,
+      "mountain": 13,
+      "leaf": 18,
+      "drop": 16,
+      "cloud": 9,
+      "heart": 97
+    },
+    "renderSizes": [
+      36,
+      44
+    ],
+    "newPhysicalAssets": 0,
+    "newGlyphs": 0,
+    "playerOwnerTypes": [
+      "character",
+      "pet",
+      "puppet",
+      "artifact",
+      "formation",
+      "spirit"
+    ],
+    "playerSelectableUniqueIds": 470,
+    "actualOwnerPages": 30,
+    "otherOwnerTypeRecordsRetainExistingGate": 130,
+    "detailSamples": 120,
+    "detailSamplingFraction": 0.2,
+    "detailGlyphFamilies": 14,
+    "detailCatalogFamilies": 9,
+    "detailSkillCategories": 8,
+    "detailSamplesWithoutAvailablePlayerOwner": 6,
+    "actualFreshCards": 18,
+    "actualFreshSvg": 18,
+    "actualFreshImages": 0,
+    "renderMutationCount": 0,
+    "canonicalControllerOperations": [
+      "learn",
+      "equip"
+    ],
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "fallback": "Existing sparkle glyph; no image request; unknown detail rejects without displaying a substitute skill."
+  },
+  "verification": {
+    "focusedBehavioralTests": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "observedInFinalAffectedRun": true
+    },
+    "affectedTests": {
+      "total": 38,
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "files": [
+        "tests/site-skill-art.test.js",
+        "tests/master-skills-runtime.test.js",
+        "tests/master-assets.test.js",
+        "tests/asset-studio.test.js",
+        "tests/site-legacy-skill-resources.test.js"
+      ]
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 300,
+      "relativeImports": 1176
+    },
+    "build": {
+      "status": "PASS",
+      "localReferences": 1274,
+      "packagedFiles": 620
+    },
+    "initialFocusedRun": {
+      "total": 7,
+      "passed": 7,
+      "note": "The seventh source-byte audit check was moved to this report rather than permanently locking unrelated shared CSS/renderer sources."
+    },
+    "initialAffectedRun": {
+      "total": 39,
+      "passed": 39
+    },
+    "logs": [
+      {
+        "name": "skill-art-r11-focused.log",
+        "sha256": "05657e42be793d78c25b78a3a2ab8eda35c74ee8dedc5d440beac6b79dbfd129",
+        "summary": "Initial focused7/7 including temporary source hash check"
+      },
+      {
+        "name": "skill-art-r11-affected.log",
+        "sha256": "ee9fd8d808bca99c7de7937cc32fc3b66b109627c4c0eae301db8785f51fd902",
+        "summary": "Initial affected39/39"
+      },
+      {
+        "name": "skill-art-r11-affected-final.log",
+        "sha256": "3aaec2e6d72cee3a6a8e65218c1f742fa2cd1291f92ad8bab2ca8128b06296a2",
+        "summary": "Final affected38/38 with6 behavioral tests"
+      },
+      {
+        "name": "skill-art-r11-lint.log",
+        "sha256": "b1b1e3b43fc6598251416e7680ebadf6cf55561a0266255b7dfca7967432b7d1",
+        "summary": "Syntax/import lint PASS"
+      },
+      {
+        "name": "skill-art-r11-build.log",
+        "sha256": "948344af4aad0e47185802bc491bc602d1523ab1aaa9bd7a6869436f0d897fc5",
+        "summary": "Site build preflight PASS"
+      }
+    ]
+  },
+  "pending": [
+    "Actual combined browser/mobile/list/detail/fallback and save verification",
+    "Final integration manifest/release generation and combined regression",
+    "Any publication or production rollback action"
+  ],
+  "boundaries": {
+    "runtimeTouched": [
+      "dist/ui/master-skill-views.js"
+    ],
+    "appDispatcherChanged": false,
+    "sharedCssChanged": false,
+    "sharedArtResolverChanged": false,
+    "gameplayCatalogChanged": false,
+    "saveSchemaChanged": false,
+    "serviceWorkerChanged": false,
+    "releaseMetadataChanged": false,
+    "pushed": false,
+    "published": false,
+    "full600UniqueArtClaim": false,
+    "fullProjectAcceptanceCertified": false
+  }
+}

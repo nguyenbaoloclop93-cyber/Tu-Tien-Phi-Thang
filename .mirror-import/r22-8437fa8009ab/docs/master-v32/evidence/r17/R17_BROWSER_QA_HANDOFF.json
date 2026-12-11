@@ -1,0 +1,89 @@
+{
+  "status": "QA_CODE_AND_DOCUMENTATION_FROZEN_BROWSER_NOT_EXECUTED",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-compatible-r17",
+  "ownership": "Only the nine explicitly listed QA/code/evidence files; no runtime/app/source golden changes. No shared-file commit by this lane.",
+  "baseSHA": "a2753b656f50a5cb9922ff2e011bf11ea1344597",
+  "observedHEAD": "a1c011b32298dbb012a1267c6b3861de37205714",
+  "functionalExpected": 154,
+  "retained": 151,
+  "newRegionalGroups": 3,
+  "audioExpectedSeparate": 14,
+  "actualFunctionalBrowser": 0,
+  "actualNativeAudioBrowser": 0,
+  "scopedNode": {
+    "new": 6,
+    "retainedAndAudio": 14,
+    "total": 20,
+    "failed": 0,
+    "skipped": 0
+  },
+  "parentReportedCombinedGates": {
+    "node": 1411,
+    "failed": 0,
+    "durationMs": 30951,
+    "lintModules": 400,
+    "relativeImports": 1265,
+    "localReferences": 1371,
+    "packagedFiles": 648,
+    "workerAssertions": 8562,
+    "workerBytes": 9003709,
+    "workerSHA256": "861c408b558c5ff72b0bc7fea9546bb1b981c6433caee8c6e7a2b2eb5c24b5e6",
+    "attribution": "Reported by root after QA code freeze; root owns full gate source binding."
+  },
+  "codeUnchangedAfterScopedPreflightAndParentFullGate": true,
+  "files": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "bytes": 365606,
+      "sha256": "1b6cf10c3d6526ada9669b42cae1c8f2625e65c856c3beb0ceb9d2b66816da7f"
+    },
+    {
+      "path": "qa/site-audio-browser.mjs",
+      "bytes": 33479,
+      "sha256": "25db73d86249887c3162a1562a0bb92319bce0fd735365673b57c9225498c920"
+    },
+    {
+      "path": "qa/r17-side-story-browser.js",
+      "bytes": 11599,
+      "sha256": "18b1585c5d7ba6e558d9bdbb0f2d7151b086c66bb47b28b740d4d414e230416b"
+    },
+    {
+      "path": "qa/r17-side-story-fixtures.js",
+      "bytes": 3338,
+      "sha256": "9793d5737dd4ca37108f0488614599986e0f40a8530f82380f41ca621e15fb62"
+    },
+    {
+      "path": "tests/site-r17-side-browser-fixtures.test.js",
+      "bytes": 12850,
+      "sha256": "8a48c4ca7f790f6499c6871a7109db4139df18171dcda9435b201d9a7167c832"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R17_BROWSER_PREPARED.md",
+      "bytes": 6522,
+      "sha256": "9a9bf594a29e85895e7ad773908e02cf0fcc4c9b0cec18f1f96ba07bf4a0209f"
+    },
+    {
+      "path": "docs/master-v32/evidence/r17/browser-preflight/PREFLIGHT.json",
+      "bytes": 7707,
+      "sha256": "dba7b0c33d9296edaa7e395855ebdba77d153db7d0afabb05c67bc30a8b49f56"
+    },
+    {
+      "path": "docs/master-v32/evidence/r17/browser-preflight/RETAINED_151_PROJECTION.json",
+      "bytes": 3025,
+      "sha256": "e7b3c416fe7107597303165862b3da9ff8e65af7430dbe988c6f22ebcc0671ea"
+    },
+    {
+      "path": "docs/master-v32/evidence/r17/browser-preflight/SIDE_HELPER_READ_ONLY_REVIEW.json",
+      "bytes": 2446,
+      "sha256": "8cd178812753fce2f559a5c49d5ab93b422db5914bde46a02e183090a8cf4547"
+    }
+  ],
+  "limitations": [
+    "Shared managed Preview ownership remains unresolved. No Preview control, browser launch, Run or player namespace access was performed.",
+    "Stage40,100 starting material and10000 stones are deliberate QA provisioning. Earlier chapter objective progress is provisioned, then each claim/proof is earned through the canonical owner. This does not measure natural progression.",
+    "Only regional side prose changed in the source components; this QA does not certify broader project completion or story pacing.",
+    "The 14 native-audio browser checks are retained with six R17 label tokens only. Node mocks and parser checks are not trusted gesture playback or audible output evidence.",
+    "This prepared154 expectation is a release-gate plan, not154 observed passes. Actual source binding will use the final commit supplied by root."
+  ],
+  "next": "Root review/stage these explicit files, close immutable R17 source, record full gates and native development push. Do not start Preview until ownership is resolved; require exact SOURCE/main hash/direct runtime and fresh namespace before any future Run."
+}

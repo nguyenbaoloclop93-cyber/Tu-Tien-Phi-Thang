@@ -1,0 +1,66 @@
+{
+  "project": "Tu Tiên Phi Thăng",
+  "task_id": "READONLY-OFFICIAL-SITE-TARGET-AUTHORIZATION",
+  "status": "BLOCKED_FOR_LIVE_PUBLICATION",
+  "observed_at_utc": "2026-12-11T02:12:54.485Z",
+  "display_timezone": "Asia/Saigon",
+  "site": {
+    "project_id": "appgprj_6b16d2f442848191a03bbc824679735d",
+    "status": "active",
+    "access_mode": "public",
+    "latest_version_number": 13,
+    "current_live_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site",
+    "current_user_role": "owner",
+    "observed_after_development_sha": "0b93f072497bf7f91ca540ea63d983729a0085eb"
+  },
+  "latest_saved_version": {
+    "id": "appgprj_6b16d2f442848191a03bbc824679735d~appgver_5ba8eefc380c81919cad8531258d6d7a",
+    "version_number": 13,
+    "source_sha": "89f45f209d249941141a7fed73ecb0fa2028c831",
+    "deployment_id": "appgdep_6b1aeb856ea881919519f44466e9c436",
+    "archive_sha256": "sha256:923c188db47d6970ca6e6e4d504fa64e8cefcbfd5e7c9146d9c49dedc01f3eaa"
+  },
+  "native_source": {
+    "app_repository_id": "appgrepo_c570e23e6b848191ba98342b12b4c3df",
+    "repository": "appgprj_6b16d2f442848191a03bbc824679735d",
+    "configured_branch_observed_from_native_credential": "main",
+    "auth_mode": "http_extra_header",
+    "publish_on_push_accepted": false,
+    "main_sha_verified_after_push": "89f45f209d249941141a7fed73ecb0fa2028c831",
+    "development_branch": "development/site-compatible-r4",
+    "development_sha_verified_after_push": "0b93f072497bf7f91ca540ea63d983729a0085eb"
+  },
+  "registry": {
+    "resource": "skill://user/6b1963ee5db88191a058fb6c4dbd3e11/tu-tien-development-ops/references/PROJECT_REGISTRY.md",
+    "label": "Sites STABLE riêng",
+    "url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site",
+    "same_as_live_site": true,
+    "qualification": "Registry labels are historical and do not override the latest user instruction. The live URL identity was independently verified; there is no evidence that official Site and STABLE are different projects."
+  },
+  "authorization_analysis": {
+    "allowed": "Development fixes/assets/tests/commits/push, checkpoint and appropriate preview preparation are explicitly authorized.",
+    "conflict": "The current user instruction both authorizes updating the existing official Site and forbids publishing to STABLE. The available registry identifies this same live URL as STABLE. The assistant cannot silently resolve these labels into different targets.",
+    "source_branch_constraint": "The current native source credential selects main. save_site_version requires commit_sha at HEAD of the Site configured remote branch. The Sites workflow packaging helper pushes refs/heads/${credential.branch}. No tool in this session is documented to change the configured source branch.",
+    "no_bypass": "Do not modify credential.branch, push protected main, publish the old saved version with a new archive, relabel the target, or create a replacement Site to avoid these constraints."
+  },
+  "legal_actions_while_protected": [
+    "Continue verified development branch work and preserve main/Beta/live Site.",
+    "Prepare archives and source-bound QA/checkpoints without invoking save/deploy on the protected Site.",
+    "Use already authorized non-production preview workflows only when they do not change protected aliases, audience, Site identity or source configuration."
+  ],
+  "final_user_clarification": {
+    "target_question": "URL https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site hiện là chính Site được registry ghi là STABLE. Anh cho phép cập nhật chính URL/project này trong lô R4, hay STABLE phải giữ nguyên và Site chính thức là một URL/project hiện hữu khác?",
+    "source_step": "Nếu vẫn bảo toàn native Site main, cần nền tảng hỗ trợ cấu hình nhánh nguồn sang development/site-compatible-r4 trước khi save_version. Chưa thấy callable tool cho thao tác cấu hình đó. Không tự thực hiện một ngoại lệ cập nhật main; nếu nền tảng buộc dùng main, cần quyết định rõ cho chính ref/repository này."
+  },
+  "scope_of_this_review": {
+    "project_config_changed": false,
+    "refs_changed_by_readonly_audit": false,
+    "save_version_called": false,
+    "deployment_called": false,
+    "credential_renewal_note": "A fresh credential was obtained only after root separately authorized the 0b93 development push; it also reconfirmed native branch=main. The push receipt is a separate authorized action."
+  },
+  "evidence_files": [
+    "SITE_DEVELOPMENT_PUSH_0b93f072497b.json",
+    "SITE_POST_0B93_METADATA.json"
+  ]
+}

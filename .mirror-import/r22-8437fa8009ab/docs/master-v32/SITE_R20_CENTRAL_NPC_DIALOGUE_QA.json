@@ -1,0 +1,339 @@
+{
+  "taskId": "R20-NPC-FOREST-MOUNTAIN-VALLEY-EMBER-72",
+  "status": "READY_FOR_PARENT_INTEGRATION",
+  "baseSha": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "branch": "development/site-r20-npc-central",
+  "runtimeFiles": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 6855,
+      "sha256": "a50e39c362190be20eb42c6923e9ea599f930cdb76d37ecad09d466f4b298a95"
+    },
+    {
+      "path": "dist/game/site-master/ember-npc-dialogue.js",
+      "bytes": 8789,
+      "sha256": "d4410a74237843b865d47f73fed88a6b4b1700d8457a230390a17c50669bb098"
+    },
+    {
+      "path": "dist/game/site-master/forest-npc-dialogue.js",
+      "bytes": 8573,
+      "sha256": "9f34d0edbc5ff3b51773ffbadce5ce761be66dd9341e6c3b2ca7f040c51a74ee"
+    },
+    {
+      "path": "dist/game/site-master/mountain-npc-dialogue.js",
+      "bytes": 8787,
+      "sha256": "8543f5cd51bed0402944df1cd4d0e35f7c4722afcc1b5b4d082991ff0d7afb6c"
+    },
+    {
+      "path": "dist/game/site-master/valley-npc-dialogue.js",
+      "bytes": 8864,
+      "sha256": "65ab5de349497754b32967ce4277d77634f117db68f0feb7dfd7e5e5d4f01ca4"
+    }
+  ],
+  "scope": {
+    "existingNPCs": 72,
+    "regions": [
+      "forest",
+      "mountain",
+      "valley",
+      "ember"
+    ],
+    "dialogueStrings": 144,
+    "fieldsChanged": [
+      "dialogue"
+    ],
+    "newNPCs": 0,
+    "metadataNPCsPreserved": 200,
+    "outsideNPCsPreserved": 128,
+    "fullQuestRecordsPreserved": 550,
+    "priorFixtureFilesUnchanged": 59,
+    "historicalHelpersUnchanged": 48,
+    "saveVersion": 8,
+    "database": "DB3",
+    "addedPersistedFields": 0
+  },
+  "sourceChecks": {
+    "exactBaseHead": true,
+    "onlyTrackedRuntimeDelta": "campaign-catalog.js four imports/four pure wrappers",
+    "newRuntimeModules": [
+      "dist/game/site-master/ember-npc-dialogue.js",
+      "dist/game/site-master/forest-npc-dialogue.js",
+      "dist/game/site-master/mountain-npc-dialogue.js",
+      "dist/game/site-master/valley-npc-dialogue.js"
+    ],
+    "allOtherTrackedRuntimeUnchanged": true,
+    "priorFixturesByteExact": true,
+    "historicalHelpersByteExact": true,
+    "diffCheckPass": true
+  },
+  "dialoguePayloadSha256": "cb29a7e00943a26a16e9211de56a19279c1d708260a217b19a9b0dfc1e9acb37",
+  "editorial": {
+    "authorReviewedNPCs": 72,
+    "authorReviewedStrings": 144,
+    "dossier": {
+      "path": "docs/master-v32/evidence/r20-central/EDITORIAL_DOSSIER.json",
+      "bytes": 352754,
+      "sha256": "7e2cbdf4cc9a0a4c2fc0bbc5aac3e284e3163ec7b4be89ae2687e0d527b5a231"
+    },
+    "initialFindingCorrections": {
+      "path": "docs/master-v32/evidence/r20-central/EDITORIAL_TIMING_CORRECTIONS.json",
+      "bytes": 3350,
+      "sha256": "eb555b84df43934bac22bfb0abe742d70493371983739776d13b12dbb78f0733"
+    },
+    "independentReviewStatus": "SCOPED_NO_BLOCKER_FOUND",
+    "independentReview": {
+      "path": "docs/master-v32/evidence/r20-central/RELEASE_AUDIT_EDITORIAL_REVIEW.json",
+      "bytes": 13929,
+      "sha256": "31efbe577e28a793502a3ffdf2dcacec22ef9aa06856f6316b588a9049bbfbd6"
+    },
+    "independentProofs": [
+      {
+        "path": "docs/master-v32/evidence/r20-central/RELEASE_AUDIT_SOURCE_ANCHOR_COMPARISON.json",
+        "bytes": 1437,
+        "sha256": "013768cf2cf859f5098e1bf0e9b4d06a26b0c31d3a3b6aefedeb2393d6f09510"
+      },
+      {
+        "path": "docs/master-v32/evidence/r20-central/RELEASE_AUDIT_FINAL_DELTA_COMPARISON.json",
+        "bytes": 2950,
+        "sha256": "17dfbb0e9a52fc39addbe63b5e08bfed26379e43407ed846e70a1635fa3e320c"
+      }
+    ],
+    "resolvedFindings": 3,
+    "unresolvedFindings": 0,
+    "dossierNote": "Author dossier kept byte-exact at reviewer binding; its pending author label is superseded by the separate final independent review receipt."
+  },
+  "beforeCapture": {
+    "source": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+    "runtimeState": "Before all runtime text modules/catalog wiring",
+    "NPCs": 200,
+    "quests": 550,
+    "originalStoryQuests": 44,
+    "campaignQuests": 506,
+    "trials": 110,
+    "areas": 55,
+    "enemies": 300,
+    "controllerTraces": 72,
+    "completeWriterEnvelopeSnapshots": 432,
+    "captureBinding": {
+      "path": "docs/master-v32/evidence/r20-central/BEFORE_SOURCE_AND_FIXTURE_BINDING.json",
+      "bytes": 14611,
+      "sha256": "c1b9528aee31f825ba34d9b17cb7bb6c6b3d5d1581c355978350d12ea0db8763"
+    },
+    "fixtureManifest": {
+      "path": "tests/fixtures/r20-central-npc-baseline.json",
+      "bytes": 3513,
+      "sha256": "2def7e10f20921f6410beecdda60a9a942a173cc25cf1fd85df1999bd4cf41f4"
+    },
+    "immutableFullFixture": {
+      "path": "tests/fixtures/r20-central-npc-before.json.gz",
+      "bytes": 315221,
+      "sha256": "be8933949f8cb4f13eb49424a96ce4d0ff690989450f998be7e07027b980a822"
+    },
+    "captureModel": "Actual controller and settleSlot with strict synchronous memory writer using production hooks; not actual IndexedDB."
+  },
+  "validation": {
+    "unwiredRegression": {
+      "taskId": "R20-NPC-FOREST-MOUNTAIN-VALLEY-EMBER-72",
+      "baseSha": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+      "stage": "AUTHORED_MODULES_PRESENT_BUT_CATALOG_NOT_WIRED",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "--test-name-pattern=central72 catalog|canonical central dialogue trace.*master\\.npc\\.(forest|mountain|valley|ember)\\.guide$",
+        "tests/site-r20-central-npc-dialogue.test.js"
+      ],
+      "exitCode": 1,
+      "durationSeconds": 1.5057479909992253,
+      "counts": {
+        "tests": 5,
+        "suites": 0,
+        "pass": 0,
+        "fail": 5,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "central72 catalog changes exactly144 dialogue strings and preserves128other NPCs plus200metadata/full550quests",
+        "canonical central dialogue trace preserves complete gameplay/reader/renderer contract for master.npc.forest.guide",
+        "canonical central dialogue trace preserves complete gameplay/reader/renderer contract for master.npc.mountain.guide",
+        "canonical central dialogue trace preserves complete gameplay/reader/renderer contract for master.npc.valley.guide",
+        "canonical central dialogue trace preserves complete gameplay/reader/renderer contract for master.npc.ember.guide"
+      ],
+      "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-central/unwired-baseline.tap",
+      "rawLogSha256": "4886aaf2fb50825a4a12b2ca68c4fdea09e367b2979dd942ea6a88fe442af324",
+      "runtimeSourceBindings": [
+        {
+          "path": "dist/game/site-master/campaign-catalog.js",
+          "sha256": "40511f8b1e029c4f75c5867b5d67cb77e4ce508f4ecf58d65dae67c56fecba74"
+        },
+        {
+          "path": "dist/game/site-master/ember-npc-dialogue.js",
+          "sha256": "69d3260abe1dbef8becc8c251efb9c91c8043e048ea11df18d149d095ae739ad"
+        },
+        {
+          "path": "dist/game/site-master/forest-npc-dialogue.js",
+          "sha256": "9f34d0edbc5ff3b51773ffbadce5ce761be66dd9341e6c3b2ca7f040c51a74ee"
+        },
+        {
+          "path": "dist/game/site-master/mountain-npc-dialogue.js",
+          "sha256": "e9aaae39ca418dd429836ca033170a88999780fc7041c849330ce148f869b56d"
+        },
+        {
+          "path": "dist/game/site-master/valley-npc-dialogue.js",
+          "sha256": "458987f8786e7983d0b1b3a2236c55a50dd39b7453a1aa1bc3de95f57338eddd"
+        }
+      ]
+    },
+    "focusedFinal": {
+      "taskId": "R20-NPC-FOREST-MOUNTAIN-VALLEY-EMBER-72",
+      "stage": "CANDIDATE_FOCUSED_AFTER_THREE_EDITORIAL_TIMING_CORRECTIONS",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/site-r20-central-npc-dialogue.test.js"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 9.815328730999681,
+      "counts": {
+        "tests": 83,
+        "suites": 0,
+        "pass": 83,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-central/focused-final-editorial.tap",
+      "rawLogSha256": "46e50c4c81384ec126021dc1829189c544c5ec07511d644ea70d303fc7c0b576"
+    },
+    "affectedOwnersBeforeFinalThreeTextCorrections": {
+      "taskId": "R20-NPC-FOREST-MOUNTAIN-VALLEY-EMBER-72",
+      "stage": "CANDIDATE_AFFECTED_OWNERS",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/master-campaign.test.js",
+        "tests/site-story-endpoints.test.js",
+        "tests/site-campaign-receipts.test.js",
+        "tests/sites-beta-storage.test.js",
+        "tests/sites-beta-storage-offline.test.js"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 3.1794179730004544,
+      "counts": {
+        "tests": 36,
+        "suites": 0,
+        "pass": 36,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-central/affected-after.tap",
+      "rawLogSha256": "78e21283f5465a2b376a8e720e174082d4a2d04e13f7355db06a7bb947324b23"
+    },
+    "distinctSuccessfulTestCases": 119,
+    "scopeOfFinalRecheck": "All83 focused cases rerun after the three conditional-text corrections. The36 affected owner tests had passed before those three literals; their owners/import graph are unchanged. No duplicate83 rerun count added to119.",
+    "fullLintBeforeFinalThreeLiteralCorrections": {
+      "command": [
+        "npm",
+        "run",
+        "lint"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 45.736196509000365,
+      "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> tu-tien-phi-thang@0.4.27 lint\n> node scripts/check-source.mjs\n\nSyntax checked 448 JavaScript modules; 1286 relative imports resolve.",
+      "rawLogSha256": "09522447a22b35748fc5919f8ee0640e0b09c1a0d22fab26f4f3dea6e7ba3ebd"
+    },
+    "finalSyntax": {
+      "stage": "FINAL_EDITORIAL_STRING_ONLY_SYNTAX",
+      "rows": [
+        {
+          "path": "dist/game/site-master/mountain-npc-dialogue.js",
+          "sha256": "8543f5cd51bed0402944df1cd4d0e35f7c4722afcc1b5b4d082991ff0d7afb6c",
+          "command": [
+            "node",
+            "--check",
+            "dist/game/site-master/mountain-npc-dialogue.js"
+          ],
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "path": "dist/game/site-master/valley-npc-dialogue.js",
+          "sha256": "65ab5de349497754b32967ce4277d77634f117db68f0feb7dfd7e5e5d4f01ca4",
+          "command": [
+            "node",
+            "--check",
+            "dist/game/site-master/valley-npc-dialogue.js"
+          ],
+          "exitCode": 0,
+          "output": ""
+        },
+        {
+          "path": "dist/game/site-master/ember-npc-dialogue.js",
+          "sha256": "d4410a74237843b865d47f73fed88a6b4b1700d8457a230390a17c50669bb098",
+          "command": [
+            "node",
+            "--check",
+            "dist/game/site-master/ember-npc-dialogue.js"
+          ],
+          "exitCode": 0,
+          "output": ""
+        }
+      ],
+      "allPass": true,
+      "reason": "The final runtime revision changed only three dialogue string literals. Imports and all other runtime JavaScript remain byte-identical to the full lint run. The test-helper prose payload pin was updated and parsed by all83 focused tests."
+    },
+    "projection": "Only four exact dialogue paragraph occurrences in each trace HTML are replaced by baseline text. All character/backup/revision/log/RNG/inventory/receipt/journal/extension fields remain compared.",
+    "negativeControls": [
+      "outside dialogue",
+      "target dialogue",
+      "metadata/cost/area/portrait",
+      "missing or reordered NPCs",
+      "full quest change",
+      "foreign/prototype wrapper IDs",
+      "unknown/altered HTML dialogue",
+      "unrelated currency and extension mutation remain visible",
+      "wrong area and active battle refuse with no writer commit"
+    ]
+  },
+  "testFiles": [
+    {
+      "path": "tests/site-r20-central-npc-dialogue.test.js",
+      "bytes": 10372,
+      "sha256": "1a1c2d8eeb9b86ac26d3ca7c239a2f9b68d39196e85f9b650101099d50ae172d"
+    },
+    {
+      "path": "tests/helpers/r20-central-npc-contract.js",
+      "bytes": 4468,
+      "sha256": "312cb5510f3c84b87939a5e31b14f747c98932119dee99e9bb4d262a18c7ba48"
+    },
+    {
+      "path": "tests/helpers/r20-central-npc-fixture.js",
+      "bytes": 5363,
+      "sha256": "2b60c180d960df58dcf2652ce21b48ea973f2ea0c41f9c5cff7047eb60374bfe"
+    },
+    {
+      "path": "tests/helpers/capture-r20-central-npc-before.mjs",
+      "bytes": 2641,
+      "sha256": "7a6e7baa986ddcd274c5d3b9b020612d1509f759e982caa5928e838968f5f02e"
+    }
+  ],
+  "boundaries": {
+    "fixtureProgress": "Stage/objective counters are synthetic; prior receipts use actual canonical owners. No natural progression claim.",
+    "fullIntegrationSuite": "NOT_RUN_BY_THIS_COMPONENT; root owns combined historical NPC adapters and fullQA.",
+    "browserIndexedDB": "PENDING_ROOT_INTEGRATION",
+    "CI": "PENDING",
+    "released": false,
+    "remoteWrites": false,
+    "protectedBranchesModified": false,
+    "noRawLogsTracked": true
+  }
+}

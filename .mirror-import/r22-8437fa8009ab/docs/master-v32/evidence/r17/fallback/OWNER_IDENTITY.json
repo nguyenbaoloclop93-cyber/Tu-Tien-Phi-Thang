@@ -1,0 +1,212 @@
+{
+  "status": "VERIFIED_EXACT_FILE_IDENTITY",
+  "baseSHA": "c17a3ea11c9955f6cde15056f9c51f4e6273570a",
+  "candidateSource": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+  "producerOwners": 6,
+  "priorReceiptCoreOwners": 10,
+  "presentationOwners": 3,
+  "uniqueProtectedOwners": 18,
+  "owners": [
+    {
+      "path": "dist/app.js",
+      "bytes": 38818,
+      "sha256": "59fefa03be2b7e83efcefcdbb4793261efa89fe4441bd23b751bef11021c8d8c",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "priorReceiptCore"
+      ]
+    },
+    {
+      "path": "dist/game/breakthrough-receipts.js",
+      "bytes": 9283,
+      "sha256": "53fb799bb4d1be203bb6f52a1e7e46b69699f243c4cd5dfda5eee73ec232f1f5",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "priorReceiptCore"
+      ]
+    },
+    {
+      "path": "dist/game/combat-events.js",
+      "bytes": 6058,
+      "sha256": "24fb072df25e8b687d3bb3e2198f88ff888b3a5968d02d247e05d505bd686422",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "path": "dist/game/combat.js",
+      "bytes": 45477,
+      "sha256": "2f2f5608ce0ea9f4f39121bd6d303d123fbf2ab14c7ef98b7745a15cbe82a249",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "path": "dist/game/engine.js",
+      "bytes": 39704,
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "priorReceiptCore"
+      ]
+    },
+    {
+      "path": "dist/game/optimization/automation.js",
+      "bytes": 18626,
+      "sha256": "4407e8d52571f77e49dc8cfdb58f7744bbc600ec2251d4cc0c153b9fc51ccf93",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "priorReceiptCore"
+      ]
+    },
+    {
+      "path": "dist/game/site-master/combat-stats.js",
+      "bytes": 8016,
+      "sha256": "4e65d4854907f497ef4f3268f109017549d3320a07aa61a75c81aa1da3ae8715",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "path": "dist/game/site-master/skill-combat.js",
+      "bytes": 17351,
+      "sha256": "99fcdd956b2ca8700fa4d5805986109e1b3bf5551771f600e0e912715e90fb18",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "path": "dist/game/storage.js",
+      "bytes": 42437,
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "producer",
+        "priorReceiptCore"
+      ]
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "bytes": 10611,
+      "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "producer"
+      ]
+    },
+    {
+      "path": "dist/game/validate-dao.js",
+      "bytes": 6268,
+      "sha256": "91ecb39917ddbf47332746a9d1b43cca4a5deb8ec143173f85b2dd6cdbb7a346",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "priorReceiptCore"
+      ]
+    },
+    {
+      "path": "dist/ui/adventure-views.js",
+      "bytes": 39286,
+      "sha256": "9b88cf2dc485997a1d0fa65650eff974897f169de3f20d7a0f3e2f9230f6eab0",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "priorReceiptCore"
+      ]
+    },
+    {
+      "path": "dist/ui/breakthrough-effects.js",
+      "bytes": 4639,
+      "sha256": "67d76732bce4cf27ba6a71516e975ace71f2dedb325a761a1b25f7cfaa6bd00d",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "presentation"
+      ]
+    },
+    {
+      "path": "dist/ui/breakthrough-steps.js",
+      "bytes": 2485,
+      "sha256": "7df7d8145a26c9b8ac38251797c1aebdf47b9a804bb6209ea56e88c19a4f2ac1",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "priorReceiptCore"
+      ]
+    },
+    {
+      "path": "dist/ui/cultivate-view.js",
+      "bytes": 11299,
+      "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "priorReceiptCore"
+      ]
+    },
+    {
+      "path": "dist/ui/cultivation-actions.js",
+      "bytes": 6289,
+      "sha256": "7cd8c7c3581e764ffb6365f5056c0581e196091c531dc26f7de42f5ceaf7825b",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "priorReceiptCore"
+      ]
+    },
+    {
+      "path": "dist/ui/skill-effects.js",
+      "bytes": 5310,
+      "sha256": "5e35426ee7cf528b57997a5e3910adf5a349940fa3a95352a629418381c73754",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "presentation"
+      ]
+    },
+    {
+      "path": "dist/ui/ui-audio.js",
+      "bytes": 9511,
+      "sha256": "b41e739657b1b897a052f1897563b3ea13cf02e3274f7605467131d097830aaa",
+      "matchesProducerBase": true,
+      "matchesR16Candidate": true,
+      "roles": [
+        "presentation"
+      ]
+    }
+  ],
+  "runtimeDiffFromBase": [
+    "dist/boot.js",
+    "dist/index.html",
+    "dist/release.json",
+    "dist/sw.js"
+  ],
+  "packagingExceptionsOnly": true,
+  "allExistingRuntimeFilesOtherThanPackagingUnchanged": true,
+  "assets": {
+    "allAssetFiles": 434,
+    "webp": 52,
+    "svg": 377,
+    "allByteEqualToBase": true
+  },
+  "directRuntime": {
+    "files": 643,
+    "sha256": "1bfee5b2a5ebb709a035200c52fe1abda698bb439ff24562c7ce847b236e6b9a",
+    "algorithm": "SHA-256 of sorted dist-relative path, NUL, bytes, NUL; excludes generated server, .openai and qa-*"
+  },
+  "manifestSHA256": "d7981750cb7692660a5274a7c7198f35df00a900d3bcbb4c711ca00548152c30"
+}

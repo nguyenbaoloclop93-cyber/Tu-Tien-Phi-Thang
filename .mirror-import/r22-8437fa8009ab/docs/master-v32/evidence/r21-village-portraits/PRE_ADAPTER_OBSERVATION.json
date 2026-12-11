@@ -1,0 +1,30 @@
+{
+  "status": "OBSERVED_PRE_ADAPTER_HTML_GOLDEN_FAILURES",
+  "base": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "runtimeMapSHA256": "3a8dc1e6f4f2da84590d25b90de5fd0ccb7902b698e5a1becc60ca9f4e67b4f3",
+  "counts": {
+    "tests": 117,
+    "pass": 109,
+    "fail": 8,
+    "skipped": 0
+  },
+  "failedCases": [
+    "the two original portraits remain immutable while additional bindings require real NPCs",
+    "the exact immutable preference retains its guide descriptor, 199 other NPC cards and all55 area banners",
+    "Tong An retains all metadata and his exact portrait, while all199other NPC renderers retain the historical golden",
+    "village community14 real controller traces retain exact84 envelopes,panels,RNG,progress and repeat/wrong-area behavior",
+    "actual visit/talk/UI/claim trace preserves whole-state baseline for master.npc.village.guide",
+    "actual visit/talk/UI/claim trace preserves whole-state baseline for master.npc.village.herbalist",
+    "actual visit/talk/UI/claim trace preserves whole-state baseline for master.npc.village.smith",
+    "actual visit/talk/UI/claim trace preserves whole-state baseline for master.npc.village.keeper"
+  ],
+  "classification": "Three renderer golden comparisons, four village trace panel comparisons and one community panel comparison change because exactly four preferred images were added. Gameplay/state tests and unrelated portraits passed. No old golden was modified.",
+  "rawEvidence": {
+    "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-village-portraits/pre-adapter.tap",
+    "sha256": "aba02234e30d4112a772395d1a462d80e9fc0d86e314261d682b05aa44462690",
+    "format": "Node spec reporter; the historical scratch suffix .tap is a filename only",
+    "committed": false
+  },
+  "parentAndPeerReview": "Independent current catalog/431oldimage/196otherbinding comparison is preserved separately.",
+  "freshAfterAdapterResult": "Recorded separately; not inferred from these expected failures."
+}

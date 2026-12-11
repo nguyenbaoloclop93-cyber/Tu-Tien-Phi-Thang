@@ -1,0 +1,14 @@
+{
+  "status": "FAILED_FIRST_INTEGRATED_RUN",
+  "total": 1800,
+  "passed": 1799,
+  "failed": 1,
+  "skipped": 0,
+  "cancelled": 0,
+  "duration_ms": 64581.7946,
+  "log_sha256": "28165a960e63def5228beae634057037935985679e86cfed45e3ec27d87320fa",
+  "test": "tests/sites-beta-ui.test.js:247",
+  "cause": "Legacy UI estimate assertion expected raw stats3.3882112 rather than actual engine rounded rate3.388.",
+  "fix": "Pin unchanged raw stats plus canonical3.388 noncritical/3.4727 critical mean and3473nearest milli-rate. Retain fullcharacter,remaining,paused and500digitQi guards. No runtime, Beta engine oracle, tolerance or golden fixture change.",
+  "implementation_source": "c8e5163ce4243e23bc73a7f19be2f36e122c586c"
+}

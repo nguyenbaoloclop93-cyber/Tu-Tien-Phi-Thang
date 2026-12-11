@@ -1,0 +1,274 @@
+{
+  "taskId": "R21-R4-15-16",
+  "status": "IMPLEMENTED_TARGETED_VERIFIED_NOT_RELEASED",
+  "baseSha": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+  "observedHead": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+  "branch": "development/site-r21-inventory-value",
+  "executionBinding": "The tests executed on these exact working-tree bytes before the component commit. Component handoff will bind commit blobs to the same hashes; no claim that tests ran at an already-existing commit.",
+  "sourceFiles": [
+    {
+      "path": "dist/game/pham-gioi/inventory-value.js",
+      "bytes": 3759,
+      "sha256": "441f3cc92524a2436a35b164b12592656e61d5a5393cfd0a9a7e2f5c3f56ee55"
+    },
+    {
+      "path": "dist/game/trades/market.js",
+      "bytes": 7885,
+      "sha256": "f863896fee0a3ccc895c0a918037b885d7a4231764ef9e0de655637dbf62b8cf"
+    },
+    {
+      "path": "dist/ui/trade-views.js",
+      "bytes": 18954,
+      "sha256": "35494c99271583dba791861ee911d7f83579d42af4c108452059133f3ba58ee7"
+    },
+    {
+      "path": "tests/site-inventory-value.test.js",
+      "bytes": 16224,
+      "sha256": "99b9af2ebdefa01e367ddeafbc8f62660a20b489a56e298ff511cfcc8a29ccd9"
+    },
+    {
+      "path": "tests/site-inventory-value-counterexamples.test.js",
+      "bytes": 1882,
+      "sha256": "bb3b933c68d07b577929b32a0b1747034b1770630425d3efa9bf7d9da9f2280d"
+    },
+    {
+      "path": "tests/helpers/inventory-value-fixture.js",
+      "bytes": 995,
+      "sha256": "09f2bbed075361ee710adeb0fdc617ce9a4eb0038774152386d8f84d8d413f69"
+    }
+  ],
+  "retainedOwnerFiles": [
+    {
+      "path": "dist/game/trades/state.js",
+      "bytes": 5005,
+      "sha256": "7692efa1a13f8848ec8c54efdca2022aa483e62aee4605c13915aa4c4974729b"
+    },
+    {
+      "path": "dist/game/trades/catalog.js",
+      "bytes": 2390,
+      "sha256": "e7ec25df85080100162e7f8134b817c86ee695882768c3a7588cac4e8d01f93b"
+    },
+    {
+      "path": "dist/game/trades/merchants.js",
+      "bytes": 8525,
+      "sha256": "4e5737cfed8c9f0c3e188885d371832736d53ab999bb8d569b156afab55fa9c4"
+    },
+    {
+      "path": "dist/game/bag.js",
+      "bytes": 6517,
+      "sha256": "cfae93f43f5f3ffa852706177dc49f0a221431443383d19340494ee96e8fdcce"
+    },
+    {
+      "path": "dist/game/pham-gioi/resources.js",
+      "bytes": 53382,
+      "sha256": "bb378b30361f0d976a5ed0435175817ae084ad96e4944d6851a399b3beaf8ccf"
+    },
+    {
+      "path": "dist/game/trades/time.js",
+      "bytes": 6194,
+      "sha256": "54ced7ee45328b378f4ba93a5f19214c341ffd3a8bf25e5ad811d26860fabe0a"
+    },
+    {
+      "path": "dist/game/trades/commands.js",
+      "bytes": 3610,
+      "sha256": "596eb4db27a3db64ad177431ffa5b9a19ba6273fc435cdd5dd278ba59b903995"
+    },
+    {
+      "path": "dist/game/trades/validate.js",
+      "bytes": 7376,
+      "sha256": "0e50995a52f2c8cdfeeaafb74a946edcb6731eeb125543de15dcdf7be9621f72"
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "bytes": 10611,
+      "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613"
+    },
+    {
+      "path": "dist/game/storage.js",
+      "bytes": 42437,
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa"
+    },
+    {
+      "path": "dist/game/pham-gioi/economy-observations.js",
+      "bytes": 16437,
+      "sha256": "4d652c1e93dbce8ea1a1a417d7fcc9825e3a0ba360218b4c4d614ac859844a50"
+    }
+  ],
+  "spec": {
+    "path": "docs/master-v32/evidence/r21-inventory-value/SPEC_ENTRIES.json",
+    "bytes": 8679,
+    "sha256": "93562751a43f68cfb7686ee6aa6c08ac49117d1ef652708e4553fa1a056561ee"
+  },
+  "beforeContract": {
+    "path": "docs/master-v32/evidence/r21-inventory-value/BEFORE_CONTRACT.json",
+    "bytes": 4543,
+    "sha256": "c9a577a573ce7fa3bd32f5f18872b3a6d8d383c713261a238a7febb0a5a9c447"
+  },
+  "beforeFixture": {
+    "path": "tests/fixtures/site-inventory-value-before.json.gz",
+    "bytes": 110889,
+    "sha256": "411b31451c2a6850dc062bd313988c0ab30a9e8d06fed058e8be07ce6e5d499a",
+    "decodedBytes": 2191168,
+    "decodedSha256": "64db26d9786d6746e06abafb45474b955741e117e23d2d2fab6004c935bc7484"
+  },
+  "scope": {
+    "estimate": "Entire surplus stack quantity at current selected eligible guild and trades.clock quote period; not a single transaction.",
+    "quoteOwner": "quote + shared saleUnitPrice extracted exactly from saleTotal",
+    "protectionOwner": "protectedStack",
+    "reserveOwner": "resourcePolicy, exactly as manual cappedTradeQuote",
+    "quantityAdmission": "Number.isSafeInteger >= 0, as current validate-adventure inventory reader; goods admission and existing production caps unchanged.",
+    "selection": "Ungraded, then grade 0 through 5; reserves remain in the unsold tail.",
+    "aggregation": "BigInt multiplication and sum; output decimal strings.",
+    "exclusionPrecedence": [
+      "invalid quantity (unquantified count)",
+      "unknown ID",
+      "known nonmarket/stage-unavailable/source-price-unavailable",
+      "invalid quality/mark partition or effective reserve",
+      "protected eligible stack",
+      "numeric reserve then included surplus"
+    ],
+    "quantityAccounting": "Positive valid quantities appear once in included or one exclusion bucket; partly reserved ID appears in both stack counts but its quantities do not overlap.",
+    "emptyAndUnknown": "Display preserves namespaces and unknown inventory; never deletes, migrates, credits or repairs character."
+  },
+  "tests": {
+    "baselineCounterexamples": {
+      "command": "node --test tests/site-inventory-value-counterexamples.test.js",
+      "sourceRuntime": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+      "tests": 3,
+      "pass": 0,
+      "fail": 3,
+      "skipped": 0,
+      "observedAssertions": [
+        [
+          "21 LT",
+          "7 LT"
+        ],
+        [
+          "21 LT",
+          "0 LT"
+        ],
+        [
+          "21 LT",
+          "2 LT"
+        ]
+      ],
+      "evidenceKind": "Observed exec result; raw stdout was not redirected to a file. These cases are independently reproduced in counterexamples above."
+    },
+    "firstCandidate": {
+      "path": "docs/master-v32/evidence/r21-inventory-value/FIRST_CANDIDATE_RESULT.json",
+      "bytes": 1302,
+      "sha256": "f393d9cfeb58446d26db43007a90b75adf2df5004f0e9c2928f32fa8c7185fa9"
+    },
+    "focused": {
+      "command": "node --test --test-reporter=tap tests/site-inventory-value-counterexamples.test.js tests/site-inventory-value.test.js",
+      "exitCode": 0,
+      "tests": 26,
+      "pass": 26,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 2461.96624,
+      "rawLog": {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21/inventory-value-focused-final.tap",
+        "bytes": 7076,
+        "sha256": "c61ea1c8d4c272c8b4b84167c181c1ff49274cebe5cff6d64a5afee0a2fd9cf3",
+        "committed": false
+      },
+      "status": "PASS"
+    },
+    "affected": {
+      "command": "node --test --test-reporter=tap tests/site-inventory-value-counterexamples.test.js tests/site-inventory-value.test.js tests/economy.test.js tests/economy-failures.test.js tests/master-owner-economy.test.js tests/pham-gioi-resources.test.js tests/pham-gioi-package-c.test.js tests/r4-trade-auto-protection.test.js tests/site-trade-global-reserves.test.js tests/site-trade-material-lots.test.js tests/sites-beta-routes.test.js",
+      "exitCode": 0,
+      "tests": 152,
+      "pass": 152,
+      "fail": 0,
+      "skipped": 0,
+      "durationMs": 3900.67737,
+      "rawLog": {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21/inventory-value-affected.tap",
+        "bytes": 37331,
+        "sha256": "10fdfebb2fb57404c1a65f22f3f1d9bf9d274b4550c024dbde0d91331e2fd217",
+        "committed": false
+      },
+      "status": "PASS"
+    },
+    "lint": {
+      "command": "npm run lint",
+      "exitCode": 0,
+      "status": "PASS",
+      "modules": 451,
+      "relativeImports": 1289,
+      "rawLog": {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21/inventory-value-lint.log",
+        "bytes": 136,
+        "sha256": "690972b97f720a0a2e32a7ffa65a677283ec62fa499dba342c5dcba3856ad42c",
+        "committed": false
+      }
+    },
+    "diffCheck": {
+      "command": "git diff --check",
+      "exitCode": 0,
+      "status": "PASS"
+    },
+    "oracleCoverage": {
+      "quoteRows": 2724,
+      "unitPrices": 19068,
+      "fullCanonicalBeforeAfterTransactions": 84,
+      "sourceCatalogItems": 227,
+      "guilds": 6,
+      "periods": 2
+    }
+  },
+  "preserved": [
+    "saveVersion8",
+    "DB3",
+    "all IDs/catalogs",
+    "reader and import policies",
+    "economicAssetValue and capital-challenge book value",
+    "buy/sell behavior and quantity1..20",
+    "receipts/revisions/RNG",
+    "manual vs AUTO protection distinction",
+    "release metadata/cache/manifest/Worker",
+    "no player data"
+  ],
+  "limitations": [
+    "Pure Node HTML and disposable in-memory canonical transactions only; no real IndexedDB, browser, viewport, Preview or live Site check.",
+    "Snapshot can differ from total proceeds of later sequential transactions because market inputs or quote period can change.",
+    "Known nonmarket stacks, equipment and escrow are not added to this trade-surplus value.",
+    "A full project regression/build/Worker/release remains parent integration work; 152 is the bounded affected suite, not the full suite.",
+    "First candidate raw log retained; pre-fix initial3FAIL was directly observed without a redirected raw log and is independently preserved as immutable counterexample data."
+  ],
+  "integration": {
+    "parentMerge": "PENDING",
+    "fullNode": "NOT_EXECUTED_ON_COMPONENT",
+    "build": "PENDING_PARENT_RELEASE_PREPARATION",
+    "worker": "PENDING_PARENT_RELEASE_PREPARATION",
+    "realBrowser": "NOT_EXECUTED",
+    "realIndexedDb": "NOT_EXECUTED",
+    "preview": "NOT_STARTED",
+    "push": "NOT_PERFORMED",
+    "publication": "NOT_PERFORMED"
+  },
+  "independentEvidence": [
+    {
+      "path": "docs/master-v32/evidence/r21-inventory-value/INDEPENDENT_BASELINE_COUNTEREXAMPLES.json",
+      "bytes": 4669,
+      "sha256": "97cf010d68a81327625d1020375859c70d755c69cd726e7ecc49a74a012d5aeb"
+    },
+    {
+      "path": "docs/master-v32/evidence/r21-inventory-value/INDEPENDENT_CANDIDATE_PROBES.json",
+      "bytes": 5300,
+      "sha256": "f56960c45f3ffec04cb8f4635f72a4655ec7156fc9a444f75cf0c4ed9f2cae02"
+    }
+  ],
+  "independentReview": {
+    "path": "docs/master-v32/evidence/r21-inventory-value/READ_ONLY_REVIEW.json",
+    "bytes": 16121,
+    "sha256": "8b2bc8e7965fe96601fc82fd9862d517399b5334bfd2be0b385b9861d5781e35",
+    "status": "SCOPED_NO_BLOCKER_FOUND",
+    "reviewedQaSnapshot": {
+      "path": "docs/master-v32/evidence/r21-inventory-value/QA_REVIEWED_f72f40c0.json",
+      "sha256": "f72f40c0e43acf1489abf12910b900e6583a1c1a8a8f5d37e6e13654faaff03c"
+    },
+    "finalReportDelta": "Only this review receipt reference was added after the reviewed report; bound runtime/tests and test results remain unchanged."
+  }
+}

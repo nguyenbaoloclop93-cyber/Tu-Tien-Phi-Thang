@@ -1,0 +1,40 @@
+{
+  "stage": "FINAL_EDITORIAL_STRING_ONLY_SYNTAX",
+  "rows": [
+    {
+      "path": "dist/game/site-master/mountain-npc-dialogue.js",
+      "sha256": "8543f5cd51bed0402944df1cd4d0e35f7c4722afcc1b5b4d082991ff0d7afb6c",
+      "command": [
+        "node",
+        "--check",
+        "dist/game/site-master/mountain-npc-dialogue.js"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "path": "dist/game/site-master/valley-npc-dialogue.js",
+      "sha256": "65ab5de349497754b32967ce4277d77634f117db68f0feb7dfd7e5e5d4f01ca4",
+      "command": [
+        "node",
+        "--check",
+        "dist/game/site-master/valley-npc-dialogue.js"
+      ],
+      "exitCode": 0,
+      "output": ""
+    },
+    {
+      "path": "dist/game/site-master/ember-npc-dialogue.js",
+      "sha256": "d4410a74237843b865d47f73fed88a6b4b1700d8457a230390a17c50669bb098",
+      "command": [
+        "node",
+        "--check",
+        "dist/game/site-master/ember-npc-dialogue.js"
+      ],
+      "exitCode": 0,
+      "output": ""
+    }
+  ],
+  "allPass": true,
+  "reason": "The final runtime revision changed only three dialogue string literals. Imports and all other runtime JavaScript remain byte-identical to the full lint run. The test-helper prose payload pin was updated and parsed by all83 focused tests."
+}

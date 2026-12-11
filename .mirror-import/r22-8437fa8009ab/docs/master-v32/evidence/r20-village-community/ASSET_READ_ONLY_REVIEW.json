@@ -1,0 +1,136 @@
+{
+  "taskId": "R20-VILLAGE-COMMUNITY-ASSET-LANE-READ-ONLY-REVIEW",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "BASE_SHA": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "reviewedWorktree": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-village-community",
+  "reviewer": "assets independent lane",
+  "sourceInputs": [
+    {
+      "path": "dist/game/site-master/village-community-npc-dialogue.js",
+      "sha256": "53a59c41db5dd2011699efc88c349b7ba2b353fc93bdfd8d75ec229d24690b99",
+      "bytes": 7245
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "sha256": "c43d0425acc42798ec5142a9c1f7f026bb2d24dc508eacf1f3f1458c6d5d7b9d",
+      "bytes": 6610
+    },
+    {
+      "path": "tests/helpers/village-community-npc-fixture.js",
+      "sha256": "a5a85ed84a80bc3de8bdb7cab2ec0199cb029d194bc2b93e2d59782a7f7ca592",
+      "bytes": 4406
+    },
+    {
+      "path": "tests/helpers/village-community-npc-contract.js",
+      "sha256": "b655716e0aa8d620b61e68dbe1d94f82144014c6ddc401ec0cbd19989642de56",
+      "bytes": 2216
+    },
+    {
+      "path": "tests/helpers/capture-village-community-npc-before.mjs",
+      "sha256": "140bc1f0daaa3e1f8458122a9dc4e3416ccdf7a79c8da246e7d6afcce8095159",
+      "bytes": 2114
+    },
+    {
+      "path": "tests/site-village-community-npc.test.js",
+      "sha256": "ffa78a04e2cc154431319a30f8ee7b8c86432cf68415737393921a5f5a0830fd",
+      "bytes": 4407
+    },
+    {
+      "path": "tests/fixtures/site-village-community-npc-before.json.gz",
+      "sha256": "07a488db8d84e82e9c3d602567c64d41aaf705ff6efba9e7d7e8bd322ff26f4b",
+      "bytes": 94504
+    },
+    {
+      "path": "tests/fixtures/site-village-community-npc-baseline.json",
+      "sha256": "d94fccf1d8f181515deb82b4f435ded2866bbf7a93004e10a91e46c0b3cb7917",
+      "bytes": 1072
+    }
+  ],
+  "qaReportSHA256": "ab0f1248441b58fc2c0898959dcd96d08b5c1057e422bb51cd84e47995ef08f2",
+  "reviewScope": [
+    "Both runtime owners: explicit14-ID immutable dialogue map and narrow catalog hook.",
+    "Full contract helper, real-controller fixture, immutable capture script, seven tests, QA metadata and baseline-scope correction.",
+    "Read-only decompression/hash/value comparison of final baseline and retained incomplete capture; no test/browser rerun."
+  ],
+  "runtimeAssessment": {
+    "changedNPCs": 14,
+    "dialogueStrings": 28,
+    "otherNPCsRetained": 186,
+    "onlyDialogueFieldChanged": true,
+    "unknownPrototypeAndSpecialIdsPreserved": true,
+    "idsNamesAreasGatesEffectsCostsAssetsUnchanged": true,
+    "noSaveSchemaOrHandlersChanged": true,
+    "importsAcyclic": "New map is data-only and imports nothing; catalog owns the only integration hook."
+  },
+  "baselineAssessment": {
+    "finalGzipSHA256": "07a488db8d84e82e9c3d602567c64d41aaf705ff6efba9e7d7e8bd322ff26f4b",
+    "finalRawSHA256": "c2109f7cbac600072b6ca83e981b703bca38fa915d3daa2986d5c3c8307b2868",
+    "exactNPCRecords": 200,
+    "exactQuestRecords": 550,
+    "legacyQuestRecords": 44,
+    "campaignQuestRecords": 506,
+    "exactTrialRecords": 110,
+    "comparisonSource": "Independently captured immutable f1fc full catalog in the north-sea baseline, raw SHA89df6daded909b9bd4e36cebebd7923e1b92e8b5a1dae1b2b177338824a08290, retained in local componentb4ac821. Values compared in full, not just counts.",
+    "scopeCorrectionVerified": "Old506 quests exactly equal final quests after the44 canonical legacy records. All200 NPCs,110 trials,14 IDs and every full trace remain identical across initial and corrected captures.",
+    "initialIncompleteGzipSHA256": "d63c8059dcbaf4f804fef45325b4a07039dbe26ada49416557832da08bf9a5fe",
+    "incompleteCaptureLocation": "Scratch only; not an accepted full550 baseline or a replacement for any historical golden.",
+    "noHistoricalGoldenChanged": true
+  },
+  "traceAndAssertionAssessment": {
+    "controllerTraces": 14,
+    "fullEnvelopeSnapshots": 84,
+    "currentBackupRevisionComparedWithoutProjection": true,
+    "wrongAreaWholeEnvelopeNoWriteObservedInGolden": 14,
+    "unknownNpcWholeEnvelopeNoWriteObservedInGolden": 14,
+    "repeatTalkCurrentStateUnchangedObservedInGolden": 14,
+    "talkDoesNotGrantCurrencyObservedInGolden": 14,
+    "panelEvidence": "84 full-HTML SHA256 plus byte-length records; complete panel HTML is not embedded. The test compares those fingerprints and asserts render purity.",
+    "talkModalEvidence": "28 complete modal strings. Exactly28 reviewed distinct strings occur56 times across initial/repeat dialogs; each occurrence is asserted before the limited old-dialogue projection, with all remaining markup and kinds compared.",
+    "strictReader": "Fixture performs readSave before/after every successful memory-writer commit and JSON roundtrip at every snapshot. Exceptions occur before assignment of the new row.",
+    "progressProvisioning": "Four intro objective counters provisioned, then canonical claims open current areas; no natural-play or native IndexedDB claim.",
+    "negativeCoverage": "Unreviewed prose, metadata, foreign NPC, missing/duplicate/reordered records and quest reward/text/legacy drift are rejected."
+  },
+  "existingTestEvidenceRead": {
+    "targeted": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 5390.697799,
+      "log_sha256": "3f2530f055634bafa99bb49f9556deeb89fa6b522fc0be7046611113af7a3154"
+    },
+    "preWire": {
+      "passed": 3,
+      "failed_expected": 4,
+      "log_sha256": "9675ed3b2e8fae7de4083f0ae8e5e6594ab02746fdde88ad31f8d3d829e12d5d",
+      "test_file_sha256_at_run": "3e56ad6a81b3c06aa428d6ebe2a068f7a2db2ee528f2eeced45657d9090088f7",
+      "note": "Final negative legacy text mutation uses existing desc instead of adding nameVi; positive integration and dialogue checks are unchanged. This earlier run is not assigned to the later test-file bytes."
+    },
+    "independentRerun": false
+  },
+  "resolvedReviewFinding": {
+    "id": "CAPTURE-STAGED-RUNTIME-GUARD",
+    "risk": "The original capture preflight used git diff without HEAD and could miss a staged runtime delta during a future recapture.",
+    "resolution": "Root tightened it to git diff HEAD --name-only -- dist while retaining the explicit untracked-dist check.",
+    "originalScriptSHA256": "9c4251e2fa67ba92cdb916090a6365c10464e43cf08717cd393ff6ec2f2f2831",
+    "reviewedFinalScriptSHA256": "140bc1f0daaa3e1f8458122a9dc4e3416ccdf7a79c8da246e7d6afcce8095159",
+    "existingBaselineInvalidated": false,
+    "why": "Full immutable catalog values independently match f1fc and the correction leaves all original full traces byte-equivalent as parsed data. The capture tool is not imported by the seven executed tests; QA metadata records the post-run guard tightening."
+  },
+  "findings": [],
+  "integrationNotes": [
+    "This component deliberately keeps strict entire200 NPC assertions. Parent must validate all sibling dialogue deltas before composing the combined historical normalization; do not simply substitute a new golden hash.",
+    "Keep the corrected550 baseline and retained source binding; do not label the earlier506 capture as full coverage."
+  ],
+  "limitations": [
+    "No full suite rerun by this review.",
+    "No native IndexedDB, actual browser/mobile, Preview, CI, publication or protected-ref mutation.",
+    "Review does not certify the later combined R20 source until its own integration gates run."
+  ],
+  "evidence": {
+    "baselineProofPath": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-village-community/BASELINE_READ_ONLY_PROOF.json",
+    "baselineProofSHA256": "8ee99c76a4b2f86e5bf3846fee28576b9596e457b7ebabfef8c17921f83dc15d",
+    "scopeCorrectionPath": "docs/master-v32/evidence/r20-village-community/BASELINE_SCOPE_CORRECTION.json",
+    "scopeCorrectionSHA256": "df226574fa9da17641dbbe930d20266d2200e532dea68ce94172f9b8aa29ccb9"
+  }
+}

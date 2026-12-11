@@ -1,0 +1,4417 @@
+{
+  "sourceSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceRegion": {
+    "id": "valley",
+    "name": "Vạn Thú Cốc",
+    "stage": 9,
+    "density": 1.35,
+    "resource": "mat07",
+    "icon": "wolf",
+    "desc": "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà.",
+    "realm": 3,
+    "danger": 4,
+    "eliteChance": 0.176,
+    "hiddenChance": 0.0174,
+    "enemies": [
+      "mossadder",
+      "talonboar",
+      "marshfrog",
+      "redmantis",
+      "valleytamer",
+      "valley_normal_3",
+      "valley_normal_4",
+      "valley_normal_5",
+      "valley_normal_6",
+      "valley_normal_7",
+      "valley_normal_8",
+      "valley_normal_9",
+      "valley_normal_10",
+      "valley_normal_11",
+      "valley_normal_12",
+      "valley_normal_13",
+      "valley_elite_1",
+      "valley_elite_2",
+      "valley_elite_3",
+      "valley_elite_4",
+      "valley_leader_1"
+    ],
+    "boss": "hydra",
+    "hidden": "ambercentipede",
+    "masterEnemies": [
+      "master.enemy.valley.iron",
+      "master.enemy.valley.ember",
+      "master.enemy.valley.shade",
+      "master.enemy.valley.bloom",
+      "master.enemy.valley.seal",
+      "master.enemy.valley.war"
+    ]
+  },
+  "counts": {
+    "side": 30,
+    "npc": 18,
+    "trials": 10,
+    "main": 20
+  },
+  "rows": [
+    {
+      "quest": {
+        "id": "master.quest.03.side.01",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Đường thuốc bình yên · Vạn Thú Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.valley.guide",
+        "goal": 1,
+        "npcId": "master.npc.valley.guide",
+        "prerequisite": "v31.quest.03.01",
+        "rewardStones": 17,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.01"
+      },
+      "target": {
+        "id": "master.npc.valley.guide",
+        "nameVi": "Mạc An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 3,
+        "areaId": "master.area.valley.road",
+        "realmGate": 9,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.valley.guide",
+        "dialogue": [
+          "Dẫn đường Mạc An tại Bờ Trạch Lộ: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.valley.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.valley.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.02",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Tin từ bến dịch · Vạn Thú Cốc",
+        "event": "areaEntered",
+        "targetId": "master.area.valley.road",
+        "goal": 1,
+        "npcId": "master.npc.valley.scout",
+        "prerequisite": "master.quest.03.side.01",
+        "rewardStones": 17,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.02"
+      },
+      "target": {
+        "id": "master.area.valley.road",
+        "name": "Bờ Trạch Lộ",
+        "stage": 9,
+        "density": 1.323,
+        "resource": "mat07",
+        "icon": "compass",
+        "desc": "Bờ Trạch Lộ thuộc Vạn Thú Cốc. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+        "realm": 3,
+        "danger": 4,
+        "eliteChance": 0.176,
+        "hiddenChance": 0.0174,
+        "enemies": [
+          "mossadder",
+          "talonboar",
+          "marshfrog",
+          "redmantis",
+          "valleytamer",
+          "valley_normal_3",
+          "valley_normal_4",
+          "valley_normal_5",
+          "valley_normal_6",
+          "valley_normal_7",
+          "valley_normal_8",
+          "valley_normal_9",
+          "valley_normal_10",
+          "valley_normal_11",
+          "valley_normal_12",
+          "valley_normal_13",
+          "valley_elite_1",
+          "valley_elite_2",
+          "valley_elite_3",
+          "valley_elite_4",
+          "valley_leader_1",
+          "master.enemy.valley.iron",
+          "master.enemy.valley.ember",
+          "master.enemy.valley.shade",
+          "master.enemy.valley.bloom",
+          "master.enemy.valley.seal",
+          "master.enemy.valley.war"
+        ],
+        "boss": "hydra",
+        "hidden": "ambercentipede",
+        "masterEnemies": [
+          "master.enemy.valley.iron",
+          "master.enemy.valley.ember",
+          "master.enemy.valley.shade",
+          "master.enemy.valley.bloom",
+          "master.enemy.valley.seal",
+          "master.enemy.valley.war"
+        ],
+        "parentId": "valley",
+        "districtType": "road",
+        "assetId": "area:master.area.valley.road",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "valley",
+          "minStage": 9
+        },
+        "requiresQuest": "v31.quest.03.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.03",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Người gác lối về · Vạn Thú Cốc",
+        "event": "enemyDefeated",
+        "targetId": "redmantis",
+        "goal": 2,
+        "npcId": "master.npc.valley.courier",
+        "prerequisite": "master.quest.03.side.02",
+        "rewardStones": 17,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.03"
+      },
+      "target": {
+        "id": "redmantis",
+        "name": "Huyết Liêm Đường Lang",
+        "desc": "Đôi càng đỏ mở ra thành hai lưỡi liềm bén đến tận sống lưng.",
+        "area": "valley",
+        "stage": 10,
+        "kind": "Ma thú",
+        "rank": "elite",
+        "element": "kim",
+        "icon": "swords",
+        "color": "gold",
+        "hp": 206,
+        "mp": 58,
+        "atk": 29,
+        "def": 9,
+        "speed": 20,
+        "skills": [
+          "sunder",
+          "slash"
+        ],
+        "stones": 28,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 28,
+            "max": 28,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 38,
+            "max": 50,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat07",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "antidote",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.35,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat11",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "beastCore",
+            "min": 1,
+            "max": 1,
+            "chance": 0.45,
+            "rarity": 2,
+            "condition": "win"
+          }
+        ]
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.04",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Dấu thú bên đường · Vạn Thú Cốc",
+        "event": "deliverItems",
+        "targetId": "mat07",
+        "goal": 1,
+        "npcId": "master.npc.valley.guard",
+        "prerequisite": "master.quest.03.side.03",
+        "rewardStones": 8,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.04"
+      },
+      "target": {
+        "id": "mat07",
+        "name": "Vảy Hỏa Tích",
+        "category": "material",
+        "desc": "Vảy kỳ nhông lửa vẫn ấm sau khi nguội tro.",
+        "rarity": 1,
+        "price": 5,
+        "buy": 17,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.05",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Đơn dược điền · Vạn Thú Cốc",
+        "event": "trialCompleted",
+        "targetId": "master.trial.valley.scout",
+        "goal": 1,
+        "npcId": "master.npc.valley.herbalist",
+        "prerequisite": "master.quest.03.side.04",
+        "rewardStones": 17,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.05"
+      },
+      "target": {
+        "id": "master.trial.valley.scout",
+        "nameVi": "Khai lộ · Vạn Thú Cốc",
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "master.area.valley.road",
+        "enemyId": "master.enemy.valley.iron",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "",
+        "desc": "Thắng Thiết Vệ Vạn Thú Cốc tại Bờ Trạch Lộ.",
+        "rewardStones": 39,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:valley:scout"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.06",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Thuốc cho khách lữ hành · Vạn Thú Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.valley.scribe",
+        "goal": 1,
+        "npcId": "master.npc.valley.gardener",
+        "prerequisite": "master.quest.03.side.05",
+        "rewardStones": 17,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.06"
+      },
+      "target": {
+        "id": "master.npc.valley.scribe",
+        "nameVi": "Mạc Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 3,
+        "areaId": "master.area.valley.ruins",
+        "realmGate": 9,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.valley.scribe",
+        "dialogue": [
+          "Người chép bia Mạc Văn tại Trụ Tam Xà: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.valley.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.valley.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.07",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Ghi chú người hái thuốc · Vạn Thú Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.valley.physician",
+        "goal": 1,
+        "npcId": "master.npc.valley.physician",
+        "prerequisite": "v31.quest.03.01",
+        "rewardStones": 18,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.07"
+      },
+      "target": {
+        "id": "master.npc.valley.physician",
+        "nameVi": "Mạc Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 3,
+        "areaId": "master.area.valley.herbal",
+        "realmGate": 9,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.valley.physician",
+        "dialogue": [
+          "Y sư Mạc Tâm tại Đầm Huyết Liên: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.valley.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.valley.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.08",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Dập ổ thú phá vườn · Vạn Thú Cốc",
+        "event": "areaEntered",
+        "targetId": "master.area.valley.herbal",
+        "goal": 1,
+        "npcId": "master.npc.valley.alchemist",
+        "prerequisite": "master.quest.03.side.07",
+        "rewardStones": 18,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.08"
+      },
+      "target": {
+        "id": "master.area.valley.herbal",
+        "name": "Đầm Huyết Liên",
+        "stage": 9,
+        "density": 1.404,
+        "resource": "mat07",
+        "icon": "leaf",
+        "desc": "Đầm Huyết Liên thuộc Vạn Thú Cốc. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+        "realm": 3,
+        "danger": 4,
+        "eliteChance": 0.176,
+        "hiddenChance": 0.0174,
+        "enemies": [
+          "mossadder",
+          "talonboar",
+          "marshfrog",
+          "redmantis",
+          "valleytamer",
+          "valley_normal_3",
+          "valley_normal_4",
+          "valley_normal_5",
+          "valley_normal_6",
+          "valley_normal_7",
+          "valley_normal_8",
+          "valley_normal_9",
+          "valley_normal_10",
+          "valley_normal_11",
+          "valley_normal_12",
+          "valley_normal_13",
+          "valley_elite_1",
+          "valley_elite_2",
+          "valley_elite_3",
+          "valley_elite_4",
+          "valley_leader_1",
+          "master.enemy.valley.iron",
+          "master.enemy.valley.ember",
+          "master.enemy.valley.shade",
+          "master.enemy.valley.bloom",
+          "master.enemy.valley.seal",
+          "master.enemy.valley.war"
+        ],
+        "boss": "hydra",
+        "hidden": "ambercentipede",
+        "masterEnemies": [
+          "master.enemy.valley.iron",
+          "master.enemy.valley.ember",
+          "master.enemy.valley.shade",
+          "master.enemy.valley.bloom",
+          "master.enemy.valley.seal",
+          "master.enemy.valley.war"
+        ],
+        "parentId": "valley",
+        "districtType": "herbal",
+        "assetId": "area:master.area.valley.herbal",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "valley",
+          "minStage": 9
+        },
+        "requiresQuest": "v31.quest.03.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.09",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Vật tư mở hầm · Vạn Thú Cốc",
+        "event": "enemyDefeated",
+        "targetId": "valley_normal_3",
+        "goal": 3,
+        "npcId": "master.npc.valley.miner",
+        "prerequisite": "master.quest.03.side.08",
+        "rewardStones": 18,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.09"
+      },
+      "target": {
+        "id": "valley_normal_3",
+        "name": "Thạch Khôi Vạn Thú",
+        "desc": "Pháp công sống tại Vạn Thú Cốc.",
+        "area": "valley",
+        "stage": 9,
+        "kind": "Yêu thú",
+        "rank": "normal",
+        "element": "moc",
+        "icon": "leaf",
+        "color": "jade",
+        "hp": 108,
+        "mp": 96,
+        "atk": 25,
+        "def": 6,
+        "speed": 16,
+        "skills": [
+          "ember",
+          "venom"
+        ],
+        "stones": 14,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 14,
+            "max": 14,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 24,
+            "max": 32,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat07",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "ragePill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat08",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "mage"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.10",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Ánh lửa lò rèn · Vạn Thú Cốc",
+        "event": "deliverItems",
+        "targetId": "mat07",
+        "goal": 2,
+        "npcId": "master.npc.valley.smith",
+        "prerequisite": "master.quest.03.side.09",
+        "rewardStones": 8,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.10"
+      },
+      "target": {
+        "id": "mat07",
+        "name": "Vảy Hỏa Tích",
+        "category": "material",
+        "desc": "Vảy kỳ nhông lửa vẫn ấm sau khi nguội tro.",
+        "rarity": 1,
+        "price": 5,
+        "buy": 17,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.11",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Vân quặng cổ · Vạn Thú Cốc",
+        "event": "trialCompleted",
+        "targetId": "master.trial.valley.herb",
+        "goal": 1,
+        "npcId": "master.npc.valley.artisan",
+        "prerequisite": "master.quest.03.side.10",
+        "rewardStones": 18,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.11"
+      },
+      "target": {
+        "id": "master.trial.valley.herb",
+        "nameVi": "Hộ dược · Vạn Thú Cốc",
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "master.area.valley.herbal",
+        "enemyId": "master.enemy.valley.shade",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.valley.swift",
+        "desc": "Thắng Ảnh Thích Vạn Thú Cốc tại Đầm Huyết Liên.",
+        "rewardStones": 43,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:valley:herb"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.12",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Giữ cửa mạch khoáng · Vạn Thú Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.valley.guide",
+        "goal": 1,
+        "npcId": "master.npc.valley.merchant",
+        "prerequisite": "master.quest.03.side.11",
+        "rewardStones": 18,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.12"
+      },
+      "target": {
+        "id": "master.npc.valley.guide",
+        "nameVi": "Mạc An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 3,
+        "areaId": "master.area.valley.road",
+        "realmGate": 9,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.valley.guide",
+        "dialogue": [
+          "Dẫn đường Mạc An tại Bờ Trạch Lộ: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.valley.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.valley.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.13",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Bản dập văn bia · Vạn Thú Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.valley.scribe",
+        "goal": 1,
+        "npcId": "master.npc.valley.scribe",
+        "prerequisite": "v31.quest.03.01",
+        "rewardStones": 19,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.13"
+      },
+      "target": {
+        "id": "master.npc.valley.scribe",
+        "nameVi": "Mạc Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 3,
+        "areaId": "master.area.valley.ruins",
+        "realmGate": 9,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.valley.scribe",
+        "dialogue": [
+          "Người chép bia Mạc Văn tại Trụ Tam Xà: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.valley.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.valley.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.14",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Dấu ấn lưu lạc · Vạn Thú Cốc",
+        "event": "areaEntered",
+        "targetId": "master.area.valley.mine",
+        "goal": 1,
+        "npcId": "master.npc.valley.keeper",
+        "prerequisite": "master.quest.03.side.13",
+        "rewardStones": 19,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.14"
+      },
+      "target": {
+        "id": "master.area.valley.mine",
+        "name": "Hang Hổ Phách",
+        "stage": 9,
+        "density": 1.377,
+        "resource": "mat07",
+        "icon": "gem",
+        "desc": "Hang Hổ Phách thuộc Vạn Thú Cốc. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+        "realm": 3,
+        "danger": 4,
+        "eliteChance": 0.176,
+        "hiddenChance": 0.0174,
+        "enemies": [
+          "mossadder",
+          "talonboar",
+          "marshfrog",
+          "redmantis",
+          "valleytamer",
+          "valley_normal_3",
+          "valley_normal_4",
+          "valley_normal_5",
+          "valley_normal_6",
+          "valley_normal_7",
+          "valley_normal_8",
+          "valley_normal_9",
+          "valley_normal_10",
+          "valley_normal_11",
+          "valley_normal_12",
+          "valley_normal_13",
+          "valley_elite_1",
+          "valley_elite_2",
+          "valley_elite_3",
+          "valley_elite_4",
+          "valley_leader_1",
+          "master.enemy.valley.iron",
+          "master.enemy.valley.ember",
+          "master.enemy.valley.shade",
+          "master.enemy.valley.bloom",
+          "master.enemy.valley.seal",
+          "master.enemy.valley.war"
+        ],
+        "boss": "hydra",
+        "hidden": "ambercentipede",
+        "masterEnemies": [
+          "master.enemy.valley.iron",
+          "master.enemy.valley.ember",
+          "master.enemy.valley.shade",
+          "master.enemy.valley.bloom",
+          "master.enemy.valley.seal",
+          "master.enemy.valley.war"
+        ],
+        "parentId": "valley",
+        "districtType": "mine",
+        "assetId": "area:master.area.valley.mine",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "valley",
+          "minStage": 9
+        },
+        "requiresQuest": "v31.quest.03.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.15",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Lời chép sử quan · Vạn Thú Cốc",
+        "event": "enemyDefeated",
+        "targetId": "valley_normal_5",
+        "goal": 4,
+        "npcId": "master.npc.valley.historian",
+        "prerequisite": "master.quest.03.side.14",
+        "rewardStones": 19,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.15"
+      },
+      "target": {
+        "id": "valley_normal_5",
+        "name": "Linh Lộc Vạn Thú",
+        "desc": "Độc công sống tại Vạn Thú Cốc.",
+        "area": "valley",
+        "stage": 10,
+        "kind": "Linh thú hoang dã",
+        "rank": "normal",
+        "element": "thuy",
+        "icon": "drop",
+        "color": "blue",
+        "hp": 219,
+        "mp": 52,
+        "atk": 16,
+        "def": 15,
+        "speed": 14,
+        "skills": [
+          "venom",
+          "stun"
+        ],
+        "stones": 15,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 15,
+            "max": 15,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 24,
+            "max": 32,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat07",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "clearPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat10",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "poison"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.16",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Canh di tích · Vạn Thú Cốc",
+        "event": "deliverItems",
+        "targetId": "mat07",
+        "goal": 3,
+        "npcId": "master.npc.valley.ritualist",
+        "prerequisite": "master.quest.03.side.15",
+        "rewardStones": 8,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.16"
+      },
+      "target": {
+        "id": "mat07",
+        "name": "Vảy Hỏa Tích",
+        "category": "material",
+        "desc": "Vảy kỳ nhông lửa vẫn ấm sau khi nguội tro.",
+        "rarity": 1,
+        "price": 5,
+        "buy": 17,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.17",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Lộ trình vân du · Vạn Thú Cốc",
+        "event": "trialCompleted",
+        "targetId": "master.trial.valley.ore",
+        "goal": 1,
+        "npcId": "master.npc.valley.wanderer",
+        "prerequisite": "master.quest.03.side.16",
+        "rewardStones": 19,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.17"
+      },
+      "target": {
+        "id": "master.trial.valley.ore",
+        "nameVi": "Trấn mạch · Vạn Thú Cốc",
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "master.area.valley.mine",
+        "enemyId": "master.enemy.valley.seal",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.valley.clear",
+        "desc": "Thắng Phong Ấn Sứ Vạn Thú Cốc tại Hang Hổ Phách.",
+        "rewardStones": 47,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:valley:ore"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.18",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Lời hẹn trưởng lão · Vạn Thú Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.valley.physician",
+        "goal": 1,
+        "npcId": "master.npc.valley.elder",
+        "prerequisite": "master.quest.03.side.17",
+        "rewardStones": 19,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.18"
+      },
+      "target": {
+        "id": "master.npc.valley.physician",
+        "nameVi": "Mạc Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 3,
+        "areaId": "master.area.valley.herbal",
+        "realmGate": 9,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.valley.physician",
+        "dialogue": [
+          "Y sư Mạc Tâm tại Đầm Huyết Liên: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.valley.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.valley.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.19",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Vật tư tuần vệ · Vạn Thú Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.valley.guide",
+        "goal": 1,
+        "npcId": "master.npc.valley.guide",
+        "prerequisite": "v31.quest.03.01",
+        "rewardStones": 20,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.19"
+      },
+      "target": {
+        "id": "master.npc.valley.guide",
+        "nameVi": "Mạc An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 3,
+        "areaId": "master.area.valley.road",
+        "realmGate": 9,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.valley.guide",
+        "dialogue": [
+          "Dẫn đường Mạc An tại Bờ Trạch Lộ: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.valley.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.valley.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.20",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Nguồn nước dược điền · Vạn Thú Cốc",
+        "event": "areaEntered",
+        "targetId": "master.area.valley.ruins",
+        "goal": 1,
+        "npcId": "master.npc.valley.scout",
+        "prerequisite": "master.quest.03.side.19",
+        "rewardStones": 20,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.20"
+      },
+      "target": {
+        "id": "master.area.valley.ruins",
+        "name": "Trụ Tam Xà",
+        "stage": 9,
+        "density": 1.431,
+        "resource": "mat07",
+        "icon": "scroll",
+        "desc": "Trụ Tam Xà thuộc Vạn Thú Cốc. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+        "realm": 3,
+        "danger": 4,
+        "eliteChance": 0.176,
+        "hiddenChance": 0.0174,
+        "enemies": [
+          "mossadder",
+          "talonboar",
+          "marshfrog",
+          "redmantis",
+          "valleytamer",
+          "valley_normal_3",
+          "valley_normal_4",
+          "valley_normal_5",
+          "valley_normal_6",
+          "valley_normal_7",
+          "valley_normal_8",
+          "valley_normal_9",
+          "valley_normal_10",
+          "valley_normal_11",
+          "valley_normal_12",
+          "valley_normal_13",
+          "valley_elite_1",
+          "valley_elite_2",
+          "valley_elite_3",
+          "valley_elite_4",
+          "valley_leader_1",
+          "master.enemy.valley.iron",
+          "master.enemy.valley.ember",
+          "master.enemy.valley.shade",
+          "master.enemy.valley.bloom",
+          "master.enemy.valley.seal",
+          "master.enemy.valley.war"
+        ],
+        "boss": "hydra",
+        "hidden": "ambercentipede",
+        "masterEnemies": [
+          "master.enemy.valley.iron",
+          "master.enemy.valley.ember",
+          "master.enemy.valley.shade",
+          "master.enemy.valley.bloom",
+          "master.enemy.valley.seal",
+          "master.enemy.valley.war"
+        ],
+        "parentId": "valley",
+        "districtType": "ruins",
+        "assetId": "area:master.area.valley.ruins",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "valley",
+          "minStage": 9
+        },
+        "requiresQuest": "v31.quest.03.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.21",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Giao quặng hộ thành · Vạn Thú Cốc",
+        "event": "enemyDefeated",
+        "targetId": "valley_normal_7",
+        "goal": 5,
+        "npcId": "master.npc.valley.courier",
+        "prerequisite": "master.quest.03.side.20",
+        "rewardStones": 20,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.21"
+      },
+      "target": {
+        "id": "valley_normal_7",
+        "name": "Lôi Điểu Vạn Thú",
+        "desc": "Hồi phục sống tại Vạn Thú Cốc.",
+        "area": "valley",
+        "stage": 9,
+        "kind": "Dã thú",
+        "rank": "normal",
+        "element": "tho",
+        "icon": "mountain",
+        "color": "purple",
+        "hp": 137,
+        "mp": 54,
+        "atk": 10,
+        "def": 7,
+        "speed": 17,
+        "skills": [
+          "mend",
+          "sunder"
+        ],
+        "stones": 14,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 14,
+            "max": 14,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 24,
+            "max": 32,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat07",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "guardPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat09",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          }
+        ],
+        "role": "healer"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.22",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Ghi dấu bốn phương · Vạn Thú Cốc",
+        "event": "deliverItems",
+        "targetId": "mat07",
+        "goal": 4,
+        "npcId": "master.npc.valley.guard",
+        "prerequisite": "master.quest.03.side.21",
+        "rewardStones": 8,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.22"
+      },
+      "target": {
+        "id": "mat07",
+        "name": "Vảy Hỏa Tích",
+        "category": "material",
+        "desc": "Vảy kỳ nhông lửa vẫn ấm sau khi nguội tro.",
+        "rarity": 1,
+        "price": 5,
+        "buy": 17,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.23",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Chuyến thư cuối ngày · Vạn Thú Cốc",
+        "event": "trialCompleted",
+        "targetId": "master.trial.valley.tablet",
+        "goal": 1,
+        "npcId": "master.npc.valley.herbalist",
+        "prerequisite": "master.quest.03.side.22",
+        "rewardStones": 20,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.23"
+      },
+      "target": {
+        "id": "master.trial.valley.tablet",
+        "nameVi": "Đọc chiến bia · Vạn Thú Cốc",
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "master.area.valley.ruins",
+        "enemyId": "mossadder",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.valley.guard",
+        "desc": "Thắng Xà Rêu Lục tại Trụ Tam Xà.",
+        "rewardStones": 51,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:valley:tablet"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.24",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Hộ vệ thợ mỏ · Vạn Thú Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.valley.scribe",
+        "goal": 1,
+        "npcId": "master.npc.valley.gardener",
+        "prerequisite": "master.quest.03.side.23",
+        "rewardStones": 20,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.24"
+      },
+      "target": {
+        "id": "master.npc.valley.scribe",
+        "nameVi": "Mạc Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 3,
+        "areaId": "master.area.valley.ruins",
+        "realmGate": 9,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.valley.scribe",
+        "dialogue": [
+          "Người chép bia Mạc Văn tại Trụ Tam Xà: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.valley.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.valley.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.25",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Dược liệu cứu thương · Vạn Thú Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.valley.physician",
+        "goal": 1,
+        "npcId": "master.npc.valley.physician",
+        "prerequisite": "v31.quest.03.01",
+        "rewardStones": 21,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.25"
+      },
+      "target": {
+        "id": "master.npc.valley.physician",
+        "nameVi": "Mạc Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 3,
+        "areaId": "master.area.valley.herbal",
+        "realmGate": 9,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.valley.physician",
+        "dialogue": [
+          "Y sư Mạc Tâm tại Đầm Huyết Liên: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.valley.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.valley.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.26",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Bổ sung kho vật tư · Vạn Thú Cốc",
+        "event": "areaEntered",
+        "targetId": "master.area.valley.road",
+        "goal": 1,
+        "npcId": "master.npc.valley.alchemist",
+        "prerequisite": "master.quest.03.side.25",
+        "rewardStones": 21,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.26"
+      },
+      "target": {
+        "id": "master.area.valley.road",
+        "name": "Bờ Trạch Lộ",
+        "stage": 9,
+        "density": 1.323,
+        "resource": "mat07",
+        "icon": "compass",
+        "desc": "Bờ Trạch Lộ thuộc Vạn Thú Cốc. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+        "realm": 3,
+        "danger": 4,
+        "eliteChance": 0.176,
+        "hiddenChance": 0.0174,
+        "enemies": [
+          "mossadder",
+          "talonboar",
+          "marshfrog",
+          "redmantis",
+          "valleytamer",
+          "valley_normal_3",
+          "valley_normal_4",
+          "valley_normal_5",
+          "valley_normal_6",
+          "valley_normal_7",
+          "valley_normal_8",
+          "valley_normal_9",
+          "valley_normal_10",
+          "valley_normal_11",
+          "valley_normal_12",
+          "valley_normal_13",
+          "valley_elite_1",
+          "valley_elite_2",
+          "valley_elite_3",
+          "valley_elite_4",
+          "valley_leader_1",
+          "master.enemy.valley.iron",
+          "master.enemy.valley.ember",
+          "master.enemy.valley.shade",
+          "master.enemy.valley.bloom",
+          "master.enemy.valley.seal",
+          "master.enemy.valley.war"
+        ],
+        "boss": "hydra",
+        "hidden": "ambercentipede",
+        "masterEnemies": [
+          "master.enemy.valley.iron",
+          "master.enemy.valley.ember",
+          "master.enemy.valley.shade",
+          "master.enemy.valley.bloom",
+          "master.enemy.valley.seal",
+          "master.enemy.valley.war"
+        ],
+        "parentId": "valley",
+        "districtType": "road",
+        "assetId": "area:master.area.valley.road",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "valley",
+          "minStage": 9
+        },
+        "requiresQuest": "v31.quest.03.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.27",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Tin báo biên lộ · Vạn Thú Cốc",
+        "event": "enemyDefeated",
+        "targetId": "valley_normal_9",
+        "goal": 6,
+        "npcId": "master.npc.valley.miner",
+        "prerequisite": "master.quest.03.side.26",
+        "rewardStones": 21,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.27"
+      },
+      "target": {
+        "id": "valley_normal_9",
+        "name": "Lang Vạn Thú",
+        "desc": "Công kích sống tại Vạn Thú Cốc.",
+        "area": "valley",
+        "stage": 9,
+        "kind": "Yêu thú",
+        "rank": "normal",
+        "element": "moc",
+        "icon": "leaf",
+        "color": "jade",
+        "hp": 135,
+        "mp": 96,
+        "atk": 21,
+        "def": 6,
+        "speed": 16,
+        "skills": [
+          "slash",
+          "venom"
+        ],
+        "stones": 14,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 14,
+            "max": 14,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 24,
+            "max": 32,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat07",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "ragePill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat08",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "attack"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.28",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Dấu tích được nối lại · Vạn Thú Cốc",
+        "event": "deliverItems",
+        "targetId": "mat07",
+        "goal": 5,
+        "npcId": "master.npc.valley.smith",
+        "prerequisite": "master.quest.03.side.27",
+        "rewardStones": 8,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.28"
+      },
+      "target": {
+        "id": "mat07",
+        "name": "Vảy Hỏa Tích",
+        "category": "material",
+        "desc": "Vảy kỳ nhông lửa vẫn ấm sau khi nguội tro.",
+        "rarity": 1,
+        "price": 5,
+        "buy": 17,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.29",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Khảo nghiệm địa phương · Vạn Thú Cốc",
+        "event": "trialCompleted",
+        "targetId": "master.trial.valley.route",
+        "goal": 1,
+        "npcId": "master.npc.valley.artisan",
+        "prerequisite": "master.quest.03.side.28",
+        "rewardStones": 21,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.29"
+      },
+      "target": {
+        "id": "master.trial.valley.route",
+        "nameVi": "Tuần bốn lối · Vạn Thú Cốc",
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "master.area.valley.road",
+        "enemyId": "marshfrog",
+        "count": 1,
+        "timeMs": 75000,
+        "condition": "time",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.valley.seal",
+        "desc": "Thắng Thiềm Thạch Thanh tại Bờ Trạch Lộ trong 75 giây.",
+        "rewardStones": 55,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:valley:route"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.03.side.30",
+        "kind": "side",
+        "chapter": 3,
+        "realm": 3,
+        "realmGate": 9,
+        "areaId": "valley",
+        "nameVi": "Tạ ơn người giữ vùng · Vạn Thú Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.valley.guide",
+        "goal": 1,
+        "npcId": "master.npc.valley.merchant",
+        "prerequisite": "master.quest.03.side.29",
+        "rewardStones": 21,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.03.side.30"
+      },
+      "target": {
+        "id": "master.npc.valley.guide",
+        "nameVi": "Mạc An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 3,
+        "areaId": "master.area.valley.road",
+        "realmGate": 9,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.valley.guide",
+        "dialogue": [
+          "Dẫn đường Mạc An tại Bờ Trạch Lộ: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.valley.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.valley.guide"
+          }
+        ],
+        "costs": {}
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "master.npc.valley.guide",
+      "nameVi": "Mạc An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 3,
+      "areaId": "master.area.valley.road",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.guide",
+      "dialogue": [
+        "Dẫn đường Mạc An tại Bờ Trạch Lộ: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.scout",
+      "nameVi": "Mạc Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 3,
+      "areaId": "master.area.valley.road",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.scout",
+      "dialogue": [
+        "Trinh sát Mạc Dực tại Bờ Trạch Lộ: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.courier",
+      "nameVi": "Mạc Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 3,
+      "areaId": "master.area.valley.road",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.courier",
+      "dialogue": [
+        "Trạm dịch Mạc Thanh tại Bờ Trạch Lộ: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.guard",
+      "nameVi": "Mạc Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 3,
+      "areaId": "master.area.valley.road",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.guard",
+      "dialogue": [
+        "Tuần vệ Mạc Khang tại Bờ Trạch Lộ: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.herbalist",
+      "nameVi": "Mạc Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 3,
+      "areaId": "master.area.valley.herbal",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.herbalist",
+      "dialogue": [
+        "Dược sư Mạc Lan tại Đầm Huyết Liên: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.gardener",
+      "nameVi": "Mạc Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 3,
+      "areaId": "master.area.valley.herbal",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.gardener",
+      "dialogue": [
+        "Dược điền Mạc Nhu tại Đầm Huyết Liên: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.physician",
+      "nameVi": "Mạc Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 3,
+      "areaId": "master.area.valley.herbal",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.physician",
+      "dialogue": [
+        "Y sư Mạc Tâm tại Đầm Huyết Liên: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.alchemist",
+      "nameVi": "Mạc Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 3,
+      "areaId": "master.area.valley.herbal",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.alchemist",
+      "dialogue": [
+        "Đan sư Mạc Đan tại Đầm Huyết Liên: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.miner",
+      "nameVi": "Mạc Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 3,
+      "areaId": "master.area.valley.mine",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.miner",
+      "dialogue": [
+        "Thợ mỏ Mạc Sơn tại Hang Hổ Phách: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.smith",
+      "nameVi": "Mạc Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 3,
+      "areaId": "master.area.valley.mine",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.smith",
+      "dialogue": [
+        "Luyện khí sư Mạc Khôi tại Hang Hổ Phách: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.artisan",
+      "nameVi": "Mạc Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 3,
+      "areaId": "master.area.valley.mine",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.artisan",
+      "dialogue": [
+        "Cơ quan sư Mạc Cơ tại Hang Hổ Phách: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.merchant",
+      "nameVi": "Mạc Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 3,
+      "areaId": "master.area.valley.mine",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.merchant",
+      "dialogue": [
+        "Thương nhân Mạc Bảo tại Hang Hổ Phách: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.scribe",
+      "nameVi": "Mạc Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 3,
+      "areaId": "master.area.valley.ruins",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.scribe",
+      "dialogue": [
+        "Người chép bia Mạc Văn tại Trụ Tam Xà: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.keeper",
+      "nameVi": "Mạc Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 3,
+      "areaId": "master.area.valley.ruins",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.keeper",
+      "dialogue": [
+        "Người giữ ấn Mạc Ấn tại Trụ Tam Xà: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.historian",
+      "nameVi": "Mạc Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 3,
+      "areaId": "master.area.valley.ruins",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.historian",
+      "dialogue": [
+        "Sử quan Mạc Sử tại Trụ Tam Xà: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.ritualist",
+      "nameVi": "Mạc Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 3,
+      "areaId": "master.area.valley.ruins",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.ritualist",
+      "dialogue": [
+        "Trận sư Mạc Trận tại Trụ Tam Xà: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.wanderer",
+      "nameVi": "Mạc Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 3,
+      "areaId": "master.area.valley.road",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.wanderer",
+      "dialogue": [
+        "Khách vân du Mạc Du tại Bờ Trạch Lộ: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.elder",
+      "nameVi": "Mạc Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 3,
+      "areaId": "master.area.valley.ruins",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.elder",
+      "dialogue": [
+        "Trưởng lão Mạc Hạc tại Trụ Tam Xà: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.elder"
+        }
+      ],
+      "costs": {}
+    }
+  ],
+  "trials": [
+    {
+      "id": "master.trial.valley.scout",
+      "nameVi": "Khai lộ · Vạn Thú Cốc",
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "master.area.valley.road",
+      "enemyId": "master.enemy.valley.iron",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "",
+      "desc": "Thắng Thiết Vệ Vạn Thú Cốc tại Bờ Trạch Lộ.",
+      "rewardStones": 39,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:valley:scout"
+    },
+    {
+      "id": "master.trial.valley.swift",
+      "nameVi": "Tiên phong · Vạn Thú Cốc",
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "master.area.valley.road",
+      "enemyId": "master.enemy.valley.ember",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.valley.scout",
+      "desc": "Thắng Viêm Sư Vạn Thú Cốc tại Bờ Trạch Lộ trong 60 giây.",
+      "rewardStones": 41,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:valley:swift"
+    },
+    {
+      "id": "master.trial.valley.herb",
+      "nameVi": "Hộ dược · Vạn Thú Cốc",
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "master.area.valley.herbal",
+      "enemyId": "master.enemy.valley.shade",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.valley.swift",
+      "desc": "Thắng Ảnh Thích Vạn Thú Cốc tại Đầm Huyết Liên.",
+      "rewardStones": 43,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:valley:herb"
+    },
+    {
+      "id": "master.trial.valley.clear",
+      "nameVi": "Thanh độc · Vạn Thú Cốc",
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "master.area.valley.herbal",
+      "enemyId": "master.enemy.valley.bloom",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.valley.herb",
+      "desc": "Thắng Dược Linh Vạn Thú Cốc tại Đầm Huyết Liên trong 75 giây.",
+      "rewardStones": 45,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:valley:clear"
+    },
+    {
+      "id": "master.trial.valley.ore",
+      "nameVi": "Trấn mạch · Vạn Thú Cốc",
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "master.area.valley.mine",
+      "enemyId": "master.enemy.valley.seal",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.valley.clear",
+      "desc": "Thắng Phong Ấn Sứ Vạn Thú Cốc tại Hang Hổ Phách.",
+      "rewardStones": 47,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:valley:ore"
+    },
+    {
+      "id": "master.trial.valley.guard",
+      "nameVi": "Hộ khoáng · Vạn Thú Cốc",
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "master.area.valley.mine",
+      "enemyId": "master.enemy.valley.war",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.valley.ore",
+      "desc": "Thắng Chiến Hồn Vạn Thú Cốc tại Hang Hổ Phách trong 60 giây.",
+      "rewardStones": 49,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:valley:guard"
+    },
+    {
+      "id": "master.trial.valley.tablet",
+      "nameVi": "Đọc chiến bia · Vạn Thú Cốc",
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "master.area.valley.ruins",
+      "enemyId": "mossadder",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.valley.guard",
+      "desc": "Thắng Xà Rêu Lục tại Trụ Tam Xà.",
+      "rewardStones": 51,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:valley:tablet"
+    },
+    {
+      "id": "master.trial.valley.seal",
+      "nameVi": "Giữ pháp ấn · Vạn Thú Cốc",
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "master.area.valley.ruins",
+      "enemyId": "talonboar",
+      "count": 1,
+      "timeMs": 45000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.valley.tablet",
+      "desc": "Thắng Trư Răng Móc tại Trụ Tam Xà trong 45 giây.",
+      "rewardStones": 53,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:valley:seal"
+    },
+    {
+      "id": "master.trial.valley.route",
+      "nameVi": "Tuần bốn lối · Vạn Thú Cốc",
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "master.area.valley.road",
+      "enemyId": "marshfrog",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.valley.seal",
+      "desc": "Thắng Thiềm Thạch Thanh tại Bờ Trạch Lộ trong 75 giây.",
+      "rewardStones": 55,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:valley:route"
+    },
+    {
+      "id": "master.trial.valley.guardian",
+      "nameVi": "Vấn đạo địa phương · Vạn Thú Cốc",
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "master.area.valley.ruins",
+      "enemyId": "redmantis",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.valley.route",
+      "desc": "Thắng Huyết Liêm Đường Lang tại Trụ Tam Xà.",
+      "rewardStones": 57,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:valley:guardian"
+    }
+  ],
+  "areas": [
+    {
+      "id": "valley",
+      "name": "Vạn Thú Cốc",
+      "stage": 9,
+      "density": 1.35,
+      "resource": "mat07",
+      "icon": "wolf",
+      "desc": "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà.",
+      "realm": 3,
+      "danger": 4,
+      "eliteChance": 0.176,
+      "hiddenChance": 0.0174,
+      "enemies": [
+        "mossadder",
+        "talonboar",
+        "marshfrog",
+        "redmantis",
+        "valleytamer",
+        "valley_normal_3",
+        "valley_normal_4",
+        "valley_normal_5",
+        "valley_normal_6",
+        "valley_normal_7",
+        "valley_normal_8",
+        "valley_normal_9",
+        "valley_normal_10",
+        "valley_normal_11",
+        "valley_normal_12",
+        "valley_normal_13",
+        "valley_elite_1",
+        "valley_elite_2",
+        "valley_elite_3",
+        "valley_elite_4",
+        "valley_leader_1"
+      ],
+      "boss": "hydra",
+      "hidden": "ambercentipede",
+      "masterEnemies": [
+        "master.enemy.valley.iron",
+        "master.enemy.valley.ember",
+        "master.enemy.valley.shade",
+        "master.enemy.valley.bloom",
+        "master.enemy.valley.seal",
+        "master.enemy.valley.war"
+      ]
+    },
+    {
+      "id": "master.area.valley.road",
+      "name": "Bờ Trạch Lộ",
+      "stage": 9,
+      "density": 1.323,
+      "resource": "mat07",
+      "icon": "compass",
+      "desc": "Bờ Trạch Lộ thuộc Vạn Thú Cốc. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+      "realm": 3,
+      "danger": 4,
+      "eliteChance": 0.176,
+      "hiddenChance": 0.0174,
+      "enemies": [
+        "mossadder",
+        "talonboar",
+        "marshfrog",
+        "redmantis",
+        "valleytamer",
+        "valley_normal_3",
+        "valley_normal_4",
+        "valley_normal_5",
+        "valley_normal_6",
+        "valley_normal_7",
+        "valley_normal_8",
+        "valley_normal_9",
+        "valley_normal_10",
+        "valley_normal_11",
+        "valley_normal_12",
+        "valley_normal_13",
+        "valley_elite_1",
+        "valley_elite_2",
+        "valley_elite_3",
+        "valley_elite_4",
+        "valley_leader_1",
+        "master.enemy.valley.iron",
+        "master.enemy.valley.ember",
+        "master.enemy.valley.shade",
+        "master.enemy.valley.bloom",
+        "master.enemy.valley.seal",
+        "master.enemy.valley.war"
+      ],
+      "boss": "hydra",
+      "hidden": "ambercentipede",
+      "masterEnemies": [
+        "master.enemy.valley.iron",
+        "master.enemy.valley.ember",
+        "master.enemy.valley.shade",
+        "master.enemy.valley.bloom",
+        "master.enemy.valley.seal",
+        "master.enemy.valley.war"
+      ],
+      "parentId": "valley",
+      "districtType": "road",
+      "assetId": "area:master.area.valley.road",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "valley",
+        "minStage": 9
+      },
+      "requiresQuest": "v31.quest.03.01"
+    },
+    {
+      "id": "master.area.valley.herbal",
+      "name": "Đầm Huyết Liên",
+      "stage": 9,
+      "density": 1.404,
+      "resource": "mat07",
+      "icon": "leaf",
+      "desc": "Đầm Huyết Liên thuộc Vạn Thú Cốc. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+      "realm": 3,
+      "danger": 4,
+      "eliteChance": 0.176,
+      "hiddenChance": 0.0174,
+      "enemies": [
+        "mossadder",
+        "talonboar",
+        "marshfrog",
+        "redmantis",
+        "valleytamer",
+        "valley_normal_3",
+        "valley_normal_4",
+        "valley_normal_5",
+        "valley_normal_6",
+        "valley_normal_7",
+        "valley_normal_8",
+        "valley_normal_9",
+        "valley_normal_10",
+        "valley_normal_11",
+        "valley_normal_12",
+        "valley_normal_13",
+        "valley_elite_1",
+        "valley_elite_2",
+        "valley_elite_3",
+        "valley_elite_4",
+        "valley_leader_1",
+        "master.enemy.valley.iron",
+        "master.enemy.valley.ember",
+        "master.enemy.valley.shade",
+        "master.enemy.valley.bloom",
+        "master.enemy.valley.seal",
+        "master.enemy.valley.war"
+      ],
+      "boss": "hydra",
+      "hidden": "ambercentipede",
+      "masterEnemies": [
+        "master.enemy.valley.iron",
+        "master.enemy.valley.ember",
+        "master.enemy.valley.shade",
+        "master.enemy.valley.bloom",
+        "master.enemy.valley.seal",
+        "master.enemy.valley.war"
+      ],
+      "parentId": "valley",
+      "districtType": "herbal",
+      "assetId": "area:master.area.valley.herbal",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "valley",
+        "minStage": 9
+      },
+      "requiresQuest": "v31.quest.03.01"
+    },
+    {
+      "id": "master.area.valley.mine",
+      "name": "Hang Hổ Phách",
+      "stage": 9,
+      "density": 1.377,
+      "resource": "mat07",
+      "icon": "gem",
+      "desc": "Hang Hổ Phách thuộc Vạn Thú Cốc. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+      "realm": 3,
+      "danger": 4,
+      "eliteChance": 0.176,
+      "hiddenChance": 0.0174,
+      "enemies": [
+        "mossadder",
+        "talonboar",
+        "marshfrog",
+        "redmantis",
+        "valleytamer",
+        "valley_normal_3",
+        "valley_normal_4",
+        "valley_normal_5",
+        "valley_normal_6",
+        "valley_normal_7",
+        "valley_normal_8",
+        "valley_normal_9",
+        "valley_normal_10",
+        "valley_normal_11",
+        "valley_normal_12",
+        "valley_normal_13",
+        "valley_elite_1",
+        "valley_elite_2",
+        "valley_elite_3",
+        "valley_elite_4",
+        "valley_leader_1",
+        "master.enemy.valley.iron",
+        "master.enemy.valley.ember",
+        "master.enemy.valley.shade",
+        "master.enemy.valley.bloom",
+        "master.enemy.valley.seal",
+        "master.enemy.valley.war"
+      ],
+      "boss": "hydra",
+      "hidden": "ambercentipede",
+      "masterEnemies": [
+        "master.enemy.valley.iron",
+        "master.enemy.valley.ember",
+        "master.enemy.valley.shade",
+        "master.enemy.valley.bloom",
+        "master.enemy.valley.seal",
+        "master.enemy.valley.war"
+      ],
+      "parentId": "valley",
+      "districtType": "mine",
+      "assetId": "area:master.area.valley.mine",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "valley",
+        "minStage": 9
+      },
+      "requiresQuest": "v31.quest.03.01"
+    },
+    {
+      "id": "master.area.valley.ruins",
+      "name": "Trụ Tam Xà",
+      "stage": 9,
+      "density": 1.431,
+      "resource": "mat07",
+      "icon": "scroll",
+      "desc": "Trụ Tam Xà thuộc Vạn Thú Cốc. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+      "realm": 3,
+      "danger": 4,
+      "eliteChance": 0.176,
+      "hiddenChance": 0.0174,
+      "enemies": [
+        "mossadder",
+        "talonboar",
+        "marshfrog",
+        "redmantis",
+        "valleytamer",
+        "valley_normal_3",
+        "valley_normal_4",
+        "valley_normal_5",
+        "valley_normal_6",
+        "valley_normal_7",
+        "valley_normal_8",
+        "valley_normal_9",
+        "valley_normal_10",
+        "valley_normal_11",
+        "valley_normal_12",
+        "valley_normal_13",
+        "valley_elite_1",
+        "valley_elite_2",
+        "valley_elite_3",
+        "valley_elite_4",
+        "valley_leader_1",
+        "master.enemy.valley.iron",
+        "master.enemy.valley.ember",
+        "master.enemy.valley.shade",
+        "master.enemy.valley.bloom",
+        "master.enemy.valley.seal",
+        "master.enemy.valley.war"
+      ],
+      "boss": "hydra",
+      "hidden": "ambercentipede",
+      "masterEnemies": [
+        "master.enemy.valley.iron",
+        "master.enemy.valley.ember",
+        "master.enemy.valley.shade",
+        "master.enemy.valley.bloom",
+        "master.enemy.valley.seal",
+        "master.enemy.valley.war"
+      ],
+      "parentId": "valley",
+      "districtType": "ruins",
+      "assetId": "area:master.area.valley.ruins",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "valley",
+        "minStage": 9
+      },
+      "requiresQuest": "v31.quest.03.01"
+    }
+  ],
+  "main": [
+    {
+      "id": "v31.quest.03.01",
+      "chapter": "Thái Cổ Bí Cảnh",
+      "realm": 3,
+      "areaId": "valley",
+      "legacyMinStage": 9,
+      "prerequisite": "v31.quest.02.04",
+      "event": "areaEntered",
+      "targetId": "valley",
+      "goal": 1,
+      "objective": "Lần theo dấu ngự thú vào đầm",
+      "rewardStones": 28,
+      "desc": "Dấu ngự thú dẫn vào Vạn Thú Cốc giữa hơi độc. Bầy thú tụ về mùa thay vảy; ngươi lần từng vết chân để tìm lối qua đầm."
+    },
+    {
+      "id": "v31.quest.03.02",
+      "chapter": "Thái Cổ Bí Cảnh",
+      "realm": 3,
+      "areaId": "valley",
+      "legacyMinStage": 9,
+      "prerequisite": "v31.quest.03.01",
+      "event": "enemyDefeated",
+      "targetId": "mossadder",
+      "goal": 3,
+      "objective": "Dọn bãi độc của Xà Rêu Lục",
+      "rewardStones": 28,
+      "desc": "Vảy Xà Rêu Lục lẫn vào rêu ướt, chỉ dấu trườn còn hiện dưới bùn. Hạ ba con đang giữ bãi độc để tiếp tục lần theo di tích."
+    },
+    {
+      "id": "v31.quest.03.03",
+      "chapter": "Thái Cổ Bí Cảnh",
+      "realm": 3,
+      "areaId": "valley",
+      "legacyMinStage": 9,
+      "prerequisite": "v31.quest.03.02",
+      "event": "bossDefeated",
+      "targetId": "hydra",
+      "goal": 1,
+      "objective": "Vạn Thú Chi Vương giữ di vật",
+      "rewardStones": 28,
+      "desc": "Vạn Thú Chi Vương giữ di vật giữa ba dòng linh khí. Vượt qua nọc độc và bờ đầm đóng băng để chạm tới dấu tích ngự thú xưa."
+    },
+    {
+      "id": "v31.quest.03.04",
+      "chapter": "Thái Cổ Bí Cảnh",
+      "realm": 3,
+      "areaId": "valley",
+      "legacyMinStage": 9,
+      "prerequisite": "v31.quest.03.03",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "objective": "Mang di vật về nghiên cứu luyện đan",
+      "rewardStones": 56,
+      "desc": "Di vật được mang về nghiên cứu luyện đan. Ngươi ghi lại nơi tìm thấy nó; muốn hiểu vật cũ, còn phải hiểu vùng đầm đã giữ nó."
+    },
+    {
+      "id": "master.quest.03.main.05",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Mạc An lần dấu bờ khô",
+      "event": "npcTalked",
+      "targetId": "master.npc.valley.guide",
+      "goal": 1,
+      "prerequisite": "v31.quest.03.04",
+      "npcId": "master.npc.valley.guide",
+      "rewardStones": 22,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.05",
+      "desc": "Mạc An đợi ở Bờ Trạch Lộ. Người dẫn đường chỉ các lối nối về cốc; dấu chân trên bùn cần một chỗ đối chiếu trước khi mưa xóa."
+    },
+    {
+      "id": "master.quest.03.main.06",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Bờ đất giữa làn độc",
+      "event": "areaEntered",
+      "targetId": "master.area.valley.road",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.05",
+      "npcId": "master.npc.valley.scout",
+      "rewardStones": 23,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.06",
+      "desc": "Khảo sát Bờ Trạch Lộ, nơi vật tư phải đi qua trước khi vào đầm. Ngươi tìm đoạn đất liền để người theo sau khỏi lạc giữa hơi độc."
+    },
+    {
+      "id": "master.quest.03.main.07",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Sắc sen trong nước sẫm",
+      "event": "npcTalked",
+      "targetId": "master.npc.valley.herbalist",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.06",
+      "npcId": "master.npc.valley.courier",
+      "rewardStones": 24,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.07",
+      "desc": "Đến Đầm Huyết Liên nghe Mạc Lan nói về mùa và phẩm của linh thảo. Màu hoa không nói hết giá trị cây thuốc mọc bên dòng nước độc."
+    },
+    {
+      "id": "master.quest.03.main.08",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Vệt rêu sát luống thuốc",
+      "event": "enemyDefeated",
+      "targetId": "mossadder",
+      "goal": 2,
+      "prerequisite": "master.quest.03.main.07",
+      "npcId": "master.npc.valley.guard",
+      "rewardStones": 25,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.08",
+      "desc": "Xà Rêu Lục lại trườn sát nơi hái thuốc. Hạ hai con để người chăm cây bước xuống bờ; lần này ngươi đã biết nhìn vào vết bùn."
+    },
+    {
+      "id": "master.quest.03.main.09",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Mạc Tâm luận độc dược",
+      "event": "npcTalked",
+      "targetId": "master.npc.valley.physician",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.08",
+      "npcId": "master.npc.valley.herbalist",
+      "rewardStones": 26,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.09",
+      "desc": "Tại Đầm Huyết Liên, Mạc Tâm phân biệt chuyện giải độc với hồi phục. Ngươi hỏi y sư trước khi vội gán công dụng cho di vật mới tìm."
+    },
+    {
+      "id": "master.quest.03.main.10",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Dấu cổ trong hổ phách",
+      "event": "areaEntered",
+      "targetId": "master.area.valley.mine",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.09",
+      "npcId": "master.npc.valley.gardener",
+      "rewardStones": 27,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.10",
+      "desc": "Khảo sát Hang Hổ Phách, nơi vân quặng giữ những đường màu trong đá. Ngươi ghi lại cửa hầm để đối chiếu với dấu tích ngoài đầm."
+    },
+    {
+      "id": "master.quest.03.main.11",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Lời thợ ở cửa hang",
+      "event": "npcTalked",
+      "targetId": "master.npc.valley.smith",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.10",
+      "npcId": "master.npc.valley.physician",
+      "rewardStones": 28,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.11",
+      "desc": "Mạc Khôi làm việc tại Hang Hổ Phách. Nghe luyện khí sư xét chủ thể và vị trí trang bị, ngươi thôi chỉ đo món đồ bằng vẻ lạ."
+    },
+    {
+      "id": "master.quest.03.main.12",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Nanh móc chắn lối quặng",
+      "event": "enemyDefeated",
+      "targetId": "talonboar",
+      "goal": 2,
+      "prerequisite": "master.quest.03.main.11",
+      "npcId": "master.npc.valley.alchemist",
+      "rewardStones": 29,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.12",
+      "desc": "Hai Trư Răng Móc chắn đường vào hang, nanh cong đủ xé giáp da. Hạ hai con để lối chở quặng không còn bị cắt ngang giữa chừng."
+    },
+    {
+      "id": "master.quest.03.main.13",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Ba bóng trụ trong sương",
+      "event": "areaEntered",
+      "targetId": "master.area.valley.ruins",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.12",
+      "npcId": "master.npc.valley.miner",
+      "rewardStones": 30,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.13",
+      "desc": "Tìm đến Trụ Tam Xà, nơi văn bia còn đứng giữa hơi đầm. Ba bóng trụ gợi trận vừa qua, nhưng ngươi vẫn phải đọc từng dấu khắc."
+    },
+    {
+      "id": "master.quest.03.main.14",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Mạc Ấn giữ lời khảo",
+      "event": "npcTalked",
+      "targetId": "master.npc.valley.keeper",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.13",
+      "npcId": "master.npc.valley.smith",
+      "rewardStones": 31,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.14",
+      "desc": "Mạc Ấn ở Trụ Tam Xà nhắc về khảo nghiệm đã ghi trong nhật ký. Di vật có thể được mang đi; sức tự thân phải được chứng tỏ tại đây."
+    },
+    {
+      "id": "master.quest.03.main.15",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Khai lộ qua bờ trạch",
+      "event": "trialCompleted",
+      "targetId": "master.trial.valley.scout",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.14",
+      "npcId": "master.npc.valley.artisan",
+      "rewardStones": 32,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.15",
+      "desc": "Dự Khai lộ ở Bờ Trạch Lộ và thắng Thiết Vệ Vạn Thú Cốc. Giữa đất mềm và hơi độc, ngươi phải giữ vững bước đã chọn từ lúc vào cốc."
+    },
+    {
+      "id": "master.quest.03.main.16",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Thư vượt mùa thay vảy",
+      "event": "npcTalked",
+      "targetId": "master.npc.valley.courier",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.15",
+      "npcId": "master.npc.valley.merchant",
+      "rewardStones": 33,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.16",
+      "desc": "Gặp Mạc Thanh tại Bờ Trạch Lộ. Trạm dịch vẫn cần đưa thư và vật tư qua cốc, cả khi bầy thú tụ về làm dấu đường xáo trộn."
+    },
+    {
+      "id": "master.quest.03.main.17",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Giữ linh lực giữa đầm",
+      "event": "npcTalked",
+      "targetId": "master.npc.valley.ritualist",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.16",
+      "npcId": "master.npc.valley.scribe",
+      "rewardStones": 34,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.17",
+      "desc": "Tại Trụ Tam Xà, Mạc Trận nhắc sức duy trì trận pháp. Nhìn lại ba dòng linh khí của thú vương, ngươi hiểu vì sao phải giữ nguồn lực."
+    },
+    {
+      "id": "master.quest.03.main.18",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Lửa thử trên nền bùn",
+      "event": "trialCompleted",
+      "targetId": "master.trial.valley.swift",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.17",
+      "npcId": "master.npc.valley.keeper",
+      "rewardStones": 35,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.18",
+      "desc": "Dự Tiên phong tại Bờ Trạch Lộ: thắng Viêm Sư Vạn Thú Cốc trong một phút. Khảo nghiệm buộc ngươi quyết đoán trên đường vừa dò kỹ."
+    },
+    {
+      "id": "master.quest.03.main.19",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Lời hứa trước Tam Xà",
+      "event": "npcTalked",
+      "targetId": "master.npc.valley.elder",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.18",
+      "npcId": "master.npc.valley.historian",
+      "rewardStones": 36,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.19",
+      "desc": "Trưởng lão Mạc Hạc đợi tại Trụ Tam Xà. Nghe lời nhắc về căn cơ và lời hứa, ngươi xét lại việc đã làm cho người còn ở trong cốc."
+    },
+    {
+      "id": "master.quest.03.main.20",
+      "kind": "main",
+      "chapter": 3,
+      "realm": 3,
+      "realmGate": 9,
+      "areaId": "valley",
+      "nameVi": "Khép ký sự đầm cổ",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "prerequisite": "master.quest.03.main.19",
+      "npcId": "master.npc.valley.ritualist",
+      "rewardStones": 37,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.03.main.20",
+      "desc": "Khép ký sự Thái Cổ Bí Cảnh. Bên di vật, ngươi giữ cả ghi chép về bờ trạch, người hái thuốc và những con đường giúp cốc tiếp tục sống."
+    }
+  ],
+  "relatedEnemies": {
+    "redmantis": {
+      "id": "redmantis",
+      "name": "Huyết Liêm Đường Lang",
+      "desc": "Đôi càng đỏ mở ra thành hai lưỡi liềm bén đến tận sống lưng.",
+      "area": "valley",
+      "stage": 10,
+      "kind": "Ma thú",
+      "rank": "elite",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 206,
+      "mp": 58,
+      "atk": 29,
+      "def": 9,
+      "speed": 20,
+      "skills": [
+        "sunder",
+        "slash"
+      ],
+      "stones": 28,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 28,
+          "max": 28,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 38,
+          "max": 50,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.35,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "beastCore",
+          "min": 1,
+          "max": 1,
+          "chance": 0.45,
+          "rarity": 2,
+          "condition": "win"
+        }
+      ]
+    },
+    "valley_normal_3": {
+      "id": "valley_normal_3",
+      "name": "Thạch Khôi Vạn Thú",
+      "desc": "Pháp công sống tại Vạn Thú Cốc.",
+      "area": "valley",
+      "stage": 9,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 108,
+      "mp": 96,
+      "atk": 25,
+      "def": 6,
+      "speed": 16,
+      "skills": [
+        "ember",
+        "venom"
+      ],
+      "stones": 14,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 14,
+          "max": 14,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat08",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "mage"
+    },
+    "valley_normal_5": {
+      "id": "valley_normal_5",
+      "name": "Linh Lộc Vạn Thú",
+      "desc": "Độc công sống tại Vạn Thú Cốc.",
+      "area": "valley",
+      "stage": 10,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 219,
+      "mp": 52,
+      "atk": 16,
+      "def": 15,
+      "speed": 14,
+      "skills": [
+        "venom",
+        "stun"
+      ],
+      "stones": 15,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 15,
+          "max": 15,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat10",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "poison"
+    },
+    "valley_normal_7": {
+      "id": "valley_normal_7",
+      "name": "Lôi Điểu Vạn Thú",
+      "desc": "Hồi phục sống tại Vạn Thú Cốc.",
+      "area": "valley",
+      "stage": 9,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 137,
+      "mp": 54,
+      "atk": 10,
+      "def": 7,
+      "speed": 17,
+      "skills": [
+        "mend",
+        "sunder"
+      ],
+      "stones": 14,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 14,
+          "max": 14,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "healer"
+    },
+    "valley_normal_9": {
+      "id": "valley_normal_9",
+      "name": "Lang Vạn Thú",
+      "desc": "Công kích sống tại Vạn Thú Cốc.",
+      "area": "valley",
+      "stage": 9,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 135,
+      "mp": 96,
+      "atk": 21,
+      "def": 6,
+      "speed": 16,
+      "skills": [
+        "slash",
+        "venom"
+      ],
+      "stones": 14,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 14,
+          "max": 14,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat08",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "attack"
+    },
+    "master.enemy.valley.iron": {
+      "id": "master.enemy.valley.iron",
+      "name": "Thiết Vệ Vạn Thú Cốc",
+      "desc": "Thiết Vệ bảo vệ tuyến Vạn Thú Cốc. Yêu Linh vận triều âm để khắc chế đội hình đối phương bằng phá chướng kích. Yêu Linh vận triều âm để bồi dưỡng căn cơ và bảo vệ chủ thể.",
+      "area": "valley",
+      "stage": 9,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 230,
+      "mp": 132,
+      "atk": 15,
+      "def": 8,
+      "speed": 13,
+      "skills": [
+        "fortify"
+      ],
+      "stones": 14,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 14,
+          "max": 14,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat08",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "tank",
+      "masterSkillIds": [
+        "master.skill.enemy.021",
+        "master.skill.enemy.026"
+      ],
+      "masterRole": "tank",
+      "source": "master-v32"
+    },
+    "master.enemy.valley.ember": {
+      "id": "master.enemy.valley.ember",
+      "name": "Viêm Sư Vạn Thú Cốc",
+      "desc": "Viêm Sư bảo vệ tuyến Vạn Thú Cốc. Yêu Linh vận triều âm để khắc chế đội hình đối phương bằng tam tài trảm. Yêu Linh vận triều âm để khắc chế đội hình đối phương bằng thiên uy phán.",
+      "area": "valley",
+      "stage": 9,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "hoa",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 137,
+      "mp": 90,
+      "atk": 29,
+      "def": 7,
+      "speed": 17,
+      "skills": [
+        "ember"
+      ],
+      "stones": 14,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 14,
+          "max": 14,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "mage",
+      "masterSkillIds": [
+        "master.skill.enemy.022",
+        "master.skill.enemy.027"
+      ],
+      "masterRole": "mage",
+      "source": "master-v32"
+    },
+    "master.enemy.valley.shade": {
+      "id": "master.enemy.valley.shade",
+      "name": "Ảnh Thích Vạn Thú Cốc",
+      "desc": "Ảnh Thích bảo vệ tuyến Vạn Thú Cốc. Yêu Linh vận triều âm để che chở, dưỡng thương cho đồng minh. Yêu Linh vận triều âm để khắc chế đội hình đối phương bằng huyền thiên vực.",
+      "area": "valley",
+      "stage": 10,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 175,
+      "mp": 88,
+      "atk": 26,
+      "def": 11,
+      "speed": 17,
+      "skills": [
+        "sunder"
+      ],
+      "stones": 15,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 15,
+          "max": 15,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat10",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "assassin",
+      "masterSkillIds": [
+        "master.skill.enemy.023",
+        "master.skill.enemy.028"
+      ],
+      "masterRole": "assassin",
+      "source": "master-v32"
+    },
+    "master.enemy.valley.bloom": {
+      "id": "master.enemy.valley.bloom",
+      "name": "Dược Linh Vạn Thú Cốc",
+      "desc": "Dược Linh bảo vệ tuyến Vạn Thú Cốc. Yêu Linh vận triều âm để khắc chế đội hình đối phương bằng hồi quang kình. Yêu Linh vận triều âm để khắc chế đội hình đối phương bằng hóa ảnh thuật.",
+      "area": "valley",
+      "stage": 9,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 119,
+      "mp": 132,
+      "atk": 16,
+      "def": 6,
+      "speed": 16,
+      "skills": [
+        "mend"
+      ],
+      "stones": 14,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 14,
+          "max": 14,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat08",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "healer",
+      "masterSkillIds": [
+        "master.skill.enemy.024",
+        "master.skill.enemy.029"
+      ],
+      "masterRole": "healer",
+      "source": "master-v32"
+    },
+    "master.enemy.valley.seal": {
+      "id": "master.enemy.valley.seal",
+      "name": "Phong Ấn Sứ Vạn Thú Cốc",
+      "desc": "Phong Ấn Sứ bảo vệ tuyến Vạn Thú Cốc. Yêu Linh vận triều âm để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận triều âm để che chở, dưỡng thương cho đồng minh.",
+      "area": "valley",
+      "stage": 9,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 138,
+      "mp": 90,
+      "atk": 14,
+      "def": 7,
+      "speed": 19,
+      "skills": [
+        "frost"
+      ],
+      "stones": 14,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 14,
+          "max": 14,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "control",
+      "masterSkillIds": [
+        "master.skill.enemy.025",
+        "master.skill.enemy.030"
+      ],
+      "masterRole": "control",
+      "source": "master-v32"
+    },
+    "master.enemy.valley.war": {
+      "id": "master.enemy.valley.war",
+      "name": "Chiến Hồn Vạn Thú Cốc",
+      "desc": "Chiến Hồn bảo vệ tuyến Vạn Thú Cốc. Yêu Linh vận triều âm để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận triều âm để khắc chế đội hình đối phương bằng phá chướng kích.",
+      "area": "valley",
+      "stage": 10,
+      "kind": "Linh thú hoang dã",
+      "rank": "elite",
+      "element": "kim",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 274,
+      "mp": 88,
+      "atk": 18,
+      "def": 15,
+      "speed": 15,
+      "skills": [
+        "focus"
+      ],
+      "stones": 15,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 15,
+          "max": 15,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat10",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "rage",
+      "masterSkillIds": [
+        "master.skill.enemy.026",
+        "master.skill.enemy.021"
+      ],
+      "masterRole": "rage",
+      "source": "master-v32"
+    },
+    "mossadder": {
+      "id": "mossadder",
+      "name": "Xà Rêu Lục",
+      "desc": "Màu rêu trên vảy che đi dấu trườn dẫn đến ổ rắn nước.",
+      "area": "valley",
+      "stage": 9,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 135,
+      "mp": 96,
+      "atk": 21,
+      "def": 6,
+      "speed": 15,
+      "skills": [
+        "venom"
+      ],
+      "stones": 14,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 14,
+          "max": 14,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat08",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    },
+    "talonboar": {
+      "id": "talonboar",
+      "name": "Trư Răng Móc",
+      "desc": "Cặp nanh cong móc ngược khiến giáp da rách toạc khi bị húc.",
+      "area": "valley",
+      "stage": 9,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 161,
+      "mp": 54,
+      "atk": 23,
+      "def": 7,
+      "speed": 16,
+      "skills": [
+        "sunder"
+      ],
+      "stones": 14,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 14,
+          "max": 14,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ]
+    },
+    "marshfrog": {
+      "id": "marshfrog",
+      "name": "Thiềm Thạch Thanh",
+      "desc": "Tiếng ếch vọng từ bãi đá đánh chấn động nền đất ẩm.",
+      "area": "valley",
+      "stage": 10,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 243,
+      "mp": 52,
+      "atk": 19,
+      "def": 15,
+      "speed": 13,
+      "skills": [
+        "stun"
+      ],
+      "stones": 15,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 15,
+          "max": 15,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 24,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat10",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    }
+  }
+}

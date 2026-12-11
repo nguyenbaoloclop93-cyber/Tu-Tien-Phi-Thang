@@ -1,0 +1,382 @@
+{
+  "taskId": "SITE-R19-NPC-INTEGRATION",
+  "base": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "component": "8240e2edf9d06e6a60556b18c87ff44048a906bd",
+  "runtimeFiles": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 6582,
+      "sha256": "b390d5620ac18778f7b770ec7c5425d5e45ed8b511e41c5ae9a1dd06c7961465",
+      "gitBlob": "b2ad7e0deb0561e224c3d667a9be25bfd4bd50db",
+      "exactOriginalComponentRuntime": true
+    },
+    {
+      "path": "dist/game/site-master/village-npc-dialogue.js",
+      "bytes": 2055,
+      "sha256": "450354c990c60fc32640e2ec2fb9fc8057d52487c853693d113fd7025eabc318",
+      "gitBlob": "d215ebbc41414b1567369723b229c677c4be8d34",
+      "exactOriginalComponentRuntime": true
+    }
+  ],
+  "historicalFixturesUnchanged": 59,
+  "historicalFixtures": [
+    {
+      "path": "tests/fixtures/blackwolfking-art-baseline.json",
+      "mode": "100644",
+      "gitBlob": "365143fe538df60841cb5b762cacc2ca2b901cf6",
+      "sha256": "4d991d7c7d452a9086410b0f81d01fc17726ca850b564880963f7788de3b26b5"
+    },
+    {
+      "path": "tests/fixtures/codex-art-baseline.json",
+      "mode": "100644",
+      "gitBlob": "3a2d1422706ed246a01919fa167920c3bb7e5007",
+      "sha256": "f6748b0cd9a27407a5c74e6320816d0d868f135e96192cd49b438fce816ed110"
+    },
+    {
+      "path": "tests/fixtures/combat-auto-item-r16-baseline.json",
+      "mode": "100644",
+      "gitBlob": "2bfc765ffce4cf9985719151f99566ece85711cf",
+      "sha256": "87a2eee196b135095595e739cbf7526b9fb917f965d0fb44bb20fd673a5c3061"
+    },
+    {
+      "path": "tests/fixtures/combat-events-r15-baseline.json",
+      "mode": "100644",
+      "gitBlob": "ec7ad57015252c4140a4b5eccd1145f5690f03b2",
+      "sha256": "5bdf339c08b89fe7198f21ffc629cfda481cc990657b7f9f3abc5586bbbb483e"
+    },
+    {
+      "path": "tests/fixtures/companion-material-recovery-golden.json",
+      "mode": "100644",
+      "gitBlob": "f02c90af625cf745f793acd6ed86dc46f191ccd1",
+      "sha256": "ddf2718d4a1c6dc3c41f8043eafac63c2b7a47391913e79e3d82d7128046de5a"
+    },
+    {
+      "path": "tests/fixtures/enemy-art-baseline.json",
+      "mode": "100644",
+      "gitBlob": "edf02f361b26ea9bbbab66f4ded160dd71948792",
+      "sha256": "d71f8135bec59b5cbc9ce14d64958b502e709eb67f3d6e157ddab75531a0a6b0"
+    },
+    {
+      "path": "tests/fixtures/hydra-art-baseline.json",
+      "mode": "100644",
+      "gitBlob": "37b8739c450e3b4221aad6853b8dd5b1caaf081d",
+      "sha256": "84c5c79b2d2595dd96231bae26a92a01f0d252986c497da1c619e7a5617abdfb"
+    },
+    {
+      "path": "tests/fixtures/map-pin-world-baseline.json",
+      "mode": "100644",
+      "gitBlob": "09e7b91bd0d7bbc8f80e8e5eb3446e1db15aa2a3",
+      "sha256": "a50c322cacadf13541d569bdf8b267b6b5ebaba00146ede6a2b1cbdc50a9bc99"
+    },
+    {
+      "path": "tests/fixtures/npc-tong-an-art-baseline.json",
+      "mode": "100644",
+      "gitBlob": "2415c2850311c86f0b2d0d7646776c9abb7f43bf",
+      "sha256": "6273e90b565add44c965694919b6d26e691ca7edd6befc2439b9374a10f5ef01"
+    },
+    {
+      "path": "tests/fixtures/r16-combined-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "043ccb01ab854bfff413060715af96614fd22059",
+      "sha256": "c2d627f4e5e622110f73e4a75457db5cefa5b19afad06792f342f2aca3b15b59"
+    },
+    {
+      "path": "tests/fixtures/r16-village-side-combat-journal.json",
+      "mode": "100644",
+      "gitBlob": "9e3eb3751aea0a25d7cb2cef65d1d81012bd3a64",
+      "sha256": "5c173926388b2ff71e1c3468e53203343e69ce57eed84da97e502576756a49ce"
+    },
+    {
+      "path": "tests/fixtures/r17-ember-side-combat-journal.json",
+      "mode": "100644",
+      "gitBlob": "34768b65b64c2b3abae44777f8b804e689528e18",
+      "sha256": "1e17bdccf7baaea10f570e7e15180849e42fa50be6a13e6a31a053cd8392fa75"
+    },
+    {
+      "path": "tests/fixtures/r17-mountain-side-combat-journal.json",
+      "mode": "100644",
+      "gitBlob": "6a62de4f76e14521ff4e4500a083ac3f9cec24c3",
+      "sha256": "416fa054a1acadf34f8c36deeba01d8a637a1f70f144bb19156e4c22816feb8b"
+    },
+    {
+      "path": "tests/fixtures/r17-regional-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "c8bddfa8da62e8b3810f68f92e7d6c509bb52f21",
+      "sha256": "236ad6bd23c68bfa2864892f0f90455131ac0e78909d79c69b3449b8c6ddc304"
+    },
+    {
+      "path": "tests/fixtures/r17-valley-side-combat-journal.json",
+      "mode": "100644",
+      "gitBlob": "2b087db180cd74aa9ac6ba3eaf31369cf97f5718",
+      "sha256": "cc92c67f8f87a2a40b37c30ece7baec5a6c933ae91854312c9c66ee295b9a1c3"
+    },
+    {
+      "path": "tests/fixtures/r18-battlefield-side-combat-journal.json",
+      "mode": "100644",
+      "gitBlob": "129f827070336f9884eb81fefa792586db3a6526",
+      "sha256": "0aacf72e486a5a80ab6aa2c3890ee8c89309cad437c8f4ce3189492140c504ac"
+    },
+    {
+      "path": "tests/fixtures/r18-glacier-side-combat-journal.json",
+      "mode": "100644",
+      "gitBlob": "4c658ec7a00cfed51c98a73ac08295ad1be234b7",
+      "sha256": "65efb5378492f6356e6b85944f9c659c100096d29e1de741b00cbce7f0146455"
+    },
+    {
+      "path": "tests/fixtures/r18-regional-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "49b8dbd19c5394b62f10858afcd3992ebfddb487",
+      "sha256": "cb7cc1ef29fd77156d9c668422e5a97aeeedd5928c80e3268672c3d7b00f5bc0"
+    },
+    {
+      "path": "tests/fixtures/r18-sea-side-combat-journal.json",
+      "mode": "100644",
+      "gitBlob": "9c9ab8a806f3ab7a5dd620969d8ccaca3d650b4a",
+      "sha256": "189eb5de1367f4b24a2c169f94f28ba2ce406baa4b71e29f598d9b12f102710c"
+    },
+    {
+      "path": "tests/fixtures/r18-shadow-side-combat-journal.json",
+      "mode": "100644",
+      "gitBlob": "c2f026294df6739a193dd3c649e05c248274b760",
+      "sha256": "82df7c9c788c2df7854a203702abcebacd271eed943344763da87e903987f38b"
+    },
+    {
+      "path": "tests/fixtures/remaining-material-positive.json",
+      "mode": "100644",
+      "gitBlob": "2da79466214877ec872cbb15866cc5aec1d751ce",
+      "sha256": "195dee32eae026816a18d5e08a2eaa7ddf28addaa73dcd9ffa279c93bac7b6d7"
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "fc73593ebce9c9f53da978f478b0d86f8fb1c1bc",
+      "sha256": "9cb9ac8a37d35f075389bf2a4261ec29fe6d9071c81815fd260c83de3ad0767b"
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-canonical-before.json",
+      "mode": "100644",
+      "gitBlob": "b6790db7908e8d1c980a29e28020549cb685a80f",
+      "sha256": "ebff31624ea44d6ee89637994f76bc689ea023d2da8c4d84211bcd2e4cd5aebd"
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "898cf061ae959b00cd58cd4f3175eee3d4395b35",
+      "sha256": "697fdc26f9a2b23074824e4b3605fc094a68a40522741c10b6c72443cf2a0559"
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-canonical-before.json",
+      "mode": "100644",
+      "gitBlob": "9d9dcb1d1c995fc9eec69d1c7dd0225f9bb5b3d5",
+      "sha256": "b1d9e7aa19f8eaf3800943b6ecd5f53bd20a71104a5e8bf9aacc019b4282cd1f"
+    },
+    {
+      "path": "tests/fixtures/site-battlefield-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "873f250fcd8b1f21903e94fb45d540ed728da0ed",
+      "sha256": "f7bf5ee59c967a0983e6aeac002da0fe6ca789710fb07b395ef1328beab235b2"
+    },
+    {
+      "path": "tests/fixtures/site-battlefield-side-canonical-before.json",
+      "mode": "100644",
+      "gitBlob": "9c11db762113d27d9eaf3b7565012fec430fd0e9",
+      "sha256": "0434cc8ba498a765af4964bb740ceab51de3526f36784cc4ced3a28054508ade"
+    },
+    {
+      "path": "tests/fixtures/site-ember-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "aa44eb1fde1363d0b85a351c5a05558f3fc1f69c",
+      "sha256": "14326bc42c7130dc6aa8053717e783f9c676220bdcfdd0836df709be16fc233c"
+    },
+    {
+      "path": "tests/fixtures/site-ember-side-canonical-before.json",
+      "mode": "100644",
+      "gitBlob": "acf7a188809a5f8629903a7d1d0772b3f1dff34e",
+      "sha256": "10843306a90b3d403b401860d6539257b4107dc49e1920f14f40e6ef400472eb"
+    },
+    {
+      "path": "tests/fixtures/site-forest-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "0771d8b7192e968575a33385cb525ce23554af34",
+      "sha256": "d594cf5b2bd71d299ca7454405bd1fe7fe09b2a3af8fcd4a1403b472f852bc36"
+    },
+    {
+      "path": "tests/fixtures/site-forest-story-baseline.json",
+      "mode": "100644",
+      "gitBlob": "2886ee0cf961fdbb6601fe1232971ee6f0bf33d5",
+      "sha256": "36abec826341c052eb7ec2b7d4473f282d993e8c21f1005c9648395e66292d00"
+    },
+    {
+      "path": "tests/fixtures/site-glacier-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "98dfb8da34976ae544c8012335dd8b722683d7a2",
+      "sha256": "de66e883443b15cf24942d876689484649392712649ce8bdc4d472af52332f49"
+    },
+    {
+      "path": "tests/fixtures/site-glacier-side-canonical-before.json",
+      "mode": "100644",
+      "gitBlob": "603c6f88c45cb4e8fd63ad5066b52fe0eec05f08",
+      "sha256": "1b8e538df4272e4a05fc40077e813e3a46d68b66cac4a55e074bdcb181e82091"
+    },
+    {
+      "path": "tests/fixtures/site-mountain-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "b7953416a20d074b3dedaae8c5bd6f8b0d286531",
+      "sha256": "378ea57712ac5f9c69358ebd7085855823e9bf14a1a1c3dc13e7afc6ae2b6bba"
+    },
+    {
+      "path": "tests/fixtures/site-mountain-side-canonical-before.json",
+      "mode": "100644",
+      "gitBlob": "27048bd2253952a528c9595b9d04cc81df3efd7e",
+      "sha256": "f5010b15d2c3b3f4757a30adb2de3ba7f9255768ee43420bc6f5c3ae2de9747f"
+    },
+    {
+      "path": "tests/fixtures/site-mountain-story-baseline.json",
+      "mode": "100644",
+      "gitBlob": "8cf79291e8b0068949e5ea5252b84eaf20e4b018",
+      "sha256": "98f2675aba005bd3b139d2341e6371818bc2ab78311b1e0f9b96043fa7898f81"
+    },
+    {
+      "path": "tests/fixtures/site-sea-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "d0dde894e6f20bbd836ce381a3a97b2889c11228",
+      "sha256": "98dcb4a3f917a0fb69bd46d1578b041af8fe5e872f88321eb7fe028f2bba0b6f"
+    },
+    {
+      "path": "tests/fixtures/site-sea-side-canonical-before.json",
+      "mode": "100644",
+      "gitBlob": "022d4ff893377f81ce882b1bfb0ee2ce805413e5",
+      "sha256": "835ed70fc09709a552bfb0d43007913b26d64e75a3179d3803269823558cb3a0"
+    },
+    {
+      "path": "tests/fixtures/site-seven-chapter-baseline.json",
+      "mode": "100644",
+      "gitBlob": "9a0fb9a03648d84940ed27104a7db6158773cfb1",
+      "sha256": "b1c29bfb0854a72c96359fa847360811f9dd7281a23aca5873b17f214af93866"
+    },
+    {
+      "path": "tests/fixtures/site-shadow-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "1094bb95c4938ad6c361f2f627e020d1e497134f",
+      "sha256": "14d87b872730942ad665aeb1c85ba171eab37a5a7de407bfc317a2128a7bbcfe"
+    },
+    {
+      "path": "tests/fixtures/site-shadow-side-canonical-before.json",
+      "mode": "100644",
+      "gitBlob": "262eed9f4874193687902fa1c5951a70f93b8fb1",
+      "sha256": "76c6c8670cfe34203e973f019c97524b1f46ca0ce4213c3a800f6e569825e5b2"
+    },
+    {
+      "path": "tests/fixtures/site-valley-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "defeccc3caab3065507007e9404f156b4d3df10c",
+      "sha256": "aa505c681779cc1ced9cc0e9b6d01bd33a7bae5948e82754a324196889ea31a1"
+    },
+    {
+      "path": "tests/fixtures/site-valley-side-canonical-before.json",
+      "mode": "100644",
+      "gitBlob": "b982f5d75442c27e75e41db4d987b9f1599874af",
+      "sha256": "ead0e789ea499f5b43d77391d2ee9d930ad18be2fc2a08e7646a31c8567809b9"
+    },
+    {
+      "path": "tests/fixtures/site-valley-story-baseline.json",
+      "mode": "100644",
+      "gitBlob": "17bb0a777471489b3e265e203f094e71ea693049",
+      "sha256": "bedff273fcec97f21c9f82569319d260c4aa5c5694ce8a3a05037a0d6cff672c"
+    },
+    {
+      "path": "tests/fixtures/site-village-side-baseline.json",
+      "mode": "100644",
+      "gitBlob": "ece7ed345cecceed8d87220f0f1f182597ff822b",
+      "sha256": "dd904e811729d125a315242a9621d8dcc3c303fefda42cc28ca7939b2b30110c"
+    },
+    {
+      "path": "tests/fixtures/site-village-side-canonical-before.json",
+      "mode": "100644",
+      "gitBlob": "939ffa3f3f7fbdfbe81a0d5f82a69c0992c19633",
+      "sha256": "455c8efb85eaea32d522b89eee4d543a864e5459bb9ad7d51d8810f7e88f2f3b"
+    },
+    {
+      "path": "tests/fixtures/site-village-story-baseline.json",
+      "mode": "100644",
+      "gitBlob": "e41f2e809f76a183914834fe19eda33c9c2a286f",
+      "sha256": "f23ef08631b8903d46075155ec1e0857dbb1a037405d04a8cec46bb534f6246e"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-base.json",
+      "mode": "100644",
+      "gitBlob": "66a718ba169fdecc0ae6f57b359fcf26c496eaf1",
+      "sha256": "cac20675ce4ee2bfaf0e37e6b033ae413fd536e320dd1991e4f57c1f31517962"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-evidence.json",
+      "mode": "100644",
+      "gitBlob": "22c07ad9f0a031ce9500e84094a96ece2c55c8e1",
+      "sha256": "394a815ef16192193c34efc6425070d5350133c9bff3b48873a9119a11f3f0e8"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-loadout.json",
+      "mode": "100644",
+      "gitBlob": "cb2cd9550338c55ccc3d98caab5637d4f490e72e",
+      "sha256": "f9e8bde7de84916428254daa73803db2f7e3448c7a6437d5f4e8c8f6cc29c2ce"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-cultivation-a69dd2d.json",
+      "mode": "100644",
+      "gitBlob": "09781618abda0d41aec1f41ba001f6d623749a64",
+      "sha256": "ef7cab76868e6abbb962255be6bf1253b89e0f078196af41e85bc1196751179f"
+    },
+    {
+      "path": "tests/fixtures/skill-art-baseline.json",
+      "mode": "100644",
+      "gitBlob": "b7ae61dfe2400c87aad8f1c5b363035501002ccc",
+      "sha256": "d3684b67f3c9dde6c0ed743d3721cf8547a01ed82f026b4bfb13391d50837baf"
+    },
+    {
+      "path": "tests/fixtures/system-material-positive-baseline.json",
+      "mode": "100644",
+      "gitBlob": "f949bee2fd93a0dfcb880810b0d5ab749097d059",
+      "sha256": "0332ee436de7c130e58a16e1616787a6578c7576e4b4aa7034146d307a7fd454"
+    },
+    {
+      "path": "tests/fixtures/ui-audio-settings-baseline.json",
+      "mode": "100644",
+      "gitBlob": "0dd53bb5b53f7aaced695c7ab1d282963021a8ad",
+      "sha256": "befd24eb8132228c06d57c84f6cda27e1d0c39cc1c16844018c2589a4e1f1099"
+    },
+    {
+      "path": "tests/fixtures/v0.1.0.json",
+      "mode": "100644",
+      "gitBlob": "29b468d036f1f9634c6ae72cad658fb7228e2223",
+      "sha256": "6b5db03e25a090508faf3590c765f93b3afa9962b91cfdefdac4c2f7792d1625"
+    },
+    {
+      "path": "tests/fixtures/v0.2.0-settled.json",
+      "mode": "100644",
+      "gitBlob": "1c002689b0ac7cc06b7fdfd11f096b15122158ba",
+      "sha256": "2a642797be213e93cd78695da31f60a07bce05bfe8afbd91f6ed346aad7e1147"
+    },
+    {
+      "path": "tests/fixtures/v0.2.0.json",
+      "mode": "100644",
+      "gitBlob": "ed9d756685b84facaa0b93695e258311763912dd",
+      "sha256": "c5404e4fcf75de828f500e02cc1ecb82d7b0bd24a4a77c4ef42ef95c77cc14c3"
+    },
+    {
+      "path": "tests/fixtures/v0.3.0.json",
+      "mode": "100644",
+      "gitBlob": "3f82da1449796a2e3a48b1fbba124d9e901925f3",
+      "sha256": "7f3c5c86f34496dd44c89495f86f9a9349f92579f2fb0995133ab108810322e7"
+    },
+    {
+      "path": "tests/fixtures/v0.4.0.json",
+      "mode": "100644",
+      "gitBlob": "198b347ea4fd3912c475c820f7ec932ede41a3a7",
+      "sha256": "9ba7d82eacabd19b1358f04b47e6a933d4270543335c92b41003ec066e705acf"
+    }
+  ],
+  "originalComponentStateProjectionTestUnchanged": true,
+  "noNewStateProjection": true,
+  "runtimeUncommittedDiff": false,
+  "historicalManifestFilesChanged": []
+}

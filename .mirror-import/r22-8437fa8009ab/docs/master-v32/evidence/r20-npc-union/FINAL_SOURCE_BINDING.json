@@ -1,0 +1,443 @@
+{
+  "baseSha": "3e2439111e1a1b553eff0924642a6793af61d1c9",
+  "cherryHead": "f89068edd431f777687a9b7bee8ee6ff73cf6f39",
+  "runtimeTreeSHA": "c8f040d815302fc2a3790d4fb757a8405f1bb3b7",
+  "runtimeUnchangedAfterCherries": true,
+  "helper": {
+    "path": "tests/helpers/r20-npc-union-contract.js",
+    "bytes": 8996,
+    "sha256": "c4ecc357e8e9df13cd2571dc301dfd959198f8c2ab98ec0dcec9730ebbc126fe"
+  },
+  "dedicatedTest": {
+    "path": "tests/site-r20-npc-union.test.js",
+    "bytes": 11403,
+    "sha256": "cc8d03a168c3b9ec5a46bcadc56b260c8d88b493e6c9a98750e29cd2374da606"
+  },
+  "adapters": [
+    {
+      "path": "tests/helpers/r20-central-npc-contract.js",
+      "bytes": 4589,
+      "sha256": "76450b4d8c02c8403d8951422706b2c4612869a36c7925adb87bd1800e508055"
+    },
+    {
+      "path": "tests/helpers/r20-late-realms-npc-contract.js",
+      "bytes": 2959,
+      "sha256": "546ec1268bb0b76a2bb7fb788bff15e67fff9e9cf8a25baf2b1731e29970cd4d"
+    },
+    {
+      "path": "tests/helpers/r20-north-sea-npc-contract.js",
+      "bytes": 3632,
+      "sha256": "3420a211d394bc33c9d7de16d93ac344af06b60ed5e6be017a88f8b32a9f17c6"
+    },
+    {
+      "path": "tests/helpers/village-community-npc-contract.js",
+      "bytes": 2374,
+      "sha256": "9f6498b15fbc13c0d70533e0d13576b8573bc4e8e34da68d2994b073592433d7"
+    },
+    {
+      "path": "tests/helpers/village-npc-dialogue-contract.js",
+      "bytes": 3011,
+      "sha256": "09e56dd07f59f5fae77006a249f3328d90871d23bc624c00caf2718136ec9389"
+    },
+    {
+      "path": "tests/r20-north-sea-npc-dialogue.test.js",
+      "bytes": 12157,
+      "sha256": "45d74b526d5be572a3ecd7596637b840cd169f18acdc7524609eb3b2719ad2ab"
+    },
+    {
+      "path": "tests/site-npc-tong-an.test.js",
+      "bytes": 8465,
+      "sha256": "e88f73b3bf4551c2a64d9c87f23576433844c2e5c648b50a3d15515a6a1f9d8f"
+    },
+    {
+      "path": "tests/site-r19-npc-integration.test.js",
+      "bytes": 6256,
+      "sha256": "28c888cff3d43a102c61e3802f930c4c67d2f870232e0539391691dbd68c4278"
+    },
+    {
+      "path": "tests/site-r20-central-npc-dialogue.test.js",
+      "bytes": 10518,
+      "sha256": "1f471dd8f5236aa1476d639ec11e417727c6023f24de6f07080853571f0a2148"
+    }
+  ],
+  "newFixtures": [
+    {
+      "path": "tests/fixtures/r20-npc-union-baseline.json",
+      "bytes": 1491,
+      "sha256": "c08c9cca8247ac3df343f90afd5dea7a8fbe55911c9b171b5e74e1f5a1c21436"
+    },
+    {
+      "path": "tests/fixtures/r20-npc-union-before.json.gz",
+      "bytes": 95267,
+      "sha256": "15b674f6970da015aea600ae175255cb94ea868b6451621334818d6cb0e06c46"
+    },
+    {
+      "path": "tests/fixtures/r20-npc-union-approved.json",
+      "bytes": 99263,
+      "sha256": "9ce34d5db00e47d610a2a3894819113cb33da9100b35028e6771b6559c07b319"
+    }
+  ],
+  "captureScript": {
+    "path": "tests/helpers/capture-r20-npc-union-before.mjs",
+    "bytes": 2885,
+    "sha256": "1015335f840840eb3f567442919a1018f8afc5b462a481291e741344454d865e"
+  },
+  "priorFixtureCount": 71,
+  "priorFixtureBindings": [
+    {
+      "path": "tests/fixtures/auto11-gather-normal-before.json.gz",
+      "bytes": 7614,
+      "sha256": "b8889934c802c62212da28177104c6cf0fcf1546f78d8448499c71a2c71824bd"
+    },
+    {
+      "path": "tests/fixtures/blackwolfking-art-baseline.json",
+      "bytes": 9125,
+      "sha256": "4d991d7c7d452a9086410b0f81d01fc17726ca850b564880963f7788de3b26b5"
+    },
+    {
+      "path": "tests/fixtures/codex-art-baseline.json",
+      "bytes": 22177,
+      "sha256": "f6748b0cd9a27407a5c74e6320816d0d868f135e96192cd49b438fce816ed110"
+    },
+    {
+      "path": "tests/fixtures/combat-auto-item-r16-baseline.json",
+      "bytes": 12563,
+      "sha256": "87a2eee196b135095595e739cbf7526b9fb917f965d0fb44bb20fd673a5c3061"
+    },
+    {
+      "path": "tests/fixtures/combat-events-r15-baseline.json",
+      "bytes": 1788,
+      "sha256": "5bdf339c08b89fe7198f21ffc629cfda481cc990657b7f9f3abc5586bbbb483e"
+    },
+    {
+      "path": "tests/fixtures/companion-material-recovery-golden.json",
+      "bytes": 573519,
+      "sha256": "ddf2718d4a1c6dc3c41f8043eafac63c2b7a47391913e79e3d82d7128046de5a"
+    },
+    {
+      "path": "tests/fixtures/enemy-art-baseline.json",
+      "bytes": 109534,
+      "sha256": "d71f8135bec59b5cbc9ce14d64958b502e709eb67f3d6e157ddab75531a0a6b0"
+    },
+    {
+      "path": "tests/fixtures/hydra-art-baseline.json",
+      "bytes": 190465,
+      "sha256": "84c5c79b2d2595dd96231bae26a92a01f0d252986c497da1c619e7a5617abdfb"
+    },
+    {
+      "path": "tests/fixtures/map-pin-world-baseline.json",
+      "bytes": 4212,
+      "sha256": "a50c322cacadf13541d569bdf8b267b6b5ebaba00146ede6a2b1cbdc50a9bc99"
+    },
+    {
+      "path": "tests/fixtures/npc-tong-an-art-baseline.json",
+      "bytes": 15520,
+      "sha256": "6273e90b565add44c965694919b6d26e691ca7edd6befc2439b9374a10f5ef01"
+    },
+    {
+      "path": "tests/fixtures/r16-combined-side-baseline.json",
+      "bytes": 3101,
+      "sha256": "c2d627f4e5e622110f73e4a75457db5cefa5b19afad06792f342f2aca3b15b59"
+    },
+    {
+      "path": "tests/fixtures/r16-village-side-combat-journal.json",
+      "bytes": 1791,
+      "sha256": "5c173926388b2ff71e1c3468e53203343e69ce57eed84da97e502576756a49ce"
+    },
+    {
+      "path": "tests/fixtures/r17-ember-side-combat-journal.json",
+      "bytes": 744,
+      "sha256": "1e17bdccf7baaea10f570e7e15180849e42fa50be6a13e6a31a053cd8392fa75"
+    },
+    {
+      "path": "tests/fixtures/r17-mountain-side-combat-journal.json",
+      "bytes": 759,
+      "sha256": "416fa054a1acadf34f8c36deeba01d8a637a1f70f144bb19156e4c22816feb8b"
+    },
+    {
+      "path": "tests/fixtures/r17-regional-side-baseline.json",
+      "bytes": 4099,
+      "sha256": "236ad6bd23c68bfa2864892f0f90455131ac0e78909d79c69b3449b8c6ddc304"
+    },
+    {
+      "path": "tests/fixtures/r17-valley-side-combat-journal.json",
+      "bytes": 749,
+      "sha256": "cc92c67f8f87a2a40b37c30ece7baec5a6c933ae91854312c9c66ee295b9a1c3"
+    },
+    {
+      "path": "tests/fixtures/r18-battlefield-side-combat-journal.json",
+      "bytes": 2048,
+      "sha256": "0aacf72e486a5a80ab6aa2c3890ee8c89309cad437c8f4ce3189492140c504ac"
+    },
+    {
+      "path": "tests/fixtures/r18-glacier-side-combat-journal.json",
+      "bytes": 954,
+      "sha256": "65efb5378492f6356e6b85944f9c659c100096d29e1de741b00cbce7f0146455"
+    },
+    {
+      "path": "tests/fixtures/r18-regional-side-baseline.json",
+      "bytes": 113187,
+      "sha256": "cb7cc1ef29fd77156d9c668422e5a97aeeedd5928c80e3268672c3d7b00f5bc0"
+    },
+    {
+      "path": "tests/fixtures/r18-sea-side-combat-journal.json",
+      "bytes": 930,
+      "sha256": "189eb5de1367f4b24a2c169f94f28ba2ce406baa4b71e29f598d9b12f102710c"
+    },
+    {
+      "path": "tests/fixtures/r18-shadow-side-combat-journal.json",
+      "bytes": 948,
+      "sha256": "82df7c9c788c2df7854a203702abcebacd271eed943344763da87e903987f38b"
+    },
+    {
+      "path": "tests/fixtures/r20-central-npc-baseline.json",
+      "bytes": 3513,
+      "sha256": "2def7e10f20921f6410beecdda60a9a942a173cc25cf1fd85df1999bd4cf41f4"
+    },
+    {
+      "path": "tests/fixtures/r20-central-npc-before.json.gz",
+      "bytes": 315221,
+      "sha256": "be8933949f8cb4f13eb49424a96ce4d0ff690989450f998be7e07027b980a822"
+    },
+    {
+      "path": "tests/fixtures/r20-late-realms-canonical-before.json.gz",
+      "bytes": 3917765,
+      "sha256": "ae163e9c187419b906ed6ee2220beff77e43fe9d21afbdfbe98df09a6ccb3b21"
+    },
+    {
+      "path": "tests/fixtures/r20-late-realms-catalog-before.json.gz",
+      "bytes": 100900,
+      "sha256": "d27d5fea37a9c7a310b85f3c63603b3e0230b98f97deb51f49364b91be749b8c"
+    },
+    {
+      "path": "tests/fixtures/r20-late-realms-html-before.json.gz",
+      "bytes": 84824,
+      "sha256": "d43b6b21307af51649f8fc3a9db922c3faa9df7977357ad6abc5fd8ddbb98be2"
+    },
+    {
+      "path": "tests/fixtures/r20-north-sea-npc-baseline.json.gz",
+      "bytes": 95962,
+      "sha256": "4252c75a2542a00c20fade306c49f4bf78fdd810ebb26a26b4c58aa7b08b9ea2"
+    },
+    {
+      "path": "tests/fixtures/r20-north-sea-npc-canonical-before.json.gz",
+      "bytes": 1837921,
+      "sha256": "3597a72fb04b157de13949f2f99244f1d8be19239858a4028cda5b6f74628685"
+    },
+    {
+      "path": "tests/fixtures/remaining-material-positive.json",
+      "bytes": 89798,
+      "sha256": "195dee32eae026816a18d5e08a2eaa7ddf28addaa73dcd9ffa279c93bac7b6d7"
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-baseline.json",
+      "bytes": 19172,
+      "sha256": "9cb9ac8a37d35f075389bf2a4261ec29fe6d9071c81815fd260c83de3ad0767b"
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-canonical-before.json",
+      "bytes": 93279,
+      "sha256": "ebff31624ea44d6ee89637994f76bc689ea023d2da8c4d84211bcd2e4cd5aebd"
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-baseline.json",
+      "bytes": 19351,
+      "sha256": "697fdc26f9a2b23074824e4b3605fc094a68a40522741c10b6c72443cf2a0559"
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-canonical-before.json",
+      "bytes": 101915,
+      "sha256": "b1d9e7aa19f8eaf3800943b6ecd5f53bd20a71104a5e8bf9aacc019b4282cd1f"
+    },
+    {
+      "path": "tests/fixtures/site-battlefield-side-baseline.json",
+      "bytes": 20184,
+      "sha256": "f7bf5ee59c967a0983e6aeac002da0fe6ca789710fb07b395ef1328beab235b2"
+    },
+    {
+      "path": "tests/fixtures/site-battlefield-side-canonical-before.json",
+      "bytes": 83607,
+      "sha256": "0434cc8ba498a765af4964bb740ceab51de3526f36784cc4ced3a28054508ade"
+    },
+    {
+      "path": "tests/fixtures/site-ember-side-baseline.json",
+      "bytes": 19394,
+      "sha256": "14326bc42c7130dc6aa8053717e783f9c676220bdcfdd0836df709be16fc233c"
+    },
+    {
+      "path": "tests/fixtures/site-ember-side-canonical-before.json",
+      "bytes": 72285,
+      "sha256": "10843306a90b3d403b401860d6539257b4107dc49e1920f14f40e6ef400472eb"
+    },
+    {
+      "path": "tests/fixtures/site-forest-side-baseline.json",
+      "bytes": 19397,
+      "sha256": "d594cf5b2bd71d299ca7454405bd1fe7fe09b2a3af8fcd4a1403b472f852bc36"
+    },
+    {
+      "path": "tests/fixtures/site-forest-story-baseline.json",
+      "bytes": 13120,
+      "sha256": "36abec826341c052eb7ec2b7d4473f282d993e8c21f1005c9648395e66292d00"
+    },
+    {
+      "path": "tests/fixtures/site-glacier-side-baseline.json",
+      "bytes": 19454,
+      "sha256": "de66e883443b15cf24942d876689484649392712649ce8bdc4d472af52332f49"
+    },
+    {
+      "path": "tests/fixtures/site-glacier-side-canonical-before.json",
+      "bytes": 74838,
+      "sha256": "1b8e538df4272e4a05fc40077e813e3a46d68b66cac4a55e074bdcb181e82091"
+    },
+    {
+      "path": "tests/fixtures/site-mountain-side-baseline.json",
+      "bytes": 19367,
+      "sha256": "378ea57712ac5f9c69358ebd7085855823e9bf14a1a1c3dc13e7afc6ae2b6bba"
+    },
+    {
+      "path": "tests/fixtures/site-mountain-side-canonical-before.json",
+      "bytes": 64148,
+      "sha256": "f5010b15d2c3b3f4757a30adb2de3ba7f9255768ee43420bc6f5c3ae2de9747f"
+    },
+    {
+      "path": "tests/fixtures/site-mountain-story-baseline.json",
+      "bytes": 12210,
+      "sha256": "98f2675aba005bd3b139d2341e6371818bc2ab78311b1e0f9b96043fa7898f81"
+    },
+    {
+      "path": "tests/fixtures/site-sea-side-baseline.json",
+      "bytes": 18993,
+      "sha256": "98dcb4a3f917a0fb69bd46d1578b041af8fe5e872f88321eb7fe028f2bba0b6f"
+    },
+    {
+      "path": "tests/fixtures/site-sea-side-canonical-before.json",
+      "bytes": 78846,
+      "sha256": "835ed70fc09709a552bfb0d43007913b26d64e75a3179d3803269823558cb3a0"
+    },
+    {
+      "path": "tests/fixtures/site-seven-chapter-baseline.json",
+      "bytes": 84773,
+      "sha256": "b1c29bfb0854a72c96359fa847360811f9dd7281a23aca5873b17f214af93866"
+    },
+    {
+      "path": "tests/fixtures/site-shadow-side-baseline.json",
+      "bytes": 19370,
+      "sha256": "14d87b872730942ad665aeb1c85ba171eab37a5a7de407bfc317a2128a7bbcfe"
+    },
+    {
+      "path": "tests/fixtures/site-shadow-side-canonical-before.json",
+      "bytes": 74166,
+      "sha256": "76c6c8670cfe34203e973f019c97524b1f46ca0ce4213c3a800f6e569825e5b2"
+    },
+    {
+      "path": "tests/fixtures/site-valley-side-baseline.json",
+      "bytes": 19237,
+      "sha256": "aa505c681779cc1ced9cc0e9b6d01bd33a7bae5948e82754a324196889ea31a1"
+    },
+    {
+      "path": "tests/fixtures/site-valley-side-canonical-before.json",
+      "bytes": 71857,
+      "sha256": "ead0e789ea499f5b43d77391d2ee9d930ad18be2fc2a08e7646a31c8567809b9"
+    },
+    {
+      "path": "tests/fixtures/site-valley-story-baseline.json",
+      "bytes": 11885,
+      "sha256": "bedff273fcec97f21c9f82569319d260c4aa5c5694ce8a3a05037a0d6cff672c"
+    },
+    {
+      "path": "tests/fixtures/site-village-community-npc-baseline.json",
+      "bytes": 1072,
+      "sha256": "d94fccf1d8f181515deb82b4f435ded2866bbf7a93004e10a91e46c0b3cb7917"
+    },
+    {
+      "path": "tests/fixtures/site-village-community-npc-before.json.gz",
+      "bytes": 94504,
+      "sha256": "07a488db8d84e82e9c3d602567c64d41aaf705ff6efba9e7d7e8bd322ff26f4b"
+    },
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-baseline.json",
+      "bytes": 206707,
+      "sha256": "d86bd4e80695d28948484739d36e190d85df8ab1a2e4b07fe2dabb69f6ef28ec"
+    },
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-canonical-before.json.gz",
+      "bytes": 101157,
+      "sha256": "9b072919243f10551a155d9453e424daa377f4a3b1b867d0ce84260a2b9bbbe1"
+    },
+    {
+      "path": "tests/fixtures/site-village-side-baseline.json",
+      "bytes": 87481,
+      "sha256": "dd904e811729d125a315242a9621d8dcc3c303fefda42cc28ca7939b2b30110c"
+    },
+    {
+      "path": "tests/fixtures/site-village-side-canonical-before.json",
+      "bytes": 56902,
+      "sha256": "455c8efb85eaea32d522b89eee4d543a864e5459bb9ad7d51d8810f7e88f2f3b"
+    },
+    {
+      "path": "tests/fixtures/site-village-story-baseline.json",
+      "bytes": 12642,
+      "sha256": "f23ef08631b8903d46075155ec1e0857dbb1a037405d04a8cec46bb534f6246e"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-base.json",
+      "bytes": 15122,
+      "sha256": "cac20675ce4ee2bfaf0e37e6b033ae413fd536e320dd1991e4f57c1f31517962"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-evidence.json",
+      "bytes": 1982,
+      "sha256": "394a815ef16192193c34efc6425070d5350133c9bff3b48873a9119a11f3f0e8"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-loadout.json",
+      "bytes": 16804,
+      "sha256": "f9e8bde7de84916428254daa73803db2f7e3448c7a6437d5f4e8c8f6cc29c2ce"
+    },
+    {
+      "path": "tests/fixtures/sites-beta-cultivation-a69dd2d.json",
+      "bytes": 457364,
+      "sha256": "ef7cab76868e6abbb962255be6bf1253b89e0f078196af41e85bc1196751179f"
+    },
+    {
+      "path": "tests/fixtures/skill-art-baseline.json",
+      "bytes": 55706,
+      "sha256": "d3684b67f3c9dde6c0ed743d3721cf8547a01ed82f026b4bfb13391d50837baf"
+    },
+    {
+      "path": "tests/fixtures/system-material-positive-baseline.json",
+      "bytes": 112807,
+      "sha256": "0332ee436de7c130e58a16e1616787a6578c7576e4b4aa7034146d307a7fd454"
+    },
+    {
+      "path": "tests/fixtures/ui-audio-settings-baseline.json",
+      "bytes": 1731,
+      "sha256": "befd24eb8132228c06d57c84f6cda27e1d0c39cc1c16844018c2589a4e1f1099"
+    },
+    {
+      "path": "tests/fixtures/v0.1.0.json",
+      "bytes": 1322,
+      "sha256": "6b5db03e25a090508faf3590c765f93b3afa9962b91cfdefdac4c2f7792d1625"
+    },
+    {
+      "path": "tests/fixtures/v0.2.0-settled.json",
+      "bytes": 2641,
+      "sha256": "2a642797be213e93cd78695da31f60a07bce05bfe8afbd91f6ed346aad7e1147"
+    },
+    {
+      "path": "tests/fixtures/v0.2.0.json",
+      "bytes": 4839,
+      "sha256": "c5404e4fcf75de828f500e02cc1ecb82d7b0bd24a4a77c4ef42ef95c77cc14c3"
+    },
+    {
+      "path": "tests/fixtures/v0.3.0.json",
+      "bytes": 5796,
+      "sha256": "7f3c5c86f34496dd44c89495f86f9a9349f92579f2fb0995133ab108810322e7"
+    },
+    {
+      "path": "tests/fixtures/v0.4.0.json",
+      "bytes": 10133,
+      "sha256": "9ba7d82eacabd19b1358f04b47e6a933d4270543335c92b41003ec066e705acf"
+    }
+  ]
+}

@@ -1,0 +1,955 @@
+{
+  "taskId": "SITE-BREAKTHROUGH-RECEIPT-REVIEW-FIXES-R15",
+  "generatedAt": "2026-12-11T05:48:31.680Z",
+  "baseSha": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+  "sourceBinding": "Component over reviewed parallel tip; candidate runtime/test hashes identify the tested changes before commit.",
+  "status": "VERIFIED_NODE_COMPONENT",
+  "releaseStatus": "PENDING",
+  "originalCommits": [
+    "8bf86b03dc0a4fbc22e5395c86d904643d7e6432",
+    "b89a090b66c6f735a8fc656a5ca737b4ba467a30"
+  ],
+  "optionalVisualCommit": "c917b7528fbb10c3f6bcdc15ecbd97be9feaf3ac",
+  "dependencies": [
+    "Retain AUTO-02 Qi-reserve component bef13abaa7df079d7a3dc36e32905eced2f149f9 or its integrated equivalent.",
+    "Optional glow requires separately reviewed skillFxBudget/skill-effects presentation owner.",
+    "Root integration/browser gates and release/cache binding remain pending."
+  ],
+  "sourceFiles": [
+    {
+      "path": "dist/game/breakthrough-receipts.js",
+      "sha256": "53fb799bb4d1be203bb6f52a1e7e46b69699f243c4cd5dfda5eee73ec232f1f5",
+      "baseSHA256": "febc19440825a4914a10cb096e63b267c86cab62f163f39b3e722554da8039c3"
+    },
+    {
+      "path": "dist/ui/cultivate-view.js",
+      "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac",
+      "baseSHA256": "5f83d180d14abbf4c9a89703fd0e61c3dcbb68d026f580d14ebe03459615f1d5"
+    },
+    {
+      "path": "tests/site-breakthrough-receipt-review.test.js",
+      "sha256": "69cb5e1e73b108f3182441069ccbad18b7feebee3e3cdc8bd19af3288247d673"
+    },
+    {
+      "path": "docs/master-v32/R15_BREAKTHROUGH_RECEIPT_REVIEW.md",
+      "sha256": "daf981f397535331c65369ccfe20104ed3f5d0929f76d889a313bc7019b625e7"
+    }
+  ],
+  "unchangedOwners": [
+    {
+      "path": "dist/game/engine.js",
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/validate-dao.js",
+      "sha256": "91ecb39917ddbf47332746a9d1b43cca4a5deb8ec143173f85b2dd6cdbb7a346",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/optimization/budget.js",
+      "sha256": "8c6e9af76314f0df1e3f76d0a519d1f0dfae91a233358974cf647ea5df72df05",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/optimization/automation.js",
+      "sha256": "68934ab6b93a25aab4d977bba2c5b2884070c513e723730a2acd495c9942c1f3",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/settle.js",
+      "sha256": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/ui/cultivation-actions.js",
+      "sha256": "7cd8c7c3581e764ffb6365f5056c0581e196091c531dc26f7de42f5ceaf7825b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/ui/breakthrough-effects.js",
+      "sha256": "67d76732bce4cf27ba6a71516e975ace71f2dedb325a761a1b25f7cfaa6bd00d",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/app.js",
+      "sha256": "4c094adf8b6c396e3eadbed1e78debf87d3e186699ef20b3b5f980781b51be0d",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "counterexamples": [
+    {
+      "path": "docs/master-v32/evidence/R15_RECEIPT_REVIEW_COUNTEREXAMPLES.json",
+      "sha256": "6b642ab4b1c51c18db0725937e2145f4469a72993f25be790eaf592761cd0135",
+      "preservedOriginalBytes": true
+    },
+    {
+      "path": "docs/master-v32/evidence/R15_RECEIPT_READER_BOUNDARIES.json",
+      "sha256": "6acc9e4592afb9f274972a20c6e131557abac7ed4c4032e6f48b1fe4e4734b81",
+      "preservedOriginalBytes": true
+    }
+  ],
+  "invariants": [
+    {
+      "id": "CAPTURE-01",
+      "status": "VERIFIED_ALTERNATIVE_OWNER",
+      "conclusion": "Validated dao.breakthroughs in an isolated character draft replaces the proposed transient collector. No new collector is required.",
+      "evidence": "existing original receipt tests; reader/source audit"
+    },
+    {
+      "id": "CAPTURE-02",
+      "status": "VERIFIED_SOURCE_AND_REUSED_BROWSER",
+      "conclusion": "No producer-side event bus; UI reads the character after the writer resolves at transaction completion.",
+      "evidence": "app mutate/remember/refresh; existing committed glow browser group"
+    },
+    {
+      "id": "CAPTURE-03",
+      "status": "VERIFIED_NEW_NODE",
+      "conclusion": "Both an excess-price draft and a strict-reader-failed draft contain an actual successful receipt, yet leave every parent field unchanged.",
+      "evidence": "a real canonical receipt in a rejected budget draft cannot leak into the parent state"
+    },
+    {
+      "id": "CAPTURE-04",
+      "status": "VERIFIED_NEW_NODE",
+      "conclusion": "Multiple accepted AUTO drafts retain distinct per-owner IDs and canonical order.",
+      "evidence": "multiple accepted AUTO drafts in one advance have distinct identities and identical uneven-partition state"
+    },
+    {
+      "id": "COMMIT-01",
+      "status": "REUSED_SOURCE_BOUND_BROWSER",
+      "conclusion": "Late quota failure, entire-envelope rollback and lost writer guard are covered by the parallel branch report; no new browser execution is claimed.",
+      "evidence": "R14 failed commits and writer takeover roll back preparation, payment and both receipt layers"
+    },
+    {
+      "id": "COMMIT-02",
+      "status": "REUSED_BROWSER_AND_NEW_NODE",
+      "conclusion": "Duplicate operations do not execute callbacks. Imported owners cannot replay historical requests, and import/render never performs the canonical action.",
+      "evidence": "R14 import preserves receipt metadata and unknown fields while a future primary never falls back; minimum selector 6 round-trips while actual input grade 6 and future namespaces remain refused"
+    },
+    {
+      "id": "IDENTITY-01",
+      "status": "VERIFIED_NODE_AND_REUSED_BROWSER",
+      "conclusion": "Same-timestamp and same-advance attempts use distinct explicit owner revision/serial IDs, not timestamps, logs or DB revision.",
+      "evidence": "legacy boolean calls and several attempts at the same timestamp each produce a distinct canonical receipt; multiple accepted AUTO drafts in one advance have distinct identities and identical uneven-partition state"
+    },
+    {
+      "id": "IDENTITY-02",
+      "status": "SCOPED_WITH_EXPLICIT_RESTORE_LIMIT",
+      "conclusion": "IDs are scoped to current saved lineage. Full snapshot rewind can restore old owner counters/IDs; no cumulative realm or resource duplication was shown. Recovery resets presentation. No global uniqueness claim.",
+      "evidence": "evidence/R15_RECEIPT_READER_BOUNDARIES.json"
+    },
+    {
+      "id": "SETTLE-01",
+      "status": "VERIFIED_NEW_NODE",
+      "conclusion": "Committed first-slice receipts survive interruption; resume matches uninterrupted state and replay changes nothing.",
+      "evidence": "offline slice interruption retains committed owner receipts and resume/replay never creates duplicates"
+    },
+    {
+      "id": "GAMEPLAY-01",
+      "status": "VERIFIED_AFFECTED_NODE",
+      "conclusion": "Existing canonical costs/RNG/Boolean callers retain the frozen Beta and related controls. Actual input grades remain1..5; valid AUTO selector6 is restored.",
+      "evidence": "173/173 affected tests; two corrected runtime hunks only"
+    },
+    {
+      "id": "PREPARE-01",
+      "status": "VERIFIED_NODE_AND_REUSED_BROWSER",
+      "conclusion": "Prepare/stabilize do not grant rewards; same explicit request is idempotent and stale owner/revision/quote/lot rejects before extra debit. Selected-grade panel now agrees with the actual request.",
+      "evidence": "existing19 receipt tests and new grade3/5 prepared-panel regressions"
+    }
+  ],
+  "baselineOriginalTests": {
+    "localOnlyPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/core-breakthrough/resume-r14-receipts-existing.tap",
+    "sha256": "c3595dec351f2fce7563b611b00b761ceca1fd9a2745065ba651ef299ee7d0a9",
+    "tests": 19,
+    "pass": 19,
+    "fail": 0,
+    "cases": [
+      {
+        "name": "prepare/attempt/stabilize uses the original debit once, preserves remainder and duplicate tx has no second effect",
+        "status": "PASSED"
+      },
+      {
+        "name": "legacy boolean calls and several attempts at the same timestamp each produce a distinct canonical receipt",
+        "status": "PASSED"
+      },
+      {
+        "name": "failed real gate consumes the original grade/pity/Qi once, and replay neither rolls RNG nor retries",
+        "status": "PASSED"
+      },
+      {
+        "name": "canonical receipts identify exact loose, marked and unmarked pill inputs without changing their existing consumption order",
+        "status": "PASSED"
+      },
+      {
+        "name": "phase and rendered attempt use the prepared minGrade after reload even with a cheaper eligible lot present",
+        "status": "PASSED"
+      },
+      {
+        "name": "the actual legacy attempt chain grants no items and its observation agrees with exact receipt debits on every branch",
+        "status": "PASSED"
+      },
+      {
+        "name": "changed quote, grade, mark, character, revision or superseded stage rejects without additional debit or RNG",
+        "status": "PASSED"
+      },
+      {
+        "name": "growing balances do not invalidate a quote while missing funds or invalid preparation are non-mutating",
+        "status": "PASSED"
+      },
+      {
+        "name": "prepared metadata never blocks existing engine automation and automatic partitions keep exact receipts",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 calls the canonical engine owner through the existing budget transaction",
+        "status": "PASSED"
+      },
+      {
+        "name": "an existing preparation never bypasses automatic Qi, stone or pill reserves",
+        "status": "PASSED"
+      },
+      {
+        "name": "reviewed personal-goal breakthrough uses the same receipt owner and its preview never commits a receipt",
+        "status": "PASSED"
+      },
+      {
+        "name": "a previous unacknowledged receipt cannot invalidate a newer preparation, including after reload",
+        "status": "PASSED"
+      },
+      {
+        "name": "bounded monotonic receipt identities cannot be reused after eviction with an old request",
+        "status": "PASSED"
+      },
+      {
+        "name": "serialization/import preview preserve receipts and extension fields; importing never replays or grants a historical attempt",
+        "status": "PASSED"
+      },
+      {
+        "name": "future receipt policy in primary refuses read/import and never falls back to a valid older backup",
+        "status": "PASSED"
+      },
+      {
+        "name": "strict reader rejects duplicate or out-of-order preparation/receipt identities and inconsistent input lots",
+        "status": "PASSED"
+      },
+      {
+        "name": "real cultivation controller traverses three inline steps without popups; stale character actions fail before engine execution",
+        "status": "PASSED"
+      },
+      {
+        "name": "settlement retry of the same attempt returns receipt without duplicate-loop or another cost",
+        "status": "PASSED"
+      }
+    ]
+  },
+  "baselineNewTests": {
+    "localOnlyPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/resume-r14-receipts/fix-baseline.tap",
+    "sha256": "f9edfb6d6124303b11c53ce996148addb4fcd3025ba77867cb2c55722bfb10ec",
+    "tests": 10,
+    "pass": 3,
+    "fail": 7,
+    "cases": [
+      {
+        "name": "reader-valid AUTO minimum selector 6 still runs a pill-free minor gate: online",
+        "status": "FAILED"
+      },
+      {
+        "name": "reader-valid AUTO minimum selector 6 still runs a pill-free minor gate: offline",
+        "status": "FAILED"
+      },
+      {
+        "name": "selector 6 preserves material-only novice gates without creating a quality-six item",
+        "status": "FAILED"
+      },
+      {
+        "name": "selector 6 leaves optional pills untouched and still refuses a required pill gate",
+        "status": "FAILED"
+      },
+      {
+        "name": "the entire prepared quote shows the same chance and input grade as the actual attempt: 3",
+        "status": "FAILED"
+      },
+      {
+        "name": "the entire prepared quote shows the same chance and input grade as the actual attempt: 5",
+        "status": "FAILED"
+      },
+      {
+        "name": "minimum selector 6 round-trips while actual input grade 6 and future namespaces remain refused",
+        "status": "FAILED"
+      },
+      {
+        "name": "a real canonical receipt in a rejected budget draft cannot leak into the parent state",
+        "status": "PASSED"
+      },
+      {
+        "name": "multiple accepted AUTO drafts in one advance have distinct identities and identical uneven-partition state",
+        "status": "PASSED"
+      },
+      {
+        "name": "offline slice interruption retains committed owner receipts and resume/replay never creates duplicates",
+        "status": "PASSED"
+      }
+    ]
+  },
+  "focused": {
+    "localOnlyPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/resume-r14-receipts/fix-focused.tap",
+    "sha256": "e6fd2f2a38e56563bb9c1168596d94a9e8f161720f352b6b288780992ec16eb3",
+    "tests": 29,
+    "pass": 29,
+    "fail": 0,
+    "cases": [
+      {
+        "name": "prepare/attempt/stabilize uses the original debit once, preserves remainder and duplicate tx has no second effect",
+        "status": "PASSED"
+      },
+      {
+        "name": "legacy boolean calls and several attempts at the same timestamp each produce a distinct canonical receipt",
+        "status": "PASSED"
+      },
+      {
+        "name": "failed real gate consumes the original grade/pity/Qi once, and replay neither rolls RNG nor retries",
+        "status": "PASSED"
+      },
+      {
+        "name": "canonical receipts identify exact loose, marked and unmarked pill inputs without changing their existing consumption order",
+        "status": "PASSED"
+      },
+      {
+        "name": "phase and rendered attempt use the prepared minGrade after reload even with a cheaper eligible lot present",
+        "status": "PASSED"
+      },
+      {
+        "name": "the actual legacy attempt chain grants no items and its observation agrees with exact receipt debits on every branch",
+        "status": "PASSED"
+      },
+      {
+        "name": "changed quote, grade, mark, character, revision or superseded stage rejects without additional debit or RNG",
+        "status": "PASSED"
+      },
+      {
+        "name": "growing balances do not invalidate a quote while missing funds or invalid preparation are non-mutating",
+        "status": "PASSED"
+      },
+      {
+        "name": "prepared metadata never blocks existing engine automation and automatic partitions keep exact receipts",
+        "status": "PASSED"
+      },
+      {
+        "name": "AUTO-02 calls the canonical engine owner through the existing budget transaction",
+        "status": "PASSED"
+      },
+      {
+        "name": "an existing preparation never bypasses automatic Qi, stone or pill reserves",
+        "status": "PASSED"
+      },
+      {
+        "name": "reviewed personal-goal breakthrough uses the same receipt owner and its preview never commits a receipt",
+        "status": "PASSED"
+      },
+      {
+        "name": "a previous unacknowledged receipt cannot invalidate a newer preparation, including after reload",
+        "status": "PASSED"
+      },
+      {
+        "name": "bounded monotonic receipt identities cannot be reused after eviction with an old request",
+        "status": "PASSED"
+      },
+      {
+        "name": "serialization/import preview preserve receipts and extension fields; importing never replays or grants a historical attempt",
+        "status": "PASSED"
+      },
+      {
+        "name": "future receipt policy in primary refuses read/import and never falls back to a valid older backup",
+        "status": "PASSED"
+      },
+      {
+        "name": "strict reader rejects duplicate or out-of-order preparation/receipt identities and inconsistent input lots",
+        "status": "PASSED"
+      },
+      {
+        "name": "real cultivation controller traverses three inline steps without popups; stale character actions fail before engine execution",
+        "status": "PASSED"
+      },
+      {
+        "name": "settlement retry of the same attempt returns receipt without duplicate-loop or another cost",
+        "status": "PASSED"
+      },
+      {
+        "name": "reader-valid AUTO minimum selector 6 still runs a pill-free minor gate: online",
+        "status": "PASSED"
+      },
+      {
+        "name": "reader-valid AUTO minimum selector 6 still runs a pill-free minor gate: offline",
+        "status": "PASSED"
+      },
+      {
+        "name": "selector 6 preserves material-only novice gates without creating a quality-six item",
+        "status": "PASSED"
+      },
+      {
+        "name": "selector 6 leaves optional pills untouched and still refuses a required pill gate",
+        "status": "PASSED"
+      },
+      {
+        "name": "the entire prepared quote shows the same chance and input grade as the actual attempt: 3",
+        "status": "PASSED"
+      },
+      {
+        "name": "the entire prepared quote shows the same chance and input grade as the actual attempt: 5",
+        "status": "PASSED"
+      },
+      {
+        "name": "minimum selector 6 round-trips while actual input grade 6 and future namespaces remain refused",
+        "status": "PASSED"
+      },
+      {
+        "name": "a real canonical receipt in a rejected budget draft cannot leak into the parent state",
+        "status": "PASSED"
+      },
+      {
+        "name": "multiple accepted AUTO drafts in one advance have distinct identities and identical uneven-partition state",
+        "status": "PASSED"
+      },
+      {
+        "name": "offline slice interruption retains committed owner receipts and resume/replay never creates duplicates",
+        "status": "PASSED"
+      }
+    ]
+  },
+  "affected": {
+    "localOnlyPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/resume-r14-receipts/fix-affected.tap",
+    "sha256": "e06ece4a53c4a68ea68819cb44a0efea2532f884dde993ee7c90f3b425851981",
+    "tests": 173,
+    "pass": 173,
+    "fail": 0
+  },
+  "affectedCommand": "node --test --test-reporter=tap tests/site-breakthrough-receipt-review.test.js tests/breakthrough-receipts.test.js tests/site-breakthrough-effects.test.js tests/sites-beta-cultivation-parity.test.js tests/sites-cultivation-ui.test.js tests/sites-beta-gameplay.test.js tests/breakthrough-rules.test.js tests/site-opt-material-integrity.test.js tests/sites-cultivation-data.test.js tests/sites-beta-storage-offline.test.js",
+  "existingBrowserEvidence": {
+    "status": "INSPECTED_EXISTING_REPORT_NOT_RERUN",
+    "reportGitRef": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+    "reportPath": "docs/master-v32/SITE_R4_R14_BROWSER_QA.json",
+    "reportSHA256": "5793015d4f89bec795ad5612f241ff312d9b26973c139a2b7cd7f781e21827b5",
+    "actualReportedSource": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+    "startSource": {
+      "sha256": "e82e4a3f70f99645df2936261a3a38301a5569fca93a31065c8b6ae7aea6feaa",
+      "files": 638
+    },
+    "endSource": {
+      "sha256": "e82e4a3f70f99645df2936261a3a38301a5569fca93a31065c8b6ae7aea6feaa",
+      "files": 638
+    },
+    "runtimeAndHelperUnchangedBetweenReportedSourceAndReviewedTip": true,
+    "helperPath": "qa/r14-breakthrough-browser.js",
+    "helperSHA256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78",
+    "groups": [
+      {
+        "name": "R14 three-step rendered controls persist exact payments and reject stale or replayed attempts",
+        "status": "PASS",
+        "details": {
+          "realIndexedDB": true,
+          "renderedControllers": true,
+          "cases": [
+            {
+              "kind": "novice",
+              "success": true,
+              "from": {
+                "stage": 0,
+                "level": 0
+              },
+              "to": {
+                "stage": 1,
+                "level": 1
+              },
+              "spent": {
+                "qi": "0",
+                "stones": "0",
+                "items": {
+                  "herb": 1
+                },
+                "inputs": [
+                  {
+                    "id": "herb",
+                    "count": 1,
+                    "pool": "counted",
+                    "grade": null,
+                    "mark": null
+                  }
+                ]
+              },
+              "serial": 1,
+              "widths": [
+                {
+                  "phase": "prepare",
+                  "width": 320
+                },
+                {
+                  "phase": "prepare",
+                  "width": 375
+                },
+                {
+                  "phase": "attempt",
+                  "width": 320
+                },
+                {
+                  "phase": "attempt",
+                  "width": 375
+                },
+                {
+                  "phase": "stabilize",
+                  "width": 320
+                },
+                {
+                  "phase": "stabilize",
+                  "width": 375
+                }
+              ],
+              "staleQuoteAborted": true,
+              "replayUnchanged": true,
+              "secondDocumentRead": true
+            },
+            {
+              "kind": "minor",
+              "success": true,
+              "from": {
+                "stage": 2,
+                "level": 11
+              },
+              "to": {
+                "stage": 2,
+                "level": 12
+              },
+              "spent": {
+                "qi": "315183",
+                "stones": "1",
+                "items": {},
+                "inputs": []
+              },
+              "serial": 1,
+              "widths": [
+                {
+                  "phase": "prepare",
+                  "width": 320
+                },
+                {
+                  "phase": "prepare",
+                  "width": 375
+                },
+                {
+                  "phase": "attempt",
+                  "width": 320
+                },
+                {
+                  "phase": "attempt",
+                  "width": 375
+                },
+                {
+                  "phase": "stabilize",
+                  "width": 320
+                },
+                {
+                  "phase": "stabilize",
+                  "width": 375
+                }
+              ],
+              "staleQuoteAborted": true,
+              "replayUnchanged": true,
+              "secondDocumentRead": true
+            },
+            {
+              "kind": "gate-success",
+              "success": true,
+              "from": {
+                "stage": 8,
+                "level": 60
+              },
+              "to": {
+                "stage": 9,
+                "level": 1
+              },
+              "spent": {
+                "qi": "26923913",
+                "stones": "17",
+                "items": {
+                  "foundationGatePill": 1
+                },
+                "inputs": [
+                  {
+                    "id": "foundationGatePill",
+                    "count": 1,
+                    "pool": "graded",
+                    "grade": 3,
+                    "mark": 4
+                  }
+                ]
+              },
+              "serial": 1,
+              "widths": [
+                {
+                  "phase": "prepare",
+                  "width": 320
+                },
+                {
+                  "phase": "prepare",
+                  "width": 375
+                },
+                {
+                  "phase": "attempt",
+                  "width": 320
+                },
+                {
+                  "phase": "attempt",
+                  "width": 375
+                },
+                {
+                  "phase": "stabilize",
+                  "width": 320
+                },
+                {
+                  "phase": "stabilize",
+                  "width": 375
+                }
+              ],
+              "staleQuoteAborted": true,
+              "replayUnchanged": true,
+              "secondDocumentRead": true
+            },
+            {
+              "kind": "gate-failure",
+              "success": false,
+              "from": {
+                "stage": 8,
+                "level": 60
+              },
+              "to": {
+                "stage": 8,
+                "level": 60
+              },
+              "spent": {
+                "qi": "1346195",
+                "stones": "17",
+                "items": {
+                  "foundationGatePill": 1
+                },
+                "inputs": [
+                  {
+                    "id": "foundationGatePill",
+                    "count": 1,
+                    "pool": "graded",
+                    "grade": 3,
+                    "mark": 4
+                  }
+                ]
+              },
+              "serial": 1,
+              "widths": [
+                {
+                  "phase": "prepare",
+                  "width": 320
+                },
+                {
+                  "phase": "prepare",
+                  "width": 375
+                },
+                {
+                  "phase": "attempt",
+                  "width": 320
+                },
+                {
+                  "phase": "attempt",
+                  "width": 375
+                },
+                {
+                  "phase": "stabilize",
+                  "width": 320
+                },
+                {
+                  "phase": "stabilize",
+                  "width": 375
+                }
+              ],
+              "staleQuoteAborted": true,
+              "replayUnchanged": true,
+              "secondDocumentRead": true
+            }
+          ],
+          "fixture": "Resources, stage and gate prerequisites are provisioned; gate success uses existing pity and failure uses a fixed engine seed. Reload means a new IndexedDB read plus strict reader and a second browser document read. This is not a natural-progression or full-app click journey."
+        }
+      },
+      {
+        "name": "R14 failed commits and writer takeover roll back preparation, payment and both receipt layers",
+        "status": "PASS",
+        "details": {
+          "realIndexedDB": true,
+          "aborts": [
+            {
+              "operationId": "r14-prepare-abort",
+              "handlerRan": true,
+              "realTransactionAbort": true,
+              "entireEnvelopeUnchanged": true
+            },
+            {
+              "operationId": "r14-attempt-abort",
+              "handlerRan": true,
+              "realTransactionAbort": true,
+              "entireEnvelopeUnchanged": true
+            }
+          ],
+          "quotaIsInjected": true,
+          "failedCharacterPutQueuedBeforeAbort": true,
+          "operationReceiptRetryAppliedOnce": true,
+          "canonicalSerial": 1,
+          "separateTopLevelWriterTakeover": true,
+          "staleWriterHandlerNotCalled": true
+        }
+      },
+      {
+        "name": "R14 automatic attempts at one timestamp keep distinct receipts and exact partitioned save state",
+        "status": "PASS",
+        "details": {
+          "realIndexedDB": true,
+          "attempts": 3,
+          "sameTimestamp": 1796966548985,
+          "ids": [
+            "break/4",
+            "break/3",
+            "break/2"
+          ],
+          "partitions": [
+            1,
+            137,
+            500,
+            1000
+          ],
+          "wholeCharacterCompared": true,
+          "normalizedOnly": "Fixture character id and its owned receipt/signature owner fields",
+          "stalePreparationAborted": true,
+          "fixture": "Three herbs and no next-stage material bound the existing automatic engine to three novice attempts. No new scheduler or natural-progression claim."
+        }
+      },
+      {
+        "name": "R14 import preserves receipt metadata and unknown fields while a future primary never falls back",
+        "status": "PASS",
+        "details": {
+          "realIndexedDB": true,
+          "saveVersion": 8,
+          "databaseVersion": 3,
+          "unknownFieldsPreserved": [
+            "character",
+            "ledger",
+            "preparation",
+            "receipt"
+          ],
+          "importCreatedSeparateIdentity": true,
+          "sourceTextArchived": true,
+          "importCannotReplay": true,
+          "futurePolicy": 2,
+          "refusals": [
+            "readSave",
+            "selectCopy",
+            "previewImport",
+            "importSlot",
+            "editSlot"
+          ],
+          "validBackupUnused": true,
+          "futurePrimaryAndArchivesUnchanged": true
+        }
+      },
+      {
+        "name": "R14 committed breakthrough glow is bounded, replay-safe and silent under motion or budget suppression",
+        "status": "PASS",
+        "details": {
+          "realIndexedDB": true,
+          "actualDOM": true,
+          "actualCSS": true,
+          "actualEngineReceipts": true,
+          "cases": [
+            {
+              "mode": "quality",
+              "width": 320,
+              "emitted": 1,
+              "visiblePeak": 1,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "balanced",
+              "width": 320,
+              "emitted": 1,
+              "visiblePeak": 1,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "economy",
+              "width": 320,
+              "emitted": 0,
+              "visiblePeak": 0,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "motion",
+              "width": 320,
+              "emitted": 0,
+              "visiblePeak": 0,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "reduced",
+              "width": 320,
+              "emitted": 0,
+              "visiblePeak": 0,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "paused",
+              "width": 320,
+              "emitted": 0,
+              "visiblePeak": 0,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "failure",
+              "width": 320,
+              "emitted": 0,
+              "visiblePeak": 0,
+              "staticSummary": true,
+              "receiptSuccess": false,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "quality",
+              "width": 375,
+              "emitted": 1,
+              "visiblePeak": 1,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "balanced",
+              "width": 375,
+              "emitted": 1,
+              "visiblePeak": 1,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "economy",
+              "width": 375,
+              "emitted": 0,
+              "visiblePeak": 0,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "motion",
+              "width": 375,
+              "emitted": 0,
+              "visiblePeak": 0,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "reduced",
+              "width": 375,
+              "emitted": 0,
+              "visiblePeak": 0,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "paused",
+              "width": 375,
+              "emitted": 0,
+              "visiblePeak": 0,
+              "staticSummary": true,
+              "receiptSuccess": true,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "failure",
+              "width": 375,
+              "emitted": 0,
+              "visiblePeak": 0,
+              "staticSummary": true,
+              "receiptSuccess": false,
+              "replayEmitted": 0,
+              "saveEnvelopeUnchanged": true
+            },
+            {
+              "mode": "three-auto-successes-one-commit",
+              "width": 375,
+              "serial": 3,
+              "emitted": 1,
+              "visiblePeak": 1,
+              "importAndCharacterSwitchEmitted": 0
+            }
+          ],
+          "maximumGlowNodes": 1,
+          "timeoutCleanupObserved": true,
+          "staticSummaryRetained": true,
+          "gameStateAndRNGUnchangedByObserver": true,
+          "reducedMotionControl": "Existing document data-ui-motion=reduce, plus context motion flag; OS preference is recorded and required normal for positive-emission cases.",
+          "scope": "Isolated real module and cultivation markup after actual commits; app-level hookup and natural progression are not inferred from this group."
+        }
+      }
+    ],
+    "newCandidateBrowserStatus": "PENDING"
+  },
+  "rollback": {
+    "unpatchedParallelReaderUnsafeForNewSelectorSixReceipt": true,
+    "retain": [
+      "corrected breakthrough-receipts.js",
+      "canonical engine receipt owner",
+      "storage future guard and validate-dao owner",
+      "compatible cultivation command controller and three-step route",
+      "prepared-grade full quote",
+      "AUTO-02 Qi-reserve guard"
+    ],
+    "revertibleWithoutReset": [
+      "optional decorative glow",
+      "compatible text/style/asset presentation"
+    ],
+    "forbiddenShortcut": "Do not reset or rewrite a player envelope, use automatic backup fallback as a lossless rollback, or replace the three-step renderer with a prepare-only legacy button.",
+    "explicitRestoreIdentityScope": "Current saved lineage only; full snapshot restore can reuse an older counter and ID. No global receipt namespace is introduced."
+  },
+  "syntaxAndDiffCheck": "PASSED",
+  "limitations": [
+    "No new actual IndexedDB/browser run of this correction.",
+    "No global receipt uniqueness or globally deduplicated IDs across explicit full snapshot restoration.",
+    "No automatic merge/push or import of unrelated narrative/audio/release commits.",
+    "No full-feature or RELEASED claim from this isolated component."
+  ]
+}

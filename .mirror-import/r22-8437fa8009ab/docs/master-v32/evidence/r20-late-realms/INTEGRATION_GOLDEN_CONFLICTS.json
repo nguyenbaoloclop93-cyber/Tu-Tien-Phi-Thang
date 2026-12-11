@@ -1,0 +1,40 @@
+{
+  "taskId": "SITE-R20-NPC-LATE-REALMS-54",
+  "status": "PARENT_STRICT_NPC_PROJECTION_REQUIRED",
+  "affected": {
+    "localLog": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-late-realms/affected-current.log",
+    "bytes": 24868,
+    "sha256": "4a64dc95bb1a331c6cbe7f74bbdcf834e7c6fa1023ae6a6ed591ede7253f252a",
+    "summary": {
+      "tests": 70,
+      "pass": 61,
+      "fail": 9,
+      "skipped": 0,
+      "duration_ms": 4057.335747
+    },
+    "failedTests": [
+      "abyss side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials (201.317526ms)",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert (727.528463ms)",
+      "altar side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials (37.537023ms)",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert (615.315182ms)",
+      "battlefield side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials (45.716604ms)",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert (603.804584ms)",
+      "the original dedicated portrait references an actual Site NPC and its once-only dialogue quest (154.203891ms)",
+      "the two original portraits remain immutable while additional bindings require real NPCs (206.922614ms)",
+      "Tong An is the existing forest guide and retains his real once-only quest and full NPC contracts (13.322893ms)"
+    ],
+    "status": "FAILED_KNOWN_HISTORICAL_NPC_HASH_CONTRACTS",
+    "qualification": "Executed against the initially reviewed108-line payload before the one-line first-person editorial correction. No affected rerun is claimed; parent owns full combined integration. Final focused suite validates the corrected payload and all state parity."
+  },
+  "observedActualHashes": [
+    "9bea4ead5497edee791509509d3b69f5404c8f2c7f3fe260aa1b498befc42844",
+    "c5edd027dd0cb41de9e6ac371605bd54abf2a23465a6b49f0db91383c5b2d87e"
+  ],
+  "historicalExpectedHashes": [
+    "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+    "dec6908e2270b5eff7d956775ec6fe8b0e14417ce1f2174ed70e58d92101283e"
+  ],
+  "rootCause": "The historical checks intentionally lock all200 NPC dialogue values. Approved54 dialogue changes must be verified and reversed for those old oracles by the parent integration adapter. The unrelated portrait targets and all metadata are unchanged.",
+  "historicalFilesEdited": [],
+  "componentProof": "The independent final component contract verifies all54 exact text payloads,146otherNPCs,200metadata,550quests,110trials,55areas,300enemies before permitting its own inverse projection."
+}

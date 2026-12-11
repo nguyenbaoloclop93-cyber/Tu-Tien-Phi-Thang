@@ -1,0 +1,119 @@
+{
+  "taskId": "SITE-R16-VILLAGE-SIDE-01",
+  "status": "COMPLETED_COMPONENT_INTEGRATION_PENDING",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-village-side-r16",
+  "branch": "development/site-village-side-r16",
+  "BASE_SHA": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "SOURCE_SHA": "d443fc472d65ac6629b1907dae2f6f458b2a1e3e",
+  "HEAD_SHA": "d443fc472d65ac6629b1907dae2f6f458b2a1e3e",
+  "clean": true,
+  "files": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "sha256": "c28b07b60cea46e0bf5ba18e88e1f80e930f9ff6ce65a329ec27265b217a8da5",
+      "bytes": 5487
+    },
+    {
+      "path": "dist/game/site-master/village-side-story-copy.js",
+      "sha256": "5ee1cf55b44a04a544db35b469045a1b2521bb969b8125b4813a854f0463541e",
+      "bytes": 7785
+    },
+    {
+      "path": "docs/master-v32/SITE_VILLAGE_SIDE_STORY_R16.md",
+      "sha256": "7cb7514c4023daf3bf75125939892bd9c36188ea273a09d1408027ccd0a61698",
+      "bytes": 6892
+    },
+    {
+      "path": "docs/master-v32/SITE_VILLAGE_SIDE_STORY_R16_QA.json",
+      "sha256": "64de6a2b5a29c16764550c91353a8b549dbe6120ae14b46327d89ab73c89e0c5",
+      "bytes": 18382
+    },
+    {
+      "path": "docs/master-v32/evidence/village-side-r16/ROOT_EDITORIAL_REVIEW.json",
+      "sha256": "e34ffd0e51f33e5a4a176518b94cd59f4cbb84cacbf2885df4b0397b341ea1de",
+      "bytes": 1770
+    },
+    {
+      "path": "tests/fixtures/site-village-side-baseline.json",
+      "sha256": "dd904e811729d125a315242a9621d8dcc3c303fefda42cc28ca7939b2b30110c",
+      "bytes": 87481
+    },
+    {
+      "path": "tests/fixtures/site-village-side-canonical-before.json",
+      "sha256": "455c8efb85eaea32d522b89eee4d543a864e5459bb9ad7d51d8810f7e88f2f3b",
+      "bytes": 56902
+    },
+    {
+      "path": "tests/helpers/village-side-story-contract.js",
+      "sha256": "407f2b677f3567b6acd8986f1bedd47dbde8e0d4f5f403f867fa2560d8e5ad37",
+      "bytes": 2663
+    },
+    {
+      "path": "tests/helpers/village-side-story-fixture.js",
+      "sha256": "85be819418c19e107d884b44572e1989412ba1a54946d2f1d34ea2cd03333edc",
+      "bytes": 3538
+    },
+    {
+      "path": "tests/site-village-side-story-copy.test.js",
+      "sha256": "bbcc492a34553ca278e3e43a618dafc61219d823e88f1593955d73646df8dbd0",
+      "bytes": 13091
+    }
+  ],
+  "runtimeOwnership": [
+    "dist/game/site-master/village-side-story-copy.js",
+    "dist/game/site-master/campaign-catalog.js narrow import/wrapper only"
+  ],
+  "scope": "30 existing village side names and descriptions; no gameplay, actor, schema or asset edits.",
+  "acceptance": {
+    "focused": "13/13 PASS",
+    "affected": "37/37 PASS",
+    "lint": "363 modules / 1251 imports PASS",
+    "diffCheck": "PASS",
+    "editorial": "6/30 independent root sample verified, no blockers",
+    "actualCanonicalClaims": 30,
+    "questRewardStones": 275,
+    "actualKills": 20,
+    "actualTrialBattles": 9,
+    "replay": "all30 unchanged current",
+    "canonicalFieldDelta": "exactly30 quest-title log.text fields; all remaining state and RNG identical"
+  },
+  "historicalProjection": {
+    "pass": 44,
+    "fail": 6,
+    "status": "INTEGRATION_ADAPTER_REQUIRED",
+    "rootCause": "tests/helpers/seven-chapter-contract.js: all410 outside records retained. Those rows now include this independently verified30-side presentation delta.",
+    "command": "node --test tests/site-village-story-copy.test.js tests/site-forest-story-copy.test.js tests/site-mountain-story-copy.test.js tests/site-valley-story-copy.test.js tests/site-seven-chapter-copy.test.js",
+    "unchangedHistoricalGoldens": true,
+    "owner": "root",
+    "affectedCallers": [
+      "village-story-contract",
+      "forest-story-contract",
+      "mountain-story-contract",
+      "valley-story-contract",
+      "seven-chapter-contract"
+    ],
+    "additionalImporters": [
+      "site-npc-portrait.test.js",
+      "site-npc-storyteller.test.js",
+      "site-boss-portrait.test.js",
+      "site-quest-pins.test.js",
+      "site-r15-browser-fixtures.test.js"
+    ],
+    "requiredNextStep": "Verify village30 and forest30 together against their exact reviewed text payloads and the original330-side baseline before projecting only those60 records for historical main/asset goldens. Do not loosen unknown deltas."
+  },
+  "limitations": [
+    "No actual browser, mobile viewport or IndexedDB observation for this component.",
+    "No full integration PASS: historical main-text projection requires the parent-owned strict village+forest adapter.",
+    "No build/manifest/cache regeneration in an isolated prose component; parent owns final release source.",
+    "No branch push, Site/Vercel deployment, player data mutation, or protected target change performed.",
+    "Tests use synthetic provisioned characters and current handlers; they do not prove natural progression speed or balance."
+  ],
+  "nextSteps": [
+    "Root cherry-picks component, resolve campaign-catalog wrapper alongside forest side wrapper.",
+    "Root verifies all60 approved side presentation deltas against pre-edit330-side and550-mechanics evidence before historical text projection. Keep injected modified-input negative tests meaningful.",
+    "Regenerate release/manifest/cache after all components; run full integration Node/lint/build/Worker gates.",
+    "Add2 bounded actual IndexedDB side-story groups to the next harness with the four producer and two AUTO-item groups; browser remains pending Preview ownership and exact-source freeze."
+  ],
+  "push": "NOT_PERFORMED",
+  "deployment": "NOT_PERFORMED"
+}

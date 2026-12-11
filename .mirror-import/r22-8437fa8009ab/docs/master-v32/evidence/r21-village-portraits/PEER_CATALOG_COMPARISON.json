@@ -1,0 +1,82 @@
+{
+  "taskId": "R21-VILLAGE-PORTRAIT-INDEPENDENT-CATALOG",
+  "status": "VERIFIED_SCOPED",
+  "baseSha": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "baseTree": "8282992b802e6707ff4939388392b2e9582f38e2",
+  "baseline": {
+    "path": "tests/fixtures/r21-village-portrait-baseline.json",
+    "sha256": "f89ccc330675bb0351ec48dbe4225b1814eebc05f8e013d74b66421f77617d3b"
+  },
+  "mappingSha256": "3a8dc1e6f4f2da84590d25b90de5fd0ccb7902b698e5a1becc60ca9f4e67b4f3",
+  "expectedMapSha256": "c39e8670b6f9b028fc68ecedd3080ac02da09122bb6157bf22dff2a36c5034a9",
+  "npcCatalog": {
+    "count": 200,
+    "sha256": "477fdce5097ef76e42eca4d1063f3728dff54f222c9cdd790c1de9000f3cb51f",
+    "unchanged": true
+  },
+  "questCatalog": {
+    "count": 550,
+    "sha256": "dc6662951b27ad0091f49fe7642f317dd375ef026b74b9399f183763a50bc953",
+    "unchanged": true
+  },
+  "changedNpcBindings": [
+    {
+      "id": "master.npc.village.guide",
+      "name": "Lâm An",
+      "previous": "./assets/master/npc-guide-r2.webp",
+      "preferred": "./assets/npc/village-guide-lam-an-v1.webp",
+      "descriptorFallbackExact": true,
+      "htmlOnlyExactAssetMarkerAndSrc": true
+    },
+    {
+      "id": "master.npc.village.herbalist",
+      "name": "Lâm Lan",
+      "previous": "./assets/master/npc-herbalist-r2.webp",
+      "preferred": "./assets/npc/village-herbalist-lam-lan-v1.webp",
+      "descriptorFallbackExact": true,
+      "htmlOnlyExactAssetMarkerAndSrc": true
+    },
+    {
+      "id": "master.npc.village.smith",
+      "name": "Lâm Khôi",
+      "previous": "./assets/master/npc-smith-r2.webp",
+      "preferred": "./assets/npc/village-smith-lam-khoi-v1.webp",
+      "descriptorFallbackExact": true,
+      "htmlOnlyExactAssetMarkerAndSrc": true
+    },
+    {
+      "id": "master.npc.village.keeper",
+      "name": "Lâm Ấn",
+      "previous": "./assets/master/npc-keeper-r2.webp",
+      "preferred": "./assets/npc/village-keeper-lam-an-v1.webp",
+      "descriptorFallbackExact": true,
+      "htmlOnlyExactAssetMarkerAndSrc": true
+    }
+  ],
+  "otherNpcArtAndHtmlUnchanged": 196,
+  "baseRuntimeFiles": 668,
+  "changedExistingRuntimeFiles": [
+    "dist/ui/npc-portrait-map.js"
+  ],
+  "newRuntimeFiles": [
+    "dist/assets/npc/village-guide-lam-an-v1.webp",
+    "dist/assets/npc/village-herbalist-lam-lan-v1.webp",
+    "dist/assets/npc/village-keeper-lam-an-v1.webp",
+    "dist/assets/npc/village-smith-lam-khoi-v1.webp"
+  ],
+  "existingImages": {
+    "count": 431,
+    "svgCount": 377,
+    "allBytesAndHashesUnchanged": true,
+    "manifestSha256": "6af412085ec0641209cbdcd64a85b0fcb0d07fa2ebdc3225530fb27f4cb9bead"
+  },
+  "historicalFixtures": {
+    "count": 12,
+    "allBytesAndHashesUnchanged": true
+  },
+  "sourceCaptureNotReplayed": true,
+  "canonicalTracesNotExecuted": true,
+  "browser": false,
+  "visualReview": "Root-owned; not repeated",
+  "reviewScope": "Independent actual catalog/resolver import and exact Git/file comparison, without using the proposed historical projection helper."
+}

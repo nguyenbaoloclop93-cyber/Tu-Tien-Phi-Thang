@@ -1,0 +1,385 @@
+{
+  "taskId": "R21-INVENTORY-VALUE-INDEPENDENT-REVIEW",
+  "reviewer": "scope_audit",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "recommendation": "Eligible to integrate the bounded R4-15-16 derived sale-estimate correction; full integration/release gates remain with parent.",
+  "baseSha": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+  "candidateBindingKind": "Frozen precommit bytes; commit SHA not yet supplied",
+  "sourceBindings": [
+    {
+      "path": "dist/game/pham-gioi/inventory-value.js",
+      "bytes": 3759,
+      "sha256": "441f3cc92524a2436a35b164b12592656e61d5a5393cfd0a9a7e2f5c3f56ee55"
+    },
+    {
+      "path": "dist/game/trades/market.js",
+      "bytes": 7885,
+      "sha256": "f863896fee0a3ccc895c0a918037b885d7a4231764ef9e0de655637dbf62b8cf"
+    },
+    {
+      "path": "dist/ui/trade-views.js",
+      "bytes": 18954,
+      "sha256": "35494c99271583dba791861ee911d7f83579d42af4c108452059133f3ba58ee7"
+    },
+    {
+      "path": "tests/site-inventory-value.test.js",
+      "bytes": 16224,
+      "sha256": "99b9af2ebdefa01e367ddeafbc8f62660a20b489a56e298ff511cfcc8a29ccd9"
+    },
+    {
+      "path": "tests/site-inventory-value-counterexamples.test.js",
+      "bytes": 1882,
+      "sha256": "bb3b933c68d07b577929b32a0b1747034b1770630425d3efa9bf7d9da9f2280d"
+    },
+    {
+      "path": "tests/helpers/inventory-value-fixture.js",
+      "bytes": 995,
+      "sha256": "09f2bbed075361ee710adeb0fdc617ce9a4eb0038774152386d8f84d8d413f69"
+    },
+    {
+      "path": "tests/fixtures/site-inventory-value-before.json.gz",
+      "bytes": 110889,
+      "sha256": "411b31451c2a6850dc062bd313988c0ab30a9e8d06fed058e8be07ce6e5d499a"
+    },
+    {
+      "path": "docs/master-v32/evidence/r21-inventory-value/BEFORE_CONTRACT.json",
+      "bytes": 4543,
+      "sha256": "c9a577a573ce7fa3bd32f5f18872b3a6d8d383c713261a238a7febb0a5a9c447"
+    },
+    {
+      "path": "docs/master-v32/evidence/r21-inventory-value/SPEC_ENTRIES.json",
+      "bytes": 8679,
+      "sha256": "93562751a43f68cfb7686ee6aa6c08ac49117d1ef652708e4553fa1a056561ee"
+    }
+  ],
+  "registry": {
+    "path": "/workspace/scratch/1f6a0ee39d00/source-recovered/r21-current-registry/FEATURE_REGISTRY_400.json",
+    "sha256": "285d552ffc3d60fe9fa85d6e81b8900c8bc49a8c1d5cedb076139690e60d7efe",
+    "ids": [
+      "R4-15-16",
+      "R4-15-03"
+    ],
+    "formula": "sum quantity*quoted sell value where tradable; excluded unknown/protected shown separately; estimate not credit"
+  },
+  "implementationReview": [
+    {
+      "requirement": "Quantity × actual quoted sell value for tradable surplus",
+      "owner": "inventorySaleEstimate → quote + saleUnitPrice",
+      "evidence": "Actual capped sale credit equals estimate for plain10 and mixed5; frozen capture 2724 quote rows + 84 canonical before/after transactions protects the rounding extraction.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "requirement": "Selected guild and current quote period",
+      "owner": "GUILDS eligible selection, same fallback as commerce; PERIOD from market owner",
+      "evidence": "Independent6guild/fallback probe; peer rollover/stale quote test source and passing log inspected.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "requirement": "Whole protection vs partial reserves",
+      "owner": "protectedStack + resourcePolicy; preserve cappedTradeQuote target0 semantics",
+      "evidence": "Locked/favorite/star and reserve equality; overlapping protections count stock once; mixed reserve leaves highest grade tail.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "requirement": "Unknown/protected quantities shown separately",
+      "owner": "exclusive exclusion categories and inventoryValueLedger",
+      "evidence": "Reader accepts unknown positive key; estimator leaves it intact/unpriced; pure HTML includes unknown and protected totals.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "requirement": "Quality allocation and no new AUTO policy",
+      "owner": "plain first, q0→q5, shared canonical per-unit rounding",
+      "evidence": "Actual remaining grade partition after surplus sale; q4/q5 positive control remains saleable; no offerList restriction on sales.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "requirement": "Large stock without numeric loss",
+      "owner": "BigInt quantities/products/sum; safe-integer inventory admission unchanged",
+      "evidence": "Independent MAX_SAFE stock with three graded units exactly valued; counts also BigInt; native cap remains20.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "requirement": "Pure estimate, no credit/save/schema mutation",
+      "owner": "derived return object; no ensure/write/transaction call in estimator",
+      "evidence": "Deep-frozen state+context renders and quotes; readSave before/after; eleven canonical owners byte exact, including storage and economicAssetValue.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "requirement": "Existing explicit native manual sale and broad book value preserved",
+      "owner": "market trade unchanged apart from shared grade price expression; resources/economy-observations unchanged",
+      "evidence": "Reserved surplus estimate0 but existing explicit native sale still credits actual1unit; book value output unchanged by estimate.",
+      "status": "VERIFIED_SCOPED"
+    }
+  ],
+  "sourcePreservation": [
+    {
+      "path": "dist/game/trades/state.js",
+      "sha256": "7692efa1a13f8848ec8c54efdca2022aa483e62aee4605c13915aa4c4974729b",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/trades/validate.js",
+      "sha256": "0e50995a52f2c8cdfeeaafb74a946edcb6731eeb125543de15dcdf7be9621f72",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/bag.js",
+      "sha256": "cfae93f43f5f3ffa852706177dc49f0a221431443383d19340494ee96e8fdcce",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/pham-gioi/resources.js",
+      "sha256": "bb378b30361f0d976a5ed0435175817ae084ad96e4944d6851a399b3beaf8ccf",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/pham-gioi/economy-observations.js",
+      "sha256": "4d652c1e93dbce8ea1a1a417d7fcc9825e3a0ba360218b4c4d614ac859844a50",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/trades/commands.js",
+      "sha256": "596eb4db27a3db64ad177431ffa5b9a19ba6273fc435cdd5dd278ba59b903995",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/trades/catalog.js",
+      "sha256": "e7ec25df85080100162e7f8134b817c86ee695882768c3a7588cac4e8d01f93b",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/trades/merchants.js",
+      "sha256": "4e5737cfed8c9f0c3e188885d371832736d53ab999bb8d569b156afab55fa9c4",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/trades/time.js",
+      "sha256": "54ced7ee45328b378f4ba93a5f19214c341ffd3a8bf25e5ad811d26860fabe0a",
+      "byteExact": true
+    }
+  ],
+  "beforeCaptureReview": {
+    "sourceBindings": [
+      {
+        "path": "dist/game/trades/market.js",
+        "sha256": "23e484a1500b0b2fd9ca919882aef39694bc48fb7865dcb248636de697b2fc5e",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/game/trades/state.js",
+        "sha256": "7692efa1a13f8848ec8c54efdca2022aa483e62aee4605c13915aa4c4974729b",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/game/trades/catalog.js",
+        "sha256": "e7ec25df85080100162e7f8134b817c86ee695882768c3a7588cac4e8d01f93b",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/game/trades/merchants.js",
+        "sha256": "4e5737cfed8c9f0c3e188885d371832736d53ab999bb8d569b156afab55fa9c4",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/game/bag.js",
+        "sha256": "cfae93f43f5f3ffa852706177dc49f0a221431443383d19340494ee96e8fdcce",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/game/pham-gioi/resources.js",
+        "sha256": "bb378b30361f0d976a5ed0435175817ae084ad96e4944d6851a399b3beaf8ccf",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/game/trades/time.js",
+        "sha256": "54ced7ee45328b378f4ba93a5f19214c341ffd3a8bf25e5ad811d26860fabe0a",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/game/trades/commands.js",
+        "sha256": "596eb4db27a3db64ad177431ffa5b9a19ba6273fc435cdd5dd278ba59b903995",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/game/trades/validate.js",
+        "sha256": "0e50995a52f2c8cdfeeaafb74a946edcb6731eeb125543de15dcdf7be9621f72",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/game/validate-adventure.js",
+        "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/game/storage.js",
+        "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/game/pham-gioi/economy-observations.js",
+        "sha256": "4d652c1e93dbce8ea1a1a417d7fcc9825e3a0ba360218b4c4d614ac859844a50",
+        "matchesFrozenBase": true
+      },
+      {
+        "path": "dist/ui/trade-views.js",
+        "sha256": "8260d56ea456611df52e94f243f0b0eda7799ead7cf5d328ce1f952044081051",
+        "matchesFrozenBase": true
+      }
+    ],
+    "fixtureSha256": "411b31451c2a6850dc062bd313988c0ab30a9e8d06fed058e8be07ce6e5d499a",
+    "decodedSha256": "64db26d9786d6746e06abafb45474b955741e117e23d2d2fab6004c935bc7484",
+    "quoteRows": 2724,
+    "transactionRows": 84,
+    "fixtureUnchanged": true,
+    "didNotRerunFullCapturedSuite": true
+  },
+  "independentEvidence": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r21-inventory-value/BASELINE_COUNTEREXAMPLES.json",
+      "sha256": "97cf010d68a81327625d1020375859c70d755c69cd726e7ecc49a74a012d5aeb",
+      "bytes": 4669
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r21-inventory-value/INDEPENDENT_CANDIDATE_PROBES.json",
+      "sha256": "f56960c45f3ffec04cb8f4635f72a4655ec7156fc9a444f75cf0c4ed9f2cae02",
+      "bytes": 5300
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r21-inventory-value/NULL_QUALITY_REJECTION_PROBE.json",
+      "sha256": "4cc44b99e56097b978aa2de585db91484abcb884fee8c40b34f1f304810b01d0",
+      "bytes": 820
+    }
+  ],
+  "independentProbeCounts": {
+    "baselineCases": 10,
+    "candidateCases": 10,
+    "candidatePass": 10,
+    "candidateFail": 0,
+    "extraNullDiagnostic": "Same boundary also included in candidate cases; not an additional distinct test count"
+  },
+  "peerEvidenceReviewed": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21/inventory-value-first-candidate.tap",
+      "sha256": "78bd67d90c313a94d2531d540825eb8ed4137dc0b82fd745bca0bc696ba83296",
+      "bytes": 7906,
+      "summary": {
+        "tests": "26",
+        "pass": "25",
+        "fail": "1",
+        "cancelled": "0",
+        "skipped": "0",
+        "todo": "0",
+        "duration_ms": "1555.871203"
+      },
+      "kind": "Read existing peer log, not rerun",
+      "lint": null
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21/inventory-value-focused-final.tap",
+      "sha256": "c61ea1c8d4c272c8b4b84167c181c1ff49274cebe5cff6d64a5afee0a2fd9cf3",
+      "bytes": 7076,
+      "summary": {
+        "tests": "26",
+        "pass": "26",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "todo": "0",
+        "duration_ms": "2461.96624"
+      },
+      "kind": "Read existing peer log, not rerun",
+      "lint": null
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21/inventory-value-affected.tap",
+      "sha256": "10fdfebb2fb57404c1a65f22f3f1d9bf9d274b4550c024dbde0d91331e2fd217",
+      "bytes": 37331,
+      "summary": {
+        "tests": "152",
+        "pass": "152",
+        "fail": "0",
+        "cancelled": "0",
+        "skipped": "0",
+        "todo": "0",
+        "duration_ms": "3900.67737"
+      },
+      "kind": "Read existing peer log, not rerun",
+      "lint": null
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21/inventory-value-lint.log",
+      "sha256": "690972b97f720a0a2e32a7ffa65a677283ec62fa499dba342c5dcba3856ad42c",
+      "bytes": 136,
+      "summary": {},
+      "kind": "Read existing peer log, not rerun",
+      "lint": {
+        "modules": 451,
+        "imports": 1289
+      }
+    }
+  ],
+  "historicalFailures": {
+    "baselineCounterexamples": {
+      "tests": 3,
+      "pass": 0,
+      "fail": 3,
+      "kind": "Observed exec result; raw stdout was not redirected to a file. These cases are independently reproduced in counterexamples above."
+    },
+    "firstCandidate": {
+      "tests": 26,
+      "pass": 25,
+      "fail": 1,
+      "cause": "QA assertion assumed unknown positive inventory must be rejected. Existing non-Beta readSave retains it; corrected test to assert retention, no reader/runtime change for this correction.",
+      "qualification": "The first-iteration runtime hashes were not captured. The final candidate also contains defensive input hardening described in the first-result artifact; no original reader or canonical transaction rule was changed."
+    },
+    "independentFirstAttempt": {
+      "kind": "FIXTURE_SETUP_ERROR",
+      "cause": "Optional journey.bagStars absent on fresh synthetic character; initialized map before setting synthetic favorite. Not a candidate runtime failure."
+    }
+  },
+  "findings": [],
+  "limits": [
+    "Node probes use disposable synthetic characters and canonical handlers on clones; no player data or persistent IndexedDB writes.",
+    "No actual browser/mobile layout/PWA/production verification by this reviewer; these remain integration gates.",
+    "Current quote snapshot is not a guaranteed total payout from a future sequence of transactions.",
+    "Conservative surplus display follows cappedTrade protection/reserve policy. It does not remove broader explicit native manual-sale choices.",
+    "A pre-freeze draft used nullish fallback for quality maps; frozen candidate explicitly rejects null. Independent null-without-marks probe confirms zero value; no final defect remains."
+  ],
+  "noPeerEdits": true,
+  "noRuntimeTestsRerunBeyondIndependentBoundedProbes": true,
+  "releaseStatus": "NOT_RELEASED",
+  "structuredPeerQa": {
+    "path": "/workspace/scratch/1f6a0ee39d00/site-r21-inventory-value/docs/master-v32/SITE_INVENTORY_VALUE_R21_QA.json",
+    "sha256": "f72f40c0e43acf1489abf12910b900e6583a1c1a8a8f5d37e6e13654faaff03c",
+    "counts": {
+      "focused": 26,
+      "affectedIncludesFocused": 152,
+      "distinctPeerPassingTests": 152,
+      "lintModules": 451,
+      "lintImports": 1289
+    },
+    "rawLogHashesVerified": true,
+    "firstCandidateResult": {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-r21-inventory-value/docs/master-v32/evidence/r21-inventory-value/FIRST_CANDIDATE_RESULT.json",
+      "sha256": "f393d9cfeb58446d26db43007a90b75adf2df5004f0e9c2928f32fa8c7185fa9",
+      "diagnostic": {
+        "readerBehavior": "Non-Beta readSave retains a positive safe unknown inventory key; full character equality verified in a separate probe and final test.",
+        "rootCause": "The test expected unknown inventory to throw. checkBetaImport missingGoods applies only to Beta-labeled saves.",
+        "correction": "Assert readSave(c) equals c, unknown quantity is separately excluded, UI cannot interpolate the unknown ID, no credit or state mutation.",
+        "readerRuntimeChanged": false,
+        "firstIterationRuntimeHashesCaptured": false,
+        "additionalNewModuleHardening": "Reject explicit null quality partition, invalid source price and non-integer effective reserve rather than treating them as absent."
+      }
+    }
+  }
+}

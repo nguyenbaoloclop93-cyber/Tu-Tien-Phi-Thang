@@ -1,0 +1,512 @@
+{
+  "taskId": "R20-NPC-UNION-READONLY-REVIEW",
+  "baseSha": "3e2439111e1a1b553eff0924642a6793af61d1c9",
+  "cherryHead": "f89068edd431f777687a9b7bee8ee6ff73cf6f39",
+  "status": "READONLY_BINDINGS_PASS",
+  "adapterBindings": [
+    {
+      "path": "tests/helpers/r20-npc-union-contract.js",
+      "sha256": "edd0f36d3a3d7e2886d631394a29b4a5ac2de83f0c32e2d066047f36476caa97"
+    },
+    {
+      "path": "tests/helpers/r20-central-npc-contract.js",
+      "sha256": "76450b4d8c02c8403d8951422706b2c4612869a36c7925adb87bd1800e508055"
+    },
+    {
+      "path": "tests/helpers/r20-late-realms-npc-contract.js",
+      "sha256": "546ec1268bb0b76a2bb7fb788bff15e67fff9e9cf8a25baf2b1731e29970cd4d"
+    },
+    {
+      "path": "tests/helpers/r20-north-sea-npc-contract.js",
+      "sha256": "3420a211d394bc33c9d7de16d93ac344af06b60ed5e6be017a88f8b32a9f17c6"
+    },
+    {
+      "path": "tests/helpers/village-community-npc-contract.js",
+      "sha256": "9f6498b15fbc13c0d70533e0d13576b8573bc4e8e34da68d2994b073592433d7"
+    },
+    {
+      "path": "tests/helpers/village-npc-dialogue-contract.js",
+      "sha256": "09e56dd07f59f5fae77006a249f3328d90871d23bc624c00caf2718136ec9389"
+    },
+    {
+      "path": "tests/r20-north-sea-npc-dialogue.test.js",
+      "sha256": "45d74b526d5be572a3ecd7596637b840cd169f18acdc7524609eb3b2719ad2ab"
+    },
+    {
+      "path": "tests/site-npc-tong-an.test.js",
+      "sha256": "e88f73b3bf4551c2a64d9c87f23576433844c2e5c648b50a3d15515a6a1f9d8f"
+    },
+    {
+      "path": "tests/site-r19-npc-integration.test.js",
+      "sha256": "28c888cff3d43a102c61e3802f930c4c67d2f870232e0539391691dbd68c4278"
+    },
+    {
+      "path": "tests/site-r20-central-npc-dialogue.test.js",
+      "sha256": "1f471dd8f5236aa1476d639ec11e417727c6023f24de6f07080853571f0a2148"
+    }
+  ],
+  "historicalFixtureCount": 62,
+  "historicalFixtures": [
+    {
+      "path": "tests/fixtures/auto11-gather-normal-before.json.gz",
+      "blob": "719c09f0279f0334942f4e3f64f67506800c0b71",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/blackwolfking-art-baseline.json",
+      "blob": "365143fe538df60841cb5b762cacc2ca2b901cf6",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/codex-art-baseline.json",
+      "blob": "3a2d1422706ed246a01919fa167920c3bb7e5007",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/combat-auto-item-r16-baseline.json",
+      "blob": "2bfc765ffce4cf9985719151f99566ece85711cf",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/combat-events-r15-baseline.json",
+      "blob": "ec7ad57015252c4140a4b5eccd1145f5690f03b2",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/companion-material-recovery-golden.json",
+      "blob": "f02c90af625cf745f793acd6ed86dc46f191ccd1",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/enemy-art-baseline.json",
+      "blob": "edf02f361b26ea9bbbab66f4ded160dd71948792",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/hydra-art-baseline.json",
+      "blob": "37b8739c450e3b4221aad6853b8dd5b1caaf081d",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/map-pin-world-baseline.json",
+      "blob": "09e7b91bd0d7bbc8f80e8e5eb3446e1db15aa2a3",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/npc-tong-an-art-baseline.json",
+      "blob": "2415c2850311c86f0b2d0d7646776c9abb7f43bf",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/r16-combined-side-baseline.json",
+      "blob": "043ccb01ab854bfff413060715af96614fd22059",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/r16-village-side-combat-journal.json",
+      "blob": "9e3eb3751aea0a25d7cb2cef65d1d81012bd3a64",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/r17-ember-side-combat-journal.json",
+      "blob": "34768b65b64c2b3abae44777f8b804e689528e18",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/r17-mountain-side-combat-journal.json",
+      "blob": "6a62de4f76e14521ff4e4500a083ac3f9cec24c3",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/r17-regional-side-baseline.json",
+      "blob": "c8bddfa8da62e8b3810f68f92e7d6c509bb52f21",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/r17-valley-side-combat-journal.json",
+      "blob": "2b087db180cd74aa9ac6ba3eaf31369cf97f5718",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/r18-battlefield-side-combat-journal.json",
+      "blob": "129f827070336f9884eb81fefa792586db3a6526",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/r18-glacier-side-combat-journal.json",
+      "blob": "4c658ec7a00cfed51c98a73ac08295ad1be234b7",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/r18-regional-side-baseline.json",
+      "blob": "49b8dbd19c5394b62f10858afcd3992ebfddb487",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/r18-sea-side-combat-journal.json",
+      "blob": "9c9ab8a806f3ab7a5dd620969d8ccaca3d650b4a",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/r18-shadow-side-combat-journal.json",
+      "blob": "c2f026294df6739a193dd3c649e05c248274b760",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/remaining-material-positive.json",
+      "blob": "2da79466214877ec872cbb15866cc5aec1d751ce",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-baseline.json",
+      "blob": "fc73593ebce9c9f53da978f478b0d86f8fb1c1bc",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-canonical-before.json",
+      "blob": "b6790db7908e8d1c980a29e28020549cb685a80f",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-baseline.json",
+      "blob": "898cf061ae959b00cd58cd4f3175eee3d4395b35",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-canonical-before.json",
+      "blob": "9d9dcb1d1c995fc9eec69d1c7dd0225f9bb5b3d5",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-battlefield-side-baseline.json",
+      "blob": "873f250fcd8b1f21903e94fb45d540ed728da0ed",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-battlefield-side-canonical-before.json",
+      "blob": "9c11db762113d27d9eaf3b7565012fec430fd0e9",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-ember-side-baseline.json",
+      "blob": "aa44eb1fde1363d0b85a351c5a05558f3fc1f69c",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-ember-side-canonical-before.json",
+      "blob": "acf7a188809a5f8629903a7d1d0772b3f1dff34e",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-forest-side-baseline.json",
+      "blob": "0771d8b7192e968575a33385cb525ce23554af34",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-forest-story-baseline.json",
+      "blob": "2886ee0cf961fdbb6601fe1232971ee6f0bf33d5",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-glacier-side-baseline.json",
+      "blob": "98dfb8da34976ae544c8012335dd8b722683d7a2",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-glacier-side-canonical-before.json",
+      "blob": "603c6f88c45cb4e8fd63ad5066b52fe0eec05f08",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-mountain-side-baseline.json",
+      "blob": "b7953416a20d074b3dedaae8c5bd6f8b0d286531",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-mountain-side-canonical-before.json",
+      "blob": "27048bd2253952a528c9595b9d04cc81df3efd7e",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-mountain-story-baseline.json",
+      "blob": "8cf79291e8b0068949e5ea5252b84eaf20e4b018",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-sea-side-baseline.json",
+      "blob": "d0dde894e6f20bbd836ce381a3a97b2889c11228",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-sea-side-canonical-before.json",
+      "blob": "022d4ff893377f81ce882b1bfb0ee2ce805413e5",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-seven-chapter-baseline.json",
+      "blob": "9a0fb9a03648d84940ed27104a7db6158773cfb1",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-shadow-side-baseline.json",
+      "blob": "1094bb95c4938ad6c361f2f627e020d1e497134f",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-shadow-side-canonical-before.json",
+      "blob": "262eed9f4874193687902fa1c5951a70f93b8fb1",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-valley-side-baseline.json",
+      "blob": "defeccc3caab3065507007e9404f156b4d3df10c",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-valley-side-canonical-before.json",
+      "blob": "b982f5d75442c27e75e41db4d987b9f1599874af",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-valley-story-baseline.json",
+      "blob": "17bb0a777471489b3e265e203f094e71ea693049",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-baseline.json",
+      "blob": "bd611d2f221fa5508bc83d19ad2fa3c1ff29161c",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-canonical-before.json.gz",
+      "blob": "8f071311aa2a25eb29439692c69d35e58edd6af2",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-village-side-baseline.json",
+      "blob": "ece7ed345cecceed8d87220f0f1f182597ff822b",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-village-side-canonical-before.json",
+      "blob": "939ffa3f3f7fbdfbe81a0d5f82a69c0992c19633",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-village-story-baseline.json",
+      "blob": "e41f2e809f76a183914834fe19eda33c9c2a286f",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-base.json",
+      "blob": "66a718ba169fdecc0ae6f57b359fcf26c496eaf1",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-evidence.json",
+      "blob": "22c07ad9f0a031ce9500e84094a96ece2c55c8e1",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/sites-beta-a69dd2d-loadout.json",
+      "blob": "cb2cd9550338c55ccc3d98caab5637d4f490e72e",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/sites-beta-cultivation-a69dd2d.json",
+      "blob": "09781618abda0d41aec1f41ba001f6d623749a64",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/skill-art-baseline.json",
+      "blob": "b7ae61dfe2400c87aad8f1c5b363035501002ccc",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/system-material-positive-baseline.json",
+      "blob": "f949bee2fd93a0dfcb880810b0d5ab749097d059",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/ui-audio-settings-baseline.json",
+      "blob": "0dd53bb5b53f7aaced695c7ab1d282963021a8ad",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/v0.1.0.json",
+      "blob": "29b468d036f1f9634c6ae72cad658fb7228e2223",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/v0.2.0-settled.json",
+      "blob": "1c002689b0ac7cc06b7fdfd11f096b15122158ba",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/v0.2.0.json",
+      "blob": "ed9d756685b84facaa0b93695e258311763912dd",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/v0.3.0.json",
+      "blob": "3f82da1449796a2e3a48b1fbba124d9e901925f3",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/v0.4.0.json",
+      "blob": "198b347ea4fd3912c475c820f7ec932ede41a3a7",
+      "unchanged": true
+    }
+  ],
+  "oldHashPinChecks": [
+    {
+      "path": "tests/helpers/r20-central-npc-contract.js",
+      "hashPinOccurrences": 4,
+      "allRetainedInSameOrder": true
+    },
+    {
+      "path": "tests/helpers/r20-late-realms-npc-contract.js",
+      "hashPinOccurrences": 1,
+      "allRetainedInSameOrder": true
+    },
+    {
+      "path": "tests/helpers/r20-north-sea-npc-contract.js",
+      "hashPinOccurrences": 3,
+      "allRetainedInSameOrder": true
+    },
+    {
+      "path": "tests/helpers/village-community-npc-contract.js",
+      "hashPinOccurrences": 3,
+      "allRetainedInSameOrder": true
+    },
+    {
+      "path": "tests/helpers/village-npc-dialogue-contract.js",
+      "hashPinOccurrences": 2,
+      "allRetainedInSameOrder": true
+    },
+    {
+      "path": "tests/r20-north-sea-npc-dialogue.test.js",
+      "hashPinOccurrences": 0,
+      "allRetainedInSameOrder": true
+    },
+    {
+      "path": "tests/site-npc-tong-an.test.js",
+      "hashPinOccurrences": 2,
+      "allRetainedInSameOrder": true
+    },
+    {
+      "path": "tests/site-r19-npc-integration.test.js",
+      "hashPinOccurrences": 2,
+      "allRetainedInSameOrder": true
+    },
+    {
+      "path": "tests/site-r20-central-npc-dialogue.test.js",
+      "hashPinOccurrences": 0,
+      "allRetainedInSameOrder": true
+    }
+  ],
+  "helperImportGraph": {
+    "r20-central-npc-contract.js": [
+      "r20-npc-union-contract.js"
+    ],
+    "r20-late-realms-npc-contract.js": [
+      "r20-npc-union-contract.js"
+    ],
+    "r20-north-sea-npc-contract.js": [
+      "r20-npc-union-contract.js"
+    ],
+    "r20-npc-union-contract.js": [],
+    "village-community-npc-contract.js": [
+      "r20-npc-union-contract.js"
+    ],
+    "village-npc-dialogue-contract.js": [
+      "r20-npc-union-contract.js"
+    ]
+  },
+  "helperCycles": [],
+  "runtimeScope": [
+    "dist/game/site-master/abyss-npc-dialogue.js",
+    "dist/game/site-master/altar-npc-dialogue.js",
+    "dist/game/site-master/battlefield-npc-dialogue.js",
+    "dist/game/site-master/campaign-catalog.js",
+    "dist/game/site-master/ember-npc-dialogue.js",
+    "dist/game/site-master/forest-npc-dialogue.js",
+    "dist/game/site-master/glacier-npc-dialogue.js",
+    "dist/game/site-master/mountain-npc-dialogue.js",
+    "dist/game/site-master/sea-npc-dialogue.js",
+    "dist/game/site-master/shadow-npc-dialogue.js",
+    "dist/game/site-master/valley-npc-dialogue.js",
+    "dist/game/site-master/village-community-npc-dialogue.js"
+  ],
+  "approvedModuleChecks": [
+    {
+      "path": "dist/game/site-master/village-community-npc-dialogue.js",
+      "componentSha": "50a5526e48ec8bef558827e18e1416fa8dc652a6",
+      "sha256": "53a59c41db5dd2011699efc88c349b7ba2b353fc93bdfd8d75ec229d24690b99",
+      "byteExactApprovedCommit": true
+    },
+    {
+      "path": "dist/game/site-master/forest-npc-dialogue.js",
+      "componentSha": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+      "sha256": "9f34d0edbc5ff3b51773ffbadce5ce761be66dd9341e6c3b2ca7f040c51a74ee",
+      "byteExactApprovedCommit": true
+    },
+    {
+      "path": "dist/game/site-master/mountain-npc-dialogue.js",
+      "componentSha": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+      "sha256": "8543f5cd51bed0402944df1cd4d0e35f7c4722afcc1b5b4d082991ff0d7afb6c",
+      "byteExactApprovedCommit": true
+    },
+    {
+      "path": "dist/game/site-master/valley-npc-dialogue.js",
+      "componentSha": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+      "sha256": "65ab5de349497754b32967ce4277d77634f117db68f0feb7dfd7e5e5d4f01ca4",
+      "byteExactApprovedCommit": true
+    },
+    {
+      "path": "dist/game/site-master/ember-npc-dialogue.js",
+      "componentSha": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+      "sha256": "d4410a74237843b865d47f73fed88a6b4b1700d8457a230390a17c50669bb098",
+      "byteExactApprovedCommit": true
+    },
+    {
+      "path": "dist/game/site-master/glacier-npc-dialogue.js",
+      "componentSha": "b4ac82136ed4a233cc90d82fa897b01e8729b37f",
+      "sha256": "02b2658472621e34cba0442609bda4cd6cc18c7bc7f23e5976b0b152be288436",
+      "byteExactApprovedCommit": true
+    },
+    {
+      "path": "dist/game/site-master/shadow-npc-dialogue.js",
+      "componentSha": "b4ac82136ed4a233cc90d82fa897b01e8729b37f",
+      "sha256": "60191a89a53bcfd77ac94c77fe72adae71da9cc46e8bdee874e2a058552b563f",
+      "byteExactApprovedCommit": true
+    },
+    {
+      "path": "dist/game/site-master/sea-npc-dialogue.js",
+      "componentSha": "b4ac82136ed4a233cc90d82fa897b01e8729b37f",
+      "sha256": "261715124e0a7d8eaff2105ad94936b7484bacfe0627eb539a65090775b0a223",
+      "byteExactApprovedCommit": true
+    },
+    {
+      "path": "dist/game/site-master/battlefield-npc-dialogue.js",
+      "componentSha": "b195ea9878d19fb614acbab91d749aa9a0fefb2b",
+      "sha256": "e67e3bdb2676aea396987389e45c0ed0e316b2de58d2d931e122b818ae03cb4f",
+      "byteExactApprovedCommit": true
+    },
+    {
+      "path": "dist/game/site-master/abyss-npc-dialogue.js",
+      "componentSha": "b195ea9878d19fb614acbab91d749aa9a0fefb2b",
+      "sha256": "7296a9724ea3bfdc72031e965cbae25f2cf2bfdf68f04d0eec144a50794c5d71",
+      "byteExactApprovedCommit": true
+    },
+    {
+      "path": "dist/game/site-master/altar-npc-dialogue.js",
+      "componentSha": "b195ea9878d19fb614acbab91d749aa9a0fefb2b",
+      "sha256": "45542193c5f66709cbec366568fd625346558e753d761f4703f1a9e579752878",
+      "byteExactApprovedCommit": true
+    }
+  ],
+  "specialDirectAssertionFilesUnchanged": true,
+  "failures": [],
+  "qualification": "Read-only source and byte comparisons only; no gameplay test, browser, IndexedDB or source mutation."
+}

@@ -1,0 +1,57 @@
+{
+  "taskId": "SITE-R20-NPC-NORTH-SEA-54",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "reviewer": "/root/release_audit",
+  "reviewType": "Independent editorial/source review, no gameplay tests or browser",
+  "sourceSha": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "dossier": {
+    "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-north-sea/EDITORIAL_DOSSIER_DRAFT.json",
+    "bytes": 420441,
+    "sha256": "9ccb1bcb11bdb5abba1a228d2690b299af695651221b3575f3657f518fa5ec1f",
+    "payloadSHA256": "2bdf3daa4118c7cbc89987fe26c19240de3fd3ddb129c73044196ae1c7895411"
+  },
+  "coverage": {
+    "npcs": 54,
+    "dialogueStringsRead": 108,
+    "regions": [
+      "glacier",
+      "shadow",
+      "sea"
+    ],
+    "quotedAnchorRecordsComparedToFrozenSource": {
+      "quest": 119,
+      "enemy": 19,
+      "role": 83,
+      "area": 25,
+      "trial": 8
+    },
+    "metadataRecordsCompared": 54
+  },
+  "findings": [],
+  "observations": [
+    {
+      "scope": "glacier",
+      "detail": "Cầu Tuyết Tức/Kính Hồ imagery is anchored to frozen quests and region descriptions. Bạch Tuyết Điêu is correctly treated as the canonical snowstoat, not inferred as a bird from the word Điêu; Tuyết Thứu trial retains75seconds."
+    },
+    {
+      "scope": "shadow",
+      "detail": "Name-less tablets, extinguished lamps and existing enemy behavior remain local narration. Mẫu Thiết Biển Sâu is the actual delivery material despite the region name; claimed rewards are not offered again."
+    },
+    {
+      "scope": "sea",
+      "detail": "The text correctly retains Tinh Thiết Chiến Hồn deliveries and the reef/jellyfish/trial targets. Lines concerning direction, field care, medicine, equipment and formation upkeep do not introduce rewards or a new realm."
+    },
+    {
+      "scope": "all54",
+      "detail": "Role-specific guidance is tied to the local scene rather than only swapping names; existing costs, objectives, realm gates and one-time claim semantics are described without adding new UI actions."
+    }
+  ],
+  "limitations": [
+    "This is editorial and anchor verification only. It does not certify catalog wiring, strict-writer state parity, old golden adapters, mobile rendering, actual IndexedDB, or live browser behavior.",
+    "Keeper self-reliance wording is inherited narrative guidance; it must not be implemented as a new solo-battle gate.",
+    "Chapter-ending wording remains narrative and does not assert that every optional side quest is a new required gate."
+  ],
+  "noSourceEdits": true,
+  "noGameplayTestExecutions": true,
+  "noBrowserActivity": true
+}

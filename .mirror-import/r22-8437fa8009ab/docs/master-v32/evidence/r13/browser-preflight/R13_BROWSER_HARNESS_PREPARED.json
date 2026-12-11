@@ -1,0 +1,57 @@
+{
+  "kind": "R13_BROWSER_HARNESS_PREPARED",
+  "status": "READY_FOR_SOURCE_FREEZE",
+  "observedHEAD": "6b23dbc26e83826df6bca694cc191daf2bf2f931",
+  "harness": {
+    "path": "qa/site-r4-browser.mjs",
+    "bytes": 322381,
+    "sha256": "7103fad6b0531f019cb8bfadee5045711293a3de57855e06ab65062d6c4ed05d"
+  },
+  "groups": {
+    "retained": 130,
+    "new": 4,
+    "expected": 134
+  },
+  "newScopes": [
+    "Exact Hydra portrait selected/active20/focus/codex, error fallback/cached redraw, explicit eager decode, one new WebP",
+    "Account/character UI map pins, hidden/future/corrupt preference policy,55 actual catalog areas, no pin gameplay writes, canonical travel",
+    "Twenty valley prose rows, real main05 NPC visit/talk/claim, canonical20claims612stones and endpoint proof with prior60 preserved",
+    "Queue escrow0/null/3, two-step actual trade controls, reload/mobile details, canonical refund/claim and8bounded batches"
+  ],
+  "sourcePreflight": {
+    "path": "docs/master-v32/evidence/r13/browser-preflight/R13_HARNESS_FIXTURE_PREFLIGHT.json",
+    "sha256": "9cf5e94e3bd304bcfcdc356b48725c25285363f924c8d572e1647b4e619f203c",
+    "passed": 5,
+    "failed": 0,
+    "sourceFilesUnchanged": true,
+    "scope": "Node fixture preflight only: real strict readers, canonical controllers and save synchronization hooks in surrogate transactional writers. Actual IndexedDB, DOM/CSS, image delivery and service workers await browser QA."
+  },
+  "checks": {
+    "nodeSyntax": "PASS",
+    "gitDiffWhitespace": "PASS",
+    "actualBrowser": "PENDING_EXACT_SOURCE_FREEZE_AND_PUSH"
+  },
+  "assetExpectations": {
+    "svg": 377,
+    "webp": 51,
+    "hydraNaturalSize": [
+      256,
+      256
+    ],
+    "explicitEagerDecoding": true,
+    "naturalViewportLazyLoadingClaimed": false
+  },
+  "retainedEvidence": "R12 actual130 execution atdb0c07c5; all historical reports retained. R12 visibility correction6b29 changes QA stress helpers only; no rerun of130 claimed.",
+  "limitations": [
+    "Node surrogate writers do not establish actualIndexedDB/DOM/CSS/image-delivery evidence.",
+    "Preparation is not a release PASS. Await exactSOURCE_SHA/native push, actual134run, runtime byte binding and browser observations.",
+    "Map55 retained-entitlement fixture is synthetic, not natural101-area progression.",
+    "Valley objective counters beyond first real talk are provisioned; actual claims use canonical controllers.",
+    "Queue canonical stepJob elapsed time is provisioned, not wall-clock performance.",
+    "Hydra forced decode and cold cache check do not establish viewport-triggered natural lazy loading."
+  ],
+  "fileOwnership": [
+    "qa/site-r4-browser.mjs",
+    "docs/master-v32/evidence/r13/browser-preflight/*"
+  ]
+}

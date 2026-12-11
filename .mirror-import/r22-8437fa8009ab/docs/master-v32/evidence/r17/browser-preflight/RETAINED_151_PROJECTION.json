@@ -1,0 +1,81 @@
+{
+  "status": "PASS_SCOPED_QA_SOURCE_PROJECTION",
+  "base": "a2753b656f50a5cb9922ff2e011bf11ea1344597",
+  "previousRuntimeSource": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+  "retainedGroups": 151,
+  "addedGroups": 3,
+  "expectedGroups": 154,
+  "priorMainHarnessSHA256": "40fc35bea822a6d0f44d0813577bab13d15de735914d657286f6f42a268cd16a",
+  "currentMainHarnessSHA256": "1b6cf10c3d6526ada9669b42cae1c8f2625e65c856c3beb0ceb9d2b66816da7f",
+  "retainedBrowserSuiteSHA256": "72047b5c64702103b986f8140b29c98ebfa81b7b1be819d29b25e426cc8fa60c",
+  "exactRetainedBodyAfterDeclaredProjection": true,
+  "declaredProjection": [
+    "Report delta provenance only",
+    "Remove only the two new R17 helper import/runner lines",
+    "Informational current runtime label R17 back to R16",
+    "Final expected total154 back to151"
+  ],
+  "retainedHelpers": [
+    {
+      "path": "qa/r14-breakthrough-browser.js",
+      "sha256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78",
+      "unchanged": true
+    },
+    {
+      "path": "qa/r15-browser-fixtures.js",
+      "sha256": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691",
+      "unchanged": true
+    },
+    {
+      "path": "qa/r15-combat-events-browser.js",
+      "sha256": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44",
+      "unchanged": true
+    },
+    {
+      "path": "qa/r16-combat-auto-item-browser.js",
+      "sha256": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54",
+      "unchanged": true
+    },
+    {
+      "path": "qa/r16-side-story-browser.js",
+      "sha256": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca",
+      "unchanged": true
+    },
+    {
+      "path": "qa/r16-side-story-fixtures.js",
+      "sha256": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb",
+      "unchanged": true
+    },
+    {
+      "path": "qa/r16-source-binding.js",
+      "sha256": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132",
+      "unchanged": true
+    },
+    {
+      "path": "tests/sites-beta-storage-browser.js",
+      "sha256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-village-side-baseline.json",
+      "sha256": "dd904e811729d125a315242a9621d8dcc3c303fefda42cc28ca7939b2b30110c",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-forest-side-baseline.json",
+      "sha256": "d594cf5b2bd71d299ca7454405bd1fe7fe09b2a3af8fcd4a1403b472f852bc36",
+      "unchanged": true
+    }
+  ],
+  "audio": {
+    "groups": 14,
+    "oldSHA256": "da37b64e892195c71283a2900287791ddc514cc55701cb04a6731688349d2b32",
+    "currentSHA256": "25db73d86249887c3162a1562a0bb92319bce0fd735365673b57c9225498c920",
+    "exactAfterSixLabelTokensInverse": true,
+    "changedR16Tokens": 6
+  },
+  "browser": "NOT_EXECUTED",
+  "limitations": [
+    "This proves source retention and new group composition only, not browser execution or compatibility on a live Preview."
+  ]
+}

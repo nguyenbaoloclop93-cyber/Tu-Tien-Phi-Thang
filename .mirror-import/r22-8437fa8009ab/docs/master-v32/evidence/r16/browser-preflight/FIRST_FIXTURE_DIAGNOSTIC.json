@@ -1,0 +1,27 @@
+{
+  "status": "QA_FIXTURE_IDENTITY_NORMALIZATION_INCOMPLETE",
+  "observedHead": "debca1a16374168470d118ea241c552085c340cc",
+  "firstRun": {
+    "pass": 3,
+    "fail": 2
+  },
+  "exactObservedPaths": [
+    "missions.campaign.lastReceipt",
+    "missions.story.lastReceipt"
+  ],
+  "observedValues": "Same native battle serial2/time1796967601000, differing only in synthetic character owner ID.",
+  "cause": "Existing producer identity normalizer covers battle/lastFight roots and journey.receipts, not story/campaign receipt references created by the new full side-story flow.",
+  "repairScope": "New side-specific normalizer for known native receipt reference paths only; keep old helper bytes and all gameplay/expansion comparisons.",
+  "runtimeChange": false,
+  "files": [
+    {
+      "path": "qa/r16-side-story-fixtures.js",
+      "sha256": "1357be881aaaddb9001a40c5e93d131ee97fcf4e3334d61fe6174db77626419e"
+    },
+    {
+      "path": "tests/site-r16-side-browser-fixtures.test.js",
+      "sha256": "7d80cb4d02960f5e8b126b32cc52ca75bb9c4934ec2ffb9c38e3660ac796eb6b"
+    }
+  ],
+  "rawSHA256": "71666a3921af9cb35e736e36d5c9d927495e83a8bdfdbe95cc91990515082010"
+}

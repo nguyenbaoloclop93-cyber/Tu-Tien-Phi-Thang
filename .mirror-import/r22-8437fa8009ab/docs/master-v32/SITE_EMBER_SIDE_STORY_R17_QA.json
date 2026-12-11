@@ -1,0 +1,389 @@
+{
+  "taskId": "SITE-R17-EMBER-SIDE-01",
+  "project": "Tu Tiên Phi Thăng",
+  "status": "COMPONENT_VERIFIED_INTEGRATION_PENDING",
+  "baseSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceBinding": "Exact source hashes below; final Git commit contains this evidence and tested source. No release claim.",
+  "branch": "development/site-ember-side-story-r17",
+  "scope": {
+    "realm": 4,
+    "areaId": "ember",
+    "canonicalAreaName": "Xích Viêm Sơn Mạch",
+    "firstId": "master.quest.04.side.01",
+    "lastId": "master.quest.04.side.30",
+    "count": 30,
+    "allowedFields": [
+      "nameVi",
+      "desc"
+    ],
+    "oldTitlePolicy": "shared sideNames template",
+    "oldDescriptionsPresent": 0,
+    "newTitles": 30,
+    "newDescriptions": 30,
+    "noNewQuestIds": true,
+    "noNewMechanics": true
+  },
+  "runtimeFiles": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 5485,
+      "sha256": "1a1d0ab55a2f4906c31377ca7d661fddb8ad7b288638be73c9cbaa22842a870d"
+    },
+    {
+      "path": "dist/game/site-master/ember-side-story-copy.js",
+      "bytes": 9035,
+      "sha256": "d6e2830996b76ec2e069e1deae387fe09cb2f0a1d822d756a5a383f3b61783b4"
+    }
+  ],
+  "ownedValidationFiles": [
+    {
+      "path": "tests/fixtures/site-ember-side-baseline.json",
+      "bytes": 19394,
+      "sha256": "14326bc42c7130dc6aa8053717e783f9c676220bdcfdd0836df709be16fc233c"
+    },
+    {
+      "path": "tests/fixtures/site-ember-side-canonical-before.json",
+      "bytes": 72285,
+      "sha256": "10843306a90b3d403b401860d6539257b4107dc49e1920f14f40e6ef400472eb"
+    },
+    {
+      "path": "tests/helpers/ember-side-story-contract.js",
+      "bytes": 2775,
+      "sha256": "8af281fcb12f309930e7a3829a1c7aeb656a0cf83c41d154c61f34c2e03850da"
+    },
+    {
+      "path": "tests/helpers/ember-side-story-fixture.js",
+      "bytes": 4343,
+      "sha256": "cfcd43daef0513ed952abe256bfccf8b06cec8306ff17fd3a0e4b5147615ed91"
+    },
+    {
+      "path": "tests/site-ember-side-story-copy.test.js",
+      "bytes": 14490,
+      "sha256": "9df2354ecb4d6db3f85d43c6c3ea073a1c044abd040f862f106d0f5335da5f6e"
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "dist/game/site-master/campaign.js",
+      "bytes": 9449,
+      "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "bytes": 20938,
+      "sha256": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/ember-story-copy.js",
+      "bytes": 5145,
+      "sha256": "283b940b9db1e1a22619818be2a80ed75bff0668f2e0e3a202ecfd3e13aeb2e2",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/world-catalog.js",
+      "bytes": 9193,
+      "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/combat.js",
+      "bytes": 44121,
+      "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/engine.js",
+      "bytes": 39704,
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "bytes": 42114,
+      "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "bytes": 10481,
+      "sha256": "1aecd0000e9c93e57b952f4090fee05a769f781514769ad17abcdc0e10754cc9",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/systems.js",
+      "bytes": 28227,
+      "sha256": "2ed6d8f61ac1cb824a76646701c445ff80327704f422a70d6dc664e8342dccf1",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/ui/campaign-views.js",
+      "bytes": 7343,
+      "sha256": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 38818,
+      "sha256": "59fefa03be2b7e83efcefcdbb4793261efa89fe4441bd23b751bef11021c8d8c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/sw.js",
+      "bytes": 26178,
+      "sha256": "79a82c396589df8bcd9dea84a39a331d043072531511ed5d62d4d69e45870e73",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/release.json",
+      "bytes": 2559,
+      "sha256": "2d4367ec62a54ebdb906aa3b0439b72a25060e4740f37f389672acd49c9a7f0b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/helpers/seven-chapter-contract.js",
+      "bytes": 4055,
+      "sha256": "4fd2d344f7b66f50c464a3da76748f6773def7151309fbe3f7946e8f8cc28381",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/fixtures/site-seven-chapter-baseline.json",
+      "bytes": 84773,
+      "sha256": "b1c29bfb0854a72c96359fa847360811f9dd7281a23aca5873b17f214af93866",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "baseline": {
+    "capturedBeforeCatalogWrapper": true,
+    "fixtures": [
+      {
+        "path": "tests/fixtures/site-ember-side-baseline.json",
+        "bytes": 19394,
+        "sha256": "14326bc42c7130dc6aa8053717e783f9c676220bdcfdd0836df709be16fc233c"
+      },
+      {
+        "path": "tests/fixtures/site-ember-side-canonical-before.json",
+        "bytes": 72285,
+        "sha256": "10843306a90b3d403b401860d6539257b4107dc49e1920f14f40e6ef400472eb"
+      }
+    ],
+    "actualCalls": "visit/talk/startBattle/advance/startWorldTrial/claimCampaignQuest; prior chapters use provisioned objectives with canonical claims",
+    "syntheticSetup": {
+      "stage": 40,
+      "material": {
+        "id": "mat09",
+        "count": 100
+      },
+      "initialStones": "10000",
+      "previousChapters": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "naturalProgressionCertified": false
+  },
+  "preservation": {
+    "gameplayQuestRows": 550,
+    "mainQuestFullRows": 220,
+    "outsideSideFullRows": 300,
+    "npcFullRows": 200,
+    "trialsFullRows": 110,
+    "areaFullRows": 55,
+    "enemyFullRows": 300,
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "schemaChanged": false,
+    "unknownCharacterFieldPreserved": true,
+    "rawEnvelopeImportPreviewPure": true,
+    "actualBattleKills": 20,
+    "actualTrialBattles": 9,
+    "canonicalSideClaims": 30,
+    "canonicalSideRewardStones": 595,
+    "duplicateClaimsTested": 30,
+    "wholeStateDiffCount": 30,
+    "wholeStateDiffPaths": "c.logs.N.text only",
+    "projectionRequiresApprovedTitlesExactSuffixAndExactly30Changes": true,
+    "newChapter4EndingProof": false
+  },
+  "deliveryGuards": {
+    "realKey": "mat09",
+    "rows": 5,
+    "validSaveCases": [
+      "insufficient count",
+      "journey.locked via markItem",
+      "journey.bagStars via markItem favorite",
+      "Master reserve6 when surplus5",
+      "OPT reserve6 when surplus5"
+    ],
+    "exactBoundaryReserve": 5,
+    "allRejectionsFullStateNoChange": true,
+    "allAcceptedDebitsExact": true,
+    "rngPreserved": true,
+    "invalidTradeFavoriteIsNegativeReaderTestOnly": true
+  },
+  "ui": {
+    "runtimeChanged": false,
+    "actualCampaignPanel": true,
+    "descriptionOnceActiveAndHistory": true,
+    "rendererPure": true,
+    "oldHtmlParityExceptApprovedText": true,
+    "hostileStringsEscapedInActualRendererBody": true,
+    "actualControllerClaims": 30,
+    "strictDraftWriter": true,
+    "actualIndexedDB": false
+  },
+  "commands": {
+    "baseline": "node --test --test-reporter=tap tests/site-ember-side-story-copy.test.js (before wrapper)",
+    "focused": "node --test --test-reporter=tap tests/site-ember-side-story-copy.test.js",
+    "affected": "node --test --test-reporter=tap tests/site-ember-side-story-copy.test.js tests/master-campaign.test.js tests/site-campaign-receipts.test.js tests/site-story-endpoints.test.js",
+    "historical": "node --test --test-reporter=tap tests/site-seven-chapter-copy.test.js",
+    "lint": "npm run lint"
+  },
+  "testLogs": [
+    {
+      "file": "baseline-before-wrapper.tap",
+      "localOnly": true,
+      "bytes": 11394,
+      "sha256": "206d60fc5654bfa3cc9dd80b31d2387137c9cda4b5ebe2ee95361a58dab97a8b",
+      "role": "exact before-wrapper baseline; missing authored runtime text",
+      "summary": {
+        "tests": 13,
+        "pass": 9,
+        "fail": 4,
+        "skipped": 0,
+        "duration_ms": 3050.533028
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "candidate-focused.tap",
+      "localOnly": true,
+      "bytes": 3751,
+      "sha256": "47b8f23c7abf6aabbc073a9223469a388f1d54d592222edf16101eeb6c2d1e0d",
+      "role": "candidate focused",
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 2240.790553
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "affected.tap",
+      "localOnly": true,
+      "bytes": 10121,
+      "sha256": "dc7ec6c6982455bad16edd4c15b0c90598041f21030237f170c9626a7b5f40f4",
+      "role": "candidate affected; includes focused",
+      "summary": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 1962.885038
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "historical-main-contract.tap",
+      "localOnly": true,
+      "bytes": 11433,
+      "sha256": "4c22ae104419e7ce573081f33b005452599bd651dce76df9d57fe2dc8befca74",
+      "role": "seven existing main chapters; root projection pending",
+      "summary": {
+        "tests": 26,
+        "pass": 24,
+        "fail": 2,
+        "skipped": 0,
+        "duration_ms": 1397.598659
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "lint.log",
+      "localOnly": true,
+      "bytes": 286,
+      "sha256": "e2d9d093b29ac25514611ed6625ffce85ee37c910bd7d01705b1ced448fd000b",
+      "role": "source lint",
+      "summary": {},
+      "reporter": "text"
+    }
+  ],
+  "lint": {
+    "status": "PASS",
+    "modules": 363,
+    "relativeImports": 1251
+  },
+  "editorialReview": {
+    "status": "VERIFIED_SCOPED_READ_ONLY",
+    "reviewer": "root",
+    "sampleCount": 6,
+    "total": 30,
+    "sampleIds": [
+      "master.quest.04.side.04",
+      "master.quest.04.side.06",
+      "master.quest.04.side.09",
+      "master.quest.04.side.15",
+      "master.quest.04.side.27",
+      "master.quest.04.side.29"
+    ],
+    "blockingFindings": [],
+    "receipt": {
+      "path": "docs/master-v32/evidence/ember-side-r17/ROOT_EDITORIAL_REVIEW.json",
+      "bytes": 1977,
+      "sha256": "337285482bf61b20f482e3d6538d49da4d8ad3ce1ab336e2d308858468b86378"
+    }
+  },
+  "evidence": [
+    {
+      "path": "docs/master-v32/evidence/ember-side-r17/BASELINE_SOURCE_BINDING.json",
+      "bytes": 1961,
+      "sha256": "a36aef18274e9da9bb26485a824851b5db54fc72c4e5fb8b7e2c502479c552a7"
+    },
+    {
+      "path": "docs/master-v32/evidence/ember-side-r17/CANONICAL_TARGETS.json",
+      "bytes": 130289,
+      "sha256": "3c9533c04f3c4c1bee6fe1eed00a474eceaa6c706dd34101e343bc3348968e7e"
+    },
+    {
+      "path": "docs/master-v32/evidence/ember-side-r17/CANONICAL_BEFORE_AFTER_DELTA.json",
+      "bytes": 8225,
+      "sha256": "0501c25bedb31bea419ed0d26a2eb81f93bad83c376272e8be3f1624aa210cf3"
+    }
+  ],
+  "integration": {
+    "status": "PENDING",
+    "owner": "root",
+    "historicalContractFailure": {
+      "tests": [
+        "reused140 text records retain550 mechanics,410 full outside rows,our80 earlier mains and200 NPCs",
+        "historical projection refuses unverified gameplay,priorValley or scopedtext changes before normalization"
+      ],
+      "anchor": "tests/helpers/seven-chapter-contract.js:assertSevenChapterPreservation",
+      "assertion": "all410 outside records retained",
+      "cause": "approved30 ember side presentation delta is included in immutable historical full-record hash; second negative test stops at same gate before its expected projection error",
+      "currentResult": "24 PASS /2 FAIL",
+      "expectedGoldenChanged": false
+    },
+    "needed": [
+      "Extend independently verified common side-text projection to this fifth region; keep all old goldens unchanged",
+      "If combat producer is present, prove exact optional final-battle journal delta before normalizing that field in new canonical full-state fixture",
+      "Run combined Node/build/cache/browser against final immutable integration source"
+    ],
+    "browser": "PENDING",
+    "build": "PENDING_ROOT",
+    "release": "NOT_RELEASED"
+  },
+  "provenanceNotes": [
+    "Baseline fixtures captured from exact116 before connecting the new module to campaign-catalog; same final13test suite used before and after wrapper.",
+    "No raw log files committed. Log hashes and named outcomes are retained in this structured report.",
+    "Only this region30 was authored; outside300 side records are preserved, not certified authored.",
+    "Canonical mat09 Hàn Ngọc Thô retained despite fire-region theme; no cold-resistance effect or new travel target invented.",
+    "Enemy role/skill fields checked directly; support Lôi Điểu and healer Thiết Giáp Trùng are not treated as default damage creatures.",
+    "Final logs reach bounded180 but retain all30 side-claim messages; every non-text field still compared."
+  ]
+}

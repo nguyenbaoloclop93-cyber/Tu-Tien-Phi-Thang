@@ -1,0 +1,28 @@
+{
+  "task_id": "R18-JOURNAL-PROJECTION-ROOT-REVIEW",
+  "status": "VERIFIED_SCOPED_READ_ONLY",
+  "created_at": "2026-12-11T07:11:20.794370+00:00",
+  "component_evidence_sha256": "929d6c1f4dbd8acb989391dc957094068c819502aa511ccb1725fbb9d39a71a8",
+  "reviewed_files": [
+    "tests/helpers/r18-regional-combat-journal-contract.js",
+    "tests/site-r18-regional-combat-journal.test.js",
+    "tests/fixtures/r18-glacier-side-combat-journal.json",
+    "tests/fixtures/r18-shadow-side-combat-journal.json",
+    "tests/fixtures/r18-sea-side-combat-journal.json",
+    "tests/fixtures/r18-battlefield-side-combat-journal.json",
+    "tests/site-glacier-side-story-copy.test.js",
+    "tests/site-shadow-side-story-copy.test.js",
+    "tests/site-sea-side-story-copy.test.js",
+    "tests/site-battlefield-side-story-copy.test.js"
+  ],
+  "findings": [
+    "The four immutable pre-producer whole-state fixtures and independently captured journal file bytes are explicitly pinned.",
+    "The helper validates readSave, exact synthetic owner, inactive battle, completed receipt, validCombatEvents, root owners and complete journal equality before deleting only the cloned completed-journal field.",
+    "Current baseline states differ by exactly 30 verified reward log titles and one optional journal; battlefield has four roots while the other fixed cases have one.",
+    "Negative cases cover reader-valid unknown or modified journals, changed owners/receipts, active battles and unknown fixture keys. Unrelated money/RNG/material/extension changes remain visible to the whole-state oracle.",
+    "Four original component test changes are limited to a helper import and replacing clone with the guarded exact-journal projection. Historical golden bytes remain unchanged."
+  ],
+  "blocking_findings": [],
+  "tests": "Agent executed 73/73 affected tests; root final full suite pending. This review does not add a test count.",
+  "browser": "NOT_EXECUTED"
+}

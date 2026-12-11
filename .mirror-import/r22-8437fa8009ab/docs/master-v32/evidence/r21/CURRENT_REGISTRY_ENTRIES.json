@@ -1,0 +1,274 @@
+{
+  "task_id": "R21-EXACT-CURRENT-REGISTRY-SOURCE",
+  "status": "VERIFIED_CURRENT_LIBRARY_ENTRIES",
+  "method": "Bounded native Library read of named current FEATURE_REGISTRY_400.json; complete two entries parsed without rewriting source fields.",
+  "entries": [
+    {
+      "library_file_id": "libfile_c0906adc7be88191a02cecf50372b635",
+      "file_id": "file_00000000f7bc821199d4806814c69d7c",
+      "name": "FEATURE_REGISTRY_400.json",
+      "version_id": "1",
+      "modified_at": "2026-12-11T00:42:44.949088Z",
+      "entry_start_line": 26340,
+      "entry_end_line": 26419,
+      "record": {
+        "specId": "R4-15-16",
+        "packageId": "R4-15",
+        "lane": "E",
+        "nameVi": "Giá trị kho đồ",
+        "dispositionProposed": "OPTIMIZE",
+        "status": "DESIGN_ONLY_NOT_RUNTIME_VERIFIED",
+        "moduleOwner": "Thương mại và kinh tế",
+        "sourceTrace": {
+          "status": "PATH_AND_PREDECESSOR_SCOPE_ONLY",
+          "exactAnchor": null,
+          "sourceCandidates": [
+            {
+              "sha": "783f1c89a9573d199acda247ab352e025121b693",
+              "path": "dist/game/trades/market.js",
+              "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/trades/market.js",
+              "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+            },
+            {
+              "sha": "783f1c89a9573d199acda247ab352e025121b693",
+              "path": "dist/game/trades/merchants.js",
+              "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/trades/merchants.js",
+              "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+            },
+            {
+              "sha": "783f1c89a9573d199acda247ab352e025121b693",
+              "path": "dist/game/master/actions.js",
+              "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/master/actions.js",
+              "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+            },
+            {
+              "sha": "752fbf90a3311b277dba637ae391ad3c1696ada7",
+              "path": "dist/game/optimization/budget.js",
+              "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/752fbf90a3311b277dba637ae391ad3c1696ada7/dist/game/optimization/budget.js",
+              "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+            }
+          ],
+          "note": "Ánh xạ cấp module và chủ đề; cần đọc handler/test cụ thể trước sửa."
+        },
+        "legacyMapping": {
+          "masterV3Scope": "R15,R05,R19; OPT-05; V050-R1/R2",
+          "r200ExactId": null,
+          "r300ExactId": null,
+          "status": "PARTIAL_TOPIC_MAPPING",
+          "dedupRule": "reuse existing owner; do not create second handler or IDs. MERGED means delegate to owner in formula/dependencies."
+        },
+        "catalogRef": {
+          "namespaces": [
+            "tradeProducts",
+            "recipes",
+            "stackItems",
+            "professions"
+          ],
+          "policy": "Existing exact IDs from CATALOG_INVENTORY; new definitions disabled until input/output/source/consumer/gate/asset validation. No invented FK."
+        },
+        "unlock": "inventory exists",
+        "gameplayRuleAndFormula": "sum quantity*quoted sell value where tradable; excluded unknown/protected shown separately; estimate not credit",
+        "dataContract": {
+          "semanticKey": "inventoryValue",
+          "typeProposal": "derived",
+          "scope": "DERIVED_RUNTIME",
+          "storagePolicy": "Not a new persisted player field; use owner scope."
+        },
+        "costAndRewardPolicy": "No economy mutation from presentation/QA/catalog definition; actual effects owned by source action.",
+        "ui": "Ước tính giá trị",
+        "autoPolicy": "Read-only",
+        "offlinePolicy": "No offline gameplay action; display derived from committed state.",
+        "dependencies": [
+          "R4-15-03"
+        ],
+        "integrationFeedback": [],
+        "acceptance": {
+          "caseId": "TC-R4-15-16",
+          "givenWhenThen": "unknown item => exclude, no balance gain",
+          "guardCase": "Read/preview/render does not change gameplay state or grant reward.",
+          "testStatus": "NOT_RUN_GAME_QA",
+          "evidence": null
+        },
+        "releaseEligible": false
+      }
+    },
+    {
+      "library_file_id": "libfile_c0906adc7be88191a02cecf50372b635",
+      "file_id": "file_00000000f7bc821199d4806814c69d7c",
+      "name": "FEATURE_REGISTRY_400.json",
+      "version_id": "1",
+      "modified_at": "2026-12-11T00:42:44.949088Z",
+      "entry_start_line": 25294,
+      "entry_end_line": 25373,
+      "record": {
+        "specId": "R4-15-03",
+        "packageId": "R4-15",
+        "lane": "E",
+        "nameVi": "Giá cơ sở",
+        "dispositionProposed": "REUSE",
+        "status": "DESIGN_ONLY_NOT_RUNTIME_VERIFIED",
+        "moduleOwner": "Thương mại và kinh tế",
+        "sourceTrace": {
+          "status": "PATH_AND_PREDECESSOR_SCOPE_ONLY",
+          "exactAnchor": null,
+          "sourceCandidates": [
+            {
+              "sha": "783f1c89a9573d199acda247ab352e025121b693",
+              "path": "dist/game/trades/market.js",
+              "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/trades/market.js",
+              "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+            },
+            {
+              "sha": "783f1c89a9573d199acda247ab352e025121b693",
+              "path": "dist/game/trades/merchants.js",
+              "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/trades/merchants.js",
+              "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+            },
+            {
+              "sha": "783f1c89a9573d199acda247ab352e025121b693",
+              "path": "dist/game/master/actions.js",
+              "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/master/actions.js",
+              "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+            },
+            {
+              "sha": "752fbf90a3311b277dba637ae391ad3c1696ada7",
+              "path": "dist/game/optimization/budget.js",
+              "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/752fbf90a3311b277dba637ae391ad3c1696ada7/dist/game/optimization/budget.js",
+              "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+            }
+          ],
+          "note": "Ánh xạ cấp module và chủ đề; cần đọc handler/test cụ thể trước sửa."
+        },
+        "legacyMapping": {
+          "masterV3Scope": "R15,R05,R19; OPT-05; V050-R1/R2",
+          "r200ExactId": null,
+          "r300ExactId": null,
+          "status": "PARTIAL_TOPIC_MAPPING",
+          "dedupRule": "reuse existing owner; do not create second handler or IDs. MERGED means delegate to owner in formula/dependencies."
+        },
+        "catalogRef": {
+          "namespaces": [
+            "tradeProducts",
+            "recipes",
+            "stackItems",
+            "professions"
+          ],
+          "policy": "Existing exact IDs from CATALOG_INVENTORY; new definitions disabled until input/output/source/consumer/gate/asset validation. No invented FK."
+        },
+        "unlock": "item tradable",
+        "gameplayRuleAndFormula": "source-owned item price from catalog; missing/zero invalid unless explicitly free source",
+        "dataContract": {
+          "semanticKey": "basePrice",
+          "typeProposal": "catalog",
+          "scope": "CATALOG",
+          "storagePolicy": "Not a new persisted player field; use owner scope."
+        },
+        "costAndRewardPolicy": "No economy mutation from presentation/QA/catalog definition; actual effects owned by source action.",
+        "ui": "Giá chuẩn",
+        "autoPolicy": "Read-only",
+        "offlinePolicy": "No offline gameplay action; display derived from committed state.",
+        "dependencies": [
+          "R4-20-01"
+        ],
+        "integrationFeedback": [],
+        "acceptance": {
+          "caseId": "TC-R4-15-03",
+          "givenWhenThen": "unknown price=>no buy/sell",
+          "guardCase": "Read/preview/render does not change gameplay state or grant reward.",
+          "testStatus": "NOT_RUN_GAME_QA",
+          "evidence": null
+        },
+        "releaseEligible": false
+      }
+    }
+  ],
+  "read_receipt": {
+    "api_tool_source": "files/read",
+    "results": [
+      {
+        "version_id": "1",
+        "name": "FEATURE_REGISTRY_400.json",
+        "mime_type": "application/json",
+        "size_bytes": 1838098,
+        "created_at": "2026-12-11T00:42:11.063137Z",
+        "modified_at": "2026-12-11T00:42:44.949088Z",
+        "file_provider": "native",
+        "library_file_id": "libfile_c0906adc7be88191a02cecf50372b635",
+        "library_artifact_type": "other",
+        "ref_id": "libfile_c0906adc7be88191a02cecf50372b635",
+        "file_id": "file_00000000f7bc821199d4806814c69d7c",
+        "surface": "library",
+        "requested_file_id": "libfile_c0906adc7be88191a02cecf50372b635",
+        "start_line": 26340,
+        "end_line": 26425,
+        "total_lines": 36217,
+        "has_more": true,
+        "pages": [],
+        "num_pages": 0,
+        "warnings": [],
+        "api_tool_source": "files/read",
+        "read_index": 0,
+        "mode": "full",
+        "include_text": true,
+        "include_images": false,
+        "requested_start_page": null,
+        "requested_end_page": null,
+        "next_start_line": 26426,
+        "next_start_page": null,
+        "next_read": {
+          "ref_id": "libfile_c0906adc7be88191a02cecf50372b635",
+          "mode": "full",
+          "start_line": 26426,
+          "max_lines": 86
+        },
+        "next_image_read": null,
+        "content": [
+          "    {\n      \"specId\": \"R4-15-16\",\n      \"packageId\": \"R4-15\",\n      \"lane\": \"E\",\n      \"nameVi\": \"Giá trị kho đồ\",\n      \"dispositionProposed\": \"OPTIMIZE\",\n      \"status\": \"DESIGN_ONLY_NOT_RUNTIME_VERIFIED\",\n      \"moduleOwner\": \"Thương mại và kinh tế\",\n      \"sourceTrace\": {\n        \"status\": \"PATH_AND_PREDECESSOR_SCOPE_ONLY\",\n        \"exactAnchor\": null,\n        \"sourceCandidates\": [\n          {\n            \"sha\": \"783f1c89a9573d199acda247ab352e025121b693\",\n            \"path\": \"dist/game/trades/market.js\",\n            \"url\": \"https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/trades/market.js\",\n            \"evidence\": \"TREE_PATH_OBSERVED; semantic coverage not fully audited\"\n          },\n          {\n            \"sha\": \"783f1c89a9573d199acda247ab352e025121b693\",\n            \"path\": \"dist/game/trades/merchants.js\",\n            \"url\": \"https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/trades/merchants.js\",\n            \"evidence\": \"TREE_PATH_OBSERVED; semantic coverage not fully audited\"\n          },\n          {\n            \"sha\": \"783f1c89a9573d199acda247ab352e025121b693\",\n            \"path\": \"dist/game/master/actions.js\",\n            \"url\": \"https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/master/actions.js\",\n            \"evidence\": \"TREE_PATH_OBSERVED; semantic coverage not fully audited\"\n          },\n          {\n            \"sha\": \"752fbf90a3311b277dba637ae391ad3c1696ada7\",\n            \"path\": \"dist/game/optimization/budget.js\",\n            \"url\": \"https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/752fbf90a3311b277dba637ae391ad3c1696ada7/dist/game/optimization/budget.js\",\n            \"evidence\": \"TREE_PATH_OBSERVED; semantic coverage not fully audited\"\n          }\n        ],\n        \"note\": \"Ánh xạ cấp module và chủ đề; cần đọc handler/test cụ thể trước sửa.\"\n      },\n      \"legacyMapping\": {\n        \"masterV3Scope\": \"R15,R05,R19; OPT-05; V050-R1/R2\",\n        \"r200ExactId\": null,\n        \"r300ExactId\": null,\n        \"status\": \"PARTIAL_TOPIC_MAPPING\",\n        \"dedupRule\": \"reuse existing owner; do not create second handler or IDs. MERGED means delegate to owner in formula/dependencies.\"\n      },\n      \"catalogRef\": {\n        \"namespaces\": [\n          \"tradeProducts\",\n          \"recipes\",\n          \"stackItems\",\n          \"professions\"\n        ],\n        \"policy\": \"Existing exact IDs from CATALOG_INVENTORY; new definitions disabled until input/output/source/consumer/gate/asset validation. No invented FK.\"\n      },\n      \"unlock\": \"inventory exists\",\n      \"gameplayRuleAndFormula\": \"sum quantity*quoted sell value where tradable; excluded unknown/protected shown separately; estimate not credit\",\n      \"dataContract\": {\n        \"semanticKey\": \"inventoryValue\",\n        \"typeProposal\": \"derived\",\n        \"scope\": \"DERIVED_RUNTIME\",\n        \"storagePolicy\": \"Not a new persisted player field; use owner scope.\"\n      },\n      \"costAndRewardPolicy\": \"No economy mutation from presentation/QA/catalog definition; actual effects owned by source action.\",\n      \"ui\": \"Ước tính giá trị\",\n      \"autoPolicy\": \"Read-only\",\n      \"offlinePolicy\": \"No offline gameplay action; display derived from committed state.\",\n      \"dependencies\": [\n        \"R4-15-03\"\n      ],\n      \"integrationFeedback\": [],\n      \"acceptance\": {\n        \"caseId\": \"TC-R4-15-16\",\n        \"givenWhenThen\": \"unknown item => exclude, no balance gain\",\n        \"guardCase\": \"Read/preview/render does not change gameplay state or grant reward.\",\n        \"testStatus\": \"NOT_RUN_GAME_QA\",\n        \"evidence\": null\n      },\n      \"releaseEligible\": false\n    },\n    {\n      \"specId\": \"R4-15-17\",\n      \"packageId\": \"R4-15\",\n      \"lane\": \"E\",\n      \"nameVi\": \"Thống kê thu chi\",\n      \"dispositionProposed\": \"EXTEND\","
+        ]
+      },
+      {
+        "version_id": "1",
+        "name": "FEATURE_REGISTRY_400.json",
+        "mime_type": "application/json",
+        "size_bytes": 1838098,
+        "created_at": "2026-12-11T00:42:11.063137Z",
+        "modified_at": "2026-12-11T00:42:44.949088Z",
+        "file_provider": "native",
+        "library_file_id": "libfile_c0906adc7be88191a02cecf50372b635",
+        "library_artifact_type": "other",
+        "ref_id": "libfile_c0906adc7be88191a02cecf50372b635",
+        "file_id": "file_00000000f7bc821199d4806814c69d7c",
+        "surface": "library",
+        "requested_file_id": "libfile_c0906adc7be88191a02cecf50372b635",
+        "start_line": 25294,
+        "end_line": 25379,
+        "total_lines": 36217,
+        "has_more": true,
+        "pages": [],
+        "num_pages": 0,
+        "warnings": [],
+        "api_tool_source": "files/read",
+        "read_index": 1,
+        "mode": "full",
+        "include_text": true,
+        "include_images": false,
+        "requested_start_page": null,
+        "requested_end_page": null,
+        "next_start_line": 25380,
+        "next_start_page": null,
+        "next_read": {
+          "ref_id": "libfile_c0906adc7be88191a02cecf50372b635",
+          "mode": "full",
+          "start_line": 25380,
+          "max_lines": 86
+        },
+        "next_image_read": null,
+        "content": [
+          "    {\n      \"specId\": \"R4-15-03\",\n      \"packageId\": \"R4-15\",\n      \"lane\": \"E\",\n      \"nameVi\": \"Giá cơ sở\",\n      \"dispositionProposed\": \"REUSE\",\n      \"status\": \"DESIGN_ONLY_NOT_RUNTIME_VERIFIED\",\n      \"moduleOwner\": \"Thương mại và kinh tế\",\n      \"sourceTrace\": {\n        \"status\": \"PATH_AND_PREDECESSOR_SCOPE_ONLY\",\n        \"exactAnchor\": null,\n        \"sourceCandidates\": [\n          {\n            \"sha\": \"783f1c89a9573d199acda247ab352e025121b693\",\n            \"path\": \"dist/game/trades/market.js\",\n            \"url\": \"https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/trades/market.js\",\n            \"evidence\": \"TREE_PATH_OBSERVED; semantic coverage not fully audited\"\n          },\n          {\n            \"sha\": \"783f1c89a9573d199acda247ab352e025121b693\",\n            \"path\": \"dist/game/trades/merchants.js\",\n            \"url\": \"https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/trades/merchants.js\",\n            \"evidence\": \"TREE_PATH_OBSERVED; semantic coverage not fully audited\"\n          },\n          {\n            \"sha\": \"783f1c89a9573d199acda247ab352e025121b693\",\n            \"path\": \"dist/game/master/actions.js\",\n            \"url\": \"https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/game/master/actions.js\",\n            \"evidence\": \"TREE_PATH_OBSERVED; semantic coverage not fully audited\"\n          },\n          {\n            \"sha\": \"752fbf90a3311b277dba637ae391ad3c1696ada7\",\n            \"path\": \"dist/game/optimization/budget.js\",\n            \"url\": \"https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/752fbf90a3311b277dba637ae391ad3c1696ada7/dist/game/optimization/budget.js\",\n            \"evidence\": \"TREE_PATH_OBSERVED; semantic coverage not fully audited\"\n          }\n        ],\n        \"note\": \"Ánh xạ cấp module và chủ đề; cần đọc handler/test cụ thể trước sửa.\"\n      },\n      \"legacyMapping\": {\n        \"masterV3Scope\": \"R15,R05,R19; OPT-05; V050-R1/R2\",\n        \"r200ExactId\": null,\n        \"r300ExactId\": null,\n        \"status\": \"PARTIAL_TOPIC_MAPPING\",\n        \"dedupRule\": \"reuse existing owner; do not create second handler or IDs. MERGED means delegate to owner in formula/dependencies.\"\n      },\n      \"catalogRef\": {\n        \"namespaces\": [\n          \"tradeProducts\",\n          \"recipes\",\n          \"stackItems\",\n          \"professions\"\n        ],\n        \"policy\": \"Existing exact IDs from CATALOG_INVENTORY; new definitions disabled until input/output/source/consumer/gate/asset validation. No invented FK.\"\n      },\n      \"unlock\": \"item tradable\",\n      \"gameplayRuleAndFormula\": \"source-owned item price from catalog; missing/zero invalid unless explicitly free source\",\n      \"dataContract\": {\n        \"semanticKey\": \"basePrice\",\n        \"typeProposal\": \"catalog\",\n        \"scope\": \"CATALOG\",\n        \"storagePolicy\": \"Not a new persisted player field; use owner scope.\"\n      },\n      \"costAndRewardPolicy\": \"No economy mutation from presentation/QA/catalog definition; actual effects owned by source action.\",\n      \"ui\": \"Giá chuẩn\",\n      \"autoPolicy\": \"Read-only\",\n      \"offlinePolicy\": \"No offline gameplay action; display derived from committed state.\",\n      \"dependencies\": [\n        \"R4-20-01\"\n      ],\n      \"integrationFeedback\": [],\n      \"acceptance\": {\n        \"caseId\": \"TC-R4-15-03\",\n        \"givenWhenThen\": \"unknown price=>no buy/sell\",\n        \"guardCase\": \"Read/preview/render does not change gameplay state or grant reward.\",\n        \"testStatus\": \"NOT_RUN_GAME_QA\",\n        \"evidence\": null\n      },\n      \"releaseEligible\": false\n    },\n    {\n      \"specId\": \"R4-15-04\",\n      \"packageId\": \"R4-15\",\n      \"lane\": \"E\",\n      \"nameVi\": \"Biến động giá\",\n      \"dispositionProposed\": \"NEW\","
+        ]
+      }
+    ],
+    "warnings": [],
+    "external_connectors_accessed": false
+  }
+}

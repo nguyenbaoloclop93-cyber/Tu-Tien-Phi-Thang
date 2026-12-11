@@ -1,0 +1,158 @@
+{
+  "taskId": "R21-R4-15-16",
+  "status": "COMPLETED_SCOPED_COMPONENT_NOT_RELEASED",
+  "branch": "development/site-r21-inventory-value",
+  "baseSha": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+  "sourceSha": "90d7d347ccbfd78b3b84ebe9817ca8a44fd2e381",
+  "headSha": "90d7d347ccbfd78b3b84ebe9817ca8a44fd2e381",
+  "treeSha": "2e174d00f36db629c9e9f64c07acd1ee9449382b",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-r21-inventory-value",
+  "clean": true,
+  "commitMessage": "fix: estimate inventory surplus from current guild sale quotes",
+  "files": [
+    {
+      "path": "dist/game/pham-gioi/inventory-value.js",
+      "bytes": 3759,
+      "sha256": "441f3cc92524a2436a35b164b12592656e61d5a5393cfd0a9a7e2f5c3f56ee55"
+    },
+    {
+      "path": "dist/game/trades/market.js",
+      "bytes": 7885,
+      "sha256": "f863896fee0a3ccc895c0a918037b885d7a4231764ef9e0de655637dbf62b8cf"
+    },
+    {
+      "path": "dist/ui/trade-views.js",
+      "bytes": 18954,
+      "sha256": "35494c99271583dba791861ee911d7f83579d42af4c108452059133f3ba58ee7"
+    },
+    {
+      "path": "docs/master-v32/SITE_INVENTORY_VALUE_R21.md",
+      "bytes": 7408,
+      "sha256": "26eaa3ec070fa0712e2e12e99d1aaf9e7582671351df8500d0fed93e4b133a31"
+    },
+    {
+      "path": "docs/master-v32/SITE_INVENTORY_VALUE_R21_QA.json",
+      "bytes": 10937,
+      "sha256": "dd98f47701ba964d6224aa0df2bd82468c7709f99988deb814637caba0c17614"
+    },
+    {
+      "path": "docs/master-v32/evidence/r21-inventory-value/BEFORE_CONTRACT.json",
+      "bytes": 4543,
+      "sha256": "c9a577a573ce7fa3bd32f5f18872b3a6d8d383c713261a238a7febb0a5a9c447"
+    },
+    {
+      "path": "docs/master-v32/evidence/r21-inventory-value/FIRST_CANDIDATE_RESULT.json",
+      "bytes": 1302,
+      "sha256": "f393d9cfeb58446d26db43007a90b75adf2df5004f0e9c2928f32fa8c7185fa9"
+    },
+    {
+      "path": "docs/master-v32/evidence/r21-inventory-value/INDEPENDENT_BASELINE_COUNTEREXAMPLES.json",
+      "bytes": 4669,
+      "sha256": "97cf010d68a81327625d1020375859c70d755c69cd726e7ecc49a74a012d5aeb"
+    },
+    {
+      "path": "docs/master-v32/evidence/r21-inventory-value/INDEPENDENT_CANDIDATE_PROBES.json",
+      "bytes": 5300,
+      "sha256": "f56960c45f3ffec04cb8f4635f72a4655ec7156fc9a444f75cf0c4ed9f2cae02"
+    },
+    {
+      "path": "docs/master-v32/evidence/r21-inventory-value/QA_REVIEWED_f72f40c0.json",
+      "bytes": 10323,
+      "sha256": "f72f40c0e43acf1489abf12910b900e6583a1c1a8a8f5d37e6e13654faaff03c"
+    },
+    {
+      "path": "docs/master-v32/evidence/r21-inventory-value/READ_ONLY_REVIEW.json",
+      "bytes": 16121,
+      "sha256": "8b2bc8e7965fe96601fc82fd9862d517399b5334bfd2be0b385b9861d5781e35"
+    },
+    {
+      "path": "docs/master-v32/evidence/r21-inventory-value/SPEC_ENTRIES.json",
+      "bytes": 8679,
+      "sha256": "93562751a43f68cfb7686ee6aa6c08ac49117d1ef652708e4553fa1a056561ee"
+    },
+    {
+      "path": "tests/fixtures/site-inventory-value-before.json.gz",
+      "bytes": 110889,
+      "sha256": "411b31451c2a6850dc062bd313988c0ab30a9e8d06fed058e8be07ce6e5d499a"
+    },
+    {
+      "path": "tests/helpers/inventory-value-fixture.js",
+      "bytes": 995,
+      "sha256": "09f2bbed075361ee710adeb0fdc617ce9a4eb0038774152386d8f84d8d413f69"
+    },
+    {
+      "path": "tests/site-inventory-value-counterexamples.test.js",
+      "bytes": 1882,
+      "sha256": "bb3b933c68d07b577929b32a0b1747034b1770630425d3efa9bf7d9da9f2280d"
+    },
+    {
+      "path": "tests/site-inventory-value.test.js",
+      "bytes": 16224,
+      "sha256": "99b9af2ebdefa01e367ddeafbc8f62660a20b489a56e298ff511cfcc8a29ccd9"
+    }
+  ],
+  "runtimeOwners": [
+    {
+      "path": "dist/game/pham-gioi/inventory-value.js",
+      "bytes": 3759,
+      "sha256": "441f3cc92524a2436a35b164b12592656e61d5a5393cfd0a9a7e2f5c3f56ee55"
+    },
+    {
+      "path": "dist/game/trades/market.js",
+      "bytes": 7885,
+      "sha256": "f863896fee0a3ccc895c0a918037b885d7a4231764ef9e0de655637dbf62b8cf"
+    },
+    {
+      "path": "dist/ui/trade-views.js",
+      "bytes": 18954,
+      "sha256": "35494c99271583dba791861ee911d7f83579d42af4c108452059133f3ba58ee7"
+    }
+  ],
+  "qa": "docs/master-v32/SITE_INVENTORY_VALUE_R21_QA.json",
+  "docs": "docs/master-v32/SITE_INVENTORY_VALUE_R21.md",
+  "evidence": "docs/master-v32/evidence/r21-inventory-value",
+  "tests": {
+    "beforeCounterexamples": "0/3 PASS, 3 reproduced assertion failures",
+    "firstCandidate": "25 PASS / 1 FAIL — incorrect QA assumption about retained unknown inventory, preserved",
+    "focused": "26/26 PASS",
+    "affected": "152/152 PASS, including 26 new tests",
+    "lint": "451 JavaScript modules / 1289 relative imports PASS",
+    "diffCheck": "PASS",
+    "independentReview": "SCOPED_NO_BLOCKER_FOUND; 10 independent disposable canonical probes PASS"
+  },
+  "testBinding": "Executed on working tree at observed BASE before commit; all six changed source/test hashes plus eleven retained owners verified against immutable component commit blobs after commit.",
+  "api": {
+    "path": "dist/game/pham-gioi/inventory-value.js",
+    "export": "inventorySaleEstimate(c, selectedGuild)",
+    "state": "pure derived; no persisted fields",
+    "title": "Ước giá bán phần dư",
+    "selector": "[data-inventory-sale-estimate]",
+    "attributes": [
+      "data-guild",
+      "data-quote-period"
+    ],
+    "scope": "current eligible guild + current period; surplus after protectedStack/resourcePolicy; plain then grade0..5; BigInt total"
+  },
+  "limitations": [
+    "Pure Node HTML and disposable in-memory canonical transactions only; no real IndexedDB, browser, viewport, Preview or live Site check.",
+    "Snapshot can differ from total proceeds of later sequential transactions because market inputs or quote period can change.",
+    "Known nonmarket stacks, equipment and escrow are not added to this trade-surplus value.",
+    "A full project regression/build/Worker/release remains parent integration work; 152 is the bounded affected suite, not the full suite.",
+    "First candidate raw log retained; pre-fix initial3FAIL was directly observed without a redirected raw log and is independently preserved as immutable counterexample data."
+  ],
+  "nextSteps": [
+    "Parent cherry-pick this local component into site-compatible-r21 after finalR20docs97004699e4bcba1704c2f5ee59d73380964aac42.",
+    "Parent full integrated Node/lint/build/cache/Worker gates on immutable candidate; new inventory-value.js must enter regenerated release bundle.",
+    "Actual browser/IndexedDB/viewport checks remain pending and must only run after exact source/harness/runtime/namespace admission.",
+    "No push/Preview/publish was performed by this lane."
+  ],
+  "retained": {
+    "saveVersion": 8,
+    "database": "DB3",
+    "economicAssetValue": "byte-identical to BASE",
+    "capitalChallengeBookValue": "unchanged",
+    "directManualTrade": "unchanged",
+    "autoPolicy": "unchanged",
+    "transactionMaxQuantity": 20
+  }
+}

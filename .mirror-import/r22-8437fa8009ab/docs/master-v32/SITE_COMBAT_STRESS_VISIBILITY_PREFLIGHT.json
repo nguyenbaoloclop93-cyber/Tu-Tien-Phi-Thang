@@ -1,0 +1,139 @@
+{
+  "taskId": "R4-05-20-VISIBLE-GRID-CORRECTION",
+  "status": "PREPARED_NODE_VERIFIED_BROWSER_PENDING",
+  "createdAt": "2026-12-11T05:11:44.212189+00:00",
+  "BASE_SHA": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "runtimeChanged": false,
+  "fixtureChanged": false,
+  "serverChanged": false,
+  "cadenceAndGameplayChanged": false,
+  "scope": "QA-only child scrolling, viewport/clip/occlusion assertions and blank no-engine rAF controls. Existing synthetic fixture, native caps, costs, RNG,1-second cadence and six30/60second cases unchanged.",
+  "originalEvidence": {
+    "sourceSHA": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+    "rawReportSHA256": "316bd7244cc371ba45c2b59bbcd3ce4a57fcbaeb8f987ca697aa91b380850d37",
+    "rawBytes": 1280077,
+    "observationSHA256": "94e7955bffbecce1f7d695d217e492963f339451c9f60187b121db5b00985140",
+    "finding": "Original iframe812px high at scrollTop0; final grid top855.96875px. Historical run remains engine/full-DOM/layout/rAF evidence with visibility limitation; raw immutable."
+  },
+  "files": [
+    {
+      "path": "qa/combat-stress/runner.js",
+      "sha256": "27daa298dd8537ee85c47e9a83fb96073b14ba8535f72c5033b94684feeba646",
+      "bytes": 24407
+    },
+    {
+      "path": "qa/combat-stress/index.html",
+      "sha256": "a9734228dbad23cbb153759844b7435fe0cf0338bdd64d5a5b4247f5954ef853",
+      "bytes": 2615
+    },
+    {
+      "path": "tests/site-combat-stress-visibility.test.js",
+      "sha256": "da01725fa846b587dafa1952356583c71f6c200de65fa48488d04f993aa5de0d",
+      "bytes": 9183
+    }
+  ],
+  "unchangedOwners": [
+    {
+      "path": "qa/combat-stress/fixtures.js",
+      "sha256": "8f274a523ceaf3538550d82093d79eebb4f84168a87ed6e213ca65ec1d68057e"
+    },
+    {
+      "path": "qa/combat-stress/server.mjs",
+      "sha256": "3ae7172d0f2945bc4b89e995f8cbc569bab314b1813f6f830ad66a7622871181"
+    },
+    {
+      "path": "qa/combat-stress/frame.html",
+      "sha256": "75e3cf42d8a34d1e8306f0e1c0b3a093222bb73386c5c7469c4167259c7b78cd"
+    }
+  ],
+  "verification": {
+    "command": "node --test --test-reporter=tap tests/site-combat-stress-visibility.test.js tests/site-combat-stress-fixture.test.js",
+    "passed": 20,
+    "failed": 0,
+    "skipped": 0,
+    "newGeometryAndBlankControlTests": 10,
+    "existingFixtureAndServerTests": 10,
+    "rawLogPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-stress/visibility-affected.log",
+    "rawLogSHA256": "033de32a327ce71fa13c6a94678c796a4c587a801a620f471a2e5b74e8aa8437",
+    "rawLogTracked": false,
+    "syntax": [
+      "qa/combat-stress/runner.js",
+      "tests/site-combat-stress-visibility.test.js"
+    ],
+    "diffCheck": "PASS",
+    "method": "New tests execute the exact marked browser helper/function bodies using VM geometry/RAF models. They do not claim real browser geometry, rAF timing, processCPU or FPS. Existing actual runtime fixture/save/settlement and server guards were rerun."
+  },
+  "assertions": {
+    "childScroller": "Nearest actual scroll container, falling back to document.scrollingElement; center the complete grid in the intersection of actual clipping ancestors and space between sticky topbar/fixed mobile navigation. Never resize/hide cards or change runtime CSS.",
+    "everyRaf": "Parent and child documents visible; full parent iframe rectangle within viewport and clipping ancestors; all native cell rectangles within grid/unobscured child clipping area with positive CSS visibility.",
+    "everyRenderAndWarmup": "Also hit-test every native cell at inset corners and center and the iframe in the parent document. Failed checks reject the run.",
+    "overhead": "alignmentMs,visibilityMs per tick and rAF visibility guard work are separately reported, still included in measured rAF elapsed time.",
+    "blankControl": "15seconds before and15seconds after; empty existing styled iframe, no gameplay or game renderer calls during control, verify counters unchanged. Same rAF API and frame visibility guard, no native-cell checks. Long gaps are observations without automatic causal attribution."
+  },
+  "browser": {
+    "status": "PENDING_NEW_FROZEN_SOURCE",
+    "coordinator": "Parent will cherry-pick, freeze and verify native push. Start exclusive browser only after that signal.",
+    "cases": [
+      {
+        "hostiles": 1,
+        "durationMs": 30000
+      },
+      {
+        "hostiles": 1,
+        "durationMs": 60000
+      },
+      {
+        "hostiles": 10,
+        "durationMs": 30000
+      },
+      {
+        "hostiles": 10,
+        "durationMs": 60000
+      },
+      {
+        "hostiles": 20,
+        "durationMs": 30000
+      },
+      {
+        "hostiles": 20,
+        "durationMs": 60000
+      }
+    ],
+    "blankControls": [
+      {
+        "label": "before",
+        "durationMs": 15000
+      },
+      {
+        "label": "after",
+        "durationMs": 15000
+      }
+    ]
+  },
+  "remainingLimits": [
+    "Process CPU counter unavailable to page.",
+    "rAF callback timings are not GPU FPS.",
+    "performance.memory may be shared or quantized; no retained heap or RSS claim.",
+    "10/20hostile windows use canonical independently restarted cycles after300actions, not continuous60second battles.",
+    "Glyph-only fixtures do not measure raster boss loading.",
+    "No matched exactV050 baseline; R4-20-19 targets remainNOT_VERIFIED.",
+    "Visibility/test instrumentation and full DOM replacement add QA overhead; not full app boot/session/IndexedDB behavior."
+  ],
+  "fullR4AcceptanceCertified": false,
+  "releaseStatus": "NOT_RELEASED",
+  "earlyTwentyCardWarmup": {
+    "baseComponentSHA": "65f9dcf118d0808e07be7031be67996cf6a05eab",
+    "status": "STATIC_SCOPE_VERIFIED_ACTUAL_BROWSER_PENDING",
+    "behavior": "One fresh20-hostile fixture executes actual warm/complete viewport checks before the first blank control. Outside all measured windows, no engine tick, nativeCount20 asserted. Blank control clears the preflight DOM.",
+    "helperBodiesByteIdenticalTo20TestedComponent": true,
+    "testsAndFixturesUnchanged": true,
+    "verification": [
+      "node --check qa/combat-stress/runner.js PASS",
+      "git diff --check PASS",
+      "exact marked geometry helper block byte-equal to65f9dcf",
+      "dist/fixtures/server/tests diff empty from65f9dcf"
+    ],
+    "focusedTestsRerun": false,
+    "reason": "Adds only the existing tested warm call and explicit no-engine/native-count assertion; parent requested static/scope verification without redundant20-test rerun."
+  }
+}

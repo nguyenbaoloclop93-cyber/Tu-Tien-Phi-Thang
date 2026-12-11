@@ -1,0 +1,146 @@
+{
+  "taskId": "SITE-COMBAT-AUDIO-NATIVE-QA-PREFLIGHT-01",
+  "status": "PREFLIGHT_PASS_BROWSER_PREPARED_NOT_EXECUTED",
+  "generatedAt": "2026-12-11T07:13:53.917605+00:00",
+  "runtimeComponentSHA": "fbd05585595b9e085011f4f270c5db14a0dd55c5",
+  "baseSHA": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+  "files": [
+    {
+      "path": "qa/combat-audio-browser.mjs",
+      "bytes": 27003,
+      "sha256": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47"
+    },
+    {
+      "path": "qa/combat-audio-dashboard.mjs",
+      "bytes": 14274,
+      "sha256": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62"
+    },
+    {
+      "path": "tests/combat-audio-browser-preflight.test.js",
+      "bytes": 13675,
+      "sha256": "b19d552c9c9408fdc088582a4a22d63efa062c821afd41781b069ce69ea10c7b"
+    },
+    {
+      "path": "tests/combat-audio-dashboard-preflight.test.js",
+      "bytes": 12172,
+      "sha256": "799299b73f1daf1a576758b96abb934e5cd3564fdb9ced9c192d00c097e3c348"
+    },
+    {
+      "path": "docs/master-v32/COMBAT_AUDIO_BROWSER_HANDOFF.md",
+      "bytes": 13148,
+      "sha256": "cea85fbdba28cbc454522bf1c58487bc762449c8a3092222b40d71776077c7ea"
+    }
+  ],
+  "preservedHarnesses": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "bytes": 364138,
+      "sha256": "40fc35bea822a6d0f44d0813577bab13d15de735914d657286f6f42a268cd16a",
+      "byteIdenticalToComponent": true
+    },
+    {
+      "path": "qa/site-audio-browser.mjs",
+      "bytes": 33479,
+      "sha256": "da37b64e892195c71283a2900287791ddc514cc55701cb04a6731688349d2b32",
+      "byteIdenticalToComponent": true
+    }
+  ],
+  "preflight": {
+    "newHelperPassed": 10,
+    "newDashboardPassed": 6,
+    "retainedUiHarnessPassed": 8,
+    "combinedPassed": 24,
+    "combinedFailed": 0,
+    "command": "node --test tests/combat-audio-dashboard-preflight.test.js tests/combat-audio-browser-preflight.test.js tests/site-audio-browser-harness.test.js",
+    "durationMs": 1807.859316,
+    "lint": {
+      "passed": true,
+      "modules": 391,
+      "relativeImports": 1268
+    },
+    "actualBrowser": false,
+    "previewStarted": false,
+    "nativeAudioExecuted": false,
+    "physicalAudition": false,
+    "dashboardProtocol": "In-process request/response adapter plus temporary committed Git fixtures; no server listener or browser."
+  },
+  "initialFailure": {
+    "pass": 7,
+    "fail": 1,
+    "classification": "HARNESS_ASSUMPTION",
+    "reason": "The real offline 20-actor battle legitimately completed by retreat; readiness accepts an active or completed journal and the operator live phase uses a durable duel.",
+    "runtimeChanged": false
+  },
+  "rootReviewFindingsAddressed": [
+    {
+      "finding": "Earlier iframe native/page errors were lost on navigation.",
+      "resolution": "Accumulate per-document errors, capture before/after navigation and every check, preserve through failure and cleanup; nonempty history blocks the final PASS."
+    },
+    {
+      "finding": "Exact SHA gate did not enforce tracked and clean QA owners.",
+      "resolution": "Require qaTracked true and an empty qaDirtyFiles array at factory/start/final/report acceptance; directly verify all three instrumentation/helper/dashboard files using Git."
+    }
+  ],
+  "nativeInstrumentation": {
+    "contextAndRequestIdentityPreserved": true,
+    "nativeResultsAndExceptionsPreserved": true,
+    "earlyCompleteListenerBeforeAppResolver": true,
+    "mutatesTrustClockScheduleDataOrTransaction": false,
+    "positiveGestureNeedsOperator": true,
+    "syntheticIdPrefix": "qa-r18-combat-audio-"
+  },
+  "httpContract": {
+    "module": "qa/combat-audio-dashboard.mjs",
+    "factory": "createCombatAudioQaHandler({root,getMetadata,expected:{source,runtime}})",
+    "return": "async handler(req,res,pathname) -> boolean",
+    "opensListener": false,
+    "route": "/_qa/combat-audio/",
+    "metadata": "/_qa/combat-audio/metadata",
+    "result": "/_qa/combat-audio/result",
+    "runtimePrefix": "/site-combat-audio-qa-<fresh 16 hex>/",
+    "output": "docs/master-v32/SITE_COMBAT_AUDIO_NATIVE_<runId>.json",
+    "exclusiveCreate": true,
+    "maximumReportBytes": 2097152,
+    "reportKind": "SITE_R4_COMBAT_AUDIO_NATIVE_QA",
+    "requiredMetadata": [
+      "gitHead",
+      "source.sha256",
+      "qaTracked",
+      "qaDirtyFiles",
+      "combatAudioHelperSHA256",
+      "combatAudioDashboardSHA256",
+      "combatAudioLegacyHarnessSHA256",
+      "combatAudioNamespace",
+      "combatAudioSources"
+    ]
+  },
+  "browserGroupsPrepared": 10,
+  "browserGroupsExecuted": 0,
+  "browserGroupNames": [
+    "Fresh source-bound account, default combat mute and untrusted negatives",
+    "Actual trusted independent combat enable and native readiness",
+    "Actual trusted combat preview starts one native procedural voice",
+    "One shared native mixer admits UI plus combat at the four-voice ceiling",
+    "Loaded historical journal stays silent with a persisted combat-enable preference",
+    "Actual app native combat starts follow committed live roots, excluding takeover backlog",
+    "Real recovery plus same-slot readonly load never replays a previous root",
+    "Actual offline-advanced journal loads silently and remains reader-valid",
+    "Actual future and oversized combat settings remain read-only without changing the save",
+    "Final source/runtime/helper binding and actual-page errors"
+  ],
+  "operatorActions": [
+    "Genuine combat enable in the actual iframe.",
+    "Genuine combat preview in the actual iframe.",
+    "Genuine native UI plus combat mixer click on the dashboard; click again only after a pending native resume.",
+    "Genuine actual-app writer takeover within the stated synthetic fixture timing window."
+  ],
+  "limitations": [
+    "Native API execution and physical hardware audibility are not established by these Node preflights.",
+    "The native mixer probe is an exact-owner test separate from the actual-app committed-journal case.",
+    "The browser recovery phase invokes the real host storage owner and observes the readonly app; actual-app recovery-command handoff has separate component Node coverage.",
+    "Mobile devices, actual visibility/freeze transitions and a native abort with sound enabled are not automatically certified by these ten groups."
+  ],
+  "runtimeDiffVsComponent": [],
+  "existingHarnessesChanged": false,
+  "publicationPerformed": false
+}

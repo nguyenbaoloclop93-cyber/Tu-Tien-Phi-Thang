@@ -1,0 +1,82 @@
+{
+  "task_id": "R20-EXACT-LOCAL-GATES",
+  "status": "PASS_LOCAL_ONLY",
+  "created_at": "2026-12-11T08:18:57.903695+00:00",
+  "implementation_source": "3b5d189c494e9341bf9675836a285259220f4b78",
+  "functional_source": "f0c94ab737327eca977139b8e73bd034c246c01f",
+  "release_id": "0.4.27-site-r4-r20",
+  "node": {
+    "runner": "npm test",
+    "total": 1744,
+    "passed": 1744,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "c6dd728b5d137c14164e48aa1e42eafef9d34b50ece126507e32fe4d27c03b16",
+    "cancelled": 0,
+    "duration_ms": 70558.092402,
+    "platform_runtime": "v24.24.0"
+  },
+  "lint": {
+    "status": "PASS",
+    "modules": 475,
+    "relative_imports": 1294,
+    "log_sha256": "551ed1d574d726f0be37f0a2a725549c2f532343d649d63a351ff2878e2b4bc4"
+  },
+  "build": {
+    "status": "PASS",
+    "local_references": 1414,
+    "packaged_files": 668,
+    "log_sha256": "587fc374b952a768144fce2ac62deb9417c5392ce6ea8f008498e3745b94043a"
+  },
+  "worker": {
+    "status": "PASS",
+    "checks": 8822,
+    "generated_bytes": 9213029,
+    "generated_sha256": "c575b397e7c8f96b5fcfd16fba1eb234ea154fb1ee3d181ff31938b9c36489fd",
+    "proof_sha256": "2774f98311b8e6d04d273af260a47a54c165caea62a638ef13088f03541c52e5"
+  },
+  "runtime": {
+    "manifest_sha256": "d8c8172f6b5be4c12c32fb8455cb5de271998e2a0c75a9cdd28146a403055565",
+    "direct_sha256": "403d05f05839757302c7abe093ab303eb8627a71a477434a2377f3dfa748589e",
+    "direct_files": 668,
+    "precache": 237,
+    "lazy_images": 429,
+    "lazy_master_rasters": 32
+  },
+  "prepared_browser": {
+    "main_groups": 160,
+    "retained_ui_audio_groups": 14,
+    "combat_audio_groups": 10,
+    "actual_groups_executed": 0,
+    "harness_sha256": {
+      "qa/site-r4-browser.mjs": "561f199bf7b7d7bb7e3a934f2c04d50ab85e7eba955f04083544493f3cc04353",
+      "qa/site-audio-browser.mjs": "20245e0d622080ace1c4d690beaa2b9eea053ea5883dd3d7b670561a9c127028",
+      "qa/r16-source-binding.js": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132",
+      "qa/r14-breakthrough-browser.js": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78",
+      "qa/r15-browser-fixtures.js": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691",
+      "qa/r15-combat-events-browser.js": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44",
+      "qa/r16-combat-auto-item-browser.js": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54",
+      "qa/r16-side-story-browser.js": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca",
+      "qa/r16-side-story-fixtures.js": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb",
+      "qa/r17-side-story-browser.js": "18b1585c5d7ba6e558d9bdbb0f2d7151b086c66bb47b28b740d4d414e230416b",
+      "qa/r17-side-story-fixtures.js": "9793d5737dd4ca37108f0488614599986e0f40a8530f82380f41ca621e15fb62",
+      "qa/r18-side-story-browser.js": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401",
+      "qa/r18-side-story-fixtures.js": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042",
+      "qa/combat-audio-browser.mjs": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47",
+      "qa/combat-audio-dashboard.mjs": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62"
+    }
+  },
+  "mandatory_contracts": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "main_beta_stable_mutated": false
+  },
+  "limitations": [
+    "Full Node and compiledWorker validation are local, not actual browser/CI/deployment/deviceaudio evidence.",
+    "All436union/component affected cases are included in1744 and not counted twice.",
+    "Build returned exit0 before Worker verification; Worker returned exit0 before this proof.",
+    "ExactGitHubCI andmanagedPreview remainblocked; no execution workaround.",
+    "Initial lint shell could not open a logpath; lint did not run in that attempt. Successful retry afterdirectory creation is bound here; noNode restart or ignoredfailingtest."
+  ]
+}

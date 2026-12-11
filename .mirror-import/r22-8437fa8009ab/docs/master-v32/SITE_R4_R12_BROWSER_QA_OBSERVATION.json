@@ -1,0 +1,1733 @@
+{
+  "kind": "SITE_R4_R12_BROWSER_OBSERVATION",
+  "status": "VERIFIED_SCOPED",
+  "runtime_source_sha": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "qa_execution_head": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "release": "0.4.27-site-r4-r12",
+  "execution": {
+    "startedAt": "2026-12-11T04:53:32.987Z",
+    "finishedAt": "2026-12-11T04:54:13.441Z",
+    "metadataStartAt": "2026-12-11T04:53:32.980Z",
+    "metadataEndAt": "2026-12-11T04:54:13.648Z",
+    "groups": 130,
+    "passed": 130,
+    "failed": 0,
+    "errors": [],
+    "delta": {
+      "retainedR11Groups": 127,
+      "newGroups": 3,
+      "expectedGroups": 130,
+      "previousValidatedSource": "e399e88cdeec2cfe4f318c959138558f678a0632"
+    },
+    "attempts": 1,
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "syntheticOnly": true,
+    "browserActivity": "CLOSED",
+    "previewProcess": "STOPPED after screenshot capture; foreground handed to separate stress owner",
+    "dashboardTabId": "1079055517",
+    "peerTabId": "1079055518"
+  },
+  "source_start": {
+    "source": {
+      "sha256": "f57935016067362338157fe484a10fd072c952350df6d885ca11a886ec576891",
+      "files": 623
+    },
+    "gitHead": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+    "harnessSHA256": "906f01371e24e850b9748fcd23b0e33a90aad740a729191d0eba8a4d54ceff48",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T04:53:32.980Z"
+  },
+  "source_end": {
+    "source": {
+      "sha256": "f57935016067362338157fe484a10fd072c952350df6d885ca11a886ec576891",
+      "files": 623
+    },
+    "gitHead": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+    "harnessSHA256": "906f01371e24e850b9748fcd23b0e33a90aad740a729191d0eba8a4d54ceff48",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T04:54:13.648Z"
+  },
+  "runtime_binding": {
+    "directFileCount": 623,
+    "directSHA256": "f57935016067362338157fe484a10fd072c952350df6d885ca11a886ec576891",
+    "manifestRuntimeSHA256": "dc371d7bfd8d3ad3a370aac1f87bcb3588acdf3ddbd1ce4d150488e37f3a49c9",
+    "manifestHTTPResponsesChecked": 622,
+    "harnessPath": "qa/site-r4-browser.mjs",
+    "harnessBytes": 270030,
+    "harnessSHA256": "906f01371e24e850b9748fcd23b0e33a90aad740a729191d0eba8a4d54ceff48",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "headAndDistAndHarnessUnchanged": true,
+    "gitDiffAgainstFrozenHEAD": "empty for dist + both harnesses",
+    "domRawReportMatchesServerArtifact": true
+  },
+  "delta_evidence": [
+    {
+      "name": "Enemy grid, detail and focused fighter keep exact actor identity through real DB controls",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "existingEnemies": 300,
+        "detailSampleCount": 60,
+        "detailSampleFraction": "60/300",
+        "detailSamples": [
+          {
+            "id": "rootboar",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": true,
+            "readOnly": true
+          },
+          {
+            "id": "woodking",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": true,
+            "readOnly": true
+          },
+          {
+            "id": "firedragon",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": true,
+            "readOnly": true
+          },
+          {
+            "id": "ascensionkeeper",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": true,
+            "readOnly": true
+          },
+          {
+            "id": "wolf",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "forestpoacher",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "pineape",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "moonbamboo",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "valleytamer",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "sulfurwasp",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "snowstoat",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "frostwyrm",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "soulreaver",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "coppercrab",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "pearlsiren",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "siegeox",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "fallenidol",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "cloudwarden",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "village_normal_6",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "village_normal_11",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "village_elite_3",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "forest_normal_5",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "forest_normal_10",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "forest_elite_2",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "mountain_normal_4",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "mountain_normal_9",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "mountain_elite_1",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "valley_normal_3",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "valley_normal_8",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "valley_normal_13",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "valley_leader_1",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "ember_normal_7",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "ember_normal_12",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "ember_elite_4",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "glacier_normal_6",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "glacier_normal_11",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "glacier_elite_3",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "shadow_normal_5",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "shadow_normal_10",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "shadow_elite_2",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "sea_normal_5",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "sea_normal_10",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "sea_elite_3",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "battlefield_normal_6",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "battlefield_normal_11",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "abyss_normal_3",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "abyss_normal_8",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "abyss_elite_1",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "altar_normal_5",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "altar_normal_10",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "altar_elite_3",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "master.enemy.forest.seal",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "master.enemy.mountain.bloom",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "master.enemy.valley.shade",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "master.enemy.ember.ember",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "master.enemy.glacier.iron",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "master.enemy.glacier.war",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "master.enemy.shadow.seal",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "master.enemy.sea.bloom",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          },
+          {
+            "id": "master.enemy.battlefield.shade",
+            "exactHeading": true,
+            "frame": 64,
+            "glyph": 35,
+            "image": false,
+            "readOnly": true
+          }
+        ],
+        "fourBossImagesDecoded": true,
+        "grids": [
+          {
+            "id": "rootboar",
+            "opponents": 20,
+            "widths": [
+              320,
+              375
+            ],
+            "controlsAndAccessibleLabels": 20,
+            "bossCrownPreserved": true
+          },
+          {
+            "id": "woodking",
+            "opponents": 20,
+            "widths": [
+              320,
+              375
+            ],
+            "controlsAndAccessibleLabels": 20,
+            "bossCrownPreserved": true
+          },
+          {
+            "id": "firedragon",
+            "opponents": 20,
+            "widths": [
+              320,
+              375
+            ],
+            "controlsAndAccessibleLabels": 20,
+            "bossCrownPreserved": true
+          },
+          {
+            "id": "ascensionkeeper",
+            "opponents": 20,
+            "widths": [
+              320,
+              375
+            ],
+            "controlsAndAccessibleLabels": 20,
+            "bossCrownPreserved": true
+          }
+        ],
+        "focusCases": [
+          {
+            "opening": "rootboar",
+            "focused": "village_normal_6",
+            "canonicalDBParity": true,
+            "exactBackup": true,
+            "openingBossImageAbsent": true,
+            "focusedNameStageArtAgree": true,
+            "invalidAndDormantFocusNoWrite": true
+          },
+          {
+            "opening": "woodking",
+            "focused": "mountain_normal_6",
+            "canonicalDBParity": true,
+            "exactBackup": true,
+            "openingBossImageAbsent": true,
+            "focusedNameStageArtAgree": true,
+            "invalidAndDormantFocusNoWrite": true
+          },
+          {
+            "opening": "firedragon",
+            "focused": "ember_normal_6",
+            "canonicalDBParity": true,
+            "exactBackup": true,
+            "openingBossImageAbsent": true,
+            "focusedNameStageArtAgree": true,
+            "invalidAndDormantFocusNoWrite": true
+          },
+          {
+            "opening": "ascensionkeeper",
+            "focused": "altar_normal_6",
+            "canonicalDBParity": true,
+            "exactBackup": true,
+            "openingBossImageAbsent": true,
+            "focusedNameStageArtAgree": true,
+            "invalidAndDormantFocusNoWrite": true
+          }
+        ],
+        "fallbacks": [
+          {
+            "id": "rootboar",
+            "gridFrame": 32,
+            "imageInner": 30,
+            "brokenSourceGlyphAndCrown": true,
+            "cachedRedraw": true,
+            "wholeEnvelopeUnchanged": true
+          },
+          {
+            "id": "woodking",
+            "gridFrame": 32,
+            "imageInner": 30,
+            "brokenSourceGlyphAndCrown": true,
+            "cachedRedraw": true,
+            "wholeEnvelopeUnchanged": true
+          },
+          {
+            "id": "firedragon",
+            "gridFrame": 32,
+            "imageInner": 30,
+            "brokenSourceGlyphAndCrown": true,
+            "cachedRedraw": true,
+            "wholeEnvelopeUnchanged": true
+          },
+          {
+            "id": "ascensionkeeper",
+            "gridFrame": 32,
+            "imageInner": 30,
+            "brokenSourceGlyphAndCrown": true,
+            "cachedRedraw": true,
+            "wholeEnvelopeUnchanged": true
+          }
+        ],
+        "expectedHTTPFailure": "/_qa/intentional-missing-r12-enemy.webp",
+        "scope": "Synthetic endgame unlocks and battles are provisioned. Detail buttons and focus use canonical controllers; focus writes compare with a separately persisted manual control. Image decode is explicitly eager and bounded, not automatic viewport-lazy verification. Earlier first-demand tests run before these additional decodes."
+      }
+    },
+    {
+      "name": "Six existing codex portraits preserve quality, fallback and canonical real DB rewards",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "exactExistingImages": 6,
+        "renderStates": 36,
+        "states": [
+          {
+            "mode": "unseen",
+            "id": "rootboar",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "unseen",
+            "id": "rootboar",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "unseen",
+            "id": "woodking",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "unseen",
+            "id": "woodking",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "unseen",
+            "id": "firedragon",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "unseen",
+            "id": "firedragon",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "unseen",
+            "id": "ascensionkeeper",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "unseen",
+            "id": "ascensionkeeper",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "unseen",
+            "id": "bt_ex_0",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "unseen",
+            "id": "bt_ex_0",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "unseen",
+            "id": "pp_01",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "unseen",
+            "id": "pp_01",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "rootboar",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "rootboar",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "woodking",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "woodking",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "firedragon",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "firedragon",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "ascensionkeeper",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "ascensionkeeper",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "bt_ex_0",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "bt_ex_0",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "pp_01",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "seen",
+            "id": "pp_01",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "rootboar",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": true,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "rootboar",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "woodking",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": true,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "woodking",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "firedragon",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": true,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "firedragon",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "ascensionkeeper",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": true,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "ascensionkeeper",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "bt_ex_0",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": true,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "bt_ex_0",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "pp_01",
+            "page": "list",
+            "frame": 42,
+            "imageInner": 33.6,
+            "qualityRingRetained": true,
+            "claimedBadge": true,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          },
+          {
+            "mode": "claimed",
+            "id": "pp_01",
+            "page": "detail",
+            "frame": 48,
+            "imageInner": 38.400000000000006,
+            "qualityRingRetained": true,
+            "claimedBadge": false,
+            "gatePreserved": true,
+            "widths": [
+              320,
+              375
+            ]
+          }
+        ],
+        "fallbacks": [
+          {
+            "id": "rootboar",
+            "fallbackGlyphAndBadge": true,
+            "cachedRedraw": true
+          },
+          {
+            "id": "woodking",
+            "fallbackGlyphAndBadge": true,
+            "cachedRedraw": true
+          },
+          {
+            "id": "firedragon",
+            "fallbackGlyphAndBadge": true,
+            "cachedRedraw": true
+          },
+          {
+            "id": "ascensionkeeper",
+            "fallbackGlyphAndBadge": true,
+            "cachedRedraw": true
+          },
+          {
+            "id": "bt_ex_0",
+            "fallbackGlyphAndBadge": true,
+            "cachedRedraw": true
+          },
+          {
+            "id": "pp_01",
+            "fallbackGlyphAndBadge": true,
+            "cachedRedraw": true
+          }
+        ],
+        "invalidAndCrossCategoryGlyphControls": 5,
+        "canonicalClaims": [
+          {
+            "id": "rootboar",
+            "reward": 10,
+            "canonicalDBParity": true,
+            "exactBackup": true,
+            "replayWholeEnvelopeUnchanged": true
+          },
+          {
+            "id": "woodking",
+            "reward": 10,
+            "canonicalDBParity": true,
+            "exactBackup": true,
+            "replayWholeEnvelopeUnchanged": true
+          },
+          {
+            "id": "firedragon",
+            "reward": 10,
+            "canonicalDBParity": true,
+            "exactBackup": true,
+            "replayWholeEnvelopeUnchanged": true
+          },
+          {
+            "id": "ascensionkeeper",
+            "reward": 10,
+            "canonicalDBParity": true,
+            "exactBackup": true,
+            "replayWholeEnvelopeUnchanged": true
+          },
+          {
+            "id": "bt_ex_0",
+            "reward": 25,
+            "canonicalDBParity": true,
+            "exactBackup": true,
+            "replayWholeEnvelopeUnchanged": true
+          },
+          {
+            "id": "pp_01",
+            "reward": 35,
+            "canonicalDBParity": true,
+            "exactBackup": true,
+            "replayWholeEnvelopeUnchanged": true
+          }
+        ],
+        "pureInitializedBrowsing": true,
+        "unknownFieldsPreserved": true,
+        "expectedHTTPFailure": "/_qa/intentional-missing-r12-codex.webp",
+        "scope": "Six existing image mappings across unseen/seen/claimed list/detail states; no new assets or altered unlock/reward conditions. Image decoding is forced eager for bounded verification, with cached redraw and fallback. Earlier first-demand checks remain separate."
+      }
+    },
+    {
+      "name": "Twenty mountain quest descriptions render once and canonical UI claims persist the same chapter endpoint",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "existingMainIds": 20,
+        "legacyObjectivesPreserved": 4,
+        "newCampaignTitles": 16,
+        "descriptionsOnceEach": 20,
+        "firstTitle": "Vân An chỉ bậc trong mây",
+        "firstTarget": "master.npc.mountain.guide",
+        "firstNPCVisitedAndTalkedThroughUI": true,
+        "firstReward": 18,
+        "canonicalClaimsPersisted": 20,
+        "totalReward": 508,
+        "chapterEndpoint": "master.quest.02.main.20",
+        "chapterProofPersisted": true,
+        "priorVillageAndForestProofPreserved": true,
+        "replayedEndingCurrentUnchanged": true,
+        "unknownFieldsPreserved": true,
+        "pureRender": true,
+        "mobileWidths": [
+          320,
+          375
+        ],
+        "fixture": "Stage5 and both prior chapter progress are provisioned with real DB canonical claims before the mountain reward baseline. Mountain legacy objectives and remaining campaign progress are provisioned; all20 mountain claims commit through real IndexedDB. Mountain main05 visit/talk/claim uses actual Vân An campaign UI controls. Natural full progression is not claimed."
+      }
+    }
+  ],
+  "retained_evidence": {
+    "groups": 127,
+    "migrationSuite": {
+      "scenarios": 17,
+      "passed": 17,
+      "failed": 0,
+      "checks": [
+        {
+          "name": "PASS: schema 2 upgrades to 3 without changing any save field or envelope",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: operation receipt commits once and keeps all v049 subsystems and unknown envelope fields",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: validation and asynchronous callback failures abort save, backup, revision and receipts atomically",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: takeover fences stale sessions without BroadcastChannel and release fences queued callbacks",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: first new-policy write preserves its exact pre-upgrade envelope once",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: existing OPT1 upgrades atomically to the explicit Beta ruleset and archives the exact original only once",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: OPT2 first R3 write archives the exact Site 0.4.11 envelope once and preserves unknown fields",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: OPT3 five-package first write preserves the exact V0.4.12 envelope once and fences old clients",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: OPT4 pill write upgrades once, keeps its exact envelope and rejects duplicate debit",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: OPT5 Master upgrade archives the exact V0.4.25 envelope and all new namespace receipts survive reload",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: story v1 endpoint upgrade preserves its exact envelope once; failed commit and replay are atomic",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: future Pham Gioi primary blocks old-backup fallback and remains exportable unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: raw text import creates a new slot and exports the exact original plus 500-digit values",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: exact Beta basic import is preserved and incompatible Beta loadout cannot create or overwrite a slot",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: future optimization primary cannot be downgraded but remains exportable unchanged",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: unsupported cultivation ruleset refuses write and recovery instead of selecting an older backup",
+          "status": "PASS"
+        },
+        {
+          "name": "PASS: corrupt offline report is detected and explicit revision-checked recovery preserves the replaced original",
+          "status": "PASS"
+        }
+      ],
+      "namespace": "independent fresh random nonlegacy scope; database cleanup limited to its own scope"
+    },
+    "svgDecode": {
+      "mappedIds": 377,
+      "decoded": 377,
+      "badgePreserved": true,
+      "missingImageFallback": true,
+      "expectedHTTPFailure": "/_qa/intentional-missing-site-item.svg"
+    },
+    "pwa": {
+      "release": "0.4.27-site-r4-r12",
+      "cache": "tu-tien-shell-0.4.27-site-r4-r12",
+      "precacheCount": 194,
+      "lazySVG": 377,
+      "lazyWebP": 50,
+      "firstDemand": "./assets/items/anThanHuongNang.svg",
+      "identityExcluded": true
+    },
+    "responsiveWidths": [
+      320,
+      375,
+      768,
+      1366
+    ],
+    "writerPeer": {
+      "separateTopLevelTab": true,
+      "firstEpoch": 1,
+      "takeoverEpoch": 2,
+      "staleWriteBlocked": true
+    },
+    "scope": "Retained checks actually rerun on db0c07c5, including SaveV8/DB3, import/export/recovery/revisions, multi-tab fencing, economy/material/automation guards, UI, art, quest pins, inline skill glyphs and lazy-forge module retry. Counts are groups, not unique individual assertions."
+  },
+  "source_qa_context": {
+    "source": "docs/master-v32/SITE_R12_SOURCE_QA.json",
+    "node": {
+      "tests": 1115,
+      "pass": 1115,
+      "fail": 0,
+      "skipped": 0,
+      "command": "npm test",
+      "sha256": "8c4cc706b9c2af12a345709d4127fe7f9b36d627fd3166f4f9487d73c887ba08",
+      "bytes": 115505
+    },
+    "lint": {
+      "status": "VERIFIED",
+      "javascript_modules": 315,
+      "relative_imports": 1201,
+      "sha256": "e00279f163dae4ecc6b8a3733521eb1f254a7bc28edb6f14d5d583d31668c0d9",
+      "bytes": 286
+    },
+    "build": {
+      "status": "VERIFIED",
+      "references": 1286,
+      "runtime_files": 623,
+      "sha256": "3b9fc5add2fd5739911002baa530e98fa161c3fb49b33e5c9592a4ce457c5e27",
+      "bytes": 302
+    },
+    "worker": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T04:48:22.414Z",
+      "releaseId": "0.4.27-site-r4-r12",
+      "applicationVersion": "0.4.27",
+      "runtimeSha256": "dc371d7bfd8d3ad3a370aac1f87bcb3588acdf3ddbd1ce4d150488e37f3a49c9",
+      "generatedWorkerSha256": "f0888c73635aca5336fd07b8fd5ab2420103d6476876104030cbd89fe20a7013",
+      "generatedWorkerBytes": 8759390,
+      "runtimeAssetsCompared": 623,
+      "staticHeadRequests": 624,
+      "precacheAssets": 194,
+      "lazyAssets": 427,
+      "lazyMasterRasters": 32,
+      "excludedRoutesChecked": 21,
+      "syntheticUsers": 2,
+      "distinctAccountScopes": true,
+      "networkRequests": 0,
+      "checkCount": 8237,
+      "checks": {
+        "manifest": 1253,
+        "assetBytesAndMime": 4984,
+        "staticHead": 1871,
+        "serviceWorker": 12,
+        "release": 8,
+        "identity": 32,
+        "routing": 34,
+        "excludedRoutes": 43
+      },
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "qualification": "Previously recorded owner integration checks; this browser run did not repeat npm test or the Worker harness."
+  },
+  "historical_evidence": {
+    "R11Initial": {
+      "source": "639bf1bb33b389aabd010ee3496f1664efd57bc2",
+      "passed": 125,
+      "failed": 2,
+      "state": "Preserved original failure and source-bound diagnosis; QA-only corrections followed by separate127/127 run on e399e88c."
+    },
+    "R9Initial": {
+      "source": "475a853679033a19cd08273302e6623c176a8b37",
+      "passed": 118,
+      "failed": 2,
+      "rawUnavailable": true,
+      "state": "Historical failure/raw loss retained; neither R10 recovery123 nor this later suite relabels that original attempt."
+    }
+  },
+  "console_observation": {
+    "requestedLimit": 100,
+    "returned": 20,
+    "withinRun": 17,
+    "extensionMetadataErrors": 17,
+    "nonExtensionEntriesReturned": [],
+    "expectedQAErrors": "Broken image endpoints and initial lazy-module503 are deliberately exercised and recorded by their checks. The console API did not return those events in this sample.",
+    "notExhaustive": true
+  },
+  "visual_observations": [
+    {
+      "file": "SITE_R4_R12_ENEMY_GRID_MOBILE_375.jpg",
+      "observation": "Viewport screenshot of 375px CSS iframe: 20 enemy cells and selected ordinary actor. Boss portrait and crown remain specific to opening boss.",
+      "path": "docs/master-v32/assets/SITE_R4_R12_ENEMY_GRID_MOBILE_375.jpg",
+      "sha256": "5832a9a818c940c01fee0c07ca820517391e9a848d19a53384281be8c8734716",
+      "bytes": 67782,
+      "jpegPixels": [
+        1363,
+        936
+      ],
+      "cssFixtureWidth": 375,
+      "capture": "Unedited normal viewport screenshot after native scrolling; no image cropping or re-encoding."
+    },
+    {
+      "file": "SITE_R4_R12_ENEMY_IDENTITY_MOBILE_375.jpg",
+      "observation": "Same fixture scrolled within frame: focused ordinary Lang Kiếp Lôi uses its mountain glyph, name, stage and HP/MP, not the opening ascensionkeeper portrait.",
+      "path": "docs/master-v32/assets/SITE_R4_R12_ENEMY_IDENTITY_MOBILE_375.jpg",
+      "sha256": "2e3320a80254ee2cfc5f624d42c5e589aa51b22c182dc445b60e2f6308b08d68",
+      "bytes": 62676,
+      "jpegPixels": [
+        1348,
+        926
+      ],
+      "cssFixtureWidth": 375,
+      "capture": "Unedited normal viewport screenshot after native scrolling; no image cropping or re-encoding."
+    },
+    {
+      "file": "SITE_R4_R12_CODEX_ART_MOBILE_375.jpg",
+      "observation": "Mộc Ngẫu Cơ Quan claimed list card: physical portrait, colored quality text/ring and check badge remain visible, reward marked received.",
+      "path": "docs/master-v32/assets/SITE_R4_R12_CODEX_ART_MOBILE_375.jpg",
+      "sha256": "0b593a2b3022e065fc0d7b4f66eac182c29d60d9715ef7d4dc1fa8d4063c0704",
+      "bytes": 51721,
+      "jpegPixels": [
+        1348,
+        926
+      ],
+      "cssFixtureWidth": 375,
+      "capture": "Unedited normal viewport screenshot after native scrolling; no image cropping or re-encoding."
+    },
+    {
+      "file": "SITE_R4_R12_MOUNTAIN_STORY_MOBILE_375.jpg",
+      "observation": "Completed mountain history scrolled to final rows: descriptions readable at 375px and final Ghi tên chặng nhập đạo present.",
+      "path": "docs/master-v32/assets/SITE_R4_R12_MOUNTAIN_STORY_MOBILE_375.jpg",
+      "sha256": "a38368c5b670e4d0954eba8fa080a6f55cedbf737ff530d1ebf74367d500f41d",
+      "bytes": 78791,
+      "jpegPixels": [
+        1348,
+        926
+      ],
+      "cssFixtureWidth": 375,
+      "capture": "Unedited normal viewport screenshot after native scrolling; no image cropping or re-encoding."
+    }
+  ],
+  "harness_host_observations": {
+    "peerReadiness": "Peer status was ready; an initial exact-text wait missed mojibake em dash in this test-only page. No suite had started then. Actual suite ran once and passed all130.",
+    "capture": "Unedited full browser viewport JPEGs containing 375px CSS-width synthetic iframes. They are not screenshots from a physical mobile device; DOM assertions separately cover 320/375 for new groups. First clip capture timed out; retained images use supported normal viewport screenshots and native scrolling.",
+    "impact": "Test-only locator/capture issues occurred outside the actual130-group execution and did not require source changes or reruns."
+  },
+  "artifacts": {
+    "rawReport": {
+      "path": "docs/master-v32/SITE_R4_R12_BROWSER_QA.json",
+      "bytes": 144054,
+      "sha256": "e6b1164fa2ed786204a621b11659157ca034690d696f973e9b8323853e8fcced"
+    },
+    "fixturePreflight": {
+      "path": "docs/master-v32/evidence/r12/browser-preflight/R12_HARNESS_FIXTURE_PREFLIGHT.json",
+      "sha256": "eb4f20ba1367f99976cf91ee2d47f9369ef7e0c2b524d2ad7504ceaaedcc6204",
+      "passed": 5,
+      "failed": 0,
+      "scope": "Node surrogate canonical writer/hooks only; separate from this real IndexedDB run."
+    }
+  },
+  "prior_reports_preserved": [
+    {
+      "path": "docs/master-v32/SITE_R4_BROWSER_QA.json",
+      "sha256": "7fe46051a02ac064274736242f461d07fc81da9858cea62c63752fdc35bc8401",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_BROWSER_QA.md",
+      "sha256": "fdf9709cf360e157c78bfc04e604c215d01ca46c495d251cdf49a23741b94e04",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_BROWSER_QA_OBSERVATION.json",
+      "sha256": "1759698780ef0c82d352509c6250ef9fbf93549309209dd2850a9bad8deda0d5",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R10_BROWSER_QA.json",
+      "sha256": "b6e80c4b293c2c38e7b30044114e97abc9f0977ffda017f9b34e3b2787b5fe73",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R10_BROWSER_QA.md",
+      "sha256": "cc8e02fd516924b6e574ae869b7c4021369b522e66d9b93f646329508f931a5c",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R10_BROWSER_QA_OBSERVATION.json",
+      "sha256": "2e6f0e76da5068fb7a683d3b074a8b3e495e00f902d4c607589a66f39592998c",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R11_BROWSER_QA.json",
+      "sha256": "a156eb88ae025effef2014822692105e62d3e7017f0a79f895668637688dad93",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R11_BROWSER_QA.md",
+      "sha256": "4af63bbc16d955bdd6fa9b5c31bc209367631f1faba681eb562a9d4a64eca91f",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R11_BROWSER_QA_OBSERVATION.json",
+      "sha256": "f7dbb57eb3336a4891f8d1543659d1a803bc66ab715631b43a25c73f87611476",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R2_BROWSER_QA.json",
+      "sha256": "8fdd5afd2cd40bf45bc16fd14c3f8f14bddcd891b3101547ba29ecb32fe894ba",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R2_BROWSER_QA.md",
+      "sha256": "13334aa76e4537c6f4403ab54fc4d5cf30b270e969c737cbd7b71f9ba93a7714",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R2_BROWSER_QA_OBSERVATION.json",
+      "sha256": "bd6e4409ad17ee13ab3d806e80f0b195f398c6cb657fccad4f5af941f81879b2",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R3_BROWSER_QA.json",
+      "sha256": "1d7a365a89562d03773aad681eee65e882be75bdba23b9f8314d270cbf006496",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R3_BROWSER_QA.md",
+      "sha256": "f18e78b44bc52df4b64ba4de6b15f8e070e488d4c08eb654b96dbd8bb27b2f64",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R3_BROWSER_QA_OBSERVATION.json",
+      "sha256": "b088d25ff43812af6c60dc431ac33b701a0b0e48f30baa6826670c95af71c559",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R4_BROWSER_QA.json",
+      "sha256": "1ddce0fe562800d0fe073ac8335737509f6b7ab199d3eecc9359b08d9696acb1",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R4_BROWSER_QA.md",
+      "sha256": "f44fd60a9f7ddb451596277894ac53646fc33d2543894e30c1b1b04ccac83b26",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R4_BROWSER_QA_OBSERVATION.json",
+      "sha256": "f58cc19d7dba9f1b2ba8fb3572ce622213b26538f2553ac8a6cafb0bbaf0d215",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R5_BROWSER_QA.json",
+      "sha256": "a87ab045961a56de0cc04f2284a73e5b28b089f9c05ee902501d9e86503e19b5",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R5_BROWSER_QA.md",
+      "sha256": "118e6fe5a541085f110c2153661c77d8c52b1a180afc24607f82d05a5c5b5747",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R5_BROWSER_QA_OBSERVATION.json",
+      "sha256": "7d927c733a0b298088b96c5aee94d2e67fd9a9832d70bdb78995f51e348b3aaf",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R6_BROWSER_QA.json",
+      "sha256": "a542131c57232cfa7cc4f917b55eca5d788fc26fc691b339636e3d012167ccd7",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R6_BROWSER_QA.md",
+      "sha256": "4974048a0d3f325fb0e02592b7c33fe3160465660c860bd70decbc5c55978a47",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R6_BROWSER_QA_OBSERVATION.json",
+      "sha256": "f467cd9a7c5e95f5e22d1d17a7242394d112a98f49d8f1de38a34c3bbc4d908a",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R7_BROWSER_QA.json",
+      "sha256": "93b3a410cfe48b7863bfdcefc7fc6232997f76c775fd51fc6c956ad5a17c5b25",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R7_BROWSER_QA.md",
+      "sha256": "6ac6018f3049eebcb3d2500fdaf4ce4ae84c8ef84b5f25b09257741af56f14d9",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R7_BROWSER_QA_OBSERVATION.json",
+      "sha256": "0e0ab955140035f0dcc99ea4d015f70cbb316a466f1f5adcd512a9b85c58a021",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R8_BROWSER_QA.json",
+      "sha256": "3b007b28fc911c72ff30bfc46afb22ba3749aea9bb0c043669cf4c6a71879bee",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R8_BROWSER_QA.md",
+      "sha256": "45d31221ecb94b416a5471ddc7d3cf2ba38baad9bd55c51977c47889a6363760",
+      "unchangedAgainstSourceHEAD": true
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R8_BROWSER_QA_OBSERVATION.json",
+      "sha256": "30ee48fcf6b801dd5ef9c83c541ca201d7c2cf71362159dd8f87a690470823ae",
+      "unchangedAgainstSourceHEAD": true
+    }
+  ],
+  "limitations": [
+    "Chromium cloud browser; responsive widths use same-origin iframe CSS viewport, not Android/iOS devices.",
+    "Writer peer is a separate top-level browser tab when opened as instructed; the report records the actual route.",
+    "Provisioned fixtures validate contracts, not natural progression or long-term economy balance.",
+    "PWA outage is server-side connection failure limited to the QA prefix; physical airplane-mode, service-worker upgrade across releases and Safari/Firefox are not verified.",
+    "Quota exception is deliberately injected into this dashboard realm; the IndexedDB transaction and rollback are real.",
+    "All bounded image decode fixtures explicitly use eager loading before decode. First-demand cache absence/presence is observed separately; natural browser viewport-triggered lazy loading is not certified. Historical raw detail names containing natural do not expand that scope.",
+    "The 60 enemy details are a 20% catalog sample. Four boss encounters are provisioned with 20 opponents. Neither all300 browser details nor natural unlock/progression and long-term balance are certified.",
+    "Mountain prerequisites, prior chapter progress and most objectives are provisioned. Canonical claims and main05 visit/talk/claim are actual IndexedDB/UI operations; natural completion of all chapters is not asserted.",
+    "All622 manifest-declared HTTP response bodies matched hashes; this is delivery integrity, not visual/decode acceptance for every one of50 WebP files. All377 item SVGs were decoded; WebP visual checks are the named bounded cases.",
+    "Stress timing is owned by a separate frozen-source benchmark. No CPU, GPU, frame-rate improvement or V0.5.0 comparative percentage is established by this functional suite.",
+    "The live official Site, protected Vercel Preview, Beta and STABLE were not opened or published by this run. Source-bound local QA is not production-release evidence.",
+    "The console API returned a bounded sample:20 records,17 within the run. All17 are extension metadata errors; absence of other returned records is not exhaustive proof of all console/network events."
+  ],
+  "release_state": {
+    "officialSite": "NOT_RELEASED_BY_THIS_RUN",
+    "protectedVercelBrowser": "NOT_VERIFIED",
+    "mainBetaStable": "No write or release action in this task",
+    "stress": "PENDING_SEPARATE_OWNER_REPORT",
+    "fullProjectCompletion": false
+  }
+}

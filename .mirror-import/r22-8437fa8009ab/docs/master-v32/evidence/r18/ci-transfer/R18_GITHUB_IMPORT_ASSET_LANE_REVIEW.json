@@ -1,0 +1,86 @@
+{
+  "taskId": "R18-GITHUB-SOURCE-IMPORT-INDEPENDENT-READ-ONLY-REVIEW",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "createdAtUTC": "2026-12-11T07:22:40.685253+00:00",
+  "sourceSHA": "935d38f8d66cffc48350d21699ec318f304dde7d",
+  "sourceTree": "b288056b82934ea83e73a59ddd708c6ac71765c5",
+  "sourceFileCount": 1691,
+  "sourcePathModeBlobSHA256": "e9218082d6fefd02b53b2b3a124b7422281d40134580e2857256d9d2bdd789ce",
+  "runtimeManifestSHA256": "bf4a358f70d67e10bad22436a08609065202216a61783cbf1d66a5cd7a59d456",
+  "reviewedFiles": [
+    {
+      "path": "scope-audit/github-transfer-r18/import_source.template.py",
+      "bytes": 7410,
+      "sha256": "11d8916ec8d920c7a2fed78114fd76f2c46a3290ae6e612916c3006f3f1263c2"
+    },
+    {
+      "path": "scope-audit/github-transfer-r18/prepare_source_pack.py",
+      "bytes": 6508,
+      "sha256": "384fb701e336b4ad22509f943ada218ae1b0813fd53abeb7c03c5cf61cf50384"
+    },
+    {
+      "path": "scope-audit/github-transfer-r18/prepared-935d38f8d66c/import_source.py",
+      "bytes": 8263,
+      "sha256": "d1b276f1310d3096c7bbb77ee1e573456d41e9d4479ee3b61aed6419be2069fb"
+    },
+    {
+      "path": "scope-audit/github-transfer-r18/prepared-935d38f8d66c/import-site-r18-source.yml",
+      "bytes": 1072,
+      "sha256": "c1aa829255483f1408fbe5421be80c243768d6bf6432560e03ad4f8502312006"
+    },
+    {
+      "path": "scope-audit/github-transfer-r18/prepared-935d38f8d66c/manifest.json",
+      "bytes": 12477,
+      "sha256": "6dbf8944e218ad517ec071d2e95e806d982d69eef4d4eab8463e6b1b6edd93f8"
+    },
+    {
+      "path": "scope-audit/github-transfer-r18/prepared-935d38f8d66c/PREPARATION.json",
+      "bytes": 993,
+      "sha256": "1f063dd9cca9f023be5ef9c9e834a688fb54bd57d943019b8c5a7310bce87a39"
+    }
+  ],
+  "observations": [
+    {
+      "property": "Exact input identity",
+      "finding": "Generated importer pins repository, staging ref, native source/tree, complete1691-file modes/path/blob digest, project ID, package and runtime-manifest digest. Entire transfer manifest SHA256 is pinned; every chunk has ordered offset, bounded size, SHA256 and Git-blob identity; reconstructed pack is verified before strict index-pack."
+    },
+    {
+      "property": "Complete committed source",
+      "finding": "Preparation walks all tree/blob objects from the exact native tree; subtracts only identities found in the complete pinned reuse tree. No source path/category is filtered. Imported tree and final nested prefix must equal the pinned tree exactly."
+    },
+    {
+      "property": "Restricted write footprint",
+      "finding": "A new temporary Git index reads the existing staging HEAD and adds only the new .mirror-import/r18-935d38f8d66c prefix. Existing prefix is rejected; changed paths must all be within it and equal the full source file count. Root workflow changes are explicitly rejected."
+    },
+    {
+      "property": "Branch integrity",
+      "finding": "Importer checks triggering GITHUB_SHA equals checkout HEAD, verifies the pinned staging ancestor, compares remote staging HEAD immediately before push, then uses ordinary non-force push. A concurrently advanced descendant will be rejected. This is an expected-head preflight plus FF safeguard; no force option or protected-target write is present."
+    },
+    {
+      "property": "Final CI boundary",
+      "finding": "Importer does not create or advance development/site-compatible-r18-ci. A later approved connector operation must verify the import receipt/exact tree and preserve its own expected-ref guard. SOURCE_OBJECTS_IMPORTED is not a CI PASS."
+    },
+    {
+      "property": "Workflow and credentials",
+      "finding": "Dedicated branch/path trigger, repository/ref conditional, contents-write only in the import job, fixed concurrency, bounded20-minute timeout, checkout credentials used by Git without logging them. Workflow only imports source and uploads structured receipt; no publish/deploy command or native Site mutation is present."
+    }
+  ],
+  "pack": {
+    "chunks": 49,
+    "bytes": 8670490,
+    "sha256": "bd96296e00370a1f99e3f79ef471177cee2713befeb93dde688d05a39270dcf9"
+  },
+  "independentExecution": {
+    "testsRun": false,
+    "browserRun": false,
+    "remoteMutation": false,
+    "nativeMutation": false,
+    "sourceMutation": false
+  },
+  "scopeLimits": [
+    "Local pilot/full-pack results supplied by scope_audit were not rerun here.",
+    "GitHub tool/approval/Actions execution and final CI verdict remain to be observed.",
+    "No blanket claim is made about concurrent force rewrites by an unrelated actor; this implementation refuses a changed preflight HEAD and performs no force push itself."
+  ],
+  "findings": []
+}

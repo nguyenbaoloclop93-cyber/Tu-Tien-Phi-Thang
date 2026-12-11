@@ -1,0 +1,48 @@
+{
+  "task_id": "SITE-R18-SEA-SIDE-EDITORIAL-REVIEW",
+  "reviewer": "root",
+  "status": "VERIFIED_SCOPED_READ_ONLY",
+  "created_at": "2026-12-11T06:59:10.658085+00:00",
+  "source_base": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "canonical_area_name": "Vô Tận Hải",
+  "canonical_area_id": "sea",
+  "module_sha256": "a9389c75ec4a0ab5b0f03685356b6b3f209c4066e4500bc749e99fa86a7c43aa",
+  "scope_records": 30,
+  "reviewed_records": 6,
+  "sample_ids": [
+    "master.quest.07.side.04",
+    "master.quest.07.side.06",
+    "master.quest.07.side.09",
+    "master.quest.07.side.15",
+    "master.quest.07.side.27",
+    "master.quest.07.side.29"
+  ],
+  "findings": [
+    {
+      "id": "master.quest.07.side.04",
+      "check": "Exactly one mat15 Tinh Thiết Chiến Hồn; ringing on touch is from the canonical item description."
+    },
+    {
+      "id": "master.quest.07.side.06",
+      "check": "Target Hải Văn at Điện Thủy Ấn is the scribe objective, distinct from gardener metadata."
+    },
+    {
+      "id": "master.quest.07.side.09",
+      "check": "Exactly three Yêu Thiềm Triều Âm, venom and fortify; the text accurately describes poison and defence."
+    },
+    {
+      "id": "master.quest.07.side.15",
+      "check": "Exactly four Thạch Khôi Triều Âm, healer with mend and slash; healing and slashing are grounded in the real catalog."
+    },
+    {
+      "id": "master.quest.07.side.27",
+      "check": "Exactly six elite Thiết Giáp Trùng Triều Âm; mage with ember, sunder and focus. The text describes fire and armour reduction without inventing extra effects."
+    },
+    {
+      "id": "master.quest.07.side.29",
+      "check": "Tuần bốn lối requires brinejelly at Bến Triều Âm within 75 seconds. Transparent blue tendrils and air bubbles are canonical."
+    }
+  ],
+  "blocking_findings": [],
+  "scope_limit": "Independent editorial and canonical target review only. Component tests and combined integration remain separately attributed; no actual browser or release acceptance is claimed."
+}

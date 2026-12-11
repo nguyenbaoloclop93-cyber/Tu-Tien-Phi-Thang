@@ -1,0 +1,113 @@
+{
+  "status": "VERIFIED_LOCAL_FALLBACK_CANDIDATE_NOT_RELEASED",
+  "releaseId": "0.4.27-site-r4-r16-fallback",
+  "fallbackBase": "c17a3ea11c9955f6cde15056f9c51f4e6273570a",
+  "candidateSource": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+  "testedObservedHEAD": "c17a3ea11c9955f6cde15056f9c51f4e6273570a",
+  "sourceBinding": {
+    "fullTest": "Executed on prepared fallback gameplay/source at base HEAD with uncommitted four-file release packaging; the later qa-log stamp changes release.json test evidence only. Manifest excluding release.json is equal before/after.",
+    "fullNodeManifest": "d7981750cb7692660a5274a7c7198f35df00a900d3bcbb4c711ca00548152c30",
+    "finalBuildAndWorkerDirectRuntime": {
+      "files": 643,
+      "sha256": "1bfee5b2a5ebb709a035200c52fe1abda698bb439ff24562c7ce847b236e6b9a",
+      "algorithm": "SHA-256 of sorted dist-relative path, NUL, bytes, NUL; excludes generated server, .openai and qa-*"
+    },
+    "immutableCommitBinding": "Added in external post-commit handoff; no claim that npm test executed on a future commit."
+  },
+  "gates": {
+    "fullNode": {
+      "status": "PASS",
+      "passed": 1329,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 23916.506745,
+      "rawLogSHA256": "226bd49d82bdc64cd66e45198dd54e3e7381e3dc3d4df4bbd487a292eeb777f2"
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 368,
+      "relativeImports": 1256
+    },
+    "build": {
+      "status": "PASS",
+      "localReferences": 1361,
+      "packagedFiles": 643
+    },
+    "worker": {
+      "status": "PASS",
+      "checks": 8497,
+      "generatedWorkerSHA256": "5fb9c2b00083d7f424b86d103e6ad78fb5687b9033837ee31798391e0f160f55",
+      "generatedWorkerBytes": 8945932,
+      "eagerAssets": 212,
+      "lazyAssets": 429,
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "candidateToFallbackReader": {
+      "status": "PASS_SCOPED_NODE_CROSS_READER",
+      "checks": 80,
+      "syntheticFixtures": 4
+    },
+    "catalog": {
+      "status": "PASS_SCOPED_CATALOG_COMPARISON",
+      "allQuestMechanics": 550,
+      "allMainTexts": 220,
+      "existingSideIds": 330,
+      "excludedSidePresentationRows": 60,
+      "unaffectedSidePresentationRows": 270,
+      "npcRows": 200
+    },
+    "browser": "NOT_VERIFIED",
+    "preview": "NOT_EXECUTED",
+    "deployment": "NOT_PERFORMED",
+    "remoteRef": "NOT_PUSHED"
+  },
+  "failureHistory": {
+    "status": "FAILED_QA_EXPECTATION",
+    "scriptSHA256": "519411e17035e6b918c0bdd48ae80f2fe84898287710b050c776ac3dd59492a3",
+    "rawLogSHA256": "446484b1703697155fa425e78db63649f6db8bc45c0c7721d9d8e63e7b0e0cce",
+    "stage": "active-managed-journal JSON-string preview compared against in-memory object",
+    "cause": "JSON serialization removes an explicitly undefined masterStats field. Object reads remain exact; string reads now compare to the exact JSON input. No reader/runtime changes."
+  },
+  "localRawLogHashes": {
+    "prepare-before-test.log": {
+      "bytes": 152,
+      "sha256": "d9809f6400de0282dbe3e6a495775e84078cbf44081c85ed2d63343f5d3dc38d"
+    },
+    "reader-probe.log": {
+      "bytes": 58896,
+      "sha256": "446484b1703697155fa425e78db63649f6db8bc45c0c7721d9d8e63e7b0e0cce"
+    },
+    "lint.log": {
+      "bytes": 286,
+      "sha256": "30d4eebdc989d23b42d7bbea4efa0894af237fa54b54707da0f83af3f6a99ec2"
+    },
+    "reader-probe-final.log": {
+      "bytes": 68,
+      "sha256": "92cdb6879cdf085e48600a141b6eee00614970b45f7ab9e2324aa7bbc3c8d981"
+    },
+    "full-test.log": {
+      "bytes": 140050,
+      "sha256": "226bd49d82bdc64cd66e45198dd54e3e7381e3dc3d4df4bbd487a292eeb777f2"
+    },
+    "worker.log": {
+      "bytes": 961,
+      "sha256": "89250f825d1f45798940e78adbce220e1de6e7ac20992f6eaeafde0dc7dabd5a"
+    },
+    "prepare-after-test.log": {
+      "bytes": 152,
+      "sha256": "d9809f6400de0282dbe3e6a495775e84078cbf44081c85ed2d63343f5d3dc38d"
+    },
+    "build.log": {
+      "bytes": 302,
+      "sha256": "c8ab4c981193067d5aa186bb811feefc5985c96421c8367216bca90543d7e7e8"
+    }
+  },
+  "protectedTargets": "No main, Beta, STABLE, live Site, account, IndexedDB or historical backup mutation. Only this isolated fallback worktree was written.",
+  "limitations": [
+    "This fallback reverts only 60 new side-quest presentation rows. It retains every ID, objective, prerequisite, reward and saved progress. Existing saved log text is not rewritten.",
+    "All six current combat producer/reader owners and ten earlier receipt/core owners match R16 candidate bytes. Three visual controllers also match. Four release-packaging files intentionally have a fallback label/cache.",
+    "The fallback has its own executed 1329-test suite; the R16 candidate result 1358 is not assigned to it.",
+    "Cross-reader tests are pure Node on four synthetic states. They do not certify browser IndexedDB transactions, same-origin cache rollout or actual player rollback.",
+    "No browser/Preview acceptance is available for this exact source. Release remains gated by ownership/access and exact source-bound Preview/postrelease verification."
+  ]
+}

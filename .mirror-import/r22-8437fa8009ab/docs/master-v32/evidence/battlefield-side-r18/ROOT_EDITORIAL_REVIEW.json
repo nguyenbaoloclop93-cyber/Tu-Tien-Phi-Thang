@@ -1,0 +1,48 @@
+{
+  "task_id": "SITE-R18-BATTLEFIELD-SIDE-EDITORIAL-REVIEW",
+  "reviewer": "root",
+  "status": "VERIFIED_SCOPED_READ_ONLY",
+  "created_at": "2026-12-11T06:59:10.658682+00:00",
+  "source_base": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "canonical_area_name": "Thượng Cổ Chiến Trường",
+  "canonical_area_id": "battlefield",
+  "module_sha256": "692bb929d5e5da8e71fd824084bc6081067a9e0317d2824e01e977070fc25f5b",
+  "scope_records": 30,
+  "reviewed_records": 6,
+  "sample_ids": [
+    "master.quest.08.side.04",
+    "master.quest.08.side.06",
+    "master.quest.08.side.15",
+    "master.quest.08.side.21",
+    "master.quest.08.side.27",
+    "master.quest.08.side.29"
+  ],
+  "findings": [
+    {
+      "id": "master.quest.08.side.04",
+      "check": "Exactly one mat17 Ma Văn Cốt; intact engraved patterns are from the canonical material."
+    },
+    {
+      "id": "master.quest.08.side.06",
+      "check": "Talk target Lục Văn at Trống Chiến Cổ, distinct from gardener metadata; the prose uses the actual scribe role."
+    },
+    {
+      "id": "master.quest.08.side.15",
+      "check": "Exactly four Lôi Điểu Chiến Hồn. Actual venom and stun support the prose; no thunder skill is inferred from the name."
+    },
+    {
+      "id": "master.quest.08.side.21",
+      "check": "Exactly five Lang Chiến Hồn; actual healer, mend and sunder support healing and armour reduction."
+    },
+    {
+      "id": "master.quest.08.side.27",
+      "check": "Exactly six elite Sơn Viên Chiến Hồn with shield, focus and weaken; defence and weakening are accurate."
+    },
+    {
+      "id": "master.quest.08.side.29",
+      "check": "Tuần bốn lối requires bladelocust at Lối Cờ Gãy in 75 seconds. Sharpening wings against buried blades is canonical."
+    }
+  ],
+  "blocking_findings": [],
+  "scope_limit": "Independent editorial and canonical target review only. Component tests and combined integration remain separately attributed; no actual browser or release acceptance is claimed."
+}

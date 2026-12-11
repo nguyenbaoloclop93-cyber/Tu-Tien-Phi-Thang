@@ -1,0 +1,48 @@
+{
+  "task_id": "SITE-R18-ABYSS-SIDE-EDITORIAL-REVIEW",
+  "reviewer": "root",
+  "status": "VERIFIED_SCOPED_READ_ONLY",
+  "created_at": "2026-12-11T06:59:10.658951+00:00",
+  "source_base": "b9619a908037b8582b1ad622008315c7bd970851",
+  "canonical_area_name": "Thiên Uyên",
+  "canonical_area_id": "abyss",
+  "module_sha256": "882eb17f55289693d2c1ca1a4360bf650bee58fc99fdb1862c810529acb8e65d",
+  "scope_records": 30,
+  "reviewed_records": 6,
+  "sample_ids": [
+    "master.quest.09.side.01",
+    "master.quest.09.side.04",
+    "master.quest.09.side.09",
+    "master.quest.09.side.18",
+    "master.quest.09.side.23",
+    "master.quest.09.side.29"
+  ],
+  "findings": [
+    {
+      "id": "master.quest.09.side.01",
+      "check": "Talk to Mặc An at Cầu Hư Vân, matching the guide objective and area."
+    },
+    {
+      "id": "master.quest.09.side.04",
+      "check": "Exactly one mat19 Tàn Phù Thiên Môn; the stair motif describes the existing material, without unlocking another realm."
+    },
+    {
+      "id": "master.quest.09.side.09",
+      "check": "Exactly three Lang Thiên Uyên; no unsupported enemy skill or reward is added by the text."
+    },
+    {
+      "id": "master.quest.09.side.18",
+      "check": "Talk target is physician Mặc Tâm at Vườn Mặc Liên, distinct from elder Mặc Hạc in the giver metadata."
+    },
+    {
+      "id": "master.quest.09.side.23",
+      "check": "Đọc chiến bia targets riftmarten, named Liệt Không Điêu, at Điện Đoạn Giới. Flashing across the abyss and claw marks match the canonical description; the final revision removes implementation wording."
+    },
+    {
+      "id": "master.quest.09.side.29",
+      "check": "Tuần bốn lối targets fallenidol at Cầu Hư Vân in 75 seconds. Moss and a surviving barrier fragment are canonical; the final revision retains the actual condition."
+    }
+  ],
+  "blocking_findings": [],
+  "scope_limit": "Independent editorial and canonical target review only. Component tests and combined integration remain separately attributed; no actual browser or release acceptance is claimed."
+}

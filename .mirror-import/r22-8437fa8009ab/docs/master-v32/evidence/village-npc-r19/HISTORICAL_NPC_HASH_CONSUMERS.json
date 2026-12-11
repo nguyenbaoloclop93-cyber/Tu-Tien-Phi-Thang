@@ -1,0 +1,107 @@
+{
+  "status": "READ_ONLY_SOURCE_DEPENDENCY_INVENTORY",
+  "scope": "Potential direct NPC200 hash consumers, not an executed failure list or exhaustive dynamic graph. Root owns integration adapters.",
+  "newSafeProjection": "tests/helpers/village-npc-dialogue-contract.js::beforeVillageNpcDialogue requires exact8strings/200metadata/196outside/550quests before mapping only4 dialogue records.",
+  "consumers": [
+    {
+      "path": "tests/site-npc-tong-an.test.js",
+      "line": 31,
+      "source": "assert.equal(NPCS.length,200);assert.equal(digest(JSON.stringify(NPCS)),baseline.npc_catalog_sha256);"
+    },
+    {
+      "path": "tests/helpers/combined-side-story-contract.js",
+      "line": 29,
+      "source": "assert.equal(combinedSideDigest(npcs),b.npc200_sha256);assert.equal(combinedSideDigest(trials),b.trials110_sha256);"
+    },
+    {
+      "path": "tests/helpers/village-story-contract.js",
+      "line": 24,
+      "source": "assert.equal(catalogDigest(NPCS),before.npcsSha256,'all200 NPC records and dialogue');"
+    },
+    {
+      "path": "tests/helpers/hydra-art-contract.js",
+      "line": 18,
+      "source": "assert.equal(hydraDigest(ENEMIES),b.enemiesSHA256);assert.equal(hydraDigest(AREAS),b.areasSHA256);assert.equal(hydraDigest(NPCS),b.npcsSHA256);"
+    },
+    {
+      "path": "tests/helpers/mountain-story-contract.js",
+      "line": 20,
+      "source": "assert.equal(mountainCatalogDigest(NPCS),before.npcsSha256,'all200 NPC records and dialogue');"
+    },
+    {
+      "path": "tests/helpers/shadow-side-story-contract.js",
+      "line": 21,
+      "source": "assert.equal(shadowSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(shadowSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "path": "tests/helpers/ember-side-story-contract.js",
+      "line": 23,
+      "source": "assert.equal(emberSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(emberSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "path": "tests/helpers/forest-story-contract.js",
+      "line": 20,
+      "source": "assert.equal(forestCatalogDigest(NPCS),before.npcsSha256,'all200 NPC records and dialogue');"
+    },
+    {
+      "path": "tests/helpers/abyss-side-story-contract.js",
+      "line": 22,
+      "source": "assert.equal(abyssSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(abyssSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "path": "tests/helpers/mountain-side-story-contract.js",
+      "line": 23,
+      "source": "assert.equal(mountainSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(mountainSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "path": "tests/helpers/village-side-story-contract.js",
+      "line": 22,
+      "source": "assert.equal(villageSideDigest(NPCS),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(villageSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "path": "tests/helpers/valley-story-contract.js",
+      "line": 20,
+      "source": "assert.equal(valleyCatalogDigest(NPCS),before.npcsSha256,'all200 NPC records and dialogue');"
+    },
+    {
+      "path": "tests/helpers/altar-side-story-contract.js",
+      "line": 22,
+      "source": "assert.equal(altarSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(altarSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "path": "tests/helpers/glacier-side-story-contract.js",
+      "line": 21,
+      "source": "assert.equal(glacierSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(glacierSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "path": "tests/helpers/seven-chapter-contract.js",
+      "line": 42,
+      "source": "assert.equal(sevenChapterDigest(NPCS),b.npc200SHA256,'all200 NPCs/dialogues retained');"
+    },
+    {
+      "path": "tests/helpers/battlefield-side-story-contract.js",
+      "line": 21,
+      "source": "assert.equal(battlefieldSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(battlefieldSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "path": "tests/helpers/blackwolfking-art-contract.js",
+      "line": 27,
+      "source": "assert.equal(blackwolfkingDigest(ENEMIES),old.enemiesSHA256);assert.equal(blackwolfkingDigest(AREAS),old.areasSHA256);assert.equal(blackwolfkingDigest(NPCS),old.npcsSHA256);"
+    },
+    {
+      "path": "tests/helpers/valley-side-story-contract.js",
+      "line": 23,
+      "source": "assert.equal(valleySideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(valleySideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "path": "tests/helpers/sea-side-story-contract.js",
+      "line": 21,
+      "source": "assert.equal(seaSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(seaSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "path": "tests/helpers/r17-regional-side-contract.js",
+      "line": 27,
+      "source": "assert.equal(r17RegionalDigest(npcs),b.npc200_sha256);assert.equal(r17RegionalDigest(trials),b.trials110_sha256);"
+    }
+  ]
+}

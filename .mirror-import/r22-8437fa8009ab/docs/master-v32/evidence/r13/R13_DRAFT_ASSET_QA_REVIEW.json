@@ -1,0 +1,40 @@
+{
+  "taskId": "R13-DRAFT-ASSET-QA-REVIEW",
+  "status": "PASS_SOURCE_REVIEW",
+  "reviewedFragments": {
+    "r13-map-browser-group.txt": "dafa90b54b4a00d057406c86b8f8683c2d6ead3c12cfd895dbffb72ce9e04f20",
+    "r13-queue-browser-group.txt": "76db9988541e0c2fcd1d9ce5d2ca02bc362509902d9b391790bb73fd3125529f",
+    "r13-hydra-browser-group.txt": "02c3311c5754e9599b22bbdd59ccdb570de0f4ea5156b49e555a5048874fa64d"
+  },
+  "runtimeComponents": {
+    "map": "1e6c635ea13cc9defa924e1cb37ca88a9fe90b55",
+    "queue": "d3d38cd353420d4a947f73d2a6017f18804ce65d",
+    "hydra": "site-hydra-art-r13 source read; exact image/map binding only"
+  },
+  "blockers": [],
+  "notes": [
+    {
+      "group": "map",
+      "finding": "APIs, canonical visible-area ownership, account/character pref keys, readonly future/oversized fence, corrupt explicit repair and hidden-pin cleanup match component. Busy travel uses canonical controller and preserves envelope on refusal. Synthetic retained entitlement/all55 and foreign-key checks are labelled accurately."
+    },
+    {
+      "group": "queue",
+      "finding": "Two-step tradeControls.act with receipt/revision and independently persisted commands matches real owner. Exact escrow grade0/null/3, pause/resume, pre-start refund, started cancellation and claimed history are consistent. Same-receipt replay does not claim envelope no-write; explicit new-receipt rejection does. Full canonical comparison preserves the crafted job serial/seed contract."
+    },
+    {
+      "group": "hydra",
+      "finding": "Runtime heading Vạn Thú Chi Vương is correct: encounter-catalog.expandRoster overwrites the original Tam Đầu Huyền Xà name using bossNames[3]. Legacy three-head/poison/frost description remains the verified lore for the image."
+    },
+    {
+      "group": "hydra",
+      "finding": "Frame and image bounds are separate (32/30 grid,64/clientWidth fighter); focused ordinary actor uses canonical masterSkillControls. Codex reward/claimed badge, glyph fallback and cached redraw have explicit state parity. Actual decode is deliberately eager; the report does not certify natural viewport lazy loading."
+    }
+  ],
+  "evidenceLimits": {
+    "testsRun": 0,
+    "browserRuns": 0,
+    "sourceReviewOnly": true,
+    "futureExecutionMayRevealFixtureOrTimingIssues": true
+  },
+  "noRuntimeEdits": true
+}

@@ -1,0 +1,30 @@
+{
+  "kind": "READ_ONLY_GUARD_COUNTEREXAMPLES_FIXED",
+  "status": "PASS",
+  "helperSha256": "d65c77eb587c4660dd7375a417c29ee07e9c17939ff70484ead479e35816c705",
+  "mappingSha256": "3a8dc1e6f4f2da84590d25b90de5fd0ccb7902b698e5a1becc60ca9f4e67b4f3",
+  "positiveCurrentContract": true,
+  "cases": [
+    {
+      "name": "map-custom-prototype",
+      "rejected": true,
+      "error": "Non-plain prototype at map"
+    },
+    {
+      "name": "descriptor-custom-prototype",
+      "rejected": true,
+      "error": "Non-plain prototype at map.master.npc.village.guide"
+    },
+    {
+      "name": "npc-extra-own-undefined",
+      "rejected": true,
+      "error": "Non-JSON value at npcs.0.unreviewed"
+    },
+    {
+      "name": "quest-extra-own-undefined",
+      "rejected": true,
+      "error": "Non-JSON value at quests.0.unreviewed"
+    }
+  ],
+  "scope": "Four exact original malformed helper inputs; no canonical traces, tests suite or runtime writes."
+}

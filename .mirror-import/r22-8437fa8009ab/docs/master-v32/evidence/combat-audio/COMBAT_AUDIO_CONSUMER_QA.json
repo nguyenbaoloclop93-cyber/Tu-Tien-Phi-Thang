@@ -1,0 +1,147 @@
+{
+  "taskId": "SITE-COMBAT-AUDIO-CONSUMER-01",
+  "specId": "R4-19-18",
+  "status": "VERIFIED_LOCAL_COMPONENT_BROWSER_PENDING",
+  "baseSHA": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+  "branch": "development/site-combat-audio-r17",
+  "observedAtUtc": "2026-12-11T06:51:45.531654+00:00",
+  "files": [
+    {
+      "path": "dist/app.js",
+      "sha256": "aca1e19bc5d72d4364e975a0f728b6884f41ecd6ec3233d888374c45c5042fdc",
+      "bytes": 40326
+    },
+    {
+      "path": "dist/ui/ui-audio.js",
+      "sha256": "e64394f0d57e1251747be75db87a8a6f9e3e0d4c531fa4de0b619aa08ea33942",
+      "bytes": 13144
+    },
+    {
+      "path": "dist/ui/combat-audio.js",
+      "sha256": "0164b257ef41513b4fd847624d3e5e6cc3e588ab2cba0f9e0b7bb23d3fe5b8eb",
+      "bytes": 3827
+    },
+    {
+      "path": "dist/ui/combat-audio-tokens.js",
+      "sha256": "e7f83b715826678e0f5efe149c2d71544c4291969c455e0b755d44ee396fd9ac",
+      "bytes": 1453
+    },
+    {
+      "path": "tests/site-combat-audio.test.js",
+      "sha256": "02f1ce2f8733310b440c8bb5ece3773e93225e144d56e6bc96dbe175df3ab623",
+      "bytes": 20161
+    },
+    {
+      "path": "tests/site-combat-audio-app.test.js",
+      "sha256": "dc2aaa1a54279b3d24ea0fa388bf4e3fbfb21369f5741d73ee1b8a6d23664a7b",
+      "bytes": 9632
+    },
+    {
+      "path": "tests/helpers/combat-audio-app.js",
+      "sha256": "74c0251b9eeb700079b96c6339f6e1038209e0037fb18e14c36bdbb837b26e48",
+      "bytes": 6569
+    },
+    {
+      "path": "tests/helpers/ui-audio-panel-dom.js",
+      "sha256": "7f6faa67c815a86f8eef873addd66975674e84e717ac8c8ea87154a66d2e5b8a",
+      "bytes": 5500
+    },
+    {
+      "path": "tests/site-skill-effects-app.test.js",
+      "sha256": "2c54d1144b7c7329841dd0aee27dbef77e736c1ea5a89f269d874cd706d513c0",
+      "bytes": 6042
+    }
+  ],
+  "unchanged": [
+    {
+      "group": "dist/game",
+      "trackedFileCount": 136,
+      "byteMismatches": []
+    },
+    {
+      "group": "dist/assets",
+      "trackedFileCount": 434,
+      "byteMismatches": []
+    }
+  ],
+  "tests": {
+    "newFocused": {
+      "pass": 26,
+      "fail": 0,
+      "files": [
+        "tests/site-combat-audio.test.js",
+        "tests/site-combat-audio-app.test.js"
+      ]
+    },
+    "retainedUiAndApp": {
+      "pass": 19,
+      "fail": 0,
+      "files": [
+        "tests/site-ui-audio.test.js",
+        "tests/site-skill-effects-app.test.js"
+      ]
+    },
+    "affectedFirstRun": {
+      "pass": 68,
+      "fail": 0,
+      "note": "68 executed tests; a mistakenly named additional AUTO suite path was not included and is not counted here."
+    },
+    "autoProducerAndFixtureFollowup": {
+      "pass": 17,
+      "fail": 0,
+      "files": [
+        "tests/combat-auto-item-events.test.js",
+        "tests/site-combat-auto-item-browser-fixture.test.js"
+      ]
+    },
+    "uniqueAffectedTotal": 85,
+    "lint": {
+      "status": "PASS",
+      "modules": 387,
+      "relativeImports": 1265
+    },
+    "initialFixtureFailure": {
+      "pass": 16,
+      "fail": 1,
+      "classification": "HARNESS_ASSUMPTION",
+      "cause": "The real first strike missed; the assertion assumed immediate victory. The amended fixture checks the miss and advances real actions until the finishing root.",
+      "runtimeChangedToPass": false
+    }
+  },
+  "proofBoundaries": {
+    "appSourceExecuted": true,
+    "canonicalSettlementAndStrictReader": true,
+    "writer": "Atomic memory writer surrogate, not IndexedDB",
+    "audio": "Native API shape mock; no actual browser/physical playback claim",
+    "fullStateAndRNGCompared": true,
+    "historicalGoldensChanged": false,
+    "actualBrowserExecuted": false,
+    "fullIntegrationSuiteExecutedByComponent": false,
+    "releaseMetadataChanged": false,
+    "sourceConfigurationChanged": false,
+    "publicationPerformed": false
+  },
+  "contract": {
+    "sharedUiCombatVoices": 4,
+    "masterGain": 0.035,
+    "combatDefaultMuted": true,
+    "preferenceKey": "combat-audio-v1",
+    "oldPreferenceSchemaUnchanged": true,
+    "scope": "existing account-local UI preference",
+    "eventSource": "committed selected character combatEvents v1",
+    "rootDedupe": true,
+    "maxLiveSettlementMs": 1500,
+    "lateSoundQueue": false,
+    "strikeMeans": "admitted attempt, including miss",
+    "deathDamageOrTargetInference": false,
+    "freeTextParsing": false,
+    "saveVersion": 8,
+    "databaseVersion": 3
+  },
+  "independentRootReview": {
+    "path": "docs/master-v32/evidence/combat-audio/R18_COMBAT_AUDIO_ROOT_READ_ONLY_REVIEW.json",
+    "sha256": "dd45b37cf27cc32d8c5c4337085c4cbfbaac952e7d3d5a8ded4f4b5fd2a97437",
+    "status": "SCOPED_NO_BLOCKER_FOUND"
+  },
+  "existingUiTokenDefinitionBlockSHA256": "83a4185e090726e61083da5d142a29e4c35170d22c91fbe66eea0a2f8864c7df"
+}

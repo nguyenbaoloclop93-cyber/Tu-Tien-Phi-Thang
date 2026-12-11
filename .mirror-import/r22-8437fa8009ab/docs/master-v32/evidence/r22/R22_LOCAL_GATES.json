@@ -1,0 +1,82 @@
+{
+  "task_id": "R22-EXACT-LOCAL-GATES",
+  "status": "PASS_LOCAL_ONLY",
+  "created_at": "2026-12-11T09:10:27.455585+00:00",
+  "implementation_source": "37c00c7ecb3ca8bcc456dc00b4801fe8b932070e",
+  "functional_source": "970293724f61b4126200df21fb0226d25c5d44fa",
+  "release_id": "0.4.27-site-r4-r22",
+  "node": {
+    "runner": "npm test",
+    "total": 1800,
+    "passed": 1800,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "3a950320cd80a7adc20b5ede51f4bd197fcdf84cb7d1ae9e1af0b5fc81f04ce9",
+    "cancelled": 0,
+    "duration_ms": 64671.848405,
+    "platform_runtime": "v24.24.0"
+  },
+  "lint": {
+    "status": "PASS",
+    "modules": 486,
+    "relative_imports": 1303,
+    "log_sha256": "64509cc771078b13a8108106a3b0f1fc9a57535ca5cbfc939f9575876a1c6c53"
+  },
+  "build": {
+    "status": "PASS",
+    "local_references": 1425,
+    "packaged_files": 674,
+    "log_sha256": "d3580c77ee98cefac9b99b53e06a56ff6d07ab6adcf6f9f694842b42db63edfa"
+  },
+  "worker": {
+    "status": "PASS",
+    "checks": 8900,
+    "generated_bytes": 9318991,
+    "generated_sha256": "a55b9a65f47b8dddbaf5340f83c1e339ee17752e820f1a95d03fbb3e70d2b367",
+    "proof_sha256": "d3f5a09f067de65d3160b3c3a0d71082775a83ef37c10ee924ffbb53bd34d72a",
+    "log_sha256": "d3f5a09f067de65d3160b3c3a0d71082775a83ef37c10ee924ffbb53bd34d72a"
+  },
+  "runtime": {
+    "manifest_sha256": "79b561f0829ddf30ef1d84985285b008866dcbc3cadec01dc10ef6d9a6cc2e11",
+    "direct_sha256": "a66aa951c62eb3d13398ebc24f994dab4863db42179d53c80c8323c9d3327df2",
+    "direct_files": 674,
+    "precache": 239,
+    "lazy_images": 433,
+    "lazy_master_rasters": 32
+  },
+  "prepared_browser": {
+    "main_groups": 160,
+    "retained_ui_audio_groups": 14,
+    "combat_audio_groups": 10,
+    "actual_groups_executed": 0,
+    "harness_sha256": {
+      "qa/combat-audio-browser.mjs": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47",
+      "qa/combat-audio-dashboard.mjs": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62",
+      "qa/r14-breakthrough-browser.js": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78",
+      "qa/r15-browser-fixtures.js": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691",
+      "qa/r15-combat-events-browser.js": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44",
+      "qa/r16-combat-auto-item-browser.js": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54",
+      "qa/r16-side-story-browser.js": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca",
+      "qa/r16-side-story-fixtures.js": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb",
+      "qa/r16-source-binding.js": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132",
+      "qa/r17-side-story-browser.js": "18b1585c5d7ba6e558d9bdbb0f2d7151b086c66bb47b28b740d4d414e230416b",
+      "qa/r17-side-story-fixtures.js": "9793d5737dd4ca37108f0488614599986e0f40a8530f82380f41ca621e15fb62",
+      "qa/r18-side-story-browser.js": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401",
+      "qa/r18-side-story-fixtures.js": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042",
+      "qa/site-audio-browser.mjs": "230e70068b2023a1966e381557dfae361c00615d4833117c625c2d6ba97ecc04",
+      "qa/site-r4-browser.mjs": "37f36c0f9a9702781301926a3d67bf571f101e7029c09abb414cea2d0fcbe874"
+    }
+  },
+  "mandatory_contracts": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "main_beta_stable_mutated": false
+  },
+  "limitations": [
+    "Local Node, lint and compiled Worker checks are not actual browser, exact-source GitHub CI or deployment evidence.",
+    "All component/targeted cases are included in1800; no double counting.",
+    "First1799/1800 failure and one corrected UI assertion are preserved in FIRST_FULL_RESULT and independent review. Raw stats, full character state, engine production and existing golden fixtures are unchanged.",
+    "After the full Node/lint run only passing-QA metadata in release.json changed; runtime manifest identity is unchanged. Build and Worker both returned exit0 before this report; source freeze follows."
+  ]
+}

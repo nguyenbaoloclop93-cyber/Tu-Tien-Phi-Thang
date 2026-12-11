@@ -1,0 +1,360 @@
+{
+  "source": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "eligibleNPCs": 194,
+  "selectedNPCs": 44,
+  "policy": "Four deterministic cyclic role-index samples per region; 11 regions and all 18 roles; minimum 20% per region and component.",
+  "records": [
+    {
+      "npcId": "master.npc.village.scout",
+      "region": "village",
+      "role": "scout",
+      "component": "village-community14",
+      "fixture": "tests/helpers/village-community-npc-fixture.js",
+      "export": "communityTrace"
+    },
+    {
+      "npcId": "master.npc.village.courier",
+      "region": "village",
+      "role": "courier",
+      "component": "village-community14",
+      "fixture": "tests/helpers/village-community-npc-fixture.js",
+      "export": "communityTrace"
+    },
+    {
+      "npcId": "master.npc.village.guard",
+      "region": "village",
+      "role": "guard",
+      "component": "village-community14",
+      "fixture": "tests/helpers/village-community-npc-fixture.js",
+      "export": "communityTrace"
+    },
+    {
+      "npcId": "master.npc.village.gardener",
+      "region": "village",
+      "role": "gardener",
+      "component": "village-community14",
+      "fixture": "tests/helpers/village-community-npc-fixture.js",
+      "export": "communityTrace"
+    },
+    {
+      "npcId": "master.npc.forest.herbalist",
+      "region": "forest",
+      "role": "herbalist",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.forest.gardener",
+      "region": "forest",
+      "role": "gardener",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.forest.physician",
+      "region": "forest",
+      "role": "physician",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.forest.alchemist",
+      "region": "forest",
+      "role": "alchemist",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.mountain.miner",
+      "region": "mountain",
+      "role": "miner",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.mountain.smith",
+      "region": "mountain",
+      "role": "smith",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.mountain.artisan",
+      "region": "mountain",
+      "role": "artisan",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.mountain.merchant",
+      "region": "mountain",
+      "role": "merchant",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.valley.scribe",
+      "region": "valley",
+      "role": "scribe",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.valley.keeper",
+      "region": "valley",
+      "role": "keeper",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.valley.historian",
+      "region": "valley",
+      "role": "historian",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.valley.ritualist",
+      "region": "valley",
+      "role": "ritualist",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.ember.wanderer",
+      "region": "ember",
+      "role": "wanderer",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.ember.elder",
+      "region": "ember",
+      "role": "elder",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.ember.guide",
+      "region": "ember",
+      "role": "guide",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.ember.scout",
+      "region": "ember",
+      "role": "scout",
+      "component": "central72",
+      "fixture": "tests/helpers/r20-central-npc-fixture.js",
+      "export": "centralTrace"
+    },
+    {
+      "npcId": "master.npc.glacier.courier",
+      "region": "glacier",
+      "role": "courier",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.glacier.guard",
+      "region": "glacier",
+      "role": "guard",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.glacier.herbalist",
+      "region": "glacier",
+      "role": "herbalist",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.glacier.gardener",
+      "region": "glacier",
+      "role": "gardener",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.shadow.physician",
+      "region": "shadow",
+      "role": "physician",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.shadow.alchemist",
+      "region": "shadow",
+      "role": "alchemist",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.shadow.miner",
+      "region": "shadow",
+      "role": "miner",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.shadow.smith",
+      "region": "shadow",
+      "role": "smith",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.sea.artisan",
+      "region": "sea",
+      "role": "artisan",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.sea.merchant",
+      "region": "sea",
+      "role": "merchant",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.sea.scribe",
+      "region": "sea",
+      "role": "scribe",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.sea.keeper",
+      "region": "sea",
+      "role": "keeper",
+      "component": "north-sea54",
+      "fixture": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "export": "northSeaNpcTrace"
+    },
+    {
+      "npcId": "master.npc.battlefield.historian",
+      "region": "battlefield",
+      "role": "historian",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    },
+    {
+      "npcId": "master.npc.battlefield.ritualist",
+      "region": "battlefield",
+      "role": "ritualist",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    },
+    {
+      "npcId": "master.npc.battlefield.wanderer",
+      "region": "battlefield",
+      "role": "wanderer",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    },
+    {
+      "npcId": "master.npc.battlefield.elder",
+      "region": "battlefield",
+      "role": "elder",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    },
+    {
+      "npcId": "master.npc.abyss.guide",
+      "region": "abyss",
+      "role": "guide",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    },
+    {
+      "npcId": "master.npc.abyss.scout",
+      "region": "abyss",
+      "role": "scout",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    },
+    {
+      "npcId": "master.npc.abyss.courier",
+      "region": "abyss",
+      "role": "courier",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    },
+    {
+      "npcId": "master.npc.abyss.guard",
+      "region": "abyss",
+      "role": "guard",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    },
+    {
+      "npcId": "master.npc.altar.herbalist",
+      "region": "altar",
+      "role": "herbalist",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    },
+    {
+      "npcId": "master.npc.altar.gardener",
+      "region": "altar",
+      "role": "gardener",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    },
+    {
+      "npcId": "master.npc.altar.physician",
+      "region": "altar",
+      "role": "physician",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    },
+    {
+      "npcId": "master.npc.altar.alchemist",
+      "region": "altar",
+      "role": "alchemist",
+      "component": "late-realms54",
+      "fixture": "tests/helpers/r20-late-realms-npc-fixture.js",
+      "export": "lateNpcTrace"
+    }
+  ]
+}

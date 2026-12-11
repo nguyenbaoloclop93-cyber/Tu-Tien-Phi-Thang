@@ -1,0 +1,120 @@
+{
+  "task_id": "SITE-R20-VILLAGE-COMMUNITY-NPC-14",
+  "status": "VERIFIED_COMPONENT_LOCAL_NOT_INTEGRATED",
+  "created_at": "2026-12-11T14:49:21.646855+07:00",
+  "BASE_SHA": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "executed_HEAD": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "execution_note": "Targeted tests ran before the component commit with the bound runtime, test, fixture and imported helper bytes. The standalone capture script (not a test input) was then tightened to diff against HEAD so staged runtime edits cannot evade its working-source check.",
+  "scope": {
+    "existing_npcs": 14,
+    "authored_strings": 28,
+    "other_npcs_preserved": 186,
+    "metadata_records_preserved": 200,
+    "quest_records_preserved": 550,
+    "world_trials_preserved": 110,
+    "ids_names_roles_gates_effects_costs_assets_changed": false,
+    "runtime_files": [
+      "dist/game/site-master/village-community-npc-dialogue.js",
+      "dist/game/site-master/campaign-catalog.js"
+    ]
+  },
+  "ownership": {
+    "branch": "development/site-r20-npc-village-community",
+    "worktree": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-village-community",
+    "dependency": "Combined R20 historical adapters must prove all reviewed sibling dialogue deltas before original catalog hashes; no old golden was changed by this component."
+  },
+  "qa": {
+    "targeted": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "skipped": 0,
+      "duration_ms": 5390.697799,
+      "log_sha256": "3f2530f055634bafa99bb49f9556deeb89fa6b522fc0be7046611113af7a3154"
+    },
+    "pre_wire": {
+      "passed": 3,
+      "failed_expected": 4,
+      "log_sha256": "9675ed3b2e8fae7de4083f0ae8e5e6594ab02746fdde88ad31f8d3d829e12d5d",
+      "test_file_sha256_at_run": "3e56ad6a81b3c06aa428d6ebe2a068f7a2db2ee528f2eeced45657d9090088f7",
+      "note": "Final negative legacy text mutation uses existing desc instead of adding nameVi; positive integration and dialogue checks are unchanged. This earlier run is not assigned to the later test-file bytes."
+    },
+    "canonical": {
+      "actual_controller_traces": 14,
+      "full_envelopes_current_backup_revision": 84,
+      "unchanged_panel_hashes": 84,
+      "actual_talk_dialogs": 28,
+      "changed_distinct_strings": 28,
+      "changed_rendered_occurrences": 56,
+      "actual_native_IndexedDB": false,
+      "progress_setup": "Four existing introduction objective counters provisioned and claimed through actual owners to open areas; no natural-progression acceptance."
+    }
+  },
+  "editorial": {
+    "authored_reviewed_strings": 28,
+    "independent_reviewed_strings": 28,
+    "independent_review_sha256": "afbe24d65a3a80be1104289bcaeb5a2dfabd150d234a0917352d54ef4ac74774",
+    "status": "SCOPED_NO_BLOCKER_FOUND"
+  },
+  "file_hashes": [
+    {
+      "path": "dist/game/site-master/village-community-npc-dialogue.js",
+      "bytes": 7245,
+      "sha256": "53a59c41db5dd2011699efc88c349b7ba2b353fc93bdfd8d75ec229d24690b99"
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 6610,
+      "sha256": "c43d0425acc42798ec5142a9c1f7f026bb2d24dc508eacf1f3f1458c6d5d7b9d"
+    },
+    {
+      "path": "tests/helpers/village-community-npc-fixture.js",
+      "bytes": 4406,
+      "sha256": "a5a85ed84a80bc3de8bdb7cab2ec0199cb029d194bc2b93e2d59782a7f7ca592"
+    },
+    {
+      "path": "tests/helpers/village-community-npc-contract.js",
+      "bytes": 2216,
+      "sha256": "b655716e0aa8d620b61e68dbe1d94f82144014c6ddc401ec0cbd19989642de56"
+    },
+    {
+      "path": "tests/helpers/capture-village-community-npc-before.mjs",
+      "bytes": 2114,
+      "sha256": "140bc1f0daaa3e1f8458122a9dc4e3416ccdf7a79c8da246e7d6afcce8095159",
+      "role": "Baseline reproduction only; HEAD diff guard strengthened after targeted run. Not imported by the seven tests."
+    },
+    {
+      "path": "tests/site-village-community-npc.test.js",
+      "bytes": 4407,
+      "sha256": "ffa78a04e2cc154431319a30f8ee7b8c86432cf68415737393921a5f5a0830fd"
+    },
+    {
+      "path": "tests/fixtures/site-village-community-npc-before.json.gz",
+      "bytes": 94504,
+      "sha256": "07a488db8d84e82e9c3d602567c64d41aaf705ff6efba9e7d7e8bd322ff26f4b"
+    },
+    {
+      "path": "tests/fixtures/site-village-community-npc-baseline.json",
+      "bytes": 1072,
+      "sha256": "d94fccf1d8f181515deb82b4f435ded2866bbf7a93004e10a91e46c0b3cb7917"
+    }
+  ],
+  "limitations": [
+    "Component full global suite not run: historical full200 NPC golden guards are integrated centrally after all R20 components are ready.",
+    "No actual browser, mobile, CI, Preview or deployment performed.",
+    "No state projection is used for the full canonical envelope equality. Dialogue HTML alone is projected after checking both exact reviewed strings and their occurrence count.",
+    "Earlier incomplete506 quest capture was corrected before wiring/commit; see BASELINE_SCOPE_CORRECTION.json. Approved historical goldens were never edited."
+  ],
+  "capture_guard_review_correction": "Review noticed git diff without HEAD missed normally staged edits. Changed only the capture guard to git diff HEAD; current baseline had no staged runtime edits and was independently compared to immutable source.",
+  "independent_code_review": {
+    "status": "SCOPED_NO_BLOCKER_FOUND",
+    "receipt_sha256": "f0df7b0b96c5247191739b84245fae89eddb97931268d36ebc24412635ab728f",
+    "tests_rerun_by_reviewer": false,
+    "immutable_baseline_full_records_compared": {
+      "npcs": 200,
+      "quests": 550,
+      "trials": 110
+    },
+    "initial_capture_correction_verified": "Initial506 equals final campaign tail; NPCs/trials/IDs/14traces unchanged. Capture guard tightened before commit."
+  }
+}

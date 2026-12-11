@@ -1,0 +1,2671 @@
+{
+  "sourceSha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "scopeIds": [
+    "master.quest.00.side.01",
+    "master.quest.00.side.02",
+    "master.quest.00.side.03",
+    "master.quest.00.side.04",
+    "master.quest.00.side.05",
+    "master.quest.00.side.06",
+    "master.quest.00.side.07",
+    "master.quest.00.side.08",
+    "master.quest.00.side.09",
+    "master.quest.00.side.10",
+    "master.quest.00.side.11",
+    "master.quest.00.side.12",
+    "master.quest.00.side.13",
+    "master.quest.00.side.14",
+    "master.quest.00.side.15",
+    "master.quest.00.side.16",
+    "master.quest.00.side.17",
+    "master.quest.00.side.18",
+    "master.quest.00.side.19",
+    "master.quest.00.side.20",
+    "master.quest.00.side.21",
+    "master.quest.00.side.22",
+    "master.quest.00.side.23",
+    "master.quest.00.side.24",
+    "master.quest.00.side.25",
+    "master.quest.00.side.26",
+    "master.quest.00.side.27",
+    "master.quest.00.side.28",
+    "master.quest.00.side.29",
+    "master.quest.00.side.30"
+  ],
+  "before": [
+    {
+      "id": "master.quest.00.side.01",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Đường thuốc bình yên · Thanh Vân Thôn",
+      "event": "npcTalked",
+      "targetId": "master.npc.village.guide",
+      "goal": 1,
+      "npcId": "master.npc.village.guide",
+      "prerequisite": "v31.quest.00.01",
+      "rewardStones": 8,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.01"
+    },
+    {
+      "id": "master.quest.00.side.02",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Tin từ bến dịch · Thanh Vân Thôn",
+      "event": "areaEntered",
+      "targetId": "master.area.village.road",
+      "goal": 1,
+      "npcId": "master.npc.village.scout",
+      "prerequisite": "master.quest.00.side.01",
+      "rewardStones": 8,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.02"
+    },
+    {
+      "id": "master.quest.00.side.03",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Người gác lối về · Thanh Vân Thôn",
+      "event": "enemyDefeated",
+      "targetId": "wolf",
+      "goal": 2,
+      "npcId": "master.npc.village.courier",
+      "prerequisite": "master.quest.00.side.02",
+      "rewardStones": 8,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.03"
+    },
+    {
+      "id": "master.quest.00.side.04",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Dấu thú bên đường · Thanh Vân Thôn",
+      "event": "deliverItems",
+      "targetId": "mat01",
+      "goal": 1,
+      "npcId": "master.npc.village.guard",
+      "prerequisite": "master.quest.00.side.03",
+      "rewardStones": 5,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.04"
+    },
+    {
+      "id": "master.quest.00.side.05",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Đơn dược điền · Thanh Vân Thôn",
+      "event": "trialCompleted",
+      "targetId": "master.trial.village.scout",
+      "goal": 1,
+      "npcId": "master.npc.village.herbalist",
+      "prerequisite": "master.quest.00.side.04",
+      "rewardStones": 8,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.05"
+    },
+    {
+      "id": "master.quest.00.side.06",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Thuốc cho khách lữ hành · Thanh Vân Thôn",
+      "event": "npcTalked",
+      "targetId": "master.npc.village.scribe",
+      "goal": 1,
+      "npcId": "master.npc.village.gardener",
+      "prerequisite": "master.quest.00.side.05",
+      "rewardStones": 8,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.06"
+    },
+    {
+      "id": "master.quest.00.side.07",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Ghi chú người hái thuốc · Thanh Vân Thôn",
+      "event": "npcTalked",
+      "targetId": "master.npc.village.physician",
+      "goal": 1,
+      "npcId": "master.npc.village.physician",
+      "prerequisite": "v31.quest.00.01",
+      "rewardStones": 9,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.07"
+    },
+    {
+      "id": "master.quest.00.side.08",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Dập ổ thú phá vườn · Thanh Vân Thôn",
+      "event": "areaEntered",
+      "targetId": "master.area.village.herbal",
+      "goal": 1,
+      "npcId": "master.npc.village.alchemist",
+      "prerequisite": "master.quest.00.side.07",
+      "rewardStones": 9,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.08"
+    },
+    {
+      "id": "master.quest.00.side.09",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Vật tư mở hầm · Thanh Vân Thôn",
+      "event": "enemyDefeated",
+      "targetId": "fox",
+      "goal": 3,
+      "npcId": "master.npc.village.miner",
+      "prerequisite": "master.quest.00.side.08",
+      "rewardStones": 9,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.09"
+    },
+    {
+      "id": "master.quest.00.side.10",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Ánh lửa lò rèn · Thanh Vân Thôn",
+      "event": "deliverItems",
+      "targetId": "mat01",
+      "goal": 2,
+      "npcId": "master.npc.village.smith",
+      "prerequisite": "master.quest.00.side.09",
+      "rewardStones": 5,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.10"
+    },
+    {
+      "id": "master.quest.00.side.11",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Vân quặng cổ · Thanh Vân Thôn",
+      "event": "trialCompleted",
+      "targetId": "master.trial.village.herb",
+      "goal": 1,
+      "npcId": "master.npc.village.artisan",
+      "prerequisite": "master.quest.00.side.10",
+      "rewardStones": 9,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.11"
+    },
+    {
+      "id": "master.quest.00.side.12",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Giữ cửa mạch khoáng · Thanh Vân Thôn",
+      "event": "npcTalked",
+      "targetId": "master.npc.village.guide",
+      "goal": 1,
+      "npcId": "master.npc.village.merchant",
+      "prerequisite": "master.quest.00.side.11",
+      "rewardStones": 9,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.12"
+    },
+    {
+      "id": "master.quest.00.side.13",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Bản dập văn bia · Thanh Vân Thôn",
+      "event": "npcTalked",
+      "targetId": "master.npc.village.scribe",
+      "goal": 1,
+      "npcId": "master.npc.village.scribe",
+      "prerequisite": "v31.quest.00.01",
+      "rewardStones": 10,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.13"
+    },
+    {
+      "id": "master.quest.00.side.14",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Dấu ấn lưu lạc · Thanh Vân Thôn",
+      "event": "areaEntered",
+      "targetId": "master.area.village.mine",
+      "goal": 1,
+      "npcId": "master.npc.village.keeper",
+      "prerequisite": "master.quest.00.side.13",
+      "rewardStones": 10,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.14"
+    },
+    {
+      "id": "master.quest.00.side.15",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Lời chép sử quan · Thanh Vân Thôn",
+      "event": "enemyDefeated",
+      "targetId": "reedrook",
+      "goal": 4,
+      "npcId": "master.npc.village.historian",
+      "prerequisite": "master.quest.00.side.14",
+      "rewardStones": 10,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.15"
+    },
+    {
+      "id": "master.quest.00.side.16",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Canh di tích · Thanh Vân Thôn",
+      "event": "deliverItems",
+      "targetId": "mat01",
+      "goal": 3,
+      "npcId": "master.npc.village.ritualist",
+      "prerequisite": "master.quest.00.side.15",
+      "rewardStones": 5,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.16"
+    },
+    {
+      "id": "master.quest.00.side.17",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Lộ trình vân du · Thanh Vân Thôn",
+      "event": "trialCompleted",
+      "targetId": "master.trial.village.ore",
+      "goal": 1,
+      "npcId": "master.npc.village.wanderer",
+      "prerequisite": "master.quest.00.side.16",
+      "rewardStones": 10,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.17"
+    },
+    {
+      "id": "master.quest.00.side.18",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Lời hẹn trưởng lão · Thanh Vân Thôn",
+      "event": "npcTalked",
+      "targetId": "master.npc.village.physician",
+      "goal": 1,
+      "npcId": "master.npc.village.elder",
+      "prerequisite": "master.quest.00.side.17",
+      "rewardStones": 10,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.18"
+    },
+    {
+      "id": "master.quest.00.side.19",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Vật tư tuần vệ · Thanh Vân Thôn",
+      "event": "npcTalked",
+      "targetId": "master.npc.village.storyteller",
+      "goal": 1,
+      "npcId": "master.npc.village.storyteller",
+      "prerequisite": "v31.quest.00.01",
+      "rewardStones": 11,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.19"
+    },
+    {
+      "id": "master.quest.00.side.20",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Nguồn nước dược điền · Thanh Vân Thôn",
+      "event": "areaEntered",
+      "targetId": "master.area.village.ruins",
+      "goal": 1,
+      "npcId": "master.npc.village.guide",
+      "prerequisite": "master.quest.00.side.19",
+      "rewardStones": 11,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.20"
+    },
+    {
+      "id": "master.quest.00.side.21",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Giao quặng hộ thành · Thanh Vân Thôn",
+      "event": "enemyDefeated",
+      "targetId": "village_normal_4",
+      "goal": 5,
+      "npcId": "master.npc.village.scout",
+      "prerequisite": "master.quest.00.side.20",
+      "rewardStones": 11,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.21"
+    },
+    {
+      "id": "master.quest.00.side.22",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Ghi dấu bốn phương · Thanh Vân Thôn",
+      "event": "deliverItems",
+      "targetId": "mat01",
+      "goal": 4,
+      "npcId": "master.npc.village.courier",
+      "prerequisite": "master.quest.00.side.21",
+      "rewardStones": 5,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.22"
+    },
+    {
+      "id": "master.quest.00.side.23",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Chuyến thư cuối ngày · Thanh Vân Thôn",
+      "event": "trialCompleted",
+      "targetId": "master.trial.village.tablet",
+      "goal": 1,
+      "npcId": "master.npc.village.guard",
+      "prerequisite": "master.quest.00.side.22",
+      "rewardStones": 11,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.23"
+    },
+    {
+      "id": "master.quest.00.side.24",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Hộ vệ thợ mỏ · Thanh Vân Thôn",
+      "event": "npcTalked",
+      "targetId": "master.npc.village.scribe",
+      "goal": 1,
+      "npcId": "master.npc.village.herbalist",
+      "prerequisite": "master.quest.00.side.23",
+      "rewardStones": 11,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.24"
+    },
+    {
+      "id": "master.quest.00.side.25",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Dược liệu cứu thương · Thanh Vân Thôn",
+      "event": "npcTalked",
+      "targetId": "master.npc.village.gardener",
+      "goal": 1,
+      "npcId": "master.npc.village.gardener",
+      "prerequisite": "v31.quest.00.01",
+      "rewardStones": 12,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.25"
+    },
+    {
+      "id": "master.quest.00.side.26",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Bổ sung kho vật tư · Thanh Vân Thôn",
+      "event": "areaEntered",
+      "targetId": "master.area.village.road",
+      "goal": 1,
+      "npcId": "master.npc.village.physician",
+      "prerequisite": "master.quest.00.side.25",
+      "rewardStones": 12,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.26"
+    },
+    {
+      "id": "master.quest.00.side.27",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Tin báo biên lộ · Thanh Vân Thôn",
+      "event": "enemyDefeated",
+      "targetId": "village_normal_6",
+      "goal": 6,
+      "npcId": "master.npc.village.alchemist",
+      "prerequisite": "master.quest.00.side.26",
+      "rewardStones": 12,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.27"
+    },
+    {
+      "id": "master.quest.00.side.28",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Dấu tích được nối lại · Thanh Vân Thôn",
+      "event": "deliverItems",
+      "targetId": "mat01",
+      "goal": 5,
+      "npcId": "master.npc.village.miner",
+      "prerequisite": "master.quest.00.side.27",
+      "rewardStones": 5,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.28"
+    },
+    {
+      "id": "master.quest.00.side.29",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Khảo nghiệm địa phương · Thanh Vân Thôn",
+      "event": "trialCompleted",
+      "targetId": "master.trial.village.route",
+      "goal": 1,
+      "npcId": "master.npc.village.smith",
+      "prerequisite": "master.quest.00.side.28",
+      "rewardStones": 12,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.29"
+    },
+    {
+      "id": "master.quest.00.side.30",
+      "kind": "side",
+      "chapter": 0,
+      "realm": 0,
+      "realmGate": 0,
+      "areaId": "village",
+      "nameVi": "Tạ ơn người giữ vùng · Thanh Vân Thôn",
+      "event": "npcTalked",
+      "targetId": "master.npc.village.guide",
+      "goal": 1,
+      "npcId": "master.npc.village.artisan",
+      "prerequisite": "master.quest.00.side.29",
+      "rewardStones": 12,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.00.side.30"
+    }
+  ],
+  "targetEvidence": [
+    {
+      "id": "master.quest.00.side.01",
+      "npcId": "master.npc.village.guide",
+      "npc": {
+        "id": "master.npc.village.guide",
+        "nameVi": "Lâm An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.guide",
+        "dialogue": [
+          "Dẫn đường Lâm An tại Bến Trúc: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.guide"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "npcTalked",
+      "target": {
+        "id": "master.npc.village.guide",
+        "nameVi": "Lâm An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.guide",
+        "dialogue": [
+          "Dẫn đường Lâm An tại Bến Trúc: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "id": "master.quest.00.side.02",
+      "npcId": "master.npc.village.scout",
+      "npc": {
+        "id": "master.npc.village.scout",
+        "nameVi": "Lâm Dực",
+        "title": "Trinh sát",
+        "role": "scout",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.scout",
+        "dialogue": [
+          "Trinh sát Lâm Dực tại Bến Trúc: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.scout"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "areaEntered",
+      "target": {
+        "id": "master.area.village.road",
+        "name": "Bến Trúc",
+        "stage": 0,
+        "density": 0.98,
+        "resource": "mat01",
+        "icon": "compass",
+        "desc": "Bến Trúc thuộc Thanh Vân Thôn. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+        "realm": 0,
+        "danger": 1,
+        "eliteChance": 0.14,
+        "hiddenChance": 0.012,
+        "enemies": [
+          "wolf",
+          "fieldrat",
+          "fox",
+          "golem",
+          "reedrook",
+          "village_normal_3",
+          "village_normal_4",
+          "village_normal_5",
+          "village_normal_6",
+          "village_normal_7",
+          "village_normal_8",
+          "village_normal_9",
+          "village_normal_10",
+          "village_normal_11",
+          "village_normal_12",
+          "village_normal_13",
+          "village_elite_1",
+          "village_elite_2",
+          "village_elite_3",
+          "village_elite_4",
+          "village_leader_1"
+        ],
+        "boss": "rootboar",
+        "hidden": "wellspirit",
+        "parentId": "village",
+        "districtType": "road",
+        "assetId": "area:master.area.village.road",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "village",
+          "minStage": 0
+        },
+        "requiresQuest": "v31.quest.00.01"
+      }
+    },
+    {
+      "id": "master.quest.00.side.03",
+      "npcId": "master.npc.village.courier",
+      "npc": {
+        "id": "master.npc.village.courier",
+        "nameVi": "Lâm Thanh",
+        "title": "Trạm dịch",
+        "role": "courier",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.courier",
+        "dialogue": [
+          "Trạm dịch Lâm Thanh tại Bến Trúc: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.courier"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "enemyDefeated",
+      "target": {
+        "id": "wolf",
+        "name": "Thanh Lang",
+        "desc": "Sói lông xanh rình bên bờ suối, vồ nhanh rồi lùi vào bụi trúc.",
+        "area": "village",
+        "stage": 0,
+        "kind": "Dã thú",
+        "rank": "normal",
+        "element": "moc",
+        "icon": "wolf",
+        "color": "jade",
+        "hp": 36,
+        "mp": 19,
+        "atk": 5,
+        "def": 2,
+        "speed": 8,
+        "skills": [
+          "slash"
+        ],
+        "stones": 6,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 6,
+            "max": 6,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 8,
+            "max": 11,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat01",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "hpPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat02",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ]
+      }
+    },
+    {
+      "id": "master.quest.00.side.04",
+      "npcId": "master.npc.village.guard",
+      "npc": {
+        "id": "master.npc.village.guard",
+        "nameVi": "Lâm Khang",
+        "title": "Tuần vệ",
+        "role": "guard",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.guard",
+        "dialogue": [
+          "Tuần vệ Lâm Khang tại Bến Trúc: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.guard"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "deliverItems",
+      "target": {
+        "id": "mat01",
+        "name": "Cường Hóa Thạch"
+      }
+    },
+    {
+      "id": "master.quest.00.side.05",
+      "npcId": "master.npc.village.herbalist",
+      "npc": {
+        "id": "master.npc.village.herbalist",
+        "nameVi": "Lâm Lan",
+        "title": "Dược sư",
+        "role": "herbalist",
+        "realm": 0,
+        "areaId": "master.area.village.herbal",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.herbalist",
+        "dialogue": [
+          "Dược sư Lâm Lan tại Ruộng Ngọc Sương: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.herbalist"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "trialCompleted",
+      "target": {
+        "id": "master.trial.village.scout",
+        "nameVi": "Khai lộ · Thanh Vân Thôn",
+        "realm": 0,
+        "realmGate": 0,
+        "areaId": "master.area.village.road",
+        "enemyId": "wolf",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "",
+        "desc": "Thắng Thanh Lang tại Bến Trúc.",
+        "rewardStones": 15,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:village:scout"
+      }
+    },
+    {
+      "id": "master.quest.00.side.06",
+      "npcId": "master.npc.village.gardener",
+      "npc": {
+        "id": "master.npc.village.gardener",
+        "nameVi": "Lâm Nhu",
+        "title": "Dược điền",
+        "role": "gardener",
+        "realm": 0,
+        "areaId": "master.area.village.herbal",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.gardener",
+        "dialogue": [
+          "Dược điền Lâm Nhu tại Ruộng Ngọc Sương: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.gardener"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "npcTalked",
+      "target": {
+        "id": "master.npc.village.scribe",
+        "nameVi": "Lâm Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 0,
+        "areaId": "master.area.village.ruins",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.scribe",
+        "dialogue": [
+          "Người chép bia Lâm Văn tại Miếu Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "id": "master.quest.00.side.07",
+      "npcId": "master.npc.village.physician",
+      "npc": {
+        "id": "master.npc.village.physician",
+        "nameVi": "Lâm Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 0,
+        "areaId": "master.area.village.herbal",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.physician",
+        "dialogue": [
+          "Y sư Lâm Tâm tại Ruộng Ngọc Sương: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.physician"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "npcTalked",
+      "target": {
+        "id": "master.npc.village.physician",
+        "nameVi": "Lâm Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 0,
+        "areaId": "master.area.village.herbal",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.physician",
+        "dialogue": [
+          "Y sư Lâm Tâm tại Ruộng Ngọc Sương: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "id": "master.quest.00.side.08",
+      "npcId": "master.npc.village.alchemist",
+      "npc": {
+        "id": "master.npc.village.alchemist",
+        "nameVi": "Lâm Đan",
+        "title": "Đan sư",
+        "role": "alchemist",
+        "realm": 0,
+        "areaId": "master.area.village.herbal",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.alchemist",
+        "dialogue": [
+          "Đan sư Lâm Đan tại Ruộng Ngọc Sương: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.alchemist"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "areaEntered",
+      "target": {
+        "id": "master.area.village.herbal",
+        "name": "Ruộng Ngọc Sương",
+        "stage": 0,
+        "density": 1.04,
+        "resource": "mat01",
+        "icon": "leaf",
+        "desc": "Ruộng Ngọc Sương thuộc Thanh Vân Thôn. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+        "realm": 0,
+        "danger": 1,
+        "eliteChance": 0.14,
+        "hiddenChance": 0.012,
+        "enemies": [
+          "wolf",
+          "fieldrat",
+          "fox",
+          "golem",
+          "reedrook",
+          "village_normal_3",
+          "village_normal_4",
+          "village_normal_5",
+          "village_normal_6",
+          "village_normal_7",
+          "village_normal_8",
+          "village_normal_9",
+          "village_normal_10",
+          "village_normal_11",
+          "village_normal_12",
+          "village_normal_13",
+          "village_elite_1",
+          "village_elite_2",
+          "village_elite_3",
+          "village_elite_4",
+          "village_leader_1"
+        ],
+        "boss": "rootboar",
+        "hidden": "wellspirit",
+        "parentId": "village",
+        "districtType": "herbal",
+        "assetId": "area:master.area.village.herbal",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "village",
+          "minStage": 0
+        },
+        "requiresQuest": "v31.quest.00.01"
+      }
+    },
+    {
+      "id": "master.quest.00.side.09",
+      "npcId": "master.npc.village.miner",
+      "npc": {
+        "id": "master.npc.village.miner",
+        "nameVi": "Lâm Sơn",
+        "title": "Thợ mỏ",
+        "role": "miner",
+        "realm": 0,
+        "areaId": "master.area.village.mine",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.miner",
+        "dialogue": [
+          "Thợ mỏ Lâm Sơn tại Gò Thiết Sa: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.mine"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.miner"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "enemyDefeated",
+      "target": {
+        "id": "fox",
+        "name": "Xích Hồ",
+        "desc": "Chóp đuôi đỏ đánh lửa mỗi khi yêu hồ phóng qua bờ ruộng.",
+        "area": "village",
+        "stage": 1,
+        "kind": "Yêu thú",
+        "rank": "normal",
+        "element": "hoa",
+        "icon": "flame",
+        "color": "red",
+        "hp": 72,
+        "mp": 39,
+        "atk": 10,
+        "def": 4,
+        "speed": 15,
+        "skills": [
+          "ember"
+        ],
+        "stones": 7,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 7,
+            "max": 7,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 8,
+            "max": 11,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat01",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "essence",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat04",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ]
+      }
+    },
+    {
+      "id": "master.quest.00.side.10",
+      "npcId": "master.npc.village.smith",
+      "npc": {
+        "id": "master.npc.village.smith",
+        "nameVi": "Lâm Khôi",
+        "title": "Luyện khí sư",
+        "role": "smith",
+        "realm": 0,
+        "areaId": "master.area.village.mine",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.smith",
+        "dialogue": [
+          "Luyện khí sư Lâm Khôi tại Gò Thiết Sa: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.mine"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.smith"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "deliverItems",
+      "target": {
+        "id": "mat01",
+        "name": "Cường Hóa Thạch"
+      }
+    },
+    {
+      "id": "master.quest.00.side.11",
+      "npcId": "master.npc.village.artisan",
+      "npc": {
+        "id": "master.npc.village.artisan",
+        "nameVi": "Lâm Cơ",
+        "title": "Cơ quan sư",
+        "role": "artisan",
+        "realm": 0,
+        "areaId": "master.area.village.mine",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.artisan",
+        "dialogue": [
+          "Cơ quan sư Lâm Cơ tại Gò Thiết Sa: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.mine"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.artisan"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "trialCompleted",
+      "target": {
+        "id": "master.trial.village.herb",
+        "nameVi": "Hộ dược · Thanh Vân Thôn",
+        "realm": 0,
+        "realmGate": 0,
+        "areaId": "master.area.village.herbal",
+        "enemyId": "fox",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.village.swift",
+        "desc": "Thắng Xích Hồ tại Ruộng Ngọc Sương.",
+        "rewardStones": 19,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:village:herb"
+      }
+    },
+    {
+      "id": "master.quest.00.side.12",
+      "npcId": "master.npc.village.merchant",
+      "npc": {
+        "id": "master.npc.village.merchant",
+        "nameVi": "Lâm Bảo",
+        "title": "Thương nhân",
+        "role": "merchant",
+        "realm": 0,
+        "areaId": "master.area.village.mine",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.merchant",
+        "dialogue": [
+          "Thương nhân Lâm Bảo tại Gò Thiết Sa: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.mine"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.merchant"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "npcTalked",
+      "target": {
+        "id": "master.npc.village.guide",
+        "nameVi": "Lâm An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.guide",
+        "dialogue": [
+          "Dẫn đường Lâm An tại Bến Trúc: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "id": "master.quest.00.side.13",
+      "npcId": "master.npc.village.scribe",
+      "npc": {
+        "id": "master.npc.village.scribe",
+        "nameVi": "Lâm Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 0,
+        "areaId": "master.area.village.ruins",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.scribe",
+        "dialogue": [
+          "Người chép bia Lâm Văn tại Miếu Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.scribe"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "npcTalked",
+      "target": {
+        "id": "master.npc.village.scribe",
+        "nameVi": "Lâm Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 0,
+        "areaId": "master.area.village.ruins",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.scribe",
+        "dialogue": [
+          "Người chép bia Lâm Văn tại Miếu Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "id": "master.quest.00.side.14",
+      "npcId": "master.npc.village.keeper",
+      "npc": {
+        "id": "master.npc.village.keeper",
+        "nameVi": "Lâm Ấn",
+        "title": "Người giữ ấn",
+        "role": "keeper",
+        "realm": 0,
+        "areaId": "master.area.village.ruins",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.keeper",
+        "dialogue": [
+          "Người giữ ấn Lâm Ấn tại Miếu Cổ: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.keeper"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "areaEntered",
+      "target": {
+        "id": "master.area.village.mine",
+        "name": "Gò Thiết Sa",
+        "stage": 0,
+        "density": 1.02,
+        "resource": "mat01",
+        "icon": "gem",
+        "desc": "Gò Thiết Sa thuộc Thanh Vân Thôn. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+        "realm": 0,
+        "danger": 1,
+        "eliteChance": 0.14,
+        "hiddenChance": 0.012,
+        "enemies": [
+          "wolf",
+          "fieldrat",
+          "fox",
+          "golem",
+          "reedrook",
+          "village_normal_3",
+          "village_normal_4",
+          "village_normal_5",
+          "village_normal_6",
+          "village_normal_7",
+          "village_normal_8",
+          "village_normal_9",
+          "village_normal_10",
+          "village_normal_11",
+          "village_normal_12",
+          "village_normal_13",
+          "village_elite_1",
+          "village_elite_2",
+          "village_elite_3",
+          "village_elite_4",
+          "village_leader_1"
+        ],
+        "boss": "rootboar",
+        "hidden": "wellspirit",
+        "parentId": "village",
+        "districtType": "mine",
+        "assetId": "area:master.area.village.mine",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "village",
+          "minStage": 0
+        },
+        "requiresQuest": "v31.quest.00.01"
+      }
+    },
+    {
+      "id": "master.quest.00.side.15",
+      "npcId": "master.npc.village.historian",
+      "npc": {
+        "id": "master.npc.village.historian",
+        "nameVi": "Lâm Sử",
+        "title": "Sử quan",
+        "role": "historian",
+        "realm": 0,
+        "areaId": "master.area.village.ruins",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.historian",
+        "dialogue": [
+          "Sử quan Lâm Sử tại Miếu Cổ: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.historian"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "enemyDefeated",
+      "target": {
+        "id": "reedrook",
+        "name": "Ô Nha Đầu Đàn",
+        "desc": "Đầu đàn quạ mỏ bạc bám theo xe lương và lao xuống từ ngọn đa.",
+        "area": "village",
+        "stage": 1,
+        "kind": "Dã thú",
+        "rank": "leader",
+        "element": "kim",
+        "icon": "swords",
+        "color": "gold",
+        "hp": 87,
+        "mp": 21,
+        "atk": 12,
+        "def": 4,
+        "speed": 15,
+        "skills": [
+          "focus",
+          "slash"
+        ],
+        "stones": 18,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 18,
+            "max": 18,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 17,
+            "max": 23,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat01",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "guardPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.48,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat06",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "beastCore",
+            "min": 1,
+            "max": 1,
+            "chance": 0.45,
+            "rarity": 2,
+            "condition": "win"
+          }
+        ]
+      }
+    },
+    {
+      "id": "master.quest.00.side.16",
+      "npcId": "master.npc.village.ritualist",
+      "npc": {
+        "id": "master.npc.village.ritualist",
+        "nameVi": "Lâm Trận",
+        "title": "Trận sư",
+        "role": "ritualist",
+        "realm": 0,
+        "areaId": "master.area.village.ruins",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.ritualist",
+        "dialogue": [
+          "Trận sư Lâm Trận tại Miếu Cổ: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.ritualist"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "deliverItems",
+      "target": {
+        "id": "mat01",
+        "name": "Cường Hóa Thạch"
+      }
+    },
+    {
+      "id": "master.quest.00.side.17",
+      "npcId": "master.npc.village.wanderer",
+      "npc": {
+        "id": "master.npc.village.wanderer",
+        "nameVi": "Lâm Du",
+        "title": "Khách vân du",
+        "role": "wanderer",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.wanderer",
+        "dialogue": [
+          "Khách vân du Lâm Du tại Bến Trúc: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.wanderer"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "trialCompleted",
+      "target": {
+        "id": "master.trial.village.ore",
+        "nameVi": "Trấn mạch · Thanh Vân Thôn",
+        "realm": 0,
+        "realmGate": 0,
+        "areaId": "master.area.village.mine",
+        "enemyId": "reedrook",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.village.clear",
+        "desc": "Thắng Ô Nha Đầu Đàn tại Gò Thiết Sa.",
+        "rewardStones": 23,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:village:ore"
+      }
+    },
+    {
+      "id": "master.quest.00.side.18",
+      "npcId": "master.npc.village.elder",
+      "npc": {
+        "id": "master.npc.village.elder",
+        "nameVi": "Lâm Hạc",
+        "title": "Trưởng lão",
+        "role": "elder",
+        "realm": 0,
+        "areaId": "master.area.village.ruins",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.elder",
+        "dialogue": [
+          "Trưởng lão Lâm Hạc tại Miếu Cổ: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.elder"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "npcTalked",
+      "target": {
+        "id": "master.npc.village.physician",
+        "nameVi": "Lâm Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 0,
+        "areaId": "master.area.village.herbal",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.physician",
+        "dialogue": [
+          "Y sư Lâm Tâm tại Ruộng Ngọc Sương: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "id": "master.quest.00.side.19",
+      "npcId": "master.npc.village.storyteller",
+      "npc": {
+        "id": "master.npc.village.storyteller",
+        "nameVi": "Kỷ Vọng",
+        "title": "Người kể chuyện",
+        "role": "historian",
+        "realm": 0,
+        "areaId": "village",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.storyteller",
+        "dialogue": [
+          "Ngọc giản bên miếu cổ mở đầu hành trình. Mỗi chương có việc chính và việc giúp dân vùng.",
+          "Hội thoại có thể đọc lại; phần thưởng của một nhiệm vụ chỉ nhận một lần."
+        ],
+        "requirements": {
+          "areaId": "village"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.storyteller"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "npcTalked",
+      "target": {
+        "id": "master.npc.village.storyteller",
+        "nameVi": "Kỷ Vọng",
+        "title": "Người kể chuyện",
+        "role": "historian",
+        "realm": 0,
+        "areaId": "village",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.storyteller",
+        "dialogue": [
+          "Ngọc giản bên miếu cổ mở đầu hành trình. Mỗi chương có việc chính và việc giúp dân vùng.",
+          "Hội thoại có thể đọc lại; phần thưởng của một nhiệm vụ chỉ nhận một lần."
+        ],
+        "requirements": {
+          "areaId": "village"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.storyteller"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "id": "master.quest.00.side.20",
+      "npcId": "master.npc.village.guide",
+      "npc": {
+        "id": "master.npc.village.guide",
+        "nameVi": "Lâm An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.guide",
+        "dialogue": [
+          "Dẫn đường Lâm An tại Bến Trúc: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.guide"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "areaEntered",
+      "target": {
+        "id": "master.area.village.ruins",
+        "name": "Miếu Cổ",
+        "stage": 0,
+        "density": 1.06,
+        "resource": "mat01",
+        "icon": "scroll",
+        "desc": "Miếu Cổ thuộc Thanh Vân Thôn. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+        "realm": 0,
+        "danger": 1,
+        "eliteChance": 0.14,
+        "hiddenChance": 0.012,
+        "enemies": [
+          "wolf",
+          "fieldrat",
+          "fox",
+          "golem",
+          "reedrook",
+          "village_normal_3",
+          "village_normal_4",
+          "village_normal_5",
+          "village_normal_6",
+          "village_normal_7",
+          "village_normal_8",
+          "village_normal_9",
+          "village_normal_10",
+          "village_normal_11",
+          "village_normal_12",
+          "village_normal_13",
+          "village_elite_1",
+          "village_elite_2",
+          "village_elite_3",
+          "village_elite_4",
+          "village_leader_1"
+        ],
+        "boss": "rootboar",
+        "hidden": "wellspirit",
+        "parentId": "village",
+        "districtType": "ruins",
+        "assetId": "area:master.area.village.ruins",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "village",
+          "minStage": 0
+        },
+        "requiresQuest": "v31.quest.00.01"
+      }
+    },
+    {
+      "id": "master.quest.00.side.21",
+      "npcId": "master.npc.village.scout",
+      "npc": {
+        "id": "master.npc.village.scout",
+        "nameVi": "Lâm Dực",
+        "title": "Trinh sát",
+        "role": "scout",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.scout",
+        "dialogue": [
+          "Trinh sát Lâm Dực tại Bến Trúc: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.scout"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "enemyDefeated",
+      "target": {
+        "id": "village_normal_4",
+        "name": "Thiết Giáp Trùng Thanh Diệp",
+        "desc": "Pháp công sống tại Thanh Vân Thôn.",
+        "area": "village",
+        "stage": 0,
+        "kind": "Dã thú",
+        "rank": "normal",
+        "element": "tho",
+        "icon": "mountain",
+        "color": "purple",
+        "hp": 62,
+        "mp": 17,
+        "atk": 7,
+        "def": 5,
+        "speed": 9,
+        "skills": [
+          "ember",
+          "sunder"
+        ],
+        "stones": 6,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 6,
+            "max": 6,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 8,
+            "max": 11,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat01",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "mpPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat03",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          }
+        ],
+        "role": "mage"
+      }
+    },
+    {
+      "id": "master.quest.00.side.22",
+      "npcId": "master.npc.village.courier",
+      "npc": {
+        "id": "master.npc.village.courier",
+        "nameVi": "Lâm Thanh",
+        "title": "Trạm dịch",
+        "role": "courier",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.courier",
+        "dialogue": [
+          "Trạm dịch Lâm Thanh tại Bến Trúc: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.courier"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "deliverItems",
+      "target": {
+        "id": "mat01",
+        "name": "Cường Hóa Thạch"
+      }
+    },
+    {
+      "id": "master.quest.00.side.23",
+      "npcId": "master.npc.village.guard",
+      "npc": {
+        "id": "master.npc.village.guard",
+        "nameVi": "Lâm Khang",
+        "title": "Tuần vệ",
+        "role": "guard",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.guard",
+        "dialogue": [
+          "Tuần vệ Lâm Khang tại Bến Trúc: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.guard"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "trialCompleted",
+      "target": {
+        "id": "master.trial.village.tablet",
+        "nameVi": "Đọc chiến bia · Thanh Vân Thôn",
+        "realm": 0,
+        "realmGate": 0,
+        "areaId": "master.area.village.ruins",
+        "enemyId": "village_normal_4",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.village.guard",
+        "desc": "Thắng Thiết Giáp Trùng Thanh Diệp tại Miếu Cổ.",
+        "rewardStones": 27,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:village:tablet"
+      }
+    },
+    {
+      "id": "master.quest.00.side.24",
+      "npcId": "master.npc.village.herbalist",
+      "npc": {
+        "id": "master.npc.village.herbalist",
+        "nameVi": "Lâm Lan",
+        "title": "Dược sư",
+        "role": "herbalist",
+        "realm": 0,
+        "areaId": "master.area.village.herbal",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.herbalist",
+        "dialogue": [
+          "Dược sư Lâm Lan tại Ruộng Ngọc Sương: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.herbalist"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "npcTalked",
+      "target": {
+        "id": "master.npc.village.scribe",
+        "nameVi": "Lâm Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 0,
+        "areaId": "master.area.village.ruins",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.scribe",
+        "dialogue": [
+          "Người chép bia Lâm Văn tại Miếu Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "id": "master.quest.00.side.25",
+      "npcId": "master.npc.village.gardener",
+      "npc": {
+        "id": "master.npc.village.gardener",
+        "nameVi": "Lâm Nhu",
+        "title": "Dược điền",
+        "role": "gardener",
+        "realm": 0,
+        "areaId": "master.area.village.herbal",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.gardener",
+        "dialogue": [
+          "Dược điền Lâm Nhu tại Ruộng Ngọc Sương: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.gardener"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "npcTalked",
+      "target": {
+        "id": "master.npc.village.gardener",
+        "nameVi": "Lâm Nhu",
+        "title": "Dược điền",
+        "role": "gardener",
+        "realm": 0,
+        "areaId": "master.area.village.herbal",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.gardener",
+        "dialogue": [
+          "Dược điền Lâm Nhu tại Ruộng Ngọc Sương: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.gardener"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "id": "master.quest.00.side.26",
+      "npcId": "master.npc.village.physician",
+      "npc": {
+        "id": "master.npc.village.physician",
+        "nameVi": "Lâm Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 0,
+        "areaId": "master.area.village.herbal",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.physician",
+        "dialogue": [
+          "Y sư Lâm Tâm tại Ruộng Ngọc Sương: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.physician"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "areaEntered",
+      "target": {
+        "id": "master.area.village.road",
+        "name": "Bến Trúc",
+        "stage": 0,
+        "density": 0.98,
+        "resource": "mat01",
+        "icon": "compass",
+        "desc": "Bến Trúc thuộc Thanh Vân Thôn. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+        "realm": 0,
+        "danger": 1,
+        "eliteChance": 0.14,
+        "hiddenChance": 0.012,
+        "enemies": [
+          "wolf",
+          "fieldrat",
+          "fox",
+          "golem",
+          "reedrook",
+          "village_normal_3",
+          "village_normal_4",
+          "village_normal_5",
+          "village_normal_6",
+          "village_normal_7",
+          "village_normal_8",
+          "village_normal_9",
+          "village_normal_10",
+          "village_normal_11",
+          "village_normal_12",
+          "village_normal_13",
+          "village_elite_1",
+          "village_elite_2",
+          "village_elite_3",
+          "village_elite_4",
+          "village_leader_1"
+        ],
+        "boss": "rootboar",
+        "hidden": "wellspirit",
+        "parentId": "village",
+        "districtType": "road",
+        "assetId": "area:master.area.village.road",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "village",
+          "minStage": 0
+        },
+        "requiresQuest": "v31.quest.00.01"
+      }
+    },
+    {
+      "id": "master.quest.00.side.27",
+      "npcId": "master.npc.village.alchemist",
+      "npc": {
+        "id": "master.npc.village.alchemist",
+        "nameVi": "Lâm Đan",
+        "title": "Đan sư",
+        "role": "alchemist",
+        "realm": 0,
+        "areaId": "master.area.village.herbal",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.alchemist",
+        "dialogue": [
+          "Đan sư Lâm Đan tại Ruộng Ngọc Sương: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.alchemist"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "enemyDefeated",
+      "target": {
+        "id": "village_normal_6",
+        "name": "Cự Mãng Thanh Diệp",
+        "desc": "Độc công sống tại Thanh Vân Thôn.",
+        "area": "village",
+        "stage": 0,
+        "kind": "Dã thú",
+        "rank": "normal",
+        "element": "moc",
+        "icon": "wolf",
+        "color": "jade",
+        "hp": 32,
+        "mp": 19,
+        "atk": 4,
+        "def": 2,
+        "speed": 9,
+        "skills": [
+          "venom",
+          "slash"
+        ],
+        "stones": 6,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 6,
+            "max": 6,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 8,
+            "max": 11,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat01",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "hpPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat02",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "poison"
+      }
+    },
+    {
+      "id": "master.quest.00.side.28",
+      "npcId": "master.npc.village.miner",
+      "npc": {
+        "id": "master.npc.village.miner",
+        "nameVi": "Lâm Sơn",
+        "title": "Thợ mỏ",
+        "role": "miner",
+        "realm": 0,
+        "areaId": "master.area.village.mine",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.miner",
+        "dialogue": [
+          "Thợ mỏ Lâm Sơn tại Gò Thiết Sa: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.mine"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.miner"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "deliverItems",
+      "target": {
+        "id": "mat01",
+        "name": "Cường Hóa Thạch"
+      }
+    },
+    {
+      "id": "master.quest.00.side.29",
+      "npcId": "master.npc.village.smith",
+      "npc": {
+        "id": "master.npc.village.smith",
+        "nameVi": "Lâm Khôi",
+        "title": "Luyện khí sư",
+        "role": "smith",
+        "realm": 0,
+        "areaId": "master.area.village.mine",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.smith",
+        "dialogue": [
+          "Luyện khí sư Lâm Khôi tại Gò Thiết Sa: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.mine"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.smith"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "trialCompleted",
+      "target": {
+        "id": "master.trial.village.route",
+        "nameVi": "Tuần bốn lối · Thanh Vân Thôn",
+        "realm": 0,
+        "realmGate": 0,
+        "areaId": "master.area.village.road",
+        "enemyId": "village_normal_6",
+        "count": 1,
+        "timeMs": 75000,
+        "condition": "time",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.village.seal",
+        "desc": "Thắng Cự Mãng Thanh Diệp tại Bến Trúc trong 75 giây.",
+        "rewardStones": 31,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:village:route"
+      }
+    },
+    {
+      "id": "master.quest.00.side.30",
+      "npcId": "master.npc.village.artisan",
+      "npc": {
+        "id": "master.npc.village.artisan",
+        "nameVi": "Lâm Cơ",
+        "title": "Cơ quan sư",
+        "role": "artisan",
+        "realm": 0,
+        "areaId": "master.area.village.mine",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.artisan",
+        "dialogue": [
+          "Cơ quan sư Lâm Cơ tại Gò Thiết Sa: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.mine"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.artisan"
+          }
+        ],
+        "costs": {}
+      },
+      "event": "npcTalked",
+      "target": {
+        "id": "master.npc.village.guide",
+        "nameVi": "Lâm An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 0,
+        "areaId": "master.area.village.road",
+        "realmGate": 0,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.village.guide",
+        "dialogue": [
+          "Dẫn đường Lâm An tại Bến Trúc: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.village.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.village.guide"
+          }
+        ],
+        "costs": {}
+      }
+    }
+  ],
+  "counts": {
+    "chapters": 11,
+    "main": 220,
+    "side": 330,
+    "npc": 200,
+    "areas": 55,
+    "trials": 110
+  },
+  "mechanics550Sha256": "5ce4f3c7d52fb65f4c3dbcbb5aa02a9ee7dfe9b64bbdd36974ad202abc6dea3c",
+  "main220Sha256": "ba7db2523920ed02ee385a0060215929986ed04a1b62ba215b1146131ac38dad",
+  "outside300SideSha256": "a6f9913ab2b707636680e69bc0304cc458e40c6db11e3311a07bd0b98a149243",
+  "npc200Sha256": "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+  "trials110Sha256": "ed3a2ff4a4ffbf20240df0c714130270fdc925a8843c97bdeb08e06637715a92",
+  "areas55Sha256": "3f0b4d5635f82887b76bacfb5c525b4562abd007de78066156ad3def82c58f7d",
+  "enemies300Sha256": "fcf6a86adec9df219445085740434db421d109dd39c97dd9bec2a41b6ff77ae2",
+  "side330BeforeSha256": "89ba73938482faf305c93413ad3ce1a9d08fd4b8c9a22a6d0bec987bc488a74c",
+  "baseRewardSum": 275
+}

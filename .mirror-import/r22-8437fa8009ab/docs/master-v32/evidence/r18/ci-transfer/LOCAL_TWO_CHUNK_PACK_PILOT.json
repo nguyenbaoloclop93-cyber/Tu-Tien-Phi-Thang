@@ -1,0 +1,54 @@
+{
+  "task": "R18_GITHUB_PACK_LOCAL_PILOT",
+  "status": "VERIFIED_LOCAL_TRANSPORT_ONLY",
+  "sourceCommit": "bfe28ea7bea06cb93d420a5a5b9bbfda175c615e",
+  "sourcePath": "docs/master-v32/evidence/r17/asset-inventory/R17_RUNTIME_ASSET_INVENTORY.json.gz",
+  "sourceBlob": "f8ca01abd532afb81419829fed39faed4900f27e",
+  "sourceBytes": 261555,
+  "sourceSha256": "544605a91819fd55bc44c1e99b4dfba4cb22ed5457751bba6a6d61ba40e78941",
+  "packBytes": 257898,
+  "packSha256": "d6c87e1d2e913d3a12c5376c1746e00a3b06179d55f7383def2f27f3eaa562ee",
+  "packObjects": 1,
+  "chunkSize": 180000,
+  "chunks": [
+    {
+      "index": 0,
+      "offset": 0,
+      "bytes": 180000,
+      "sha256": "1ee2781a61d04bed9c461db17f6c29efc4aa1c84cb9adbf5bbd72c478cbfb005",
+      "git_blob_sha": "0f9acfad2b54d1dcaeacf8f312ff3ce1f2b43912"
+    },
+    {
+      "index": 1,
+      "offset": 180000,
+      "bytes": 77898,
+      "sha256": "d5cae6b20034c87ca8d8fd063008cf75c64eb73c59e884a141571e9bceb034b7",
+      "git_blob_sha": "e9135347db959f5e4287340b3127e5988dd52b45"
+    }
+  ],
+  "indexPackReceipt": "pack\t836631aa7e1d51d1dbcc8c0d9c08850d80978a29",
+  "strictIndexPack": true,
+  "roundTripBytesIdentical": true,
+  "negativeCases": [
+    {
+      "case": "reordered",
+      "rejectedBeforeIndexPack": true,
+      "reason": "chunk size"
+    },
+    {
+      "case": "truncated",
+      "rejectedBeforeIndexPack": true,
+      "reason": "chunk size"
+    },
+    {
+      "case": "modified",
+      "rejectedBeforeIndexPack": true,
+      "reason": "chunk hash"
+    }
+  ],
+  "networkWrites": 0,
+  "sourceWorkingTreeWrites": 0,
+  "newCredentials": false,
+  "remoteStageOrFullTreeVerifiedByPilot": false,
+  "limitation": "One genuine missing binary blob only. The approved future full import must additionally bind the frozen complete source tree, all modes/paths/objects, source manifest, new development refs, strict CI, and post-import remote evidence."
+}

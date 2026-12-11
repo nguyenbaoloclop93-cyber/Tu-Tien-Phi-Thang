@@ -1,0 +1,82 @@
+{
+  "task_id": "R21-EXACT-LOCAL-GATES",
+  "status": "PASS_LOCAL_ONLY",
+  "created_at": "2026-12-11T08:43:58.597802+00:00",
+  "implementation_source": "0b640e04959dffa0184c809d96cb0376fe902acf",
+  "functional_source": "cb547e5a6b00b67d18e197f5315f4e6e94459052",
+  "release_id": "0.4.27-site-r4-r21",
+  "node": {
+    "runner": "npm test",
+    "total": 1782,
+    "passed": 1782,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "a8102c4a881965d9ea4fd2e8e4d83d9608b9e06c1bc424c6af7cceff658c2d72",
+    "cancelled": 0,
+    "duration_ms": 75896.505907,
+    "platform_runtime": "v24.24.0"
+  },
+  "lint": {
+    "status": "PASS",
+    "modules": 482,
+    "relative_imports": 1300,
+    "log_sha256": "c72de92bac294f80a73a5eeaf59ad45e97c286f46047d529aff163a0a2143054"
+  },
+  "build": {
+    "status": "PASS",
+    "packaged_files": 673,
+    "log_sha256": "dbebf58e01caccdb99f34555a3ad90c1fd3b4c719259ecd1075064f4d92d6355",
+    "local_references": 1421
+  },
+  "worker": {
+    "status": "PASS",
+    "checks": 8887,
+    "generated_bytes": 9315916,
+    "generated_sha256": "e11effef506ab0e906599b58f0f58c3ebad370283f157fd21567ecc0064d9de0",
+    "proof_sha256": "7fca3960c69f2ac730e9c6790042a22a4e54c4d727057a27a23f52bfe4c6d7ac"
+  },
+  "runtime": {
+    "manifest_sha256": "25bcd6cc737ae64b7dd9ab132d9724d8808016d2afd374e424a3718bcfc94d68",
+    "direct_sha256": "31009288c0925c61a791e61e4633c705dc601dc9e8d0257e1a61db1954133603",
+    "direct_files": 673,
+    "precache": 238,
+    "lazy_images": 433,
+    "lazy_master_rasters": 32
+  },
+  "prepared_browser": {
+    "main_groups": 160,
+    "retained_ui_audio_groups": 14,
+    "combat_audio_groups": 10,
+    "actual_groups_executed": 0,
+    "harness_sha256": {
+      "qa/combat-audio-browser.mjs": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47",
+      "qa/combat-audio-dashboard.mjs": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62",
+      "qa/r14-breakthrough-browser.js": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78",
+      "qa/r15-browser-fixtures.js": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691",
+      "qa/r15-combat-events-browser.js": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44",
+      "qa/r16-combat-auto-item-browser.js": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54",
+      "qa/r16-side-story-browser.js": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca",
+      "qa/r16-side-story-fixtures.js": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb",
+      "qa/r16-source-binding.js": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132",
+      "qa/r17-side-story-browser.js": "18b1585c5d7ba6e558d9bdbb0f2d7151b086c66bb47b28b740d4d414e230416b",
+      "qa/r17-side-story-fixtures.js": "9793d5737dd4ca37108f0488614599986e0f40a8530f82380f41ca621e15fb62",
+      "qa/r18-side-story-browser.js": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401",
+      "qa/r18-side-story-fixtures.js": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042",
+      "qa/site-audio-browser.mjs": "a26afa8d3c3164dfd48e4e42b8b259e1e866a8e354cf333313c4c6e714485f96",
+      "qa/site-r4-browser.mjs": "274c67ee828066dd522c1593c6c91b87f95f14554bdf335d147ff10e176868b1"
+    }
+  },
+  "mandatory_contracts": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "main_beta_stable_mutated": false
+  },
+  "limitations": [
+    "Local Node, lint and compiled Worker checks are not actual browser, exact-source GitHub CI or deployment evidence.",
+    "All component/targeted cases included in1782; no double counting.",
+    "First1780/1782 failure and two corrected explicit cache/card assertions are preserved in FIRST_FULL_RESULT plus peerreview. No golden fixture refreshed.",
+    "After the full Node/lint run, only a previous-harness hash attribution was corrected; the entire browser harness was verified by inverse label/metadata substitution against R20 and syntax checked. No runtime or browser assertion changed.",
+    "Build and Worker both returned exit0 before this report; source freeze follows."
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "task_id": "SITE-R4-GEAR-PRESET-01",
+  "related_spec_ids": [
+    "R4-06-15",
+    "R4-06-17",
+    "R4-06-19"
+  ],
+  "base_sha": "78370c40b8357c69716cdc3082459953cfe67a97",
+  "source_binding": "Containing component commit; exact runtime and final regression-file hashes below",
+  "status": "VERIFIED_COMPONENT",
+  "files": {
+    "dist/game/equipment.js": {
+      "sha256": "a230738ca83af0eb240ab9d9cb334a2a5932e9cfa57b23e870404ee33a11ef48",
+      "bytes": 25124
+    },
+    "dist/game/pham-gioi/equipment.js": {
+      "sha256": "963d360ec719214a7fcb6ea0877046c962c3305e223f55dff88052bc584f8197",
+      "bytes": 14867
+    },
+    "dist/game/site-master/owner-equipment.js": {
+      "sha256": "0f3bd60d299c86401861e6bfb0367161c80f4928eebc5ce53c7931733caefa72",
+      "bytes": 16135
+    },
+    "tests/site-gear-preset-protection.test.js": {
+      "sha256": "c23082adec752e73aa40d9643435500e8424293848e7f493328b8f0792cdce80",
+      "bytes": 9108
+    }
+  },
+  "tests": {
+    "exact_baseline": {
+      "tests": 15,
+      "passed": 3,
+      "failed": 12,
+      "skipped": 0,
+      "test_file_sha256": "c23082adec752e73aa40d9643435500e8424293848e7f493328b8f0792cdce80",
+      "log_sha256": "10ad896a47c0963306f58313e18ee13573447d510084a1f45fa17f557a86f141"
+    },
+    "candidate_affected": {
+      "tests": 141,
+      "passed": 141,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "b49f237356c929ba35e4e7dca021de5555cdd785da8649e05a8d0e1784181287",
+      "command": "node --test --test-reporter=tap tests/site-gear-preset-protection.test.js tests/adventure.test.js tests/bag.test.js tests/v049-expansion.test.js tests/master-owner-economy.test.js tests/pham-gioi-tactics.test.js tests/pham-gioi-package-a.test.js tests/economy.test.js tests/dao.test.js tests/dao-migration.test.js"
+    }
+  },
+  "checks": {
+    "changed_runtime_syntax": "PASS",
+    "diff_check": "PASS",
+    "legacy_UI_handlers": "Real handlers with readSave-validated input/output and a strict transaction double; not IndexedDB",
+    "full_integration": "PENDING",
+    "actual_browser": "PENDING",
+    "build_worker_manifest": "PENDING",
+    "ci": "PENDING",
+    "publication": "NOT_RELEASED"
+  },
+  "compatibility": {
+    "saveVersion": 8,
+    "database": "DB3",
+    "schema_changed": false,
+    "catalog_ids_changed": false,
+    "cost_reward_rng_changed": false,
+    "all_saved_builds_protected": true,
+    "retained_main_upgrades_allowed": true,
+    "unknown_fields_or_historical_references_rewritten": false
+  },
+  "limitations": [
+    "Synthetic reproduction demonstrates persistable loss of reserved gear or donor progress on the base; no actual player data was inspected.",
+    "No complete-backlog or full-equipment-feature completion claim.",
+    "Integrated browser, build, Worker, CI and deployment remain separate gates."
+  ],
+  "rollback": "No save migration introduced. Retain this guard in a rollback build to avoid reopening the destructive preset bypass; retain independently required story and Master-record readers."
+}

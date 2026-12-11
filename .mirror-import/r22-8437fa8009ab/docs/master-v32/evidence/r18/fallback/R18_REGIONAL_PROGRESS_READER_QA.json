@@ -1,0 +1,155 @@
+{
+  "task_id": "R18-COMPATIBLE-FALLBACK-PROGRESS",
+  "status": "PASS_SCOPED_PURE_READER",
+  "functional_source": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "fallback_source": "fbd473bab4a3e9927c597ba8461e2989bf635555",
+  "checks": 102,
+  "cases": [
+    {
+      "region": "glacier",
+      "claims": 30,
+      "questStones": 675,
+      "journalRoots": 1,
+      "character_sha256": "83a148577ee3627b6f59cc21be9adef9e27d716a6edd7e0890999f0aa2b471a5",
+      "entireReaderStatePreserved": true,
+      "importPreservesProgressAndHistoricalJournal": true,
+      "futureJournalRejectedBeforeBackup": true
+    },
+    {
+      "region": "shadow",
+      "claims": 30,
+      "questStones": 755,
+      "journalRoots": 1,
+      "character_sha256": "533855d32eec168047c211634148c429f546aa911d075a1cbadcb2ee320c31e4",
+      "entireReaderStatePreserved": true,
+      "importPreservesProgressAndHistoricalJournal": true,
+      "futureJournalRejectedBeforeBackup": true
+    },
+    {
+      "region": "sea",
+      "claims": 30,
+      "questStones": 835,
+      "journalRoots": 1,
+      "character_sha256": "d040c2b0e8639f4774815cac95395cd27903708e803f2bd6de3a911ae217407c",
+      "entireReaderStatePreserved": true,
+      "importPreservesProgressAndHistoricalJournal": true,
+      "futureJournalRejectedBeforeBackup": true
+    },
+    {
+      "region": "battlefield",
+      "claims": 30,
+      "questStones": 915,
+      "journalRoots": 4,
+      "character_sha256": "9bc07a6116fe4502abb6216cf6cc98a76f7909c9893cfe15ed66922cc1063e6e",
+      "entireReaderStatePreserved": true,
+      "importPreservesProgressAndHistoricalJournal": true,
+      "futureJournalRejectedBeforeBackup": true
+    },
+    {
+      "region": "abyss",
+      "claims": 30,
+      "questStones": 995,
+      "journalRoots": 20,
+      "character_sha256": "657d7fb5041a80cfe666e2f8df8bd61514308a8398a16df815b33e5c99b503a6",
+      "entireReaderStatePreserved": true,
+      "importPreservesProgressAndHistoricalJournal": true,
+      "futureJournalRejectedBeforeBackup": true
+    },
+    {
+      "region": "altar",
+      "claims": 30,
+      "questStones": 1075,
+      "journalRoots": 33,
+      "character_sha256": "7bf5b1a0262047528f2ef7c2bd685e2fd2461e1bcc78fcc4349f12e07cb8dbbe",
+      "entireReaderStatePreserved": true,
+      "importPreservesProgressAndHistoricalJournal": true,
+      "futureJournalRejectedBeforeBackup": true
+    }
+  ],
+  "identical_owners": [
+    {
+      "path": "dist/game/breakthrough-receipts.js",
+      "sha256": "53fb799bb4d1be203bb6f52a1e7e46b69699f243c4cd5dfda5eee73ec232f1f5"
+    },
+    {
+      "path": "dist/game/combat-events.js",
+      "sha256": "24fb072df25e8b687d3bb3e2198f88ff888b3a5968d02d247e05d505bd686422"
+    },
+    {
+      "path": "dist/game/combat.js",
+      "sha256": "2f2f5608ce0ea9f4f39121bd6d303d123fbf2ab14c7ef98b7745a15cbe82a249"
+    },
+    {
+      "path": "dist/game/engine.js",
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61"
+    },
+    {
+      "path": "dist/game/optimization/automation.js",
+      "sha256": "4407e8d52571f77e49dc8cfdb58f7744bbc600ec2251d4cc0c153b9fc51ccf93"
+    },
+    {
+      "path": "dist/game/site-master/combat-stats.js",
+      "sha256": "4e65d4854907f497ef4f3268f109017549d3320a07aa61a75c81aa1da3ae8715"
+    },
+    {
+      "path": "dist/game/site-master/skill-combat.js",
+      "sha256": "99fcdd956b2ca8700fa4d5805986109e1b3bf5551771f600e0e912715e90fb18"
+    },
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa"
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613"
+    },
+    {
+      "path": "dist/game/validate-dao.js",
+      "sha256": "91ecb39917ddbf47332746a9d1b43cca4a5deb8ec143173f85b2dd6cdbb7a346"
+    },
+    {
+      "path": "dist/ui/adventure-views.js",
+      "sha256": "9b88cf2dc485997a1d0fa65650eff974897f169de3f20d7a0f3e2f9230f6eab0"
+    },
+    {
+      "path": "dist/ui/breakthrough-effects.js",
+      "sha256": "67d76732bce4cf27ba6a71516e975ace71f2dedb325a761a1b25f7cfaa6bd00d"
+    },
+    {
+      "path": "dist/ui/breakthrough-steps.js",
+      "sha256": "7df7d8145a26c9b8ac38251797c1aebdf47b9a804bb6209ea56e88c19a4f2ac1"
+    },
+    {
+      "path": "dist/ui/cultivate-view.js",
+      "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac"
+    },
+    {
+      "path": "dist/ui/cultivation-actions.js",
+      "sha256": "7cd8c7c3581e764ffb6365f5056c0581e196091c531dc26f7de42f5ceaf7825b"
+    },
+    {
+      "path": "dist/ui/skill-effects.js",
+      "sha256": "5e35426ee7cf528b57997a5e3910adf5a349940fa3a95352a629418381c73754"
+    }
+  ],
+  "expected_presentation_differences": [
+    {
+      "path": "dist/app.js",
+      "fallback_sha256": "59fefa03be2b7e83efcefcdbb4793261efa89fe4441bd23b751bef11021c8d8c",
+      "current_sha256": "aca1e19bc5d72d4364e975a0f728b6884f41ecd6ec3233d888374c45c5042fdc"
+    },
+    {
+      "path": "dist/ui/ui-audio.js",
+      "fallback_sha256": "b41e739657b1b897a052f1897563b3ea13cf02e3274f7605467131d097830aaa",
+      "current_sha256": "e64394f0d57e1251747be75db87a8a6f9e3e0d4c531fa4de0b619aa08ea33942"
+    }
+  ],
+  "script_sha256": "0be7bba3fde79dadea3f6ede6437fbaeb23dedba5caf986a6ea8ede6a42a580c",
+  "limitations": [
+    "Six provisioned canonical 30-claim scenarios; no natural progression or player database was accessed.",
+    "Fallback preserves current game state and historical combat journals, but reverts the authored side presentation and omits the new combat audio UI.",
+    "Combat audio preferences live in a separate account-local key. No actual browser rollback, preference survival, cache rollout or device audio test is claimed.",
+    "Future journal contracts remain fenced before backup selection. Existing full fallback test results retain their original source attribution."
+  ],
+  "browser": "NOT_EXECUTED"
+}

@@ -1,0 +1,1226 @@
+{
+  "taskId": "SITE-R19-AUTO11-RARE-CAPACITY",
+  "status": "VERIFIED_NODE_COMPONENT",
+  "baseSha": "935d38f8d66cffc48350d21699ec318f304dde7d",
+  "observedHead": "935d38f8d66cffc48350d21699ec318f304dde7d",
+  "runtimePath": "dist/game/optimization/automation.js",
+  "runtimeSHA256": "aef93909ec3017b1399871ebe833351fa7704c91a9e682574371e653f4bf4714",
+  "cases": [
+    {
+      "offline": false,
+      "mode": "plain",
+      "item": "herb04_lo_chau",
+      "rareItem": "tre04_thach_nhu",
+      "started": {
+        "id": "herb04_lo_chau",
+        "area": "forest",
+        "rareItem": "tre04_thach_nhu",
+        "left": 6019,
+        "quantity": 3,
+        "rare": true
+      },
+      "before": {
+        "sha256": "0e0c40ee786d321e0d490f793f771d1809846d7317fa4821ae22d4ce9dc4c38d",
+        "lastAt": 1796971206019,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Chờ chu kỳ kế tiếp"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": null
+      },
+      "quote": {
+        "id": "AUTO-11",
+        "ready": false,
+        "reason": "Túi vật phẩm đã đầy",
+        "stones": "0",
+        "items": {}
+      },
+      "result": {
+        "ran": true,
+        "executed": 0,
+        "nextAt": 1796971211019
+      },
+      "held": {
+        "sha256": "c072c8812517b75c34f0f5affae30b3756d771772e4794dcd6f642ce8c4ce4e7",
+        "lastAt": 1796971206019,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": null
+      },
+      "freeOneVia": "canonical take",
+      "freed": {
+        "sha256": "01f8b1abe4d55f977b61f9ad7aab13487878cc0ae85c2a3ce73875ed79c41892",
+        "lastAt": 1796971211019,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": null
+      },
+      "retry": {
+        "ran": true,
+        "executed": 1,
+        "nextAt": 1796971216019
+      },
+      "after": {
+        "sha256": "1eefec636c9e2a80c79b0edd99d7a411e6a67ef731f7d350cea1915615ab3b11",
+        "lastAt": 1796971211019,
+        "pendingMine": null,
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 1796971211019,
+          "count": 1,
+          "reason": "Đã thực hiện"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {
+            "AUTO-11": 1
+          },
+          "farmBattles": 0
+        },
+        "journalSerial": 3,
+        "enabled": true,
+        "workflow": null
+      },
+      "replay": {
+        "result": {
+          "ran": false,
+          "executed": 0
+        },
+        "wholeStateUnchanged": true
+      },
+      "assertions": {
+        "strictReader": true,
+        "noRewardAtBlockedStep": true,
+        "pendingMinePreserved": true,
+        "rngPreserved": true,
+        "reservesPreserved": true,
+        "noFalseJournal": true,
+        "idleWholeStateParity": true,
+        "manualGameplayParity": true,
+        "workflowKeepsRunningUntilRealClaim": false
+      }
+    },
+    {
+      "offline": false,
+      "mode": "workflow-actions",
+      "item": "herb04_lo_chau",
+      "rareItem": "tre04_thach_nhu",
+      "started": {
+        "id": "herb04_lo_chau",
+        "area": "forest",
+        "rareItem": "tre04_thach_nhu",
+        "left": 6019,
+        "quantity": 3,
+        "rare": true
+      },
+      "before": {
+        "sha256": "7651d4f6e90991580c4c3f8ace6b27fd3760c7f86f7e7d3ab7ba3fec1218b107",
+        "lastAt": 1796971206019,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Chờ chu kỳ kế tiếp"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "historyCount": 0
+        }
+      },
+      "quote": {
+        "id": "AUTO-11",
+        "ready": false,
+        "reason": "Túi vật phẩm đã đầy",
+        "stones": "0",
+        "items": {}
+      },
+      "result": {
+        "ran": true,
+        "executed": 0,
+        "nextAt": 1796971211019
+      },
+      "held": {
+        "sha256": "522068c6ec450da8fd27ee974a18268b96036e31a543a83414c120ac404165ac",
+        "lastAt": 1796971206019,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "blockedCount": 1,
+          "historyCount": 0
+        }
+      },
+      "freeOneVia": "canonical take",
+      "freed": {
+        "sha256": "11f72c9e85394bb4208d976f546d4e1d395d193f2d9c238884d8f274292c1e96",
+        "lastAt": 1796971211019,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "blockedCount": 1,
+          "historyCount": 0
+        }
+      },
+      "retry": {
+        "ran": true,
+        "executed": 1,
+        "nextAt": 1796971216019
+      },
+      "after": {
+        "sha256": "34c49848d27be87f0ababc8970b9977710b7e6529818484327fb1333dd1dbbcb",
+        "lastAt": 1796971211019,
+        "pendingMine": null,
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 1796971211019,
+          "count": 1,
+          "reason": "Đã thực hiện"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {
+            "AUTO-11": 1
+          },
+          "farmBattles": 0
+        },
+        "journalSerial": 3,
+        "enabled": false,
+        "workflow": {
+          "status": "done",
+          "runs": 1,
+          "blockedCount": 0,
+          "historyCount": 1
+        }
+      },
+      "replay": {
+        "result": {
+          "ran": false,
+          "executed": 0
+        },
+        "wholeStateUnchanged": true
+      },
+      "assertions": {
+        "strictReader": true,
+        "noRewardAtBlockedStep": true,
+        "pendingMinePreserved": true,
+        "rngPreserved": true,
+        "reservesPreserved": true,
+        "noFalseJournal": true,
+        "idleWholeStateParity": false,
+        "manualGameplayParity": false,
+        "workflowKeepsRunningUntilRealClaim": true
+      }
+    },
+    {
+      "offline": false,
+      "mode": "workflow-inventory",
+      "item": "herb04_lo_chau",
+      "rareItem": "tre04_thach_nhu",
+      "started": {
+        "id": "herb04_lo_chau",
+        "area": "forest",
+        "rareItem": "tre04_thach_nhu",
+        "left": 6019,
+        "quantity": 3,
+        "rare": true
+      },
+      "before": {
+        "sha256": "65de35dd510173797ebd8643bd0ddd2e63e4a9b2deb32071a1c97db972bcc08f",
+        "lastAt": 1796971206019,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Chờ chu kỳ kế tiếp"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "historyCount": 0
+        }
+      },
+      "quote": {
+        "id": "AUTO-11",
+        "ready": false,
+        "reason": "Túi vật phẩm đã đầy",
+        "stones": "0",
+        "items": {}
+      },
+      "result": {
+        "ran": true,
+        "executed": 0,
+        "nextAt": 1796971211019
+      },
+      "held": {
+        "sha256": "ff3b4da5369dc02e886778299af269d8643da5b650d508c62b5349377ee4c801",
+        "lastAt": 1796971206019,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "blockedCount": 1,
+          "historyCount": 0
+        }
+      },
+      "freeOneVia": "canonical take",
+      "freed": {
+        "sha256": "3c1a858f33cb51f336ccc147681a61515aa1a9286b196f3ffe38b81b514cfc56",
+        "lastAt": 1796971211019,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "blockedCount": 1,
+          "historyCount": 0
+        }
+      },
+      "retry": {
+        "ran": true,
+        "executed": 1,
+        "nextAt": 1796971216019
+      },
+      "after": {
+        "sha256": "2866d2c425282a78db6587d231e6efaeb803473d56bc7dc2ca63015bf72bb11b",
+        "lastAt": 1796971211019,
+        "pendingMine": null,
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 1796971211019,
+          "count": 1,
+          "reason": "Đã thực hiện"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {
+            "AUTO-11": 1
+          },
+          "farmBattles": 0
+        },
+        "journalSerial": 3,
+        "enabled": false,
+        "workflow": {
+          "status": "done",
+          "runs": 1,
+          "blockedCount": 0,
+          "historyCount": 1
+        }
+      },
+      "replay": {
+        "result": {
+          "ran": false,
+          "executed": 0
+        },
+        "wholeStateUnchanged": true
+      },
+      "assertions": {
+        "strictReader": true,
+        "noRewardAtBlockedStep": true,
+        "pendingMinePreserved": true,
+        "rngPreserved": true,
+        "reservesPreserved": true,
+        "noFalseJournal": true,
+        "idleWholeStateParity": false,
+        "manualGameplayParity": false,
+        "workflowKeepsRunningUntilRealClaim": true
+      }
+    },
+    {
+      "offline": true,
+      "mode": "plain",
+      "item": "herb04_lo_chau",
+      "rareItem": "tre04_thach_nhu",
+      "started": {
+        "id": "herb04_lo_chau",
+        "area": "forest",
+        "rareItem": "tre04_thach_nhu",
+        "left": 6019,
+        "quantity": 3,
+        "rare": true
+      },
+      "before": {
+        "sha256": "4276bf0afa53ce281cde3b0e72f2a3471dd1d9b1c3a2cef4c9511f694f4ea2ee",
+        "lastAt": 1796971207524,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Chờ chu kỳ kế tiếp"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": null
+      },
+      "quote": {
+        "id": "AUTO-11",
+        "ready": false,
+        "reason": "Túi vật phẩm đã đầy",
+        "stones": "0",
+        "items": {}
+      },
+      "result": {
+        "ran": true,
+        "executed": 0,
+        "nextAt": 1796971212524
+      },
+      "held": {
+        "sha256": "9889ab3c093bbabb28bca1ad864c3d74e0746930844a1e8d50ec3a2a53cd1477",
+        "lastAt": 1796971207524,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": null
+      },
+      "freeOneVia": "canonical take",
+      "freed": {
+        "sha256": "e60dc97d3c6c08da5d27343f097723a40284d7987ae51c63f06d6ac8acac860f",
+        "lastAt": 1796971212524,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": null
+      },
+      "retry": {
+        "ran": true,
+        "executed": 1,
+        "nextAt": 1796971217524
+      },
+      "after": {
+        "sha256": "dd32c78a9032243e2810268c829472ea120f4b64e599df64ecc9c63c1a4a8d22",
+        "lastAt": 1796971212524,
+        "pendingMine": null,
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 1796971212524,
+          "count": 1,
+          "reason": "Đã thực hiện"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {
+            "AUTO-11": 1
+          },
+          "farmBattles": 0
+        },
+        "journalSerial": 3,
+        "enabled": true,
+        "workflow": null
+      },
+      "replay": {
+        "result": {
+          "ran": false,
+          "executed": 0
+        },
+        "wholeStateUnchanged": true
+      },
+      "assertions": {
+        "strictReader": true,
+        "noRewardAtBlockedStep": true,
+        "pendingMinePreserved": true,
+        "rngPreserved": true,
+        "reservesPreserved": true,
+        "noFalseJournal": true,
+        "idleWholeStateParity": true,
+        "manualGameplayParity": true,
+        "workflowKeepsRunningUntilRealClaim": false
+      }
+    },
+    {
+      "offline": true,
+      "mode": "workflow-actions",
+      "item": "herb04_lo_chau",
+      "rareItem": "tre04_thach_nhu",
+      "started": {
+        "id": "herb04_lo_chau",
+        "area": "forest",
+        "rareItem": "tre04_thach_nhu",
+        "left": 6019,
+        "quantity": 3,
+        "rare": true
+      },
+      "before": {
+        "sha256": "7061450bf0f699da621f8d93de4fcb14a26f812d5fceddc306e601b7043a55b9",
+        "lastAt": 1796971207524,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Chờ chu kỳ kế tiếp"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "historyCount": 0
+        }
+      },
+      "quote": {
+        "id": "AUTO-11",
+        "ready": false,
+        "reason": "Túi vật phẩm đã đầy",
+        "stones": "0",
+        "items": {}
+      },
+      "result": {
+        "ran": true,
+        "executed": 0,
+        "nextAt": 1796971212524
+      },
+      "held": {
+        "sha256": "964bcc41ab8955b10b8e78f8790832d9d3d56d06825edca7ceb7f5bc10d7c0c1",
+        "lastAt": 1796971207524,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "blockedCount": 1,
+          "historyCount": 0
+        }
+      },
+      "freeOneVia": "canonical take",
+      "freed": {
+        "sha256": "d518bece160efa22456764e786225f1a208d89ab00b6515b8a5cd99161b04dc7",
+        "lastAt": 1796971212524,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "blockedCount": 1,
+          "historyCount": 0
+        }
+      },
+      "retry": {
+        "ran": true,
+        "executed": 1,
+        "nextAt": 1796971217524
+      },
+      "after": {
+        "sha256": "75c9d731e190dd9c940a30ae2f4877a12b7f3e83906a10e796ffbc07c8675931",
+        "lastAt": 1796971212524,
+        "pendingMine": null,
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 1796971212524,
+          "count": 1,
+          "reason": "Đã thực hiện"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {
+            "AUTO-11": 1
+          },
+          "farmBattles": 0
+        },
+        "journalSerial": 3,
+        "enabled": false,
+        "workflow": {
+          "status": "done",
+          "runs": 1,
+          "blockedCount": 0,
+          "historyCount": 1
+        }
+      },
+      "replay": {
+        "result": {
+          "ran": false,
+          "executed": 0
+        },
+        "wholeStateUnchanged": true
+      },
+      "assertions": {
+        "strictReader": true,
+        "noRewardAtBlockedStep": true,
+        "pendingMinePreserved": true,
+        "rngPreserved": true,
+        "reservesPreserved": true,
+        "noFalseJournal": true,
+        "idleWholeStateParity": false,
+        "manualGameplayParity": false,
+        "workflowKeepsRunningUntilRealClaim": true
+      }
+    },
+    {
+      "offline": true,
+      "mode": "workflow-inventory",
+      "item": "herb04_lo_chau",
+      "rareItem": "tre04_thach_nhu",
+      "started": {
+        "id": "herb04_lo_chau",
+        "area": "forest",
+        "rareItem": "tre04_thach_nhu",
+        "left": 6019,
+        "quantity": 3,
+        "rare": true
+      },
+      "before": {
+        "sha256": "3ecba38a304bc0fe9150f6e8cf58b280ea7de550a3953ac440043ef70e4e6585",
+        "lastAt": 1796971207524,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Chờ chu kỳ kế tiếp"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "historyCount": 0
+        }
+      },
+      "quote": {
+        "id": "AUTO-11",
+        "ready": false,
+        "reason": "Túi vật phẩm đã đầy",
+        "stones": "0",
+        "items": {}
+      },
+      "result": {
+        "ran": true,
+        "executed": 0,
+        "nextAt": 1796971212524
+      },
+      "held": {
+        "sha256": "49961ea2265fda3ea2f6588415dd2e4adda57738d9d80b5082a975246176b568",
+        "lastAt": 1796971207524,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "blockedCount": 1,
+          "historyCount": 0
+        }
+      },
+      "freeOneVia": "canonical take",
+      "freed": {
+        "sha256": "15674f25ba52cc8f05ef12176e7117fbeadd0c5f836f3217c8c51e9385a21bcf",
+        "lastAt": 1796971212524,
+        "pendingMine": {
+          "id": "herb04_lo_chau",
+          "area": "forest",
+          "rareItem": "tre04_thach_nhu",
+          "left": 0,
+          "quantity": 3,
+          "rare": true
+        },
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 0,
+          "count": 0,
+          "reason": "Túi vật phẩm đã đầy"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {},
+          "farmBattles": 0
+        },
+        "journalSerial": 2,
+        "enabled": true,
+        "workflow": {
+          "status": "running",
+          "runs": 0,
+          "blockedCount": 1,
+          "historyCount": 0
+        }
+      },
+      "retry": {
+        "ran": true,
+        "executed": 1,
+        "nextAt": 1796971217524
+      },
+      "after": {
+        "sha256": "6cebf882628a77c94bfd5596e032f52b683460f413a866fa71885237eeceb88f",
+        "lastAt": 1796971212524,
+        "pendingMine": null,
+        "action": {
+          "enabled": true,
+          "options": {},
+          "lastAt": 1796971212524,
+          "count": 1,
+          "reason": "Đã thực hiện"
+        },
+        "ledger": {
+          "day": 20798,
+          "opening": "12",
+          "spent": "0",
+          "byCategory": {
+            "cultivation": "0",
+            "combat": "0",
+            "equipment": "0",
+            "companions": "0"
+          },
+          "items": {},
+          "counts": {
+            "AUTO-11": 1
+          },
+          "farmBattles": 0
+        },
+        "journalSerial": 3,
+        "enabled": false,
+        "workflow": {
+          "status": "done",
+          "runs": 1,
+          "blockedCount": 0,
+          "historyCount": 1
+        }
+      },
+      "replay": {
+        "result": {
+          "ran": false,
+          "executed": 0
+        },
+        "wholeStateUnchanged": true
+      },
+      "assertions": {
+        "strictReader": true,
+        "noRewardAtBlockedStep": true,
+        "pendingMinePreserved": true,
+        "rngPreserved": true,
+        "reservesPreserved": true,
+        "noFalseJournal": true,
+        "idleWholeStateParity": false,
+        "manualGameplayParity": false,
+        "workflowKeepsRunningUntilRealClaim": true
+      }
+    }
+  ],
+  "limitations": [
+    "Synthetic valid saves and canonical Node owners. No actual IndexedDB or browser execution.",
+    "Retry capture calls scheduler directly at its next boundary; the focused suite separately verifies engine automatically finishes the same pending harvest after space is freed.",
+    "Scheduler reason/timing bookkeeping and workflow blockedCount can update on a blocked tick; no envelope no-write claim is made.",
+    "The plain comparison removes only the scheduler/journal branches for manual finish parity; blocked idle parity normalizes only AUTO-11 enabled and reason. Workflow parity asserts actual workflow contract."
+  ]
+}

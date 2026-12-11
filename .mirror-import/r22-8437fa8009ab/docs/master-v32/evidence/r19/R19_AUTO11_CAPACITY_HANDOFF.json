@@ -1,0 +1,116 @@
+{
+  "project": "Tu Tiên Phi Thăng",
+  "taskId": "SITE-R19-AUTO11-RARE-CAPACITY",
+  "status": "COMPLETED_COMPONENT_VERIFIED_NODE",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-r19-auto11-capacity",
+  "branch": "development/site-r19-auto11-capacity",
+  "BASE_SHA": "935d38f8d66cffc48350d21699ec318f304dde7d",
+  "HEAD_SHA": "c9b38893b0d32548a900624b2dd184762ecb8817",
+  "SOURCE_SHA": "c9b38893b0d32548a900624b2dd184762ecb8817",
+  "TREE_SHA": "db1b4ea594c640d1246243b45cb894a7f7d3a22a",
+  "workingTree": "CLEAN",
+  "pushed": false,
+  "published": false,
+  "runtimeOwners": [
+    "dist/game/optimization/automation.js"
+  ],
+  "dependency": "Parent R19 integration from frozen R18; no dependency on independent four-NPC dialogue edits.",
+  "changedFiles": {
+    "dist/game/optimization/automation.js": {
+      "bytes": 18689,
+      "sha256": "aef93909ec3017b1399871ebe833351fa7704c91a9e682574371e653f4bf4714"
+    },
+    "docs/master-v32/SITE_AUTO11_RARE_CAPACITY_R19.md": {
+      "bytes": 5919,
+      "sha256": "14ebf2b9598a2a4304fd91b65cc95ca357aed488f81397504b4e795a52e97eb1"
+    },
+    "docs/master-v32/SITE_AUTO11_RARE_CAPACITY_R19_QA.json": {
+      "bytes": 41629,
+      "sha256": "a830673db6faad3be85b7fc080aff847e9d5450283407910627ef35b686ae04f"
+    },
+    "docs/master-v32/evidence/auto11-capacity-r19/BASELINE_COUNTEREXAMPLE.json": {
+      "bytes": 5223,
+      "sha256": "a92e294ed5cad13590a976d13bd955d38bd01be99f7f5ff5b58d8c01ff6c613a"
+    },
+    "docs/master-v32/evidence/auto11-capacity-r19/CANDIDATE_COUNTEREXAMPLE_FIXED.json": {
+      "bytes": 32121,
+      "sha256": "ec0d688f949c15a4c6bd42b8e6081998a10aba9ddb6b0c7084d02c3eb90e05f6"
+    },
+    "docs/master-v32/evidence/auto11-capacity-r19/INDEPENDENT_READ_ONLY_REVIEW.json": {
+      "bytes": 6150,
+      "sha256": "cef1ffc7ab6098d734fb9ddb3ee6921525456a94e0a08874c6da1cfc3f105f8f"
+    },
+    "tests/fixtures/auto11-gather-normal-before.json.gz": {
+      "bytes": 7614,
+      "sha256": "b8889934c802c62212da28177104c6cf0fcf1546f78d8448499c71a2c71824bd"
+    },
+    "tests/helpers/auto11-gather-capacity-fixture.js": {
+      "bytes": 3477,
+      "sha256": "5bc7b73057352e207bbb03b8fd20ef1c3e97782542e0274579d75edf2a397fc6"
+    },
+    "tests/site-auto11-gather-capacity.test.js": {
+      "bytes": 11201,
+      "sha256": "30efd8de69d7e1ca719b58f31af5e5a73d9b919fbb6a7da50187ccb73f5b92d4"
+    }
+  },
+  "testSourceBinding": {
+    "observedHead": "935d38f8d66cffc48350d21699ec318f304dde7d",
+    "runtimeOwnerSHA256": "aef93909ec3017b1399871ebe833351fa7704c91a9e682574371e653f4bf4714",
+    "finalFocusedTestSHA256": "30efd8de69d7e1ca719b58f31af5e5a73d9b919fbb6a7da50187ccb73f5b92d4",
+    "committedBytesMatchTestedBytes": true,
+    "postCommitRerunClaimed": false
+  },
+  "verification": {
+    "initialBaseline": "13 tests:5 PASS/8 expected FAIL before runtime edit",
+    "finalBaseline": "15 tests:5 PASS/10 expected FAIL on exact detached R18 runtime",
+    "finalFocused": "15/15 PASS,0skip",
+    "affected": "206/206 PASS,0skip; same runtime, before final extra assertions inside an existing engine test",
+    "lint": "442 JS/1282imports PASS",
+    "syntaxAndDiff": "PASS",
+    "independentReview": "SCOPED_NO_BLOCKER_FOUND by assets; no duplicate tests",
+    "normalWholeStateControls": 4,
+    "actualBrowser": "NOT_EXECUTED",
+    "actualIndexedDB": "NOT_EXECUTED",
+    "fullProjectSuite": "NOT_EXECUTED for component",
+    "CI": "NOT_EXECUTED"
+  },
+  "acceptance": [
+    "readSave-valid actual gather and elapsed timer reproduce the baseline bug",
+    "rare capacity blocks before executeBudgeted; no false count, ledger debit or success journal",
+    "one-action workflows remain running until a real successful claim",
+    "one-slot release works in direct scheduler and actual elapsed engine, online/offline",
+    "normal outputs, existing main-full behavior, no-rare and nonrare controls match full before/after baseline",
+    "quality0-5, pill marks, unrelated locks/favorites, reserve/RNG/timers and unknown fields remain valid",
+    "reader keeps accepted legacy stock and rejects malformed mine/quality/nonfinite values without changed schema"
+  ],
+  "gateScope": {
+    "A": "VERIFIED: isolated exact R18 source and baseline",
+    "B": "COMPLETED: scoped selector condition",
+    "C": "VERIFIED_COMPONENT_ONLY: canonical owner/scheduler/workflow tests",
+    "D": "VERIFIED_NODE_ONLY: save8/import and unchanged DB3 owners",
+    "E": "VERIFIED_COMPONENT_ONLY:4normal whole-state controls, capacity/grade/reserve checks",
+    "F": "PENDING: no actual browser or Preview",
+    "G": "VERIFIED_COMPONENT_TESTS; integration full suite/CI pending",
+    "H": "BLOCKED: no deployment, Preview ownership unresolved",
+    "I": "NOT_APPLICABLE: not released"
+  },
+  "protectedTargets": "main/Beta/STABLE/liveSite and player saves untouched",
+  "assetsCreated": 0,
+  "assetsIntegrated": 0,
+  "limitations": {
+    "fullProjectSuite": "NOT_EXECUTED for this isolated component; parent integration owns full gate",
+    "browser": "NOT_EXECUTED",
+    "actualIndexedDB": "NOT_EXECUTED",
+    "preview": "NOT_EXECUTED: managed Preview ownership remains unresolved",
+    "CI": "NOT_EXECUTED for this local component",
+    "release": "NOT_RELEASED",
+    "otherAUTO11Sources": "No new acceptance claim for queue, field, expedition or domicile capacity; their selectors and canonical owners are unchanged."
+  },
+  "integrationNext": [
+    "Cherry-pick c9b38893b0d32548a900624b2dd184762ecb8817",
+    "Retain exact normal baseline fixture and independent review",
+    "Regenerate release metadata/cache through parent integration",
+    "Run integrated full Node/lint/build/Worker and required CI",
+    "Keep actual browser/Preview blocked until ownership and exact metadata binding are resolved"
+  ]
+}

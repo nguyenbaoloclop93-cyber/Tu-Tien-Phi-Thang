@@ -1,0 +1,31 @@
+{
+  "kind": "R14_PREVIEW_LOCK_BLOCKED",
+  "status": "BLOCKED",
+  "actualBrowser": "NOT_EXECUTED",
+  "createdAt": "2026-12-11T05:49:04.160621+00:00",
+  "SOURCE_SHA": "118c7060524e4315656d3d1faa4189d51efcf03e",
+  "expectedMainHarnessSHA256": "72acc5344cfc7d7174a82ed50788f0308e331099fe1e4e2b244346873ba5a934",
+  "expectedAudioHarnessSHA256": "d3185100d43ffaea9ed6352049c3a5b93ce6e21f6fda748197e87315b9a9441f",
+  "expectedRuntimeFiles": 628,
+  "expectedDirectRuntimeSHA256": "fed184fe87d25e88b32293268e8ec9e771b2d4439fcbe266e2d40862b97c6c0f",
+  "authorizedStartAttempts": 1,
+  "statusBeforeAndAfter": {
+    "launch_id": null,
+    "version": 1,
+    "work_listening": false
+  },
+  "startExit": 1,
+  "startError": "a preview is active; lock acquisition failed because the operation would block",
+  "stoppedOrRetried": false,
+  "browserOpened": false,
+  "runClicked": false,
+  "dataOrCacheCleared": false,
+  "legacyStartSession77534": "Collected exited command; exit0/no additional output. No new server launch.",
+  "coordination": "Parent reports parallel resume branch commits advancing and requested no stop/retry while its preview ownership is unresolved.",
+  "conclusion": "CLI status and startup lock disagree. No live metadata was obtained for R14, so neither135functional nor14nativeaudio acceptance is claimed.",
+  "firstEvidence": {
+    "file": "R14_PREVIEW_READINESS_FIRST.json",
+    "sha256": "77933bb62b70436667cb3df8378e1fe25ca105f562dfe06857cda2090bfa3dfa"
+  },
+  "nextStep": "Coordinate preview ownership; use supported controls only, verify exact live source/runtime/harness and fresh namespace before any Run. Independent isolated VFX source work can continue."
+}

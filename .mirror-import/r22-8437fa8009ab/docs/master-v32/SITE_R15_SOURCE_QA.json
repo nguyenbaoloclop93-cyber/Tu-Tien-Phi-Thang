@@ -1,0 +1,308 @@
+{
+  "task_id": "SITE-R15-SOURCE-QA",
+  "status": "BLOCKED",
+  "implementation_status": "COMPLETED_SCOPED_LOCAL",
+  "base_sha": "b684463c9aaab01c4a06c4cf8b8dc3a8b27d5e2b",
+  "runtime_implementation_sha": "9d804c7f4b987c397a29144116340e856f9ea8a0",
+  "source_sha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "release_id": "0.4.27-site-r4-r15",
+  "runtime_sha256": "3520d5f8a478155e50efa38d8c542fe7f85eddb92d4ba93ef9c80ab03d52988f",
+  "source_direct_runtime_sha256": "c23c56437fe3b0f1659299850120e9250f26577024115204077124bbf6041bf5",
+  "qa": {
+    "node": {
+      "runner": "npm test",
+      "total": 1288,
+      "passed": 1288,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "c2d677882060d757dea56aa2b5080fb9eadf2b2e4be450fe79007a23da2c0eeb",
+      "evidence": {
+        "file": "node-full.log",
+        "bytes": 135637,
+        "sha256": "c2d677882060d757dea56aa2b5080fb9eadf2b2e4be450fe79007a23da2c0eeb"
+      },
+      "scope": "All tests/*.test.js once on integrated R15; includes25 QA fixture preflights, not actual browser execution."
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 359,
+      "relative_imports": 1250,
+      "evidence": {
+        "file": "lint.log",
+        "bytes": 286,
+        "sha256": "800718fda6970a19108a9ba8ffb5be4aa02cd5826cd92cbe7fd0a58c6b6b28ea"
+      }
+    },
+    "build": {
+      "status": "PASS",
+      "references": 1354,
+      "packaged_files": 642,
+      "evidence": {
+        "file": "build.log",
+        "bytes": 302,
+        "sha256": "c235c392696f2b0add40f0a3f182f64d31f50113218049c87070f5ede9930948"
+      }
+    },
+    "worker": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T06:05:00.950Z",
+      "releaseId": "0.4.27-site-r4-r15",
+      "applicationVersion": "0.4.27",
+      "runtimeSha256": "3520d5f8a478155e50efa38d8c542fe7f85eddb92d4ba93ef9c80ab03d52988f",
+      "generatedWorkerSha256": "a39fdd878d639ee121b67e73f1d25e151561b6bdef8925e083079d955e102c9a",
+      "generatedWorkerBytes": 8934433,
+      "runtimeAssetsCompared": 642,
+      "staticHeadRequests": 643,
+      "precacheAssets": 211,
+      "lazyAssets": 429,
+      "lazyMasterRasters": 32,
+      "excludedRoutesChecked": 21,
+      "syntheticUsers": 2,
+      "distinctAccountScopes": true,
+      "networkRequests": 0,
+      "checkCount": 8484,
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "browser": {
+      "status": "NOT_EXECUTED",
+      "expected_functional_groups": 143,
+      "standalone_audio_groups": 14,
+      "main_harness_sha256": "f3d38457815033cebb297696907045348a80535c10da3eaeba135848f7f3ecef",
+      "audio_harness_sha256": "79e99a893e7b22aeb84b74ce6020e8d05b8e79020c30ca96aaee5416078097c7",
+      "fixture_preflight": "25/25 PASS; included in1288 fullNode",
+      "limitations": [
+        "Same135 assertions retained with explicit exact-image delta only.",
+        "Five receipt helper groups preserve historical R14 names but must bind new R15 SOURCE.",
+        "Selector6 and mixed-grade prepared5 bug corrections remain Node-only coverage in this browser package.",
+        "Synchronous20s skill simulation is not a performance benchmark.",
+        "Audio behavior retained, labels advanced; native trusted gesture pending."
+      ],
+      "blocker": "Existing managed Preview lock, ownership unanswered; no start/stop/retry for R15."
+    }
+  },
+  "components": [
+    {
+      "task_id": "SITE-R15-SEVEN-MAIN-CHAPTERS",
+      "ids": [],
+      "scope_ids": [
+        "main chapters04..10:28 existing v31 rows +112 existing campaign rows"
+      ],
+      "component_sha": "c723750dedf9a8716a0cad26097775464b27238c",
+      "integration_sha": "6a0f91b198589feab09a170b9afc456045b79880",
+      "followup_sha": "6c513f79cf2d02eb5f56428f2d497035f5c0247c",
+      "scope": "Reuse140 reviewed existing authored main texts; retain80 prior main texts including local Valley;550 mechanics/200NPC unchanged. All220 main rows now have authored narrative.",
+      "component_evidence": "SITE_SEVEN_CHAPTER_RECONCILIATION_R15_QA.json",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "source_sha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+      "node_integration": "1288/1288 full PASS;25 preflight tests included in full count",
+      "browser_integration": "NOT_EXECUTED; MANAGED_PREVIEW_LOCK_OWNERSHIP_UNRESOLVED",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "evidence": "SITE_R15_SOURCE_QA.json"
+    },
+    {
+      "task_id": "ASSET-SITE-BLACKWOLFKING-001",
+      "ids": [
+        "R4-19-13"
+      ],
+      "scope_ids": [
+        "blackwolfking"
+      ],
+      "component_sha": "aaed6f460188e04634a187c0f7ca13b124a7cfb1",
+      "integration_sha": "7e5a0b4aca0277ff3cadffde705b66d4fadd4e05",
+      "scope": "One original canonical Hắc Hùng Bá Chủ bear master and16,764-byte256pxWebP, exact legacy ID binding;430 prior physical assets unchanged.",
+      "component_evidence": "SITE_BLACKWOLFKING_PORTRAIT_QA.json",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "source_sha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+      "node_integration": "1288/1288 full PASS;25 preflight tests included in full count",
+      "browser_integration": "NOT_EXECUTED; MANAGED_PREVIEW_LOCK_OWNERSHIP_UNRESOLVED",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "evidence": "SITE_R15_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-R15-CANONICAL-BREAKTHROUGH-RECEIPTS",
+      "ids": [
+        "R4-01-06",
+        "R4-01-07",
+        "R4-01-19"
+      ],
+      "component_sha": "f94e479a9a43ec9c3e8d5512f06c3bd6bce007b0",
+      "integration_sha": "45d5ba1deea023a7664c8cd6b58028850b4a00ad",
+      "scope": "Canonical preparation/attempt/stabilization, bounded optional owner receipts, fixed AUTO selector6 and mixed prepared-grade quote, preserved costs/RNG and compatible reader.",
+      "component_evidence": "evidence/R15_CORE_COMPATIBLE_SOURCE_QA.json",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "source_sha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+      "node_integration": "1288/1288 full PASS;25 preflight tests included in full count",
+      "browser_integration": "NOT_EXECUTED; MANAGED_PREVIEW_LOCK_OWNERSHIP_UNRESOLVED",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "evidence": "SITE_R15_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-R15-SKILL-CAST-EFFECTS",
+      "ids": [
+        "R4-19-15"
+      ],
+      "component_sha": "70e268d9677ece3ac2de424606ceaa706fb5e40a",
+      "integration_sha": "d318e5010f1eed8a2748fec176fdb6932e80ee2a",
+      "scope": "Presentation-only bounded particles from committed skill cast counters;600 IDs/9semanticfamilies; hidden/economy/reducedmotion/slot-reload guards. No hit/actor/target cue or combat audio claim.",
+      "component_evidence": "SITE_SKILL_EFFECTS_R15_QA.json",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "source_sha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+      "node_integration": "1288/1288 full PASS;25 preflight tests included in full count",
+      "browser_integration": "NOT_EXECUTED; MANAGED_PREVIEW_LOCK_OWNERSHIP_UNRESOLVED",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "evidence": "SITE_R15_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-R15-BREAKTHROUGH-GLOW",
+      "ids": [
+        "R4-19-16"
+      ],
+      "component_sha": "c917b7528fbb10c3f6bcdc15ecbd97be9feaf3ac",
+      "integration_sha": "9d804c7f4b987c397a29144116340e856f9ea8a0",
+      "scope": "One bounded glow from a newly committed successful owner receipt, no replay on load/recovery/offline/route; pure visual state.",
+      "component_evidence": "evidence/r15/R15_COMBINED_PRESENTATION_ROOT_REVIEW.json",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "source_sha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+      "node_integration": "1288/1288 full PASS;25 preflight tests included in full count",
+      "browser_integration": "NOT_EXECUTED; MANAGED_PREVIEW_LOCK_OWNERSHIP_UNRESOLVED",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "evidence": "SITE_R15_SOURCE_QA.json"
+    }
+  ],
+  "protected": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "legacy_ids_changed": 0,
+    "player_data_reset": false,
+    "asset_bytes_changed": "Exactly1 new WebP; all430 prior image bytes unchanged.",
+    "catalog_main": 220,
+    "catalog_side": 330,
+    "catalog_npc": 200,
+    "catalog_skills": 600,
+    "all550_quest_mechanical_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "previous429_image_bytes_changed": false,
+    "all550_quest_mechanics_changed": false,
+    "all200_NPC_records_changed": false,
+    "gameplay_cost_reward_rng_changed": false,
+    "automation_eligibility_changed": "AUTO-02 now enforces the existing Qi reserve; no new cost or probability.",
+    "prior430_image_bytes_changed": false,
+    "optional_save_metadata": "dao.breakthroughs optional version1 with bounded64 receipts; old saves remain readable under Save8/DB3.",
+    "manual_gameplay_cost_reward_rng_changed": false,
+    "auto_qi_reserve_guard_retained": true,
+    "canonical_receipt_owner_added": true
+  },
+  "assets": {
+    "svg": 377,
+    "webp": 52,
+    "pwa_png": 2,
+    "physical_images": 431,
+    "created_this_lot": 1,
+    "integrated_this_lot": 1,
+    "original_377_pack_sha256": "7c426dd4f48d5acd1850bccff06a199ccf9ad6feef64d256e9d48873dce195e0",
+    "prior430_images_preserved": true,
+    "dedicated_enemy_images": 6,
+    "codex_entity_image_count": 8,
+    "new_asset": "assets/enemies/blackwolfking-v1.webp",
+    "new_asset_sha256": "788d92708450be5ca78a79a7b513eda051c0b2aed9aeb4d15da9ba5862b547a3",
+    "runtime_inventory": "VERIFIED_ON_EXACT79fd_SOURCE; actual browser pending",
+    "claim": "One new original artwork; raster derivative is not counted as a second artwork.377SVG unchanged; no claim of unique art for allNPC/areas.",
+    "logical_bindings": 3591,
+    "effective_image_bindings": 640,
+    "effective_glyph_bindings": 2951,
+    "missing_unsafe_mismatch": 0,
+    "duplicate_physical_byte_groups": 0,
+    "owner_files_verified": 198,
+    "local_decoded_webp": 52,
+    "local_decoded_png": 2,
+    "svg_xml_safety_parsed": 377,
+    "referenced_master_provenance_files": 29,
+    "inventory_summary": "evidence/r15/asset-inventory/R15_ASSET_ACCEPTANCE_SUMMARY.json",
+    "inventory_summary_sha256": "4686ee872dc9a5b4fa63256b13a9d24e741fe60d4e9cc4de7b3387b39e8dd6de",
+    "detailed_reports": "evidence/r15/asset-inventory/DURABLE_ARTIFACT_MAP.json"
+  },
+  "story": {
+    "main_count": 220,
+    "authored_main": 220,
+    "new_authored_main_this_lot": 140,
+    "prior_main_preserved": 80,
+    "side_count": 330,
+    "side_authored_desc": 0,
+    "npc_count": 200,
+    "main_narrative_scope": "All11 chapters have authored main copy; count is not full narrative/game balance acceptance.",
+    "mechanics_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "seven_chapter_editorial_review": "28/140 bounded human-style content reviews plus all140 canonical IDs/targets and all550 mechanics",
+    "side_npc_full_acceptance": "PENDING"
+  },
+  "ci": {
+    "native_site_development": "NOT_CONFIGURED",
+    "github_exact_tree_mirror": "IN_PROGRESS_BLOB_STAGING_NOT_YET_CREATED",
+    "target_branch": "development/site-compatible-r15-ci",
+    "existing_github_ci_not_assigned": true,
+    "transport_observed": {
+      "confirmed_staged_blobs": 1,
+      "confirmed_bytes": 199,
+      "largest_attempt": "UNKNOWN_AFTER_INTERRUPTION; no persisted payloadReady/response/receipt; no ref created",
+      "no_remote_ci_pass_claim": true
+    }
+  },
+  "release_status": {
+    "native_development_push": "VERIFIED_FAST_FORWARD_TO79fd8d2",
+    "official_site": "NOT_RELEASED; existing version13 protected main remains unchanged",
+    "preview": "BLOCKED",
+    "beta": "FROZEN",
+    "main_stable_target_exception": "UNANSWERED"
+  },
+  "fallback": {
+    "status": "COMPATIBLE_RECEIPT_OWNER_REQUIRED",
+    "core_source_sha": "1f69a47e850e0d7784c8b10de50449831033a6fd",
+    "core_evidence_head": "f94e479a9a43ec9c3e8d5512f06c3bd6bce007b0",
+    "core_full_node": "1226/1226 PASS before presentation integration",
+    "requirements": [
+      "Retain corrected optional reader accepting selector6 only for canonical nonprepared attempts.",
+      "Retain canonical receipt owner, three-step controller, prepared-grade quote and existing Qi reserve guard.",
+      "Only revert decoration/text/style/art with compatible owner and reader retained."
+    ],
+    "unsafe_as_lossless_fallback": [
+      "Unpatched3d6 receipt reader can reject selector6 and select older backup.",
+      "R12/R14 pre-receipt source does not own new receipt guarantees."
+    ],
+    "restore_boundary": "Explicitly restoring old snapshots may reuse previous presentation receipt IDs; uniqueness is within a saved lineage, and observers reset on recovery. No player restore/reset performed.",
+    "packaged_source_sha": "fe5fee5275e72b349356f3c5f8be91da14fec4d6",
+    "branch": "development/site-r15-compatible-fallback",
+    "remote_status": "VERIFIED_NEW_NATIVE_DEVELOPMENT_REF",
+    "release_id": "0.4.27-site-r4-r15-fallback",
+    "package_evidence": "evidence/r15/R15_COMPATIBLE_FALLBACK_PACKAGE_QA.json",
+    "package_checks": "8/8 changed-package cache checks and8328/8328 generated Worker checks PASS;630 runtime files",
+    "same_required_owner_files": 10,
+    "actual_browser": "NOT_EXECUTED"
+  },
+  "gates": {
+    "A": "VERIFIED_SCOPED; historical exact A–F/200/300 crosswalk remains incomplete",
+    "B": "VERIFIED_SCOPED_NODE",
+    "C": "LOCAL_INTEGRATION_PASS; ACTUAL_BROWSER_BLOCKED",
+    "D": "SCOPED_COMPATIBILITY_NODE_PASS; ACTUAL_DB_ON_THIS_SOURCE_NOT_EXECUTED",
+    "E": "IN_PROGRESS_NATURAL_BALANCE_NOT_CERTIFIED",
+    "F": "BLOCKED_ACTUAL_BROWSER_PREVIEW_OWNERSHIP",
+    "G": "LOCAL_NODE_LINT_BUILD_WORKER_PASS; EXACT_GITHUB_CI_PENDING",
+    "H": "BLOCKED_PREVIEW_AND_UNRESOLVED_OFFICIAL_MAIN_STABLE_EXCEPTION",
+    "I": "PENDING_NO_PRODUCTION_RELEASE"
+  },
+  "parallel_reconciliation": {
+    "source458681_identity": "RESOLVED_AS_PARALLEL_R14_1; NO_FOREIGN_QA_ASSIGNED",
+    "pinned_r15": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+    "combat_events": "NOT_IMPORTED; isolated R16 producer audit and AUTO-item observation correction in progress",
+    "existing_parallel_refs": "Never overwritten; preservation evidence requested around native push"
+  },
+  "next_step": "Bind current asset inventory, fast-forward only authorized native development, finish exact GitHub tree CI mirror if connector permits; retain browser lock blocker. Develop isolated R16 content/producer work independently."
+}

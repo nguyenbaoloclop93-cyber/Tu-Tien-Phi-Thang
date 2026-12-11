@@ -1,0 +1,18 @@
+{
+  "kind": "R14_PREVIEW_READINESS_PROBE",
+  "createdAt": "2026-12-11T05:47:52.309610+00:00",
+  "sourceSHA": "118c7060524e4315656d3d1faa4189d51efcf03e",
+  "initialStatus": {
+    "launch_id": null,
+    "version": 1,
+    "work_listening": false
+  },
+  "startCommand": "sites-preview start /workspace/scratch/1f6a0ee39d00/release-audit/r14-main-browser-host",
+  "startExit": 1,
+  "startOutput": "sites-preview: a preview is active; run sites-preview stop first: lock acquisition failed because the operation would block",
+  "hostConfigSHA256": "4d2704b79f6ed484613483d00ec77002ff382bb3589ddff98070ab86419b8f44",
+  "runClicked": false,
+  "cacheOrDataCleared": false,
+  "activePreviewInterrupted": false,
+  "phase": "Awaiting read-only status; one authorized start already attempted."
+}

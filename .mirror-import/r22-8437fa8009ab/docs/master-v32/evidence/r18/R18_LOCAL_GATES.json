@@ -1,0 +1,70 @@
+{
+  "task_id": "R18-EXACT-LOCAL-GATES",
+  "status": "PASS_LOCAL_ONLY",
+  "created_at": "2026-12-11T07:19:25.307082+00:00",
+  "implementation_source": "c134dd58678ffaa9deef4a4f1c0a77e3e147827d",
+  "release_id": "0.4.27-site-r4-r18",
+  "node": {
+    "runner": "npm test",
+    "total": 1564,
+    "passed": 1564,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "201b92949f6ba8861d16102c5c510a0602b6e74270cab6c50f5fb80b46ec47c6",
+    "duration_ms": 44149.480562,
+    "platform_runtime": "v24.24.0"
+  },
+  "lint": {
+    "modules": 440,
+    "relative_imports": 1282,
+    "status": "PASS",
+    "log_sha256": "3d9f278cb21a5fe90d2d55eec91aa6eaacc15a4ed5f7f582395750094313660f"
+  },
+  "build": {
+    "local_references": 1390,
+    "packaged_files": 656,
+    "status": "PASS",
+    "log_sha256": "3861adc2cb8a56c0ab2e1ed9873e1e94bdf38f4c1ec057fa8a442e16b882a039"
+  },
+  "worker": {
+    "status": "PASS",
+    "checks": 8666,
+    "generated_bytes": 9090561,
+    "generated_sha256": "8a6c52f68ff294baa12a66dbbf63b45b7a1c563596a8b15f86c75c2f6f208b15",
+    "proof_sha256": "49877d65921ba65c88b7a5721d2e87e72ec83e4c601876bf4b24daec6edf1d97"
+  },
+  "runtime": {
+    "manifest_sha256": "bf4a358f70d67e10bad22436a08609065202216a61783cbf1d66a5cd7a59d456",
+    "direct_sha256": "817e8a79570aa5714624e3628370fb3df97b56b365a1b67feab51ed286407965",
+    "direct_files": 656,
+    "precache": 225,
+    "lazy_images": 429,
+    "lazy_master_rasters": 32
+  },
+  "prepared_browser": {
+    "main_groups": 160,
+    "retained_ui_audio_groups": 14,
+    "new_combat_audio_groups": 10,
+    "actual_groups_executed": 0,
+    "harness_sha256": {
+      "qa/site-r4-browser.mjs": "cfe512fa4c2dacfd27b2a03144c53566d119b24bf4fb391def6e272cef07af74",
+      "qa/site-audio-browser.mjs": "2e50ff43f9938723b3a8d19b3dedf520548bafa500bb0ec335f82bbacee57347",
+      "qa/r18-side-story-browser.js": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401",
+      "qa/r18-side-story-fixtures.js": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042",
+      "qa/combat-audio-browser.mjs": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47",
+      "qa/combat-audio-dashboard.mjs": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62"
+    }
+  },
+  "mandatory_contracts": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "main_beta_stable_mutated": false
+  },
+  "limitations": [
+    "Node/source syntax/compiled Worker checks are local and are not actual browser, CI, live deployment or physical-device audio evidence.",
+    "QA-only preflights are included in the 1564 full Node total and are not counted again.",
+    "Generated Worker was verified after the build completed.",
+    "Another session GitHub candidate has an exact Beta rate parity failure; its CI result is not assigned to this source. Exact-source CI remains pending."
+  ]
+}

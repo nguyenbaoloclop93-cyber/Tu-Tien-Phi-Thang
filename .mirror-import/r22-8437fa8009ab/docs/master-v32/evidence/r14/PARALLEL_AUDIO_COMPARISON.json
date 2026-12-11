@@ -1,0 +1,39 @@
+{
+  "kind": "PARALLEL_AUDIO_SOURCE_COMPARISON_PROBES",
+  "source_sha": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+  "module_sha256": "d22349bd56dd8644d14e53848ed2c34021af3d7559953745d91d7a66f5a7ff4b",
+  "scope": "Node probes use explicit mock AudioContext and supplied event objects; not actual trusted browser events or audible-output measurement.",
+  "futurePreference": {
+    "before": "{\"version\":99,\"enabled\":false,\"futureField\":\"retain-me\"}",
+    "after": "{\"version\":1,\"enabled\":true}",
+    "futureValueOverwritten": true,
+    "state": {
+      "enabled": true,
+      "activeVoices": 1,
+      "unlocked": true,
+      "unavailable": false,
+      "persistenceFailed": false
+    }
+  },
+  "pendingGestureQueue": {
+    "beforeResume": {
+      "started": 0,
+      "created": 0
+    },
+    "afterResume": {
+      "started": 3,
+      "created": 3,
+      "results": [
+        true,
+        true,
+        true
+      ]
+    },
+    "observed": "Three previously requested gestures start after one pending resume resolves."
+  },
+  "appSourceReview": {
+    "finding": "Parallel app settings handler calls render() after changing audio; render reconstructs difficultyform from saved character. Our panel-only patch preserves drafts.",
+    "evidence_type": "Source review only; not a browser reproduction."
+  },
+  "decision": "Keep the reviewed local ui-audio.js component and its account/future/write fences, no queued replay and panel-only patch. Do not import overlapping parallel audio-ui.js."
+}

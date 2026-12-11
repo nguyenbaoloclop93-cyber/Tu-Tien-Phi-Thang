@@ -1,0 +1,1203 @@
+{
+  "startHead": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "endHead": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "sourceStable": true,
+  "data": [
+    {
+      "region": "glacier",
+      "oldHash": "1b8e538df4272e4a05fc40077e813e3a46d68b66cac4a55e074bdcb181e82091",
+      "differenceCount": 31,
+      "logDifferenceCount": 30,
+      "journalDifferenceCount": 1,
+      "paths": [
+        "c.logs.0.text",
+        "c.logs.1.text",
+        "c.logs.7.text",
+        "c.logs.8.text",
+        "c.logs.27.text",
+        "c.logs.28.text",
+        "c.logs.29.text",
+        "c.logs.30.text",
+        "c.logs.35.text",
+        "c.logs.36.text",
+        "c.logs.48.text",
+        "c.logs.49.text",
+        "c.logs.50.text",
+        "c.logs.51.text",
+        "c.logs.56.text",
+        "c.logs.57.text",
+        "c.logs.67.text",
+        "c.logs.69.text",
+        "c.logs.70.text",
+        "c.logs.71.text",
+        "c.logs.76.text",
+        "c.logs.77.text",
+        "c.logs.84.text",
+        "c.logs.85.text",
+        "c.logs.87.text",
+        "c.logs.89.text",
+        "c.logs.93.text",
+        "c.logs.94.text",
+        "c.logs.99.text",
+        "c.logs.100.text",
+        "c.journey.lastFight.combatEvents"
+      ],
+      "fixture": {
+        "capture_source_sha": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+        "baseline_source_sha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+        "baseline_file_sha256": "1b8e538df4272e4a05fc40077e813e3a46d68b66cac4a55e074bdcb181e82091",
+        "fixture_owner": "qa-glacier-side-r17",
+        "completed_receipt": "qa-glacier-side-r17/29/1796967632000",
+        "expectedJournal": {
+          "version": 1,
+          "battleId": "qa-glacier-side-r17/29/1796967632000",
+          "serial": 1,
+          "sourcePills": 0,
+          "roots": [
+            {
+              "id": "[\"qa-glacier-side-r17\",\"qa-glacier-side-r17/29/1796967632000\",\"action\",1]",
+              "characterId": "qa-glacier-side-r17",
+              "serial": 1,
+              "kind": "action",
+              "ordinal": 1,
+              "actor": "character",
+              "at": 600,
+              "cues": [
+                "strike",
+                "status"
+              ],
+              "casts": []
+            }
+          ]
+        },
+        "journal_sha256": "c58499e71f93379888ece346495bd57dec84a85bd2a43cb8bad21b07d5faff18"
+      },
+      "rawDifferences": [
+        {
+          "path": "c.logs.0.text",
+          "before": "Tạ ơn người giữ vùng · Huyền Băng Cốc · +27 linh thạch.",
+          "after": "Ghi thêm bước chân hôm nay · +27 linh thạch.",
+          "questId": "master.quest.05.side.30"
+        },
+        {
+          "path": "c.logs.1.text",
+          "before": "Khảo nghiệm địa phương · Huyền Băng Cốc · +27 linh thạch.",
+          "after": "Mỏ thép từ rìa tuyết lở · +27 linh thạch.",
+          "questId": "master.quest.05.side.29"
+        },
+        {
+          "path": "c.logs.7.text",
+          "before": "Dấu tích được nối lại · Huyền Băng Cốc · +10 linh thạch.",
+          "after": "Năm phần cát khép đơn · +10 linh thạch.",
+          "questId": "master.quest.05.side.28"
+        },
+        {
+          "path": "c.logs.8.text",
+          "before": "Tin báo biên lộ · Huyền Băng Cốc · +27 linh thạch.",
+          "after": "Độc còn sau dấu chân viên · +27 linh thạch.",
+          "questId": "master.quest.05.side.27"
+        },
+        {
+          "path": "c.logs.27.text",
+          "before": "Bổ sung kho vật tư · Huyền Băng Cốc · +27 linh thạch.",
+          "after": "Trở ra khoảng cầu trắng · +27 linh thạch.",
+          "questId": "master.quest.05.side.26"
+        },
+        {
+          "path": "c.logs.28.text",
+          "before": "Dược liệu cứu thương · Huyền Băng Cốc · +27 linh thạch.",
+          "after": "Giữ đan quý cho lúc cần · +27 linh thạch.",
+          "questId": "master.quest.05.side.25"
+        },
+        {
+          "path": "c.logs.29.text",
+          "before": "Hộ vệ thợ mỏ · Huyền Băng Cốc · +26 linh thạch.",
+          "after": "Lời kể không theo bóng nước · +26 linh thạch.",
+          "questId": "master.quest.05.side.24"
+        },
+        {
+          "path": "c.logs.30.text",
+          "before": "Chuyến thư cuối ngày · Huyền Băng Cốc · +26 linh thạch.",
+          "after": "Vệt móng chồn bên chiến bia · +26 linh thạch.",
+          "questId": "master.quest.05.side.23"
+        },
+        {
+          "path": "c.logs.35.text",
+          "before": "Ghi dấu bốn phương · Huyền Băng Cốc · +10 linh thạch.",
+          "after": "Tên hàng qua làn sương · +10 linh thạch.",
+          "questId": "master.quest.05.side.22"
+        },
+        {
+          "path": "c.logs.36.text",
+          "before": "Giao quặng hộ thành · Huyền Băng Cốc · +26 linh thạch.",
+          "after": "Hơi lửa xen làn băng · +26 linh thạch.",
+          "questId": "master.quest.05.side.21"
+        },
+        {
+          "path": "c.logs.48.text",
+          "before": "Nguồn nước dược điền · Huyền Băng Cốc · +26 linh thạch.",
+          "after": "Bên hồ còn giữ dấu xưa · +26 linh thạch.",
+          "questId": "master.quest.05.side.20"
+        },
+        {
+          "path": "c.logs.49.text",
+          "before": "Vật tư tuần vệ · Huyền Băng Cốc · +26 linh thạch.",
+          "after": "Lối đưa tiếng nứt về cầu · +26 linh thạch.",
+          "questId": "master.quest.05.side.19"
+        },
+        {
+          "path": "c.logs.50.text",
+          "before": "Lời hẹn trưởng lão · Huyền Băng Cốc · +25 linh thạch.",
+          "after": "Mang chuyện mạch quặng về vườn · +25 linh thạch.",
+          "questId": "master.quest.05.side.18"
+        },
+        {
+          "path": "c.logs.51.text",
+          "before": "Lộ trình vân du · Huyền Băng Cốc · +25 linh thạch.",
+          "after": "Băng pháp bên mạch quặng · +25 linh thạch.",
+          "questId": "master.quest.05.side.17"
+        },
+        {
+          "path": "c.logs.56.text",
+          "before": "Canh di tích · Huyền Băng Cốc · +10 linh thạch.",
+          "after": "Đối chiếu ba phần cát · +10 linh thạch.",
+          "questId": "master.quest.05.side.16"
+        },
+        {
+          "path": "c.logs.57.text",
+          "before": "Lời chép sử quan · Huyền Băng Cốc · +25 linh thạch.",
+          "after": "Lớp hộ thể trên giáp trùng · +25 linh thạch.",
+          "questId": "master.quest.05.side.15"
+        },
+        {
+          "path": "c.logs.67.text",
+          "before": "Dấu ấn lưu lạc · Huyền Băng Cốc · +25 linh thạch.",
+          "after": "Vân quặng sau ánh phản chiếu · +25 linh thạch.",
+          "questId": "master.quest.05.side.14"
+        },
+        {
+          "path": "c.logs.69.text",
+          "before": "Bản dập văn bia · Huyền Băng Cốc · +25 linh thạch.",
+          "after": "Nét bia soi vào lòng hồ · +25 linh thạch.",
+          "questId": "master.quest.05.side.13"
+        },
+        {
+          "path": "c.logs.70.text",
+          "before": "Giữ cửa mạch khoáng · Huyền Băng Cốc · +24 linh thạch.",
+          "after": "Nối vườn với lối trở về · +24 linh thạch.",
+          "questId": "master.quest.05.side.12"
+        },
+        {
+          "path": "c.logs.71.text",
+          "before": "Vân quặng cổ · Huyền Băng Cốc · +24 linh thạch.",
+          "after": "Bóng thích khách trong vườn · +24 linh thạch.",
+          "questId": "master.quest.05.side.11"
+        },
+        {
+          "path": "c.logs.76.text",
+          "before": "Ánh lửa lò rèn · Huyền Băng Cốc · +10 linh thạch.",
+          "after": "Hai phần cát trong đơn · +10 linh thạch.",
+          "questId": "master.quest.05.side.10"
+        },
+        {
+          "path": "c.logs.77.text",
+          "before": "Vật tư mở hầm · Huyền Băng Cốc · +24 linh thạch.",
+          "after": "Vệt cánh rạch nền trắng · +24 linh thạch.",
+          "questId": "master.quest.05.side.09"
+        },
+        {
+          "path": "c.logs.84.text",
+          "before": "Dập ổ thú phá vườn · Huyền Băng Cốc · +24 linh thạch.",
+          "after": "Bên những luống băng liên · +24 linh thạch.",
+          "questId": "master.quest.05.side.08"
+        },
+        {
+          "path": "c.logs.85.text",
+          "before": "Ghi chú người hái thuốc · Huyền Băng Cốc · +24 linh thạch.",
+          "after": "Lời y sư giữa mùa băng · +24 linh thạch.",
+          "questId": "master.quest.05.side.07"
+        },
+        {
+          "path": "c.logs.87.text",
+          "before": "Thuốc cho khách lữ hành · Huyền Băng Cốc · +23 linh thạch.",
+          "after": "Chép đường của người sống · +23 linh thạch.",
+          "questId": "master.quest.05.side.06"
+        },
+        {
+          "path": "c.logs.89.text",
+          "before": "Đơn dược điền · Huyền Băng Cốc · +23 linh thạch.",
+          "after": "Qua bóng giáp trên cầu · +23 linh thạch.",
+          "questId": "master.quest.05.side.05"
+        },
+        {
+          "path": "c.logs.93.text",
+          "before": "Dấu thú bên đường · Huyền Băng Cốc · +10 linh thạch.",
+          "after": "Hạt cát không lẫn tuyết · +10 linh thạch.",
+          "questId": "master.quest.05.side.04"
+        },
+        {
+          "path": "c.logs.94.text",
+          "before": "Người gác lối về · Huyền Băng Cốc · +23 linh thạch.",
+          "after": "Vết thương liền trong sương · +23 linh thạch.",
+          "questId": "master.quest.05.side.03"
+        },
+        {
+          "path": "c.logs.99.text",
+          "before": "Tin từ bến dịch · Huyền Băng Cốc · +23 linh thạch.",
+          "after": "Đứng giữa hai vệt tuyết · +23 linh thạch.",
+          "questId": "master.quest.05.side.02"
+        },
+        {
+          "path": "c.logs.100.text",
+          "before": "Đường thuốc bình yên · Huyền Băng Cốc · +23 linh thạch.",
+          "after": "Dấu chân dưới lớp băng · +23 linh thạch.",
+          "questId": "master.quest.05.side.01"
+        },
+        {
+          "path": "c.journey.lastFight.combatEvents",
+          "after": {
+            "version": 1,
+            "battleId": "qa-glacier-side-r17/29/1796967632000",
+            "serial": 1,
+            "sourcePills": 0,
+            "roots": [
+              {
+                "id": "[\"qa-glacier-side-r17\",\"qa-glacier-side-r17/29/1796967632000\",\"action\",1]",
+                "characterId": "qa-glacier-side-r17",
+                "serial": 1,
+                "kind": "action",
+                "ordinal": 1,
+                "actor": "character",
+                "at": 600,
+                "cues": [
+                  "strike",
+                  "status"
+                ],
+                "casts": []
+              }
+            ]
+          }
+        }
+      ],
+      "currentFullStateSha256": "1093f7b67421bbada731f1ce41c9f4a4011f79313ad772106133d4b93190bbe4",
+      "fixturePath": "tests/fixtures/r18-glacier-side-combat-journal.json",
+      "fixtureSha256": "65efb5378492f6356e6b85944f9c659c100096d29e1de741b00cbce7f0146455"
+    },
+    {
+      "region": "shadow",
+      "oldHash": "76c6c8670cfe34203e973f019c97524b1f46ca0ce4213c3a800f6e569825e5b2",
+      "differenceCount": 31,
+      "logDifferenceCount": 30,
+      "journalDifferenceCount": 1,
+      "paths": [
+        "c.logs.0.text",
+        "c.logs.1.text",
+        "c.logs.7.text",
+        "c.logs.8.text",
+        "c.logs.21.text",
+        "c.logs.22.text",
+        "c.logs.23.text",
+        "c.logs.24.text",
+        "c.logs.30.text",
+        "c.logs.31.text",
+        "c.logs.43.text",
+        "c.logs.44.text",
+        "c.logs.45.text",
+        "c.logs.46.text",
+        "c.logs.52.text",
+        "c.logs.53.text",
+        "c.logs.63.text",
+        "c.logs.65.text",
+        "c.logs.66.text",
+        "c.logs.67.text",
+        "c.logs.73.text",
+        "c.logs.74.text",
+        "c.logs.81.text",
+        "c.logs.82.text",
+        "c.logs.84.text",
+        "c.logs.86.text",
+        "c.logs.89.text",
+        "c.logs.90.text",
+        "c.logs.95.text",
+        "c.logs.96.text",
+        "c.journey.lastFight.combatEvents"
+      ],
+      "fixture": {
+        "capture_source_sha": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+        "baseline_source_sha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+        "baseline_file_sha256": "76c6c8670cfe34203e973f019c97524b1f46ca0ce4213c3a800f6e569825e5b2",
+        "fixture_owner": "qa-shadow-side-r18",
+        "completed_receipt": "qa-shadow-side-r18/29/1796967634000",
+        "expectedJournal": {
+          "version": 1,
+          "battleId": "qa-shadow-side-r18/29/1796967634000",
+          "serial": 1,
+          "sourcePills": 0,
+          "roots": [
+            {
+              "id": "[\"qa-shadow-side-r18\",\"qa-shadow-side-r18/29/1796967634000\",\"action\",1]",
+              "characterId": "qa-shadow-side-r18",
+              "serial": 1,
+              "kind": "action",
+              "ordinal": 1,
+              "actor": "character",
+              "at": 600,
+              "cues": [
+                "strike",
+                "status"
+              ],
+              "casts": []
+            }
+          ]
+        },
+        "journal_sha256": "71812afcea9ce68b2e8f832b5c69549c4742a64371a7821a8393c1b1b9b27c6a"
+      },
+      "rawDifferences": [
+        {
+          "path": "c.logs.0.text",
+          "before": "Tạ ơn người giữ vùng · U Minh Cấm Địa · +30 linh thạch.",
+          "after": "Thêm người gọi đúng lối về · +30 linh thạch.",
+          "questId": "master.quest.06.side.30"
+        },
+        {
+          "path": "c.logs.1.text",
+          "before": "Khảo nghiệm địa phương · U Minh Cấm Địa · +30 linh thạch.",
+          "after": "Hơi tro đuổi dọc đường đèn · +30 linh thạch.",
+          "questId": "master.quest.06.side.29"
+        },
+        {
+          "path": "c.logs.7.text",
+          "before": "Dấu tích được nối lại · U Minh Cấm Địa · +11 linh thạch.",
+          "after": "Năm khối sắt cuối chặng · +11 linh thạch.",
+          "questId": "master.quest.06.side.28"
+        },
+        {
+          "path": "c.logs.8.text",
+          "before": "Tin báo biên lộ · U Minh Cấm Địa · +30 linh thạch.",
+          "after": "Hỏa pháp trong thân đá · +30 linh thạch.",
+          "questId": "master.quest.06.side.27"
+        },
+        {
+          "path": "c.logs.21.text",
+          "before": "Bổ sung kho vật tư · U Minh Cấm Địa · +30 linh thạch.",
+          "after": "Chân đèn đón lượt tuần mới · +30 linh thạch.",
+          "questId": "master.quest.06.side.26"
+        },
+        {
+          "path": "c.logs.22.text",
+          "before": "Dược liệu cứu thương · U Minh Cấm Địa · +30 linh thạch.",
+          "after": "Bình đan chưa cần mở · +30 linh thạch.",
+          "questId": "master.quest.06.side.25"
+        },
+        {
+          "path": "c.logs.23.text",
+          "before": "Hộ vệ thợ mỏ · U Minh Cấm Địa · +29 linh thạch.",
+          "after": "Lời kể ở lại sau tiếng cánh · +29 linh thạch.",
+          "questId": "master.quest.06.side.24"
+        },
+        {
+          "path": "c.logs.24.text",
+          "before": "Chuyến thư cuối ngày · U Minh Cấm Địa · +29 linh thạch.",
+          "after": "Đôi cánh cuốn lời khỏi bia · +29 linh thạch.",
+          "questId": "master.quest.06.side.23"
+        },
+        {
+          "path": "c.logs.30.text",
+          "before": "Ghi dấu bốn phương · U Minh Cấm Địa · +11 linh thạch.",
+          "after": "Bốn khối sắt trước bia cũ · +11 linh thạch.",
+          "questId": "master.quest.06.side.22"
+        },
+        {
+          "path": "c.logs.31.text",
+          "before": "Giao quặng hộ thành · U Minh Cấm Địa · +29 linh thạch.",
+          "after": "Lớp chắn của yêu thiềm · +29 linh thạch.",
+          "questId": "master.quest.06.side.21"
+        },
+        {
+          "path": "c.logs.43.text",
+          "before": "Nguồn nước dược điền · U Minh Cấm Địa · +29 linh thạch.",
+          "after": "Đứng trước bia không người nhận · +29 linh thạch.",
+          "questId": "master.quest.06.side.20"
+        },
+        {
+          "path": "c.logs.44.text",
+          "before": "Vật tư tuần vệ · U Minh Cấm Địa · +29 linh thạch.",
+          "after": "Hỏi lối tới nơi mất tên · +29 linh thạch.",
+          "questId": "master.quest.06.side.19"
+        },
+        {
+          "path": "c.logs.45.text",
+          "before": "Lời hẹn trưởng lão · U Minh Cấm Địa · +28 linh thạch.",
+          "after": "Rời hầm để hỏi y sư · +28 linh thạch.",
+          "questId": "master.quest.06.side.18"
+        },
+        {
+          "path": "c.logs.46.text",
+          "before": "Lộ trình vân du · U Minh Cấm Địa · +28 linh thạch.",
+          "after": "Hàn ý giữa mạch minh thạch · +28 linh thạch.",
+          "questId": "master.quest.06.side.17"
+        },
+        {
+          "path": "c.logs.52.text",
+          "before": "Canh di tích · U Minh Cấm Địa · +11 linh thạch.",
+          "after": "Ba tiếng sắt chạm nhau · +11 linh thạch.",
+          "questId": "master.quest.06.side.16"
+        },
+        {
+          "path": "c.logs.53.text",
+          "before": "Lời chép sử quan · U Minh Cấm Địa · +28 linh thạch.",
+          "after": "Lửa động giữa cửa hầm · +28 linh thạch.",
+          "questId": "master.quest.06.side.15"
+        },
+        {
+          "path": "c.logs.63.text",
+          "before": "Dấu ấn lưu lạc · U Minh Cấm Địa · +28 linh thạch.",
+          "after": "Vân đá chìm trong minh khí · +28 linh thạch.",
+          "questId": "master.quest.06.side.14"
+        },
+        {
+          "path": "c.logs.65.text",
+          "before": "Bản dập văn bia · U Minh Cấm Địa · +28 linh thạch.",
+          "after": "Khoảng trống giữa nét khắc · +28 linh thạch.",
+          "questId": "master.quest.06.side.13"
+        },
+        {
+          "path": "c.logs.66.text",
+          "before": "Giữ cửa mạch khoáng · U Minh Cấm Địa · +27 linh thạch.",
+          "after": "Một lối về còn được nhớ · +27 linh thạch.",
+          "questId": "master.quest.06.side.12"
+        },
+        {
+          "path": "c.logs.67.text",
+          "before": "Vân quặng cổ · U Minh Cấm Địa · +27 linh thạch.",
+          "after": "Bóng lướt ngang luống u lan · +27 linh thạch.",
+          "questId": "master.quest.06.side.11"
+        },
+        {
+          "path": "c.logs.73.text",
+          "before": "Ánh lửa lò rèn · U Minh Cấm Địa · +11 linh thạch.",
+          "after": "Hai khối sắt qua vườn tối · +11 linh thạch.",
+          "questId": "master.quest.06.side.10"
+        },
+        {
+          "path": "c.logs.74.text",
+          "before": "Vật tư mở hầm · U Minh Cấm Địa · +27 linh thạch.",
+          "after": "Mãng thú nối liền vết thương · +27 linh thạch.",
+          "questId": "master.quest.06.side.09"
+        },
+        {
+          "path": "c.logs.81.text",
+          "before": "Dập ổ thú phá vườn · U Minh Cấm Địa · +27 linh thạch.",
+          "after": "Luống cây bên miền tịch · +27 linh thạch.",
+          "questId": "master.quest.06.side.08"
+        },
+        {
+          "path": "c.logs.82.text",
+          "before": "Ghi chú người hái thuốc · U Minh Cấm Địa · +27 linh thạch.",
+          "after": "Một lời hỏi về thương tích · +27 linh thạch.",
+          "questId": "master.quest.06.side.07"
+        },
+        {
+          "path": "c.logs.84.text",
+          "before": "Thuốc cho khách lữ hành · U Minh Cấm Địa · +26 linh thạch.",
+          "after": "Kể một chặng có người qua · +26 linh thạch.",
+          "questId": "master.quest.06.side.06"
+        },
+        {
+          "path": "c.logs.86.text",
+          "before": "Đơn dược điền · U Minh Cấm Địa · +26 linh thạch.",
+          "after": "Giáp sắt bên chân đèn · +26 linh thạch.",
+          "questId": "master.quest.06.side.05"
+        },
+        {
+          "path": "c.logs.89.text",
+          "before": "Dấu thú bên đường · U Minh Cấm Địa · +11 linh thạch.",
+          "after": "Khối sắt trĩu qua miền mộ · +11 linh thạch.",
+          "questId": "master.quest.06.side.04"
+        },
+        {
+          "path": "c.logs.90.text",
+          "before": "Người gác lối về · U Minh Cấm Địa · +26 linh thạch.",
+          "after": "Độc dưới lớp giáp tối · +26 linh thạch.",
+          "questId": "master.quest.06.side.03"
+        },
+        {
+          "path": "c.logs.95.text",
+          "before": "Tin từ bến dịch · U Minh Cấm Địa · +26 linh thạch.",
+          "after": "Theo hàng chân đèn im · +26 linh thạch.",
+          "questId": "master.quest.06.side.02"
+        },
+        {
+          "path": "c.logs.96.text",
+          "before": "Đường thuốc bình yên · U Minh Cấm Địa · +26 linh thạch.",
+          "after": "Người nhớ lối khi đèn tắt · +26 linh thạch.",
+          "questId": "master.quest.06.side.01"
+        },
+        {
+          "path": "c.journey.lastFight.combatEvents",
+          "after": {
+            "version": 1,
+            "battleId": "qa-shadow-side-r18/29/1796967634000",
+            "serial": 1,
+            "sourcePills": 0,
+            "roots": [
+              {
+                "id": "[\"qa-shadow-side-r18\",\"qa-shadow-side-r18/29/1796967634000\",\"action\",1]",
+                "characterId": "qa-shadow-side-r18",
+                "serial": 1,
+                "kind": "action",
+                "ordinal": 1,
+                "actor": "character",
+                "at": 600,
+                "cues": [
+                  "strike",
+                  "status"
+                ],
+                "casts": []
+              }
+            ]
+          }
+        }
+      ],
+      "currentFullStateSha256": "d1baa1c328ac11654a7229a8aa3737aad473f58aa4143cb1c1b53f48451001bd",
+      "fixturePath": "tests/fixtures/r18-shadow-side-combat-journal.json",
+      "fixtureSha256": "82df7c9c788c2df7854a203702abcebacd271eed943344763da87e903987f38b"
+    },
+    {
+      "region": "sea",
+      "oldHash": "835ed70fc09709a552bfb0d43007913b26d64e75a3179d3803269823558cb3a0",
+      "differenceCount": 31,
+      "logDifferenceCount": 30,
+      "journalDifferenceCount": 1,
+      "paths": [
+        "c.logs.0.text",
+        "c.logs.1.text",
+        "c.logs.8.text",
+        "c.logs.9.text",
+        "c.logs.22.text",
+        "c.logs.23.text",
+        "c.logs.24.text",
+        "c.logs.25.text",
+        "c.logs.31.text",
+        "c.logs.32.text",
+        "c.logs.48.text",
+        "c.logs.49.text",
+        "c.logs.50.text",
+        "c.logs.51.text",
+        "c.logs.58.text",
+        "c.logs.59.text",
+        "c.logs.69.text",
+        "c.logs.71.text",
+        "c.logs.72.text",
+        "c.logs.73.text",
+        "c.logs.80.text",
+        "c.logs.81.text",
+        "c.logs.90.text",
+        "c.logs.91.text",
+        "c.logs.93.text",
+        "c.logs.95.text",
+        "c.logs.99.text",
+        "c.logs.100.text",
+        "c.logs.107.text",
+        "c.logs.108.text",
+        "c.journey.lastFight.combatEvents"
+      ],
+      "fixture": {
+        "capture_source_sha": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+        "baseline_source_sha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+        "baseline_file_sha256": "835ed70fc09709a552bfb0d43007913b26d64e75a3179d3803269823558cb3a0",
+        "fixture_owner": "qa-sea-side-r18",
+        "completed_receipt": "qa-sea-side-r18/29/1796967637000",
+        "expectedJournal": {
+          "version": 1,
+          "battleId": "qa-sea-side-r18/29/1796967637000",
+          "serial": 1,
+          "sourcePills": 0,
+          "roots": [
+            {
+              "id": "[\"qa-sea-side-r18\",\"qa-sea-side-r18/29/1796967637000\",\"action\",1]",
+              "characterId": "qa-sea-side-r18",
+              "serial": 1,
+              "kind": "action",
+              "ordinal": 1,
+              "actor": "character",
+              "at": 600,
+              "cues": [
+                "strike",
+                "status"
+              ],
+              "casts": []
+            }
+          ]
+        },
+        "journal_sha256": "6976ce9db7e4ed60ebdf923a038baa8e526e513b23ca509eecc163c0df8271ed"
+      },
+      "rawDifferences": [
+        {
+          "path": "c.logs.0.text",
+          "before": "Tạ ơn người giữ vùng · Vô Tận Hải · +33 linh thạch.",
+          "after": "Bến còn nhớ người trở lại · +33 linh thạch.",
+          "questId": "master.quest.07.side.30"
+        },
+        {
+          "path": "c.logs.1.text",
+          "before": "Khảo nghiệm địa phương · Vô Tận Hải · +33 linh thạch.",
+          "after": "Tua lam giữa hạn tuần biển · +33 linh thạch.",
+          "questId": "master.quest.07.side.29"
+        },
+        {
+          "path": "c.logs.8.text",
+          "before": "Dấu tích được nối lại · Vô Tận Hải · +12 linh thạch.",
+          "after": "Năm tiếng ngân trước lượt tuần · +12 linh thạch.",
+          "questId": "master.quest.07.side.28"
+        },
+        {
+          "path": "c.logs.9.text",
+          "before": "Tin báo biên lộ · Vô Tận Hải · +33 linh thạch.",
+          "after": "Hỏa pháp sau giáp tinh anh · +33 linh thạch.",
+          "questId": "master.quest.07.side.27"
+        },
+        {
+          "path": "c.logs.22.text",
+          "before": "Bổ sung kho vật tư · Vô Tận Hải · +33 linh thạch.",
+          "after": "Lại nghe triều dưới bến · +33 linh thạch.",
+          "questId": "master.quest.07.side.26"
+        },
+        {
+          "path": "c.logs.23.text",
+          "before": "Dược liệu cứu thương · Vô Tận Hải · +33 linh thạch.",
+          "after": "Chừa sức cho chuyến triều sau · +33 linh thạch.",
+          "questId": "master.quest.07.side.25"
+        },
+        {
+          "path": "c.logs.24.text",
+          "before": "Hộ vệ thợ mỏ · Vô Tận Hải · +32 linh thạch.",
+          "after": "Giữ lời kể sau vệt vây · +32 linh thạch.",
+          "questId": "master.quest.07.side.24"
+        },
+        {
+          "path": "c.logs.25.text",
+          "before": "Chuyến thư cuối ngày · Vô Tận Hải · +32 linh thạch.",
+          "after": "Vây trắng lướt qua chiến bia · +32 linh thạch.",
+          "questId": "master.quest.07.side.23"
+        },
+        {
+          "path": "c.logs.31.text",
+          "before": "Ghi dấu bốn phương · Vô Tận Hải · +12 linh thạch.",
+          "after": "Bốn khối tinh thiết cùng ngân · +12 linh thạch.",
+          "questId": "master.quest.07.side.22"
+        },
+        {
+          "path": "c.logs.32.text",
+          "before": "Giao quặng hộ thành · Vô Tận Hải · +32 linh thạch.",
+          "after": "Linh lộc mang đòn chém độc · +32 linh thạch.",
+          "questId": "master.quest.07.side.21"
+        },
+        {
+          "path": "c.logs.48.text",
+          "before": "Nguồn nước dược điền · Vô Tận Hải · +32 linh thạch.",
+          "after": "Dừng bước trong điện nước · +32 linh thạch.",
+          "questId": "master.quest.07.side.20"
+        },
+        {
+          "path": "c.logs.49.text",
+          "before": "Vật tư tuần vệ · Vô Tận Hải · +32 linh thạch.",
+          "after": "Hỏi lối qua tiếng nước vọng · +32 linh thạch.",
+          "questId": "master.quest.07.side.19"
+        },
+        {
+          "path": "c.logs.50.text",
+          "before": "Lời hẹn trưởng lão · Vô Tận Hải · +31 linh thạch.",
+          "after": "Trở về với lời dưỡng thương · +31 linh thạch.",
+          "questId": "master.quest.07.side.18"
+        },
+        {
+          "path": "c.logs.51.text",
+          "before": "Lộ trình vân du · Vô Tận Hải · +31 linh thạch.",
+          "after": "Hàn ý giữa dòng nước rạn · +31 linh thạch.",
+          "questId": "master.quest.07.side.17"
+        },
+        {
+          "path": "c.logs.58.text",
+          "before": "Canh di tích · Vô Tận Hải · +12 linh thạch.",
+          "after": "Ba tiếng ngân rời rạn quặng · +12 linh thạch.",
+          "questId": "master.quest.07.side.16"
+        },
+        {
+          "path": "c.logs.59.text",
+          "before": "Lời chép sử quan · Vô Tận Hải · +31 linh thạch.",
+          "after": "Vết nứt tự liền trên khôi đá · +31 linh thạch.",
+          "questId": "master.quest.07.side.15"
+        },
+        {
+          "path": "c.logs.69.text",
+          "before": "Dấu ấn lưu lạc · Vô Tận Hải · +31 linh thạch.",
+          "after": "Vân khoáng giữa bóng san hô · +31 linh thạch.",
+          "questId": "master.quest.07.side.14"
+        },
+        {
+          "path": "c.logs.71.text",
+          "before": "Bản dập văn bia · Vô Tận Hải · +31 linh thạch.",
+          "after": "Nét bia không trôi theo triều · +31 linh thạch.",
+          "questId": "master.quest.07.side.13"
+        },
+        {
+          "path": "c.logs.72.text",
+          "before": "Giữ cửa mạch khoáng · Vô Tận Hải · +30 linh thạch.",
+          "after": "Bến nhận lời từ vườn · +30 linh thạch.",
+          "questId": "master.quest.07.side.12"
+        },
+        {
+          "path": "c.logs.73.text",
+          "before": "Vân quặng cổ · Vô Tận Hải · +30 linh thạch.",
+          "after": "Bóng thích khách qua hải chi · +30 linh thạch.",
+          "questId": "master.quest.07.side.11"
+        },
+        {
+          "path": "c.logs.80.text",
+          "before": "Ánh lửa lò rèn · Vô Tận Hải · +12 linh thạch.",
+          "after": "Hai nhịp ngân bên luống thuốc · +12 linh thạch.",
+          "questId": "master.quest.07.side.10"
+        },
+        {
+          "path": "c.logs.81.text",
+          "before": "Vật tư mở hầm · Vô Tận Hải · +30 linh thạch.",
+          "after": "Yêu thiềm cố thủ trong độc · +30 linh thạch.",
+          "questId": "master.quest.07.side.09"
+        },
+        {
+          "path": "c.logs.90.text",
+          "before": "Dập ổ thú phá vườn · Vô Tận Hải · +30 linh thạch.",
+          "after": "Rễ thuốc giữa gió biển · +30 linh thạch.",
+          "questId": "master.quest.07.side.08"
+        },
+        {
+          "path": "c.logs.91.text",
+          "before": "Ghi chú người hái thuốc · Vô Tận Hải · +30 linh thạch.",
+          "after": "Hỏi y sư trước lượt ra khơi · +30 linh thạch.",
+          "questId": "master.quest.07.side.07"
+        },
+        {
+          "path": "c.logs.93.text",
+          "before": "Thuốc cho khách lữ hành · Vô Tận Hải · +29 linh thạch.",
+          "after": "Kể đường không còn dấu chân · +29 linh thạch.",
+          "questId": "master.quest.07.side.06"
+        },
+        {
+          "path": "c.logs.95.text",
+          "before": "Đơn dược điền · Vô Tận Hải · +29 linh thạch.",
+          "after": "Tiếng giáp giữa tiếng triều · +29 linh thạch.",
+          "questId": "master.quest.07.side.05"
+        },
+        {
+          "path": "c.logs.99.text",
+          "before": "Dấu thú bên đường · Vô Tận Hải · +12 linh thạch.",
+          "after": "Một tiếng ngân trong túi · +12 linh thạch.",
+          "questId": "master.quest.07.side.04"
+        },
+        {
+          "path": "c.logs.100.text",
+          "before": "Người gác lối về · Vô Tận Hải · +29 linh thạch.",
+          "after": "Lửa và độc giữa hơi muối · +29 linh thạch.",
+          "questId": "master.quest.07.side.03"
+        },
+        {
+          "path": "c.logs.107.text",
+          "before": "Tin từ bến dịch · Vô Tận Hải · +29 linh thạch.",
+          "after": "Vệt nước dưới mép bến · +29 linh thạch.",
+          "questId": "master.quest.07.side.02"
+        },
+        {
+          "path": "c.logs.108.text",
+          "before": "Đường thuốc bình yên · Vô Tận Hải · +29 linh thạch.",
+          "after": "Hỏi bến giữa tiếng kình xa · +29 linh thạch.",
+          "questId": "master.quest.07.side.01"
+        },
+        {
+          "path": "c.journey.lastFight.combatEvents",
+          "after": {
+            "version": 1,
+            "battleId": "qa-sea-side-r18/29/1796967637000",
+            "serial": 1,
+            "sourcePills": 0,
+            "roots": [
+              {
+                "id": "[\"qa-sea-side-r18\",\"qa-sea-side-r18/29/1796967637000\",\"action\",1]",
+                "characterId": "qa-sea-side-r18",
+                "serial": 1,
+                "kind": "action",
+                "ordinal": 1,
+                "actor": "character",
+                "at": 600,
+                "cues": [
+                  "strike",
+                  "status"
+                ],
+                "casts": []
+              }
+            ]
+          }
+        }
+      ],
+      "currentFullStateSha256": "fc9ea853d74958fbee3462d3f22c8fb751787e7f833324911eea0e05195c4a9e",
+      "fixturePath": "tests/fixtures/r18-sea-side-combat-journal.json",
+      "fixtureSha256": "189eb5de1367f4b24a2c169f94f28ba2ce406baa4b71e29f598d9b12f102710c"
+    },
+    {
+      "region": "battlefield",
+      "oldHash": "0434cc8ba498a765af4964bb740ceab51de3526f36784cc4ced3a28054508ade",
+      "differenceCount": 31,
+      "logDifferenceCount": 30,
+      "journalDifferenceCount": 1,
+      "paths": [
+        "c.logs.0.text",
+        "c.logs.1.text",
+        "c.logs.7.text",
+        "c.logs.8.text",
+        "c.logs.23.text",
+        "c.logs.24.text",
+        "c.logs.25.text",
+        "c.logs.26.text",
+        "c.logs.31.text",
+        "c.logs.32.text",
+        "c.logs.47.text",
+        "c.logs.48.text",
+        "c.logs.49.text",
+        "c.logs.50.text",
+        "c.logs.56.text",
+        "c.logs.57.text",
+        "c.logs.67.text",
+        "c.logs.69.text",
+        "c.logs.70.text",
+        "c.logs.71.text",
+        "c.logs.76.text",
+        "c.logs.77.text",
+        "c.logs.84.text",
+        "c.logs.85.text",
+        "c.logs.87.text",
+        "c.logs.89.text",
+        "c.logs.93.text",
+        "c.logs.94.text",
+        "c.logs.101.text",
+        "c.logs.102.text",
+        "c.journey.lastFight.combatEvents"
+      ],
+      "fixture": {
+        "capture_source_sha": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+        "baseline_source_sha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+        "baseline_file_sha256": "0434cc8ba498a765af4964bb740ceab51de3526f36784cc4ced3a28054508ade",
+        "fixture_owner": "qa-battlefield-side-r18",
+        "completed_receipt": "qa-battlefield-side-r18/29/1796967652000",
+        "expectedJournal": {
+          "version": 1,
+          "battleId": "qa-battlefield-side-r18/29/1796967652000",
+          "serial": 4,
+          "sourcePills": 0,
+          "roots": [
+            {
+              "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"action\",1]",
+              "characterId": "qa-battlefield-side-r18",
+              "serial": 1,
+              "kind": "action",
+              "ordinal": 1,
+              "actor": "character",
+              "at": 600,
+              "cues": [
+                "strike",
+                "status"
+              ],
+              "casts": []
+            },
+            {
+              "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"action\",2]",
+              "characterId": "qa-battlefield-side-r18",
+              "serial": 2,
+              "kind": "action",
+              "ordinal": 2,
+              "actor": "hostile:0",
+              "at": 900,
+              "cues": [
+                "strike",
+                "critical"
+              ],
+              "casts": []
+            },
+            {
+              "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"pulse\",1000]",
+              "characterId": "qa-battlefield-side-r18",
+              "serial": 3,
+              "kind": "pulse",
+              "ordinal": 1000,
+              "actor": "field",
+              "at": 1000,
+              "cues": [],
+              "casts": []
+            },
+            {
+              "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"action\",3]",
+              "characterId": "qa-battlefield-side-r18",
+              "serial": 4,
+              "kind": "action",
+              "ordinal": 3,
+              "actor": "character",
+              "at": 1039,
+              "cues": [
+                "strike"
+              ],
+              "casts": []
+            }
+          ]
+        },
+        "journal_sha256": "9d13953ec0fd73a28d6b8652ba6d7a88b19392b50f84b5b5a36b6ff01da37ed0"
+      },
+      "rawDifferences": [
+        {
+          "path": "c.logs.0.text",
+          "before": "Tạ ơn người giữ vùng · Thượng Cổ Chiến Trường · +36 linh thạch.",
+          "after": "Nhớ đường ngoài tiếng thúc quân · +36 linh thạch.",
+          "questId": "master.quest.08.side.30"
+        },
+        {
+          "path": "c.logs.1.text",
+          "before": "Khảo nghiệm địa phương · Thượng Cổ Chiến Trường · +36 linh thạch.",
+          "after": "Cánh đao qua hàng cờ gãy · +36 linh thạch.",
+          "questId": "master.quest.08.side.29"
+        },
+        {
+          "path": "c.logs.7.text",
+          "before": "Dấu tích được nối lại · Thượng Cổ Chiến Trường · +13 linh thạch.",
+          "after": "Năm mảnh cốt cuối lượt đường · +13 linh thạch.",
+          "questId": "master.quest.08.side.28"
+        },
+        {
+          "path": "c.logs.8.text",
+          "before": "Tin báo biên lộ · Thượng Cổ Chiến Trường · +36 linh thạch.",
+          "after": "Hộ thể của sơn viên tinh anh · +36 linh thạch.",
+          "questId": "master.quest.08.side.27"
+        },
+        {
+          "path": "c.logs.23.text",
+          "before": "Bổ sung kho vật tư · Thượng Cổ Chiến Trường · +36 linh thạch.",
+          "after": "Lượt tuần qua cờ không hiệu · +36 linh thạch.",
+          "questId": "master.quest.08.side.26"
+        },
+        {
+          "path": "c.logs.24.text",
+          "before": "Dược liệu cứu thương · Thượng Cổ Chiến Trường · +36 linh thạch.",
+          "after": "Giữ bình đan qua chiến địa · +36 linh thạch.",
+          "questId": "master.quest.08.side.25"
+        },
+        {
+          "path": "c.logs.25.text",
+          "before": "Hộ vệ thợ mỏ · Thượng Cổ Chiến Trường · +35 linh thạch.",
+          "after": "Chép điều còn sau mũi mâu · +35 linh thạch.",
+          "questId": "master.quest.08.side.24"
+        },
+        {
+          "path": "c.logs.26.text",
+          "before": "Chuyến thư cuối ngày · Thượng Cổ Chiến Trường · +35 linh thạch.",
+          "after": "Mũi mâu giữ quân lệnh cũ · +35 linh thạch.",
+          "questId": "master.quest.08.side.23"
+        },
+        {
+          "path": "c.logs.31.text",
+          "before": "Ghi dấu bốn phương · Thượng Cổ Chiến Trường · +13 linh thạch.",
+          "after": "Bốn mảnh cốt còn giữ nét · +13 linh thạch.",
+          "questId": "master.quest.08.side.22"
+        },
+        {
+          "path": "c.logs.32.text",
+          "before": "Giao quặng hộ thành · Thượng Cổ Chiến Trường · +35 linh thạch.",
+          "after": "Vết thương liền giữa bầy lang · +35 linh thạch.",
+          "questId": "master.quest.08.side.21"
+        },
+        {
+          "path": "c.logs.47.text",
+          "before": "Nguồn nước dược điền · Thượng Cổ Chiến Trường · +35 linh thạch.",
+          "after": "Dừng bên nơi gọi tàn quân · +35 linh thạch.",
+          "questId": "master.quest.08.side.20"
+        },
+        {
+          "path": "c.logs.48.text",
+          "before": "Vật tư tuần vệ · Thượng Cổ Chiến Trường · +35 linh thạch.",
+          "after": "Theo lối tới hồi trống cũ · +35 linh thạch.",
+          "questId": "master.quest.08.side.19"
+        },
+        {
+          "path": "c.logs.49.text",
+          "before": "Lời hẹn trưởng lão · Thượng Cổ Chiến Trường · +34 linh thạch.",
+          "after": "Hỏi chuyện thương sau cửa hầm · +34 linh thạch.",
+          "questId": "master.quest.08.side.18"
+        },
+        {
+          "path": "c.logs.50.text",
+          "before": "Lộ trình vân du · Thượng Cổ Chiến Trường · +34 linh thạch.",
+          "after": "Hàn ý nơi rèn binh khí · +34 linh thạch.",
+          "questId": "master.quest.08.side.17"
+        },
+        {
+          "path": "c.logs.56.text",
+          "before": "Canh di tích · Thượng Cổ Chiến Trường · +13 linh thạch.",
+          "after": "Vân cốt giữa tiếng sắt · +13 linh thạch.",
+          "questId": "master.quest.08.side.16"
+        },
+        {
+          "path": "c.logs.57.text",
+          "before": "Lời chép sử quan · Thượng Cổ Chiến Trường · +34 linh thạch.",
+          "after": "Độc theo cánh lôi điểu · +34 linh thạch.",
+          "questId": "master.quest.08.side.15"
+        },
+        {
+          "path": "c.logs.67.text",
+          "before": "Dấu ấn lưu lạc · Thượng Cổ Chiến Trường · +34 linh thạch.",
+          "after": "Quặng dưới biển kiếm gãy · +34 linh thạch.",
+          "questId": "master.quest.08.side.14"
+        },
+        {
+          "path": "c.logs.69.text",
+          "before": "Bản dập văn bia · Thượng Cổ Chiến Trường · +34 linh thạch.",
+          "after": "Nghe lịch sử sau tiếng hô · +34 linh thạch.",
+          "questId": "master.quest.08.side.13"
+        },
+        {
+          "path": "c.logs.70.text",
+          "before": "Giữ cửa mạch khoáng · Thượng Cổ Chiến Trường · +33 linh thạch.",
+          "after": "Tin từ những luống còn xanh · +33 linh thạch.",
+          "questId": "master.quest.08.side.12"
+        },
+        {
+          "path": "c.logs.71.text",
+          "before": "Vân quặng cổ · Thượng Cổ Chiến Trường · +33 linh thạch.",
+          "after": "Bóng thích khách bên luống đỏ · +33 linh thạch.",
+          "questId": "master.quest.08.side.11"
+        },
+        {
+          "path": "c.logs.76.text",
+          "before": "Ánh lửa lò rèn · Thượng Cổ Chiến Trường · +13 linh thạch.",
+          "after": "Hai mảnh cốt qua vườn thuốc · +13 linh thạch.",
+          "questId": "master.quest.08.side.10"
+        },
+        {
+          "path": "c.logs.77.text",
+          "before": "Vật tư mở hầm · Thượng Cổ Chiến Trường · +33 linh thạch.",
+          "after": "Hỏa pháp giữa dáng linh lộc · +33 linh thạch.",
+          "questId": "master.quest.08.side.09"
+        },
+        {
+          "path": "c.logs.84.text",
+          "before": "Dập ổ thú phá vườn · Thượng Cổ Chiến Trường · +33 linh thạch.",
+          "after": "Luống thuốc không nghe thúc trận · +33 linh thạch.",
+          "questId": "master.quest.08.side.08"
+        },
+        {
+          "path": "c.logs.85.text",
+          "before": "Ghi chú người hái thuốc · Thượng Cổ Chiến Trường · +33 linh thạch.",
+          "after": "Y sư giữa hai hồi trống · +33 linh thạch.",
+          "questId": "master.quest.08.side.07"
+        },
+        {
+          "path": "c.logs.87.text",
+          "before": "Thuốc cho khách lữ hành · Thượng Cổ Chiến Trường · +32 linh thạch.",
+          "after": "Lời kể ngoài quân lệnh · +32 linh thạch.",
+          "questId": "master.quest.08.side.06"
+        },
+        {
+          "path": "c.logs.89.text",
+          "before": "Đơn dược điền · Thượng Cổ Chiến Trường · +32 linh thạch.",
+          "after": "Giữ bước trước giáp sắt · +32 linh thạch.",
+          "questId": "master.quest.08.side.05"
+        },
+        {
+          "path": "c.logs.93.text",
+          "before": "Dấu thú bên đường · Thượng Cổ Chiến Trường · +13 linh thạch.",
+          "after": "Một mảnh xương còn nét khắc · +13 linh thạch.",
+          "questId": "master.quest.08.side.04"
+        },
+        {
+          "path": "c.logs.94.text",
+          "before": "Người gác lối về · Thượng Cổ Chiến Trường · +32 linh thạch.",
+          "after": "Lớp chắn giữa thân khôi đá · +32 linh thạch.",
+          "questId": "master.quest.08.side.03"
+        },
+        {
+          "path": "c.logs.101.text",
+          "before": "Tin từ bến dịch · Thượng Cổ Chiến Trường · +32 linh thạch.",
+          "after": "Dấu giày qua hàng binh khí · +32 linh thạch.",
+          "questId": "master.quest.08.side.02"
+        },
+        {
+          "path": "c.logs.102.text",
+          "before": "Đường thuốc bình yên · Thượng Cổ Chiến Trường · +32 linh thạch.",
+          "after": "Lối đi dưới cán cờ đổ · +32 linh thạch.",
+          "questId": "master.quest.08.side.01"
+        },
+        {
+          "path": "c.journey.lastFight.combatEvents",
+          "after": {
+            "version": 1,
+            "battleId": "qa-battlefield-side-r18/29/1796967652000",
+            "serial": 4,
+            "sourcePills": 0,
+            "roots": [
+              {
+                "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"action\",1]",
+                "characterId": "qa-battlefield-side-r18",
+                "serial": 1,
+                "kind": "action",
+                "ordinal": 1,
+                "actor": "character",
+                "at": 600,
+                "cues": [
+                  "strike",
+                  "status"
+                ],
+                "casts": []
+              },
+              {
+                "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"action\",2]",
+                "characterId": "qa-battlefield-side-r18",
+                "serial": 2,
+                "kind": "action",
+                "ordinal": 2,
+                "actor": "hostile:0",
+                "at": 900,
+                "cues": [
+                  "strike",
+                  "critical"
+                ],
+                "casts": []
+              },
+              {
+                "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"pulse\",1000]",
+                "characterId": "qa-battlefield-side-r18",
+                "serial": 3,
+                "kind": "pulse",
+                "ordinal": 1000,
+                "actor": "field",
+                "at": 1000,
+                "cues": [],
+                "casts": []
+              },
+              {
+                "id": "[\"qa-battlefield-side-r18\",\"qa-battlefield-side-r18/29/1796967652000\",\"action\",3]",
+                "characterId": "qa-battlefield-side-r18",
+                "serial": 4,
+                "kind": "action",
+                "ordinal": 3,
+                "actor": "character",
+                "at": 1039,
+                "cues": [
+                  "strike"
+                ],
+                "casts": []
+              }
+            ]
+          }
+        }
+      ],
+      "currentFullStateSha256": "cc58b4420d2e27629d16444445dd4a4efae53b2fb3607452ab117709501c225a",
+      "fixturePath": "tests/fixtures/r18-battlefield-side-combat-journal.json",
+      "fixtureSha256": "0aacf72e486a5a80ab6aa2c3890ee8c89309cad437c8f4ce3189492140c504ac"
+    }
+  ]
+}

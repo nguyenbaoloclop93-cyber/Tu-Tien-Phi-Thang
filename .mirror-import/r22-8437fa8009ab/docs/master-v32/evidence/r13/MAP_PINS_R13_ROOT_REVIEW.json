@@ -1,0 +1,30 @@
+{
+  "task_id": "SITE-R13-MAP-PINS-ROOT-REVIEW",
+  "reviewer": "root",
+  "source_sha": "1e6c635ea13cc9defa924e1cb37ca88a9fe90b55",
+  "status": "SCOPED_NO_BLOCKER",
+  "owners": {
+    "dist/ui/map-pins.js": "060ca46949408561909c3394bf61b783677deb1ed33d8b207b685253b690e184",
+    "dist/ui/adventure-views.js": "8ccea9987998d8bd48c2811e1c3305d12279615c1ab039729d817a9c15fefb92",
+    "dist/ui/site-master-views.js": "084cf00d868a4027552e418fd4864147ff8fc6a391be2940d5a09e3a8edb4eff"
+  },
+  "reviewed": [
+    "Exact AREAS55/areaOpen eligibility; no new gameplayIDs,traveltime orunlock",
+    "Existing pref/setPref account scope plus characterkey",
+    "Synchronous toggle/removal and actual readback detect failedpersist",
+    "Explicit hidden-pin cleanup without returning hiddenarea names onread",
+    "Future andoversized prefsread-only afterreview fix",
+    "UIvisit uses existingaction/writerownership; noplayer mutation inpin handlers",
+    "Max100 isgeneralpolicytest; current55catalogdoesnotclaim101naturaldestinations"
+  ],
+  "finding_and_fix": {
+    "before": "raw>8192 returnedwritableemptylist before futureversioncheck; version2rawcouldbe replaced onexplicitpin",
+    "reproduced_by_agent": true,
+    "final": "reasonoversized readOnlytrue;toggleandclearHidden refusepreservingbytes;genericmessage; futureversion>1fence retained",
+    "affected_tests_reused": "64/64PASS including15new; rootdidnotrepeattests"
+  },
+  "limits": [
+    "No actualbrowser/layoutverification yet",
+    "Read-onlycomponentreview; currentglobalmain/STABLE unchanged"
+  ]
+}

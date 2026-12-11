@@ -1,0 +1,84 @@
+{
+  "taskId": "SITE-CULTIVATION-DISPLAY-R22",
+  "status": "COMPONENT_COMPLETED_AND_VERIFIED",
+  "componentCommit": "7804e6b161ce88fbd6d034d81aade3d9e62f6421",
+  "componentTree": "cbbbf8ff6567fd7c5574b845ebdfe42d8c7c6166",
+  "base": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+  "branch": "development/site-r22-cultivation-display",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-r22-cultivation-display",
+  "worktreeClean": true,
+  "rootReportedIntegrationCommit": "9702937",
+  "specIds": [
+    "R4-18-04"
+  ],
+  "files": [
+    "dist/game/cultivation-quote.js",
+    "dist/game/engine.js",
+    "dist/game/pham-gioi/cultivation.js",
+    "dist/ui/cultivate-view.js",
+    "dist/ui/optimization-views.js",
+    "dist/ui/pham-gioi-views.js",
+    "docs/master-v32/SITE_CULTIVATION_DISPLAY_R22.md",
+    "docs/master-v32/SITE_CULTIVATION_DISPLAY_R22_QA.json",
+    "docs/master-v32/evidence/r22-cultivation-display/BEFORE_CAPTURE.json",
+    "docs/master-v32/evidence/r22-cultivation-display/HISTORICAL_PROBE_0b640e0.json",
+    "docs/master-v32/evidence/r22-cultivation-display/HISTORICAL_PROBE_BASE_BINDING.json",
+    "docs/master-v32/evidence/r22-cultivation-display/IMPORT_DEPENDENCY_CHECK.json",
+    "docs/master-v32/evidence/r22-cultivation-display/INDEPENDENT_READ_ONLY_REVIEW.json",
+    "docs/master-v32/evidence/r22-cultivation-display/OWNER_PRESERVATION.json",
+    "docs/master-v32/evidence/r22-cultivation-display/QA_REVIEWED_b97f2b83.json",
+    "docs/master-v32/evidence/r22-cultivation-display/TEST_HISTORY.json",
+    "tests/fixtures/r22-cultivation-display-before.json.gz",
+    "tests/helpers/r22-cultivation-display-fixture.js",
+    "tests/site-r22-cultivation-display.test.js",
+    "tests/site-r22-cultivation-quote.test.js"
+  ],
+  "runtimeHashes": {
+    "dist/game/engine.js": "e9ede8c2a661681cc7fcf7ccc5cf696ef056bde350a0f8efa0c0551062637619",
+    "dist/game/cultivation-quote.js": "2c381cb7a39f88fb14e801d5dad888157ad98ad4c0829b2609547bd32d4b29f2",
+    "dist/game/pham-gioi/cultivation.js": "2e012c1ffbac7589af3f7827cc5783dfcd61fcb2170fe5b27584569c58f7c74f",
+    "dist/ui/cultivate-view.js": "26a031f146d0ffc102cbda31ea96b27cde183e5c6c58397c0d7c375630309775",
+    "dist/ui/pham-gioi-views.js": "526dcc6b61fa35803ea7b026a6a613fc2895724ad15388abac41541daa459cab",
+    "dist/ui/optimization-views.js": "8204e94cc99427a08a19091f7cb8d962753063df37603d634b338cda6f04a5b3"
+  },
+  "qa": {
+    "path": "/workspace/scratch/1f6a0ee39d00/site-r22-cultivation-display/docs/master-v32/SITE_CULTIVATION_DISPLAY_R22_QA.json",
+    "sha256": "90d50644af4aa710f18adc881cb7de7efd1dafbb8fa1b840ac7d5c5787680ed8",
+    "focused": 18,
+    "affected": 195,
+    "affectedIncludesFocused": true,
+    "baseline": {
+      "total": 8,
+      "passed": 3,
+      "failed": 5,
+      "source": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70"
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 486,
+      "imports": 1303,
+      "logSha256": "64509cc771078b13a8108106a3b0f1fc9a57535ca5cbfc939f9575876a1c6c53"
+    },
+    "engineFullStates": 225,
+    "engineTraceFlows": 30,
+    "oldFixturesUnchanged": true
+  },
+  "independentReview": {
+    "path": "/workspace/scratch/1f6a0ee39d00/site-r22-cultivation-display/docs/master-v32/evidence/r22-cultivation-display/INDEPENDENT_READ_ONLY_REVIEW.json",
+    "sha256": "78581360581c2d3f6ca485f54e2b44da6f1d91a451b1ec9096da8647e1ba784f",
+    "status": "SCOPED_NO_BLOCKER_FOUND",
+    "peerReranTests": false
+  },
+  "integrationInstructions": [
+    "Cherry-pick7804e6b onto an R21-compatible source. Root reports the cherry-pick completed as9702937.",
+    "Preserve exact export-only engine hunk; no formula/RNG/save changes.",
+    "Regenerate release metadata/cache to include the new cultivation-quote.js module, then root full gates/browser.",
+    "Keep historical failed baseline evidence; do not copy raw local logs into Git."
+  ],
+  "limits": [
+    "This component has no browser/deployment evidence and is not a release.",
+    "Separate1/7/30-day and investment forecasts are unchanged; current snapshot only.",
+    "No full R4 feature certification claimed."
+  ],
+  "rollback": "Presentation-only revert is compatible with the same saved player data. Retain existing canonical receipt readers and unrelated compatibility guards."
+}

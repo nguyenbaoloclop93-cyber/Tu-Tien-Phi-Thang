@@ -1,0 +1,193 @@
+{
+  "task_id": "R17-MOUNTAIN-COMBAT-JOURNAL-DELTA",
+  "status": "VERIFIED_INDEPENDENT_FULL_STATE_COMPARISON",
+  "baseline_file": "tests/fixtures/site-mountain-side-canonical-before.json",
+  "baseline_file_sha256": "f5010b15d2c3b3f4757a30adb2de3ba7f9255768ee43420bc6f5c3ae2de9747f",
+  "comparison_source": "f4fa765dd24c8328b16bce19eb073c0b1ac8a4e8",
+  "full_diff_count": 31,
+  "quest_log_title_diff": 30,
+  "sole_non_text_path": "/c/journey/lastFight/combatEvents",
+  "journal_sha256": "9cc986b98c21efe5e24259c631a3cd9df2498bbb0f6d9ee0001443c8468c603f",
+  "journal_roots": 1,
+  "exact_old_full_state_after_precise_projection": true,
+  "differences": [
+    {
+      "path": "/c/logs/0/text",
+      "before": "Tạ ơn người giữ vùng · Thanh Vân Sơn · +18 linh thạch.",
+      "after": "Lối quen trong nhật ký · +18 linh thạch."
+    },
+    {
+      "path": "/c/logs/1/text",
+      "before": "Khảo nghiệm địa phương · Thanh Vân Sơn · +18 linh thạch.",
+      "after": "Bảy mươi lăm giây trên dốc · +18 linh thạch."
+    },
+    {
+      "path": "/c/logs/6/text",
+      "before": "Dấu tích được nối lại · Thanh Vân Sơn · +7 linh thạch.",
+      "after": "Năm chiếc nanh cho lượt tuần · +7 linh thạch."
+    },
+    {
+      "path": "/c/logs/7/text",
+      "before": "Tin báo biên lộ · Thanh Vân Sơn · +18 linh thạch.",
+      "after": "Sáu lần qua màn hộ thể · +18 linh thạch."
+    },
+    {
+      "path": "/c/logs/22/text",
+      "before": "Bổ sung kho vật tư · Thanh Vân Sơn · +18 linh thạch.",
+      "after": "Bậc đá giữa rừng tùng · +18 linh thạch."
+    },
+    {
+      "path": "/c/logs/23/text",
+      "before": "Dược liệu cứu thương · Thanh Vân Sơn · +18 linh thạch.",
+      "after": "Giữ đan cho lúc cần · +18 linh thạch."
+    },
+    {
+      "path": "/c/logs/24/text",
+      "before": "Hộ vệ thợ mỏ · Thanh Vân Sơn · +17 linh thạch.",
+      "after": "Nét chữ sau sương lạnh · +17 linh thạch."
+    },
+    {
+      "path": "/c/logs/25/text",
+      "before": "Chuyến thư cuối ngày · Thanh Vân Sơn · +17 linh thạch.",
+      "after": "Cánh trắng bên chiến bia · +17 linh thạch."
+    },
+    {
+      "path": "/c/logs/31/text",
+      "before": "Ghi dấu bốn phương · Thanh Vân Sơn · +7 linh thạch.",
+      "after": "Đếm đủ bốn chiếc nanh · +7 linh thạch."
+    },
+    {
+      "path": "/c/logs/32/text",
+      "before": "Giao quặng hộ thành · Thanh Vân Sơn · +17 linh thạch.",
+      "after": "Năm trận với thạch khôi · +17 linh thạch."
+    },
+    {
+      "path": "/c/logs/45/text",
+      "before": "Nguồn nước dược điền · Thanh Vân Sơn · +17 linh thạch.",
+      "after": "Dừng chân trước Kiếm Bia · +17 linh thạch."
+    },
+    {
+      "path": "/c/logs/46/text",
+      "before": "Vật tư tuần vệ · Thanh Vân Sơn · +17 linh thạch.",
+      "after": "Nhìn núi từ lối dẫn · +17 linh thạch."
+    },
+    {
+      "path": "/c/logs/47/text",
+      "before": "Lời hẹn trưởng lão · Thanh Vân Sơn · +16 linh thạch.",
+      "after": "Lời y sư sau cửa động · +16 linh thạch."
+    },
+    {
+      "path": "/c/logs/48/text",
+      "before": "Lộ trình vân du · Thanh Vân Sơn · +16 linh thạch.",
+      "after": "Giữ nhịp trước Phong Ấn Sứ · +16 linh thạch."
+    },
+    {
+      "path": "/c/logs/56/text",
+      "before": "Canh di tích · Thanh Vân Sơn · +7 linh thạch.",
+      "after": "Ba chiếc nanh theo chuyến · +7 linh thạch."
+    },
+    {
+      "path": "/c/logs/57/text",
+      "before": "Lời chép sử quan · Thanh Vân Sơn · +16 linh thạch.",
+      "after": "Bốn lần chặn yêu thiềm · +16 linh thạch."
+    },
+    {
+      "path": "/c/logs/66/text",
+      "before": "Dấu ấn lưu lạc · Thanh Vân Sơn · +16 linh thạch.",
+      "after": "Nét đồng đi vào lòng núi · +16 linh thạch."
+    },
+    {
+      "path": "/c/logs/68/text",
+      "before": "Bản dập văn bia · Thanh Vân Sơn · +16 linh thạch.",
+      "after": "Đọc chậm bên Kiếm Bia · +16 linh thạch."
+    },
+    {
+      "path": "/c/logs/69/text",
+      "before": "Giữ cửa mạch khoáng · Thanh Vân Sơn · +15 linh thạch.",
+      "after": "Đường thuốc nối bậc mây · +15 linh thạch."
+    },
+    {
+      "path": "/c/logs/70/text",
+      "before": "Vân quặng cổ · Thanh Vân Sơn · +15 linh thạch.",
+      "after": "Bóng ảnh giữa Tùng Lộ · +15 linh thạch."
+    },
+    {
+      "path": "/c/logs/75/text",
+      "before": "Ánh lửa lò rèn · Thanh Vân Sơn · +7 linh thạch.",
+      "after": "Đôi nanh trong phần vật tư · +7 linh thạch."
+    },
+    {
+      "path": "/c/logs/76/text",
+      "before": "Vật tư mở hầm · Thanh Vân Sơn · +15 linh thạch.",
+      "after": "Ba bóng cánh ánh đồng · +15 linh thạch."
+    },
+    {
+      "path": "/c/logs/83/text",
+      "before": "Dập ổ thú phá vườn · Thanh Vân Sơn · +15 linh thạch.",
+      "after": "Nước len dưới rễ tùng · +15 linh thạch."
+    },
+    {
+      "path": "/c/logs/84/text",
+      "before": "Ghi chú người hái thuốc · Thanh Vân Sơn · +15 linh thạch.",
+      "after": "Chớ vội mở bình đan · +15 linh thạch."
+    },
+    {
+      "path": "/c/logs/86/text",
+      "before": "Thuốc cho khách lữ hành · Thanh Vân Sơn · +14 linh thạch.",
+      "after": "Lời núi trong nét khắc · +14 linh thạch."
+    },
+    {
+      "path": "/c/logs/88/text",
+      "before": "Đơn dược điền · Thanh Vân Sơn · +14 linh thạch.",
+      "after": "Bước qua Thiết Vệ · +14 linh thạch."
+    },
+    {
+      "path": "/c/logs/91/text",
+      "before": "Dấu thú bên đường · Thanh Vân Sơn · +7 linh thạch.",
+      "after": "Một chiếc nanh còn nguyên · +7 linh thạch."
+    },
+    {
+      "path": "/c/logs/92/text",
+      "before": "Người gác lối về · Thanh Vân Sơn · +14 linh thạch.",
+      "after": "Dấu sừng trên dốc đá · +14 linh thạch."
+    },
+    {
+      "path": "/c/logs/97/text",
+      "before": "Tin từ bến dịch · Thanh Vân Sơn · +14 linh thạch.",
+      "after": "Nhìn xuống từ Vân Kiều · +14 linh thạch."
+    },
+    {
+      "path": "/c/logs/98/text",
+      "before": "Đường thuốc bình yên · Thanh Vân Sơn · +14 linh thạch.",
+      "after": "Lối về dưới tầng mây · +14 linh thạch."
+    },
+    {
+      "path": "/c/journey/lastFight/combatEvents",
+      "before": {
+        "absent": true
+      },
+      "after": {
+        "version": 1,
+        "battleId": "qa-mountain-side-r17/29/1796967630000",
+        "serial": 1,
+        "sourcePills": 0,
+        "roots": [
+          {
+            "id": "[\"qa-mountain-side-r17\",\"qa-mountain-side-r17/29/1796967630000\",\"action\",1]",
+            "characterId": "qa-mountain-side-r17",
+            "serial": 1,
+            "kind": "action",
+            "ordinal": 1,
+            "actor": "character",
+            "at": 600,
+            "cues": [
+              "strike",
+              "status"
+            ],
+            "casts": []
+          }
+        ]
+      }
+    }
+  ]
+}

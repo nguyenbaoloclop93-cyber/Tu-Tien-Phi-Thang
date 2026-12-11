@@ -1,0 +1,452 @@
+{
+  "taskId": "SITE-R17-GLACIER-SIDE-01",
+  "project": "Tu Tiên Phi Thăng",
+  "status": "COMPONENT_VERIFIED_INTEGRATION_PENDING",
+  "targetIntegration": "R18; existing R17 component filenames retain creation provenance",
+  "baseSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceBinding": "Exact source hashes below; final Git commit contains this evidence and tested source. No release claim.",
+  "branch": "development/site-glacier-side-story-r17",
+  "scope": {
+    "realm": 5,
+    "areaId": "glacier",
+    "canonicalAreaName": "Huyền Băng Cốc",
+    "firstId": "master.quest.05.side.01",
+    "lastId": "master.quest.05.side.30",
+    "count": 30,
+    "allowedFields": [
+      "nameVi",
+      "desc"
+    ],
+    "oldTitlePolicy": "shared sideNames template",
+    "oldDescriptionsPresent": 0,
+    "newTitles": 30,
+    "newDescriptions": 30,
+    "noNewQuestIds": true,
+    "noNewMechanics": true
+  },
+  "runtimeFiles": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 5491,
+      "sha256": "693abcace6cfd1905804e6940568ffa6c6309d358cd133a06c78487055bcd820"
+    },
+    {
+      "path": "dist/game/site-master/glacier-side-story-copy.js",
+      "bytes": 8797,
+      "sha256": "b72a5ec025d5ff206dc2f761dc847a96c577b9e34ad87a27d875c438b5b512cf"
+    }
+  ],
+  "ownedValidationFiles": [
+    {
+      "path": "tests/fixtures/site-glacier-side-baseline.json",
+      "bytes": 19454,
+      "sha256": "de66e883443b15cf24942d876689484649392712649ce8bdc4d472af52332f49"
+    },
+    {
+      "path": "tests/fixtures/site-glacier-side-canonical-before.json",
+      "bytes": 74838,
+      "sha256": "1b8e538df4272e4a05fc40077e813e3a46d68b66cac4a55e074bdcb181e82091"
+    },
+    {
+      "path": "tests/helpers/glacier-side-story-contract.js",
+      "bytes": 2823,
+      "sha256": "b3ec2ac4d34353377145bc57adb1e4dcd7399d3da419dd1631404b240baddc96"
+    },
+    {
+      "path": "tests/helpers/glacier-side-story-fixture.js",
+      "bytes": 4383,
+      "sha256": "416819f6562706243e96beb9f61cc69758f40c0254f9dd600aa779add07bc63b"
+    },
+    {
+      "path": "tests/site-glacier-side-story-copy.test.js",
+      "bytes": 14798,
+      "sha256": "b22d092a937cbcec149d3441fcb0115789889bc2d04a20352f3758ccce727d82"
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "dist/game/site-master/campaign.js",
+      "bytes": 9449,
+      "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "bytes": 20938,
+      "sha256": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/glacier-story-copy.js",
+      "bytes": 5228,
+      "sha256": "cd1ef638969cb620a52156a4e73f8826e9d5526942dc071b5dd35aa112618c60",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/world-catalog.js",
+      "bytes": 9193,
+      "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/combat.js",
+      "bytes": 44121,
+      "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/engine.js",
+      "bytes": 39704,
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "bytes": 42114,
+      "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "bytes": 10481,
+      "sha256": "1aecd0000e9c93e57b952f4090fee05a769f781514769ad17abcdc0e10754cc9",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/systems.js",
+      "bytes": 28227,
+      "sha256": "2ed6d8f61ac1cb824a76646701c445ff80327704f422a70d6dc664e8342dccf1",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/ui/campaign-views.js",
+      "bytes": 7343,
+      "sha256": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 38818,
+      "sha256": "59fefa03be2b7e83efcefcdbb4793261efa89fe4441bd23b751bef11021c8d8c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/sw.js",
+      "bytes": 26178,
+      "sha256": "79a82c396589df8bcd9dea84a39a331d043072531511ed5d62d4d69e45870e73",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/release.json",
+      "bytes": 2559,
+      "sha256": "2d4367ec62a54ebdb906aa3b0439b72a25060e4740f37f389672acd49c9a7f0b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/helpers/seven-chapter-contract.js",
+      "bytes": 4055,
+      "sha256": "4fd2d344f7b66f50c464a3da76748f6773def7151309fbe3f7946e8f8cc28381",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/fixtures/site-seven-chapter-baseline.json",
+      "bytes": 84773,
+      "sha256": "b1c29bfb0854a72c96359fa847360811f9dd7281a23aca5873b17f214af93866",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "baseline": {
+    "capturedBeforeCatalogWrapper": true,
+    "fixtures": [
+      {
+        "path": "tests/fixtures/site-glacier-side-baseline.json",
+        "bytes": 19454,
+        "sha256": "de66e883443b15cf24942d876689484649392712649ce8bdc4d472af52332f49"
+      },
+      {
+        "path": "tests/fixtures/site-glacier-side-canonical-before.json",
+        "bytes": 74838,
+        "sha256": "1b8e538df4272e4a05fc40077e813e3a46d68b66cac4a55e074bdcb181e82091"
+      }
+    ],
+    "actualCalls": "visit/talk/startBattle/advance/startWorldTrial/claimCampaignQuest; prior chapters use provisioned objectives with canonical claims",
+    "syntheticSetup": {
+      "stage": 40,
+      "material": {
+        "id": "mat11",
+        "count": 100
+      },
+      "initialStones": "10000",
+      "previousChapters": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "naturalProgressionCertified": false
+  },
+  "preservation": {
+    "gameplayQuestRows": 550,
+    "mainQuestFullRows": 220,
+    "outsideSideFullRows": 300,
+    "npcFullRows": 200,
+    "trialsFullRows": 110,
+    "areaFullRows": 55,
+    "enemyFullRows": 300,
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "schemaChanged": false,
+    "unknownCharacterFieldPreserved": true,
+    "rawEnvelopeImportPreviewPure": true,
+    "actualBattleKills": 20,
+    "actualTrialBattles": 9,
+    "canonicalSideClaims": 30,
+    "canonicalSideRewardStones": 675,
+    "duplicateClaimsTested": 30,
+    "wholeStateDiffCount": 30,
+    "wholeStateDiffPaths": "c.logs.N.text only",
+    "projectionRequiresApprovedTitlesExactSuffixAndExactly30Changes": true,
+    "newChapter5EndingProof": false
+  },
+  "deliveryGuards": {
+    "realKey": "mat11",
+    "rows": 5,
+    "validSaveCases": [
+      "insufficient count",
+      "journey.locked via markItem",
+      "journey.bagStars via markItem favorite",
+      "Master reserve6 when surplus5",
+      "OPT reserve6 when surplus5"
+    ],
+    "exactBoundaryReserve": 5,
+    "allRejectionsFullStateNoChange": true,
+    "allAcceptedDebitsExact": true,
+    "rngPreserved": true,
+    "invalidTradeFavoriteIsNegativeReaderTestOnly": true
+  },
+  "ui": {
+    "runtimeChanged": false,
+    "actualCampaignPanel": true,
+    "descriptionOnceActiveAndHistory": true,
+    "rendererPure": true,
+    "oldHtmlParityExceptApprovedText": true,
+    "hostileStringsEscapedInActualRendererBody": true,
+    "actualControllerClaims": 30,
+    "strictDraftWriter": true,
+    "actualIndexedDB": false
+  },
+  "commands": {
+    "baseline": "node --test --test-reporter=tap tests/site-glacier-side-story-copy.test.js (original catalog before wrapper)",
+    "focused": "node --test --test-reporter=tap tests/site-glacier-side-story-copy.test.js",
+    "affected": "node --test --test-reporter=tap tests/site-glacier-side-story-copy.test.js tests/master-campaign.test.js tests/site-campaign-receipts.test.js tests/site-story-endpoints.test.js",
+    "historical": "node --test --test-reporter=tap tests/site-seven-chapter-copy.test.js",
+    "lint": "npm run lint"
+  },
+  "testLogs": [
+    {
+      "file": "baseline-before-wrapper.tap",
+      "localOnly": true,
+      "bytes": 11483,
+      "sha256": "c6dfd57ebf27ef9db35fbe4593465d8286e5282414236587e796a6fd3352c9b8",
+      "role": "final suite before wrapper; missing authored runtime text",
+      "summary": {
+        "tests": 13,
+        "pass": 9,
+        "fail": 4,
+        "skipped": 0,
+        "duration_ms": 2006.296261
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "candidate-focused.tap",
+      "localOnly": true,
+      "bytes": 3768,
+      "sha256": "034166e157f0c7fdb9ddd17c091f6c47e02d147da061daa282c345f73541de2b",
+      "role": "final candidate focused",
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 4899.263659
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "affected.tap",
+      "localOnly": true,
+      "bytes": 10145,
+      "sha256": "500d0d3301e85faa920b9816c70d3713c9083d674eb47d61afb1449b8fc5f60e",
+      "role": "final candidate affected; includes focused",
+      "summary": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 4640.146996
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "historical-main-contract.tap",
+      "localOnly": true,
+      "bytes": 11454,
+      "sha256": "161f7d3d5194932561d1026932705ef03c82749c5e408f790576402d9117491c",
+      "role": "unchanged historical seven-main chapter tests; common text adapter pending",
+      "summary": {
+        "tests": 26,
+        "pass": 24,
+        "fail": 2,
+        "skipped": 0,
+        "duration_ms": 3928.1332
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "lint.log",
+      "localOnly": true,
+      "bytes": 286,
+      "sha256": "e2d9d093b29ac25514611ed6625ffce85ee37c910bd7d01705b1ced448fd000b",
+      "role": "final source lint",
+      "summary": {},
+      "reporter": "text"
+    },
+    {
+      "file": "case-sensitive-draft-candidate-focused.tap",
+      "localOnly": true,
+      "bytes": 4691,
+      "sha256": "7d04cbf305e7855c4d094aba41ddacf70ade4044f89293c279d4c447aa2ed3f0",
+      "role": "retained QA-only draft failure after editorial changed chồn to sentence-initial Chồn",
+      "summary": {
+        "tests": 13,
+        "pass": 12,
+        "fail": 1,
+        "skipped": 0,
+        "duration_ms": 2202.826215
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "case-sensitive-draft-affected.tap",
+      "localOnly": true,
+      "bytes": 11075,
+      "sha256": "6df835159cecadc13cbe16cf4ccfe074ca7fe53c19762d233a7d13fbab11654e",
+      "role": "same retained QA-only capitalization failure in affected suite",
+      "summary": {
+        "tests": 37,
+        "pass": 36,
+        "fail": 1,
+        "skipped": 0,
+        "duration_ms": 2906.783331
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "pre-editorial-candidate-focused.tap",
+      "localOnly": true,
+      "bytes": 3764,
+      "sha256": "1790545d81a3eee96930237c656649b5abed46de2841eb6fcf8640a08381178d",
+      "role": "initial prose focused result before independent editorial revision",
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 1939.471298
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "pre-editorial-affected.tap",
+      "localOnly": true,
+      "bytes": 10141,
+      "sha256": "f5ba32bfae424ad320e35ca392d5cfaa3c55aeb1d6137e3c45bf817f08414ebf",
+      "role": "initial prose affected result before independent editorial revision",
+      "summary": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 3601.942653
+      },
+      "reporter": "tap"
+    }
+  ],
+  "lint": {
+    "status": "PASS",
+    "modules": 363,
+    "relativeImports": 1251
+  },
+  "editorialReview": {
+    "status": "VERIFIED_SCOPED_READ_ONLY",
+    "reviewer": "root",
+    "sampleCount": 6,
+    "total": 30,
+    "sampleIds": [
+      "master.quest.05.side.04",
+      "master.quest.05.side.06",
+      "master.quest.05.side.15",
+      "master.quest.05.side.21",
+      "master.quest.05.side.23",
+      "master.quest.05.side.29"
+    ],
+    "blockingFindings": [],
+    "receipt": {
+      "path": "docs/master-v32/evidence/glacier-side-r17/ROOT_EDITORIAL_REVIEW.json",
+      "bytes": 2447,
+      "sha256": "9248f0541342e34d3cc281137b304f046125fb1b0b0d8927cda5b930f7bfe897"
+    }
+  },
+  "evidence": [
+    {
+      "path": "docs/master-v32/evidence/glacier-side-r17/BASELINE_SOURCE_BINDING.json",
+      "bytes": 1967,
+      "sha256": "845872be023b515d9be94ca9988f71329488180802f3127147722c9311545967"
+    },
+    {
+      "path": "docs/master-v32/evidence/glacier-side-r17/CANONICAL_TARGETS.json",
+      "bytes": 131755,
+      "sha256": "e71948a33390e0fe51764bfc60f5097378d1c555d8743c132d1d9af679393fdc"
+    },
+    {
+      "path": "docs/master-v32/evidence/glacier-side-r17/CANONICAL_BEFORE_AFTER_DELTA.json",
+      "bytes": 7714,
+      "sha256": "9053a62c5ef3d6382c334c768f8939e22c3c43aab7ad56f7e828379edc961dd2"
+    }
+  ],
+  "integration": {
+    "status": "PENDING",
+    "owner": "root",
+    "historicalContractFailure": {
+      "tests": [
+        "reused140 text records retain550 mechanics,410 full outside rows,our80 earlier mains and200 NPCs",
+        "historical projection refuses unverified gameplay,priorValley or scopedtext changes before normalization"
+      ],
+      "anchor": "tests/helpers/seven-chapter-contract.js:assertSevenChapterPreservation",
+      "assertion": "all410 outside records retained",
+      "cause": "approved30 glacier side presentation delta is included in immutable historical full-record hash; second negative test stops at same gate before its expected projection error",
+      "currentResult": "24 PASS /2 FAIL",
+      "expectedGoldenChanged": false
+    },
+    "needed": [
+      "Extend independently verified common side-text projection to glacier; keep all old goldens unchanged",
+      "If combat producer is present, prove exact optional final-battle journal delta before normalizing that field in new canonical full-state fixture",
+      "Run combined Node/build/cache/browser against final immutable integration source"
+    ],
+    "browser": "PENDING",
+    "build": "PENDING_ROOT",
+    "release": "NOT_RELEASED"
+  },
+  "provenanceNotes": [
+    "Baseline fixtures captured from exact116 before connecting the module. Final suite also reran with the byte-identical original catalog before wrapper and then candidate.",
+    "No raw logs committed; named summaries and hashes retained.",
+    "Initial prose13/13+37/37 passed. Root requested two nonmechanical editorial corrections; final Chồn sentence capitalization exposed a case-sensitive QA species assertion. Preserved failing draft12/13 and36/37; corrected assertion to case-insensitive species match without runtime workaround.",
+    "Only this region30 was authored; outside300 side records are preserved, not certified authored.",
+    "Canonical mat11 Quỷ Vụ Sa retained despite glacier theme; no replacement cold material or effect invented.",
+    "Bạch Tuyết Điêu is snowstoat, not a bird; Tuyết Thứu75second trial and source beak/snow imagery retained.",
+    "Final logs reach bounded180 but retain all30 side-claim messages; every non-text field still compared."
+  ]
+}

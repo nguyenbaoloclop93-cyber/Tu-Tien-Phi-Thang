@@ -1,0 +1,21 @@
+{
+  "task_id": "R14-AUDIO-HARNESS-ROOT-REVIEW",
+  "status": "VERIFIED_SOURCE_REVIEW_ONLY",
+  "reviewed_at": "2026-12-11T05:43:18.676321+00:00",
+  "source_file_sha256": "d3185100d43ffaea9ed6352049c3a5b93ce6e21f6fda748197e87315b9a9441f",
+  "findings": [
+    "Synthetic account namespace and real IndexedDB fixture are isolated by a fresh run ID; no storage clearing.",
+    "Native AudioContext proxy returns original objects/results and records native calls without replacing isTrusted or audio policy.",
+    "Actual app holds read-only mode under a renewed synthetic host writer lease; raw envelope equality excludes lease metadata writes.",
+    "Positive enable/preview/mute/focus/visibility/pagehide phases require native trusted input/events; programmatic clicks are negative controls.",
+    "App settings node identity, unfinished form value and focus are checked across panel updates; future preference remains exact.",
+    "Source and harness are matched before prepare and again at completion; report uses exclusive create and preserves first failure."
+  ],
+  "mandatory_operator_check": "Before any prepare/Run, compare browser metadata source, main/audio harness hashes, direct runtime digest and fresh namespace to frozen checkout. A matching HEAD alone does not certify dirty source bytes.",
+  "not_claimed": [
+    "Actual native browser execution",
+    "Physical audibility",
+    "Physical mobile device validation",
+    "Full account switch"
+  ]
+}

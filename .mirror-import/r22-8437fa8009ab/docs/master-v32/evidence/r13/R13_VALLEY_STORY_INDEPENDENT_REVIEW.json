@@ -1,0 +1,88 @@
+{
+  "kind": "R13_VALLEY_STORY_INDEPENDENT_READ_ONLY_REVIEW",
+  "componentSHA": "fd75d313b8f5da1814b31c38f1a9d34996611c3e",
+  "baseSHA": "0f146fd28c549493a5b3a6b142d186f956a7ce1d",
+  "status": "NO_BLOCKER_FOUND_IN_REVIEWED_SCOPE",
+  "reviewer": "release_audit",
+  "methods": [
+    "Read exact commit diff and20 literal texts.",
+    "Read all six new tests, new preservation contract and historical projection chain.",
+    "Read actual imported catalog records for twenty realm3 targets, NPC/area names, rewards and both trials. No gameplay mutation or test suite executed."
+  ],
+  "findings": [
+    {
+      "area": "Runtime scope",
+      "result": "Only20 existing main quest presentation overrides; four legacy descriptions plus16 campaign names/descriptions. Both catalog wrappers preserve all existing fields and freeze output. No action/reader/save schema/economy changes."
+    },
+    {
+      "area": "Canonical targets",
+      "result": "Mạc An at Bờ Trạch Lộ; Mạc Lan/Mạc Tâm at Đầm Huyết Liên; Mạc Khôi at Hang Hổ Phách; Mạc Ấn/Mạc Trận/Mạc Hạc at Trụ Tam Xà; Mạc Thanh at Bờ Trạch Lộ agree with actual NPC/area catalog."
+    },
+    {
+      "area": "Enemy/trial facts",
+      "result": "Legacy mossadder goal3, campaign mossadder/talonboar goal2, hydra narrative agrees with three elemental streams/venom/frost metadata. Scout and swift use Thiết Vệ and Viêm Sư Vạn Thú Cốc at Bờ Trạch Lộ; swift is60000ms as stated. Existing chapter label Thái Cổ Bí Cảnh retained."
+    },
+    {
+      "area": "Canonical completion",
+      "result": "Source endpoint remains master.quest.03.main.20. New tests retain .04-not-end,612 total stones, prior0/1/2 proof and replay refusal using canonical handlers/strict reader. This is source/test review, not new browser evidence."
+    },
+    {
+      "area": "Historical contracts",
+      "result": "assertMountainQuestPreservation invokes assertValleyQuestPreservation before projecting only selected original valley rows. Forest invokes mountain proof; village invokes forest proof; quest-pin historical comparison invokes mountain proof. Old baseline files are not modified by the commit."
+    },
+    {
+      "area": "New preservation gate",
+      "result": "New contract checks550 unique IDs and nonpresentation mechanics,530 full outside rows,60 earlier authored rows,200 NPC records and counts220/330/200/55/110; per-row comparison permits only scoped description/name changes."
+    }
+  ],
+  "nonblockingNotes": [
+    {
+      "path": "tests/helpers/valley-story-contract.js",
+      "note": "One assertion message says village and forest for earlier60, while its realm<3 predicate correctly covers village,forest,mountain. This is wording only; no coverage gap."
+    }
+  ],
+  "fixtureLimits": [
+    "Stage9 and prior chapter objectives are provisioned; actual claim handlers and strict Save8 reader are used.",
+    "No actual IndexedDB/mobile render performed in this review; future integrated R13 source requires browser evidence.",
+    "Owner76 affected passes are read as existing evidence, not rerun or newly claimed."
+  ],
+  "files": [
+    {
+      "path": "dist/game/site-master/valley-story-copy.js",
+      "sha256": "2250d0cbe5113482c6d9d96ec43f0e64af51c186933e18fb2f91d3e5e0f50a98"
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "sha256": "16ebefdfedf52010acfe4c5ceeee988fcc420e2470cdd85fa25b14555207b096"
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "sha256": "0ee0e8081ce01d2b5252149cef2364d968d1f96955836272839bae89b685ac45"
+    },
+    {
+      "path": "tests/helpers/valley-story-contract.js",
+      "sha256": "42daab12fadbebe7bb9ed22f1c45c5f26c6e276be7cf5b90e2d964ca1481ce8d"
+    },
+    {
+      "path": "tests/helpers/mountain-story-contract.js",
+      "sha256": "f9a3e53ea47dc68a8fa70e7c5474fb672e983b7f37c5eaed23afbd2539a07662"
+    },
+    {
+      "path": "tests/helpers/forest-story-contract.js",
+      "sha256": "593d97d72d338f18d31f884b6ee8cb9ded431c973df8d91b15a81fa180309ccf"
+    },
+    {
+      "path": "tests/helpers/village-story-contract.js",
+      "sha256": "da3409814210cbb2e1f05bf8bf0a22313865f9bf7ef9ed765a736ad9e7b3ca7b"
+    },
+    {
+      "path": "tests/site-valley-story-copy.test.js",
+      "sha256": "0118f6c24c0ce1a08a54b2cb5df605fe23cdc891a181d3352d9e638d828da2d6"
+    },
+    {
+      "path": "tests/fixtures/site-valley-story-baseline.json",
+      "sha256": "bedff273fcec97f21c9f82569319d260c4aa5c5694ce8a3a05037a0d6cff672c"
+    }
+  ],
+  "worktreeUnchanged": true
+}

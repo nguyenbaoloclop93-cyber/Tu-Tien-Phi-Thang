@@ -1,0 +1,167 @@
+{
+  "baseSha": "118c7060524e4315656d3d1faa4189d51efcf03e",
+  "candidateSha": "2446467dce055fef836c8a1ce9db490d2781e021",
+  "historicalFixtureSource": "c9015d03bc3fc14dd35ce61784fc988395070a06",
+  "fixturePath": "tests/fixtures/remaining-material-positive.json",
+  "fixtureSHA256": "195dee32eae026816a18d5e08a2eaa7ddf28addaa73dcd9ffa279c93bac7b6d7",
+  "fixtureBytesUnchanged": true,
+  "sourceBinding": "Compared exact before/after full states by executing the same real act helper in the frozen R14 and core-only candidate module trees. No expected hash changed.",
+  "rows": [
+    {
+      "name": "plain food",
+      "op": "feed",
+      "baselineReaderValid": true,
+      "candidateReaderValid": true,
+      "immutableBeforeHash": "2942576f70da6917b08c1c79eee40624c1f998da85f97b53405a8d307ccf7ae5",
+      "immutableAfterHash": "dbe28c6451540a0358b5b39b05ccda2af06b0ae176db62fd795c83446c051f79",
+      "baselineAfterHash": "dbe28c6451540a0358b5b39b05ccda2af06b0ae176db62fd795c83446c051f79",
+      "candidateAfterHash": "dbe28c6451540a0358b5b39b05ccda2af06b0ae176db62fd795c83446c051f79",
+      "projectedCandidateHash": "dbe28c6451540a0358b5b39b05ccda2af06b0ae176db62fd795c83446c051f79",
+      "changes": []
+    },
+    {
+      "name": "plain legacy egg",
+      "op": "egg",
+      "baselineReaderValid": true,
+      "candidateReaderValid": true,
+      "immutableBeforeHash": "f6710ff1aca7b68f1cdba3bc9bf2101d148a950d0ebfa7a6be9c1894b5fd7941",
+      "immutableAfterHash": "9f8bc511bbae7812685ec5319672f9ce9edcf0e28d7e75df5727e3633db02c5e",
+      "baselineAfterHash": "9f8bc511bbae7812685ec5319672f9ce9edcf0e28d7e75df5727e3633db02c5e",
+      "candidateAfterHash": "9f8bc511bbae7812685ec5319672f9ce9edcf0e28d7e75df5727e3633db02c5e",
+      "projectedCandidateHash": "9f8bc511bbae7812685ec5319672f9ce9edcf0e28d7e75df5727e3633db02c5e",
+      "changes": []
+    },
+    {
+      "name": "first novice gate",
+      "op": "breakthrough",
+      "baselineReaderValid": true,
+      "candidateReaderValid": true,
+      "immutableBeforeHash": "959762fd85f6ad0b4688bdaf123d676a447bbabcf43f1f0bf732b41390888d4d",
+      "immutableAfterHash": "2110411329d9df1ab64a80af993211b6aa5fa37af44417a261ce18f27345b816",
+      "baselineAfterHash": "2110411329d9df1ab64a80af993211b6aa5fa37af44417a261ce18f27345b816",
+      "candidateAfterHash": "84b2ba36d5aca283b0ff49aa982236341f3a2ee9f3b24f236fa7de2f06956882",
+      "projectedCandidateHash": "2110411329d9df1ab64a80af993211b6aa5fa37af44417a261ce18f27345b816",
+      "changes": [
+        {
+          "path": "/dao/breakthroughs",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": {
+            "version": 1,
+            "revision": 1,
+            "serial": 1,
+            "stabilizedSerial": 0,
+            "prepared": null,
+            "receipts": [
+              {
+                "id": "break/1",
+                "ownerId": "86121019-f25d-4799-898c-c582258933e4",
+                "serial": 1,
+                "revision": 1,
+                "preparedRevision": null,
+                "at": 1796967600000,
+                "minGrade": 1,
+                "signature": "[\"86121019-f25d-4799-898c-c582258933e4\",0,0,1,\"quick\",{\"stage\":1,\"realmLevel\":1},true,false,\"100000\",0,100,0.05,true,true,[{\"id\":\"herb\",\"count\":1,\"pool\":\"counted\",\"grade\":null,\"mark\":null}]]",
+                "from": {
+                  "stage": 0,
+                  "level": 0
+                },
+                "to": {
+                  "stage": 1,
+                  "level": 1
+                },
+                "success": true,
+                "spent": {
+                  "qi": "0",
+                  "stones": "0",
+                  "items": {
+                    "herb": 1
+                  },
+                  "inputs": [
+                    {
+                      "id": "herb",
+                      "count": 1,
+                      "pool": "counted",
+                      "grade": null,
+                      "mark": null
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "two-material novice gate",
+      "op": "breakthrough",
+      "baselineReaderValid": true,
+      "candidateReaderValid": true,
+      "immutableBeforeHash": "ef2c2ef500360d1ecaf98af55bfa4d74f900b69cc41a82dda5b6e8d6b4e7e588",
+      "immutableAfterHash": "38a3bc9c8c8900cc8f94bbdd90bd0c5d404883f14c708a927fc992fc353ae08b",
+      "baselineAfterHash": "38a3bc9c8c8900cc8f94bbdd90bd0c5d404883f14c708a927fc992fc353ae08b",
+      "candidateAfterHash": "ef94274537ccbe90d936dd1a8b92bd23c75d2e1fa0adaa890545cb4544f7aa11",
+      "projectedCandidateHash": "38a3bc9c8c8900cc8f94bbdd90bd0c5d404883f14c708a927fc992fc353ae08b",
+      "changes": [
+        {
+          "path": "/dao/breakthroughs",
+          "beforePresent": false,
+          "afterPresent": true,
+          "after": {
+            "version": 1,
+            "revision": 1,
+            "serial": 1,
+            "stabilizedSerial": 0,
+            "prepared": null,
+            "receipts": [
+              {
+                "id": "break/1",
+                "ownerId": "f3fc6653-0754-40f8-81b7-2cb062c775c7",
+                "serial": 1,
+                "revision": 1,
+                "preparedRevision": null,
+                "at": 1796967600000,
+                "minGrade": 1,
+                "signature": "[\"f3fc6653-0754-40f8-81b7-2cb062c775c7\",1,8,1,\"quick\",{\"stage\":1,\"realmLevel\":9},true,true,\"288660\",0,100,0.05,true,true,[{\"id\":\"mat01\",\"count\":3,\"pool\":\"counted\",\"grade\":null,\"mark\":null},{\"id\":\"herb\",\"count\":1,\"pool\":\"counted\",\"grade\":null,\"mark\":null}]]",
+                "from": {
+                  "stage": 1,
+                  "level": 8
+                },
+                "to": {
+                  "stage": 1,
+                  "level": 9
+                },
+                "success": true,
+                "spent": {
+                  "qi": "0",
+                  "stones": "0",
+                  "items": {
+                    "herb": 1,
+                    "mat01": 3
+                  },
+                  "inputs": [
+                    {
+                      "id": "mat01",
+                      "count": 3,
+                      "pool": "counted",
+                      "grade": null,
+                      "mark": null
+                    },
+                    {
+                      "id": "herb",
+                      "count": 1,
+                      "pool": "counted",
+                      "grade": null,
+                      "mark": null
+                    }
+                  ]
+                }
+              }
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

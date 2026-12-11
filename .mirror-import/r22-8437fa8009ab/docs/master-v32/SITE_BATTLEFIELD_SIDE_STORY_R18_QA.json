@@ -1,0 +1,400 @@
+{
+  "taskId": "SITE-R18-BATTLEFIELD-SIDE-01",
+  "project": "Tu Tiên Phi Thăng",
+  "status": "COMPONENT_VERIFIED_INTEGRATION_PENDING",
+  "baseSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceBinding": "Exact source hashes below; final Git commit contains this evidence and tested source. No release claim.",
+  "branch": "development/site-battlefield-side-story-r18",
+  "scope": {
+    "realm": 8,
+    "areaId": "battlefield",
+    "canonicalAreaName": "Thượng Cổ Chiến Trường",
+    "firstId": "master.quest.08.side.01",
+    "lastId": "master.quest.08.side.30",
+    "count": 30,
+    "allowedFields": [
+      "nameVi",
+      "desc"
+    ],
+    "oldTitlePolicy": "shared sideNames template",
+    "oldDescriptionsPresent": 0,
+    "newTitles": 30,
+    "newDescriptions": 30,
+    "noNewQuestIds": true,
+    "noNewMechanics": true
+  },
+  "runtimeFiles": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 5503,
+      "sha256": "be79494a125203c109f5d2a09b83a7494feea2411382e5a9b973f7135e86a77c"
+    },
+    {
+      "path": "dist/game/site-master/battlefield-side-story-copy.js",
+      "bytes": 8951,
+      "sha256": "692bb929d5e5da8e71fd824084bc6081067a9e0317d2824e01e977070fc25f5b"
+    }
+  ],
+  "ownedValidationFiles": [
+    {
+      "path": "tests/fixtures/site-battlefield-side-baseline.json",
+      "bytes": 20184,
+      "sha256": "f7bf5ee59c967a0983e6aeac002da0fe6ca789710fb07b395ef1328beab235b2"
+    },
+    {
+      "path": "tests/fixtures/site-battlefield-side-canonical-before.json",
+      "bytes": 83607,
+      "sha256": "0434cc8ba498a765af4964bb740ceab51de3526f36784cc4ced3a28054508ade"
+    },
+    {
+      "path": "tests/helpers/battlefield-side-story-contract.js",
+      "bytes": 2919,
+      "sha256": "fe7fe97536582bd4d701335209ad83c3221bca16328b4db8ecfd26012f986af5"
+    },
+    {
+      "path": "tests/helpers/battlefield-side-story-fixture.js",
+      "bytes": 4468,
+      "sha256": "ce7c2ef3518abcd69e777fcfc9f4a2bc1c0dd2377fa450e09a7b8c06cf629290"
+    },
+    {
+      "path": "tests/site-battlefield-side-story-copy.test.js",
+      "bytes": 15200,
+      "sha256": "b0b4a28c744b541e17e40678423a93c5c2c92d600b48baccbf742c92fa27ed30"
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "dist/game/site-master/campaign.js",
+      "bytes": 9449,
+      "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "bytes": 20938,
+      "sha256": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/battlefield-story-copy.js",
+      "bytes": 5396,
+      "sha256": "30cd1c40fb19ec7b29aec035a42c1d65fededdc75ab979d845f47bb75162d9d3",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/world-catalog.js",
+      "bytes": 9193,
+      "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/combat.js",
+      "bytes": 44121,
+      "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/engine.js",
+      "bytes": 39704,
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "bytes": 42114,
+      "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "bytes": 10481,
+      "sha256": "1aecd0000e9c93e57b952f4090fee05a769f781514769ad17abcdc0e10754cc9",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/systems.js",
+      "bytes": 28227,
+      "sha256": "2ed6d8f61ac1cb824a76646701c445ff80327704f422a70d6dc664e8342dccf1",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/ui/campaign-views.js",
+      "bytes": 7343,
+      "sha256": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 38818,
+      "sha256": "59fefa03be2b7e83efcefcdbb4793261efa89fe4441bd23b751bef11021c8d8c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/sw.js",
+      "bytes": 26178,
+      "sha256": "79a82c396589df8bcd9dea84a39a331d043072531511ed5d62d4d69e45870e73",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/release.json",
+      "bytes": 2559,
+      "sha256": "2d4367ec62a54ebdb906aa3b0439b72a25060e4740f37f389672acd49c9a7f0b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/helpers/seven-chapter-contract.js",
+      "bytes": 4055,
+      "sha256": "4fd2d344f7b66f50c464a3da76748f6773def7151309fbe3f7946e8f8cc28381",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/fixtures/site-seven-chapter-baseline.json",
+      "bytes": 84773,
+      "sha256": "b1c29bfb0854a72c96359fa847360811f9dd7281a23aca5873b17f214af93866",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "baseline": {
+    "capturedBeforeCatalogWrapper": true,
+    "fixtures": [
+      {
+        "path": "tests/fixtures/site-battlefield-side-baseline.json",
+        "bytes": 20184,
+        "sha256": "f7bf5ee59c967a0983e6aeac002da0fe6ca789710fb07b395ef1328beab235b2"
+      },
+      {
+        "path": "tests/fixtures/site-battlefield-side-canonical-before.json",
+        "bytes": 83607,
+        "sha256": "0434cc8ba498a765af4964bb740ceab51de3526f36784cc4ced3a28054508ade"
+      }
+    ],
+    "actualCalls": "visit/talk/startBattle/advance/startWorldTrial/claimCampaignQuest; prior chapters use provisioned objectives with canonical claims",
+    "syntheticSetup": {
+      "stage": 40,
+      "material": {
+        "id": "mat17",
+        "count": 100
+      },
+      "initialStones": "10000",
+      "previousChapters": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ]
+    },
+    "naturalProgressionCertified": false
+  },
+  "preservation": {
+    "gameplayQuestRows": 550,
+    "mainQuestFullRows": 220,
+    "outsideSideFullRows": 300,
+    "npcFullRows": 200,
+    "trialsFullRows": 110,
+    "areaFullRows": 55,
+    "enemyFullRows": 300,
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "schemaChanged": false,
+    "unknownCharacterFieldPreserved": true,
+    "rawEnvelopeImportPreviewPure": true,
+    "actualBattleKills": 20,
+    "actualTrialBattles": 9,
+    "canonicalSideClaims": 30,
+    "canonicalSideRewardStones": 915,
+    "duplicateClaimsTested": 30,
+    "wholeStateDiffCount": 30,
+    "wholeStateDiffPaths": "c.logs.N.text only",
+    "projectionRequiresApprovedTitlesExactSuffixAndExactly30Changes": true,
+    "actualEliteKills": {
+      "id": "battlefield_elite_2",
+      "count": 6,
+      "rank": "elite",
+      "scope": "side enemyDefeated objectives; trial battles counted separately"
+    },
+    "newChapter8EndingProof": false
+  },
+  "deliveryGuards": {
+    "realKey": "mat17",
+    "rows": 5,
+    "validSaveCases": [
+      "insufficient count",
+      "journey.locked via markItem",
+      "journey.bagStars via markItem favorite",
+      "Master reserve6 when surplus5",
+      "OPT reserve6 when surplus5"
+    ],
+    "exactBoundaryReserve": 5,
+    "allRejectionsFullStateNoChange": true,
+    "allAcceptedDebitsExact": true,
+    "rngPreserved": true,
+    "invalidTradeFavoriteIsNegativeReaderTestOnly": true
+  },
+  "ui": {
+    "runtimeChanged": false,
+    "actualCampaignPanel": true,
+    "descriptionOnceActiveAndHistory": true,
+    "rendererPure": true,
+    "oldHtmlParityExceptApprovedText": true,
+    "hostileStringsEscapedInActualRendererBody": true,
+    "actualControllerClaims": 30,
+    "strictDraftWriter": true,
+    "actualIndexedDB": false
+  },
+  "commands": {
+    "baseline": "node --test --test-reporter=tap tests/site-battlefield-side-story-copy.test.js (before wrapper)",
+    "focused": "node --test --test-reporter=tap tests/site-battlefield-side-story-copy.test.js",
+    "affected": "node --test --test-reporter=tap tests/site-battlefield-side-story-copy.test.js tests/master-campaign.test.js tests/site-campaign-receipts.test.js tests/site-story-endpoints.test.js",
+    "historical": "node --test --test-reporter=tap tests/site-seven-chapter-copy.test.js",
+    "lint": "npm run lint"
+  },
+  "testLogs": [
+    {
+      "file": "baseline-before-wrapper.tap",
+      "localOnly": true,
+      "bytes": 11671,
+      "sha256": "e2a303f10ea276b07a26b24861bf387fcd5aa7acfe04f6771e64c2392a7da7bc",
+      "role": "same13test suite before wrapper; missing authored runtime text",
+      "summary": {
+        "tests": 13,
+        "pass": 9,
+        "fail": 4,
+        "skipped": 0,
+        "duration_ms": 2176.523534
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "candidate-focused.tap",
+      "localOnly": true,
+      "bytes": 3779,
+      "sha256": "01cfa5ac6873f9b2b6477f0c9da5a6f47deb43dd10afe0b870a19d7815e6c2c7",
+      "role": "candidate focused",
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 2065.928631
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "affected.tap",
+      "localOnly": true,
+      "bytes": 10157,
+      "sha256": "0132ad2ec1ed3fa0fcd3694a5ab33f40bfe248c031e84d641e160d509f41f59a",
+      "role": "candidate affected; includes focused",
+      "summary": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 3619.133787
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "historical-main-contract.tap",
+      "localOnly": true,
+      "bytes": 11486,
+      "sha256": "a07b6ce7b3fadf85469b5f469aca72d98b480f71db8026ae476ba36556a0dd4c",
+      "role": "historical seven-main chapter suite; common text adapter pending",
+      "summary": {
+        "tests": 26,
+        "pass": 24,
+        "fail": 2,
+        "skipped": 0,
+        "duration_ms": 2473.503665
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "lint.log",
+      "localOnly": true,
+      "bytes": 286,
+      "sha256": "e2d9d093b29ac25514611ed6625ffce85ee37c910bd7d01705b1ced448fd000b",
+      "role": "source lint",
+      "summary": {},
+      "reporter": "text"
+    }
+  ],
+  "lint": {
+    "status": "PASS",
+    "modules": 363,
+    "relativeImports": 1251
+  },
+  "editorialReview": {
+    "status": "VERIFIED_SCOPED_READ_ONLY",
+    "reviewer": "root",
+    "sampleCount": 6,
+    "total": 30,
+    "sampleIds": [
+      "master.quest.08.side.04",
+      "master.quest.08.side.06",
+      "master.quest.08.side.15",
+      "master.quest.08.side.21",
+      "master.quest.08.side.27",
+      "master.quest.08.side.29"
+    ],
+    "blockingFindings": [],
+    "receipt": {
+      "path": "docs/master-v32/evidence/battlefield-side-r18/ROOT_EDITORIAL_REVIEW.json",
+      "bytes": 2016,
+      "sha256": "66a26d21360d27c9e8bf74bbb051a9727a4dd01a9d66a569bfc156889155f95b"
+    }
+  },
+  "evidence": [
+    {
+      "path": "docs/master-v32/evidence/battlefield-side-r18/BASELINE_SOURCE_BINDING.json",
+      "bytes": 1979,
+      "sha256": "39c9dfd946a03938c2f14347d6fc8da93dfe933f7d142438beb26bda94fadf91"
+    },
+    {
+      "path": "docs/master-v32/evidence/battlefield-side-r18/CANONICAL_TARGETS.json",
+      "bytes": 98268,
+      "sha256": "02c6add221ec5f956f93a6b0c29ff32736146dafd61627deeb55e7d2637b1875"
+    },
+    {
+      "path": "docs/master-v32/evidence/battlefield-side-r18/CANONICAL_BEFORE_AFTER_DELTA.json",
+      "bytes": 8179,
+      "sha256": "428d723e7fcbb89f9da5455c208858a7c79be97c70803881a0bb9d0f69f9d7a4"
+    }
+  ],
+  "integration": {
+    "status": "PENDING",
+    "owner": "root",
+    "historicalContractFailure": {
+      "tests": [
+        "reused140 text records retain550 mechanics,410 full outside rows,our80 earlier mains and200 NPCs",
+        "historical projection refuses unverified gameplay,priorValley or scopedtext changes before normalization"
+      ],
+      "anchor": "tests/helpers/seven-chapter-contract.js:assertSevenChapterPreservation",
+      "assertion": "all410 outside records retained",
+      "cause": "approved30 battlefield side presentation delta is included in immutable historical full-record hash; second negative test stops at same gate before its expected projection error",
+      "currentResult": "24 PASS /2 FAIL",
+      "expectedGoldenChanged": false
+    },
+    "needed": [
+      "Extend independently verified common side-text projection to battlefield; keep all old goldens unchanged",
+      "If combat producer is present, prove exact optional final-battle journal delta before normalizing that field in new canonical full-state fixture",
+      "Run combined Node/build/cache/browser against final immutable integration source"
+    ],
+    "browser": "PENDING",
+    "build": "PENDING_ROOT",
+    "release": "NOT_RELEASED"
+  },
+  "provenanceNotes": [
+    "Baseline catalog and full-state fixtures captured from exact116 before connecting the module; same13test suite used before and after wrapper.",
+    "No raw logs committed; structured hashes and named outcomes only.",
+    "Only this region30 was authored; outside300 side records preserved, not certified authored.",
+    "Canonical mat17 Ma Văn Cốt and its preserved rune description retained; no new ritual or bone effect invented.",
+    "Exact target battlefield_elite_2 rankelite is killed6times in actual20side-enemy fixture; not replaced by normal enemies. Trial battles remain separately counted9.",
+    "Actual role/skills: Lôi Điểu venom+stun, Lang mend+sunder, elite Sơn Viên shield+focus+weaken; rustlancer tablet and bladelocust75s route retained.",
+    "Final logs reach bounded180 and retain all30 claim titles; all other fields remain compared."
+  ]
+}

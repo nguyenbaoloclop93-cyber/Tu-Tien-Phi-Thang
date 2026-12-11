@@ -1,0 +1,138 @@
+{
+  "taskId": "SITE-R18-SIX-REGION-BROWSER-PREPARE",
+  "status": "COMMITTED_QA_COMPONENT_BROWSER_NOT_EXECUTED",
+  "BASE_SHA": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "SOURCE_SHA": "adf9cb60b2eee58ab8c3e277edbe44cb6f2d8dec",
+  "tree": "7e40d98fdbc689d6ba6069e28d8df6bca48c52d3",
+  "branch": "development/site-r18-regional-browser-qa",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-r18-regional-browser-qa",
+  "clean": true,
+  "timestampUTC": "2026-12-11T07:07:28.644185+00:00",
+  "changedFiles": [
+    {
+      "path": "docs/master-v32/SITE_R4_R18_REGIONAL_BROWSER_PREPARED.md",
+      "bytes": 4273,
+      "sha256": "815dffd0d12c7b3d7da91f0cbfc8c1a599c0a2eda933a98c38dd2b887e40a0d4"
+    },
+    {
+      "path": "docs/master-v32/evidence/r18-browser/MOUNT_CONTRACT.json",
+      "bytes": 2669,
+      "sha256": "9f0fe5822bf108418a85106a6738876615012055b606e7c3f7815ecd8a077f8e"
+    },
+    {
+      "path": "docs/master-v32/evidence/r18-browser/PREFLIGHT.json",
+      "bytes": 8725,
+      "sha256": "a69d4d1047940dd643d8814e7cf950411a952596c1b8fd2a783638931c4688c4"
+    },
+    {
+      "path": "qa/r18-side-story-browser.js",
+      "bytes": 11920,
+      "sha256": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401"
+    },
+    {
+      "path": "qa/r18-side-story-fixtures.js",
+      "bytes": 4906,
+      "sha256": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042"
+    },
+    {
+      "path": "tests/site-r18-side-browser-fixtures.test.js",
+      "bytes": 12527,
+      "sha256": "42a09cbbe5f938e38f015d6579f895f552ad9e5b6b421476af57d1c2100e5f87"
+    }
+  ],
+  "runtimeDifferenceFromBase": [],
+  "mainAudioDifferenceFromBase": [],
+  "executed": {
+    "command": "node --test tests/site-r18-side-browser-fixtures.test.js",
+    "passed": 9,
+    "failed": 0,
+    "skipped": 0,
+    "durationMs": 11419.003002,
+    "nodePreflightOnly": true,
+    "syntax": [
+      "node --check qa/r18-side-story-fixtures.js",
+      "node --check qa/r18-side-story-browser.js",
+      "node --check tests/site-r18-side-browser-fixtures.test.js"
+    ],
+    "diffCheck": "PASS",
+    "fullSuite": "NOT_EXECUTED_BY_THIS_COMPONENT",
+    "rawLog": {
+      "localOnly": "/workspace/scratch/1f6a0ee39d00/release-audit/r18-side-browser-preflight/first-focused.log",
+      "bytes": 1416,
+      "sha256": "81960c162c1befa70f24c8152a87fa33466e5f14fc169835ca2b606c80d6e076"
+    }
+  },
+  "mountContract": {
+    "status": "PREPARED_PARENT_WIRING_REQUIRED",
+    "function": "runR18SideStoryBrowserGroups",
+    "groupCountExport": "R18_SIDE_STORY_GROUP_COUNT",
+    "groups": 6,
+    "parameters": [
+      "cfg",
+      "check",
+      "assert",
+      "equal",
+      "wait",
+      "s",
+      "e",
+      "statsModule",
+      "settlement",
+      "rpc",
+      "normalizeCombatFixtureOwner"
+    ],
+    "normalizeCombatFixtureOwner": "producerQA.normalizeR15CombatFixtureOwner",
+    "servedFiles": {
+      "/_qa/r18-side-story-runner.js": "qa/r18-side-story-browser.js",
+      "/_qa/r18-side-story-fixtures.js": "qa/r18-side-story-fixtures.js"
+    },
+    "retainedDependencyRoutes": {
+      "/_qa/r16-side-story-fixtures.js": "qa/r16-side-story-fixtures.js"
+    },
+    "baselineRoute": {
+      "path": "/_qa/r18-side-baselines.json",
+      "schema": {
+        "source": "current immutable HEAD, equal cfg.expected.source",
+        "sources": {
+          "5": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+          "6": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+          "7": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+          "8": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+          "9": "b9619a908037b8582b1ad622008315c7bd970851",
+          "10": "b9619a908037b8582b1ad622008315c7bd970851"
+        },
+        "rows": {
+          "5": "entry.before from tests/fixtures/site-glacier-side-baseline.json",
+          "6": "entry.before from tests/fixtures/site-shadow-side-baseline.json",
+          "7": "entry.before from tests/fixtures/site-sea-side-baseline.json",
+          "8": "entry.before from tests/fixtures/site-battlefield-side-baseline.json",
+          "9": "entry.before from tests/fixtures/site-abyss-side-baseline.json",
+          "10": "entry.before from tests/fixtures/site-altar-side-baseline.json"
+        }
+      }
+    },
+    "requiredTrackedQASources": [
+      "qa/r18-side-story-browser.js",
+      "qa/r18-side-story-fixtures.js",
+      "tests/fixtures/site-glacier-side-baseline.json",
+      "tests/fixtures/site-shadow-side-baseline.json",
+      "tests/fixtures/site-sea-side-baseline.json",
+      "tests/fixtures/site-battlefield-side-baseline.json",
+      "tests/fixtures/site-abyss-side-baseline.json",
+      "tests/fixtures/site-altar-side-baseline.json"
+    ],
+    "metadataFieldsSuggested": {
+      "r18SideHarnessSHA256": "qa/r18-side-story-browser.js",
+      "r18SideFixtureSHA256": "qa/r18-side-story-fixtures.js"
+    },
+    "retainedSourceGate": "Run disabled until exact --expect-source, --expect-harness, --expect-runtime, fresh runId/prefix/scope and tracked unchanged QA files; compare before and after. Keep existing retained154 groups unchanged.",
+    "browserStatus": "NOT_EXECUTED",
+    "preflightStatus": "9/9 NODE ONLY; current main server routes not altered here"
+  },
+  "observedPreflightRuntime": {
+    "files": 656,
+    "sha256": "4ea84d36ee5838d650f2db8f9cb4484fbbe9183bd6b96770e51fd11daa4650f0",
+    "algorithm": "SHA256 of lexically sorted dist paths plus NUL + bytes + NUL, excluding server/.openai/qa-*; matches main QA source().",
+    "limitation": "Preflight runtime at 1ac28e46. Parent may regenerate release packaging metadata and must bind the final immutable source before Run."
+  },
+  "next": "Parent cherry-picks this QA-only commit, wires6helpergroups+routes/source metadata to retained154 main (expected160), keeps14 audio separate, runs integrated preflight/fullgates and creates immutable source. Actual browser only after Preview ownership is resolved and metadata exact-match; this component has no actual browser PASS."
+}

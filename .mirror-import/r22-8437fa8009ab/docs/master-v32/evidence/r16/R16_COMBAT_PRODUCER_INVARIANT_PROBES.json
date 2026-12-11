@@ -1,0 +1,264 @@
+{
+  "sourceSha": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+  "baselineSha": "987f3f94379b3698202b8e486e78eff36e29a20f",
+  "readOnlySource": true,
+  "rows": [
+    {
+      "name": "stunned action has empty root and no cast/cost/RNG",
+      "status": "PASS",
+      "inputAndOutputStrictReader": true,
+      "allLegacyFieldsEqual": true,
+      "legacyStateSHA256": "099301430761c90b6ec557119a4e0708f85de112dac23b589a500ef81f2e3720",
+      "candidateStateSHA256": "64878959ef02c2c613e0308ba2bd5f4c8bf792acd0049e9f29f20e5ac251c379",
+      "details": {
+        "root": {
+          "id": "[\"qa-combat-events-stunned-root\",\"qa-combat-events-stunned-root/1/1796983200000\",\"action\",1]",
+          "characterId": "qa-combat-events-stunned-root",
+          "serial": 1,
+          "kind": "action",
+          "ordinal": 1,
+          "actor": "character",
+          "at": 600,
+          "cues": [],
+          "casts": []
+        },
+        "rngUnchanged": true,
+        "manaUnchanged": true
+      }
+    },
+    {
+      "name": "managed cast denied by mana adds no cast annotation",
+      "status": "PASS",
+      "inputAndOutputStrictReader": true,
+      "allLegacyFieldsEqual": true,
+      "legacyStateSHA256": "e32e96ab0ac7e456a720af99e11e841ef954acabd90a46649fc95177a0a18e65",
+      "candidateStateSHA256": "c2f31c65bd9eb3950657625b818991932137ca569e06c624a76d1a9e333c0609",
+      "details": {
+        "root": {
+          "id": "[\"qa-combat-events-denied-mana\",\"qa-combat-events-denied-mana/1/1796983200000\",\"action\",1]",
+          "characterId": "qa-combat-events-denied-mana",
+          "serial": 1,
+          "kind": "action",
+          "ordinal": 1,
+          "actor": "character",
+          "at": 600,
+          "cues": [
+            "strike",
+            "critical"
+          ],
+          "casts": []
+        },
+        "canonicalFallbackPreserved": true
+      }
+    },
+    {
+      "name": "managed cast denied by cooldown adds no cast annotation",
+      "status": "PASS",
+      "inputAndOutputStrictReader": true,
+      "allLegacyFieldsEqual": true,
+      "legacyStateSHA256": "c88cabcb74d4fa23f3f562af580f44d03ffcb00323b08f1e481fae707b31c191",
+      "candidateStateSHA256": "e1c04075a894d9399b448cb5c98fa73d7c1073dbbb0256af6677b3240f4c50be",
+      "details": {
+        "root": {
+          "id": "[\"qa-combat-events-denied-cooldown\",\"qa-combat-events-denied-cooldown/1/1796983200000\",\"action\",1]",
+          "characterId": "qa-combat-events-denied-cooldown",
+          "serial": 1,
+          "kind": "action",
+          "ordinal": 1,
+          "actor": "character",
+          "at": 600,
+          "cues": [
+            "strike",
+            "status"
+          ],
+          "casts": []
+        },
+        "canonicalFallbackPreserved": true
+      }
+    },
+    {
+      "name": "miss records strike attempt without hit/damage assertion",
+      "status": "PASS",
+      "inputAndOutputStrictReader": true,
+      "allLegacyFieldsEqual": true,
+      "legacyStateSHA256": "9c0a6351425a842bca0d1fc0405a9197761b0f5cdd5ba9417a1139d48772e931",
+      "candidateStateSHA256": "96046a3fc6525ccd2d5bf01160f9d32c75fa0cab2b1f2c26c8ddbde799f3efde",
+      "details": {
+        "root": {
+          "id": "[\"qa-combat-events-miss-1\",\"qa-combat-events-miss-1/1/1796983200000\",\"action\",1]",
+          "characterId": "qa-combat-events-miss-1",
+          "serial": 1,
+          "kind": "action",
+          "ordinal": 1,
+          "actor": "character",
+          "at": 600,
+          "cues": [
+            "strike"
+          ],
+          "casts": []
+        },
+        "missConfirmedByUnchangedUnshieldedHp": true,
+        "actualDamage": 0,
+        "semanticBoundary": "strike means admitted attempt; it is not a hit or damage receipt"
+      }
+    },
+    {
+      "name": "shield absorption leaves exact damage/RNG and does not manufacture HP loss",
+      "status": "PASS",
+      "inputAndOutputStrictReader": true,
+      "allLegacyFieldsEqual": true,
+      "legacyStateSHA256": "9bdf14706224e4c02d31f09cd39558adfc64ed057a7f92ae5360be4273afbad3",
+      "candidateStateSHA256": "a404b2dcdc98d98444f37c679e61855e2bc7b8937e3cae682748cbcd4d37a663",
+      "details": {
+        "root": {
+          "id": "[\"qa-combat-events-absorbed-crit\",\"qa-combat-events-absorbed-crit/1/1796983200000\",\"action\",1]",
+          "characterId": "qa-combat-events-absorbed-crit",
+          "serial": 1,
+          "kind": "action",
+          "ordinal": 1,
+          "actor": "character",
+          "at": 600,
+          "cues": [
+            "strike",
+            "critical",
+            "status"
+          ],
+          "casts": []
+        },
+        "absorbed": 2280,
+        "actualDamage": 0
+      }
+    },
+    {
+      "name": "resisted status emits managed cast but no status cue",
+      "status": "PASS",
+      "inputAndOutputStrictReader": true,
+      "allLegacyFieldsEqual": true,
+      "legacyStateSHA256": "2fa6d31c4f101f95a0720f9d465fd3aca2edaa6978227982bb9082f165388346",
+      "candidateStateSHA256": "e7335842579c0e56861eaf10a895a07549bb151242538578023c91c79fbed8f5",
+      "details": {
+        "root": {
+          "id": "[\"qa-combat-events-status-resisted\",\"qa-combat-events-status-resisted/1/1796983200000\",\"action\",1]",
+          "characterId": "qa-combat-events-status-resisted",
+          "serial": 1,
+          "kind": "action",
+          "ordinal": 1,
+          "actor": "character",
+          "at": 600,
+          "cues": [
+            "strike",
+            "skill"
+          ],
+          "casts": [
+            {
+              "ownerId": "character",
+              "skillId": "master.skill.character.007"
+            }
+          ]
+        },
+        "stunAbsent": true
+      }
+    },
+    {
+      "name": "lethal scheduled DoT finalizes the pulse journal and reward once",
+      "status": "PASS",
+      "inputAndOutputStrictReader": true,
+      "allLegacyFieldsEqual": true,
+      "legacyStateSHA256": "ac1a00eb2de011128a68486560a2597e038217f93aa2019f012ac7c6d1c1a322",
+      "candidateStateSHA256": "d32d97ac952a30b909114036f0c583e42513dd45755446121d09364974c42c22",
+      "details": {
+        "root": {
+          "id": "[\"qa-combat-events-dot-death\",\"qa-combat-events-dot-death/1/1796983200000\",\"pulse\",1000]",
+          "characterId": "qa-combat-events-dot-death",
+          "serial": 3,
+          "kind": "pulse",
+          "ordinal": 1000,
+          "actor": "field",
+          "at": 1000,
+          "cues": [
+            "dot"
+          ],
+          "casts": []
+        },
+        "result": "win",
+        "semanticBoundary": "death is not a cue in this observation schema"
+      }
+    },
+    {
+      "name": "actual executeBudgeted rejects drafted item receipt and correct retry has one root",
+      "status": "PASS",
+      "fixtureQualifier": "Direct exported budget owner with canonical manual consume operation; not the unobserved AUTO-06 production callback.",
+      "draftHadRoot": true,
+      "rejected": {
+        "ok": false,
+        "reason": "Chi phí thực tế khác báo giá"
+      },
+      "accepted": {
+        "ok": true,
+        "spent": "0",
+        "items": {
+          "hpPill": 1
+        }
+      },
+      "originalWholeStateUnchangedOnReject": true,
+      "retryRoot": {
+        "id": "[\"qa-combat-events-budget-abort\",\"qa-combat-events-budget-abort/1/1796983200000\",\"item\",1]",
+        "characterId": "qa-combat-events-budget-abort",
+        "serial": 1,
+        "kind": "item",
+        "ordinal": 1,
+        "actor": "character",
+        "at": 0,
+        "cues": [
+          "item"
+        ],
+        "casts": []
+      }
+    },
+    {
+      "name": "actual settleSlot second-slice abort/resume and repeat preserve full event/game state",
+      "status": "PASS",
+      "writer": "Strict in-memory writer; not browser IndexedDB",
+      "completedSlicesBeforeAbort": 1,
+      "elapsedMs": 360000,
+      "wholeStateSHA256": "b937e76e45e08a26587da44607cac5980038587260c0009d815b44a9c5457005",
+      "retainedRoots": 64,
+      "serial": 326,
+      "duplicateSettlementWholeStateUnchanged": true
+    },
+    {
+      "name": "actual pre-producer reader/engine preserve old active journal and new engine resumes",
+      "status": "PASS",
+      "oldReaderSha": "987f3f94379b3698202b8e486e78eff36e29a20f",
+      "oldOptionalJournalPreserved": true,
+      "newSourceCountersUsed": true,
+      "currentRootIds": [
+        "[\"qa-combat-events-old-reader\",\"qa-combat-events-old-reader/1/1796983200000\",\"action\",1]",
+        "[\"qa-combat-events-old-reader\",\"qa-combat-events-old-reader/1/1796983200000\",\"action\",4]",
+        "[\"qa-combat-events-old-reader\",\"qa-combat-events-old-reader/1/1796983200000\",\"action\",5]",
+        "[\"qa-combat-events-old-reader\",\"qa-combat-events-old-reader/1/1796983200000\",\"action\",6]",
+        "[\"qa-combat-events-old-reader\",\"qa-combat-events-old-reader/1/1796983200000\",\"action\",7]",
+        "[\"qa-combat-events-old-reader\",\"qa-combat-events-old-reader/1/1796983200000\",\"action\",8]"
+      ]
+    },
+    {
+      "name": "old engine completion remains readable but drops optional observation journal",
+      "status": "OBSERVED_COMPATIBILITY_BOUNDARY",
+      "readerValid": true,
+      "journalPresent": false,
+      "meaning": "Old gameplay owner is not a complete event-producing fallback; consumer must baseline source/recovery changes."
+    },
+    {
+      "name": "explicit backup recovery can regenerate the same later root IDs without cumulative reward",
+      "status": "OBSERVED_IDENTITY_BOUNDARY",
+      "recovered": true,
+      "currentHistoryExactAfterReplay": true,
+      "rootIds": [
+        "[\"qa-combat-events-recover\",\"qa-combat-events-recover/1/1796983200000\",\"action\",1]",
+        "[\"qa-combat-events-recover\",\"qa-combat-events-recover/1/1796983200000\",\"action\",2]",
+        "[\"qa-combat-events-recover\",\"qa-combat-events-recover/1/1796983200000\",\"pulse\",1000]"
+      ],
+      "meaning": "IDs are stable in one history, not globally unique across explicit rollback; consumers must reset on recovery."
+    }
+  ]
+}

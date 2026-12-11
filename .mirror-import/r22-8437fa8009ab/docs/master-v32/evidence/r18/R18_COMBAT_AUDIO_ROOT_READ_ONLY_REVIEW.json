@@ -1,0 +1,47 @@
+{
+  "task_id": "R4-19-18-COMBAT-AUDIO-ROOT-READ-ONLY-REVIEW",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "reviewer": "root",
+  "created_at": "2026-12-11T06:51:23.606471+00:00",
+  "base_sha": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+  "source_files": [
+    {
+      "path": "dist/app.js",
+      "bytes": 40326,
+      "sha256": "aca1e19bc5d72d4364e975a0f728b6884f41ecd6ec3233d888374c45c5042fdc"
+    },
+    {
+      "path": "dist/ui/ui-audio.js",
+      "bytes": 13144,
+      "sha256": "e64394f0d57e1251747be75db87a8a6f9e3e0d4c531fa4de0b619aa08ea33942"
+    },
+    {
+      "path": "dist/ui/combat-audio.js",
+      "bytes": 3827,
+      "sha256": "0164b257ef41513b4fd847624d3e5e6cc3e588ab2cba0f9e0b7bb23d3fe5b8eb"
+    },
+    {
+      "path": "dist/ui/combat-audio-tokens.js",
+      "bytes": 1453,
+      "sha256": "e7f83b715826678e0f5efe149c2d71544c4291969c455e0b755d44ee396fd9ac"
+    }
+  ],
+  "findings": [
+    "No game/storage/settlement writer mutation: observer receives the current selected character only after successfulsettleSlot resolves; play receives a cue string, never a mutablegameobject.",
+    "One shared voiceSet/AudioContext bounds UI+combat to4voices; drop on capacity withoutqueue. Independent account-scoped version1 combat preference preserves originalUI preference and future/corrupt/oversized/write-readback fences.",
+    "Trusted click gates contextcreation/resume andchannelarming; pendingresume callback only armsfutureactions. Combat epoch/change callback silently re-baselines app currentstate, so writes beforecontextready are notplayed.",
+    "Snapshot validates canonicalboundedjournal andcurrentbattleidentity; serial/elapsed high-water, anchorcontinuity and boundedseen IDs suppress duplicates, gaps, stale saves, importedhistorical owners and bulkadvance. Firstsnapshot and changedbattle are silentbaselines.",
+    "1500ms is an explicit presentationfreshness policy relative to normal1stick; it affects droppedaudio only, not engine clock, RNG, save, reward or scheduling.",
+    "App reset hooks include same-slot selection/takeover, recovery/import/goAfterSelection, route/hash, readonly/writer-loss, visibility/pagehide/freeze andaudioepoch changes. Inflightroute/lifecycle checkpoints suppress staleobservercalls.",
+    "All9 tokens are originalprocedural boundedearcons; priority selects atmost1cue/root. Strike is attempt, not hit; there is no death/per-hitdamage/actor-target narration.",
+    "Settings patch remains panel-only and existing UI/VFX assertions are retained; browserDOM surrogate tests cover in-flight commitabort, sourcepure/fullstate parity andpendingresume behavior separately fromactualbrowser."
+  ],
+  "open_acceptance": [
+    "Nativebrowser trustedgesture andrealAudioContext playback/rendering notexecuted becausePreviewownership unresolved.",
+    "Need source-bound browserfixture for independentcombat toggle, mixed4voicecap, commitlivecue vsload/offline/recoverymute andfuturepreferencefence whenPreviewavailable.",
+    "Fullrootintegration tests/package/sourcehashes remain necessary aftermerge; componenttesttotals mustnotbesummed whenoverlapping."
+  ],
+  "runtime_findings_requiring_change": [],
+  "actual_tests_executed_by_this_review": 0,
+  "actual_browser": "NOT_EXECUTED"
+}

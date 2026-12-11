@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-SEVEN-CHAPTER-BOSS-GOLDEN-ADAPTER",
+  "baseComponentSHA": "c723750dedf9a8716a0cad26097775464b27238c",
+  "sourceSHA": "COMMIT_CONTAINING_THIS_REPORT",
+  "observedAtUtc": "2026-12-11T05:49:43.211455+00:00",
+  "finding": "The historical boss portrait manifest contains the original v31.quest.10.03 without the newly approved Altar desc. Its direct whole-record comparison failed after the text-only component. Gameplay contract and artwork were unchanged.",
+  "fix": "Import beforeSevenChapterText and apply it only to the single legacy quest comparison. The helper verifies exact140newrecords/all550mechanics/410outside/80earlier/200NPC before projecting; the altered-subset refusal remains tested.",
+  "baseline": {
+    "sourceSHA": "c723750dedf9a8716a0cad26097775464b27238c",
+    "passed": 5,
+    "failed": 1,
+    "scope": "site-boss-portrait.test.js",
+    "log": {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/seven-chapter-boss-projection-review.tap",
+      "bytes": 3666,
+      "sha256": "520f1b81354e981f9adebc3e056dc5bf929b41b14de32605c955f14b60eac47e"
+    }
+  },
+  "candidate": {
+    "passed": 38,
+    "failed": 0,
+    "skipped": 0,
+    "files": [
+      "tests/site-boss-portrait.test.js",
+      "tests/site-seven-chapter-copy.test.js",
+      "tests/site-valley-story-copy.test.js"
+    ],
+    "log": {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/seven-chapter-r15-boss-adapter.log",
+      "bytes": 4962,
+      "sha256": "30a5d2e8cc5567af20041fe2d76979f1adbb58bfb7c6b79736faeb23d08df3d4"
+    },
+    "diffCheck": "PASS"
+  },
+  "testOwner": {
+    "path": "tests/site-boss-portrait.test.js",
+    "sha256": "f2cd0982eb8086ed7969220b39246b7b12cda710495f208753f0e9699df77015"
+  },
+  "immutableManifest": {
+    "path": "docs/master-v32/SITE_BOSS_PORTRAIT_MANIFEST.json",
+    "sha256": "9c0d02d19e3b2e9c534431f171ef111f4bb39d104c82739be8f622b230246898",
+    "changed": false
+  },
+  "runtimeChanged": false,
+  "goldenChanged": false,
+  "fullSuiteRerun": false,
+  "publicationPerformed": false,
+  "integrationNote": "Parent bear component edits other comparisons in this test. Keep this import and exact quest assertion alongside the separately reviewed bear delta checks."
+}

@@ -1,0 +1,70 @@
+{
+  "taskId": "R20-NPC-FOREST-MOUNTAIN-VALLEY-EMBER-72",
+  "status": "READY_FOR_PARENT_INTEGRATION",
+  "headSha": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+  "baseSha": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "branch": "development/site-r20-npc-central",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-central",
+  "clean": true,
+  "files": [
+    "dist/game/site-master/campaign-catalog.js",
+    "dist/game/site-master/ember-npc-dialogue.js",
+    "dist/game/site-master/forest-npc-dialogue.js",
+    "dist/game/site-master/mountain-npc-dialogue.js",
+    "dist/game/site-master/valley-npc-dialogue.js",
+    "docs/master-v32/SITE_R20_CENTRAL_NPC_DIALOGUE.md",
+    "docs/master-v32/SITE_R20_CENTRAL_NPC_DIALOGUE_QA.json",
+    "docs/master-v32/evidence/r20-central/AFFECTED_RESULT.json",
+    "docs/master-v32/evidence/r20-central/AUTHOR_DUPLICATE_DIAGNOSTIC.json",
+    "docs/master-v32/evidence/r20-central/BEFORE_SOURCE_AND_FIXTURE_BINDING.json",
+    "docs/master-v32/evidence/r20-central/EDITORIAL_DOSSIER.json",
+    "docs/master-v32/evidence/r20-central/EDITORIAL_TIMING_CORRECTIONS.json",
+    "docs/master-v32/evidence/r20-central/FINAL_FOCUSED_RESULT.json",
+    "docs/master-v32/evidence/r20-central/FINAL_SYNTAX_RESULT.json",
+    "docs/master-v32/evidence/r20-central/FOCUSED_RESULT.json",
+    "docs/master-v32/evidence/r20-central/LINT_RESULT.json",
+    "docs/master-v32/evidence/r20-central/RELEASE_AUDIT_EDITORIAL_REVIEW.json",
+    "docs/master-v32/evidence/r20-central/RELEASE_AUDIT_FINAL_DELTA_COMPARISON.json",
+    "docs/master-v32/evidence/r20-central/RELEASE_AUDIT_SOURCE_ANCHOR_COMPARISON.json",
+    "docs/master-v32/evidence/r20-central/UNWIRED_BASELINE_RESULT.json",
+    "tests/fixtures/r20-central-npc-baseline.json",
+    "tests/fixtures/r20-central-npc-before.json.gz",
+    "tests/helpers/capture-r20-central-npc-before.mjs",
+    "tests/helpers/r20-central-npc-contract.js",
+    "tests/helpers/r20-central-npc-fixture.js",
+    "tests/site-r20-central-npc-dialogue.test.js"
+  ],
+  "runtimeFiles": [
+    "dist/game/site-master/campaign-catalog.js",
+    "dist/game/site-master/ember-npc-dialogue.js",
+    "dist/game/site-master/forest-npc-dialogue.js",
+    "dist/game/site-master/mountain-npc-dialogue.js",
+    "dist/game/site-master/valley-npc-dialogue.js"
+  ],
+  "qaSha256": "be9a4220d29ce6aa8d9965a73fa064d5d95aed819e9909bce1b4c0185994dc66",
+  "reviewSha256": "31efbe577e28a793502a3ffdf2dcacec22ef9aa06856f6316b588a9049bbfbd6",
+  "dossierSha256": "7e2cbdf4cc9a0a4c2fc0bbc5aac3e284e3163ec7b4be89ae2687e0d527b5a231",
+  "dialoguePayloadSha256": "cb29a7e00943a26a16e9211de56a19279c1d708260a217b19a9b0dfc1e9acb37",
+  "focusedFinal": {
+    "pass": 83,
+    "fail": 0
+  },
+  "affected": {
+    "pass": 36,
+    "fail": 0,
+    "qualifier": "Before final three dialogue-literal edits; owners unchanged and final focused83 rerun."
+  },
+  "fullLint": {
+    "modules": 448,
+    "imports": 1286,
+    "qualifier": "Before final three literals; final three modules node --check passed, test pin parsed by focused83."
+  },
+  "integrationInstructions": [
+    "Cherry-pick this single component; catalog conflicts are only four imports and four pure dialogue wrappers. Keep all other regional layers.",
+    "Root owns combined strict approved-dialogue adapters. This component intentionally preserves historical fixtures and guards outside128 full NPC records at its frozen f1fc base; do not loosen hashes or drop unknown fields merely for integration.",
+    "No changes to saved character/receipt/journal projection. Trace comparison replaces only two exact HTML dialogue paragraphs in each of two talk dialogs.",
+    "Run combined mandatory gates after all NPC components. This is not an actual IndexedDB/browser/CI/production release receipt."
+  ],
+  "noRemotePush": true,
+  "noReleaseMetadataChanges": true
+}

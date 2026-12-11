@@ -1,0 +1,86 @@
+{
+  "taskId": "SITE-R19-NPC-INTEGRATION",
+  "status": "COMPLETED_COMPONENT_READY_FOR_ROOT_INTEGRATION",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-r19-npc-integration",
+  "branch": "development/site-r19-npc-integration",
+  "baseSha": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "orderedCommits": [
+    "8240e2edf9d06e6a60556b18c87ff44048a906bd",
+    "ec4aa63214dce36caf2ae39ce5d96980acf378cf"
+  ],
+  "originalDialogueComponent": "9fdffbe1644a4b6a112bcbecd196fe8bac992a23",
+  "clean": true,
+  "filesByCommit": {
+    "8240e2edf9d06e6a60556b18c87ff44048a906bd": [
+      "dist/game/site-master/campaign-catalog.js",
+      "dist/game/site-master/village-npc-dialogue.js",
+      "docs/master-v32/SITE_VILLAGE_NPC_DIALOGUE_R19.md",
+      "docs/master-v32/SITE_VILLAGE_NPC_DIALOGUE_R19_QA.json",
+      "docs/master-v32/evidence/village-npc-r19/CANONICAL_BEFORE_AFTER_DELTA.json",
+      "docs/master-v32/evidence/village-npc-r19/EDITORIAL_DOSSIER.json",
+      "docs/master-v32/evidence/village-npc-r19/EDITORIAL_FINAL_SOURCE_BINDING.json",
+      "docs/master-v32/evidence/village-npc-r19/HISTORICAL_NPC_HASH_CONSUMERS.json",
+      "docs/master-v32/evidence/village-npc-r19/PARENT_ADAPTER_CONFLICTS.json",
+      "docs/master-v32/evidence/village-npc-r19/ROOT_EDITORIAL_REVIEW.json",
+      "tests/fixtures/site-village-npc-dialogue-baseline.json",
+      "tests/fixtures/site-village-npc-dialogue-canonical-before.json.gz",
+      "tests/helpers/village-npc-dialogue-contract.js",
+      "tests/helpers/village-npc-dialogue-fixture.js",
+      "tests/site-village-npc-dialogue.test.js"
+    ],
+    "ec4aa63214dce36caf2ae39ce5d96980acf378cf": [
+      "docs/master-v32/SITE_R19_NPC_INTEGRATION.md",
+      "docs/master-v32/SITE_R19_NPC_INTEGRATION_QA.json",
+      "docs/master-v32/evidence/r19-npc-integration/CONSUMER_INVENTORY.json",
+      "docs/master-v32/evidence/r19-npc-integration/HISTORICAL_CONSUMER_BASELINE.json",
+      "docs/master-v32/evidence/r19-npc-integration/INDEPENDENT_CATALOG_DELTA.json",
+      "docs/master-v32/evidence/r19-npc-integration/PRESERVATION_BINDING.json",
+      "tests/helpers/abyss-side-story-contract.js",
+      "tests/helpers/altar-side-story-contract.js",
+      "tests/helpers/battlefield-side-story-contract.js",
+      "tests/helpers/blackwolfking-art-contract.js",
+      "tests/helpers/combined-side-story-contract.js",
+      "tests/helpers/ember-side-story-contract.js",
+      "tests/helpers/forest-side-story-contract.js",
+      "tests/helpers/forest-story-contract.js",
+      "tests/helpers/glacier-side-story-contract.js",
+      "tests/helpers/hydra-art-contract.js",
+      "tests/helpers/mountain-side-story-contract.js",
+      "tests/helpers/mountain-story-contract.js",
+      "tests/helpers/r17-regional-side-contract.js",
+      "tests/helpers/r18-regional-side-contract.js",
+      "tests/helpers/sea-side-story-contract.js",
+      "tests/helpers/seven-chapter-contract.js",
+      "tests/helpers/shadow-side-story-contract.js",
+      "tests/helpers/valley-side-story-contract.js",
+      "tests/helpers/valley-story-contract.js",
+      "tests/helpers/village-npc-dialogue-contract.js",
+      "tests/helpers/village-side-story-contract.js",
+      "tests/helpers/village-story-contract.js",
+      "tests/site-npc-tong-an.test.js",
+      "tests/site-r19-npc-integration.test.js"
+    ]
+  },
+  "qaPath": "/workspace/scratch/1f6a0ee39d00/site-r19-npc-integration/docs/master-v32/SITE_R19_NPC_INTEGRATION_QA.json",
+  "qaSha256": "fa038132c0410af947e38dd6e1d8bf5ffa98ee2649b06ab63b624bc8b313a358",
+  "verification": {
+    "baseline": {
+      "pass": 238,
+      "fail": 44,
+      "total": 282
+    },
+    "focused": {
+      "pass": 29,
+      "fail": 0
+    },
+    "affected": {
+      "pass": 271,
+      "fail": 0
+    },
+    "candidateDisjointTotal": 300,
+    "lintModules": 445,
+    "lintImports": 1283
+  },
+  "releaseStatus": "NOT_RELEASED",
+  "remoteWrites": false
+}

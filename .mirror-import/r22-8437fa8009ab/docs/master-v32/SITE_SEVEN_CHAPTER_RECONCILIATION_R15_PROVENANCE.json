@@ -1,0 +1,142 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-SEVEN-CHAPTER-RECONCILIATION-R15",
+  "scope": "Reuse exactly seven existing authored main-quest modules,140IDs; retain reviewed80earlier main texts and all550mechanics.",
+  "baseSHA": "96b8ca5da6478d6d5e6e5f7d7682f432ba142e2c",
+  "reusedSource": {
+    "projectId": "appgprj_6b16d2f442848191a03bbc824679735d",
+    "nativeBranch": "development/resume-master-r13",
+    "sourceSHA": "2c8a455dda7c9c590705b5efe3faf4eecd0487d6",
+    "alsoByteIdenticalAt": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+    "modules": [
+      {
+        "areaId": "ember",
+        "path": "dist/game/site-master/ember-story-copy.js",
+        "bytes": 5145,
+        "sha256": "283b940b9db1e1a22619818be2a80ed75bff0668f2e0e3a202ecfd3e13aeb2e2"
+      },
+      {
+        "areaId": "glacier",
+        "path": "dist/game/site-master/glacier-story-copy.js",
+        "bytes": 5228,
+        "sha256": "cd1ef638969cb620a52156a4e73f8826e9d5526942dc071b5dd35aa112618c60"
+      },
+      {
+        "areaId": "shadow",
+        "path": "dist/game/site-master/shadow-story-copy.js",
+        "bytes": 5179,
+        "sha256": "9bf6ac9361f9b5908651aa931ae4a8e9241aac5c338dfc8ef391f3f6bb4ccf4e"
+      },
+      {
+        "areaId": "sea",
+        "path": "dist/game/site-master/sea-story-copy.js",
+        "bytes": 5288,
+        "sha256": "b507c7a392086607f7e5a1458c3e62d83f649451ff65a9d4ec8692f4a60ddeb6"
+      },
+      {
+        "areaId": "battlefield",
+        "path": "dist/game/site-master/battlefield-story-copy.js",
+        "bytes": 5396,
+        "sha256": "30cd1c40fb19ec7b29aec035a42c1d65fededdc75ab979d845f47bb75162d9d3"
+      },
+      {
+        "areaId": "abyss",
+        "path": "dist/game/site-master/abyss-story-copy.js",
+        "bytes": 5345,
+        "sha256": "4772a59db5384d97112302c10632159e324b8a006cbfa640aef03de245ad736e"
+      },
+      {
+        "areaId": "altar",
+        "path": "dist/game/site-master/altar-story-copy.js",
+        "bytes": 5370,
+        "sha256": "66026d3d7301b73efe22ef9928ed7adc0d6b0b7749398ee3782e0eb7a29187f2"
+      }
+    ]
+  },
+  "audit": {
+    "artifact": "PARALLEL_NATIVE_BRANCH_AUDIT_R13_R14.json",
+    "sha256": "2d411f63d2ab9dc0a0fa603df0bf2b714f8826d953a05bc3ffde3428a40d40f7",
+    "sourceReferenceChecks": 140,
+    "failedReferences": 0,
+    "manualTextSamples": 28,
+    "newlyAuthoredHere": 0
+  },
+  "baselineObservation": {
+    "sourceSHA": "96b8ca5da6478d6d5e6e5f7d7682f432ba142e2c",
+    "parallelSourceSHA": "2c8a455dda7c9c590705b5efe3faf4eecd0487d6",
+    "canonicalMain220": 220,
+    "selectedMain140": 140,
+    "alreadyEqualExactAuthoredText": 0,
+    "legacySelectedMissingDescriptions": 28,
+    "remainingSelectedTemplateDescriptions": 112,
+    "missingRuntimeModules": [
+      "dist/game/site-master/ember-story-copy.js",
+      "dist/game/site-master/glacier-story-copy.js",
+      "dist/game/site-master/shadow-story-copy.js",
+      "dist/game/site-master/sea-story-copy.js",
+      "dist/game/site-master/battlefield-story-copy.js",
+      "dist/game/site-master/abyss-story-copy.js",
+      "dist/game/site-master/altar-story-copy.js"
+    ],
+    "renderChanged": false,
+    "gameplayChanged": false
+  },
+  "preservation": {
+    "mechanics550SHA256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "outside410SHA256": "852c769212167ffbdff9377bfb2ab89d968dca30d402b8b23c66b7e449fb5f97",
+    "prior80MainSHA256": "ff67efbfb3a71fab6114c7a8e60bf53777709d3aa9435194aba547be5cced50b",
+    "npc200SHA256": "dec6908e2270b5eff7d956775ec6fe8b0e14417ce1f2174ed70e58d92101283e",
+    "oldNarrativeFiles": [
+      {
+        "path": "dist/game/site-master/village-story-copy.js",
+        "bytes": 4835,
+        "sha256": "cb4909eb820fd65941595df45931fa5771cf57c4bdc37a94915c167370b44d0e"
+      },
+      {
+        "path": "dist/game/site-master/forest-story-copy.js",
+        "bytes": 4931,
+        "sha256": "da8ddc6900fbc53e7f7303a7784626bab794b7c514a71f271739a6388e5d9c0c"
+      },
+      {
+        "path": "dist/game/site-master/mountain-story-copy.js",
+        "bytes": 5159,
+        "sha256": "23c372ec05c886fac3fadd184133cb2530df7e8d40f7e6905d1ebc16bdb1ede2"
+      },
+      {
+        "path": "dist/game/site-master/valley-story-copy.js",
+        "bytes": 5182,
+        "sha256": "2250d0cbe5113482c6d9d96ec43f0e64af51c186933e18fb2f91d3e5e0f50a98"
+      }
+    ],
+    "historicalFixtures": [
+      {
+        "path": "tests/fixtures/site-village-story-baseline.json",
+        "bytes": 12642,
+        "sha256": "f23ef08631b8903d46075155ec1e0857dbb1a037405d04a8cec46bb534f6246e"
+      },
+      {
+        "path": "tests/fixtures/site-forest-story-baseline.json",
+        "bytes": 13120,
+        "sha256": "36abec826341c052eb7ec2b7d4473f282d993e8c21f1005c9648395e66292d00"
+      },
+      {
+        "path": "tests/fixtures/site-mountain-story-baseline.json",
+        "bytes": 12210,
+        "sha256": "98f2675aba005bd3b139d2341e6371818bc2ab78311b1e0f9b96043fa7898f81"
+      },
+      {
+        "path": "tests/fixtures/site-valley-story-baseline.json",
+        "bytes": 11885,
+        "sha256": "bedff273fcec97f21c9f82569319d260c4aa5c5694ce8a3a05037a0d6cff672c"
+      }
+    ],
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "newAssetCount": 0,
+    "newQuestIdCount": 0
+  },
+  "decision": "Keep current Valley20. Reuse only seven later chapter modules. No wholesale merge of the parallel branch.",
+  "parallelQAUse": "Its stored132/137 browser artifacts are source-bound to its own trees; no result is assigned to this reconciliation.",
+  "fullR4AcceptanceCertified": false,
+  "publicationPerformed": false
+}

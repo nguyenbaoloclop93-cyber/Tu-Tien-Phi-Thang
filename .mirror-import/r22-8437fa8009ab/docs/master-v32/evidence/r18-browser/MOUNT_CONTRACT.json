@@ -1,0 +1,66 @@
+{
+  "status": "PREPARED_PARENT_WIRING_REQUIRED",
+  "function": "runR18SideStoryBrowserGroups",
+  "groupCountExport": "R18_SIDE_STORY_GROUP_COUNT",
+  "groups": 6,
+  "parameters": [
+    "cfg",
+    "check",
+    "assert",
+    "equal",
+    "wait",
+    "s",
+    "e",
+    "statsModule",
+    "settlement",
+    "rpc",
+    "normalizeCombatFixtureOwner"
+  ],
+  "normalizeCombatFixtureOwner": "producerQA.normalizeR15CombatFixtureOwner",
+  "servedFiles": {
+    "/_qa/r18-side-story-runner.js": "qa/r18-side-story-browser.js",
+    "/_qa/r18-side-story-fixtures.js": "qa/r18-side-story-fixtures.js"
+  },
+  "retainedDependencyRoutes": {
+    "/_qa/r16-side-story-fixtures.js": "qa/r16-side-story-fixtures.js"
+  },
+  "baselineRoute": {
+    "path": "/_qa/r18-side-baselines.json",
+    "schema": {
+      "source": "current immutable HEAD, equal cfg.expected.source",
+      "sources": {
+        "5": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+        "6": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+        "7": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+        "8": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+        "9": "b9619a908037b8582b1ad622008315c7bd970851",
+        "10": "b9619a908037b8582b1ad622008315c7bd970851"
+      },
+      "rows": {
+        "5": "entry.before from tests/fixtures/site-glacier-side-baseline.json",
+        "6": "entry.before from tests/fixtures/site-shadow-side-baseline.json",
+        "7": "entry.before from tests/fixtures/site-sea-side-baseline.json",
+        "8": "entry.before from tests/fixtures/site-battlefield-side-baseline.json",
+        "9": "entry.before from tests/fixtures/site-abyss-side-baseline.json",
+        "10": "entry.before from tests/fixtures/site-altar-side-baseline.json"
+      }
+    }
+  },
+  "requiredTrackedQASources": [
+    "qa/r18-side-story-browser.js",
+    "qa/r18-side-story-fixtures.js",
+    "tests/fixtures/site-glacier-side-baseline.json",
+    "tests/fixtures/site-shadow-side-baseline.json",
+    "tests/fixtures/site-sea-side-baseline.json",
+    "tests/fixtures/site-battlefield-side-baseline.json",
+    "tests/fixtures/site-abyss-side-baseline.json",
+    "tests/fixtures/site-altar-side-baseline.json"
+  ],
+  "metadataFieldsSuggested": {
+    "r18SideHarnessSHA256": "qa/r18-side-story-browser.js",
+    "r18SideFixtureSHA256": "qa/r18-side-story-fixtures.js"
+  },
+  "retainedSourceGate": "Run disabled until exact --expect-source, --expect-harness, --expect-runtime, fresh runId/prefix/scope and tracked unchanged QA files; compare before and after. Keep existing retained154 groups unchanged.",
+  "browserStatus": "NOT_EXECUTED",
+  "preflightStatus": "9/9 NODE ONLY; current main server routes not altered here"
+}

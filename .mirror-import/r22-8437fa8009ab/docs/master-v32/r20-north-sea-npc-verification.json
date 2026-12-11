@@ -1,0 +1,236 @@
+{
+  "taskId": "R20-NPC-GLACIER-SHADOW-SEA-54",
+  "status": "COMPONENT_VERIFIED_PENDING_INTEGRATION",
+  "BASE_SHA": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "branch": "development/site-r20-npc-north-sea",
+  "testedSourceBinding": {
+    "baseCommit": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+    "worktreeRuntimeDelta": [
+      {
+        "path": "dist/game/site-master/campaign-catalog.js",
+        "bytes": 6755,
+        "sha256": "0812f0dc880dda929d07e45ccc54f2fa9b3f3471a4744b73af6da382bdc9d248"
+      },
+      {
+        "path": "dist/game/site-master/glacier-npc-dialogue.js",
+        "bytes": 7331,
+        "sha256": "02b2658472621e34cba0442609bda4cd6cc18c7bc7f23e5976b0b152be288436"
+      },
+      {
+        "path": "dist/game/site-master/shadow-npc-dialogue.js",
+        "bytes": 7487,
+        "sha256": "60191a89a53bcfd77ac94c77fe72adae71da9cc46e8bdee874e2a058552b563f"
+      },
+      {
+        "path": "dist/game/site-master/sea-npc-dialogue.js",
+        "bytes": 7553,
+        "sha256": "261715124e0a7d8eaff2105ad94936b7484bacfe0627eb539a65090775b0a223"
+      }
+    ],
+    "reason": "Tests executed before the local component commit on this exact base plus these four owned runtime files; commit SHA is added to the external handoff after commit."
+  },
+  "counts": {
+    "existingNPCs": 200,
+    "changedDialogueNPCs": 54,
+    "authoredLines": 108,
+    "unchangedNPCs": 146,
+    "unchangedSpecialNPCs": 2,
+    "unchangedQuests": 550,
+    "unchangedAreas": 55,
+    "unchangedEnemies": 300,
+    "unchangedTrials": 110
+  },
+  "baselineCapture": {
+    "status": "CAPTURED_BEFORE_ANY_RUNTIME_CHANGE",
+    "sourceSHA": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+    "npcRecords": 200,
+    "questRecords": 550,
+    "targetNPCs": 54,
+    "actualTalks": 108,
+    "actualVisits": 54,
+    "actualCanonicalClaims": 27,
+    "claimReplays": 27,
+    "fullEnvelopeSnapshots": 270,
+    "completePanelHTMLSnapshots": 270,
+    "actualBrowser": false,
+    "fixtureSHA256": "7bbbe558d0ec1365ebf4ee9fae754e8557b9aa70e767a5df7d1ebe959ad88cb3",
+    "artifacts": [
+      {
+        "path": "tests/fixtures/r20-north-sea-npc-baseline.json.gz",
+        "rawBytes": 896173,
+        "rawSHA256": "89df6daded909b9bd4e36cebebd7923e1b92e8b5a1dae1b2b177338824a08290",
+        "gzipBytes": 95962,
+        "gzipSHA256": "4252c75a2542a00c20fade306c49f4bf78fdd810ebb26a26b4c58aa7b08b9ea2"
+      },
+      {
+        "path": "tests/fixtures/r20-north-sea-npc-canonical-before.json.gz",
+        "rawBytes": 20563095,
+        "rawSHA256": "84da552ce9af182b73b2c597bd378a46e5461a512a564988dc35177f8a33526d",
+        "gzipBytes": 1837921,
+        "gzipSHA256": "3597a72fb04b157de13949f2f99244f1d8be19239858a4028cda5b6f74628685"
+      }
+    ]
+  },
+  "tests": {
+    "unwiredCounterexample": {
+      "status": "EXPECTED_FAIL",
+      "tests": 1,
+      "pass": 0,
+      "fail": 1,
+      "reason": "The real runtime catalog still returned its original shared-role dialogue before the three map hooks were installed."
+    },
+    "focused": {
+      "status": "PASS",
+      "tests": 12,
+      "pass": 12,
+      "fail": 0,
+      "command": "node --test tests/r20-north-sea-npc-dialogue.test.js"
+    },
+    "affected": {
+      "status": "PASS",
+      "tests": 25,
+      "pass": 25,
+      "fail": 0,
+      "command": "node --test --test-reporter=tap tests/master-campaign.test.js tests/site-campaign-receipts.test.js tests/site-story-endpoints.test.js"
+    },
+    "lint": {
+      "status": "PASS",
+      "javascriptModules": 446,
+      "relativeImports": 1285,
+      "command": "npm run lint"
+    },
+    "diffCheck": "PASS"
+  },
+  "coverage": {
+    "canonicalControllerTraceNPCs": 54,
+    "actualTalkModals": 108,
+    "canonicalClaims": 27,
+    "claimReplays": 27,
+    "completeEnvelopeSnapshots": 270,
+    "readerValidatedCurrentAndBackupCopies": 540,
+    "pureFullPanelHTMLComparisons": 270,
+    "wrongAreaValidSaveNoWriteCases": 54,
+    "activeRealBattleValidSaveNoWriteCases": 54,
+    "returnedDialogueCopyAndRepeatCases": 54,
+    "laterEligibleSameNPCTalkCases": 3,
+    "allCurrentStateRNGInventoryQuestReceiptsAndRewardsCompared": true
+  },
+  "editorial": {
+    "authorReviewedLines": 108,
+    "independentReviewedLines": 108,
+    "independentAnchorCount": 254,
+    "payloadSHA256": "2bdf3daa4118c7cbc89987fe26c19240de3fd3ddb129c73044196ae1c7895411",
+    "reviewSHA256": "900e6922a39ebf9f07f9cca1d4c3b1e54e75847f080053137796067e1f8db476",
+    "status": "SCOPED_NO_BLOCKER_FOUND"
+  },
+  "fixturePreparationObservation": {
+    "initialFailure": "Synthetic character name length27 exceeded the existing reader maximum26.",
+    "resolution": "Only the synthetic name was shortened before baseline capture; no validator or runtime change."
+  },
+  "logProofs": [
+    {
+      "name": "unwired",
+      "sha256": "0d95bb282c9ae3ceaac041df493f3216adf3a4b13339f6687c9993bf6f603bfa",
+      "rawLogTracked": false
+    },
+    {
+      "name": "focused",
+      "sha256": "863e693633410645a683a9d87a4e5feabde615641f40b74dae6b9420425c5487",
+      "rawLogTracked": false
+    },
+    {
+      "name": "affected",
+      "sha256": "42083d96ae660c5fe1e84650159e54d54b24b512ee7dd580cf3c057e5d0f3540",
+      "rawLogTracked": false
+    },
+    {
+      "name": "lint",
+      "sha256": "681d72f0cd17f83bc1b0bace8edb48c842b18909838f6bde7e7853800defd7ad",
+      "rawLogTracked": false
+    }
+  ],
+  "files": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 6755,
+      "sha256": "0812f0dc880dda929d07e45ccc54f2fa9b3f3471a4744b73af6da382bdc9d248"
+    },
+    {
+      "path": "dist/game/site-master/glacier-npc-dialogue.js",
+      "bytes": 7331,
+      "sha256": "02b2658472621e34cba0442609bda4cd6cc18c7bc7f23e5976b0b152be288436"
+    },
+    {
+      "path": "dist/game/site-master/shadow-npc-dialogue.js",
+      "bytes": 7487,
+      "sha256": "60191a89a53bcfd77ac94c77fe72adae71da9cc46e8bdee874e2a058552b563f"
+    },
+    {
+      "path": "dist/game/site-master/sea-npc-dialogue.js",
+      "bytes": 7553,
+      "sha256": "261715124e0a7d8eaff2105ad94936b7484bacfe0627eb539a65090775b0a223"
+    },
+    {
+      "path": "tests/helpers/r20-north-sea-npc-contract.js",
+      "bytes": 3363,
+      "sha256": "c980c025910729ecfb033a8d2da809da75ceb23b16d6e8e208575815a1964889"
+    },
+    {
+      "path": "tests/helpers/r20-north-sea-npc-fixture.js",
+      "bytes": 5451,
+      "sha256": "7bbbe558d0ec1365ebf4ee9fae754e8557b9aa70e767a5df7d1ebe959ad88cb3"
+    },
+    {
+      "path": "tests/r20-north-sea-npc-dialogue.test.js",
+      "bytes": 12009,
+      "sha256": "5e826d1f689d104e2cbe18c5e302d6a138d51cd51121c5dccef0633467628daf"
+    },
+    {
+      "path": "tests/fixtures/r20-north-sea-npc-baseline.json.gz",
+      "bytes": 95962,
+      "sha256": "4252c75a2542a00c20fade306c49f4bf78fdd810ebb26a26b4c58aa7b08b9ea2"
+    },
+    {
+      "path": "tests/fixtures/r20-north-sea-npc-canonical-before.json.gz",
+      "bytes": 1837921,
+      "sha256": "3597a72fb04b157de13949f2f99244f1d8be19239858a4028cda5b6f74628685"
+    },
+    {
+      "path": "docs/master-v32/r20-north-sea-npc-editorial.json",
+      "bytes": 420867,
+      "sha256": "5fa5680e5ddf83b3da5b8baf18f155aca56e492dd7bdcf28b5cf5f41f17cad8a"
+    },
+    {
+      "path": "docs/master-v32/r20-north-sea-npc-editorial-review.json",
+      "bytes": 2607,
+      "sha256": "900e6922a39ebf9f07f9cca1d4c3b1e54e75847f080053137796067e1f8db476"
+    },
+    {
+      "path": "docs/master-v32/r20-north-sea-npc-dialogue.md",
+      "bytes": 6756,
+      "sha256": "5d7f89dabe8446f7401a5800965e22a2ade2ab17867bfb55ab415b12fa84c732"
+    }
+  ],
+  "preservation": {
+    "saveVersion": 8,
+    "database": "DB3",
+    "noSchemaWriterOrGameplayHandlerChanges": true,
+    "noAssetsChanged": true,
+    "noHistoricalGoldenOrExpectedHashChanges": true,
+    "noReleaseSWManifestChanges": true,
+    "noAppOrUIHandlerChanges": true
+  },
+  "pending": [
+    "Parent integration of reviewed NPC map imports with R19 and sibling R20 batches.",
+    "Compose guarded per-batch NPC dialogue projections before existing full-catalog historical assertions.",
+    "Parent full Node/lint/build/Worker release gates and cache generation for the combined source.",
+    "Actual browser/IndexedDB/mobile/Preview verification remains separate; no such result claimed here."
+  ],
+  "notPerformed": [
+    "native push",
+    "GitHub mutation",
+    "Preview startup",
+    "Site publication",
+    "main/Beta/STABLE change"
+  ]
+}

@@ -1,0 +1,149 @@
+{
+  "schema": "ttpt-asset-pack-v1",
+  "packId": "ttpt-village-npc-portraits-r21",
+  "target": "SITE_DEVELOPMENT_ONLY",
+  "generatedAt": "2026-12-11T08:28:11.996058+00:00",
+  "runtimeImages": 4,
+  "masterImages": 4,
+  "runtimeBytes": 70578,
+  "illustratedCatalogIds": [
+    "npc:master.npc.village.guide",
+    "npc:master.npc.village.herbalist",
+    "npc:master.npc.village.keeper",
+    "npc:master.npc.village.smith"
+  ],
+  "assets": [
+    {
+      "id": "npc:master.npc.village.guide",
+      "kind": "npc",
+      "path": "dist/assets/npc/village-guide-lam-an-v1.webp",
+      "catalogRefs": [
+        "npc:master.npc.village.guide"
+      ],
+      "source": "art-source/master-r21/village-guide-lam-an-v1.png",
+      "tool": "image_gen.imagegen",
+      "promptRef": "art-source/master-r21/village-guide-lam-an-v1.prompt.txt",
+      "qa": "approved",
+      "qaScope": "Author viewed actual master and WebP scale sheet; browser and parent integration review pending.",
+      "qaEvidence": {
+        "path": "docs/master-v32/evidence/r21-village-portraits/AUTHOR_VISUAL_REVIEW.json",
+        "sha256": "c0762b97ffe893683de97ff4bf773e06776e842f461f25eceb12974c105a48b1"
+      },
+      "maxBytes": 40000,
+      "optimization": {
+        "encoder": "ImageMagick WebP",
+        "quality": 86,
+        "method": 6,
+        "width": 256,
+        "height": 256,
+        "crop": false
+      },
+      "width": 256,
+      "height": 256,
+      "mime": "image/webp",
+      "bytes": 18882,
+      "sha256": "098143d50e04a1b5fbfbb6f926b6aa3fb74cf1e659e6193f0441a5c7de2e1df4",
+      "sourceSha256": "eca9ff98e86e194ebbc39ff9b06726493e94c33905c4a790f0a18d808e346bee",
+      "sourceBytes": 2803417
+    },
+    {
+      "id": "npc:master.npc.village.herbalist",
+      "kind": "npc",
+      "path": "dist/assets/npc/village-herbalist-lam-lan-v1.webp",
+      "catalogRefs": [
+        "npc:master.npc.village.herbalist"
+      ],
+      "source": "art-source/master-r21/village-herbalist-lam-lan-v1.png",
+      "tool": "image_gen.imagegen",
+      "promptRef": "art-source/master-r21/village-herbalist-lam-lan-v1.prompt.txt",
+      "qa": "approved",
+      "qaScope": "Author viewed actual master and WebP scale sheet; browser and parent integration review pending.",
+      "qaEvidence": {
+        "path": "docs/master-v32/evidence/r21-village-portraits/AUTHOR_VISUAL_REVIEW.json",
+        "sha256": "c0762b97ffe893683de97ff4bf773e06776e842f461f25eceb12974c105a48b1"
+      },
+      "maxBytes": 40000,
+      "optimization": {
+        "encoder": "ImageMagick WebP",
+        "quality": 86,
+        "method": 6,
+        "width": 256,
+        "height": 256,
+        "crop": false
+      },
+      "width": 256,
+      "height": 256,
+      "mime": "image/webp",
+      "bytes": 19126,
+      "sha256": "da9c6d5df588318fa4d2cdbfd67f83491cdd223eef9c56b9f0090584013d6416",
+      "sourceSha256": "7c7bd532c6774849b4a58e85d9d3adffbf0a86a11c9cff7d45841e5e2749220d",
+      "sourceBytes": 2815109
+    },
+    {
+      "id": "npc:master.npc.village.smith",
+      "kind": "npc",
+      "path": "dist/assets/npc/village-smith-lam-khoi-v1.webp",
+      "catalogRefs": [
+        "npc:master.npc.village.smith"
+      ],
+      "source": "art-source/master-r21/village-smith-lam-khoi-v1.png",
+      "tool": "image_gen.imagegen",
+      "promptRef": "art-source/master-r21/village-smith-lam-khoi-v1.prompt.txt",
+      "qa": "approved",
+      "qaScope": "Author viewed actual master and WebP scale sheet; browser and parent integration review pending.",
+      "qaEvidence": {
+        "path": "docs/master-v32/evidence/r21-village-portraits/AUTHOR_VISUAL_REVIEW.json",
+        "sha256": "c0762b97ffe893683de97ff4bf773e06776e842f461f25eceb12974c105a48b1"
+      },
+      "maxBytes": 40000,
+      "optimization": {
+        "encoder": "ImageMagick WebP",
+        "quality": 86,
+        "method": 6,
+        "width": 256,
+        "height": 256,
+        "crop": false
+      },
+      "width": 256,
+      "height": 256,
+      "mime": "image/webp",
+      "bytes": 16712,
+      "sha256": "b84ff99097a20aefd114a1b6a4e47fa382393eb12e0afd07b26dc16d80d37bf2",
+      "sourceSha256": "55a43f983045bda3e01e7ab7ccccd1fef592f9e5177d83327b9e74f3b3463ea6",
+      "sourceBytes": 2693170
+    },
+    {
+      "id": "npc:master.npc.village.keeper",
+      "kind": "npc",
+      "path": "dist/assets/npc/village-keeper-lam-an-v1.webp",
+      "catalogRefs": [
+        "npc:master.npc.village.keeper"
+      ],
+      "source": "art-source/master-r21/village-keeper-lam-an-v1.png",
+      "tool": "image_gen.imagegen",
+      "promptRef": "art-source/master-r21/village-keeper-lam-an-v1.prompt.txt",
+      "qa": "approved",
+      "qaScope": "Author viewed actual master and WebP scale sheet; browser and parent integration review pending.",
+      "qaEvidence": {
+        "path": "docs/master-v32/evidence/r21-village-portraits/AUTHOR_VISUAL_REVIEW.json",
+        "sha256": "c0762b97ffe893683de97ff4bf773e06776e842f461f25eceb12974c105a48b1"
+      },
+      "maxBytes": 40000,
+      "optimization": {
+        "encoder": "ImageMagick WebP",
+        "quality": 86,
+        "method": 6,
+        "width": 256,
+        "height": 256,
+        "crop": false
+      },
+      "width": 256,
+      "height": 256,
+      "mime": "image/webp",
+      "bytes": 15858,
+      "sha256": "3145b9361e375dcc48ec2e13f8f31cc8c632d7c492500638dbb190dc8adf09d8",
+      "sourceSha256": "2f88504f22926e2499d4f93d0df7ba4f8aaae82cfc44b8bf42d39db33a7e3d98",
+      "sourceBytes": 2539692
+    }
+  ]
+}

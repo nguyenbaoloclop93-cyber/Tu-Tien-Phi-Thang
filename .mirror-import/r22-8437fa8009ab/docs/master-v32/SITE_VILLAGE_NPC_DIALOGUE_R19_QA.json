@@ -1,0 +1,210 @@
+{
+  "taskId": "SITE-R19-VILLAGE-NPC-DIALOGUE-04",
+  "status": "VERIFIED_SCOPED_COMPONENT_PARENT_ADAPTER_REQUIRED",
+  "BASE_SHA": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "branch": "development/site-r19-village-npc-dialogue",
+  "files": [
+    {
+      "path": "dist/game/site-master/village-npc-dialogue.js",
+      "bytes": 2055,
+      "sha256": "450354c990c60fc32640e2ec2fb9fc8057d52487c853693d113fd7025eabc318"
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 6582,
+      "sha256": "b390d5620ac18778f7b770ec7c5425d5e45ed8b511e41c5ae9a1dd06c7961465"
+    },
+    {
+      "path": "tests/helpers/village-npc-dialogue-fixture.js",
+      "bytes": 4598,
+      "sha256": "6095fb5b4edbc9abc58a13888838f18b58121caed8e7108d8ee69b26359ec608"
+    },
+    {
+      "path": "tests/helpers/village-npc-dialogue-contract.js",
+      "bytes": 2491,
+      "sha256": "17be3843001ff804d0df1e021869c84014919a89c19c96b99ac8b23cbab1b5c9"
+    },
+    {
+      "path": "tests/site-village-npc-dialogue.test.js",
+      "bytes": 9340,
+      "sha256": "0e4d6d9447665fd227c67204dec581e29fae57bb16e4884ba57f5e6e3a7d13c8"
+    },
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-baseline.json",
+      "bytes": 206707,
+      "sha256": "d86bd4e80695d28948484739d36e190d85df8ab1a2e4b07fe2dabb69f6ef28ec"
+    },
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-canonical-before.json.gz",
+      "bytes": 101157,
+      "sha256": "9b072919243f10551a155d9453e424daa377f4a3b1b867d0ce84260a2b9bbbe1"
+    }
+  ],
+  "scope": {
+    "existingNPCs": 4,
+    "existingDialogueStrings": 8,
+    "newNPCs": 0,
+    "all200NPCMetadataPreserved": true,
+    "all196OtherNPCPreserved": true,
+    "all550QuestRecordsPreserved": true,
+    "all110Trials55Areas300EnemiesPreserved": true,
+    "actorArtSourceUnchanged": true,
+    "newGameplayEffectsGatesRewards": 0,
+    "SaveVersion": 8,
+    "DBVersion": 3
+  },
+  "executed": {
+    "unwiredBaseline": {
+      "passed": 5,
+      "failed": 6,
+      "interpretation": "New helper/data/tests present but runtime NPCS mapping remains exactbase. Six failures specifically require new dialogue in catalog/controller output."
+    },
+    "focused": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 859.603098
+    },
+    "affected": {
+      "tests": 46,
+      "passed": 44,
+      "failed": 2,
+      "skipped": 0,
+      "durationMs": 1957.267768
+    },
+    "pristineBaseFailureControl": {
+      "worktree": "/workspace/scratch/1f6a0ee39d00/site-r18-regional-browser-qa",
+      "observedHEAD": "adf9cb60b2eee58ab8c3e277edbe44cb6f2d8dec",
+      "runtimeEquivalentSource": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+      "runtimeDifference": [],
+      "tests": 10,
+      "passed": 8,
+      "failed": 2,
+      "durationMs": 594.566226
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 433,
+      "relativeImports": 1277
+    },
+    "syntax": "PASS",
+    "diffCheck": "PASS"
+  },
+  "stateProof": {
+    "status": "PASS_EXACT_FOUR_NPC_DIALOGUE_ONLY_DELTA",
+    "baseSource": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+    "payloadSHA": "f773f3bb82b8f3774c1901e6b38e347f05c8c91bd4a52dfc320001a0b88ecb6f",
+    "catalog": {
+      "beforeSHA": "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+      "afterSHA": "d4f0686786636c84224c09e657459b4f013c1c31ff1867c337323f39ccb7694a",
+      "changedPaths": [
+        "/0/dialogue/0",
+        "/0/dialogue/1",
+        "/4/dialogue/0",
+        "/4/dialogue/1",
+        "/9/dialogue/0",
+        "/9/dialogue/1",
+        "/13/dialogue/0",
+        "/13/dialogue/1"
+      ],
+      "all200MetadataAnd196Others": "EXACT",
+      "quests550BeforeAndAfter": "dc6662951b27ad0091f49fe7642f317dd375ef026b74b9399f183763a50bc953"
+    },
+    "actualControllerTrace": {
+      "beforeSHA": "b0eb7ee6f5faf1d550cd494df8c08bc07726d30b22c2105331c7e69b50398c57",
+      "afterSHA": "f6912615c3d204cd1ff941dcaafe0620f4f335000edae2e1d3137f4085b23f84",
+      "changedPaths": [
+        "/0/dialogs/0/html",
+        "/0/dialogs/1/html",
+        "/1/dialogs/0/html",
+        "/1/dialogs/1/html",
+        "/2/dialogs/0/html",
+        "/2/dialogs/1/html",
+        "/3/dialogs/0/html",
+        "/3/dialogs/1/html"
+      ],
+      "unchangedStateAndEnvelopeSnapshots": 24,
+      "unchangedPanelHashes": 24,
+      "actualTalkActions": 8,
+      "actualVisitActions": 4,
+      "canonicalClaims": 4,
+      "claimReplays": 4,
+      "totalQuestStones": 57,
+      "wholeStateProjection": "NONE",
+      "dialogueDisplayProjection": "Exactly two known paragraph strings per dialog, each seen once, names/actions/otherHTML remain fully compared.",
+      "realIndexedDB": false
+    },
+    "baselineCapture": {
+      "fullOriginalSHA": "c4ae5fe091422e565bd4596fba9bf37dce1d7c646a3657ad9e46ce06d380888c",
+      "compactJSONSHA": "62b05f999f7699e8218b3e70272b6b1bf11f7aab7f78a06307792b936764d1e7",
+      "gzipSHA": "9b072919243f10551a155d9453e424daa377f4a3b1b867d0ce84260a2b9bbbe1"
+    },
+    "limitations": [
+      "Node actual campaign controllers with strict in-memory writer hooks, not actual browser/IndexedDB.",
+      "Prior main objective progress is provisioned then claimed canonically; target dialogue and its eligible claim are actual owners. No natural progression claim."
+    ]
+  },
+  "editorial": {
+    "status": "PASS_EXACT_REVIEWED_PROSE_FINAL_LOOKUP_GUARD",
+    "reviewReceiptSHA256": "ec67098fdc68ba5cb5d476fe1fd3a058f061f714d78a2c2ac8e373ab0543a15e",
+    "reviewedModuleSHA256": "a162f284c14b904eb5058026ee0d1d62a1408cd9e8faed9fb1a3f265c21e5d85",
+    "candidateModuleSHA256": "450354c990c60fc32640e2ec2fb9fc8057d52487c853693d113fd7025eabc318",
+    "unchanged8StringPayloadSHA256": "f773f3bb82b8f3774c1901e6b38e347f05c8c91bd4a52dfc320001a0b88ecb6f",
+    "onlyModuleDifferenceAfterEditorial": "Add Object.hasOwn before lookup so prototype IDs cannot receive an inherited property as dialogue. The inverse one-line edit recreates the reviewed module byte-for-byte.",
+    "regression": "New focused immutable/pure wrapper test includes unknown/toString/constructor/__proto__ input IDs.",
+    "editorialCoverage": {
+      "reviewedNPCs": 4,
+      "totalNPCsInBatch": 4,
+      "reviewedStrings": 8,
+      "totalStrings": 8
+    }
+  },
+  "rawLogsLocalOnly": [
+    {
+      "name": "affected.log",
+      "bytes": 9818,
+      "sha256": "77bfb94e5140d30693197f4233280942268b28db0660cd7b5982f6ed8ef61ea0"
+    },
+    {
+      "name": "baseline-capture.log",
+      "bytes": 796,
+      "sha256": "e5596797558505204b4ff2bb770d6c80411c8dc2d42a6d79132c1027da0448fb"
+    },
+    {
+      "name": "candidate-focused.log",
+      "bytes": 1373,
+      "sha256": "6f2d5378b7f4089d1d13933eac1d3d1b6c17ee84a553d7f55660ba4ad9f81337"
+    },
+    {
+      "name": "lint.log",
+      "bytes": 286,
+      "sha256": "8999807e791ad7046c870ce003bf12d8ea03d736954b958d3700d55dcb26a2fc"
+    },
+    {
+      "name": "retained-art-baseline-at-1ac.log",
+      "bytes": 5649,
+      "sha256": "d085b4bfb258daf31db1111d11925ddc042da553fbace0b7ea800f48c785f27a"
+    },
+    {
+      "name": "unwired-baseline.log",
+      "bytes": 11078,
+      "sha256": "dc265bfe987e515a82aad096512958495d785fcaa325340f192d589c76ef5129"
+    }
+  ],
+  "integration": {
+    "oldGoldenChanges": 0,
+    "oldHelperOrTestChanges": 0,
+    "mappingHunk": "NPCS=Object.freeze(createNpcCatalog(AREAS).map(withVillageNpcDialogue)) plus one import.",
+    "required": "Root composes existing R18 strictsideadapter and new exact4dialogue projection for old full200NPC hashes. Component fullsuite intentionally not run before that integration.",
+    "historicalConflicts": "evidence/village-npc-r19/PARENT_ADAPTER_CONFLICTS.json"
+  },
+  "browser": "NOT_EXECUTED_PREVIEW_OWNER_UNRESOLVED",
+  "fullSuite": "NOT_EXECUTED",
+  "release": "NOT_RELEASED",
+  "limits": [
+    "Four real controller traces use strict in-memory writer hooks, not IndexedDB. Initial prior objective progress is provisioned then canonically claimed; target talk and claim are actual.",
+    "Immutable rawbefore capture is preserved locally. Tracked gzip stores complete24character/envelope snapshots, actualdialogueHTML and24panelhashes; SHA-bound decompression is exact.",
+    "No Preview, push, Site/main/Beta/STABLE modification, player data or prior backup access.",
+    "Root AUTO11 rare-capacity concern remains an unproven next candidate; this batch does not inspect or change core automation."
+  ]
+}

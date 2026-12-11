@@ -1,0 +1,34 @@
+{
+  "status": "CAPTURED_BEFORE_PRESENTATION_EDIT",
+  "sourceSha": "b9619a908037b8582b1ad622008315c7bd970851",
+  "runtimeDiffBeforeCapture": [],
+  "newPresentationModuleExisted": false,
+  "files": [
+    {
+      "path": "tests/fixtures/site-altar-side-baseline.json",
+      "bytes": 19351,
+      "sha256": "697fdc26f9a2b23074824e4b3605fc094a68a40522741c10b6c72443cf2a0559"
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-canonical-before.json",
+      "bytes": 101915,
+      "sha256": "b1d9e7aa19f8eaf3800943b6ecd5f53bd20a71104a5e8bf9aacc019b4282cd1f"
+    },
+    {
+      "path": "tests/helpers/altar-side-story-fixture.js",
+      "bytes": 4360,
+      "sha256": "ad20b4d8a3e46d19e3272796297514d8c4d4ffc1006822bf9cbba088f4e03001"
+    }
+  ],
+  "canonical": {
+    "claims": 30,
+    "rewardStones": 1075,
+    "kills": 20,
+    "trialBattleReceipts": 9,
+    "priorMainProofs": 10,
+    "currentMainEnding": false,
+    "combatJournalRetained": true,
+    "finalHP": 5766
+  },
+  "provisioning": "Stage 40, material 100 and stones 10000; prior objectives provisioned then canonically claimed. No current side objective was forged; ordinary existing stats, no synthetic gear or injected combat events. Pure Node only."
+}

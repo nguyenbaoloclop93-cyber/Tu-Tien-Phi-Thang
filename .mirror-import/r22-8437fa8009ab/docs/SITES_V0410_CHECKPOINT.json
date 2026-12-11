@@ -1,0 +1,236 @@
+{
+  "schema": "ttpt-checkpoint-v2",
+  "project": "tu-tien-phi-thang",
+  "application_version": "0.4.10",
+  "release_id": "0.4.10-site-beta-a69dd2d-r2",
+  "spec_id": null,
+  "approved_scope": "site_beta_reverse_integration",
+  "approval": {
+    "source": "current_user_request",
+    "reference": "Từ giờ sẽ bắt đầu phát triển lại từ site theo phong cách code và quy trình của ai studio. Hãy đối chiếu với bản beta xem những tính năng mới. Bổ sung, thay đổi để tiến hành cập nhật ngược về lại site",
+    "release_authorized": true
+  },
+  "source_branch": "Sites source repository / main",
+  "source_sha": "a0152e9540f8ff48bc0857d7293c4ecc60b8815c",
+  "base_sha": "d3e9eb483a569e58e06f41eea6ae179d12cf404b",
+  "status": "PUBLISHED_AND_VERIFIED",
+  "gate": "native_sites_publication",
+  "gates": {
+    "A": {
+      "status": "PASS",
+      "required": true,
+      "reason": "Existing Site is the canonical source; actual READY Beta alias was verified at a69dd2d.",
+      "evidence": [
+        "docs/SITES_BETA_COMPARISON.md"
+      ]
+    },
+    "B": {
+      "status": "PASS",
+      "required": true,
+      "reason": "OPT features integrated through the current Site systems; direct ES modules and same Sites identity retained.",
+      "evidence": [
+        "docs/SITES_BETA_COMPARISON.md"
+      ]
+    },
+    "C": {
+      "status": "PASS",
+      "required": true,
+      "reason": "Build validates 665 local references; all 123 packaged asset responses match source bytes and MIME.",
+      "evidence": [
+        "docs/SITES_QA_WORKER.log"
+      ]
+    },
+    "D": {
+      "status": "PASS",
+      "required": true,
+      "reason": "Exact save preservation, future-version refusal, offline receipts, raw imports, revision recovery and real IndexedDB fencing pass.",
+      "evidence": [
+        "docs/SITES_QA_BROWSER.json"
+      ]
+    },
+    "E": {
+      "status": "PASS",
+      "required": true,
+      "reason": "Budgets, reserves, 24 actual actions, tower rewards, seed preservation and nine Site 7 golden scenarios pass.",
+      "evidence": [
+        "docs/SITES_QA_TESTS.log"
+      ]
+    },
+    "F": {
+      "status": "PASS",
+      "required": true,
+      "reason": "Synthetic browser flows include existing-character upgrade, takeover between two tabs, encounter reload and actual tower victory.",
+      "evidence": [
+        "docs/SITES_QA_BROWSER.json"
+      ]
+    },
+    "G": {
+      "status": "NOT_VERIFIED",
+      "required": false,
+      "reason": "No new GitHub Actions result is claimed. Site source is verified by local regression/build/Worker and browser evidence.",
+      "evidence": [
+        "docs/SITES_QA_TESTS.log"
+      ]
+    },
+    "H": {
+      "status": "NOT_APPLICABLE",
+      "required": false,
+      "reason": "Vercel Beta promotion is outside this Site update; the existing Beta deployment is preserved.",
+      "evidence": [
+        "docs/SITES_BETA_COMPARISON.md"
+      ]
+    },
+    "I": {
+      "status": "NOT_APPLICABLE",
+      "required": false,
+      "reason": "Native Sites publication is tracked separately below; no Vercel stable release is requested.",
+      "evidence": [
+        "docs/SITES_BETA_COMPARISON.md"
+      ]
+    }
+  },
+  "tests": [
+    {
+      "id": "sites-v0410-regression",
+      "name": "Complete Site integration regression",
+      "kind": "unit_integration",
+      "required": true,
+      "status": "PASS",
+      "source_sha": "a0152e9540f8ff48bc0857d7293c4ecc60b8815c",
+      "runtime_sha256": "f1d7497242f2974e411e27a99d27b73c477ff938b4a29c3334bc86454f41cc34",
+      "command": "npm test",
+      "environment": "Node v24.22.3 / managed Linux; synthetic fixtures",
+      "run_at": "2026-12-10T12:16:26.811Z",
+      "config_sha256": "2ca654c6827745f3a94c4a69b9919d536220358b40009117ad2990f7b1e160db",
+      "evidence_url": "docs/SITES_QA_TESTS.log",
+      "ci_url": null,
+      "passed": 210,
+      "failed": 0,
+      "skipped": 0,
+      "golden_site7_cases": 9
+    },
+    {
+      "id": "sites-indexeddb-browser",
+      "kind": "browser_integration",
+      "required": true,
+      "status": "PASS",
+      "passed": 9,
+      "failed": 0,
+      "evidence_url": "docs/SITES_QA_BROWSER.json",
+      "source_sha": "a0152e9540f8ff48bc0857d7293c4ecc60b8815c"
+    }
+  ],
+  "runtime_sha256": "f1d7497242f2974e411e27a99d27b73c477ff938b4a29c3334bc86454f41cc34",
+  "deployment": {
+    "target": "stable",
+    "provider_target": "production",
+    "provider": "ChatGPT Sites",
+    "project_id": "appgprj_6b16d2f442848191a03bbc824679735d",
+    "team_id": null,
+    "id": "appgdep_6b1a995e11148191898af1501de74bdc",
+    "version_id": "appgprj_6b16d2f442848191a03bbc824679735d~appgver_96079b7a70cc819185e57b8d5bcbe512",
+    "version_number": 8,
+    "url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site",
+    "source_sha": "a0152e9540f8ff48bc0857d7293c4ecc60b8815c",
+    "status": "PASS",
+    "verified_at": "2026-12-10T12:23:24.229647+00:00",
+    "alias_verified": true,
+    "archive_sha256": "sha256:9b3ca4e2edf70414b43cea9884747fb315cf3f0782fa50f0b3a40869ea2aa129",
+    "runtime_sha256": "f1d7497242f2974e411e27a99d27b73c477ff938b4a29c3334bc86454f41cc34",
+    "checks": [
+      {
+        "name": "Native Sites version 8 publish succeeded",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site"
+      },
+      {
+        "name": "Live release ID, app version, database version, test counts and runtime hash match the committed candidate",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/release.json"
+      },
+      {
+        "name": "Live boot script is V0.4.10 and the ChatGPT sign-in gate remains enabled",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/"
+      }
+    ],
+    "rollback": {
+      "deployment_id": "appgdep_6b1a928c66ec8191adb852cb67001b2b",
+      "source_sha": "cfdb7b8867e99b08e02e61bdef3aeb686edddf4d",
+      "save_compatible": false,
+      "reason": "Previous IndexedDB schema 2 cannot write the upgraded schema 3; use a forward fix or specifically compatible recovery."
+    }
+  },
+  "previous_deployment": {
+    "target": "stable",
+    "provider_target": "production",
+    "project_id": "appgprj_6b16d2f442848191a03bbc824679735d",
+    "team_id": null,
+    "id": "appgdep_6b1a928c66ec8191adb852cb67001b2b",
+    "url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site",
+    "source_sha": "cfdb7b8867e99b08e02e61bdef3aeb686edddf4d",
+    "status": "PASS",
+    "verified_at": "2026-12-10T11:54:39.413Z",
+    "alias_verified": true,
+    "checks": [
+      {
+        "name": "Native Sites publish succeeded, saved version 7",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site"
+      },
+      {
+        "name": "Live release identity and runtime hash match packaged candidate",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/release.json"
+      },
+      {
+        "name": "Live entrypoint retains ChatGPT sign-in gate",
+        "status": "PASS",
+        "evidence_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site"
+      }
+    ],
+    "rollback": {
+      "deployment_id": "appgdep_6b17ef9d720c8191a7407dc363b04578",
+      "source_sha": "23490611fe5b99a2a45ace7baaad6da06a2d6e3c",
+      "save_compatible": false
+    }
+  },
+  "save": {
+    "observed_version": 8,
+    "target_version": 8,
+    "database_version": 3,
+    "migration_policy": "Copy-preserving Site upgrade, exact original archive, writer lease fencing and revision recovery. Compatible imports create a new slot. Future formats or incompatible alternate Beta assets are refused before mutation. Never reset browser data.",
+    "backup_ref": "IndexedDB backup/preserved stores; docs/SITES_QA_BROWSER.json",
+    "rollback_policy": "Previous Site uses database schema 2 and must not write schema 3. Prefer a forward fix or a specifically compatible recovery; preserve and export raw data first."
+  },
+  "risks": [
+    {
+      "id": "alternate-beta-save-compatibility",
+      "status": "documented_limitation",
+      "detail": "Actual Beta basic fixture imports; rich expansion/loadout saves may be incompatible. No universal Beta-to-Site character converter is claimed."
+    },
+    {
+      "id": "physical-device-coverage",
+      "status": "not_verified",
+      "detail": "No physical Android/iOS/Safari test in this run."
+    }
+  ],
+  "artifacts": [
+    "docs/SITES_BETA_COMPARISON.md",
+    "docs/SITES_QA_TESTS.log",
+    "docs/SITES_QA_BUILD.log",
+    "docs/SITES_QA_WORKER.log",
+    "docs/SITES_QA_BROWSER.json",
+    "docs/SITES_RUNTIME_MANIFEST.json"
+  ],
+  "next_actions": [],
+  "updated_at": "2026-12-10T12:23:24.229647+00:00",
+  "observations": {
+    "observed_head_sha": "d3e9eb483a569e58e06f41eea6ae179d12cf404b",
+    "beta_sha": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "beta_deployment_id": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+    "observed_at": "2026-12-10T12:21:07.092858+00:00",
+    "published_source_sha": "a0152e9540f8ff48bc0857d7293c4ecc60b8815c",
+    "verified_at": "2026-12-10T12:23:24.229647+00:00"
+  }
+}

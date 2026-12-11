@@ -1,0 +1,298 @@
+{
+  "task_id": "R19-FALLBACK-CURRENT-PROGRESS-READER",
+  "status": "PASS_SCOPED_PURE_READER",
+  "candidate_source": "3e2439111e1a1b553eff0924642a6793af61d1c9",
+  "fallback_functional_source": "109645f4b686ad3d70ed6f9a619b0740ff1b600d",
+  "fallback_observed_head": "498042bdbc4e96767adad6b322cc13c618097d65",
+  "checks": 237,
+  "cases": [
+    {
+      "label": "master.npc.village.guide:before-visit",
+      "character_sha256": "6262646e011fa8945dc49198f796ac2fcaa9011f80eb9c43980da8de1ae061aa",
+      "backup_sha256": "055f7f723025b00cb076928cb9cd568dd7cfb7f0d161dac6c99804163d1e70a9",
+      "revision": 2,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.guide:after-visit",
+      "character_sha256": "4922f7f3fa2b1c10b647d79bca348c1ca6a4321f527a96bf3be3807121cc87db",
+      "backup_sha256": "6262646e011fa8945dc49198f796ac2fcaa9011f80eb9c43980da8de1ae061aa",
+      "revision": 3,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.guide:after-talk",
+      "character_sha256": "0db13bce66d3d988798c400da7afe7a71f765cddfca01f0bcfe0281cbf7a4e66",
+      "backup_sha256": "4922f7f3fa2b1c10b647d79bca348c1ca6a4321f527a96bf3be3807121cc87db",
+      "revision": 4,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.guide:after-repeat-talk",
+      "character_sha256": "0db13bce66d3d988798c400da7afe7a71f765cddfca01f0bcfe0281cbf7a4e66",
+      "backup_sha256": "0db13bce66d3d988798c400da7afe7a71f765cddfca01f0bcfe0281cbf7a4e66",
+      "revision": 5,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.guide:after-claim",
+      "character_sha256": "b18319ec1a76e0ba4547f505bcd3ebf4ca7efffa2846d7645ef60ffc6d4f455a",
+      "backup_sha256": "0db13bce66d3d988798c400da7afe7a71f765cddfca01f0bcfe0281cbf7a4e66",
+      "revision": 6,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.guide:after-claim-replay",
+      "character_sha256": "b18319ec1a76e0ba4547f505bcd3ebf4ca7efffa2846d7645ef60ffc6d4f455a",
+      "backup_sha256": "b18319ec1a76e0ba4547f505bcd3ebf4ca7efffa2846d7645ef60ffc6d4f455a",
+      "revision": 7,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.herbalist:before-visit",
+      "character_sha256": "2a97d46f903ef1275d5f9c39a1c0272a95c284ca5927cf954220f60f7ab75ab8",
+      "backup_sha256": "2b9d28174377137e52eab267b708493100110f12d38a629b760d08306493ba84",
+      "revision": 2,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.herbalist:after-visit",
+      "character_sha256": "74854f356a688d8405b60133f1d30948d29b50c5b9151900baa06803abe2ceee",
+      "backup_sha256": "2a97d46f903ef1275d5f9c39a1c0272a95c284ca5927cf954220f60f7ab75ab8",
+      "revision": 3,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.herbalist:after-talk",
+      "character_sha256": "80051f625c5e1a8cd17698479f0fc9bd64a4b9a2990666962bebaaf507e6c388",
+      "backup_sha256": "74854f356a688d8405b60133f1d30948d29b50c5b9151900baa06803abe2ceee",
+      "revision": 4,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.herbalist:after-repeat-talk",
+      "character_sha256": "80051f625c5e1a8cd17698479f0fc9bd64a4b9a2990666962bebaaf507e6c388",
+      "backup_sha256": "80051f625c5e1a8cd17698479f0fc9bd64a4b9a2990666962bebaaf507e6c388",
+      "revision": 5,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.herbalist:after-claim",
+      "character_sha256": "fa231ca56907ef2566cbe023c7cc3d18a3342db53875fbb28605bb6566e00de3",
+      "backup_sha256": "80051f625c5e1a8cd17698479f0fc9bd64a4b9a2990666962bebaaf507e6c388",
+      "revision": 6,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.herbalist:after-claim-replay",
+      "character_sha256": "fa231ca56907ef2566cbe023c7cc3d18a3342db53875fbb28605bb6566e00de3",
+      "backup_sha256": "fa231ca56907ef2566cbe023c7cc3d18a3342db53875fbb28605bb6566e00de3",
+      "revision": 7,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.smith:before-visit",
+      "character_sha256": "042dacdc3af9a075ccb0399fb81b38406e5728c82d433249882654592c7f81a5",
+      "backup_sha256": "6d02e1170be724aa336c96aaf5a3a868e94ef4afbe269374458bd5defe1d20d5",
+      "revision": 2,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.smith:after-visit",
+      "character_sha256": "c1f83e8cee23a7c7418e64132f71974fc4d91dfd15c706077f9b736eba580c2d",
+      "backup_sha256": "042dacdc3af9a075ccb0399fb81b38406e5728c82d433249882654592c7f81a5",
+      "revision": 3,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.smith:after-talk",
+      "character_sha256": "f6dbf8d940155b78e5d0b131930ab341f211372a40e9615d7fe8950a435475e5",
+      "backup_sha256": "c1f83e8cee23a7c7418e64132f71974fc4d91dfd15c706077f9b736eba580c2d",
+      "revision": 4,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.smith:after-repeat-talk",
+      "character_sha256": "f6dbf8d940155b78e5d0b131930ab341f211372a40e9615d7fe8950a435475e5",
+      "backup_sha256": "f6dbf8d940155b78e5d0b131930ab341f211372a40e9615d7fe8950a435475e5",
+      "revision": 5,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.smith:after-claim",
+      "character_sha256": "abe430e80525b1fca3261bff958c52a31a62bd7400848773e7d301d441095969",
+      "backup_sha256": "f6dbf8d940155b78e5d0b131930ab341f211372a40e9615d7fe8950a435475e5",
+      "revision": 6,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.smith:after-claim-replay",
+      "character_sha256": "abe430e80525b1fca3261bff958c52a31a62bd7400848773e7d301d441095969",
+      "backup_sha256": "abe430e80525b1fca3261bff958c52a31a62bd7400848773e7d301d441095969",
+      "revision": 7,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.keeper:before-visit",
+      "character_sha256": "c9c8bf697d20e1aff9ae3e5483286e63fc9e32a7b027df549ccf0f1c04b668d6",
+      "backup_sha256": "937758408aca8d28ad45d6924cf960861fa12fdeaa7719d2d16a544629f11557",
+      "revision": 2,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.keeper:after-visit",
+      "character_sha256": "c3538e35d25068bc32f45a2d01b7c9ceb244d5befa914b07da7d1b4fbbeb38e4",
+      "backup_sha256": "c9c8bf697d20e1aff9ae3e5483286e63fc9e32a7b027df549ccf0f1c04b668d6",
+      "revision": 3,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.keeper:after-talk",
+      "character_sha256": "717ce1ec58a0e9058145969accb976feda76c349bf96629879e432711d5ec389",
+      "backup_sha256": "c3538e35d25068bc32f45a2d01b7c9ceb244d5befa914b07da7d1b4fbbeb38e4",
+      "revision": 4,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.keeper:after-repeat-talk",
+      "character_sha256": "717ce1ec58a0e9058145969accb976feda76c349bf96629879e432711d5ec389",
+      "backup_sha256": "717ce1ec58a0e9058145969accb976feda76c349bf96629879e432711d5ec389",
+      "revision": 5,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.keeper:after-claim",
+      "character_sha256": "6423e6fc9a64799c9d31aa3c4cba5416ab4d8ec40907e17ec68f2119eed0aa31",
+      "backup_sha256": "717ce1ec58a0e9058145969accb976feda76c349bf96629879e432711d5ec389",
+      "revision": 6,
+      "full_state_preserved": true
+    },
+    {
+      "label": "master.npc.village.keeper:after-claim-replay",
+      "character_sha256": "6423e6fc9a64799c9d31aa3c4cba5416ab4d8ec40907e17ec68f2119eed0aa31",
+      "backup_sha256": "6423e6fc9a64799c9d31aa3c4cba5416ab4d8ec40907e17ec68f2119eed0aa31",
+      "revision": 7,
+      "full_state_preserved": true
+    },
+    {
+      "label": "pending-online",
+      "character_sha256": "0e0c40ee786d321e0d490f793f771d1809846d7317fa4821ae22d4ce9dc4c38d",
+      "backup_sha256": "0e0c40ee786d321e0d490f793f771d1809846d7317fa4821ae22d4ce9dc4c38d",
+      "revision": 1,
+      "full_state_preserved": true
+    },
+    {
+      "label": "pending-offline",
+      "character_sha256": "4276bf0afa53ce281cde3b0e72f2a3471dd1d9b1c3a2cef4c9511f694f4ea2ee",
+      "backup_sha256": "4276bf0afa53ce281cde3b0e72f2a3471dd1d9b1c3a2cef4c9511f694f4ea2ee",
+      "revision": 1,
+      "full_state_preserved": true
+    },
+    {
+      "label": "active-gather",
+      "character_sha256": "daf67e03b00d3ed2fcd3bfecb7b3efecf329fc384bad20955ec2a560af1f8f48",
+      "backup_sha256": "daf67e03b00d3ed2fcd3bfecb7b3efecf329fc384bad20955ec2a560af1f8f48",
+      "revision": 1,
+      "full_state_preserved": true
+    }
+  ],
+  "identical_owners": [
+    {
+      "path": "dist/game/breakthrough-receipts.js",
+      "sha256": "53fb799bb4d1be203bb6f52a1e7e46b69699f243c4cd5dfda5eee73ec232f1f5"
+    },
+    {
+      "path": "dist/game/combat-events.js",
+      "sha256": "24fb072df25e8b687d3bb3e2198f88ff888b3a5968d02d247e05d505bd686422"
+    },
+    {
+      "path": "dist/game/combat.js",
+      "sha256": "2f2f5608ce0ea9f4f39121bd6d303d123fbf2ab14c7ef98b7745a15cbe82a249"
+    },
+    {
+      "path": "dist/game/engine.js",
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61"
+    },
+    {
+      "path": "dist/game/optimization/automation.js",
+      "sha256": "aef93909ec3017b1399871ebe833351fa7704c91a9e682574371e653f4bf4714"
+    },
+    {
+      "path": "dist/game/site-master/combat-stats.js",
+      "sha256": "4e65d4854907f497ef4f3268f109017549d3320a07aa61a75c81aa1da3ae8715"
+    },
+    {
+      "path": "dist/game/site-master/skill-combat.js",
+      "sha256": "99fcdd956b2ca8700fa4d5805986109e1b3bf5551771f600e0e912715e90fb18"
+    },
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa"
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613"
+    },
+    {
+      "path": "dist/game/validate-dao.js",
+      "sha256": "91ecb39917ddbf47332746a9d1b43cca4a5deb8ec143173f85b2dd6cdbb7a346"
+    },
+    {
+      "path": "dist/ui/adventure-views.js",
+      "sha256": "9b88cf2dc485997a1d0fa65650eff974897f169de3f20d7a0f3e2f9230f6eab0"
+    },
+    {
+      "path": "dist/ui/breakthrough-effects.js",
+      "sha256": "67d76732bce4cf27ba6a71516e975ace71f2dedb325a761a1b25f7cfaa6bd00d"
+    },
+    {
+      "path": "dist/ui/breakthrough-steps.js",
+      "sha256": "7df7d8145a26c9b8ac38251797c1aebdf47b9a804bb6209ea56e88c19a4f2ac1"
+    },
+    {
+      "path": "dist/ui/cultivate-view.js",
+      "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac"
+    },
+    {
+      "path": "dist/ui/cultivation-actions.js",
+      "sha256": "7cd8c7c3581e764ffb6365f5056c0581e196091c531dc26f7de42f5ceaf7825b"
+    },
+    {
+      "path": "dist/ui/skill-effects.js",
+      "sha256": "5e35426ee7cf528b57997a5e3910adf5a349940fa3a95352a629418381c73754"
+    }
+  ],
+  "expected_presentation_differences": [
+    {
+      "path": "dist/app.js",
+      "fallback_sha256": "59fefa03be2b7e83efcefcdbb4793261efa89fe4441bd23b751bef11021c8d8c",
+      "current_sha256": "aca1e19bc5d72d4364e975a0f728b6884f41ecd6ec3233d888374c45c5042fdc"
+    },
+    {
+      "path": "dist/ui/ui-audio.js",
+      "fallback_sha256": "b41e739657b1b897a052f1897563b3ea13cf02e3274f7605467131d097830aaa",
+      "current_sha256": "e64394f0d57e1251747be75db87a8a6f9e3e0d4c531fa4de0b619aa08ea33942"
+    }
+  ],
+  "corrected_owner": [
+    {
+      "path": "dist/game/optimization/automation.js",
+      "historical_sha256": "4407e8d52571f77e49dc8cfdb58f7744bbc600ec2251d4cc0c153b9fc51ccf93",
+      "current_and_fallback_sha256": "aef93909ec3017b1399871ebe833351fa7704c91a9e682574371e653f4bf4714"
+    }
+  ],
+  "script_sha256": "e65f6d6568a13fbbc5601da56934b0c8ca52fa89f0a8bb5b87014502d4488238",
+  "scope": {
+    "NPCs": 4,
+    "NPC_envelopes": 24,
+    "AUTO11_gather_states": 3,
+    "real_native_IndexedDB": false,
+    "natural_progression": false
+  },
+  "limitations": [
+    "Actual canonical controller/settleSlot traces use provisioned intro/quest prerequisites and a strict synchronous writer model. No player DB was accessed.",
+    "Current and backup states, progress and unknown extension survive pure reader/import preview. ImportCopy intentionally changes character identity.",
+    "Old R18 six-region102 reader checks retain their original source attribution; sixteen owner identities are rechecked here, not counted as a fresh rerun.",
+    "Fallback reverts330side and4NPC presentation records and omits newcombat audio. Browser cache/preference/device audio rollback remains unexecuted."
+  ]
+}

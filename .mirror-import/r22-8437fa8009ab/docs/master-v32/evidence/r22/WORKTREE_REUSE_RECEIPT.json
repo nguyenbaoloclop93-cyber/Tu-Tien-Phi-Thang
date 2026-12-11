@@ -1,0 +1,18 @@
+{
+  "task": "R22-INTEGRATION-WORKTREE-REUSE",
+  "status": "VERIFIED",
+  "at": "2026-12-11T08:55:44.616751+00:00",
+  "old_path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r21",
+  "new_path": "/workspace/scratch/1f6a0ee39d00/site-compatible-r22",
+  "base_sha": "cbe9fc2712ccb1b10421dcc8c337982600fbae86",
+  "new_branch": "development/site-compatible-r22",
+  "retained_old_branch": "development/site-compatible-r21",
+  "retained_old_branch_head": "cbe9fc2712ccb1b10421dcc8c337982600fbae86",
+  "current_head": "cbe9fc2712ccb1b10421dcc8c337982600fbae86",
+  "current_clean": true,
+  "runtime_changed": false,
+  "tracked_files_deleted": false,
+  "reason": "Reuse the verified clean integration checkout instead of duplicating another~146MB when disk has only~329MiB available. Git worktree move and a new development branch retain all files and old refs.",
+  "historical_path_note": "R21 checkpoint/receipts record their actual earlier paths. Those same repository files now reside under new_path; reproduce frozenR21 from native SOURCE3c4 or retainedR21branchcbe, with an explicit checkout path.",
+  "free_bytes": 342851584
+}

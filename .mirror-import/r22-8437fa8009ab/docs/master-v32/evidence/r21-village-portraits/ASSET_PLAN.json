@@ -1,0 +1,111 @@
+{
+  "packId": "ttpt-village-npc-portraits-r21",
+  "target": "SITE_DEVELOPMENT_ONLY",
+  "base": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "assets": [
+    {
+      "id": "npc:master.npc.village.guide",
+      "kind": "npc",
+      "path": "dist/assets/npc/village-guide-lam-an-v1.webp",
+      "catalogRefs": [
+        "npc:master.npc.village.guide"
+      ],
+      "source": "art-source/master-r21/village-guide-lam-an-v1.png",
+      "tool": "image_gen.imagegen",
+      "promptRef": "art-source/master-r21/village-guide-lam-an-v1.prompt.txt",
+      "qa": "approved",
+      "qaScope": "Author viewed actual master and WebP scale sheet; browser and parent integration review pending.",
+      "qaEvidence": {
+        "path": "docs/master-v32/evidence/r21-village-portraits/AUTHOR_VISUAL_REVIEW.json",
+        "sha256": "c0762b97ffe893683de97ff4bf773e06776e842f461f25eceb12974c105a48b1"
+      },
+      "maxBytes": 40000,
+      "optimization": {
+        "encoder": "ImageMagick WebP",
+        "quality": 86,
+        "method": 6,
+        "width": 256,
+        "height": 256,
+        "crop": false
+      }
+    },
+    {
+      "id": "npc:master.npc.village.herbalist",
+      "kind": "npc",
+      "path": "dist/assets/npc/village-herbalist-lam-lan-v1.webp",
+      "catalogRefs": [
+        "npc:master.npc.village.herbalist"
+      ],
+      "source": "art-source/master-r21/village-herbalist-lam-lan-v1.png",
+      "tool": "image_gen.imagegen",
+      "promptRef": "art-source/master-r21/village-herbalist-lam-lan-v1.prompt.txt",
+      "qa": "approved",
+      "qaScope": "Author viewed actual master and WebP scale sheet; browser and parent integration review pending.",
+      "qaEvidence": {
+        "path": "docs/master-v32/evidence/r21-village-portraits/AUTHOR_VISUAL_REVIEW.json",
+        "sha256": "c0762b97ffe893683de97ff4bf773e06776e842f461f25eceb12974c105a48b1"
+      },
+      "maxBytes": 40000,
+      "optimization": {
+        "encoder": "ImageMagick WebP",
+        "quality": 86,
+        "method": 6,
+        "width": 256,
+        "height": 256,
+        "crop": false
+      }
+    },
+    {
+      "id": "npc:master.npc.village.smith",
+      "kind": "npc",
+      "path": "dist/assets/npc/village-smith-lam-khoi-v1.webp",
+      "catalogRefs": [
+        "npc:master.npc.village.smith"
+      ],
+      "source": "art-source/master-r21/village-smith-lam-khoi-v1.png",
+      "tool": "image_gen.imagegen",
+      "promptRef": "art-source/master-r21/village-smith-lam-khoi-v1.prompt.txt",
+      "qa": "approved",
+      "qaScope": "Author viewed actual master and WebP scale sheet; browser and parent integration review pending.",
+      "qaEvidence": {
+        "path": "docs/master-v32/evidence/r21-village-portraits/AUTHOR_VISUAL_REVIEW.json",
+        "sha256": "c0762b97ffe893683de97ff4bf773e06776e842f461f25eceb12974c105a48b1"
+      },
+      "maxBytes": 40000,
+      "optimization": {
+        "encoder": "ImageMagick WebP",
+        "quality": 86,
+        "method": 6,
+        "width": 256,
+        "height": 256,
+        "crop": false
+      }
+    },
+    {
+      "id": "npc:master.npc.village.keeper",
+      "kind": "npc",
+      "path": "dist/assets/npc/village-keeper-lam-an-v1.webp",
+      "catalogRefs": [
+        "npc:master.npc.village.keeper"
+      ],
+      "source": "art-source/master-r21/village-keeper-lam-an-v1.png",
+      "tool": "image_gen.imagegen",
+      "promptRef": "art-source/master-r21/village-keeper-lam-an-v1.prompt.txt",
+      "qa": "approved",
+      "qaScope": "Author viewed actual master and WebP scale sheet; browser and parent integration review pending.",
+      "qaEvidence": {
+        "path": "docs/master-v32/evidence/r21-village-portraits/AUTHOR_VISUAL_REVIEW.json",
+        "sha256": "c0762b97ffe893683de97ff4bf773e06776e842f461f25eceb12974c105a48b1"
+      },
+      "maxBytes": 40000,
+      "optimization": {
+        "encoder": "ImageMagick WebP",
+        "quality": 86,
+        "method": 6,
+        "width": 256,
+        "height": 256,
+        "crop": false
+      }
+    }
+  ]
+}

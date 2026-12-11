@@ -1,0 +1,92 @@
+{
+  "taskId": "SITE-COMBAT-AUDIO-CONSUMER-01",
+  "specId": "R4-19-18",
+  "status": "LOCAL_COMMIT_FROZEN_BROWSER_PENDING",
+  "commit": "fbd05585595b9e085011f4f270c5db14a0dd55c5",
+  "baseSHA": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-combat-audio-r17",
+  "branch": "development/site-combat-audio-r17",
+  "files": [
+    {
+      "path": "dist/app.js",
+      "bytes": 40326,
+      "sha256": "aca1e19bc5d72d4364e975a0f728b6884f41ecd6ec3233d888374c45c5042fdc"
+    },
+    {
+      "path": "dist/ui/combat-audio-tokens.js",
+      "bytes": 1453,
+      "sha256": "e7f83b715826678e0f5efe149c2d71544c4291969c455e0b755d44ee396fd9ac"
+    },
+    {
+      "path": "dist/ui/combat-audio.js",
+      "bytes": 3827,
+      "sha256": "0164b257ef41513b4fd847624d3e5e6cc3e588ab2cba0f9e0b7bb23d3fe5b8eb"
+    },
+    {
+      "path": "dist/ui/ui-audio.js",
+      "bytes": 13144,
+      "sha256": "e64394f0d57e1251747be75db87a8a6f9e3e0d4c531fa4de0b619aa08ea33942"
+    },
+    {
+      "path": "docs/master-v32/COMBAT_AUDIO_CONSUMER.md",
+      "bytes": 8932,
+      "sha256": "204c62f2187929f0b633f09e81471c158effd9aec918c99d0437bf308d811c86"
+    },
+    {
+      "path": "docs/master-v32/evidence/combat-audio/COMBAT_AUDIO_CONSUMER_QA.json",
+      "bytes": 4703,
+      "sha256": "4f82702a811a30254e3b3cc2d4fdf3c467a537119aad0d5d47b3821eba9f0af6"
+    },
+    {
+      "path": "docs/master-v32/evidence/combat-audio/COMBAT_AUDIO_TOKENS_PROVENANCE.json",
+      "bytes": 842,
+      "sha256": "19088c42087851b55c6cb6a904b6a5e320d69b8c882c9ee5b43772e34d656e54"
+    },
+    {
+      "path": "docs/master-v32/evidence/combat-audio/R18_COMBAT_AUDIO_ROOT_READ_ONLY_REVIEW.json",
+      "bytes": 3237,
+      "sha256": "dd45b37cf27cc32d8c5c4337085c4cbfbaac952e7d3d5a8ded4f4b5fd2a97437"
+    },
+    {
+      "path": "tests/helpers/combat-audio-app.js",
+      "bytes": 6569,
+      "sha256": "74c0251b9eeb700079b96c6339f6e1038209e0037fb18e14c36bdbb837b26e48"
+    },
+    {
+      "path": "tests/helpers/ui-audio-panel-dom.js",
+      "bytes": 5500,
+      "sha256": "7f6faa67c815a86f8eef873addd66975674e84e717ac8c8ea87154a66d2e5b8a"
+    },
+    {
+      "path": "tests/site-combat-audio-app.test.js",
+      "bytes": 9632,
+      "sha256": "dc2aaa1a54279b3d24ea0fa388bf4e3fbfb21369f5741d73ee1b8a6d23664a7b"
+    },
+    {
+      "path": "tests/site-combat-audio.test.js",
+      "bytes": 20161,
+      "sha256": "02f1ce2f8733310b440c8bb5ece3773e93225e144d56e6bc96dbe175df3ab623"
+    },
+    {
+      "path": "tests/site-skill-effects-app.test.js",
+      "bytes": 6042,
+      "sha256": "2c54d1144b7c7329841dd0aee27dbef77e736c1ea5a89f269d874cd706d513c0"
+    }
+  ],
+  "verification": {
+    "newFocused": 26,
+    "uniqueAffectedPassed": 85,
+    "failed": 0,
+    "lintModules": 387,
+    "lintImports": 1265,
+    "rootReview": "SCOPED_NO_BLOCKER_FOUND",
+    "actualBrowser": "NOT_EXECUTED",
+    "nativeAudioHardwareAudibility": "NOT_CLAIMED",
+    "gameFilesUnchanged": 136,
+    "assetFilesUnchanged": 434
+  },
+  "next": "Parent cherry-picks component, regenerates normal release/cache inventory and runs full integration. Separate QA-only native-audio helper/preflight is being prepared without opening preview.",
+  "pushPerformed": false,
+  "publicationPerformed": false,
+  "clean": true
+}

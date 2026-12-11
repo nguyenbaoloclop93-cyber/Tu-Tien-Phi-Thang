@@ -1,0 +1,3286 @@
+{
+  "sourceSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceRegion": {
+    "id": "battlefield",
+    "name": "Thượng Cổ Chiến Trường",
+    "stage": 29,
+    "density": 2.19,
+    "resource": "mat17",
+    "icon": "swords",
+    "desc": "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm.",
+    "realm": 8,
+    "danger": 9,
+    "eliteChance": 0.236,
+    "hiddenChance": 0.0264,
+    "enemies": [
+      "rustlancer",
+      "carrionmare",
+      "bladelocust",
+      "wardrummer",
+      "siegeox",
+      "battlefield_normal_3",
+      "battlefield_normal_4",
+      "battlefield_normal_5",
+      "battlefield_normal_6",
+      "battlefield_normal_7",
+      "battlefield_normal_8",
+      "battlefield_normal_9",
+      "battlefield_normal_10",
+      "battlefield_normal_11",
+      "battlefield_normal_12",
+      "battlefield_elite_1",
+      "battlefield_elite_2",
+      "battlefield_elite_3"
+    ],
+    "boss": "ancientmarshal",
+    "hidden": "oathbanner",
+    "masterEnemies": [
+      "master.enemy.battlefield.iron",
+      "master.enemy.battlefield.ember",
+      "master.enemy.battlefield.shade",
+      "master.enemy.battlefield.bloom",
+      "master.enemy.battlefield.seal",
+      "master.enemy.battlefield.war"
+    ]
+  },
+  "sourceMaterial": {
+    "id": "mat17",
+    "name": "Ma Văn Cốt",
+    "category": "material",
+    "desc": "Mảnh xương khắc ma văn còn nguyên đường vân.",
+    "rarity": 3,
+    "price": 20,
+    "buy": 58,
+    "icon": "layers",
+    "color": "purple",
+    "cooldown": 0,
+    "duration": 0,
+    "effect": null,
+    "magnitude": 0,
+    "maxStackEffect": 1
+  },
+  "counts": {
+    "side": 30,
+    "npc": 18,
+    "trials": 10,
+    "main": 20
+  },
+  "rows": [
+    {
+      "id": "master.quest.08.side.01",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Đường thuốc bình yên · Thượng Cổ Chiến Trường",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.guide",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.guide",
+      "prerequisite": "v31.quest.08.01",
+      "rewardStones": 32,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.01"
+    },
+    {
+      "id": "master.quest.08.side.02",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Tin từ bến dịch · Thượng Cổ Chiến Trường",
+      "event": "areaEntered",
+      "targetId": "master.area.battlefield.road",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.scout",
+      "prerequisite": "master.quest.08.side.01",
+      "rewardStones": 32,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.02"
+    },
+    {
+      "id": "master.quest.08.side.03",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Người gác lối về · Thượng Cổ Chiến Trường",
+      "event": "enemyDefeated",
+      "targetId": "battlefield_normal_6",
+      "goal": 2,
+      "npcId": "master.npc.battlefield.courier",
+      "prerequisite": "master.quest.08.side.02",
+      "rewardStones": 32,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.03"
+    },
+    {
+      "id": "master.quest.08.side.04",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Dấu thú bên đường · Thượng Cổ Chiến Trường",
+      "event": "deliverItems",
+      "targetId": "mat17",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.guard",
+      "prerequisite": "master.quest.08.side.03",
+      "rewardStones": 13,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.04"
+    },
+    {
+      "id": "master.quest.08.side.05",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Đơn dược điền · Thượng Cổ Chiến Trường",
+      "event": "trialCompleted",
+      "targetId": "master.trial.battlefield.scout",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.herbalist",
+      "prerequisite": "master.quest.08.side.04",
+      "rewardStones": 32,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.05"
+    },
+    {
+      "id": "master.quest.08.side.06",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Thuốc cho khách lữ hành · Thượng Cổ Chiến Trường",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.scribe",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.gardener",
+      "prerequisite": "master.quest.08.side.05",
+      "rewardStones": 32,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.06"
+    },
+    {
+      "id": "master.quest.08.side.07",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Ghi chú người hái thuốc · Thượng Cổ Chiến Trường",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.physician",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.physician",
+      "prerequisite": "v31.quest.08.01",
+      "rewardStones": 33,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.07"
+    },
+    {
+      "id": "master.quest.08.side.08",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Dập ổ thú phá vườn · Thượng Cổ Chiến Trường",
+      "event": "areaEntered",
+      "targetId": "master.area.battlefield.herbal",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.alchemist",
+      "prerequisite": "master.quest.08.side.07",
+      "rewardStones": 33,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.08"
+    },
+    {
+      "id": "master.quest.08.side.09",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Vật tư mở hầm · Thượng Cổ Chiến Trường",
+      "event": "enemyDefeated",
+      "targetId": "battlefield_normal_8",
+      "goal": 3,
+      "npcId": "master.npc.battlefield.miner",
+      "prerequisite": "master.quest.08.side.08",
+      "rewardStones": 33,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.09"
+    },
+    {
+      "id": "master.quest.08.side.10",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Ánh lửa lò rèn · Thượng Cổ Chiến Trường",
+      "event": "deliverItems",
+      "targetId": "mat17",
+      "goal": 2,
+      "npcId": "master.npc.battlefield.smith",
+      "prerequisite": "master.quest.08.side.09",
+      "rewardStones": 13,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.10"
+    },
+    {
+      "id": "master.quest.08.side.11",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Vân quặng cổ · Thượng Cổ Chiến Trường",
+      "event": "trialCompleted",
+      "targetId": "master.trial.battlefield.herb",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.artisan",
+      "prerequisite": "master.quest.08.side.10",
+      "rewardStones": 33,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.11"
+    },
+    {
+      "id": "master.quest.08.side.12",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Giữ cửa mạch khoáng · Thượng Cổ Chiến Trường",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.guide",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.merchant",
+      "prerequisite": "master.quest.08.side.11",
+      "rewardStones": 33,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.12"
+    },
+    {
+      "id": "master.quest.08.side.13",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Bản dập văn bia · Thượng Cổ Chiến Trường",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.scribe",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.scribe",
+      "prerequisite": "v31.quest.08.01",
+      "rewardStones": 34,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.13"
+    },
+    {
+      "id": "master.quest.08.side.14",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Dấu ấn lưu lạc · Thượng Cổ Chiến Trường",
+      "event": "areaEntered",
+      "targetId": "master.area.battlefield.mine",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.keeper",
+      "prerequisite": "master.quest.08.side.13",
+      "rewardStones": 34,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.14"
+    },
+    {
+      "id": "master.quest.08.side.15",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Lời chép sử quan · Thượng Cổ Chiến Trường",
+      "event": "enemyDefeated",
+      "targetId": "battlefield_normal_10",
+      "goal": 4,
+      "npcId": "master.npc.battlefield.historian",
+      "prerequisite": "master.quest.08.side.14",
+      "rewardStones": 34,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.15"
+    },
+    {
+      "id": "master.quest.08.side.16",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Canh di tích · Thượng Cổ Chiến Trường",
+      "event": "deliverItems",
+      "targetId": "mat17",
+      "goal": 3,
+      "npcId": "master.npc.battlefield.ritualist",
+      "prerequisite": "master.quest.08.side.15",
+      "rewardStones": 13,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.16"
+    },
+    {
+      "id": "master.quest.08.side.17",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Lộ trình vân du · Thượng Cổ Chiến Trường",
+      "event": "trialCompleted",
+      "targetId": "master.trial.battlefield.ore",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.wanderer",
+      "prerequisite": "master.quest.08.side.16",
+      "rewardStones": 34,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.17"
+    },
+    {
+      "id": "master.quest.08.side.18",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Lời hẹn trưởng lão · Thượng Cổ Chiến Trường",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.physician",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.elder",
+      "prerequisite": "master.quest.08.side.17",
+      "rewardStones": 34,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.18"
+    },
+    {
+      "id": "master.quest.08.side.19",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Vật tư tuần vệ · Thượng Cổ Chiến Trường",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.guide",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.guide",
+      "prerequisite": "v31.quest.08.01",
+      "rewardStones": 35,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.19"
+    },
+    {
+      "id": "master.quest.08.side.20",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Nguồn nước dược điền · Thượng Cổ Chiến Trường",
+      "event": "areaEntered",
+      "targetId": "master.area.battlefield.ruins",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.scout",
+      "prerequisite": "master.quest.08.side.19",
+      "rewardStones": 35,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.20"
+    },
+    {
+      "id": "master.quest.08.side.21",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Giao quặng hộ thành · Thượng Cổ Chiến Trường",
+      "event": "enemyDefeated",
+      "targetId": "battlefield_normal_12",
+      "goal": 5,
+      "npcId": "master.npc.battlefield.courier",
+      "prerequisite": "master.quest.08.side.20",
+      "rewardStones": 35,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.21"
+    },
+    {
+      "id": "master.quest.08.side.22",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Ghi dấu bốn phương · Thượng Cổ Chiến Trường",
+      "event": "deliverItems",
+      "targetId": "mat17",
+      "goal": 4,
+      "npcId": "master.npc.battlefield.guard",
+      "prerequisite": "master.quest.08.side.21",
+      "rewardStones": 13,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.22"
+    },
+    {
+      "id": "master.quest.08.side.23",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Chuyến thư cuối ngày · Thượng Cổ Chiến Trường",
+      "event": "trialCompleted",
+      "targetId": "master.trial.battlefield.tablet",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.herbalist",
+      "prerequisite": "master.quest.08.side.22",
+      "rewardStones": 35,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.23"
+    },
+    {
+      "id": "master.quest.08.side.24",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Hộ vệ thợ mỏ · Thượng Cổ Chiến Trường",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.scribe",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.gardener",
+      "prerequisite": "master.quest.08.side.23",
+      "rewardStones": 35,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.24"
+    },
+    {
+      "id": "master.quest.08.side.25",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Dược liệu cứu thương · Thượng Cổ Chiến Trường",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.physician",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.physician",
+      "prerequisite": "v31.quest.08.01",
+      "rewardStones": 36,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.25"
+    },
+    {
+      "id": "master.quest.08.side.26",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Bổ sung kho vật tư · Thượng Cổ Chiến Trường",
+      "event": "areaEntered",
+      "targetId": "master.area.battlefield.road",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.alchemist",
+      "prerequisite": "master.quest.08.side.25",
+      "rewardStones": 36,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.26"
+    },
+    {
+      "id": "master.quest.08.side.27",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Tin báo biên lộ · Thượng Cổ Chiến Trường",
+      "event": "enemyDefeated",
+      "targetId": "battlefield_elite_2",
+      "goal": 6,
+      "npcId": "master.npc.battlefield.miner",
+      "prerequisite": "master.quest.08.side.26",
+      "rewardStones": 36,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.27"
+    },
+    {
+      "id": "master.quest.08.side.28",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Dấu tích được nối lại · Thượng Cổ Chiến Trường",
+      "event": "deliverItems",
+      "targetId": "mat17",
+      "goal": 5,
+      "npcId": "master.npc.battlefield.smith",
+      "prerequisite": "master.quest.08.side.27",
+      "rewardStones": 13,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.28"
+    },
+    {
+      "id": "master.quest.08.side.29",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Khảo nghiệm địa phương · Thượng Cổ Chiến Trường",
+      "event": "trialCompleted",
+      "targetId": "master.trial.battlefield.route",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.artisan",
+      "prerequisite": "master.quest.08.side.28",
+      "rewardStones": 36,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.29"
+    },
+    {
+      "id": "master.quest.08.side.30",
+      "kind": "side",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Tạ ơn người giữ vùng · Thượng Cổ Chiến Trường",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.guide",
+      "goal": 1,
+      "npcId": "master.npc.battlefield.merchant",
+      "prerequisite": "master.quest.08.side.29",
+      "rewardStones": 36,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.side.30"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "master.npc.battlefield.guide",
+      "nameVi": "Lục An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 8,
+      "areaId": "master.area.battlefield.road",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.guide",
+      "dialogue": [
+        "Dẫn đường Lục An tại Lối Cờ Gãy: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.scout",
+      "nameVi": "Lục Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 8,
+      "areaId": "master.area.battlefield.road",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.scout",
+      "dialogue": [
+        "Trinh sát Lục Dực tại Lối Cờ Gãy: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.courier",
+      "nameVi": "Lục Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 8,
+      "areaId": "master.area.battlefield.road",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.courier",
+      "dialogue": [
+        "Trạm dịch Lục Thanh tại Lối Cờ Gãy: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.guard",
+      "nameVi": "Lục Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 8,
+      "areaId": "master.area.battlefield.road",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.guard",
+      "dialogue": [
+        "Tuần vệ Lục Khang tại Lối Cờ Gãy: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.herbalist",
+      "nameVi": "Lục Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 8,
+      "areaId": "master.area.battlefield.herbal",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.herbalist",
+      "dialogue": [
+        "Dược sư Lục Lan tại Vườn Huyết Sa: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.gardener",
+      "nameVi": "Lục Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 8,
+      "areaId": "master.area.battlefield.herbal",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.gardener",
+      "dialogue": [
+        "Dược điền Lục Nhu tại Vườn Huyết Sa: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.physician",
+      "nameVi": "Lục Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 8,
+      "areaId": "master.area.battlefield.herbal",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.physician",
+      "dialogue": [
+        "Y sư Lục Tâm tại Vườn Huyết Sa: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.alchemist",
+      "nameVi": "Lục Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 8,
+      "areaId": "master.area.battlefield.herbal",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.alchemist",
+      "dialogue": [
+        "Đan sư Lục Đan tại Vườn Huyết Sa: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.miner",
+      "nameVi": "Lục Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 8,
+      "areaId": "master.area.battlefield.mine",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.miner",
+      "dialogue": [
+        "Thợ mỏ Lục Sơn tại Hầm Binh Thiết: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.smith",
+      "nameVi": "Lục Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 8,
+      "areaId": "master.area.battlefield.mine",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.smith",
+      "dialogue": [
+        "Luyện khí sư Lục Khôi tại Hầm Binh Thiết: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.artisan",
+      "nameVi": "Lục Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 8,
+      "areaId": "master.area.battlefield.mine",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.artisan",
+      "dialogue": [
+        "Cơ quan sư Lục Cơ tại Hầm Binh Thiết: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.merchant",
+      "nameVi": "Lục Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 8,
+      "areaId": "master.area.battlefield.mine",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.merchant",
+      "dialogue": [
+        "Thương nhân Lục Bảo tại Hầm Binh Thiết: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.scribe",
+      "nameVi": "Lục Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 8,
+      "areaId": "master.area.battlefield.ruins",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.scribe",
+      "dialogue": [
+        "Người chép bia Lục Văn tại Trống Chiến Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.keeper",
+      "nameVi": "Lục Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 8,
+      "areaId": "master.area.battlefield.ruins",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.keeper",
+      "dialogue": [
+        "Người giữ ấn Lục Ấn tại Trống Chiến Cổ: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.historian",
+      "nameVi": "Lục Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 8,
+      "areaId": "master.area.battlefield.ruins",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.historian",
+      "dialogue": [
+        "Sử quan Lục Sử tại Trống Chiến Cổ: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.ritualist",
+      "nameVi": "Lục Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 8,
+      "areaId": "master.area.battlefield.ruins",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.ritualist",
+      "dialogue": [
+        "Trận sư Lục Trận tại Trống Chiến Cổ: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.wanderer",
+      "nameVi": "Lục Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 8,
+      "areaId": "master.area.battlefield.road",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.wanderer",
+      "dialogue": [
+        "Khách vân du Lục Du tại Lối Cờ Gãy: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.elder",
+      "nameVi": "Lục Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 8,
+      "areaId": "master.area.battlefield.ruins",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.elder",
+      "dialogue": [
+        "Trưởng lão Lục Hạc tại Trống Chiến Cổ: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.elder"
+        }
+      ],
+      "costs": {}
+    }
+  ],
+  "trials": [
+    {
+      "id": "master.trial.battlefield.scout",
+      "nameVi": "Khai lộ · Thượng Cổ Chiến Trường",
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "master.area.battlefield.road",
+      "enemyId": "master.enemy.battlefield.iron",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "",
+      "desc": "Thắng Thiết Vệ Thượng Cổ Chiến Trường tại Lối Cờ Gãy.",
+      "rewardStones": 79,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:battlefield:scout"
+    },
+    {
+      "id": "master.trial.battlefield.swift",
+      "nameVi": "Tiên phong · Thượng Cổ Chiến Trường",
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "master.area.battlefield.road",
+      "enemyId": "master.enemy.battlefield.ember",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.battlefield.scout",
+      "desc": "Thắng Viêm Sư Thượng Cổ Chiến Trường tại Lối Cờ Gãy trong 60 giây.",
+      "rewardStones": 81,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:battlefield:swift"
+    },
+    {
+      "id": "master.trial.battlefield.herb",
+      "nameVi": "Hộ dược · Thượng Cổ Chiến Trường",
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "master.area.battlefield.herbal",
+      "enemyId": "master.enemy.battlefield.shade",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.battlefield.swift",
+      "desc": "Thắng Ảnh Thích Thượng Cổ Chiến Trường tại Vườn Huyết Sa.",
+      "rewardStones": 83,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:battlefield:herb"
+    },
+    {
+      "id": "master.trial.battlefield.clear",
+      "nameVi": "Thanh độc · Thượng Cổ Chiến Trường",
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "master.area.battlefield.herbal",
+      "enemyId": "master.enemy.battlefield.bloom",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.battlefield.herb",
+      "desc": "Thắng Dược Linh Thượng Cổ Chiến Trường tại Vườn Huyết Sa trong 75 giây.",
+      "rewardStones": 85,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:battlefield:clear"
+    },
+    {
+      "id": "master.trial.battlefield.ore",
+      "nameVi": "Trấn mạch · Thượng Cổ Chiến Trường",
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "master.area.battlefield.mine",
+      "enemyId": "master.enemy.battlefield.seal",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.battlefield.clear",
+      "desc": "Thắng Phong Ấn Sứ Thượng Cổ Chiến Trường tại Hầm Binh Thiết.",
+      "rewardStones": 87,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:battlefield:ore"
+    },
+    {
+      "id": "master.trial.battlefield.guard",
+      "nameVi": "Hộ khoáng · Thượng Cổ Chiến Trường",
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "master.area.battlefield.mine",
+      "enemyId": "master.enemy.battlefield.war",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.battlefield.ore",
+      "desc": "Thắng Chiến Hồn Thượng Cổ Chiến Trường tại Hầm Binh Thiết trong 60 giây.",
+      "rewardStones": 89,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:battlefield:guard"
+    },
+    {
+      "id": "master.trial.battlefield.tablet",
+      "nameVi": "Đọc chiến bia · Thượng Cổ Chiến Trường",
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "master.area.battlefield.ruins",
+      "enemyId": "rustlancer",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.battlefield.guard",
+      "desc": "Thắng Mâu Binh Gỉ Đỏ tại Trống Chiến Cổ.",
+      "rewardStones": 91,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:battlefield:tablet"
+    },
+    {
+      "id": "master.trial.battlefield.seal",
+      "nameVi": "Giữ pháp ấn · Thượng Cổ Chiến Trường",
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "master.area.battlefield.ruins",
+      "enemyId": "carrionmare",
+      "count": 1,
+      "timeMs": 45000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.battlefield.tablet",
+      "desc": "Thắng Huyết Sa Chiến Mã tại Trống Chiến Cổ trong 45 giây.",
+      "rewardStones": 93,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:battlefield:seal"
+    },
+    {
+      "id": "master.trial.battlefield.route",
+      "nameVi": "Tuần bốn lối · Thượng Cổ Chiến Trường",
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "master.area.battlefield.road",
+      "enemyId": "bladelocust",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.battlefield.seal",
+      "desc": "Thắng Đao Dực Trùng tại Lối Cờ Gãy trong 75 giây.",
+      "rewardStones": 95,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:battlefield:route"
+    },
+    {
+      "id": "master.trial.battlefield.guardian",
+      "nameVi": "Vấn đạo địa phương · Thượng Cổ Chiến Trường",
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "master.area.battlefield.ruins",
+      "enemyId": "wardrummer",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.battlefield.route",
+      "desc": "Thắng Trống Sư Tàn Trận tại Trống Chiến Cổ.",
+      "rewardStones": 97,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:battlefield:guardian"
+    }
+  ],
+  "areas": [
+    {
+      "id": "battlefield",
+      "name": "Thượng Cổ Chiến Trường",
+      "stage": 29,
+      "density": 2.19,
+      "resource": "mat17",
+      "icon": "swords",
+      "desc": "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm.",
+      "realm": 8,
+      "danger": 9,
+      "eliteChance": 0.236,
+      "hiddenChance": 0.0264,
+      "enemies": [
+        "rustlancer",
+        "carrionmare",
+        "bladelocust",
+        "wardrummer",
+        "siegeox",
+        "battlefield_normal_3",
+        "battlefield_normal_4",
+        "battlefield_normal_5",
+        "battlefield_normal_6",
+        "battlefield_normal_7",
+        "battlefield_normal_8",
+        "battlefield_normal_9",
+        "battlefield_normal_10",
+        "battlefield_normal_11",
+        "battlefield_normal_12",
+        "battlefield_elite_1",
+        "battlefield_elite_2",
+        "battlefield_elite_3"
+      ],
+      "boss": "ancientmarshal",
+      "hidden": "oathbanner",
+      "masterEnemies": [
+        "master.enemy.battlefield.iron",
+        "master.enemy.battlefield.ember",
+        "master.enemy.battlefield.shade",
+        "master.enemy.battlefield.bloom",
+        "master.enemy.battlefield.seal",
+        "master.enemy.battlefield.war"
+      ]
+    },
+    {
+      "id": "master.area.battlefield.road",
+      "name": "Lối Cờ Gãy",
+      "stage": 29,
+      "density": 2.146,
+      "resource": "mat17",
+      "icon": "compass",
+      "desc": "Lối Cờ Gãy thuộc Thượng Cổ Chiến Trường. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+      "realm": 8,
+      "danger": 9,
+      "eliteChance": 0.236,
+      "hiddenChance": 0.0264,
+      "enemies": [
+        "rustlancer",
+        "carrionmare",
+        "bladelocust",
+        "wardrummer",
+        "siegeox",
+        "battlefield_normal_3",
+        "battlefield_normal_4",
+        "battlefield_normal_5",
+        "battlefield_normal_6",
+        "battlefield_normal_7",
+        "battlefield_normal_8",
+        "battlefield_normal_9",
+        "battlefield_normal_10",
+        "battlefield_normal_11",
+        "battlefield_normal_12",
+        "battlefield_elite_1",
+        "battlefield_elite_2",
+        "battlefield_elite_3",
+        "master.enemy.battlefield.iron",
+        "master.enemy.battlefield.ember",
+        "master.enemy.battlefield.shade",
+        "master.enemy.battlefield.bloom",
+        "master.enemy.battlefield.seal",
+        "master.enemy.battlefield.war"
+      ],
+      "boss": "ancientmarshal",
+      "hidden": "oathbanner",
+      "masterEnemies": [
+        "master.enemy.battlefield.iron",
+        "master.enemy.battlefield.ember",
+        "master.enemy.battlefield.shade",
+        "master.enemy.battlefield.bloom",
+        "master.enemy.battlefield.seal",
+        "master.enemy.battlefield.war"
+      ],
+      "parentId": "battlefield",
+      "districtType": "road",
+      "assetId": "area:master.area.battlefield.road",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "battlefield",
+        "minStage": 29
+      },
+      "requiresQuest": "v31.quest.08.01"
+    },
+    {
+      "id": "master.area.battlefield.herbal",
+      "name": "Vườn Huyết Sa",
+      "stage": 29,
+      "density": 2.278,
+      "resource": "mat17",
+      "icon": "leaf",
+      "desc": "Vườn Huyết Sa thuộc Thượng Cổ Chiến Trường. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+      "realm": 8,
+      "danger": 9,
+      "eliteChance": 0.236,
+      "hiddenChance": 0.0264,
+      "enemies": [
+        "rustlancer",
+        "carrionmare",
+        "bladelocust",
+        "wardrummer",
+        "siegeox",
+        "battlefield_normal_3",
+        "battlefield_normal_4",
+        "battlefield_normal_5",
+        "battlefield_normal_6",
+        "battlefield_normal_7",
+        "battlefield_normal_8",
+        "battlefield_normal_9",
+        "battlefield_normal_10",
+        "battlefield_normal_11",
+        "battlefield_normal_12",
+        "battlefield_elite_1",
+        "battlefield_elite_2",
+        "battlefield_elite_3",
+        "master.enemy.battlefield.iron",
+        "master.enemy.battlefield.ember",
+        "master.enemy.battlefield.shade",
+        "master.enemy.battlefield.bloom",
+        "master.enemy.battlefield.seal",
+        "master.enemy.battlefield.war"
+      ],
+      "boss": "ancientmarshal",
+      "hidden": "oathbanner",
+      "masterEnemies": [
+        "master.enemy.battlefield.iron",
+        "master.enemy.battlefield.ember",
+        "master.enemy.battlefield.shade",
+        "master.enemy.battlefield.bloom",
+        "master.enemy.battlefield.seal",
+        "master.enemy.battlefield.war"
+      ],
+      "parentId": "battlefield",
+      "districtType": "herbal",
+      "assetId": "area:master.area.battlefield.herbal",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "battlefield",
+        "minStage": 29
+      },
+      "requiresQuest": "v31.quest.08.01"
+    },
+    {
+      "id": "master.area.battlefield.mine",
+      "name": "Hầm Binh Thiết",
+      "stage": 29,
+      "density": 2.234,
+      "resource": "mat17",
+      "icon": "gem",
+      "desc": "Hầm Binh Thiết thuộc Thượng Cổ Chiến Trường. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+      "realm": 8,
+      "danger": 9,
+      "eliteChance": 0.236,
+      "hiddenChance": 0.0264,
+      "enemies": [
+        "rustlancer",
+        "carrionmare",
+        "bladelocust",
+        "wardrummer",
+        "siegeox",
+        "battlefield_normal_3",
+        "battlefield_normal_4",
+        "battlefield_normal_5",
+        "battlefield_normal_6",
+        "battlefield_normal_7",
+        "battlefield_normal_8",
+        "battlefield_normal_9",
+        "battlefield_normal_10",
+        "battlefield_normal_11",
+        "battlefield_normal_12",
+        "battlefield_elite_1",
+        "battlefield_elite_2",
+        "battlefield_elite_3",
+        "master.enemy.battlefield.iron",
+        "master.enemy.battlefield.ember",
+        "master.enemy.battlefield.shade",
+        "master.enemy.battlefield.bloom",
+        "master.enemy.battlefield.seal",
+        "master.enemy.battlefield.war"
+      ],
+      "boss": "ancientmarshal",
+      "hidden": "oathbanner",
+      "masterEnemies": [
+        "master.enemy.battlefield.iron",
+        "master.enemy.battlefield.ember",
+        "master.enemy.battlefield.shade",
+        "master.enemy.battlefield.bloom",
+        "master.enemy.battlefield.seal",
+        "master.enemy.battlefield.war"
+      ],
+      "parentId": "battlefield",
+      "districtType": "mine",
+      "assetId": "area:master.area.battlefield.mine",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "battlefield",
+        "minStage": 29
+      },
+      "requiresQuest": "v31.quest.08.01"
+    },
+    {
+      "id": "master.area.battlefield.ruins",
+      "name": "Trống Chiến Cổ",
+      "stage": 29,
+      "density": 2.321,
+      "resource": "mat17",
+      "icon": "scroll",
+      "desc": "Trống Chiến Cổ thuộc Thượng Cổ Chiến Trường. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+      "realm": 8,
+      "danger": 9,
+      "eliteChance": 0.236,
+      "hiddenChance": 0.0264,
+      "enemies": [
+        "rustlancer",
+        "carrionmare",
+        "bladelocust",
+        "wardrummer",
+        "siegeox",
+        "battlefield_normal_3",
+        "battlefield_normal_4",
+        "battlefield_normal_5",
+        "battlefield_normal_6",
+        "battlefield_normal_7",
+        "battlefield_normal_8",
+        "battlefield_normal_9",
+        "battlefield_normal_10",
+        "battlefield_normal_11",
+        "battlefield_normal_12",
+        "battlefield_elite_1",
+        "battlefield_elite_2",
+        "battlefield_elite_3",
+        "master.enemy.battlefield.iron",
+        "master.enemy.battlefield.ember",
+        "master.enemy.battlefield.shade",
+        "master.enemy.battlefield.bloom",
+        "master.enemy.battlefield.seal",
+        "master.enemy.battlefield.war"
+      ],
+      "boss": "ancientmarshal",
+      "hidden": "oathbanner",
+      "masterEnemies": [
+        "master.enemy.battlefield.iron",
+        "master.enemy.battlefield.ember",
+        "master.enemy.battlefield.shade",
+        "master.enemy.battlefield.bloom",
+        "master.enemy.battlefield.seal",
+        "master.enemy.battlefield.war"
+      ],
+      "parentId": "battlefield",
+      "districtType": "ruins",
+      "assetId": "area:master.area.battlefield.ruins",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "battlefield",
+        "minStage": 29
+      },
+      "requiresQuest": "v31.quest.08.01"
+    }
+  ],
+  "main": [
+    {
+      "id": "v31.quest.08.01",
+      "chapter": "Vạn Tông Hợp Đạo",
+      "realm": 8,
+      "areaId": "battlefield",
+      "legacyMinStage": 29,
+      "prerequisite": "v31.quest.07.04",
+      "event": "areaEntered",
+      "targetId": "battlefield",
+      "goal": 1,
+      "objective": "Tìm di tích liên minh cổ",
+      "rewardStones": 68,
+      "desc": "Tới Thượng Cổ Chiến Trường tìm di tích liên minh. Giữa chiến kỳ mục và binh khí gãy, tiếng trống dưới đất vẫn gọi những đạo quân tàn niệm."
+    },
+    {
+      "id": "v31.quest.08.02",
+      "chapter": "Vạn Tông Hợp Đạo",
+      "realm": 8,
+      "areaId": "battlefield",
+      "legacyMinStage": 29,
+      "prerequisite": "v31.quest.08.01",
+      "event": "enemyDefeated",
+      "targetId": "wardrummer",
+      "goal": 3,
+      "objective": "Phá chiến trận của trống sư",
+      "rewardStones": 68,
+      "desc": "Ba Trống Sư Tàn Trận thúc nhịp giữa biển binh khí. Đánh bại chúng, giữ linh lực ổn định trước tiếng trống làm cơn phẫn nộ dâng cao."
+    },
+    {
+      "id": "v31.quest.08.03",
+      "chapter": "Vạn Tông Hợp Đạo",
+      "realm": 8,
+      "areaId": "battlefield",
+      "legacyMinStage": 29,
+      "prerequisite": "v31.quest.08.02",
+      "event": "bossDefeated",
+      "targetId": "ancientmarshal",
+      "goal": 1,
+      "objective": "Bất Diệt Chiến Đế thử đội hình",
+      "rewardStones": 68,
+      "desc": "Bất Diệt Chiến Đế gom kiếm gãy cho đợt xung phong cuối. Vượt thử thách của tàn hồn thống lĩnh, ngươi đứng vững trước quân lệnh từ quá khứ."
+    },
+    {
+      "id": "v31.quest.08.04",
+      "chapter": "Vạn Tông Hợp Đạo",
+      "realm": 8,
+      "areaId": "battlefield",
+      "legacyMinStage": 29,
+      "prerequisite": "v31.quest.08.03",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "objective": "Hợp nhất các mảnh truyền thừa",
+      "rewardStones": 136,
+      "desc": "Hợp nhất các mảnh truyền thừa của liên minh cổ. Dấu tích chiến thắng đã rõ hơn; những người còn sống trên chiến địa cũng cần được lắng nghe."
+    },
+    {
+      "id": "master.quest.08.main.05",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Lục An giữa cờ mục",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.guide",
+      "goal": 1,
+      "prerequisite": "v31.quest.08.04",
+      "npcId": "master.npc.battlefield.guide",
+      "rewardStones": 42,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.05",
+      "desc": "Hỏi Lục An tại Lối Cờ Gãy về những đường đã mở. Người dẫn lối ghi chặng đi giữa chiến kỳ mục, nơi tàn quân vẫn nghe theo hiệu cờ cũ."
+    },
+    {
+      "id": "master.quest.08.main.06",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Con đường sau trận chiến",
+      "event": "areaEntered",
+      "targetId": "master.area.battlefield.road",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.05",
+      "npcId": "master.npc.battlefield.scout",
+      "rewardStones": 43,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.06",
+      "desc": "Khảo sát Lối Cờ Gãy, nhận rõ tuyến tiếp tế qua chiến địa. Dưới cán cờ đổ, vẫn có bước chân của người mang vật tư đến nơi cần."
+    },
+    {
+      "id": "master.quest.08.main.07",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Mầm xanh trên cát đỏ",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.herbalist",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.06",
+      "npcId": "master.npc.battlefield.courier",
+      "rewardStones": 44,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.07",
+      "desc": "Lục Lan ở Vườn Huyết Sa nói về mùa và phẩm linh thảo. Ngươi nghe chuyện cây thuốc giữa đất đỏ, nơi sự chăm chút vẫn tiếp diễn sau chiến trận."
+    },
+    {
+      "id": "master.quest.08.main.08",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Mũi mâu nghe lệnh cũ",
+      "event": "enemyDefeated",
+      "targetId": "rustlancer",
+      "goal": 2,
+      "prerequisite": "master.quest.08.main.07",
+      "npcId": "master.npc.battlefield.guard",
+      "rewardStones": 45,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.08",
+      "desc": "Hai Mâu Binh Gỉ Đỏ chặn lối vườn, mâu gãy vẫn tìm khe giáp theo quân lệnh cũ. Hạ hai kẻ để người hái thuốc qua được bãi binh khí."
+    },
+    {
+      "id": "master.quest.08.main.09",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Vết thương sau hồi trống",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.physician",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.08",
+      "npcId": "master.npc.battlefield.herbalist",
+      "rewardStones": 46,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.09",
+      "desc": "Gặp Lục Tâm tại Vườn Huyết Sa để hỏi về độc và hồi phục. Tiếng trống có thể ngừng trong chốc lát; người bị thương vẫn cần được chăm lo."
+    },
+    {
+      "id": "master.quest.08.main.10",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Sắt còn trong lòng đất",
+      "event": "areaEntered",
+      "targetId": "master.area.battlefield.mine",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.09",
+      "npcId": "master.npc.battlefield.gardener",
+      "rewardStones": 47,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.10",
+      "desc": "Đến Hầm Binh Thiết khảo sát vân quặng và cửa hầm. Trên mặt đất là kiếm gãy; dưới lớp đá, công việc tìm vật liệu vẫn đòi sự cẩn trọng."
+    },
+    {
+      "id": "master.quest.08.main.11",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Bàn tay sau truyền thừa",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.smith",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.10",
+      "npcId": "master.npc.battlefield.physician",
+      "rewardStones": 48,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.11",
+      "desc": "Hỏi Lục Khôi tại Hầm Binh Thiết về trang bị hợp chủ thể. Ngươi nghĩ đến các mảnh truyền thừa: đồ vật chỉ phát huy khi gặp người biết dùng."
+    },
+    {
+      "id": "master.quest.08.main.12",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Chiến mã không người cưỡi",
+      "event": "enemyDefeated",
+      "targetId": "carrionmare",
+      "goal": 2,
+      "prerequisite": "master.quest.08.main.11",
+      "npcId": "master.npc.battlefield.alchemist",
+      "rewardStones": 49,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.12",
+      "desc": "Hai Huyết Sa Chiến Mã hất cát đỏ về phía giáp còn hơi ấm. Hạ hai chiến mã chặn hầm, giữ lối đi khỏi những vó ngựa đã mất người cưỡi."
+    },
+    {
+      "id": "master.quest.08.main.13",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Tên người bên trống cổ",
+      "event": "areaEntered",
+      "targetId": "master.area.battlefield.ruins",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.12",
+      "npcId": "master.npc.battlefield.miner",
+      "rewardStones": 50,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.13",
+      "desc": "Tìm văn bia tại Trống Chiến Cổ. Ngươi lần theo nét khắc giữa tiếng vọng quân trận, tìm dấu những người từng đứng chung dưới cờ liên minh."
+    },
+    {
+      "id": "master.quest.08.main.14",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Lục Ấn hỏi sức hiện tại",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.keeper",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.13",
+      "npcId": "master.npc.battlefield.smith",
+      "rewardStones": 51,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.14",
+      "desc": "Lục Ấn ở Trống Chiến Cổ nhắc phải tự vượt khảo nghiệm. Tiếng tăm của liên minh xưa còn vang, nhưng người nhận thử thách hôm nay là ngươi."
+    },
+    {
+      "id": "master.quest.08.main.15",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Giữ hàng dưới cờ gãy",
+      "event": "trialCompleted",
+      "targetId": "master.trial.battlefield.scout",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.14",
+      "npcId": "master.npc.battlefield.artisan",
+      "rewardStones": 52,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.15",
+      "desc": "Thắng Thiết Vệ Thượng Cổ Chiến Trường trong Khai lộ tại Lối Cờ Gãy. Từng bước chắc giúp ngươi giữ thế giữa dư âm quân lệnh."
+    },
+    {
+      "id": "master.quest.08.main.16",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Tin tức qua chiến địa",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.courier",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.15",
+      "npcId": "master.npc.battlefield.merchant",
+      "rewardStones": 53,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.16",
+      "desc": "Gặp Lục Thanh tại Lối Cờ Gãy. Lời trạm dịch về thư tín và vật tư khiến ngươi nghĩ đến người đợi tin, phía ngoài những hồi trống thúc quân."
+    },
+    {
+      "id": "master.quest.08.main.17",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Điều giữ một đội hình",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.ritualist",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.16",
+      "npcId": "master.npc.battlefield.scribe",
+      "rewardStones": 54,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.17",
+      "desc": "Hỏi Lục Trận tại Trống Chiến Cổ về nguồn lực duy trì trận pháp. Một đội hình cần cả sinh mệnh và linh lực của những người còn đứng trong đó."
+    },
+    {
+      "id": "master.quest.08.main.18",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Một phút giữ quyền chủ động",
+      "event": "trialCompleted",
+      "targetId": "master.trial.battlefield.swift",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.17",
+      "npcId": "master.npc.battlefield.keeper",
+      "rewardStones": 55,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.18",
+      "desc": "Thắng Viêm Sư Thượng Cổ Chiến Trường trong một phút ở Tiên phong tại Lối Cờ Gãy. Ngươi tự chọn nhịp tiến giữa âm vang trống trận."
+    },
+    {
+      "id": "master.quest.08.main.19",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Lời hứa sau liên minh",
+      "event": "npcTalked",
+      "targetId": "master.npc.battlefield.elder",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.18",
+      "npcId": "master.npc.battlefield.historian",
+      "rewardStones": 56,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.19",
+      "desc": "Gặp Lục Hạc tại Trống Chiến Cổ, nghe lời về căn cơ và lời hứa. Những chiến kỳ đã mục, nhưng người giữ lời còn làm nên ý nghĩa liên minh."
+    },
+    {
+      "id": "master.quest.08.main.20",
+      "kind": "main",
+      "chapter": 8,
+      "realm": 8,
+      "realmGate": 29,
+      "areaId": "battlefield",
+      "nameVi": "Rời nơi quân lệnh còn vang",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "prerequisite": "master.quest.08.main.19",
+      "npcId": "master.npc.battlefield.ritualist",
+      "rewardStones": 57,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.08.main.20",
+      "desc": "Khép ký sự Vạn Tông Hợp Đạo sau các việc trên chiến địa. Ngươi mang theo bài học về cùng đứng vững, nhớ cả những người chăm đất sau trận."
+    }
+  ],
+  "relatedEnemies": {
+    "battlefield_normal_6": {
+      "id": "battlefield_normal_6",
+      "name": "Thạch Khôi Chiến Hồn",
+      "desc": "Hỗ trợ sống tại Thượng Cổ Chiến Trường.",
+      "area": "battlefield",
+      "stage": 29,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 1550,
+      "mp": 518,
+      "atk": 122,
+      "def": 72,
+      "speed": 27,
+      "skills": [
+        "shield",
+        "sunder"
+      ],
+      "stones": 32,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 32,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "mpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat18",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "support"
+    },
+    "battlefield_normal_8": {
+      "id": "battlefield_normal_8",
+      "name": "Linh Lộc Chiến Hồn",
+      "desc": "Pháp công sống tại Thượng Cổ Chiến Trường.",
+      "area": "battlefield",
+      "stage": 30,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 1155,
+      "mp": 560,
+      "atk": 259,
+      "def": 67,
+      "speed": 31,
+      "skills": [
+        "ember",
+        "slash"
+      ],
+      "stones": 33,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 33,
+          "max": 33,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat20",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "mage"
+    },
+    "battlefield_normal_10": {
+      "id": "battlefield_normal_10",
+      "name": "Lôi Điểu Chiến Hồn",
+      "desc": "Độc công sống tại Thượng Cổ Chiến Trường.",
+      "area": "battlefield",
+      "stage": 29,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 1160,
+      "mp": 500,
+      "atk": 164,
+      "def": 60,
+      "speed": 30,
+      "skills": [
+        "venom",
+        "stun"
+      ],
+      "stones": 32,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 32,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "essence",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat19",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "poison"
+    },
+    "battlefield_normal_12": {
+      "id": "battlefield_normal_12",
+      "name": "Lang Chiến Hồn",
+      "desc": "Hồi phục sống tại Thượng Cổ Chiến Trường.",
+      "area": "battlefield",
+      "stage": 29,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 1318,
+      "mp": 518,
+      "atk": 99,
+      "def": 72,
+      "speed": 27,
+      "skills": [
+        "mend",
+        "sunder"
+      ],
+      "stones": 32,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 32,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "mpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat18",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "healer"
+    },
+    "battlefield_elite_2": {
+      "id": "battlefield_elite_2",
+      "name": "Tinh Anh Sơn Viên Chiến Hồn",
+      "desc": "Hỗ trợ sống tại Thượng Cổ Chiến Trường.",
+      "area": "battlefield",
+      "stage": 30,
+      "kind": "Ma tu",
+      "rank": "elite",
+      "element": "hoa",
+      "icon": "flame",
+      "color": "red",
+      "hp": 2013,
+      "mp": 1041,
+      "atk": 163,
+      "def": 81,
+      "speed": 27,
+      "skills": [
+        "shield",
+        "focus",
+        "weaken"
+      ],
+      "stones": 61,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 61,
+          "max": 61,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 81,
+          "max": 106,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.35,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat01",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "beastCore",
+          "min": 1,
+          "max": 1,
+          "chance": 0.45,
+          "rarity": 2,
+          "condition": "win"
+        }
+      ],
+      "role": "support"
+    },
+    "master.enemy.battlefield.iron": {
+      "id": "master.enemy.battlefield.iron",
+      "name": "Thiết Vệ Thượng Cổ Chiến Trường",
+      "desc": "Thiết Vệ bảo vệ tuyến Thượng Cổ Chiến Trường. Yêu Linh vận hàn nguyệt để khắc chế đội hình đối phương bằng phá chướng kích. Yêu Linh vận hàn nguyệt để bồi dưỡng căn cơ và bảo vệ chủ thể.",
+      "area": "battlefield",
+      "stage": 29,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 2635,
+      "mp": 614,
+      "atk": 159,
+      "def": 101,
+      "speed": 24,
+      "skills": [
+        "fortify"
+      ],
+      "stones": 32,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 32,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "mpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat18",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 3,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "tank",
+      "masterSkillIds": [
+        "master.skill.enemy.071",
+        "master.skill.enemy.076"
+      ],
+      "masterRole": "tank",
+      "source": "master-v32"
+    },
+    "master.enemy.battlefield.ember": {
+      "id": "master.enemy.battlefield.ember",
+      "name": "Viêm Sư Thượng Cổ Chiến Trường",
+      "desc": "Viêm Sư bảo vệ tuyến Thượng Cổ Chiến Trường. Yêu Linh vận hàn nguyệt để khắc chế đội hình đối phương bằng tam tài trảm. Yêu Linh vận hàn nguyệt để khắc chế đội hình đối phương bằng thiên uy phán.",
+      "area": "battlefield",
+      "stage": 29,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "hoa",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 1096,
+      "mp": 596,
+      "atk": 241,
+      "def": 60,
+      "speed": 30,
+      "skills": [
+        "ember"
+      ],
+      "stones": 32,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 32,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "essence",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat19",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 3,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "mage",
+      "masterSkillIds": [
+        "master.skill.enemy.072",
+        "master.skill.enemy.077"
+      ],
+      "masterRole": "mage",
+      "source": "master-v32"
+    },
+    "master.enemy.battlefield.shade": {
+      "id": "master.enemy.battlefield.shade",
+      "name": "Ảnh Thích Thượng Cổ Chiến Trường",
+      "desc": "Ảnh Thích bảo vệ tuyến Thượng Cổ Chiến Trường. Yêu Linh vận hàn nguyệt để che chở, dưỡng thương cho đồng minh. Yêu Linh vận hàn nguyệt để khắc chế đội hình đối phương bằng huyền thiên vực.",
+      "area": "battlefield",
+      "stage": 30,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 1040,
+      "mp": 656,
+      "atk": 298,
+      "def": 47,
+      "speed": 34,
+      "skills": [
+        "sunder"
+      ],
+      "stones": 33,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 33,
+          "max": 33,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat20",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 3,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "assassin",
+      "masterSkillIds": [
+        "master.skill.enemy.073",
+        "master.skill.enemy.078"
+      ],
+      "masterRole": "assassin",
+      "source": "master-v32"
+    },
+    "master.enemy.battlefield.bloom": {
+      "id": "master.enemy.battlefield.bloom",
+      "name": "Dược Linh Thượng Cổ Chiến Trường",
+      "desc": "Dược Linh bảo vệ tuyến Thượng Cổ Chiến Trường. Yêu Linh vận hàn nguyệt để khắc chế đội hình đối phương bằng hồi quang kình. Yêu Linh vận hàn nguyệt để khắc chế đội hình đối phương bằng hóa ảnh thuật.",
+      "area": "battlefield",
+      "stage": 29,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 1535,
+      "mp": 614,
+      "atk": 86,
+      "def": 72,
+      "speed": 27,
+      "skills": [
+        "mend"
+      ],
+      "stones": 32,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 32,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "mpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat18",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 3,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "healer",
+      "masterSkillIds": [
+        "master.skill.enemy.074",
+        "master.skill.enemy.079"
+      ],
+      "masterRole": "healer",
+      "source": "master-v32"
+    },
+    "master.enemy.battlefield.seal": {
+      "id": "master.enemy.battlefield.seal",
+      "name": "Phong Ấn Sứ Thượng Cổ Chiến Trường",
+      "desc": "Phong Ấn Sứ bảo vệ tuyến Thượng Cổ Chiến Trường. Yêu Linh vận hàn nguyệt để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận hàn nguyệt để che chở, dưỡng thương cho đồng minh.",
+      "area": "battlefield",
+      "stage": 29,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 1225,
+      "mp": 596,
+      "atk": 174,
+      "def": 60,
+      "speed": 32,
+      "skills": [
+        "frost"
+      ],
+      "stones": 32,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 32,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "essence",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat19",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 3,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "control",
+      "masterSkillIds": [
+        "master.skill.enemy.075",
+        "master.skill.enemy.080"
+      ],
+      "masterRole": "control",
+      "source": "master-v32"
+    },
+    "master.enemy.battlefield.war": {
+      "id": "master.enemy.battlefield.war",
+      "name": "Chiến Hồn Thượng Cổ Chiến Trường",
+      "desc": "Chiến Hồn bảo vệ tuyến Thượng Cổ Chiến Trường. Yêu Linh vận hàn nguyệt để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận hàn nguyệt để khắc chế đội hình đối phương bằng phá chướng kích.",
+      "area": "battlefield",
+      "stage": 30,
+      "kind": "Yêu thú",
+      "rank": "elite",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 1264,
+      "mp": 656,
+      "atk": 336,
+      "def": 67,
+      "speed": 35,
+      "skills": [
+        "focus"
+      ],
+      "stones": 33,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 33,
+          "max": 33,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat20",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 3,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "rage",
+      "masterSkillIds": [
+        "master.skill.enemy.076",
+        "master.skill.enemy.071"
+      ],
+      "masterRole": "rage",
+      "source": "master-v32"
+    },
+    "rustlancer": {
+      "id": "rustlancer",
+      "name": "Mâu Binh Gỉ Đỏ",
+      "desc": "Ngọn mâu gãy vẫn tìm khe hở giữa hai tấm giáp theo quân lệnh cũ.",
+      "area": "battlefield",
+      "stage": 29,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 1550,
+      "mp": 518,
+      "atk": 221,
+      "def": 72,
+      "speed": 26,
+      "skills": [
+        "sunder"
+      ],
+      "stones": 32,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 32,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "mpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat18",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    },
+    "carrionmare": {
+      "id": "carrionmare",
+      "name": "Huyết Sa Chiến Mã",
+      "desc": "Móng ngựa vô chủ hất cát đỏ về phía những bộ giáp còn hơi ấm.",
+      "area": "battlefield",
+      "stage": 29,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 1289,
+      "mp": 500,
+      "atk": 193,
+      "def": 60,
+      "speed": 29,
+      "skills": [
+        "stun"
+      ],
+      "stones": 32,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 32,
+          "max": 32,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "essence",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat19",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ]
+    },
+    "bladelocust": {
+      "id": "bladelocust",
+      "name": "Đao Dực Trùng",
+      "desc": "Cánh côn trùng mài sắc nhờ cọ qua hàng vạn lưỡi đao nằm dưới cát.",
+      "area": "battlefield",
+      "stage": 30,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 1444,
+      "mp": 560,
+      "atk": 216,
+      "def": 67,
+      "speed": 30,
+      "skills": [
+        "slash"
+      ],
+      "stones": 33,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 33,
+          "max": 33,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 50,
+          "max": 65,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat20",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    },
+    "wardrummer": {
+      "id": "wardrummer",
+      "name": "Trống Sư Tàn Trận",
+      "desc": "Nhịp trống thúc trận làm linh lực địch bấn loạn và đồng đội phẫn nộ.",
+      "area": "battlefield",
+      "stage": 30,
+      "kind": "Ma tu",
+      "rank": "elite",
+      "element": "hoa",
+      "icon": "flame",
+      "color": "red",
+      "hp": 2013,
+      "mp": 1041,
+      "atk": 297,
+      "def": 81,
+      "speed": 26,
+      "skills": [
+        "focus",
+        "weaken"
+      ],
+      "stones": 61,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 61,
+          "max": 61,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 81,
+          "max": 106,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.35,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat01",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "beastCore",
+          "min": 1,
+          "max": 1,
+          "chance": 0.45,
+          "rarity": 2,
+          "condition": "win"
+        }
+      ]
+    }
+  }
+}

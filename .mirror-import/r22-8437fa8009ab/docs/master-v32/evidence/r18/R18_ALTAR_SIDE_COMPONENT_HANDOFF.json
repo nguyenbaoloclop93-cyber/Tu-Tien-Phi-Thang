@@ -1,0 +1,194 @@
+{
+  "taskId": "SITE-R18-ALTAR-SIDE-01",
+  "status": "COMMITTED_COMPONENT_NOT_RELEASED",
+  "timestampUTC": "2026-12-11T07:04:00.376797+00:00",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-altar-side-r18",
+  "branch": "development/site-altar-side-r18",
+  "BASE_SHA": "b9619a908037b8582b1ad622008315c7bd970851",
+  "SOURCE_SHA": "e6915f6e810a8ca7c486690bc21a6e028d2949b6",
+  "HEAD_SHA": "e6915f6e810a8ca7c486690bc21a6e028d2949b6",
+  "tree": "c1418b84139c0d5576c60ee71fddcdf42257cae3",
+  "clean": true,
+  "changedFiles": [
+    {
+      "path": "dist/game/site-master/altar-side-story-copy.js",
+      "bytes": 8762,
+      "sha256": "e1eb21288cc33a81d998b4446b4dfaeb89583e96eae7ab2ec392b862ed404e01"
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 5973,
+      "sha256": "cef78dd296444072dbaed92dcefdf18214125bd31e625a4aba3ff275dbaeae97"
+    },
+    {
+      "path": "docs/master-v32/SITE_ALTAR_SIDE_STORY_R18.md",
+      "bytes": 4742,
+      "sha256": "69f4e881f5638489de37d8a7b93c0a87e28eb0fe115151f5979a49e54758ff73"
+    },
+    {
+      "path": "docs/master-v32/SITE_ALTAR_SIDE_STORY_R18_QA.json",
+      "bytes": 6225,
+      "sha256": "4de494a8fa797d3d3ee7f8177b35f403ee3f156d9e2af87a5ef84f70b09e37b0"
+    },
+    {
+      "path": "docs/master-v32/evidence/altar-side-r18/BASELINE_SOURCE_BINDING.json",
+      "bytes": 1216,
+      "sha256": "1bb9abca50edee34d9acebe43c9b425157e685018d83db2a2a5a0d1f0ab4b716"
+    },
+    {
+      "path": "docs/master-v32/evidence/altar-side-r18/CANONICAL_BEFORE_AFTER_DELTA.json",
+      "bytes": 8129,
+      "sha256": "118e0abc12e980af8ef631150976e60da4a48dd4dc25e0b881c8b0c57090b10c"
+    },
+    {
+      "path": "docs/master-v32/evidence/altar-side-r18/CANONICAL_TARGETS.json",
+      "bytes": 15473,
+      "sha256": "ad7972042c41b387ddffc83fc5f39eac1213b0be52e90a289c78b7a5cccfc0a0"
+    },
+    {
+      "path": "docs/master-v32/evidence/altar-side-r18/ROOT_EDITORIAL_REVIEW.json",
+      "bytes": 2063,
+      "sha256": "d9418ad4ebeb5859b61854b503683418625906e9d423aa5949335c9f0b026838"
+    },
+    {
+      "path": "docs/master-v32/evidence/altar-side-r18/UNWIRED_BASELINE.json",
+      "bytes": 581,
+      "sha256": "abc732b6edcdd31876402ae8fe0520302cbbbdab8157e7d6e9144d9e8dc8c618"
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-baseline.json",
+      "bytes": 19351,
+      "sha256": "697fdc26f9a2b23074824e4b3605fc094a68a40522741c10b6c72443cf2a0559"
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-canonical-before.json",
+      "bytes": 101915,
+      "sha256": "b1d9e7aa19f8eaf3800943b6ecd5f53bd20a71104a5e8bf9aacc019b4282cd1f"
+    },
+    {
+      "path": "tests/helpers/altar-side-story-contract.js",
+      "bytes": 2921,
+      "sha256": "c65d1dcf003100bb59f0cad9b8b2597583c47595761a559c9d1a1ff34a720531"
+    },
+    {
+      "path": "tests/helpers/altar-side-story-fixture.js",
+      "bytes": 4360,
+      "sha256": "ad20b4d8a3e46d19e3272796297514d8c4d4ffc1006822bf9cbba088f4e03001"
+    },
+    {
+      "path": "tests/site-altar-side-story-copy.test.js",
+      "bytes": 14580,
+      "sha256": "a13224c2d62ce3cd619bd34c57ec598756051a83f1def16bb4ce806ecea62a1d"
+    }
+  ],
+  "scope": {
+    "realm": 10,
+    "areaId": "altar",
+    "regionName": "Phi Thăng Đài",
+    "existingSideRows": 30,
+    "changedFields": [
+      "nameVi",
+      "desc"
+    ],
+    "priorAuthoredSideRowsPreserved": 150,
+    "allQuestMechanicsPreserved": 550,
+    "allMainTextRowsPreserved": 220,
+    "otherSideRowsPreserved": 300,
+    "npcsPreserved": 200,
+    "trialsPreserved": 110,
+    "areasPreserved": 55,
+    "enemiesPreserved": 300
+  },
+  "executed": {
+    "beforeIntegrationAcceptance": {
+      "passed": 9,
+      "failed": 4,
+      "interpretation": "Expected unwired-catalog failure with the new test/module present; exact base catalog restored temporarily, then candidate bytes restored."
+    },
+    "initialFocused": {
+      "passed": 13,
+      "failed": 0
+    },
+    "finalAffected": {
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2978.853829,
+      "files": [
+        "tests/site-altar-side-story-copy.test.js",
+        "tests/master-campaign.test.js",
+        "tests/site-campaign-receipts.test.js",
+        "tests/site-story-endpoints.test.js"
+      ]
+    },
+    "lint": {
+      "modules": 404,
+      "relativeImports": 1266,
+      "status": "PASS"
+    },
+    "syntax": "PASS",
+    "wholeStateDelta": {
+      "status": "PASS_EXACT_WHOLE_STATE_DELTA",
+      "changedPaths": 30,
+      "only": "c.logs[*].text",
+      "combatJournalProjection": false,
+      "beforeFileSHA256": "b1d9e7aa19f8eaf3800943b6ecd5f53bd20a71104a5e8bf9aacc019b4282cd1f",
+      "afterStateSHA256": "c939881982f732d1d8dde338689f718fe6e488aad1fe04527f42d55d98c8577a"
+    }
+  },
+  "canonical": {
+    "questClaims": 30,
+    "questStones": 1075,
+    "materialId": "mat20",
+    "materialName": "Huyền Tinh",
+    "deliveredUnits": 15,
+    "enemyKills": 20,
+    "trialBattleReceipts": 9,
+    "trialRewardClaims": 0,
+    "priorMainEndingsPreserved": 10,
+    "currentMainEndingGranted": false,
+    "claimReplays": 30,
+    "unknownFieldsPreserved": true,
+    "strictSave8Reader": true,
+    "purePreviewImport": true,
+    "controllerClaims": 30,
+    "deliveryGuards": [
+      "insufficient",
+      "locked",
+      "bag star",
+      "Master reserve",
+      "OPT reserve",
+      "both reserves exact boundary"
+    ]
+  },
+  "editorialReview": {
+    "status": "PASS_SCOPED_ROOT_REVIEW",
+    "sample": [
+      1,
+      4,
+      9,
+      18,
+      23,
+      29
+    ],
+    "sampleSize": 6,
+    "total": 30,
+    "receipt": "evidence/altar-side-r18/ROOT_EDITORIAL_REVIEW.json",
+    "sha256": "d9418ad4ebeb5859b61854b503683418625906e9d423aa5949335c9f0b026838"
+  },
+  "fullSuite": "NOT_EXECUTED_ON_ISOLATED_COMPONENT; root owns strict combined projections and full release gates",
+  "actualBrowser": "NOT_EXECUTED",
+  "preview": "NOT_STARTED_OWNER_LOCK",
+  "integrationNotes": [
+    "The b961 baselines already include all 150 earlier authored side rows and combat journals; they are not the older 116 baselines.",
+    "No journal projection is used. The full before/after difference is exactly 30 claim-title strings.",
+    "Any future sibling-region projection must independently prove its delta and preserve the prior 150 authored rows in this contract.",
+    "No old golden, existing test/helper, QA harness, app, actor, schema, cache/release or asset was edited.",
+    "Root must compose the catalog wrappers safely, regenerate the release manifest/cache and run the full combined suite."
+  ],
+  "limitations": [
+    "Synthetic stage 40, 100 mat20 and 10000 stones are provisioned. Prior objective progress is provided for setup then canonically claimed. All 30 current side objectives use actual visits/talks/battles/trials, with no forged objective or combat event.",
+    "Pure Node checks and a strict draft model are not browser IndexedDB evidence. No Preview, publish or protected target/data mutation."
+  ],
+  "next": "Root integrates the narrow catalog wrapper and runs strict combined text/source/journal proof and full release gates. R18 browser helpers will bind the new immutable integration SHA; this component is not live release evidence."
+}

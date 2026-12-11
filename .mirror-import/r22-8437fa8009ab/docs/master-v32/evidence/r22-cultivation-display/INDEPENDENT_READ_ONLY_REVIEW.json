@@ -1,0 +1,300 @@
+{
+  "taskId": "SITE-R22-CULTIVATION-DISPLAY-INDEPENDENT-REVIEW",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "reviewedAtUTC": "2026-12-11T08:56:04.609988+00:00",
+  "reviewer": "release_audit",
+  "implementationOwner": "scope_audit",
+  "source": {
+    "baseSha": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+    "observedWorkingTreeHead": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+    "componentCommitAtReview": null,
+    "binding": "Peer-declared frozen uncommitted runtime/test bytes; hashes below are the review authority until component commit is supplied.",
+    "worktree": "/workspace/scratch/1f6a0ee39d00/site-r22-cultivation-display",
+    "trackedRuntimeChanges": [
+      "dist/game/engine.js",
+      "dist/game/pham-gioi/cultivation.js",
+      "dist/ui/cultivate-view.js",
+      "dist/ui/optimization-views.js",
+      "dist/ui/pham-gioi-views.js"
+    ],
+    "newRuntimeFiles": [
+      "dist/game/cultivation-quote.js"
+    ]
+  },
+  "scope": [
+    "Export-only canonical masterCultivationRate from engine.",
+    "New read-only online current-effects cultivation quote.",
+    "Main Tinh Toa, Thien Co cultivationEstimate, and Pham Gioi current-rate/ETA presentation consume canonical owners.",
+    "Preserve existing forecast1/7/30 policy, hard gates, producer arithmetic, saves, RNG, pill durations/resistance/receipts, and existing rounding policies."
+  ],
+  "reviewedBindings": [
+    {
+      "path": "dist/game/cultivation-quote.js",
+      "bytes": 2158,
+      "sha256": "2c381cb7a39f88fb14e801d5dad888157ad98ad4c0829b2609547bd32d4b29f2"
+    },
+    {
+      "path": "dist/game/engine.js",
+      "bytes": 39711,
+      "sha256": "e9ede8c2a661681cc7fcf7ccc5cf696ef056bde350a0f8efa0c0551062637619"
+    },
+    {
+      "path": "dist/game/pham-gioi/cultivation.js",
+      "bytes": 24473,
+      "sha256": "2e012c1ffbac7589af3f7827cc5783dfcd61fcb2170fe5b27584569c58f7c74f"
+    },
+    {
+      "path": "dist/ui/cultivate-view.js",
+      "bytes": 11136,
+      "sha256": "26a031f146d0ffc102cbda31ea96b27cde183e5c6c58397c0d7c375630309775"
+    },
+    {
+      "path": "dist/ui/optimization-views.js",
+      "bytes": 38414,
+      "sha256": "8204e94cc99427a08a19091f7cb8d962753063df37603d634b338cda6f04a5b3"
+    },
+    {
+      "path": "dist/ui/pham-gioi-views.js",
+      "bytes": 35985,
+      "sha256": "526dcc6b61fa35803ea7b026a6a613fc2895724ad15388abac41541daa459cab"
+    },
+    {
+      "path": "tests/site-r22-cultivation-display.test.js",
+      "bytes": 3867,
+      "sha256": "2671d2ade2a3384d407984e91100b8a7a03f67ad7c82517be5fc519a6f4e9325"
+    },
+    {
+      "path": "tests/site-r22-cultivation-quote.test.js",
+      "bytes": 8918,
+      "sha256": "d14cb821b9ee307add3bbbc8e46d9b0482ffbd50362adb1b5c18f90649def283"
+    },
+    {
+      "path": "tests/helpers/r22-cultivation-display-fixture.js",
+      "bytes": 4350,
+      "sha256": "223ca80205340cf74b352d1d571b32fa651c6f494c8fde356763eb3f5ad5b0e3"
+    },
+    {
+      "path": "tests/fixtures/r22-cultivation-display-before.json.gz",
+      "bytes": 198664,
+      "sha256": "96543292722aa656aa869a9c8e1d981569e4ef29601cf6aa4f8638474e6c8e59"
+    },
+    {
+      "path": "docs/master-v32/evidence/r22-cultivation-display/BEFORE_CAPTURE.json",
+      "bytes": 2148,
+      "sha256": "1fe1dce0e85de747bb773529c7e9fbbc28c49ff2057e7a720be89ea32711a6e1"
+    }
+  ],
+  "beforeEvidence": {
+    "source": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+    "sourceTree": "b699bfa8c6b204df507c66e8f38558c60be8ebfc",
+    "fixtureSha256": "96543292722aa656aa869a9c8e1d981569e4ef29601cf6aa4f8638474e6c8e59",
+    "decodedSha256": "433b22c864f9a9cebf6c19ec3d8dc38aab723bee3a419ea3ec6348db8e13a05a",
+    "cases": 15,
+    "fullSavedStates": 225,
+    "onlineOfflineTraces": 30,
+    "producerStepsMs": [
+      1,
+      137,
+      377,
+      500,
+      623,
+      1000,
+      2123
+    ],
+    "elevenBeforeSourceHashesMatchImmutableGit": true,
+    "fixtureHelperStillExactBeforeHash": true,
+    "captureScript": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r22-cultivation-display/capture-before.mjs",
+      "sha256": "741b2aa263c0989d51b63c8ed09dd6bca5aa02db509fd9af0b2cbd26dda5ceb3",
+      "readReview": "Pins HEAD to BASE and verifies clean tracked dist before importing actual runtime; uses canonical paid channel/pill handlers and strict reader-valid fixtures. This reviewer did not rerun capture."
+    }
+  },
+  "historicalDiscoveryProbe": {
+    "executionSource": "0b640e04959dffa0184c809d96cb0376fe902acf",
+    "relabelledAsR21Execution": false,
+    "sevenOwnerBindingsAtR21Base": [
+      {
+        "path": "dist/game/engine.js",
+        "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+        "sameAtR21Base": true
+      },
+      {
+        "path": "dist/game/pham-gioi/cultivation.js",
+        "sha256": "6f004d6d325ebb8464be172646677dae1eef11e35d60f0d96cc41471fc9fe321",
+        "sameAtR21Base": true
+      },
+      {
+        "path": "dist/ui/cultivate-view.js",
+        "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac",
+        "sameAtR21Base": true
+      },
+      {
+        "path": "dist/ui/pham-gioi-views.js",
+        "sha256": "ec2189174a07e5a1ad93c452157ff68e39ca7d3bce88b280395063395d8786c5",
+        "sameAtR21Base": true
+      },
+      {
+        "path": "dist/game/cultivation-pills.js",
+        "sha256": "f8aaa8ffd243b3e56863f48a8adcd255fcf0d76e3271b31a90516ce2351bf698",
+        "sameAtR21Base": true
+      },
+      {
+        "path": "dist/game/site-master/trait-sources.js",
+        "sha256": "280e02bffd73254af423a9d16b2c28c4de5aee8d006e02b0d1d0189791775460",
+        "sameAtR21Base": true
+      },
+      {
+        "path": "dist/game/stats.js",
+        "sha256": "eb6925d4a701f5bddc96170d22c75358c4ae3b93f92518b67b694c2c809f67bd",
+        "sameAtR21Base": true
+      }
+    ]
+  },
+  "ownerIntegrity": {
+    "engineExportInverseByteExactToBase": true,
+    "unchangedFullFiles": [
+      {
+        "path": "dist/game/cultivation-pills.js",
+        "sha256": "f8aaa8ffd243b3e56863f48a8adcd255fcf0d76e3271b31a90516ce2351bf698"
+      },
+      {
+        "path": "dist/game/site-master/trait-sources.js",
+        "sha256": "280e02bffd73254af423a9d16b2c28c4de5aee8d006e02b0d1d0189791775460"
+      },
+      {
+        "path": "dist/game/site-master/stat-runtime.js",
+        "sha256": "6d37e3a68380e3ae97834bde066a348bb029c51df32dea0b81848870061d388f"
+      },
+      {
+        "path": "dist/game/stats.js",
+        "sha256": "eb6925d4a701f5bddc96170d22c75358c4ae3b93f92518b67b694c2c809f67bd"
+      },
+      {
+        "path": "dist/game/storage.js",
+        "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa"
+      },
+      {
+        "path": "dist/game/qi-ledger.js",
+        "sha256": "be5da13e6013c07c13638d38f6182989358ddb2aea280803d17a8bcbf18deb63"
+      }
+    ],
+    "allOtherTrackedRuntimeOwnersUnchanged": true,
+    "existingTestsAndHistoricalGoldensModified": false,
+    "staticRelativeImportAnalysis": {
+      "reachableFromEngine": 151,
+      "engineReachesQuote": false,
+      "engineReachesPgCultivation": false,
+      "newQuoteImports": [
+        "game/engine.js",
+        "game/cultivation-pills.js"
+      ],
+      "limitation": "Static literal relative import/export graph only; not browser execution."
+    }
+  },
+  "findings": [],
+  "reasonedChecks": [
+    {
+      "topic": "Canonical base and rate-pills",
+      "conclusion": "The engine rounds Master-adjusted rate to milli-Qi before the quote applies the active pill Bps multiplier. The same rounded owner output is reused, without rebuilding the Master bucket in UI. Four paid channels and grade3 rate pill are captured before edits as independent producer witnesses."
+    },
+    {
+      "topic": "Critical expectation",
+      "conclusion": "cultivationCriticalInfo includes Master critical modifiers only. Passing chance*100 and (100+bonus)*100 to cultivationPillFrame applies active pill critical effects once. Weighted numerator 100000000 + chanceBps*(critMultBps-10000) is the probability-weighted average, distinct from the seeded engine roll. The quote neither samples a roll nor advances battle RNG."
+    },
+    {
+      "topic": "Integer units and rounding",
+      "conclusion": "rateNumerator is milli-Qi/s scaled by10000. Expected denominator1e12 preserves both rate Bps and critical weighting; expectedCultivationQi divides by an additional1000 for duration milliseconds. PG floors per-period milli-Qi as before; OPT uses nearest integer before its existing ETA division. Main bounded display rates use Number only after owner-derived arithmetic; balances/deficits/projections/ETA use BigInt."
+    },
+    {
+      "topic": "ETA and snapshot semantics",
+      "conclusion": "BigInt ceiling division preserves arbitrary decimal deficits and PG minute formatting avoids Number conversion. Zero deficit remains0 even while paused; positive deficit with paused/zero rate is unavailable. Large500-digit coverage tests the pure formatting/ETA utility, not naturally earned player progression. Snapshot language explicitly assumes current effects and does not promise an expiry-aware time."
+    },
+    {
+      "topic": "Purity and transitions",
+      "conclusion": "Frozen-save tests cover all15 fixtures, clocks, RNG, carry, qiRemainder, pills/receipts and automatic-pill enablement. Expiry uses actual old engine snapshots; different-realm buffs remain present but are ignored by the canonical frame. Full producer/readSave traces compare all state with no normalization or regenerated old oracle."
+    },
+    {
+      "topic": "Preserved display consumers and forecasts",
+      "conclusion": "The existing base stat/factor/asset attribution fields remain unchanged and are labelled separately from canonical base/pill rates. Existing forecast1/7/30 outputs are asserted exactly for15 cases. Main/OPT/PG consumers and HTML escaping paths are retained; no action, cost, gate or save-schema path changes."
+    }
+  ],
+  "reviewedExecutionEvidence": {
+    "results": [
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r22-cultivation-display/baseline.tap",
+        "bytes": 5806,
+        "sha256": "7ceea695103b4f55944a166305c7d3a662d3bc1f089bf1b35b816dda611efd44",
+        "reporter": "Node spec reporter; filename is not reporter identity",
+        "tests": 8,
+        "pass": 3,
+        "fail": 5,
+        "skip": 0,
+        "executionOwner": "scope_audit",
+        "reviewAction": "Read and hash-verified existing result; not rerun."
+      },
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r22-cultivation-display/first-candidate.tap",
+        "bytes": 2072,
+        "sha256": "4c5f2ce3c6688baaadadc8f2a6112b9883fa5b2b8a9fb51a7dde793a03a1394e",
+        "reporter": "Node TAP",
+        "tests": 8,
+        "pass": 8,
+        "fail": 0,
+        "skip": 0,
+        "executionOwner": "scope_audit",
+        "reviewAction": "Read and hash-verified existing result; not rerun."
+      },
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r22-cultivation-display/focused-first.tap",
+        "bytes": 4704,
+        "sha256": "ba5af634b0f3693fa39096a8a7ff397e3dd99eeaa9307b35f353ad98b9a59bf4",
+        "reporter": "Node TAP",
+        "tests": 18,
+        "pass": 18,
+        "fail": 0,
+        "skip": 0,
+        "executionOwner": "scope_audit",
+        "reviewAction": "Read and hash-verified existing result; not rerun."
+      },
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r22-cultivation-display/affected-first.tap",
+        "bytes": 44175,
+        "sha256": "a6cced13078917c4cece8f9c029ebbd9b9d318d3a451fb0365ae3fb65ac39172",
+        "reporter": "Node TAP",
+        "tests": 195,
+        "pass": 195,
+        "fail": 0,
+        "skip": 0,
+        "executionOwner": "scope_audit",
+        "reviewAction": "Read and hash-verified existing result; not rerun."
+      }
+    ],
+    "affectedIncludesFocused": true,
+    "doNotAdd195And18": true,
+    "lint": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r22-cultivation-display/lint.log",
+      "sha256": "64509cc771078b13a8108106a3b0f1fc9a57535ca5cbfc939f9575876a1c6c53",
+      "modules": 486,
+      "relativeImports": 1303,
+      "status": "PASS",
+      "executionOwner": "scope_audit"
+    },
+    "testsExecutedByReviewer": 0,
+    "browserRunsExecutedByReviewer": 0,
+    "additionalGameplayProbesExecutedByReviewer": 0,
+    "reviewerActions": [
+      "Read source/diff/tests/capture script and existing results",
+      "Verify exact file/Git/fixture hashes",
+      "Verify export inverse and retained owners",
+      "Static import graph analysis"
+    ]
+  },
+  "limitations": [
+    "No browser, IndexedDB, Preview, worker or deployed-site verification was performed by this review.",
+    "This is a scoped peer review, not full-project acceptance or a release decision.",
+    "Forecast1/7/30 owner is intentionally unchanged and does not gain current-pill/Master projection accuracy from this batch.",
+    "Quotes describe online saved-instant rates; expected critical yield is not a guaranteed seeded reward or an expiry-aware long-horizon simulation.",
+    "Paused-work/cap/final/novice semantics are retained rather than redefined."
+  ],
+  "recommendedNextStep": "Commit the exact reviewed component bytes with structured source/test evidence; parent integration should run its required full gates and preserve actual browser status as unverified until the authorized preview is available."
+}

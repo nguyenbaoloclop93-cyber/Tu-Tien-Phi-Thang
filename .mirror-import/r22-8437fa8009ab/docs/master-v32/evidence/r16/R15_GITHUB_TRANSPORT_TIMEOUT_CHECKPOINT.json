@@ -1,0 +1,78 @@
+{
+  "taskId": "SITE-R15-EXACT-GITHUB-MIRROR-TRANSPORT-CHECKPOINT",
+  "status": "BLOCKED_BY_LARGE_BLOB_TRANSPORT_UNRESOLVED",
+  "finalNativeCommit": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "requiredExactTreeSHA": "d0795e64216ff8cac7f8ebf027eb0d461a9b5e5c",
+  "targetNewGitHubBranch": "development/site-compatible-r15-ci",
+  "observedUTC": "2026-12-11T06:32:25.995082+00:00",
+  "verifiedBlobCount": 2,
+  "verifiedBytes": 55499,
+  "verifiedReceipts": [
+    {
+      "path": "package-lock.json",
+      "expectedSHA": "36c2d236e34357943fedfd82b150ab7c11550194",
+      "returnedSHA": "36c2d236e34357943fedfd82b150ab7c11550194",
+      "bytes": 199,
+      "encoding": "utf-8",
+      "verified": true,
+      "createdUTC": "2026-12-11T06:03:57.620Z"
+    },
+    {
+      "status": "VERIFIED",
+      "expectedSHA": "723b27d9c362ff517fc0a7046dd5ba9f7e3768ff",
+      "bytes": 55300,
+      "encoding": "base64",
+      "startedUTC": "2026-12-11T06:19:22.348Z",
+      "returnedSHA": "723b27d9c362ff517fc0a7046dd5ba9f7e3768ff",
+      "path": "dist/assets/master/boss-rootboar-r2.webp",
+      "sha256": "a2299d450d427ee336e8af8586a32993daef22e17720f4af2e81b3ba2a4843e0",
+      "completedUTC": "2026-12-11T06:19:33.352Z"
+    }
+  ],
+  "largest": {
+    "payload": {
+      "status": "PAYLOAD_READY_NO_GITHUB_WRITE_YET",
+      "expectedSHA": "774450a25c864c6552d4e5ff55153cc5827dcbe9",
+      "bytes": 3415848,
+      "path": "art-source/master-r2/boss-woodking-r2.png",
+      "sourceSHA": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+      "sourceBlobUnchangedFrom9d": true,
+      "encoding": "base64",
+      "base64Characters": 4554464,
+      "boundedLocalChunks": 53,
+      "preparedUTC": "2026-12-11T06:21:20.919Z"
+    },
+    "attempt": {
+      "status": "CALL_STARTED",
+      "expectedSHA": "774450a25c864c6552d4e5ff55153cc5827dcbe9",
+      "bytes": 3415848,
+      "base64Characters": 4554464,
+      "encoding": "base64",
+      "startedUTC": "2026-12-11T06:21:34.083Z"
+    },
+    "status": "UNKNOWN_API_OUTCOME",
+    "returnedResponse": false,
+    "verifiedReceiptExists": false,
+    "waitRequestedMs": 10000,
+    "observedBlockedWallSeconds": 623.1,
+    "termination": "Parent interrupted pending call after about10minutes to release lane",
+    "readOnlyObservation": {
+      "observer": "parent/root",
+      "observedApproxUTC": "2026-12-11T06:32Z",
+      "operation": "GET expected Git blob by SHA",
+      "sha": "774450a25c864c6552d4e5ff55153cc5827dcbe9",
+      "status": 404,
+      "result": "NOT_FOUND",
+      "exactRawReceiptNotProvidedToThisChild": true
+    }
+  },
+  "noApprovalDenialObserved": true,
+  "noRateOrBodyErrorReturned": true,
+  "retryGiantMutationAuthorized": false,
+  "treeCreated": false,
+  "commitCreated": false,
+  "refCreatedOrUpdated": false,
+  "nativeDevelopmentPushesUnaffected": true,
+  "noSourceOmissionOrTrackedChunkProjection": true,
+  "nextAction": "Wait for exactR16 native push authorization and verify unchanged431 image bytes. Research only supported documented GitHub/gh/git authentication and transport; do not use alternate routes to bypass access or approval. No further giant mutation retry."
+}

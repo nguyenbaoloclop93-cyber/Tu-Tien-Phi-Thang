@@ -1,0 +1,288 @@
+{
+  "taskId": "SITE-R20-NPC-LATE-REALMS-54",
+  "sourceBase": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "status": "READ_ONLY_INVENTORY",
+  "entries": [
+    {
+      "file": "tests/helpers/r17-regional-side-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/r17-regional-side-contract.js",
+      "line": 19,
+      "source": "export function assertR17RegionalPreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS,trials=WORLD_TRIALS,areas=AREAS,enemies=ENEMIES){"
+    },
+    {
+      "file": "tests/helpers/r17-regional-side-contract.js",
+      "line": 29,
+      "source": " assert.equal(r17RegionalDigest(npcs),b.npc200_sha256);assert.equal(r17RegionalDigest(trials),b.trials110_sha256);"
+    },
+    {
+      "file": "tests/helpers/sea-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/sea-side-story-contract.js",
+      "line": 15,
+      "source": "export function assertSeaSidePreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS){"
+    },
+    {
+      "file": "tests/helpers/sea-side-story-contract.js",
+      "line": 23,
+      "source": " assert.equal(seaSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(seaSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "file": "tests/helpers/valley-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/valley-side-story-contract.js",
+      "line": 15,
+      "source": "export function assertValleySidePreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS){"
+    },
+    {
+      "file": "tests/helpers/valley-side-story-contract.js",
+      "line": 23,
+      "source": " assert.equal(valleySideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(valleySideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "file": "tests/helpers/blackwolfking-art-contract.js",
+      "line": 6,
+      "source": "import {CAMPAIGN_QUESTS,NPCS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/blackwolfking-art-contract.js",
+      "line": 27,
+      "source": " assert.equal(blackwolfkingDigest(ENEMIES),old.enemiesSHA256);assert.equal(blackwolfkingDigest(AREAS),old.areasSHA256);assert.equal(blackwolfkingDigest(NPCS),old.npcsSHA256);"
+    },
+    {
+      "file": "tests/helpers/battlefield-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/battlefield-side-story-contract.js",
+      "line": 15,
+      "source": "export function assertBattlefieldSidePreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS){"
+    },
+    {
+      "file": "tests/helpers/battlefield-side-story-contract.js",
+      "line": 23,
+      "source": " assert.equal(battlefieldSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(battlefieldSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "file": "tests/helpers/seven-chapter-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/seven-chapter-contract.js",
+      "line": 42,
+      "source": " assert.equal(sevenChapterDigest(NPCS),b.npc200SHA256,'all200 NPCs/dialogues retained');"
+    },
+    {
+      "file": "tests/helpers/glacier-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/glacier-side-story-contract.js",
+      "line": 15,
+      "source": "export function assertGlacierSidePreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS){"
+    },
+    {
+      "file": "tests/helpers/glacier-side-story-contract.js",
+      "line": 23,
+      "source": " assert.equal(glacierSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(glacierSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "file": "tests/helpers/hydra-art-contract.js",
+      "line": 6,
+      "source": "import {CAMPAIGN_QUESTS,NPCS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/hydra-art-contract.js",
+      "line": 18,
+      "source": " assert.equal(hydraDigest(ENEMIES),b.enemiesSHA256);assert.equal(hydraDigest(AREAS),b.areasSHA256);assert.equal(hydraDigest(NPCS),b.npcsSHA256);"
+    },
+    {
+      "file": "tests/helpers/r18-regional-side-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/r18-regional-side-contract.js",
+      "line": 21,
+      "source": "export function assertR18RegionalPreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS,trials=WORLD_TRIALS,areas=AREAS,enemies=ENEMIES){"
+    },
+    {
+      "file": "tests/helpers/r18-regional-side-contract.js",
+      "line": 31,
+      "source": " assert.equal(r18RegionalDigest(npcs),b.npc200_sha256);assert.equal(r18RegionalDigest(trials),b.trials110_sha256);"
+    },
+    {
+      "file": "tests/helpers/village-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/village-story-contract.js",
+      "line": 24,
+      "source": " assert.equal(catalogDigest(NPCS),before.npcsSha256,'all200 NPC records and dialogue');"
+    },
+    {
+      "file": "tests/helpers/mountain-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/mountain-side-story-contract.js",
+      "line": 15,
+      "source": "export function assertMountainSidePreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS){"
+    },
+    {
+      "file": "tests/helpers/mountain-side-story-contract.js",
+      "line": 23,
+      "source": " assert.equal(mountainSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(mountainSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "file": "tests/helpers/forest-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/forest-side-story-contract.js",
+      "line": 15,
+      "source": "export function assertForestSidePreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS){"
+    },
+    {
+      "file": "tests/helpers/forest-side-story-contract.js",
+      "line": 26,
+      "source": " assert.equal(forestSideDigest(npcs),b.all200NPCSHA256,'all200 NPCs and dialogues');"
+    },
+    {
+      "file": "tests/helpers/mountain-story-contract.js",
+      "line": 6,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/mountain-story-contract.js",
+      "line": 20,
+      "source": " assert.equal(mountainCatalogDigest(NPCS),before.npcsSha256,'all200 NPC records and dialogue');"
+    },
+    {
+      "file": "tests/helpers/abyss-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/abyss-side-story-contract.js",
+      "line": 15,
+      "source": "export function assertAbyssSidePreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS){"
+    },
+    {
+      "file": "tests/helpers/abyss-side-story-contract.js",
+      "line": 24,
+      "source": " assert.equal(abyssSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(abyssSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "file": "tests/helpers/forest-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/forest-story-contract.js",
+      "line": 20,
+      "source": " assert.equal(forestCatalogDigest(NPCS),before.npcsSha256,'all200 NPC records and dialogue');"
+    },
+    {
+      "file": "tests/helpers/village-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/village-side-story-contract.js",
+      "line": 22,
+      "source": " assert.equal(villageSideDigest(NPCS),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(villageSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "file": "tests/helpers/combined-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/combined-side-story-contract.js",
+      "line": 19,
+      "source": "export function assertCombinedSidePreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS,trials=WORLD_TRIALS){"
+    },
+    {
+      "file": "tests/helpers/combined-side-story-contract.js",
+      "line": 29,
+      "source": " assert.equal(combinedSideDigest(npcs),b.npc200_sha256);assert.equal(combinedSideDigest(trials),b.trials110_sha256);"
+    },
+    {
+      "file": "tests/helpers/ember-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/ember-side-story-contract.js",
+      "line": 15,
+      "source": "export function assertEmberSidePreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS){"
+    },
+    {
+      "file": "tests/helpers/ember-side-story-contract.js",
+      "line": 23,
+      "source": " assert.equal(emberSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(emberSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "file": "tests/helpers/shadow-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/shadow-side-story-contract.js",
+      "line": 15,
+      "source": "export function assertShadowSidePreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS){"
+    },
+    {
+      "file": "tests/helpers/shadow-side-story-contract.js",
+      "line": 23,
+      "source": " assert.equal(shadowSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(shadowSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    },
+    {
+      "file": "tests/helpers/valley-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/valley-story-contract.js",
+      "line": 20,
+      "source": " assert.equal(valleyCatalogDigest(NPCS),before.npcsSha256,'all200 NPC records and dialogue');"
+    },
+    {
+      "file": "tests/helpers/altar-side-story-contract.js",
+      "line": 5,
+      "source": "import {CAMPAIGN_QUESTS,NPCS,WORLD_TRIALS,CAMPAIGN_COUNTS} from '../../dist/game/site-master/campaign-catalog.js';"
+    },
+    {
+      "file": "tests/helpers/altar-side-story-contract.js",
+      "line": 15,
+      "source": "export function assertAltarSidePreservation(all=[...STORY_QUESTS,...CAMPAIGN_QUESTS],npcs=NPCS){"
+    },
+    {
+      "file": "tests/helpers/altar-side-story-contract.js",
+      "line": 24,
+      "source": " assert.equal(altarSideDigest(npcs),b.npc200Sha256,'all200 NPCs and dialogue');assert.equal(altarSideDigest(WORLD_TRIALS),b.trials110Sha256,'all110 trial rules');"
+    }
+  ],
+  "additionalDirectConsumer": "tests/site-npc-tong-an.test.js:31 uses baseline.npc_catalog_sha256 directly",
+  "retainedDirectAssertions": [
+    "site-npc-portrait target altar.witness dialogue remains unchanged",
+    "site-npc-storyteller target village.storyteller dialogue remains unchanged"
+  ],
+  "guidance": "Do not replace historical expected hashes. Parent must compose only the independently reviewed NPC payloads and use strict inverse dialogue projection before historical comparisons. This inventory is source evidence, not a count of executed failures."
+}

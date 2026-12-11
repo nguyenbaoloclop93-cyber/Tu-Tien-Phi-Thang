@@ -1,0 +1,79 @@
+{
+  "kind": "R13_HYDRA_TEST_PROJECTION_INDEPENDENT_REVIEW",
+  "componentSHA": "40a74a3a69e1d51505c930912f8283b00ae8e341",
+  "observedHEAD": "d4e0126605419ff47cc5f1540302ac290bc4163a",
+  "baseSHA": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "status": "NO_BLOCKER_FOUND_IN_REVIEWED_SCOPE",
+  "scope": "Read-only runtime mapping and test/golden projection review; no browser, test run or new visual assertion.",
+  "findings": [
+    {
+      "area": "Runtime mapping",
+      "result": "Only the exact hydra key receives a frozen preferred image; ascensionkeeper remains byte-identical and generic descriptor/glyph is retained. No action, catalog, save or economy changes."
+    },
+    {
+      "area": "Preservation helper",
+      "result": "Checks exact300 enemy and55 area records,200 NPC records,550 quest nonpresentation fields and300 art bindings. Only hydra preferredImage is projected out; its full fallback descriptor equals the old row,299 other resolved art objects equal old bindings."
+    },
+    {
+      "area": "Existing boss test",
+      "result": "Allowlist removes exactly hydra from the portrait-key comparison and independently invokes preservation. Other enemies retain their prior assetId/path. The hydra preferredImage is checked explicitly; there is no broad skip of other records."
+    },
+    {
+      "area": "Existing detail/codex tests",
+      "result": "300 detail comparisons substitute only hydra imagePath and change expected count4→5; full priorDetail hashes and state purity checks stay. Codex totals6→7 while all1637 existing record identities/controls/render fallback checks stay. Original baseline files are unchanged by the component."
+    },
+    {
+      "area": "New render golden",
+      "result": "12 selected/grid/detail/active cases at1/2/20 opponents compare full HTML after removing only hydra-specific new image markup and restoring its prior glyph marker. Six codex states compare original quality/controls/state after removing the exact entity layer. New source path/purity/strict-reader checks remain outside the projection."
+    },
+    {
+      "area": "Asset provenance",
+      "result": "Test contract retains all429 prior files (377SVG,50WebP,2PWA PNG) and checks new source/runtime/prompt hashes. Runtime dimensions256² and23088B are recorded; actual natural decode and32/64 visual behavior remain browser pending."
+    },
+    {
+      "area": "Claim behavior",
+      "result": "Actual codex controller is compared to canonical claim/normalizeVitals with unchanged RNG and replay refusal. That unit writer is a surrogate, not IndexedDB; future integrated browser must supply transaction/envelope evidence."
+    }
+  ],
+  "newTestCountRead": 5,
+  "ownerExistingAffectedPasses": 22,
+  "testsRerunByReviewer": 0,
+  "historicalBaselinesModified": false,
+  "blockedFindings": [],
+  "limits": [
+    "No actual image decode, mobile render, cached error lifecycle or real IndexedDB exercised by this review.",
+    "Release metadata/cache expectation50→51 and full integration checks remain owner work.",
+    "This confirms bounded review, not completion of art for all300 enemies."
+  ],
+  "files": [
+    {
+      "path": "dist/ui/enemy-portrait-map.js",
+      "sha256": "88ccaadf98d6f7cfc1ec90a9d3905c45faac0c2a089371d048b916ef30b47ee5"
+    },
+    {
+      "path": "tests/helpers/hydra-art-contract.js",
+      "sha256": "658609f622fe316bfedbc85ef34198445224797551fcd25b2733b1b81140f2b9"
+    },
+    {
+      "path": "tests/site-hydra-portrait.test.js",
+      "sha256": "f602e23e7bd7433281c94d283f46184af7718b7639585e435d39fe30d14b54b7"
+    },
+    {
+      "path": "tests/site-boss-portrait.test.js",
+      "sha256": "867e7b3c8d5a4dcc79934d4cf327249ae9dcf9e1c336a027033a1770a3aeb619"
+    },
+    {
+      "path": "tests/site-codex-entity-art.test.js",
+      "sha256": "b987f658bc79c5e253447f0d38e28bca4e83319639f9dbf057f0e0a7a71eeb79"
+    },
+    {
+      "path": "tests/site-enemy-art-identity.test.js",
+      "sha256": "03c59d33cfe7c811d6acf0f8761c0b1846e411ec30bfc843a6d489aed430e51e"
+    },
+    {
+      "path": "tests/fixtures/hydra-art-baseline.json",
+      "sha256": "84c5c79b2d2595dd96231bae26a92a01f0d252986c497da1c619e7a5617abdfb"
+    }
+  ],
+  "worktreeUnchanged": true
+}

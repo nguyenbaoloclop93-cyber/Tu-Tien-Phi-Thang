@@ -1,0 +1,70 @@
+{
+  "task_id": "R19-RETAINED-BROWSER-ASSERTIONS",
+  "status": "VERIFIED_PREPARATION_ONLY",
+  "base_source": "935d38f8d66cffc48350d21699ec318f304dde7d",
+  "main_groups_prepared": 160,
+  "ui_audio_groups_prepared": 14,
+  "combat_audio_groups_prepared": 10,
+  "actual_groups_executed": 0,
+  "main_changes": "Only report/release labels and historical delta metadata; reversing those exact replacements reproduces the full R18 file byte-for-byte. All 160 check bodies unchanged.",
+  "ui_audio_changes": "Only six R18 label occurrences become R19; complete reverse replacement equals R18 file.",
+  "main_before_sha256": "cfe512fa4c2dacfd27b2a03144c53566d119b24bf4fb391def6e272cef07af74",
+  "main_after_sha256": "ca3c40e157bd6d235cbacce5d9af00d618128810898372f8ddbdc5737fb2e5d4",
+  "ui_audio_before_sha256": "2e50ff43f9938723b3a8d19b3dedf520548bafa500bb0ec335f82bbacee57347",
+  "ui_audio_after_sha256": "2141abcc80d8c0da38d2c88bf2d63105f0c4cb095a2f79961b3ec44609af187e",
+  "unchanged_helpers": [
+    {
+      "path": "qa/r16-source-binding.js",
+      "sha256": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132"
+    },
+    {
+      "path": "qa/r14-breakthrough-browser.js",
+      "sha256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78"
+    },
+    {
+      "path": "qa/r15-browser-fixtures.js",
+      "sha256": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691"
+    },
+    {
+      "path": "qa/r15-combat-events-browser.js",
+      "sha256": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44"
+    },
+    {
+      "path": "qa/r16-combat-auto-item-browser.js",
+      "sha256": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54"
+    },
+    {
+      "path": "qa/r16-side-story-browser.js",
+      "sha256": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca"
+    },
+    {
+      "path": "qa/r16-side-story-fixtures.js",
+      "sha256": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb"
+    },
+    {
+      "path": "qa/r17-side-story-browser.js",
+      "sha256": "18b1585c5d7ba6e558d9bdbb0f2d7151b086c66bb47b28b740d4d414e230416b"
+    },
+    {
+      "path": "qa/r17-side-story-fixtures.js",
+      "sha256": "9793d5737dd4ca37108f0488614599986e0f40a8530f82380f41ca621e15fb62"
+    },
+    {
+      "path": "qa/r18-side-story-browser.js",
+      "sha256": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401"
+    },
+    {
+      "path": "qa/r18-side-story-fixtures.js",
+      "sha256": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042"
+    },
+    {
+      "path": "qa/combat-audio-browser.mjs",
+      "sha256": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47"
+    },
+    {
+      "path": "qa/combat-audio-dashboard.mjs",
+      "sha256": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62"
+    }
+  ],
+  "limitation": "This does not add actual browser acceptance for the new AUTO11 and NPC changes; targeted Node/source checks are separate. No Preview was started or stopped."
+}

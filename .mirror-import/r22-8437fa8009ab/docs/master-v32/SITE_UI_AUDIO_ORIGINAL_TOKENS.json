@@ -1,0 +1,44 @@
+{
+  "assetKind": "original-procedural-ui-audio",
+  "specId": "R4-19-17",
+  "version": 1,
+  "baseSHA": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "definitionSource": {
+    "path": "dist/ui/ui-audio.js",
+    "sha256": "b41e739657b1b897a052f1897563b3ea13cf02e3274f7605467131d097830aaa"
+  },
+  "provenance": "Waveform definitions and envelopes authored for Tu Tiên Phi Thăng in this component. No external sample, recording, music, model-generated audio or third-party media is used.",
+  "externalMedia": [],
+  "runtimeAudioFilesAdded": 0,
+  "tokenCount": 3,
+  "masterGain": 0.035,
+  "maxActiveVoicesPerDocument": 4,
+  "tokens": {
+    "navigation": {
+      "wave": "sine",
+      "fromHz": 660,
+      "toHz": 880,
+      "durationSeconds": 0.085,
+      "attackSeconds": 0.006
+    },
+    "control": {
+      "wave": "triangle",
+      "fromHz": 440,
+      "toHz": 520,
+      "durationSeconds": 0.055,
+      "attackSeconds": 0.004
+    },
+    "preview": {
+      "wave": "sine",
+      "fromHz": 523.25,
+      "toHz": 783.99,
+      "durationSeconds": 0.12,
+      "attackSeconds": 0.008
+    }
+  },
+  "algorithm": "One oscillator per token. Frequency ramps linearly from start to end across the duration. Voice gain starts at0, reaches1 at attack, returns linearly to0 at end. Voice connects to a shared fixed gain0.035, then destination. start/stop use AudioContext.currentTime. No game clock or RNG.",
+  "creativeChoiceScope": "Audio timbre/UX only; no gameplay balance, cost, reward or timing rule is changed.",
+  "licensingRepresentation": "Original procedural definitions only; no claim to own third-party APIs or generic mathematical waveforms.",
+  "auditionStatus": "NOT_AUDITIONED_ON_PHYSICAL_DEVICE",
+  "browserStatus": "PENDING_INTEGRATION_TRUSTED_GESTURE_RUN"
+}

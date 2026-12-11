@@ -1,0 +1,205 @@
+{
+  "task_id": "R16-VILLAGE-OPTIONAL-COMBAT-JOURNAL-DELTA",
+  "source_before": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "producer_integration": "2d53e17",
+  "source_implementation": "debca1a16374168470d118ea241c552085c340cc",
+  "fixture_owner": "qa-village-side-r16",
+  "baseline_file_sha256": "455c8efb85eaea32d522b89eee4d543a864e5459bb9ad7d51d8810f7e88f2f3b",
+  "baseline_full_canonical_sha256": "dc1f5ee9bf9d36865e151125f358cbc0a2be84649a9bc923219fec664941c8b9",
+  "current_full_canonical_sha256": "dd452d1f9c6bc2358957db835ad5c78d9c6515a17456eec09af9b38fb47b5e6a",
+  "normalized_full_canonical_sha256": "dc1f5ee9bf9d36865e151125f358cbc0a2be84649a9bc923219fec664941c8b9",
+  "differences": [
+    {
+      "path": "/c/logs/0/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/1/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/7/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/8/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/22/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/23/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/24/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/25/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/32/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/33/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/49/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/50/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/51/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/52/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/59/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/60/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/72/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/74/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/75/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/76/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/81/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/82/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/89/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/90/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/92/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/94/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/97/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/98/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/103/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/logs/104/text",
+      "kind": "changed"
+    },
+    {
+      "path": "/c/journey/lastFight/combatEvents",
+      "kind": "added"
+    }
+  ],
+  "projected_claim_log_names": 30,
+  "projected_optional_fields": [
+    "c.journey.lastFight.combatEvents"
+  ],
+  "expectedJournal": {
+    "version": 1,
+    "battleId": "qa-village-side-r16/29/1796967633000",
+    "serial": 4,
+    "sourcePills": 0,
+    "roots": [
+      {
+        "id": "[\"qa-village-side-r16\",\"qa-village-side-r16/29/1796967633000\",\"action\",1]",
+        "characterId": "qa-village-side-r16",
+        "serial": 1,
+        "kind": "action",
+        "ordinal": 1,
+        "actor": "character",
+        "at": 600,
+        "cues": [
+          "strike"
+        ],
+        "casts": []
+      },
+      {
+        "id": "[\"qa-village-side-r16\",\"qa-village-side-r16/29/1796967633000\",\"action\",2]",
+        "characterId": "qa-village-side-r16",
+        "serial": 2,
+        "kind": "action",
+        "ordinal": 2,
+        "actor": "hostile:0",
+        "at": 900,
+        "cues": [
+          "strike",
+          "status"
+        ],
+        "casts": []
+      },
+      {
+        "id": "[\"qa-village-side-r16\",\"qa-village-side-r16/29/1796967633000\",\"pulse\",1000]",
+        "characterId": "qa-village-side-r16",
+        "serial": 3,
+        "kind": "pulse",
+        "ordinal": 1000,
+        "actor": "field",
+        "at": 1000,
+        "cues": [
+          "dot"
+        ],
+        "casts": []
+      },
+      {
+        "id": "[\"qa-village-side-r16\",\"qa-village-side-r16/29/1796967633000\",\"action\",3]",
+        "characterId": "qa-village-side-r16",
+        "serial": 4,
+        "kind": "action",
+        "ordinal": 3,
+        "actor": "character",
+        "at": 1039,
+        "cues": [
+          "strike"
+        ],
+        "casts": []
+      }
+    ]
+  },
+  "journal_sha256": "7b7f7e80e4209f8ff7da0a7eb1e8a6b8c0677fcda3124ccf0d81db03e3298b54",
+  "legacy_gameplay_receipts_rng_identical": true,
+  "validation": "Strict readSave runs after all29 actual fights and all30claims in the fixture; journal validator and exact owner identity pass; after exact30 log names and the sole new optional completed-fight journal, full state/receipts/events deepEqual old fixture. No arbitrary state or golden hash update."
+}

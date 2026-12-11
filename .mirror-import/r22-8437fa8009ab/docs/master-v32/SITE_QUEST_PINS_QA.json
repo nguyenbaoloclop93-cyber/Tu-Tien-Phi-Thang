@@ -1,0 +1,77 @@
+{
+  "task_id": "R4-12-18",
+  "component": "SITE-QUEST-PINS-UI",
+  "base_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+  "status": "IN_PROGRESS",
+  "implementation": "COMPLETED",
+  "node_status": "VERIFIED",
+  "browser_status": "PENDING",
+  "scope": "At most3 known/available story andcampaign objectives in existing UI-local account+character preferences; explicit completedunpin with no reward.",
+  "ownership": [
+    "dist/ui/quest-pins.js",
+    "dist/ui/site-master-views.js",
+    "dist/ui/campaign-views.js",
+    "dist/app.js"
+  ],
+  "dependency": [
+    "Existing accountPref/pref/setPref owner",
+    "Existing storyProgress/campaignProgress owners",
+    "Existing siteMasterControls/campaignControls dispatchers"
+  ],
+  "acceptance": [
+    {
+      "clause": "At most3 pinned objectives",
+      "evidence": "captest and existingbuttons disabled; fourth command rejects beforewrite"
+    },
+    {
+      "clause": "Only active known IDs",
+      "evidence": "Catalog, unlock, initializedscope, future/unknown/completed-new guards"
+    },
+    {
+      "clause": "Read does not mutate save",
+      "evidence": "Deepfrozenlegacy/currentviews, no preferencecleanupwrites, wholeSave snapshots"
+    },
+    {
+      "clause": "Completedquest canunpin withoutreward",
+      "evidence": "Canonical firstquest claim once; unpin preservesentirepostclaimstate"
+    },
+    {
+      "clause": "UI local",
+      "evidence": "ActualaccountPref+characterkey; noDBwriter invocation; failedpref write readback detected"
+    }
+  ],
+  "qa": {
+    "focused": {
+      "passed": 12,
+      "failed": 0,
+      "log_sha256": "4f1b076520d38dd7affcea76c9c860d5658dc0688d5dae51b4376d610ee6863f"
+    },
+    "affected": {
+      "passed": 52,
+      "failed": 0,
+      "suites": "Questpins, actualstory/campaign, chapterendpoints, village/foresttext, routes, baseUI",
+      "log_sha256": "029241c700b4b746d395b5f77216c89c6d0d3218d8a41370fa6e130fa9551b30"
+    },
+    "independent_review": {
+      "status": "SCOPED_NO_BLOCKER",
+      "file": "evidence/quest-pins/INDEPENDENT_REVIEW.json",
+      "sha256": "d9fe7d64d6e0dee5b5aa4371c3e9e2be95a5453f92d8018de4853102880bc809"
+    }
+  },
+  "catalog_count": 550,
+  "catalog_sha256_unchanged": "e455e1c0b963128259ac2b8989f7dec0d1a569f36b66c030f95ff72358cef1d4",
+  "files": {
+    "dist/ui/quest-pins.js": "a799bee84090a9f86d026043b78a6734e25bead8b69636cb8eee7388781cfda3",
+    "dist/ui/site-master-views.js": "4afda9c9eb17d719d72b7438d310288f334d87800d38a14afecd588779d843b2",
+    "dist/ui/campaign-views.js": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083",
+    "dist/app.js": "569cdf2de2894a6ba6185624ac0e6c26713892c5c49a96096c75c591388108c0",
+    "tests/site-quest-pins.test.js": "b201d4d03bb0a34d89034f7952bd3a164d14636af70a1bfa211f3b7088bd74b3",
+    "docs/master-v32/SITE_QUEST_PINS_BASELINE.json": "d1b165ba9aa2c0e1e5bbca6ce6ba5a700eaa4d4b88a2b6f85ac95589a9b1ec11"
+  },
+  "limits": [
+    "Browser/mobile layout and actualIndexedDB no-write assertion pendingcombinedR11",
+    "Pins remain aftercompletion until explicitunpin; noauto reward orauto removal",
+    "No new Save8/DB3 schema or gameplayfields",
+    "Naturalprogression/fullstoryquality not certified by UI fixtures"
+  ]
+}

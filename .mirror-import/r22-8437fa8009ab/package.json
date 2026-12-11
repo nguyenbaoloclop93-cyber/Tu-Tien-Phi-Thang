@@ -1,0 +1,14 @@
+{
+  "name": "tu-tien-phi-thang",
+  "version": "0.4.27",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.js",
+    "build": "node scripts/build.mjs",
+    "dev": "node scripts/preview.mjs",
+    "start": "node scripts/preview.mjs",
+    "lint": "node scripts/check-source.mjs",
+    "prepare:release": "node scripts/prepare-site-release.mjs"
+  }
+}

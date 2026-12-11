@@ -1,0 +1,192 @@
+{
+  "status": "PREPARED_NOT_EXECUTED_IN_BROWSER",
+  "baseSHA": "a2753b656f50a5cb9922ff2e011bf11ea1344597",
+  "previousRuntimeSource": "b9e9f590aebb08f9fe7b8e308f04959ce9ce21a3",
+  "observedComponentHEADBeforePreparation": "f6eaa0bbbab56cd3db267730809a06df30cdf67b",
+  "observedHEADAfterScopedPreflight": "a1c011b32298dbb012a1267c6b3861de37205714",
+  "runtimeGameDiffFromObservedComponent": [],
+  "sourceBindingNote": "The root integration commit changed test contracts/release preparation during this QA-only work. All dist/game files still match the component HEAD observed before preparation. Root owns the later immutable combined-source full gates. No browser result is assigned to either HEAD.",
+  "composition": {
+    "retainedR16FunctionalGroups": 151,
+    "newRegionalGroups": 3,
+    "expectedFunctionalGroups": 154,
+    "expectedSeparateAudioGroups": 14,
+    "actualBrowserFunctionalGroups": 0,
+    "actualBrowserAudioGroups": 0
+  },
+  "node": {
+    "newRegionalCases": {
+      "passed": 6,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 7605.873778,
+      "firstAttempt": true,
+      "log": {
+        "bytes": 886,
+        "sha256": "56689442b5b706dbc242a31d4b2268ac80991ee244e6b5efcd3c0f87b9159b71"
+      }
+    },
+    "retainedR16AndAudioHarnessCases": {
+      "passed": 14,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3641.920955,
+      "log": {
+        "bytes": 1680,
+        "sha256": "6debf328e160119c8e918e0f9289bee651f58e1fb5a4f4f0132785a1742cfc3d"
+      }
+    },
+    "totalScopedDistinctCases": 20,
+    "syntaxCheckedFiles": [
+      "qa/site-r4-browser.mjs",
+      "qa/site-audio-browser.mjs",
+      "qa/r17-side-story-browser.js",
+      "qa/r17-side-story-fixtures.js",
+      "tests/site-r17-side-browser-fixtures.test.js"
+    ],
+    "diffCheck": "PASS",
+    "scope": "Real canonical gameplay/controller calls with a strict synchronous in-memory writer model. The model runs the observed writer hooks and reader on each commit; it is not IndexedDB, a browser, a worker lease or native audio."
+  },
+  "newRegions": [
+    {
+      "realm": 2,
+      "areaId": "mountain",
+      "firstId": "master.quest.02.side.01",
+      "lastId": "master.quest.02.side.30",
+      "questStones": 435,
+      "material": "mat05",
+      "materialUnits": 15,
+      "priorMainProofs": 2
+    },
+    {
+      "realm": 3,
+      "areaId": "valley",
+      "firstId": "master.quest.03.side.01",
+      "lastId": "master.quest.03.side.30",
+      "questStones": 515,
+      "material": "mat07",
+      "materialUnits": 15,
+      "priorMainProofs": 3
+    },
+    {
+      "realm": 4,
+      "areaId": "ember",
+      "firstId": "master.quest.04.side.01",
+      "lastId": "master.quest.04.side.30",
+      "questStones": 595,
+      "material": "mat09",
+      "materialUnits": 15,
+      "priorMainProofs": 4
+    }
+  ],
+  "canonicalNodePerRegion": {
+    "sideClaims": 30,
+    "enemyKillReceipts": 20,
+    "trialBattleReceipts": 9,
+    "trialRewardClaims": 0,
+    "actualUiControllerMutations": 85,
+    "deliveryControls": [
+      "locked",
+      "bag-starred",
+      "master item reserve",
+      "OPT item reserve",
+      "both reserves at exact legal boundary"
+    ],
+    "currentChapterEndingGranted": false
+  },
+  "fullStateComparison": {
+    "control": "Independent canonical writer state; only the exact newly authored successful side claim title is replaced with its committed pre-text title.",
+    "liveProjection": "Only the same thirty verified titles with their exact fixed reward suffix and known fixture owner/receipt identities.",
+    "retained": [
+      "all economy",
+      "RNG",
+      "expansion",
+      "mission progress",
+      "prior chapter proofs",
+      "combat journal roots and counters",
+      "unknown extension fields"
+    ],
+    "negativePreflight": [
+      "changed mechanics",
+      "wrong row identity",
+      "unclaimed/duplicate log",
+      "wrong reward suffix",
+      "malformed receipt owner",
+      "lost prior proof",
+      "invented current ending",
+      "wrong regional material",
+      "non-text state deltas remain visible"
+    ]
+  },
+  "futureBrowserAssertions": [
+    "fresh exact source/main-harness/direct-runtime gate before Run and after completion",
+    "all mounted helpers and baselines tracked/unchanged at requested source",
+    "actual IndexedDB current/backup/revision and operationId receipts",
+    "thirty operationId replays keep the full envelope unchanged; separate canonical replays only claim unchanged current state",
+    "actual campaign visit/talk/claim controllers and separate canonical real-DB controls",
+    "320/375 CSS iframe rendering, active/history descriptions once, no horizontal clipping",
+    "peer-document raw read and pure import preview"
+  ],
+  "qaFiles": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "bytes": 365606,
+      "sha256": "1b6cf10c3d6526ada9669b42cae1c8f2625e65c856c3beb0ceb9d2b66816da7f"
+    },
+    {
+      "path": "qa/site-audio-browser.mjs",
+      "bytes": 33479,
+      "sha256": "25db73d86249887c3162a1562a0bb92319bce0fd735365673b57c9225498c920"
+    },
+    {
+      "path": "qa/r17-side-story-browser.js",
+      "bytes": 11599,
+      "sha256": "18b1585c5d7ba6e558d9bdbb0f2d7151b086c66bb47b28b740d4d414e230416b"
+    },
+    {
+      "path": "qa/r17-side-story-fixtures.js",
+      "bytes": 3338,
+      "sha256": "9793d5737dd4ca37108f0488614599986e0f40a8530f82380f41ca621e15fb62"
+    },
+    {
+      "path": "tests/site-r17-side-browser-fixtures.test.js",
+      "bytes": 12850,
+      "sha256": "8a48c4ca7f790f6499c6871a7109db4139df18171dcda9435b201d9a7167c832"
+    }
+  ],
+  "baselineFiles": [
+    {
+      "path": "tests/fixtures/site-mountain-side-baseline.json",
+      "sha256": "378ea57712ac5f9c69358ebd7085855823e9bf14a1a1c3dc13e7afc6ae2b6bba",
+      "source": "11658275e6bf77bb47cc396e8d846f2e42dd8178"
+    },
+    {
+      "path": "tests/fixtures/site-valley-side-baseline.json",
+      "sha256": "aa505c681779cc1ced9cc0e9b6d01bd33a7bae5948e82754a324196889ea31a1",
+      "source": "11658275e6bf77bb47cc396e8d846f2e42dd8178"
+    },
+    {
+      "path": "tests/fixtures/site-ember-side-baseline.json",
+      "sha256": "14326bc42c7130dc6aa8053717e783f9c676220bdcfdd0836df709be16fc233c",
+      "source": "11658275e6bf77bb47cc396e8d846f2e42dd8178"
+    }
+  ],
+  "retainedBodyProjection": {
+    "path": "RETAINED_151_PROJECTION.json",
+    "sha256": "e7b3c416fe7107597303165862b3da9ff8e65af7430dbe988c6f22ebcc0671ea"
+  },
+  "limitations": [
+    "Shared managed Preview ownership remains unresolved. No Preview control, browser launch, Run or player namespace access was performed.",
+    "Stage40,100 starting material and10000 stones are deliberate QA provisioning. Earlier chapter objective progress is provisioned, then each claim/proof is earned through the canonical owner. This does not measure natural progression.",
+    "Only regional side prose changed in the source components; this QA does not certify broader project completion or story pacing.",
+    "The 14 native-audio browser checks are retained with six R17 label tokens only. Node mocks and parser checks are not trusted gesture playback or audible output evidence.",
+    "This prepared154 expectation is a release-gate plan, not154 observed passes. Actual source binding will use the final commit supplied by root."
+  ],
+  "independentReadOnlyReview": {
+    "status": "SCOPED_NO_BLOCKER",
+    "path": "SIDE_HELPER_READ_ONLY_REVIEW.json",
+    "sha256": "8cd178812753fce2f559a5c49d5ab93b422db5914bde46a02e183090a8cf4547",
+    "executions": 0,
+    "scope": "Source review only. Exact authored text content remains bound by component tests and immutable source hashes; unique/nonempty prose checks alone do not prove editorial completeness."
+  }
+}

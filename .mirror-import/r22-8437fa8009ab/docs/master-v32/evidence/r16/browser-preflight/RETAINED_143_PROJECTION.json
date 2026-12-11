@@ -1,0 +1,86 @@
+{
+  "status": "VERIFIED_PREPARED_NOT_EXECUTED",
+  "baseSource": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "observedHead": "2d1cd90c89b549a5cba9d8b6ca238d88e2694903",
+  "retainedGroups": 143,
+  "newGroups": {
+    "producer": 4,
+    "autoItems": 2,
+    "sideStory": 2
+  },
+  "expectedTotal": 151,
+  "actualBrowserGroupsExecuted": 0,
+  "retainedTestBodySHA256": "02e4aafed5acc7c2d0cdb95d1d22d19bc6195745a60520a955b437899ea867c3",
+  "retainedTestBodyBytes": 344731,
+  "retainedHTTPCheckSHA256": "ef9308147a86015205ee6cb15f408c36cec3d0c05f6ad85f2bd753ec479700df",
+  "retainedHTTPCheckBytes": 1083,
+  "allowedBodyDifference": "Exactly one informational provenance string current R15 runtime -> current R16 runtime. All existing check bodies, assertions and fixture setup bytes retained.",
+  "retainedFiles": [
+    {
+      "path": "qa/r14-breakthrough-browser.js",
+      "sha256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78",
+      "byteIdenticalToR15": true
+    },
+    {
+      "path": "qa/r15-browser-fixtures.js",
+      "sha256": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691",
+      "byteIdenticalToR15": true
+    },
+    {
+      "path": "tests/sites-beta-storage-browser.js",
+      "sha256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+      "byteIdenticalToR15": true
+    }
+  ],
+  "exactC17Helpers": {
+    "qa/r15-combat-events-browser.js": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44",
+    "qa/r16-combat-auto-item-browser.js": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54"
+  },
+  "otherMainChanges": [
+    "R16 output/report labels and previous-source provenance",
+    "Required exact source/harness/direct-runtime and fresh namespace gate before Run",
+    "Additional QA metadata/helper mounts and eight new group invocation composition",
+    "Strengthened end-of-run exact source/helper binding and expected151 result count",
+    "Dashboard metadata display and disabled Run until binding succeeds"
+  ],
+  "audio": {
+    "retainedGroups": 14,
+    "baseSHA256": "79e99a893e7b22aeb84b74ce6020e8d05b8e79020c30ca96aaee5416078097c7",
+    "newSHA256": "da37b64e892195c71283a2900287791ddc514cc55701cb04a6731688349d2b32",
+    "inverseExactlyMatchesBase": true,
+    "allowedChanges": "Six R15 -> R16 label tokens and one header comment. Native audio behavior and all14 acceptance groups unchanged."
+  },
+  "newOrChangedQAFiles": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "sha256": "40fc35bea822a6d0f44d0813577bab13d15de735914d657286f6f42a268cd16a",
+      "bytes": 364138
+    },
+    {
+      "path": "qa/site-audio-browser.mjs",
+      "sha256": "da37b64e892195c71283a2900287791ddc514cc55701cb04a6731688349d2b32",
+      "bytes": 33479
+    },
+    {
+      "path": "qa/r16-side-story-browser.js",
+      "sha256": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca",
+      "bytes": 11491
+    },
+    {
+      "path": "qa/r16-side-story-fixtures.js",
+      "sha256": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb",
+      "bytes": 8034
+    },
+    {
+      "path": "qa/r16-source-binding.js",
+      "sha256": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132",
+      "bytes": 1246
+    },
+    {
+      "path": "tests/site-r16-side-browser-fixtures.test.js",
+      "sha256": "1ea7c1c56e547c1dc81150e938390889c3144ff62129ffce9133df9099a2ef67",
+      "bytes": 12358
+    }
+  ],
+  "browserStatus": "NOT_EXECUTED_MANAGED_PREVIEW_OWNERSHIP_BLOCKED"
+}

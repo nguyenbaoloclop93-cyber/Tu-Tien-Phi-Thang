@@ -1,0 +1,95 @@
+{
+  "taskId": "R20-COMPONENT-NATIVE-REF-PRESERVATION",
+  "status": "VERIFIED_FOUR_NEW_COMPONENT_REFS",
+  "beforeRefCount": 12,
+  "afterRefCount": 16,
+  "preexistingRefsUnchanged": 12,
+  "changes": [
+    {
+      "ref": "refs/heads/development/site-r20-npc-central",
+      "before": null,
+      "after": "7c24b7c47318b5da7948999d70fb75cbb907e557"
+    },
+    {
+      "ref": "refs/heads/development/site-r20-npc-late-realms",
+      "before": null,
+      "after": "b195ea9878d19fb614acbab91d749aa9a0fefb2b"
+    },
+    {
+      "ref": "refs/heads/development/site-r20-npc-north-sea",
+      "before": null,
+      "after": "b4ac82136ed4a233cc90d82fa897b01e8729b37f"
+    },
+    {
+      "ref": "refs/heads/development/site-r20-npc-village-community",
+      "before": null,
+      "after": "50a5526e48ec8bef558827e18e1416fa8dc652a6"
+    }
+  ],
+  "sourceBindings": [
+    {
+      "checkout": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-village-community",
+      "branch": "development/site-r20-npc-village-community",
+      "target": "refs/heads/development/site-r20-npc-village-community",
+      "sha": "50a5526e48ec8bef558827e18e1416fa8dc652a6",
+      "tree": "1d9113aca7dbb4269d11d46e2068ce452adffe70",
+      "cleanAfter": true,
+      "headAfter": "50a5526e48ec8bef558827e18e1416fa8dc652a6",
+      "remoteBefore": null,
+      "remoteAfter": "50a5526e48ec8bef558827e18e1416fa8dc652a6",
+      "matches": true
+    },
+    {
+      "checkout": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-central",
+      "branch": "development/site-r20-npc-central",
+      "target": "refs/heads/development/site-r20-npc-central",
+      "sha": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+      "tree": "b1347709e1bbf024e1da4b5f19873aed23f2c6aa",
+      "cleanAfter": true,
+      "headAfter": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+      "remoteBefore": null,
+      "remoteAfter": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+      "matches": true
+    },
+    {
+      "checkout": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-north-sea",
+      "branch": "development/site-r20-npc-north-sea",
+      "target": "refs/heads/development/site-r20-npc-north-sea",
+      "sha": "b4ac82136ed4a233cc90d82fa897b01e8729b37f",
+      "tree": "d8acf4515fefd89f501d03857a28ac1072ed3446",
+      "cleanAfter": true,
+      "headAfter": "b4ac82136ed4a233cc90d82fa897b01e8729b37f",
+      "remoteBefore": null,
+      "remoteAfter": "b4ac82136ed4a233cc90d82fa897b01e8729b37f",
+      "matches": true
+    },
+    {
+      "checkout": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-late-realms",
+      "branch": "development/site-r20-npc-late-realms",
+      "target": "refs/heads/development/site-r20-npc-late-realms",
+      "sha": "b195ea9878d19fb614acbab91d749aa9a0fefb2b",
+      "tree": "12b963c4ef7c9113fa52f46b6ecd0075528021d8",
+      "cleanAfter": true,
+      "headAfter": "b195ea9878d19fb614acbab91d749aa9a0fefb2b",
+      "remoteBefore": null,
+      "remoteAfter": "b195ea9878d19fb614acbab91d749aa9a0fefb2b",
+      "matches": true
+    }
+  ],
+  "atomicPushAccepted": true,
+  "forcePush": false,
+  "mainUnchanged": "89f45f209d249941141a7fed73ecb0fa2028c831",
+  "developmentUnchanged": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+  "r19FallbackUnchanged": "d205a904471e769a2a55257e0d0896e0f57f5861",
+  "allWhitelistedSiteMetadataUnchanged": true,
+  "siteVersion": 13,
+  "publicationPerformed": false,
+  "sourceConfigurationChanged": false,
+  "previewStarted": false,
+  "githubMutation": false,
+  "pushReceiptSHA256": "a4d609ed8ee9aba4c6eeb17164442b76372d9c39535b2f63b1212ac5b6eaf920",
+  "beforeRefsSHA256": "296b3aeed91e37db6c59975767eb284b33a7b3f3e0374bdf2a2a4b32a451fafc",
+  "preSiteSHA256": "68b8c4e65fa779be19b8de8b7f3135194210a037d316db01d402b8563e966c96",
+  "postSiteSHA256": "0ae9c0c16bb9f7fae95dc0574bc61b1a9402bc0d0cf6b6b88c7dc8f7ceb4b71d",
+  "notCertified": "Combined R20 runtime integration and release gates remain separate."
+}

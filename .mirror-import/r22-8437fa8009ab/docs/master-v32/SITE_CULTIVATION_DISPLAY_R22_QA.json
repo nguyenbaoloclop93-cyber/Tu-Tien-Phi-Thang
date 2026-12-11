@@ -1,0 +1,102 @@
+{
+  "taskId": "SITE-CULTIVATION-DISPLAY-R22",
+  "specIds": [
+    "R4-18-04"
+  ],
+  "status": "VERIFIED_NODE_AND_PEER_REVIEW_PENDING_BROWSER",
+  "base": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+  "branch": "development/site-r22-cultivation-display",
+  "sourceHashes": {
+    "dist/game/engine.js": "e9ede8c2a661681cc7fcf7ccc5cf696ef056bde350a0f8efa0c0551062637619",
+    "dist/game/cultivation-quote.js": "2c381cb7a39f88fb14e801d5dad888157ad98ad4c0829b2609547bd32d4b29f2",
+    "dist/game/pham-gioi/cultivation.js": "2e012c1ffbac7589af3f7827cc5783dfcd61fcb2170fe5b27584569c58f7c74f",
+    "dist/ui/cultivate-view.js": "26a031f146d0ffc102cbda31ea96b27cde183e5c6c58397c0d7c375630309775",
+    "dist/ui/pham-gioi-views.js": "526dcc6b61fa35803ea7b026a6a613fc2895724ad15388abac41541daa459cab",
+    "dist/ui/optimization-views.js": "8204e94cc99427a08a19091f7cb8d962753063df37603d634b338cda6f04a5b3",
+    "tests/site-r22-cultivation-display.test.js": "2671d2ade2a3384d407984e91100b8a7a03f67ad7c82517be5fc519a6f4e9325",
+    "tests/site-r22-cultivation-quote.test.js": "d14cb821b9ee307add3bbbc8e46d9b0482ffbd50362adb1b5c18f90649def283",
+    "tests/helpers/r22-cultivation-display-fixture.js": "223ca80205340cf74b352d1d571b32fa651c6f494c8fde356763eb3f5ad5b0e3",
+    "tests/fixtures/r22-cultivation-display-before.json.gz": "96543292722aa656aa869a9c8e1d981569e4ef29601cf6aa4f8638474e6c8e59"
+  },
+  "implementation": {
+    "engine": "Export existing masterCultivationRate only; inverse whole-file equality verified.",
+    "quote": "Pure current-effect quote from canonical rounded milli-Qi base and active pill frame, with exact expected critical weighting.",
+    "consumers": [
+      "Tinh Toa current rate",
+      "Pham Gioi snapshot rate/ETA",
+      "Thien Co cultivationEstimate"
+    ],
+    "currentEffectsOnly": true,
+    "expectedCritPolicy": "Existing expectation1+chance*bonus, expressed in exact Bps; no sampled RNG.",
+    "rounding": "PG floors whole milli-Qi per requested period and ceilings deficit/per-second estimate; OPT rounds nearest whole milli-Qi per second before its existing ETA.",
+    "preserved": [
+      "Save8",
+      "DB3",
+      "IDs",
+      "all existing costs",
+      "RNG",
+      "carry",
+      "caps",
+      "buff state",
+      "offline settlement",
+      "breakthrough receipts/quote",
+      "full player state",
+      "old immutable fixtures"
+    ]
+  },
+  "validation": {
+    "baseline": {
+      "tests": 8,
+      "passed": 3,
+      "failed": 5,
+      "source": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+      "logSha256": "7ceea695103b4f55944a166305c7d3a662d3bc1f089bf1b35b816dda611efd44"
+    },
+    "focused": {
+      "tests": 18,
+      "passed": 18,
+      "failed": 0,
+      "included_in_affected": true
+    },
+    "affected": {
+      "tests": 195,
+      "passed": 195,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "fileCount": 14,
+      "logSha256": "a6cced13078917c4cece8f9c029ebbd9b9d318d3a451fb0365ae3fb65ac39172",
+      "legacyTests": 177
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 486,
+      "imports": 1303,
+      "logSha256": "64509cc771078b13a8108106a3b0f1fc9a57535ca5cbfc939f9575876a1c6c53"
+    },
+    "diffCheck": "PASS",
+    "beforeCapture": "BEFORE_CAPTURE.json",
+    "ownerProof": "OWNER_PRESERVATION.json",
+    "importGraph": {
+      "file": "IMPORT_DEPENDENCY_CHECK.json",
+      "engineReachable": 151,
+      "engineReachesQuote": false,
+      "newCycleViaQuote": false
+    }
+  },
+  "scopeLimits": [
+    "No browser, deployment or release validation in this component.",
+    "1/7/30-day and investment forecast policy/implementation remain outside this current-effect snapshot correction.",
+    "Snapshot ETA assumes current buffs and conditions; it does not predict future expiry, AUTO consumption, critical outcomes or gate success.",
+    "The500-digit deficit test exercises the pure BigInt contract; it is not claimed as a naturally attainable current gate.",
+    "Synthetic provisioning is documented; no player or persistent DB data used."
+  ],
+  "fullR4AcceptanceCertified": false,
+  "releaseStatus": "NOT_RELEASED",
+  "peerReview": {
+    "status": "SCOPED_NO_BLOCKER_FOUND",
+    "file": "evidence/r22-cultivation-display/INDEPENDENT_READ_ONLY_REVIEW.json",
+    "sha256": "78581360581c2d3f6ca485f54e2b44da6f1d91a451b1ec9096da8647e1ba784f",
+    "independentRerun": false
+  }
+}

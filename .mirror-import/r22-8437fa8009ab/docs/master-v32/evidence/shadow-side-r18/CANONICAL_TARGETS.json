@@ -1,0 +1,3289 @@
+{
+  "sourceSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceRegion": {
+    "id": "shadow",
+    "name": "U Minh Cấm Địa",
+    "stage": 21,
+    "density": 1.82,
+    "resource": "mat13",
+    "icon": "moon",
+    "desc": "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên.",
+    "realm": 6,
+    "danger": 7,
+    "eliteChance": 0.212,
+    "hiddenChance": 0.0228,
+    "enemies": [
+      "ghostbat",
+      "tombwight",
+      "ashjackal",
+      "soulreaver",
+      "gravegeneral",
+      "shadow_normal_3",
+      "shadow_normal_4",
+      "shadow_normal_5",
+      "shadow_normal_6",
+      "shadow_normal_7",
+      "shadow_normal_8",
+      "shadow_normal_9",
+      "shadow_normal_10",
+      "shadow_normal_11",
+      "shadow_normal_12",
+      "shadow_normal_13",
+      "shadow_elite_1",
+      "shadow_elite_2",
+      "shadow_elite_3",
+      "shadow_leader_1"
+    ],
+    "boss": "wraithking",
+    "hidden": "lanternmatron",
+    "masterEnemies": [
+      "master.enemy.shadow.iron",
+      "master.enemy.shadow.ember",
+      "master.enemy.shadow.shade",
+      "master.enemy.shadow.bloom",
+      "master.enemy.shadow.seal",
+      "master.enemy.shadow.war"
+    ]
+  },
+  "sourceMaterial": {
+    "id": "mat13",
+    "name": "Mẫu Thiết Biển Sâu",
+    "category": "ore",
+    "desc": "Khối sắt đặc nặng gấp bội quặng trên cạn.",
+    "rarity": 3,
+    "price": 12,
+    "buy": 36,
+    "icon": "gem",
+    "color": "purple",
+    "cooldown": 0,
+    "duration": 0,
+    "effect": null,
+    "magnitude": 0,
+    "maxStackEffect": 1
+  },
+  "counts": {
+    "side": 30,
+    "npc": 18,
+    "trials": 10,
+    "main": 20
+  },
+  "rows": [
+    {
+      "id": "master.quest.06.side.01",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Đường thuốc bình yên · U Minh Cấm Địa",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.guide",
+      "goal": 1,
+      "npcId": "master.npc.shadow.guide",
+      "prerequisite": "v31.quest.06.01",
+      "rewardStones": 26,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.01"
+    },
+    {
+      "id": "master.quest.06.side.02",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Tin từ bến dịch · U Minh Cấm Địa",
+      "event": "areaEntered",
+      "targetId": "master.area.shadow.road",
+      "goal": 1,
+      "npcId": "master.npc.shadow.scout",
+      "prerequisite": "master.quest.06.side.01",
+      "rewardStones": 26,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.02"
+    },
+    {
+      "id": "master.quest.06.side.03",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Người gác lối về · U Minh Cấm Địa",
+      "event": "enemyDefeated",
+      "targetId": "shadow_normal_4",
+      "goal": 2,
+      "npcId": "master.npc.shadow.courier",
+      "prerequisite": "master.quest.06.side.02",
+      "rewardStones": 26,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.03"
+    },
+    {
+      "id": "master.quest.06.side.04",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Dấu thú bên đường · U Minh Cấm Địa",
+      "event": "deliverItems",
+      "targetId": "mat13",
+      "goal": 1,
+      "npcId": "master.npc.shadow.guard",
+      "prerequisite": "master.quest.06.side.03",
+      "rewardStones": 11,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.04"
+    },
+    {
+      "id": "master.quest.06.side.05",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Đơn dược điền · U Minh Cấm Địa",
+      "event": "trialCompleted",
+      "targetId": "master.trial.shadow.scout",
+      "goal": 1,
+      "npcId": "master.npc.shadow.herbalist",
+      "prerequisite": "master.quest.06.side.04",
+      "rewardStones": 26,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.05"
+    },
+    {
+      "id": "master.quest.06.side.06",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Thuốc cho khách lữ hành · U Minh Cấm Địa",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.scribe",
+      "goal": 1,
+      "npcId": "master.npc.shadow.gardener",
+      "prerequisite": "master.quest.06.side.05",
+      "rewardStones": 26,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.06"
+    },
+    {
+      "id": "master.quest.06.side.07",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Ghi chú người hái thuốc · U Minh Cấm Địa",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.physician",
+      "goal": 1,
+      "npcId": "master.npc.shadow.physician",
+      "prerequisite": "v31.quest.06.01",
+      "rewardStones": 27,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.07"
+    },
+    {
+      "id": "master.quest.06.side.08",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Dập ổ thú phá vườn · U Minh Cấm Địa",
+      "event": "areaEntered",
+      "targetId": "master.area.shadow.herbal",
+      "goal": 1,
+      "npcId": "master.npc.shadow.alchemist",
+      "prerequisite": "master.quest.06.side.07",
+      "rewardStones": 27,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.08"
+    },
+    {
+      "id": "master.quest.06.side.09",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Vật tư mở hầm · U Minh Cấm Địa",
+      "event": "enemyDefeated",
+      "targetId": "shadow_normal_6",
+      "goal": 3,
+      "npcId": "master.npc.shadow.miner",
+      "prerequisite": "master.quest.06.side.08",
+      "rewardStones": 27,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.09"
+    },
+    {
+      "id": "master.quest.06.side.10",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Ánh lửa lò rèn · U Minh Cấm Địa",
+      "event": "deliverItems",
+      "targetId": "mat13",
+      "goal": 2,
+      "npcId": "master.npc.shadow.smith",
+      "prerequisite": "master.quest.06.side.09",
+      "rewardStones": 11,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.10"
+    },
+    {
+      "id": "master.quest.06.side.11",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Vân quặng cổ · U Minh Cấm Địa",
+      "event": "trialCompleted",
+      "targetId": "master.trial.shadow.herb",
+      "goal": 1,
+      "npcId": "master.npc.shadow.artisan",
+      "prerequisite": "master.quest.06.side.10",
+      "rewardStones": 27,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.11"
+    },
+    {
+      "id": "master.quest.06.side.12",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Giữ cửa mạch khoáng · U Minh Cấm Địa",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.guide",
+      "goal": 1,
+      "npcId": "master.npc.shadow.merchant",
+      "prerequisite": "master.quest.06.side.11",
+      "rewardStones": 27,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.12"
+    },
+    {
+      "id": "master.quest.06.side.13",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Bản dập văn bia · U Minh Cấm Địa",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.scribe",
+      "goal": 1,
+      "npcId": "master.npc.shadow.scribe",
+      "prerequisite": "v31.quest.06.01",
+      "rewardStones": 28,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.13"
+    },
+    {
+      "id": "master.quest.06.side.14",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Dấu ấn lưu lạc · U Minh Cấm Địa",
+      "event": "areaEntered",
+      "targetId": "master.area.shadow.mine",
+      "goal": 1,
+      "npcId": "master.npc.shadow.keeper",
+      "prerequisite": "master.quest.06.side.13",
+      "rewardStones": 28,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.14"
+    },
+    {
+      "id": "master.quest.06.side.15",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Lời chép sử quan · U Minh Cấm Địa",
+      "event": "enemyDefeated",
+      "targetId": "shadow_normal_8",
+      "goal": 4,
+      "npcId": "master.npc.shadow.historian",
+      "prerequisite": "master.quest.06.side.14",
+      "rewardStones": 28,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.15"
+    },
+    {
+      "id": "master.quest.06.side.16",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Canh di tích · U Minh Cấm Địa",
+      "event": "deliverItems",
+      "targetId": "mat13",
+      "goal": 3,
+      "npcId": "master.npc.shadow.ritualist",
+      "prerequisite": "master.quest.06.side.15",
+      "rewardStones": 11,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.16"
+    },
+    {
+      "id": "master.quest.06.side.17",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Lộ trình vân du · U Minh Cấm Địa",
+      "event": "trialCompleted",
+      "targetId": "master.trial.shadow.ore",
+      "goal": 1,
+      "npcId": "master.npc.shadow.wanderer",
+      "prerequisite": "master.quest.06.side.16",
+      "rewardStones": 28,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.17"
+    },
+    {
+      "id": "master.quest.06.side.18",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Lời hẹn trưởng lão · U Minh Cấm Địa",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.physician",
+      "goal": 1,
+      "npcId": "master.npc.shadow.elder",
+      "prerequisite": "master.quest.06.side.17",
+      "rewardStones": 28,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.18"
+    },
+    {
+      "id": "master.quest.06.side.19",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Vật tư tuần vệ · U Minh Cấm Địa",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.guide",
+      "goal": 1,
+      "npcId": "master.npc.shadow.guide",
+      "prerequisite": "v31.quest.06.01",
+      "rewardStones": 29,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.19"
+    },
+    {
+      "id": "master.quest.06.side.20",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Nguồn nước dược điền · U Minh Cấm Địa",
+      "event": "areaEntered",
+      "targetId": "master.area.shadow.ruins",
+      "goal": 1,
+      "npcId": "master.npc.shadow.scout",
+      "prerequisite": "master.quest.06.side.19",
+      "rewardStones": 29,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.20"
+    },
+    {
+      "id": "master.quest.06.side.21",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Giao quặng hộ thành · U Minh Cấm Địa",
+      "event": "enemyDefeated",
+      "targetId": "shadow_normal_10",
+      "goal": 5,
+      "npcId": "master.npc.shadow.courier",
+      "prerequisite": "master.quest.06.side.20",
+      "rewardStones": 29,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.21"
+    },
+    {
+      "id": "master.quest.06.side.22",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Ghi dấu bốn phương · U Minh Cấm Địa",
+      "event": "deliverItems",
+      "targetId": "mat13",
+      "goal": 4,
+      "npcId": "master.npc.shadow.guard",
+      "prerequisite": "master.quest.06.side.21",
+      "rewardStones": 11,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.22"
+    },
+    {
+      "id": "master.quest.06.side.23",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Chuyến thư cuối ngày · U Minh Cấm Địa",
+      "event": "trialCompleted",
+      "targetId": "master.trial.shadow.tablet",
+      "goal": 1,
+      "npcId": "master.npc.shadow.herbalist",
+      "prerequisite": "master.quest.06.side.22",
+      "rewardStones": 29,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.23"
+    },
+    {
+      "id": "master.quest.06.side.24",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Hộ vệ thợ mỏ · U Minh Cấm Địa",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.scribe",
+      "goal": 1,
+      "npcId": "master.npc.shadow.gardener",
+      "prerequisite": "master.quest.06.side.23",
+      "rewardStones": 29,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.24"
+    },
+    {
+      "id": "master.quest.06.side.25",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Dược liệu cứu thương · U Minh Cấm Địa",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.physician",
+      "goal": 1,
+      "npcId": "master.npc.shadow.physician",
+      "prerequisite": "v31.quest.06.01",
+      "rewardStones": 30,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.25"
+    },
+    {
+      "id": "master.quest.06.side.26",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Bổ sung kho vật tư · U Minh Cấm Địa",
+      "event": "areaEntered",
+      "targetId": "master.area.shadow.road",
+      "goal": 1,
+      "npcId": "master.npc.shadow.alchemist",
+      "prerequisite": "master.quest.06.side.25",
+      "rewardStones": 30,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.26"
+    },
+    {
+      "id": "master.quest.06.side.27",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Tin báo biên lộ · U Minh Cấm Địa",
+      "event": "enemyDefeated",
+      "targetId": "shadow_normal_12",
+      "goal": 6,
+      "npcId": "master.npc.shadow.miner",
+      "prerequisite": "master.quest.06.side.26",
+      "rewardStones": 30,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.27"
+    },
+    {
+      "id": "master.quest.06.side.28",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Dấu tích được nối lại · U Minh Cấm Địa",
+      "event": "deliverItems",
+      "targetId": "mat13",
+      "goal": 5,
+      "npcId": "master.npc.shadow.smith",
+      "prerequisite": "master.quest.06.side.27",
+      "rewardStones": 11,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.28"
+    },
+    {
+      "id": "master.quest.06.side.29",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Khảo nghiệm địa phương · U Minh Cấm Địa",
+      "event": "trialCompleted",
+      "targetId": "master.trial.shadow.route",
+      "goal": 1,
+      "npcId": "master.npc.shadow.artisan",
+      "prerequisite": "master.quest.06.side.28",
+      "rewardStones": 30,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.29"
+    },
+    {
+      "id": "master.quest.06.side.30",
+      "kind": "side",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Tạ ơn người giữ vùng · U Minh Cấm Địa",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.guide",
+      "goal": 1,
+      "npcId": "master.npc.shadow.merchant",
+      "prerequisite": "master.quest.06.side.29",
+      "rewardStones": 30,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.side.30"
+    }
+  ],
+  "npcs": [
+    {
+      "id": "master.npc.shadow.guide",
+      "nameVi": "Uông An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 6,
+      "areaId": "master.area.shadow.road",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.guide",
+      "dialogue": [
+        "Dẫn đường Uông An tại Đường Dẫn Đăng: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.scout",
+      "nameVi": "Uông Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 6,
+      "areaId": "master.area.shadow.road",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.scout",
+      "dialogue": [
+        "Trinh sát Uông Dực tại Đường Dẫn Đăng: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.courier",
+      "nameVi": "Uông Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 6,
+      "areaId": "master.area.shadow.road",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.courier",
+      "dialogue": [
+        "Trạm dịch Uông Thanh tại Đường Dẫn Đăng: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.guard",
+      "nameVi": "Uông Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 6,
+      "areaId": "master.area.shadow.road",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.guard",
+      "dialogue": [
+        "Tuần vệ Uông Khang tại Đường Dẫn Đăng: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.herbalist",
+      "nameVi": "Uông Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 6,
+      "areaId": "master.area.shadow.herbal",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.herbalist",
+      "dialogue": [
+        "Dược sư Uông Lan tại Vườn U Lan: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.gardener",
+      "nameVi": "Uông Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 6,
+      "areaId": "master.area.shadow.herbal",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.gardener",
+      "dialogue": [
+        "Dược điền Uông Nhu tại Vườn U Lan: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.physician",
+      "nameVi": "Uông Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 6,
+      "areaId": "master.area.shadow.herbal",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.physician",
+      "dialogue": [
+        "Y sư Uông Tâm tại Vườn U Lan: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.alchemist",
+      "nameVi": "Uông Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 6,
+      "areaId": "master.area.shadow.herbal",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.alchemist",
+      "dialogue": [
+        "Đan sư Uông Đan tại Vườn U Lan: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.miner",
+      "nameVi": "Uông Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 6,
+      "areaId": "master.area.shadow.mine",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.miner",
+      "dialogue": [
+        "Thợ mỏ Uông Sơn tại Mạch Minh Thạch: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.smith",
+      "nameVi": "Uông Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 6,
+      "areaId": "master.area.shadow.mine",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.smith",
+      "dialogue": [
+        "Luyện khí sư Uông Khôi tại Mạch Minh Thạch: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.artisan",
+      "nameVi": "Uông Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 6,
+      "areaId": "master.area.shadow.mine",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.artisan",
+      "dialogue": [
+        "Cơ quan sư Uông Cơ tại Mạch Minh Thạch: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.merchant",
+      "nameVi": "Uông Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 6,
+      "areaId": "master.area.shadow.mine",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.merchant",
+      "dialogue": [
+        "Thương nhân Uông Bảo tại Mạch Minh Thạch: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.scribe",
+      "nameVi": "Uông Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 6,
+      "areaId": "master.area.shadow.ruins",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.scribe",
+      "dialogue": [
+        "Người chép bia Uông Văn tại Bia Vô Danh: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.keeper",
+      "nameVi": "Uông Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 6,
+      "areaId": "master.area.shadow.ruins",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.keeper",
+      "dialogue": [
+        "Người giữ ấn Uông Ấn tại Bia Vô Danh: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.historian",
+      "nameVi": "Uông Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 6,
+      "areaId": "master.area.shadow.ruins",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.historian",
+      "dialogue": [
+        "Sử quan Uông Sử tại Bia Vô Danh: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.ritualist",
+      "nameVi": "Uông Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 6,
+      "areaId": "master.area.shadow.ruins",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.ritualist",
+      "dialogue": [
+        "Trận sư Uông Trận tại Bia Vô Danh: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.wanderer",
+      "nameVi": "Uông Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 6,
+      "areaId": "master.area.shadow.road",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.wanderer",
+      "dialogue": [
+        "Khách vân du Uông Du tại Đường Dẫn Đăng: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.elder",
+      "nameVi": "Uông Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 6,
+      "areaId": "master.area.shadow.ruins",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.elder",
+      "dialogue": [
+        "Trưởng lão Uông Hạc tại Bia Vô Danh: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.elder"
+        }
+      ],
+      "costs": {}
+    }
+  ],
+  "trials": [
+    {
+      "id": "master.trial.shadow.scout",
+      "nameVi": "Khai lộ · U Minh Cấm Địa",
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "master.area.shadow.road",
+      "enemyId": "master.enemy.shadow.iron",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "",
+      "desc": "Thắng Thiết Vệ U Minh Cấm Địa tại Đường Dẫn Đăng.",
+      "rewardStones": 63,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:shadow:scout"
+    },
+    {
+      "id": "master.trial.shadow.swift",
+      "nameVi": "Tiên phong · U Minh Cấm Địa",
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "master.area.shadow.road",
+      "enemyId": "master.enemy.shadow.ember",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.shadow.scout",
+      "desc": "Thắng Viêm Sư U Minh Cấm Địa tại Đường Dẫn Đăng trong 60 giây.",
+      "rewardStones": 65,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:shadow:swift"
+    },
+    {
+      "id": "master.trial.shadow.herb",
+      "nameVi": "Hộ dược · U Minh Cấm Địa",
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "master.area.shadow.herbal",
+      "enemyId": "master.enemy.shadow.shade",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.shadow.swift",
+      "desc": "Thắng Ảnh Thích U Minh Cấm Địa tại Vườn U Lan.",
+      "rewardStones": 67,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:shadow:herb"
+    },
+    {
+      "id": "master.trial.shadow.clear",
+      "nameVi": "Thanh độc · U Minh Cấm Địa",
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "master.area.shadow.herbal",
+      "enemyId": "master.enemy.shadow.bloom",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.shadow.herb",
+      "desc": "Thắng Dược Linh U Minh Cấm Địa tại Vườn U Lan trong 75 giây.",
+      "rewardStones": 69,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:shadow:clear"
+    },
+    {
+      "id": "master.trial.shadow.ore",
+      "nameVi": "Trấn mạch · U Minh Cấm Địa",
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "master.area.shadow.mine",
+      "enemyId": "master.enemy.shadow.seal",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.shadow.clear",
+      "desc": "Thắng Phong Ấn Sứ U Minh Cấm Địa tại Mạch Minh Thạch.",
+      "rewardStones": 71,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:shadow:ore"
+    },
+    {
+      "id": "master.trial.shadow.guard",
+      "nameVi": "Hộ khoáng · U Minh Cấm Địa",
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "master.area.shadow.mine",
+      "enemyId": "master.enemy.shadow.war",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.shadow.ore",
+      "desc": "Thắng Chiến Hồn U Minh Cấm Địa tại Mạch Minh Thạch trong 60 giây.",
+      "rewardStones": 73,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:shadow:guard"
+    },
+    {
+      "id": "master.trial.shadow.tablet",
+      "nameVi": "Đọc chiến bia · U Minh Cấm Địa",
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "master.area.shadow.ruins",
+      "enemyId": "ghostbat",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.shadow.guard",
+      "desc": "Thắng Phệ Âm Bức tại Bia Vô Danh.",
+      "rewardStones": 75,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:shadow:tablet"
+    },
+    {
+      "id": "master.trial.shadow.seal",
+      "nameVi": "Giữ pháp ấn · U Minh Cấm Địa",
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "master.area.shadow.ruins",
+      "enemyId": "tombwight",
+      "count": 1,
+      "timeMs": 45000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.shadow.tablet",
+      "desc": "Thắng Thi Nô Mộ Đá tại Bia Vô Danh trong 45 giây.",
+      "rewardStones": 77,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:shadow:seal"
+    },
+    {
+      "id": "master.trial.shadow.route",
+      "nameVi": "Tuần bốn lối · U Minh Cấm Địa",
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "master.area.shadow.road",
+      "enemyId": "ashjackal",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.shadow.seal",
+      "desc": "Thắng Minh Khuyển Tro Tàn tại Đường Dẫn Đăng trong 75 giây.",
+      "rewardStones": 79,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:shadow:route"
+    },
+    {
+      "id": "master.trial.shadow.guardian",
+      "nameVi": "Vấn đạo địa phương · U Minh Cấm Địa",
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "master.area.shadow.ruins",
+      "enemyId": "soulreaver",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.shadow.route",
+      "desc": "Thắng Dẫn Hồn Sứ tại Bia Vô Danh.",
+      "rewardStones": 81,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:shadow:guardian"
+    }
+  ],
+  "areas": [
+    {
+      "id": "shadow",
+      "name": "U Minh Cấm Địa",
+      "stage": 21,
+      "density": 1.82,
+      "resource": "mat13",
+      "icon": "moon",
+      "desc": "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên.",
+      "realm": 6,
+      "danger": 7,
+      "eliteChance": 0.212,
+      "hiddenChance": 0.0228,
+      "enemies": [
+        "ghostbat",
+        "tombwight",
+        "ashjackal",
+        "soulreaver",
+        "gravegeneral",
+        "shadow_normal_3",
+        "shadow_normal_4",
+        "shadow_normal_5",
+        "shadow_normal_6",
+        "shadow_normal_7",
+        "shadow_normal_8",
+        "shadow_normal_9",
+        "shadow_normal_10",
+        "shadow_normal_11",
+        "shadow_normal_12",
+        "shadow_normal_13",
+        "shadow_elite_1",
+        "shadow_elite_2",
+        "shadow_elite_3",
+        "shadow_leader_1"
+      ],
+      "boss": "wraithking",
+      "hidden": "lanternmatron",
+      "masterEnemies": [
+        "master.enemy.shadow.iron",
+        "master.enemy.shadow.ember",
+        "master.enemy.shadow.shade",
+        "master.enemy.shadow.bloom",
+        "master.enemy.shadow.seal",
+        "master.enemy.shadow.war"
+      ]
+    },
+    {
+      "id": "master.area.shadow.road",
+      "name": "Đường Dẫn Đăng",
+      "stage": 21,
+      "density": 1.784,
+      "resource": "mat13",
+      "icon": "compass",
+      "desc": "Đường Dẫn Đăng thuộc U Minh Cấm Địa. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+      "realm": 6,
+      "danger": 7,
+      "eliteChance": 0.212,
+      "hiddenChance": 0.0228,
+      "enemies": [
+        "ghostbat",
+        "tombwight",
+        "ashjackal",
+        "soulreaver",
+        "gravegeneral",
+        "shadow_normal_3",
+        "shadow_normal_4",
+        "shadow_normal_5",
+        "shadow_normal_6",
+        "shadow_normal_7",
+        "shadow_normal_8",
+        "shadow_normal_9",
+        "shadow_normal_10",
+        "shadow_normal_11",
+        "shadow_normal_12",
+        "shadow_normal_13",
+        "shadow_elite_1",
+        "shadow_elite_2",
+        "shadow_elite_3",
+        "shadow_leader_1",
+        "master.enemy.shadow.iron",
+        "master.enemy.shadow.ember",
+        "master.enemy.shadow.shade",
+        "master.enemy.shadow.bloom",
+        "master.enemy.shadow.seal",
+        "master.enemy.shadow.war"
+      ],
+      "boss": "wraithking",
+      "hidden": "lanternmatron",
+      "masterEnemies": [
+        "master.enemy.shadow.iron",
+        "master.enemy.shadow.ember",
+        "master.enemy.shadow.shade",
+        "master.enemy.shadow.bloom",
+        "master.enemy.shadow.seal",
+        "master.enemy.shadow.war"
+      ],
+      "parentId": "shadow",
+      "districtType": "road",
+      "assetId": "area:master.area.shadow.road",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "shadow",
+        "minStage": 21
+      },
+      "requiresQuest": "v31.quest.06.01"
+    },
+    {
+      "id": "master.area.shadow.herbal",
+      "name": "Vườn U Lan",
+      "stage": 21,
+      "density": 1.893,
+      "resource": "mat13",
+      "icon": "leaf",
+      "desc": "Vườn U Lan thuộc U Minh Cấm Địa. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+      "realm": 6,
+      "danger": 7,
+      "eliteChance": 0.212,
+      "hiddenChance": 0.0228,
+      "enemies": [
+        "ghostbat",
+        "tombwight",
+        "ashjackal",
+        "soulreaver",
+        "gravegeneral",
+        "shadow_normal_3",
+        "shadow_normal_4",
+        "shadow_normal_5",
+        "shadow_normal_6",
+        "shadow_normal_7",
+        "shadow_normal_8",
+        "shadow_normal_9",
+        "shadow_normal_10",
+        "shadow_normal_11",
+        "shadow_normal_12",
+        "shadow_normal_13",
+        "shadow_elite_1",
+        "shadow_elite_2",
+        "shadow_elite_3",
+        "shadow_leader_1",
+        "master.enemy.shadow.iron",
+        "master.enemy.shadow.ember",
+        "master.enemy.shadow.shade",
+        "master.enemy.shadow.bloom",
+        "master.enemy.shadow.seal",
+        "master.enemy.shadow.war"
+      ],
+      "boss": "wraithking",
+      "hidden": "lanternmatron",
+      "masterEnemies": [
+        "master.enemy.shadow.iron",
+        "master.enemy.shadow.ember",
+        "master.enemy.shadow.shade",
+        "master.enemy.shadow.bloom",
+        "master.enemy.shadow.seal",
+        "master.enemy.shadow.war"
+      ],
+      "parentId": "shadow",
+      "districtType": "herbal",
+      "assetId": "area:master.area.shadow.herbal",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "shadow",
+        "minStage": 21
+      },
+      "requiresQuest": "v31.quest.06.01"
+    },
+    {
+      "id": "master.area.shadow.mine",
+      "name": "Mạch Minh Thạch",
+      "stage": 21,
+      "density": 1.856,
+      "resource": "mat13",
+      "icon": "gem",
+      "desc": "Mạch Minh Thạch thuộc U Minh Cấm Địa. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+      "realm": 6,
+      "danger": 7,
+      "eliteChance": 0.212,
+      "hiddenChance": 0.0228,
+      "enemies": [
+        "ghostbat",
+        "tombwight",
+        "ashjackal",
+        "soulreaver",
+        "gravegeneral",
+        "shadow_normal_3",
+        "shadow_normal_4",
+        "shadow_normal_5",
+        "shadow_normal_6",
+        "shadow_normal_7",
+        "shadow_normal_8",
+        "shadow_normal_9",
+        "shadow_normal_10",
+        "shadow_normal_11",
+        "shadow_normal_12",
+        "shadow_normal_13",
+        "shadow_elite_1",
+        "shadow_elite_2",
+        "shadow_elite_3",
+        "shadow_leader_1",
+        "master.enemy.shadow.iron",
+        "master.enemy.shadow.ember",
+        "master.enemy.shadow.shade",
+        "master.enemy.shadow.bloom",
+        "master.enemy.shadow.seal",
+        "master.enemy.shadow.war"
+      ],
+      "boss": "wraithking",
+      "hidden": "lanternmatron",
+      "masterEnemies": [
+        "master.enemy.shadow.iron",
+        "master.enemy.shadow.ember",
+        "master.enemy.shadow.shade",
+        "master.enemy.shadow.bloom",
+        "master.enemy.shadow.seal",
+        "master.enemy.shadow.war"
+      ],
+      "parentId": "shadow",
+      "districtType": "mine",
+      "assetId": "area:master.area.shadow.mine",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "shadow",
+        "minStage": 21
+      },
+      "requiresQuest": "v31.quest.06.01"
+    },
+    {
+      "id": "master.area.shadow.ruins",
+      "name": "Bia Vô Danh",
+      "stage": 21,
+      "density": 1.929,
+      "resource": "mat13",
+      "icon": "scroll",
+      "desc": "Bia Vô Danh thuộc U Minh Cấm Địa. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+      "realm": 6,
+      "danger": 7,
+      "eliteChance": 0.212,
+      "hiddenChance": 0.0228,
+      "enemies": [
+        "ghostbat",
+        "tombwight",
+        "ashjackal",
+        "soulreaver",
+        "gravegeneral",
+        "shadow_normal_3",
+        "shadow_normal_4",
+        "shadow_normal_5",
+        "shadow_normal_6",
+        "shadow_normal_7",
+        "shadow_normal_8",
+        "shadow_normal_9",
+        "shadow_normal_10",
+        "shadow_normal_11",
+        "shadow_normal_12",
+        "shadow_normal_13",
+        "shadow_elite_1",
+        "shadow_elite_2",
+        "shadow_elite_3",
+        "shadow_leader_1",
+        "master.enemy.shadow.iron",
+        "master.enemy.shadow.ember",
+        "master.enemy.shadow.shade",
+        "master.enemy.shadow.bloom",
+        "master.enemy.shadow.seal",
+        "master.enemy.shadow.war"
+      ],
+      "boss": "wraithking",
+      "hidden": "lanternmatron",
+      "masterEnemies": [
+        "master.enemy.shadow.iron",
+        "master.enemy.shadow.ember",
+        "master.enemy.shadow.shade",
+        "master.enemy.shadow.bloom",
+        "master.enemy.shadow.seal",
+        "master.enemy.shadow.war"
+      ],
+      "parentId": "shadow",
+      "districtType": "ruins",
+      "assetId": "area:master.area.shadow.ruins",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "shadow",
+        "minStage": 21
+      },
+      "requiresQuest": "v31.quest.06.01"
+    }
+  ],
+  "main": [
+    {
+      "id": "v31.quest.06.01",
+      "chapter": "Thiên Cơ Di Tích",
+      "realm": 6,
+      "areaId": "shadow",
+      "legacyMinStage": 21,
+      "prerequisite": "v31.quest.05.04",
+      "event": "areaEntered",
+      "targetId": "shadow",
+      "goal": 1,
+      "objective": "Lần theo hồn ấn đến mộ cổ",
+      "rewardStones": 52,
+      "desc": "Lần theo hồn ấn vào U Minh Cấm Địa. Đèn bên đường đá đã tắt; minh khí tràn từ những tấm bia mất tên, che khuất lối tới mộ cổ."
+    },
+    {
+      "id": "v31.quest.06.02",
+      "chapter": "Thiên Cơ Di Tích",
+      "realm": 6,
+      "areaId": "shadow",
+      "legacyMinStage": 21,
+      "prerequisite": "v31.quest.06.01",
+      "event": "enemyDefeated",
+      "targetId": "soulreaver",
+      "goal": 3,
+      "objective": "Đối phó Dẫn Hồn Sứ",
+      "rewardStones": 52,
+      "desc": "Ba Dẫn Hồn Sứ giăng chuông cốt trước mộ. Đánh bại chúng, giữ nhịp thở giữa độc âm; tiếng chuông gọi về nơi chẳng còn người đáp."
+    },
+    {
+      "id": "v31.quest.06.03",
+      "chapter": "Thiên Cơ Di Tích",
+      "realm": 6,
+      "areaId": "shadow",
+      "legacyMinStage": 21,
+      "prerequisite": "v31.quest.06.02",
+      "event": "bossDefeated",
+      "targetId": "wraithking",
+      "goal": 1,
+      "objective": "U Minh Quỷ Đế trấn giữ cơ quan",
+      "rewardStones": 52,
+      "desc": "U Minh Quỷ Đế rút minh khí từ phù văn nền mộ để nối bóng hình. Vượt kẻ giữ cơ quan, ngươi nhìn rõ cái giá của sự tồn tại kéo dài."
+    },
+    {
+      "id": "v31.quest.06.04",
+      "chapter": "Thiên Cơ Di Tích",
+      "realm": 6,
+      "areaId": "shadow",
+      "legacyMinStage": 21,
+      "prerequisite": "v31.quest.06.03",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "objective": "Thu hồi bản vẽ phong thiên",
+      "rewardStones": 104,
+      "desc": "Dấu bản vẽ phong thiên hiện giữa cơ quan cổ. Thu hồi lời giải của người xưa rồi tiếp tục tìm hiểu vùng đất mà họ muốn gìn giữ."
+    },
+    {
+      "id": "master.quest.06.main.05",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Uông An và hàng đèn tắt",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.guide",
+      "goal": 1,
+      "prerequisite": "v31.quest.06.04",
+      "npcId": "master.npc.shadow.guide",
+      "rewardStones": 34,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.05",
+      "desc": "Hỏi Uông An ở Đường Dẫn Đăng về các lối đã mở. Dấu đường của người đang sống giúp ngươi định hướng giữa những ngọn đèn im lìm."
+    },
+    {
+      "id": "master.quest.06.main.06",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Dấu chân trên đường đá",
+      "event": "areaEntered",
+      "targetId": "master.area.shadow.road",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.05",
+      "npcId": "master.npc.shadow.scout",
+      "rewardStones": 35,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.06",
+      "desc": "Khảo sát Đường Dẫn Đăng để nhận rõ chặng tiếp tế. Dưới lớp bụi mộ, đường đá vẫn phải nối những nơi còn người trông đợi nhau."
+    },
+    {
+      "id": "master.quest.06.main.07",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Mùa hoa bên mộ cổ",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.herbalist",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.06",
+      "npcId": "master.npc.shadow.courier",
+      "rewardStones": 36,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.07",
+      "desc": "Uông Lan ở Vườn U Lan nói về mùa và phẩm linh thảo. Giữa vùng đất tưởng như ngừng thở, công việc của người hái thuốc vẫn theo mùa."
+    },
+    {
+      "id": "master.quest.06.main.08",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Đôi cánh nuốt dư âm",
+      "event": "enemyDefeated",
+      "targetId": "ghostbat",
+      "goal": 2,
+      "prerequisite": "master.quest.06.main.07",
+      "npcId": "master.npc.shadow.guard",
+      "rewardStones": 37,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.08",
+      "desc": "Hai Phệ Âm Bức lượn qua vườn, nuốt dư âm pháp quyết. Hạ hai con để người hái thuốc qua lối tối mà không bị những cánh rỗng bủa vây."
+    },
+    {
+      "id": "master.quest.06.main.09",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Uông Tâm nghe nhịp thở",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.physician",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.08",
+      "npcId": "master.npc.shadow.herbalist",
+      "rewardStones": 38,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.09",
+      "desc": "Gặp Uông Tâm tại Vườn U Lan, hỏi về độc và hồi phục. Chuyện chữa thương đưa ngươi trở lại với nhịp thở thật giữa tiếng gọi từ mộ."
+    },
+    {
+      "id": "master.quest.06.main.10",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Vân quặng trong minh khí",
+      "event": "areaEntered",
+      "targetId": "master.area.shadow.mine",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.09",
+      "npcId": "master.npc.shadow.gardener",
+      "rewardStones": 39,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.10",
+      "desc": "Đến Mạch Minh Thạch khảo sát vân quặng. Minh khí bò sát nền hầm; ngươi xem kỹ đường đá trước khi nhận định nơi nào còn dùng được."
+    },
+    {
+      "id": "master.quest.06.main.11",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Khí cụ phải hợp người",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.smith",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.10",
+      "npcId": "master.npc.shadow.physician",
+      "rewardStones": 40,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.11",
+      "desc": "Uông Khôi tại Mạch Minh Thạch nhắc đồ phải hợp chủ thể. Một khí cụ còn nguyên sau trăm năm chưa chắc đã hợp bàn tay cầm nó hôm nay."
+    },
+    {
+      "id": "master.quest.06.main.12",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Mệnh lệnh trên trán đá",
+      "event": "enemyDefeated",
+      "targetId": "tombwight",
+      "goal": 2,
+      "prerequisite": "master.quest.06.main.11",
+      "npcId": "master.npc.shadow.alchemist",
+      "rewardStones": 41,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.12",
+      "desc": "Hai Thi Nô Mộ Đá vẫn giữ cửa mộ sụp vì ấn cổ trên trán. Hạ hai kẻ canh lối hầm; mệnh lệnh còn đó dù người ra lệnh đã khuất."
+    },
+    {
+      "id": "master.quest.06.main.13",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Nét khắc không người nhận",
+      "event": "areaEntered",
+      "targetId": "master.area.shadow.ruins",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.12",
+      "npcId": "master.npc.shadow.miner",
+      "rewardStones": 42,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.13",
+      "desc": "Tìm văn bia tại Bia Vô Danh. Ngươi lần theo nét khắc giữa những khoảng tên đã mòn, tự hỏi ai từng đi trên con đường đá này."
+    },
+    {
+      "id": "master.quest.06.main.14",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Tự mình đứng trước ấn",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.keeper",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.13",
+      "npcId": "master.npc.shadow.smith",
+      "rewardStones": 43,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.14",
+      "desc": "Nghe Uông Ấn tại Bia Vô Danh nói về khảo nghiệm. Không có tên người xưa nào nhận thử thách thay ngươi; sức mình phải đủ cho bước tới."
+    },
+    {
+      "id": "master.quest.06.main.15",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Khai lộ giữa tiếng chuông",
+      "event": "trialCompleted",
+      "targetId": "master.trial.shadow.scout",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.14",
+      "npcId": "master.npc.shadow.artisan",
+      "rewardStones": 44,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.15",
+      "desc": "Thắng Thiết Vệ U Minh Cấm Địa trong Khai lộ tại Đường Dẫn Đăng. Bám vào từng bước chân thật giữa dư âm chuông cốt còn vương."
+    },
+    {
+      "id": "master.quest.06.main.16",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Lá thư cần một cái tên",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.courier",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.15",
+      "npcId": "master.npc.shadow.merchant",
+      "rewardStones": 45,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.16",
+      "desc": "Gặp Uông Thanh tại Đường Dẫn Đăng. Việc thư tín cần đường thông và người nhận; chuyện giản dị ấy khiến những tấm bia mất tên thêm buồn."
+    },
+    {
+      "id": "master.quest.06.main.17",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Nguồn lực của phong thiên",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.ritualist",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.16",
+      "npcId": "master.npc.shadow.scribe",
+      "rewardStones": 46,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.17",
+      "desc": "Tại Bia Vô Danh, hỏi Uông Trận về linh lực giữ trận. Bản vẽ có nét khép kín, nhưng trận pháp vẫn cần người theo dõi tài nguyên và sinh mệnh."
+    },
+    {
+      "id": "master.quest.06.main.18",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Một phút giữa miền tĩnh",
+      "event": "trialCompleted",
+      "targetId": "master.trial.shadow.swift",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.17",
+      "npcId": "master.npc.shadow.keeper",
+      "rewardStones": 47,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.18",
+      "desc": "Dự Tiên phong ở Đường Dẫn Đăng: thắng Viêm Sư U Minh Cấm Địa trong một phút. Nơi mọi thứ như đứng yên vẫn đòi ngươi quyết đoán."
+    },
+    {
+      "id": "master.quest.06.main.19",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Lời hứa còn người giữ",
+      "event": "npcTalked",
+      "targetId": "master.npc.shadow.elder",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.18",
+      "npcId": "master.npc.shadow.historian",
+      "rewardStones": 48,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.19",
+      "desc": "Uông Hạc đợi tại Bia Vô Danh. Nghe lời về căn cơ và lời hứa, ngươi hiểu vì sao người sống vẫn ở lại chăm nom vùng mộ cổ."
+    },
+    {
+      "id": "master.quest.06.main.20",
+      "kind": "main",
+      "chapter": 6,
+      "realm": 6,
+      "realmGate": 21,
+      "areaId": "shadow",
+      "nameVi": "Ra khỏi miền bia mất tên",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "prerequisite": "master.quest.06.main.19",
+      "npcId": "master.npc.shadow.ritualist",
+      "rewardStones": 49,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.06.main.20",
+      "desc": "Khép ký sự Thiên Cơ Di Tích khi việc trong vùng đã xong. Ngươi rời mộ cổ, nhớ cả những nét vẽ phong thiên lẫn tên người mình vừa gặp."
+    }
+  ],
+  "relatedEnemies": {
+    "shadow_normal_4": {
+      "id": "shadow_normal_4",
+      "name": "Thiết Giáp Trùng U Minh",
+      "desc": "Độc công sống tại U Minh Cấm Địa.",
+      "area": "shadow",
+      "stage": 21,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 760,
+      "mp": 181,
+      "atk": 56,
+      "def": 52,
+      "speed": 19,
+      "skills": [
+        "venom",
+        "stun"
+      ],
+      "stones": 25,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 25,
+          "max": 25,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "hpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat15",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "poison"
+    },
+    "shadow_normal_6": {
+      "id": "shadow_normal_6",
+      "name": "Cự Mãng U Minh",
+      "desc": "Hồi phục sống tại U Minh Cấm Địa.",
+      "area": "shadow",
+      "stage": 21,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 443,
+      "mp": 202,
+      "atk": 35,
+      "def": 24,
+      "speed": 26,
+      "skills": [
+        "mend",
+        "weaken"
+      ],
+      "stones": 25,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 25,
+          "max": 25,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat14",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "healer"
+    },
+    "shadow_normal_8": {
+      "id": "shadow_normal_8",
+      "name": "Sơn Viên U Minh",
+      "desc": "Công kích sống tại U Minh Cấm Địa.",
+      "area": "shadow",
+      "stage": 22,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "hoa",
+      "icon": "flame",
+      "color": "red",
+      "hp": 701,
+      "mp": 234,
+      "atk": 100,
+      "def": 33,
+      "speed": 24,
+      "skills": [
+        "slash",
+        "ember"
+      ],
+      "stones": 26,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 26,
+          "max": 26,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "mpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat16",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "attack"
+    },
+    "shadow_normal_10": {
+      "id": "shadow_normal_10",
+      "name": "Yêu Thiềm U Minh",
+      "desc": "Hỗ trợ sống tại U Minh Cấm Địa.",
+      "area": "shadow",
+      "stage": 21,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 844,
+      "mp": 181,
+      "atk": 36,
+      "def": 52,
+      "speed": 19,
+      "skills": [
+        "shield",
+        "stun"
+      ],
+      "stones": 25,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 25,
+          "max": 25,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "hpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat15",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "support"
+    },
+    "shadow_normal_12": {
+      "id": "shadow_normal_12",
+      "name": "Thạch Khôi U Minh",
+      "desc": "Pháp công sống tại U Minh Cấm Địa.",
+      "area": "shadow",
+      "stage": 21,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 417,
+      "mp": 202,
+      "atk": 94,
+      "def": 24,
+      "speed": 26,
+      "skills": [
+        "ember",
+        "weaken"
+      ],
+      "stones": 25,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 25,
+          "max": 25,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat14",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "mage"
+    },
+    "master.enemy.shadow.iron": {
+      "id": "master.enemy.shadow.iron",
+      "name": "Thiết Vệ U Minh Cấm Địa",
+      "desc": "Thiết Vệ bảo vệ tuyến U Minh Cấm Địa. Yêu Linh vận tử lôi để khắc chế đội hình đối phương bằng phá chướng kích. Yêu Linh vận tử lôi để bồi dưỡng căn cơ và bảo vệ chủ thể.",
+      "area": "shadow",
+      "stage": 21,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 886,
+      "mp": 274,
+      "atk": 56,
+      "def": 34,
+      "speed": 23,
+      "skills": [
+        "fortify"
+      ],
+      "stones": 25,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 25,
+          "max": 25,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat14",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "tank",
+      "masterSkillIds": [
+        "master.skill.enemy.051",
+        "master.skill.enemy.056"
+      ],
+      "masterRole": "tank",
+      "source": "master-v32"
+    },
+    "master.enemy.shadow.ember": {
+      "id": "master.enemy.shadow.ember",
+      "name": "Viêm Sư U Minh Cấm Địa",
+      "desc": "Viêm Sư bảo vệ tuyến U Minh Cấm Địa. Yêu Linh vận tử lôi để khắc chế đội hình đối phương bằng tam tài trảm. Yêu Linh vận tử lôi để khắc chế đội hình đối phương bằng thiên uy phán.",
+      "area": "shadow",
+      "stage": 21,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "hoa",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 717,
+      "mp": 253,
+      "atk": 83,
+      "def": 52,
+      "speed": 19,
+      "skills": [
+        "ember"
+      ],
+      "stones": 25,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 25,
+          "max": 25,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "hpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat15",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "mage",
+      "masterSkillIds": [
+        "master.skill.enemy.052",
+        "master.skill.enemy.057"
+      ],
+      "masterRole": "mage",
+      "source": "master-v32"
+    },
+    "master.enemy.shadow.shade": {
+      "id": "master.enemy.shadow.shade",
+      "name": "Ảnh Thích U Minh Cấm Địa",
+      "desc": "Ảnh Thích bảo vệ tuyến U Minh Cấm Địa. Yêu Linh vận tử lôi để che chở, dưỡng thương cho đồng minh. Yêu Linh vận tử lôi để khắc chế đội hình đối phương bằng huyền thiên vực.",
+      "area": "shadow",
+      "stage": 22,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "flame",
+      "color": "red",
+      "hp": 505,
+      "mp": 306,
+      "atk": 138,
+      "def": 23,
+      "speed": 27,
+      "skills": [
+        "sunder"
+      ],
+      "stones": 26,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 26,
+          "max": 26,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "mpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat16",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "assassin",
+      "masterSkillIds": [
+        "master.skill.enemy.053",
+        "master.skill.enemy.058"
+      ],
+      "masterRole": "assassin",
+      "source": "master-v32"
+    },
+    "master.enemy.shadow.bloom": {
+      "id": "master.enemy.shadow.bloom",
+      "name": "Dược Linh U Minh Cấm Địa",
+      "desc": "Dược Linh bảo vệ tuyến U Minh Cấm Địa. Yêu Linh vận tử lôi để khắc chế đội hình đối phương bằng hồi quang kình. Yêu Linh vận tử lôi để khắc chế đội hình đối phương bằng hóa ảnh thuật.",
+      "area": "shadow",
+      "stage": 21,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 516,
+      "mp": 274,
+      "atk": 33,
+      "def": 24,
+      "speed": 26,
+      "skills": [
+        "mend"
+      ],
+      "stones": 25,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 25,
+          "max": 25,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat14",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "healer",
+      "masterSkillIds": [
+        "master.skill.enemy.054",
+        "master.skill.enemy.059"
+      ],
+      "masterRole": "healer",
+      "source": "master-v32"
+    },
+    "master.enemy.shadow.seal": {
+      "id": "master.enemy.shadow.seal",
+      "name": "Phong Ấn Sứ U Minh Cấm Địa",
+      "desc": "Phong Ấn Sứ bảo vệ tuyến U Minh Cấm Địa. Yêu Linh vận tử lôi để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận tử lôi để che chở, dưỡng thương cho đồng minh.",
+      "area": "shadow",
+      "stage": 21,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 722,
+      "mp": 253,
+      "atk": 50,
+      "def": 52,
+      "speed": 21,
+      "skills": [
+        "frost"
+      ],
+      "stones": 25,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 25,
+          "max": 25,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "hpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat15",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "control",
+      "masterSkillIds": [
+        "master.skill.enemy.055",
+        "master.skill.enemy.060"
+      ],
+      "masterRole": "control",
+      "source": "master-v32"
+    },
+    "master.enemy.shadow.war": {
+      "id": "master.enemy.shadow.war",
+      "name": "Chiến Hồn U Minh Cấm Địa",
+      "desc": "Chiến Hồn bảo vệ tuyến U Minh Cấm Địa. Yêu Linh vận tử lôi để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận tử lôi để khắc chế đội hình đối phương bằng phá chướng kích.",
+      "area": "shadow",
+      "stage": 22,
+      "kind": "Ma thú",
+      "rank": "elite",
+      "element": "kim",
+      "icon": "flame",
+      "color": "red",
+      "hp": 1403,
+      "mp": 306,
+      "atk": 75,
+      "def": 33,
+      "speed": 22,
+      "skills": [
+        "focus"
+      ],
+      "stones": 26,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 26,
+          "max": 26,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "mpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat16",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "rage",
+      "masterSkillIds": [
+        "master.skill.enemy.056",
+        "master.skill.enemy.051"
+      ],
+      "masterRole": "rage",
+      "source": "master-v32"
+    },
+    "ghostbat": {
+      "id": "ghostbat",
+      "name": "Phệ Âm Bức",
+      "desc": "Tiếng vỗ cánh rỗng hút mất dư âm pháp quyết trong đêm đen.",
+      "area": "shadow",
+      "stage": 21,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 521,
+      "mp": 202,
+      "atk": 78,
+      "def": 24,
+      "speed": 25,
+      "skills": [
+        "weaken"
+      ],
+      "stones": 25,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 25,
+          "max": 25,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat14",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    },
+    "tombwight": {
+      "id": "tombwight",
+      "name": "Thi Nô Mộ Đá",
+      "desc": "Ấn cổ trên trán khiến thi nô vẫn canh cửa mộ đã sụp.",
+      "area": "shadow",
+      "stage": 21,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 844,
+      "mp": 181,
+      "atk": 66,
+      "def": 52,
+      "speed": 18,
+      "skills": [
+        "stun"
+      ],
+      "stones": 25,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 25,
+          "max": 25,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "hpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat15",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ]
+    },
+    "ashjackal": {
+      "id": "ashjackal",
+      "name": "Minh Khuyển Tro Tàn",
+      "desc": "Hơi thở ma khuyển mang màu tro xám nhưng thiêu rụi linh phù.",
+      "area": "shadow",
+      "stage": 22,
+      "kind": "Ma thú",
+      "rank": "normal",
+      "element": "hoa",
+      "icon": "flame",
+      "color": "red",
+      "hp": 701,
+      "mp": 234,
+      "atk": 100,
+      "def": 33,
+      "speed": 23,
+      "skills": [
+        "ember"
+      ],
+      "stones": 26,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 26,
+          "max": 26,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "mpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat16",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    },
+    "soulreaver": {
+      "id": "soulreaver",
+      "name": "Dẫn Hồn Sứ",
+      "desc": "Dây chuông cốt rung lên, kéo độc âm quấn quanh người xâm nhập.",
+      "area": "shadow",
+      "stage": 22,
+      "kind": "Ma tu",
+      "rank": "elite",
+      "element": "moc",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 813,
+      "mp": 421,
+      "atk": 120,
+      "def": 33,
+      "speed": 22,
+      "skills": [
+        "venom",
+        "weaken"
+      ],
+      "stones": 47,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 47,
+          "max": 47,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 64,
+          "max": 84,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "essence",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.35,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat17",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "beastCore",
+          "min": 1,
+          "max": 1,
+          "chance": 0.45,
+          "rarity": 2,
+          "condition": "win"
+        }
+      ]
+    }
+  }
+}

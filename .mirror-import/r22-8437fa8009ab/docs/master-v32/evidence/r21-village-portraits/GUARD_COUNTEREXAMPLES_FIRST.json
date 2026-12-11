@@ -1,0 +1,38 @@
+{
+  "kind": "READ_ONLY_GUARD_COUNTEREXAMPLES",
+  "helperSha256": "a2b0c47f069a07f3794c07195b5fd54249345104e7b9ab5e2e0a4f68e9d36a89",
+  "sourceBase": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "scope": "QA contract helper inputs only, no game or save mutation",
+  "cases": [
+    {
+      "name": "map-custom-prototype",
+      "expected": "reject",
+      "rejected": false,
+      "error": null
+    },
+    {
+      "name": "descriptor-custom-prototype",
+      "expected": "reject",
+      "rejected": false,
+      "error": null
+    },
+    {
+      "name": "npc-extra-own-undefined",
+      "expected": "reject",
+      "rejected": false,
+      "error": null
+    },
+    {
+      "name": "quest-extra-own-undefined",
+      "expected": "reject",
+      "rejected": false,
+      "error": null
+    },
+    {
+      "name": "wrong-reviewed-path-positive-rejection",
+      "expected": "reject",
+      "rejected": true,
+      "error": "Only the four reviewed preferences may extend the complete pre-art map."
+    }
+  ]
+}

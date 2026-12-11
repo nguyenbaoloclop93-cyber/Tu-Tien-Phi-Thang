@@ -1,0 +1,228 @@
+{
+  "taskId": "SITE-R19-VILLAGE-NPC-DIALOGUE-04",
+  "status": "COMMITTED_SCOPED_COMPONENT_PARENT_INTEGRATION_REQUIRED",
+  "BASE_SHA": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "SOURCE_SHA": "9fdffbe1644a4b6a112bcbecd196fe8bac992a23",
+  "tree": "f20f64f65ed5f7ca83048fe9966ae90eea4b0c62",
+  "branch": "development/site-r19-village-npc-dialogue",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-r19-village-npc-dialogue",
+  "clean": true,
+  "timestampUTC": "2026-12-11T07:18:41.846625+00:00",
+  "changedFiles": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 6582,
+      "sha256": "b390d5620ac18778f7b770ec7c5425d5e45ed8b511e41c5ae9a1dd06c7961465"
+    },
+    {
+      "path": "dist/game/site-master/village-npc-dialogue.js",
+      "bytes": 2055,
+      "sha256": "450354c990c60fc32640e2ec2fb9fc8057d52487c853693d113fd7025eabc318"
+    },
+    {
+      "path": "docs/master-v32/SITE_VILLAGE_NPC_DIALOGUE_R19.md",
+      "bytes": 4920,
+      "sha256": "8a86200bf2c74c25ca62b8d34ab03126018eea277ee7fe1710797222082f46fa"
+    },
+    {
+      "path": "docs/master-v32/SITE_VILLAGE_NPC_DIALOGUE_R19_QA.json",
+      "bytes": 8399,
+      "sha256": "1483c1234a95bf14688389cbd73c12b37d075940f6d117104b4ce9dff40f20c9"
+    },
+    {
+      "path": "docs/master-v32/evidence/village-npc-r19/CANONICAL_BEFORE_AFTER_DELTA.json",
+      "bytes": 2201,
+      "sha256": "d603ab0f07ddcf5c20f7ecf361b1339c04762e8a0725b086cbc7295696ad82be"
+    },
+    {
+      "path": "docs/master-v32/evidence/village-npc-r19/EDITORIAL_DOSSIER.json",
+      "bytes": 9066,
+      "sha256": "4d30f0763ff561212f257390fff7370cc423e877ccbc9397748c8b9c32e2814c"
+    },
+    {
+      "path": "docs/master-v32/evidence/village-npc-r19/EDITORIAL_FINAL_SOURCE_BINDING.json",
+      "bytes": 907,
+      "sha256": "1aadbea7a1fb3909f9de40cf09197e510cd894dad21f784ac99cb5b10ba181a0"
+    },
+    {
+      "path": "docs/master-v32/evidence/village-npc-r19/HISTORICAL_NPC_HASH_CONSUMERS.json",
+      "bytes": 5330,
+      "sha256": "b384aec400d2734c87e0ad0544a38381e9b7cfbd9fed411641ba7d318b0cad8c"
+    },
+    {
+      "path": "docs/master-v32/evidence/village-npc-r19/PARENT_ADAPTER_CONFLICTS.json",
+      "bytes": 2130,
+      "sha256": "91541db4991fe5ea5a2fce6ef298030f630aa756c8cc74931fdf3406ed77db5c"
+    },
+    {
+      "path": "docs/master-v32/evidence/village-npc-r19/ROOT_EDITORIAL_REVIEW.json",
+      "bytes": 1869,
+      "sha256": "ec67098fdc68ba5cb5d476fe1fd3a058f061f714d78a2c2ac8e373ab0543a15e"
+    },
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-baseline.json",
+      "bytes": 206707,
+      "sha256": "d86bd4e80695d28948484739d36e190d85df8ab1a2e4b07fe2dabb69f6ef28ec"
+    },
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-canonical-before.json.gz",
+      "bytes": 101157,
+      "sha256": "9b072919243f10551a155d9453e424daa377f4a3b1b867d0ce84260a2b9bbbe1"
+    },
+    {
+      "path": "tests/helpers/village-npc-dialogue-contract.js",
+      "bytes": 2491,
+      "sha256": "17be3843001ff804d0df1e021869c84014919a89c19c96b99ac8b23cbab1b5c9"
+    },
+    {
+      "path": "tests/helpers/village-npc-dialogue-fixture.js",
+      "bytes": 4598,
+      "sha256": "6095fb5b4edbc9abc58a13888838f18b58121caed8e7108d8ee69b26359ec608"
+    },
+    {
+      "path": "tests/site-village-npc-dialogue.test.js",
+      "bytes": 9340,
+      "sha256": "0e4d6d9447665fd227c67204dec581e29fae57bb16e4884ba57f5e6e3a7d13c8"
+    }
+  ],
+  "runtimeOwners": [
+    "dist/game/site-master/campaign-catalog.js",
+    "dist/game/site-master/village-npc-dialogue.js"
+  ],
+  "scope": {
+    "existingNPCs": 4,
+    "existingDialogueStrings": 8,
+    "newNPCs": 0,
+    "all200NPCMetadataPreserved": true,
+    "all196OtherNPCPreserved": true,
+    "all550QuestRecordsPreserved": true,
+    "all110Trials55Areas300EnemiesPreserved": true,
+    "actorArtSourceUnchanged": true,
+    "newGameplayEffectsGatesRewards": 0,
+    "SaveVersion": 8,
+    "DBVersion": 3
+  },
+  "executed": {
+    "unwiredBaseline": {
+      "passed": 5,
+      "failed": 6,
+      "interpretation": "New helper/data/tests present but runtime NPCS mapping remains exactbase. Six failures specifically require new dialogue in catalog/controller output."
+    },
+    "focused": {
+      "passed": 11,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 859.603098
+    },
+    "affected": {
+      "tests": 46,
+      "passed": 44,
+      "failed": 2,
+      "skipped": 0,
+      "durationMs": 1957.267768
+    },
+    "pristineBaseFailureControl": {
+      "worktree": "/workspace/scratch/1f6a0ee39d00/site-r18-regional-browser-qa",
+      "observedHEAD": "adf9cb60b2eee58ab8c3e277edbe44cb6f2d8dec",
+      "runtimeEquivalentSource": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+      "runtimeDifference": [],
+      "tests": 10,
+      "passed": 8,
+      "failed": 2,
+      "durationMs": 594.566226
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 433,
+      "relativeImports": 1277
+    },
+    "syntax": "PASS",
+    "diffCheck": "PASS"
+  },
+  "editorial": {
+    "status": "PASS_EXACT_REVIEWED_PROSE_FINAL_LOOKUP_GUARD",
+    "reviewReceiptSHA256": "ec67098fdc68ba5cb5d476fe1fd3a058f061f714d78a2c2ac8e373ab0543a15e",
+    "reviewedModuleSHA256": "a162f284c14b904eb5058026ee0d1d62a1408cd9e8faed9fb1a3f265c21e5d85",
+    "candidateModuleSHA256": "450354c990c60fc32640e2ec2fb9fc8057d52487c853693d113fd7025eabc318",
+    "unchanged8StringPayloadSHA256": "f773f3bb82b8f3774c1901e6b38e347f05c8c91bd4a52dfc320001a0b88ecb6f",
+    "onlyModuleDifferenceAfterEditorial": "Add Object.hasOwn before lookup so prototype IDs cannot receive an inherited property as dialogue. The inverse one-line edit recreates the reviewed module byte-for-byte.",
+    "regression": "New focused immutable/pure wrapper test includes unknown/toString/constructor/__proto__ input IDs.",
+    "editorialCoverage": {
+      "reviewedNPCs": 4,
+      "totalNPCsInBatch": 4,
+      "reviewedStrings": 8,
+      "totalStrings": 8
+    }
+  },
+  "stateProof": {
+    "status": "PASS_EXACT_FOUR_NPC_DIALOGUE_ONLY_DELTA",
+    "baseSource": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+    "payloadSHA": "f773f3bb82b8f3774c1901e6b38e347f05c8c91bd4a52dfc320001a0b88ecb6f",
+    "catalog": {
+      "beforeSHA": "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+      "afterSHA": "d4f0686786636c84224c09e657459b4f013c1c31ff1867c337323f39ccb7694a",
+      "changedPaths": [
+        "/0/dialogue/0",
+        "/0/dialogue/1",
+        "/4/dialogue/0",
+        "/4/dialogue/1",
+        "/9/dialogue/0",
+        "/9/dialogue/1",
+        "/13/dialogue/0",
+        "/13/dialogue/1"
+      ],
+      "all200MetadataAnd196Others": "EXACT",
+      "quests550BeforeAndAfter": "dc6662951b27ad0091f49fe7642f317dd375ef026b74b9399f183763a50bc953"
+    },
+    "actualControllerTrace": {
+      "beforeSHA": "b0eb7ee6f5faf1d550cd494df8c08bc07726d30b22c2105331c7e69b50398c57",
+      "afterSHA": "f6912615c3d204cd1ff941dcaafe0620f4f335000edae2e1d3137f4085b23f84",
+      "changedPaths": [
+        "/0/dialogs/0/html",
+        "/0/dialogs/1/html",
+        "/1/dialogs/0/html",
+        "/1/dialogs/1/html",
+        "/2/dialogs/0/html",
+        "/2/dialogs/1/html",
+        "/3/dialogs/0/html",
+        "/3/dialogs/1/html"
+      ],
+      "unchangedStateAndEnvelopeSnapshots": 24,
+      "unchangedPanelHashes": 24,
+      "actualTalkActions": 8,
+      "actualVisitActions": 4,
+      "canonicalClaims": 4,
+      "claimReplays": 4,
+      "totalQuestStones": 57,
+      "wholeStateProjection": "NONE",
+      "dialogueDisplayProjection": "Exactly two known paragraph strings per dialog, each seen once, names/actions/otherHTML remain fully compared.",
+      "realIndexedDB": false
+    },
+    "baselineCapture": {
+      "fullOriginalSHA": "c4ae5fe091422e565bd4596fba9bf37dce1d7c646a3657ad9e46ce06d380888c",
+      "compactJSONSHA": "62b05f999f7699e8218b3e70272b6b1bf11f7aab7f78a06307792b936764d1e7",
+      "gzipSHA": "9b072919243f10551a155d9453e424daa377f4a3b1b867d0ce84260a2b9bbbe1"
+    },
+    "limitations": [
+      "Node actual campaign controllers with strict in-memory writer hooks, not actual browser/IndexedDB.",
+      "Prior main objective progress is provisioned then claimed canonically; target dialogue and its eligible claim are actual owners. No natural progression claim."
+    ]
+  },
+  "integration": {
+    "oldGoldenChanges": 0,
+    "oldHelperOrTestChanges": 0,
+    "mappingHunk": "NPCS=Object.freeze(createNpcCatalog(AREAS).map(withVillageNpcDialogue)) plus one import.",
+    "required": "Root composes existing R18 strictsideadapter and new exact4dialogue projection for old full200NPC hashes. Component fullsuite intentionally not run before that integration.",
+    "historicalConflicts": "evidence/village-npc-r19/PARENT_ADAPTER_CONFLICTS.json"
+  },
+  "browser": "NOT_EXECUTED_PREVIEW_OWNER_UNRESOLVED",
+  "fullSuite": "NOT_EXECUTED",
+  "release": "NOT_RELEASED",
+  "limits": [
+    "Four real controller traces use strict in-memory writer hooks, not IndexedDB. Initial prior objective progress is provisioned then canonically claimed; target talk and claim are actual.",
+    "Immutable rawbefore capture is preserved locally. Tracked gzip stores complete24character/envelope snapshots, actualdialogueHTML and24panelhashes; SHA-bound decompression is exact.",
+    "No Preview, push, Site/main/Beta/STABLE modification, player data or prior backup access.",
+    "Root AUTO11 rare-capacity concern remains an unproven next candidate; this batch does not inspect or change core automation."
+  ],
+  "exactNext": "Root cherry-picks2runtimeowners plus newdata/tests/docs, composes strict4dialogue projection with current R18 adapters without changing oldgoldens, then runs integrated tests and release metadata. NativeIDB/mobile dialogue proof remains pending source-bound actual browser. AUTO11 rare-capacity concern is only a next candidate; no automation source/probe was executed."
+}

@@ -1,0 +1,193 @@
+{
+  "taskId": "R19-FRESH-ASSET-BINDING-AND-IDENTITY",
+  "status": "VERIFIED_LOCAL_BINDINGS_AND_BYTE_IDENTITY",
+  "sourceSHA": "3e2439111e1a1b553eff0924642a6793af61d1c9",
+  "comparisonSourceSHA": "935d38f8d66cffc48350d21699ec318f304dde7d",
+  "comparisonEvidenceCommit": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "createdUTC": "2026-12-11T07:42:47.226Z",
+  "runtime": {
+    "sha256": "bc375cae17d25b20f01cea42e216c2c430e7b1aded4b848c57828b06d4570129",
+    "files": 657
+  },
+  "summary": {
+    "logicalBindings": 3591,
+    "descriptorCount": 117,
+    "catalogCounts": {
+      "item": 1257,
+      "skill": 600,
+      "enemy": 300,
+      "area": 55,
+      "npc": 200,
+      "quest": 550,
+      "trial": 110,
+      "beast": 44,
+      "puppet": 16,
+      "formation": 12,
+      "artifact": 8,
+      "spirit": 5,
+      "meridian": 20,
+      "stat": 300,
+      "scroll": 100,
+      "effect": 10,
+      "avatar": 4
+    },
+    "effectiveImageBindings": 640,
+    "effectiveGlyphBindings": 2951,
+    "effectiveImageFiles": 419,
+    "declaredInlineGlyphs": 60,
+    "physicalFileCounts": {
+      "webp": 52,
+      "png": 2,
+      "svg": 377,
+      "woff": 2
+    },
+    "physicalBytesByType": {
+      "webp": 3021586,
+      "png": 29467,
+      "svg": 550476,
+      "woff": 151512
+    },
+    "problems": 0,
+    "duplicatePhysicalByteGroups": 0
+  },
+  "logicalBindings": 3591,
+  "physicalImages": 431,
+  "physicalImageIdentitySHA256": "6af412085ec0641209cbdcd64a85b0fcb0d07fa2ebdc3225530fb27f4cb9bead",
+  "physicalIdentityHashDefinition": "SHA256 of UTF-8 JSON.stringify(sorted path rows [{path,bytes,sha256}])",
+  "retention": {
+    "filesCompared": 431,
+    "modified": 0,
+    "removed": 0,
+    "added": 0,
+    "fontsCompared": 2
+  },
+  "ownerHashes": {
+    "count": 213,
+    "allMatchSourceBeforeAfter": true,
+    "added": [
+      {
+        "path": "dist/game/site-master/village-npc-dialogue.js",
+        "bytes": 2055,
+        "sha256": "450354c990c60fc32640e2ec2fb9fc8057d52487c853693d113fd7025eabc318",
+        "gitBlobSHA256": "450354c990c60fc32640e2ec2fb9fc8057d52487c853693d113fd7025eabc318"
+      }
+    ],
+    "changed": [
+      {
+        "path": "dist/game/optimization/automation.js",
+        "bytes": 18689,
+        "sha256": "aef93909ec3017b1399871ebe833351fa7704c91a9e682574371e653f4bf4714",
+        "gitBlobSHA256": "aef93909ec3017b1399871ebe833351fa7704c91a9e682574371e653f4bf4714",
+        "previousSHA256": "4407e8d52571f77e49dc8cfdb58f7744bbc600ec2251d4cc0c153b9fc51ccf93"
+      },
+      {
+        "path": "dist/game/site-master/campaign-catalog.js",
+        "bytes": 6582,
+        "sha256": "b390d5620ac18778f7b770ec7c5425d5e45ed8b511e41c5ae9a1dd06c7961465",
+        "gitBlobSHA256": "b390d5620ac18778f7b770ec7c5425d5e45ed8b511e41c5ae9a1dd06c7961465",
+        "previousSHA256": "40511f8b1e029c4f75c5867b5d67cb77e4ce508f4ecf58d65dae67c56fecba74"
+      }
+    ],
+    "removed": []
+  },
+  "bindingChanges": {
+    "routingChanges": [],
+    "removedBindings": [],
+    "labelChanges": 0,
+    "catalogChanges": [
+      {
+        "kind": "npc",
+        "currentSHA256": "6273dd5606a34e62945c964486d932be735ad8f1679bfec05bde53de27c0cce5",
+        "previousSHA256": "1739a8d79e636a1eea8d902e6c3c2241d223dd30d81e2f5da633f26f765ef176"
+      }
+    ]
+  },
+  "source377": {
+    "hashByteIdPathMatches": true,
+    "zipRefetched": false
+  },
+  "freshRenderProbes": {
+    "skillCards": {
+      "cards": 18,
+      "svg": 18,
+      "images": 0,
+      "markers": 18,
+      "htmlSHA256": "cf1de954f13d46446510fddc64696ad9af30af260c34de5738b5997a8fed3c16",
+      "unchangedSave": true
+    },
+    "details": 120,
+    "mutationCalls": 0,
+    "fullSaveUnchanged": true,
+    "lifecycle": [
+      {
+        "kind": "item",
+        "id": "kiemTruc",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "npc",
+        "id": "master.npc.forest.guide",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "enemy",
+        "id": "ascensionkeeper",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "area",
+        "id": "master.area.village.ruins",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      }
+    ]
+  },
+  "decodeEvidenceReused": {
+    "sourceSHA": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+    "path": "docs/master-v32/evidence/r15/asset-inventory/R15_ASSET_DECODE_SAFETY.json.gz",
+    "compressedSHA256": "7f5f1003d01f2655882d1bf7dc77508b67317c7ad4d5d4249c393ba9571f47f2",
+    "uncompressedSHA256": "6271b1df19c0ea15b5d019a7100f70c7f258904c370041e09a32e968baac1958",
+    "counts": {
+      "svgParsed": 377,
+      "webpDecoded": 52,
+      "pngDecoded": 2,
+      "documentedGeneratedWebp": 46,
+      "referencedMasterFiles": 29,
+      "legacyWebpRetainedWithoutNewLicenseClaim": 6,
+      "errors": 0,
+      "dimensionMismatches": 0
+    },
+    "reason": "All 431 fresh R19 image paths, sizes and SHA256 values match the committed R18 inventory and the exact R15 XML/pixel-decoded bytes. Current raster descriptor dimensions were compared to those retained decode results.",
+    "pixelDecodeRerunThisAudit": false,
+    "isNewBrowserDecode": false
+  },
+  "noRuntime404Claim": true,
+  "sourceMutation": false,
+  "imageGeneration": false,
+  "publicationPerformed": false,
+  "fullAssetPackAcceptanceCertified": false,
+  "remaining": "Actual R19 HTTP/cache/browser/audio/VFX acceptance is a separate gate. Shared role/parent art and valid glyph fallback remain allowed; no unique portrait quota or complete Asset Pack certification is inferred."
+}

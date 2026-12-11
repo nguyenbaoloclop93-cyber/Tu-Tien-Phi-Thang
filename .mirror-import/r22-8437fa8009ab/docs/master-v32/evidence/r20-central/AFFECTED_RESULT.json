@@ -1,0 +1,28 @@
+{
+  "taskId": "R20-NPC-FOREST-MOUNTAIN-VALLEY-EMBER-72",
+  "stage": "CANDIDATE_AFFECTED_OWNERS",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/master-campaign.test.js",
+    "tests/site-story-endpoints.test.js",
+    "tests/site-campaign-receipts.test.js",
+    "tests/sites-beta-storage.test.js",
+    "tests/sites-beta-storage-offline.test.js"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 3.1794179730004544,
+  "counts": {
+    "tests": 36,
+    "suites": 0,
+    "pass": 36,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failedTitles": [],
+  "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-central/affected-after.tap",
+  "rawLogSha256": "78e21283f5465a2b376a8e720e174082d4a2d04e13f7355db06a7bb947324b23"
+}

@@ -1,0 +1,73 @@
+{
+  "taskId": "SITE-R4-UI-AUDIO-01",
+  "status": "FROZEN_LOCAL_COMPONENT",
+  "sourceSHA": "5b2b9cbf7b0bf4207df87b64d7e33343308668b2",
+  "baseSHA": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "branch": "development/site-ui-audio-r14",
+  "checkout": "/workspace/scratch/1f6a0ee39d00/site-ui-audio-r14",
+  "clean": true,
+  "time": "2026-12-11T12:23:45.730131+07:00",
+  "fileCount": 11,
+  "fileHashes": {
+    "dist/app.js": "e6dc03ecba53d6d549c9332b728caeb631edfb10336f795b7e80ca17508df68c",
+    "dist/ui/ui-audio.js": "b41e739657b1b897a052f1897563b3ea13cf02e3274f7605467131d097830aaa",
+    "dist/ui/views.js": "b9ed80617cf864dfca9dc69c85a27303c4d210fa414beaa38a4b8030f3675f4a",
+    "docs/master-v32/SITE_UI_AUDIO_ORIGINAL_TOKENS.json": "d978d2aef82ae276394ba640ef98f8c19c4ee3e17899d46901cae548de70d6e4",
+    "docs/master-v32/SITE_UI_AUDIO_R14.md": "188d6fd6db00ca659dd2c2d1f71bd66dd656d89666bcd39f77254a90512ca44d",
+    "docs/master-v32/SITE_UI_AUDIO_R14_QA.json": "d3c11ec276646ed8e79e1d17fde5e5aaeaef6bc5473089dd3018e5c1f48ea8d8",
+    "tests/fixtures/ui-audio-settings-baseline.json": "befd24eb8132228c06d57c84f6cda27e1d0c39cc1c16844018c2589a4e1f1099",
+    "tests/helpers/ui-audio-fixture.js": "b59212b035f7c77febb0f554aa9fcb1b597650271e6add11d52985951d01591e",
+    "tests/helpers/ui-audio-mock.js": "c328a30433ada2eb5d4da664ac471ce55fc2d925e2794d2fd975d7b8c93634e6",
+    "tests/helpers/ui-audio-panel-dom.js": "bbd61564bc99dd1c90045377295023a672d1f9a50199c77b0952a11f1bba8b16",
+    "tests/site-ui-audio.test.js": "5b0c058629ec32424df050209d8ed43467b50055d610786a1e86b9d2ba2b2861"
+  },
+  "runtimeFiles": [
+    "dist/app.js",
+    "dist/ui/ui-audio.js",
+    "dist/ui/views.js"
+  ],
+  "verification": {
+    "focused": "17/17 PASS",
+    "affected": "83/83 PASS (includes17)",
+    "lint": "320 modules /1205 relative imports PASS",
+    "fullSuite": "PARENT_INTEGRATION_PENDING",
+    "build": "PARENT_INTEGRATION_PENDING",
+    "actualBrowser": "PENDING",
+    "physicalDeviceAudition": "NOT_PERFORMED"
+  },
+  "sourceReview": "Parent reviewed controller then identified settings refresh guard; narrow patch callback fix reviewed without further known blockers. New17th regression executes actual app binding+patch in DOM model.",
+  "initial16EvidenceKept": true,
+  "browserHandoff": {
+    "route": "settings",
+    "selectors": {
+      "panel": "[data-ui-audio-panel]",
+      "toggle": "[data-ui-audio=\"toggle\"]",
+      "preview": "[data-ui-audio=\"preview\"]",
+      "state": "[data-ui-audio-state]"
+    },
+    "preferenceKey": "accountPref(\"audio-v1\")",
+    "expectedCanvasOrImage": "NOT_APPLICABLE",
+    "requirements": [
+      "Default and persisted-enable reload do not create context; programmatic .click is negative.",
+      "Use a real trusted browser click for enable/preview/navigation. Observe AudioContext running and oscillator start; do not infer physical-device hearing.",
+      "Keep a draft difficulty/custom field and selection; toggle/ready/storage changes update only audio panel and preserve focused nodes outside/inside it as appropriate.",
+      "320/375px readable controls and no overflow.",
+      "Mute/hidden/pagehide closes/stops; returning does not replay pending actions.",
+      "Preference read/write fences and account isolation; raw IndexedDB current/backup/revision unchanged by audio-only controls/render.",
+      "Offline/autonomous/replay/render paths remain silent."
+    ],
+    "scope": "UI intent only. No combat effect sounds or inferred action-success sounds."
+  },
+  "scope": "R4-19-17 UI intent only; R4-19-18 excluded pending typed live event feed.",
+  "protected": {
+    "Save8": true,
+    "DB3": true,
+    "gameplayFilesUnchanged": true,
+    "existingImagesUnchanged": true,
+    "mainChanged": false,
+    "publicationPerformed": false,
+    "nativeBranchPushed": false,
+    "releaseMetadataUnchanged": true
+  },
+  "next": "Parent cherry-pick into isolated next integration, prepare static release inventory to include ui/ui-audio.js, run integration QA and a real trusted browser gesture; do not push this component branch independently."
+}

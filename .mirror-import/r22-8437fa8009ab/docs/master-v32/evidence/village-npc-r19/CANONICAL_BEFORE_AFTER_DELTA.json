@@ -1,0 +1,54 @@
+{
+  "status": "PASS_EXACT_FOUR_NPC_DIALOGUE_ONLY_DELTA",
+  "baseSource": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "payloadSHA": "f773f3bb82b8f3774c1901e6b38e347f05c8c91bd4a52dfc320001a0b88ecb6f",
+  "catalog": {
+    "beforeSHA": "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+    "afterSHA": "d4f0686786636c84224c09e657459b4f013c1c31ff1867c337323f39ccb7694a",
+    "changedPaths": [
+      "/0/dialogue/0",
+      "/0/dialogue/1",
+      "/4/dialogue/0",
+      "/4/dialogue/1",
+      "/9/dialogue/0",
+      "/9/dialogue/1",
+      "/13/dialogue/0",
+      "/13/dialogue/1"
+    ],
+    "all200MetadataAnd196Others": "EXACT",
+    "quests550BeforeAndAfter": "dc6662951b27ad0091f49fe7642f317dd375ef026b74b9399f183763a50bc953"
+  },
+  "actualControllerTrace": {
+    "beforeSHA": "b0eb7ee6f5faf1d550cd494df8c08bc07726d30b22c2105331c7e69b50398c57",
+    "afterSHA": "f6912615c3d204cd1ff941dcaafe0620f4f335000edae2e1d3137f4085b23f84",
+    "changedPaths": [
+      "/0/dialogs/0/html",
+      "/0/dialogs/1/html",
+      "/1/dialogs/0/html",
+      "/1/dialogs/1/html",
+      "/2/dialogs/0/html",
+      "/2/dialogs/1/html",
+      "/3/dialogs/0/html",
+      "/3/dialogs/1/html"
+    ],
+    "unchangedStateAndEnvelopeSnapshots": 24,
+    "unchangedPanelHashes": 24,
+    "actualTalkActions": 8,
+    "actualVisitActions": 4,
+    "canonicalClaims": 4,
+    "claimReplays": 4,
+    "totalQuestStones": 57,
+    "wholeStateProjection": "NONE",
+    "dialogueDisplayProjection": "Exactly two known paragraph strings per dialog, each seen once, names/actions/otherHTML remain fully compared.",
+    "realIndexedDB": false
+  },
+  "baselineCapture": {
+    "fullOriginalSHA": "c4ae5fe091422e565bd4596fba9bf37dce1d7c646a3657ad9e46ce06d380888c",
+    "compactJSONSHA": "62b05f999f7699e8218b3e70272b6b1bf11f7aab7f78a06307792b936764d1e7",
+    "gzipSHA": "9b072919243f10551a155d9453e424daa377f4a3b1b867d0ce84260a2b9bbbe1"
+  },
+  "limitations": [
+    "Node actual campaign controllers with strict in-memory writer hooks, not actual browser/IndexedDB.",
+    "Prior main objective progress is provisioned then claimed canonically; target dialogue and its eligible claim are actual owners. No natural progression claim."
+  ]
+}

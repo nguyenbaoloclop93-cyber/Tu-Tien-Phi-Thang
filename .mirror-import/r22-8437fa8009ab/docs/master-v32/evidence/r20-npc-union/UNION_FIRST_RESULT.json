@@ -1,0 +1,26 @@
+{
+  "stage": "UNION_DEDICATED_FIRST_RUN",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/site-r20-npc-union.test.js"
+  ],
+  "exitCode": 1,
+  "durationSeconds": 61.21563590799997,
+  "counts": {
+    "tests": 23,
+    "suites": 0,
+    "pass": 21,
+    "fail": 2,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failedTitles": [
+    "ordered complete IDs, metadata, nested costs/effects and unknown fields are checked before any projection",
+    "component selection is explicit and rejects unknown, prototype and arbitrary keep-scope values"
+  ],
+  "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/union-negative-first.tap",
+  "rawSHA256": "c1c717382d57fca1b025d3b745c47964ef1e9a99dd22ffd92a7f5a7fc02e8708"
+}

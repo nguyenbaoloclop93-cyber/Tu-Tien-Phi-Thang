@@ -1,0 +1,42 @@
+{
+  "task_id": "R17-COMPATIBLE-FALLBACK-PROGRESS-REVIEW",
+  "status": "PASS_SCOPED_PURE_READER",
+  "functional_source": "a1c011b32298dbb012a1267c6b3861de37205714",
+  "fallback_source": "fbd473bab4a3e9927c597ba8461e2989bf635555",
+  "required_owner_files_byte_identical": 18,
+  "checks": 42,
+  "cases": [
+    {
+      "region": "mountain",
+      "claims": 30,
+      "questStones": 435,
+      "journalRoots": 1,
+      "characterSha256": "60884233b4c4a4b2354106f0d663d7ab80185f0d40b4484dc178280c80c5760b",
+      "wholeStateReaderEqual": true,
+      "importPreservesProgressAndHistoricalJournal": true,
+      "futureJournalRejectedBeforeBackup": true
+    },
+    {
+      "region": "valley",
+      "claims": 30,
+      "questStones": 515,
+      "journalRoots": 1,
+      "characterSha256": "a7b5b0b79121d0f0e093d77670dcafcdb0a8f20dedbbd245935781b80abcdc19",
+      "wholeStateReaderEqual": true,
+      "importPreservesProgressAndHistoricalJournal": true,
+      "futureJournalRejectedBeforeBackup": true
+    },
+    {
+      "region": "ember",
+      "claims": 30,
+      "questStones": 595,
+      "journalRoots": 1,
+      "characterSha256": "a93298470ba8ba8c3d9a444330ba7c2b8c206a738f55391964a1fe2644b16542",
+      "wholeStateReaderEqual": true,
+      "importPreservesProgressAndHistoricalJournal": true,
+      "futureJournalRejectedBeforeBackup": true
+    }
+  ],
+  "scope": "Actual canonical synthetic30claims per newregion, current whole-state and serializedinput readers/import; no playerDB/browser/cache/deployment. Fallback reverts presentation only while IDs/mechanics/progress remain valid.",
+  "browser": "NOT_EXECUTED"
+}

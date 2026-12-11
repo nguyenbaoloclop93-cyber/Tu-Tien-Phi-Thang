@@ -1,0 +1,79 @@
+{
+  "project": "Tu Tiên Phi Thăng",
+  "task_id": "SITE-REMAINING-MATERIAL-DEBITS",
+  "created_at": "2026-12-11T04:11:21.177192+00:00",
+  "base_sha": "c9015d03bc3fc14dd35ce61784fc988395070a06",
+  "status": "IMPLEMENTED_NODE_VERIFIED_BROWSER_PENDING",
+  "defects": [
+    "Expanded companion feed and legacy egg debit reduce inventory without reducing valid trade quality lots; strict writer rejects the resulting draft.",
+    "Novice breakthrough can consume journey.locked herb/mat01 despite item lock."
+  ],
+  "actual_effect": "Synthetic baseline reproduces invalid draft and lock bypass. No claim of lost committed player data.",
+  "scope": [
+    "Canonical take for positive material counts after the existing expansion debit preflight.",
+    "Retain expansion locked/star guards and explicit manual favorite/rare use.",
+    "Novice gate checks existing journey.locked only.",
+    "Locked novice requirements explain the block and route directly to bag without source.item."
+  ],
+  "unchanged": [
+    "Save8",
+    "DB3",
+    "OPT6",
+    "Existing IDs and schema",
+    "Prices, quantities, formulas, RNG and progression for allowed actions",
+    "Legacy novice star behavior"
+  ],
+  "qa": {
+    "baseline": {
+      "file": "REMAINING_MATERIAL_BEFORE.tap",
+      "sha256": "0e0863426c9c6424955af29f3d1086d6cb8ce69a039615f175befa43cb571989",
+      "counts": {
+        "tests": 13,
+        "pass": 3,
+        "fail": 10
+      },
+      "storage": "local only; structured result tracked"
+    },
+    "focused": {
+      "file": "REMAINING_MATERIAL_AFTER.tap",
+      "sha256": "8364042db65d5d9519139df0fd322be921622b9a1d405a288b4e7ccfbb115b0b",
+      "counts": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0
+      },
+      "storage": "local only; structured result tracked"
+    },
+    "affected": {
+      "file": "REMAINING_MATERIAL_AFFECTED.tap",
+      "sha256": "94ab5fa77979450ecbf4142e8e7932ab1c3af68b9e97795ab7a76182e7ddb9ab",
+      "counts": {
+        "tests": 128,
+        "pass": 128,
+        "fail": 0
+      },
+      "storage": "local only; structured result tracked"
+    }
+  },
+  "positive_full_state_baseline": {
+    "file": "tests/fixtures/remaining-material-positive.json",
+    "source_sha": "c9015d03bc3fc14dd35ce61784fc988395070a06",
+    "cases": 4,
+    "projection": "none; whole before/after state JSON SHA256",
+    "all_candidate_outcomes_match": true
+  },
+  "files": {
+    "dist/game/expansion/state.js": "d99a56d6713597ca58e30133bde1ce4db39df1925593feeeb097668cf5950a86",
+    "dist/game/novice-progression.js": "b4916b3192d03d9f5100b6407057227e42f42ec372c1aafda80c7b22dfec9faa",
+    "dist/game/engine.js": "6d3faae3d7d9b18a6a5042fc538d1e1255369c63aff1907064d8dfa64beafafc",
+    "dist/ui/cultivate-view.js": "c512162b6b69856cf679fb55e15a0d569a66eb8dfeae976c7cab600945821431",
+    "tests/helpers/remaining-material-fixture.js": "72493bfe6201fb7031c952f04628b15147f7be3c0726fecdfd13ac4825335607",
+    "tests/site-remaining-material-debits.test.js": "4d66bb687867df1e4644dcbcb330105308b7f550766583aab326bebd039175af",
+    "tests/fixtures/remaining-material-positive.json": "195dee32eae026816a18d5e08a2eaa7ddf28addaa73dcd9ffa279c93bac7b6d7"
+  },
+  "limits": [
+    "Node settleSlot uses a strict writer surrogate; actual IndexedDB recovery browser groups remain pending.",
+    "Initial helper selection realm1 legacy was invalid; corrected from actual catalog to pet04_truc_thu realm3 before baseline/golden capture. The failed import is not counted as a runtime regression.",
+    "No production deployment."
+  ]
+}

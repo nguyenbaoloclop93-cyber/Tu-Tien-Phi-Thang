@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Tu Tiên · Synthetic combat stress</title>
+<style>body{font:16px system-ui,sans-serif;background:#101820;color:#e7eee9;margin:0;padding:20px}main{max-width:1100px;margin:auto}h1{font-size:24px}p{max-width:85ch;line-height:1.5}button,select{font:inherit;padding:10px 16px;margin:4px;background:#d1b16b;color:#142019;border:0;border-radius:6px}button:disabled{opacity:.5}#status{padding:12px;background:#1b2930;border-radius:6px}#viewport{max-width:100%;overflow:auto}iframe{display:block;background:#0b1114;border:1px solid #50616b;max-width:none}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#1b2930;padding:16px}small{color:#b7c7ce}.warn{color:#ffd99c}</style></head>
+<body><main><h1>Stress chiến đấu · fixture tổng hợp</h1>
+<p>R4-05-20: 1 / 10 / 20 đối thủ, cùng seed, mỗi mức đo 30 và 60 giây. Trận tự kết thúc vẫn giữ nguyên giới hạn 300 hành động. Bài dài dùng bản sao fixture mới sau mỗi trận; báo cáo tách số chu kỳ và chi phí reset.</p>
+<p class="warn">Không đọc hoặc ghi ô lưu người chơi. Đây là renderer chiến đấu được dựng riêng, không phải toàn bộ ứng dụng, phép đo FPS GPU, CPU tiến trình hay điện thoại thật. Bộ đo đưa toàn bộ ô đối thủ vào phần nhìn thấy, kiểm tra che khuất và đo thêm rAF trống 15 giây trước/sau. Giữ trang ở tiền cảnh trong khoảng 6 phút; toàn bộ iframe phải vừa cửa sổ trình duyệt.</p>
+<label>CSS viewport <select id="width"><option value="375">375 × 812</option><option value="1366">1366 × 900</option></select></label>
+<button id="start" disabled>Chạy 6 trường hợp</button><button id="cancel" disabled>Dừng</button><button id="download" disabled>Tải báo cáo JSON</button>
+<p id="status" role="status">Đang đọc nguồn và tải renderer…</p><p id="case-status"></p>
+<div id="viewport"><iframe id="combat" title="Synthetic combat viewport" src="./frame.html" width="375" height="812"></iframe></div>
+<h2>Kết quả và giới hạn</h2><pre id="summary">Chưa chạy browser benchmark.</pre>
+<details><summary>Báo cáo JSON có ràng buộc nguồn</summary><pre id="report"></pre></details>
+<small>Không đăng ký Service Worker; không mở IndexedDB; không đổi cấu hình game. Bộ đo chỉ lưu báo cáo tổng hợp vào máy chủ QA riêng.</small>
+</main><script type="module" src="./runner.js"></script></body></html>

@@ -1,0 +1,157 @@
+{
+  "taskId": "R21-INVENTORY-VALUE-INDEPENDENT-BASELINE",
+  "status": "BASELINE_COUNTEREXAMPLES_VERIFIED",
+  "source": {
+    "head": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+    "files": {
+      "dist/game/trades/market.js": "23e484a1500b0b2fd9ca919882aef39694bc48fb7865dcb248636de697b2fc5e",
+      "dist/game/trades/state.js": "7692efa1a13f8848ec8c54efdca2022aa483e62aee4605c13915aa4c4974729b",
+      "dist/game/trades/validate.js": "0e50995a52f2c8cdfeeaafb74a946edcb6731eeb125543de15dcdf7be9621f72",
+      "dist/game/validate-adventure.js": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613",
+      "dist/game/bag.js": "cfae93f43f5f3ffa852706177dc49f0a221431443383d19340494ee96e8fdcce",
+      "dist/game/pham-gioi/resources.js": "bb378b30361f0d976a5ed0435175817ae084ad96e4944d6851a399b3beaf8ccf",
+      "dist/game/pham-gioi/economy-observations.js": "4d652c1e93dbce8ea1a1a417d7fcc9825e3a0ba360218b4c4d614ac859844a50",
+      "dist/ui/trade-views.js": "8260d56ea456611df52e94f243f0b0eda7799ead7cf5d328ce1f952044081051"
+    }
+  },
+  "syntheticOnly": true,
+  "fixtureNow": 1796967600000,
+  "seed": "r21-independent-review",
+  "noPlayerData": true,
+  "noDb": true,
+  "noBrowser": true,
+  "noSourceWrites": true,
+  "scope": "Read-only quotes and transactions on disposable in-memory clones; no suite rerun; fixed snapshot estimate is not guaranteed liquidation payout.",
+  "harnessNotes": [
+    {
+      "attempt": 1,
+      "outcome": "FIXTURE_SETUP_ERROR",
+      "detail": "Optional journey.bagStars was absent on fresh character; initialized it before setting the synthetic favorite. No candidate runtime action was involved."
+    }
+  ],
+  "cases": [
+    {
+      "case": "reference-price-vs-canonical-sale",
+      "readSaveValid": true,
+      "id": "herb04_viem_tam",
+      "name": "Viêm Tâm Thảo",
+      "quantity": 10,
+      "referenceUnitPrice": 9,
+      "bid": 24,
+      "oldUiValue": "90",
+      "canonicalSaleValue": "240",
+      "actualSaleCredit": "240",
+      "pureQuotes": true
+    },
+    {
+      "case": "locked",
+      "readSaveValid": true,
+      "oldUiValue": "90",
+      "cappedSurplus": 0,
+      "value": "0",
+      "reason": "Vật phẩm được bảo vệ hoặc phục vụ tiến cảnh.",
+      "pureQuotes": true
+    },
+    {
+      "case": "trade-favorite",
+      "readSaveValid": true,
+      "oldUiValue": "90",
+      "cappedSurplus": 0,
+      "value": "0",
+      "reason": "Vật phẩm được bảo vệ hoặc phục vụ tiến cảnh.",
+      "pureQuotes": true
+    },
+    {
+      "case": "bag-star",
+      "readSaveValid": true,
+      "oldUiValue": "90",
+      "cappedSurplus": 0,
+      "value": "0",
+      "reason": "Vật phẩm được bảo vệ hoặc phục vụ tiến cảnh.",
+      "pureQuotes": true
+    },
+    {
+      "case": "partial-reserve-mixed-quality",
+      "readSaveValid": true,
+      "quantity": 10,
+      "plain": 3,
+      "grades": {
+        "2": 3,
+        "5": 4
+      },
+      "reserved": 5,
+      "sold": 5,
+      "selection": [
+        {
+          "grade": null,
+          "n": 3
+        },
+        {
+          "grade": 2,
+          "n": 2
+        }
+      ],
+      "bid": 24,
+      "canonicalValue": "126",
+      "actualCredit": "126",
+      "remainingGrades": {
+        "2": 1,
+        "5": 4
+      },
+      "pureQuotes": true
+    },
+    {
+      "case": "reserve-equality",
+      "readSaveValid": true,
+      "oldUiValue": "90",
+      "reserved": 10,
+      "cappedSurplus": 0,
+      "value": "0"
+    },
+    {
+      "case": "named-fund-adds-only-remaining-allocation",
+      "readSaveValid": true,
+      "reserveBase": 2,
+      "namedAllocated": 3,
+      "totalReserved": 5,
+      "cappedSurplus": 5,
+      "value": "120",
+      "pureQuotes": true
+    },
+    {
+      "case": "reader-valid-large-stock",
+      "readSaveValid": true,
+      "quantity": 9007199254740991,
+      "bid": 24,
+      "exactFixedQuoteValue": "216172782113783784",
+      "exceedsSafeInteger": true,
+      "nativeTransactionCap": 20,
+      "fullSaleExecuted": false,
+      "pureQuotes": true
+    },
+    {
+      "case": "reader-valid-unknown-stock",
+      "readSaveValid": true,
+      "id": "futureUnknownItem",
+      "quantity": 7,
+      "inKnownCatalog": false,
+      "oldUiValue": "0",
+      "expectedDisposition": "exclude with unknown count; never invent price"
+    },
+    {
+      "case": "manual-high-grade-positive-control",
+      "readSaveValid": true,
+      "quantity": 3,
+      "grades": {
+        "4": 1,
+        "5": 2
+      },
+      "cappedSurplus": 3,
+      "value": "97",
+      "actualCredit": "97",
+      "extraAutoGradeProtectionApplied": false
+    }
+  ],
+  "count": 10,
+  "sourceUnchanged": true
+}

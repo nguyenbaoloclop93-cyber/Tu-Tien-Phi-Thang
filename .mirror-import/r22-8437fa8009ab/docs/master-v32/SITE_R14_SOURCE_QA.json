@@ -1,0 +1,211 @@
+{
+  "task_id": "TTPT-SITE-R14",
+  "status": "BLOCKED",
+  "implementation_status": "TWO_COMPONENTS_INTEGRATED_LOCAL_GATES_PASSED",
+  "base_sha": "0a0d2194151418c89d2faa4bff039f62a68d47c7",
+  "initial_runtime_base_sha": "b6100cf2c5bf95fffecf2caa92ecc6b344f27126",
+  "runtime_implementation_sha": "96b8ca5da6478d6d5e6e5f7d7682f432ba142e2c",
+  "source_sha": "118c7060524e4315656d3d1faa4189d51efcf03e",
+  "release_id": "0.4.27-site-r4-r14",
+  "runtime_sha256": "d897f5a22b7e62b6e234f9e30a8b2ac92642435558252fcf6c2035ce662aac56",
+  "source_direct_runtime_sha256": "fed184fe87d25e88b32293268e8ec9e771b2d4439fcbe266e2d40862b97c6c0f",
+  "qa": {
+    "node": {
+      "tests": 1197,
+      "pass": 1197,
+      "fail": 0,
+      "skipped": 0,
+      "command": "npm test",
+      "local_log": "/workspace/scratch/1f6a0ee39d00/release-audit/r14/node-full.log",
+      "bytes": 124400,
+      "sha256": "14a4934a92e381003a00c1d1fab9cdab3179fb5782bef89e145d4a6a7baca41b",
+      "qualification": "Full suite ran before the QA iframe import URL correction; runtime unchanged. The affected10 QA tests were rerun after correction."
+    },
+    "affected_qa_helpers": {
+      "pass": 10,
+      "fail": 0,
+      "evidence": "evidence/r14/browser-preflight/R14_BROWSER_HARNESS_LINT_FIX.json"
+    },
+    "lint": {
+      "status": "PASS",
+      "javascript_modules": 336,
+      "relative_imports": 1219,
+      "local_log": "/workspace/scratch/1f6a0ee39d00/release-audit/r14/lint-after-qa-import-fix.log",
+      "bytes": 286,
+      "sha256": "6e77c7aa22b3253704bc7a4354407e76fbc287c33b97f984c789bc8d8810896b",
+      "initial_failure_preserved": {
+        "local_log": "/workspace/scratch/1f6a0ee39d00/release-audit/r14/lint.log",
+        "bytes": 423,
+        "sha256": "ad3742c84e389afe256056bcde7e4b8d4647fdbc9e9859cc1bcb9368f25b4cb9"
+      }
+    },
+    "build": {
+      "status": "PASS",
+      "references": 1308,
+      "runtime_files": 628,
+      "local_log": "/workspace/scratch/1f6a0ee39d00/release-audit/r14/build.log",
+      "bytes": 302,
+      "sha256": "f4e746159821789fa38ac0491e50ff337b9a14d3a8c49030e13f75f28c539a7a"
+    },
+    "worker": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T05:45:14.346Z",
+      "releaseId": "0.4.27-site-r4-r14",
+      "applicationVersion": "0.4.27",
+      "runtimeSha256": "d897f5a22b7e62b6e234f9e30a8b2ac92642435558252fcf6c2035ce662aac56",
+      "generatedWorkerSha256": "b6cd1fad022a69f7e18be97b34e53283cf16216fb152b858a92e0cb3d1fa00bb",
+      "generatedWorkerBytes": 8822710,
+      "runtimeAssetsCompared": 628,
+      "staticHeadRequests": 629,
+      "precacheAssets": 198,
+      "lazyAssets": 428,
+      "lazyMasterRasters": 32,
+      "excludedRoutesChecked": 21,
+      "syntheticUsers": 2,
+      "distinctAccountScopes": true,
+      "networkRequests": 0,
+      "checkCount": 8302,
+      "checks": {
+        "manifest": 1263,
+        "assetBytesAndMime": 5024,
+        "staticHead": 1886,
+        "serviceWorker": 12,
+        "release": 8,
+        "identity": 32,
+        "routing": 34,
+        "excludedRoutes": 43
+      },
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "browser": {
+      "status": "BLOCKED",
+      "actual_execution": "NOT_EXECUTED",
+      "functional_groups_prepared": 135,
+      "retained_r13_groups": 134,
+      "audio_groups_prepared": 14,
+      "main_harness_sha256": "72acc5344cfc7d7174a82ed50788f0308e331099fe1e4e2b244346873ba5a934",
+      "audio_harness_sha256": "d3185100d43ffaea9ed6352049c3a5b93ce6e21f6fda748197e87315b9a9441f",
+      "blocker_evidence": "docs/master-v32/evidence/r14/R14_PREVIEW_LOCK_BLOCKED.json",
+      "scope": "One supported start failed on a held lock while status reported idle. Concurrent native resume branches were advancing. No browser opened, Run clicked, data/cache cleared or other Preview stopped."
+    }
+  },
+  "components": [
+    {
+      "task_id": "R4-19-17",
+      "ids": [
+        "R4-19-17"
+      ],
+      "component_sha": "5b2b9cbf7b0bf4207df87b64d7e33343308668b2",
+      "integration_sha": "9732b68cae1fcb51e7cd32129788df89d7b4faa2",
+      "scope": "Optional original UI earcons, default mute, trusted activation, future/account preference fences, bounded4 voices, no queued replay; settings panel-only patch retains form/focus.",
+      "component_evidence": "SITE_UI_AUDIO_R14_QA.json",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "source_sha": "118c7060524e4315656d3d1faa4189d51efcf03e",
+      "node_integration": "1197/1197 full PASS;10/10 affected QA helpers after URL-only fix",
+      "browser_integration": "NOT_EXECUTED; MANAGED_PREVIEW_LOCK_CONFLICT",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "evidence": "SITE_R14_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-AUTO02-QI-RESERVE",
+      "ids": [
+        "R4-01-06"
+      ],
+      "component_sha": "bef13abaa7df079d7a3dc36e32905eced2f149f9",
+      "integration_sha": "96b8ca5da6478d6d5e6e5f7d7682f432ba142e2c",
+      "scope": "AUTO-02 refuses spending below existing milli-Qi reserve, accepts exact boundary and keeps novice exception/manual costs/RNG/option ownership.",
+      "component_evidence": "evidence/R15_AUTO02_QI_RESERVE_QA.json",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "source_sha": "118c7060524e4315656d3d1faa4189d51efcf03e",
+      "node_integration": "1197/1197 full PASS;10/10 affected QA helpers after URL-only fix",
+      "browser_integration": "NOT_EXECUTED; MANAGED_PREVIEW_LOCK_CONFLICT",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "evidence": "SITE_R14_SOURCE_QA.json"
+    }
+  ],
+  "protected": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "legacy_ids_changed": 0,
+    "player_data_reset": false,
+    "asset_bytes_changed": false,
+    "catalog_main": 220,
+    "catalog_side": 330,
+    "catalog_npc": 200,
+    "catalog_skills": 600,
+    "all550_quest_mechanical_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "previous429_image_bytes_changed": false,
+    "all550_quest_mechanics_changed": false,
+    "all200_NPC_records_changed": false,
+    "gameplay_cost_reward_rng_changed": false,
+    "automation_eligibility_changed": "AUTO-02 now enforces the existing Qi reserve; no new cost or probability.",
+    "prior430_image_bytes_changed": false
+  },
+  "assets": {
+    "svg": 377,
+    "webp": 51,
+    "pwa_png": 2,
+    "physical_images": 430,
+    "created_this_lot": 0,
+    "integrated_this_lot": 0,
+    "original_377_pack_sha256": "7c426dd4f48d5acd1850bccff06a199ccf9ad6feef64d256e9d48873dce195e0",
+    "prior429_images_preserved": true,
+    "codex_entity_image_count": 7,
+    "claim": "All430 physical images byte-identical to R13; no new artwork in the R14 audio/reserve lot.",
+    "previous_lot_asset": "assets/enemies/hydra-v1.webp",
+    "previous_lot_asset_sha256": "9d09f585cc06e23db7087f85326f01705553b9a2ab1d354fba76612cd6c47e76",
+    "dedicated_enemy_images": 5
+  },
+  "story": {
+    "main": 220,
+    "side": 330,
+    "npc": 200,
+    "authored_existing_main_texts": 80,
+    "new_authored_this_lot": 20,
+    "new_canonical_claim_total_stones": 612,
+    "remaining_editorial_acceptance_uncertified": 470,
+    "mechanical_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d"
+  },
+  "ci": {
+    "native_site_development": "NOT_CONFIGURED",
+    "separate_github_ci_not_assigned": true
+  },
+  "release_status": "NOT_RELEASED",
+  "fallback": {
+    "source_sha": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+    "functional_source_sha": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+    "evidence_head": "bd7b0cded408c92f1cfe9956dbd312f220d623d2",
+    "release_id": "0.4.27-site-r4-r12",
+    "save_version": 8,
+    "database_version": 3,
+    "story_version": 2,
+    "data_reset": false
+  },
+  "gates": {
+    "A": "VERIFIED_SCOPED; global historical crosswalk incomplete and concurrent branch reconciliation active",
+    "B": "VERIFIED_SCOPED_NODE",
+    "C": "BLOCKED_ACTUAL_BROWSER_PREVIEW_LOCK",
+    "D": "VERIFIED_SCOPED_NODE; actual DB acceptance on118c NOT_EXECUTED",
+    "E": "IN_PROGRESS_NATURAL_BALANCE_NOT_CERTIFIED",
+    "F": "BLOCKED_ACTUAL_BROWSER_PREVIEW_LOCK",
+    "G": "LOCAL_NODE_LINT_BUILD_WORKER_PASS; nativeCI NOT_CONFIGURED; actualbrowser BLOCKED",
+    "H": "BLOCKED_PREVIEW_OWNERSHIP_AND_EXACT_SITE_MAIN_STABLE_TARGET",
+    "I": "PENDING_NO_PRODUCTION_RELEASE"
+  },
+  "parallel_branches": {
+    "audited_snapshot": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+    "selected_audio_implementation": "Local ui-audio.js retained after concrete future-preference/pending-gesture comparison",
+    "later_remote_tips_observed": [
+      "987f3f94379b3698202b8e486e78eff36e29a20f",
+      "4dbaa685191e9fa0aad9d9a439d90fb469590cf2"
+    ],
+    "mutation_of_parallel_branches": false,
+    "browser_proofs_from_parallel_branch_assigned_to_r14": false
+  },
+  "next_step": "Coordinate shared Preview ownership before another supported start. Continue isolated R15 components; require exact source/runtime/harness binding before any actual browser Run."
+}

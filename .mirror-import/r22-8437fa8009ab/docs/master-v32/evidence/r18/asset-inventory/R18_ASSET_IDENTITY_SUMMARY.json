@@ -1,0 +1,242 @@
+{
+  "taskId": "R18-FRESH-ASSET-BINDING-AND-IDENTITY",
+  "status": "VERIFIED_LOCAL_BINDINGS_AND_BYTE_IDENTITY",
+  "sourceSHA": "935d38f8d66cffc48350d21699ec318f304dde7d",
+  "comparisonSourceSHA": "b9619a908037b8582b1ad622008315c7bd970851",
+  "comparisonEvidenceCommit": "87a00c668f3f3aceb11520442b9ddedca3a1cdf8",
+  "createdUTC": "2026-12-11T07:19:58.781Z",
+  "runtime": {
+    "sha256": "817e8a79570aa5714624e3628370fb3df97b56b365a1b67feab51ed286407965",
+    "files": 656
+  },
+  "summary": {
+    "logicalBindings": 3591,
+    "descriptorCount": 117,
+    "catalogCounts": {
+      "item": 1257,
+      "skill": 600,
+      "enemy": 300,
+      "area": 55,
+      "npc": 200,
+      "quest": 550,
+      "trial": 110,
+      "beast": 44,
+      "puppet": 16,
+      "formation": 12,
+      "artifact": 8,
+      "spirit": 5,
+      "meridian": 20,
+      "stat": 300,
+      "scroll": 100,
+      "effect": 10,
+      "avatar": 4
+    },
+    "effectiveImageBindings": 640,
+    "effectiveGlyphBindings": 2951,
+    "effectiveImageFiles": 419,
+    "declaredInlineGlyphs": 60,
+    "physicalFileCounts": {
+      "webp": 52,
+      "png": 2,
+      "svg": 377,
+      "woff": 2
+    },
+    "physicalBytesByType": {
+      "webp": 3021586,
+      "png": 29467,
+      "svg": 550476,
+      "woff": 151512
+    },
+    "problems": 0,
+    "duplicatePhysicalByteGroups": 0
+  },
+  "logicalBindings": 3591,
+  "physicalImages": 431,
+  "physicalImageIdentitySHA256": "6af412085ec0641209cbdcd64a85b0fcb0d07fa2ebdc3225530fb27f4cb9bead",
+  "physicalIdentityHashDefinition": "SHA256 of UTF-8 JSON.stringify(sorted path rows [{path,bytes,sha256}])",
+  "retention": {
+    "filesCompared": 431,
+    "modified": 0,
+    "removed": 0,
+    "added": 0,
+    "fontsCompared": 2
+  },
+  "ownerHashes": {
+    "count": 212,
+    "allMatchSourceBeforeAfter": true,
+    "added": [
+      {
+        "path": "dist/game/site-master/abyss-side-story-copy.js",
+        "bytes": 8648,
+        "sha256": "882eb17f55289693d2c1ca1a4360bf650bee58fc99fdb1862c810529acb8e65d",
+        "gitBlobSHA256": "882eb17f55289693d2c1ca1a4360bf650bee58fc99fdb1862c810529acb8e65d"
+      },
+      {
+        "path": "dist/game/site-master/altar-side-story-copy.js",
+        "bytes": 8762,
+        "sha256": "e1eb21288cc33a81d998b4446b4dfaeb89583e96eae7ab2ec392b862ed404e01",
+        "gitBlobSHA256": "e1eb21288cc33a81d998b4446b4dfaeb89583e96eae7ab2ec392b862ed404e01"
+      },
+      {
+        "path": "dist/game/site-master/battlefield-side-story-copy.js",
+        "bytes": 8951,
+        "sha256": "692bb929d5e5da8e71fd824084bc6081067a9e0317d2824e01e977070fc25f5b",
+        "gitBlobSHA256": "692bb929d5e5da8e71fd824084bc6081067a9e0317d2824e01e977070fc25f5b"
+      },
+      {
+        "path": "dist/game/site-master/glacier-side-story-copy.js",
+        "bytes": 8797,
+        "sha256": "b72a5ec025d5ff206dc2f761dc847a96c577b9e34ad87a27d875c438b5b512cf",
+        "gitBlobSHA256": "b72a5ec025d5ff206dc2f761dc847a96c577b9e34ad87a27d875c438b5b512cf"
+      },
+      {
+        "path": "dist/game/site-master/sea-side-story-copy.js",
+        "bytes": 8867,
+        "sha256": "a9389c75ec4a0ab5b0f03685356b6b3f209c4066e4500bc749e99fa86a7c43aa",
+        "gitBlobSHA256": "a9389c75ec4a0ab5b0f03685356b6b3f209c4066e4500bc749e99fa86a7c43aa"
+      },
+      {
+        "path": "dist/game/site-master/shadow-side-story-copy.js",
+        "bytes": 8836,
+        "sha256": "a8ba1f0536f41d66e393ecf82e3d86bb0d4164d3f114fe3e99dfb88ac573ffc7",
+        "gitBlobSHA256": "a8ba1f0536f41d66e393ecf82e3d86bb0d4164d3f114fe3e99dfb88ac573ffc7"
+      },
+      {
+        "path": "dist/ui/combat-audio-tokens.js",
+        "bytes": 1453,
+        "sha256": "e7f83b715826678e0f5efe149c2d71544c4291969c455e0b755d44ee396fd9ac",
+        "gitBlobSHA256": "e7f83b715826678e0f5efe149c2d71544c4291969c455e0b755d44ee396fd9ac"
+      },
+      {
+        "path": "dist/ui/combat-audio.js",
+        "bytes": 3827,
+        "sha256": "0164b257ef41513b4fd847624d3e5e6cc3e588ab2cba0f9e0b7bb23d3fe5b8eb",
+        "gitBlobSHA256": "0164b257ef41513b4fd847624d3e5e6cc3e588ab2cba0f9e0b7bb23d3fe5b8eb"
+      }
+    ],
+    "changed": [
+      {
+        "path": "dist/game/site-master/campaign-catalog.js",
+        "bytes": 6473,
+        "sha256": "40511f8b1e029c4f75c5867b5d67cb77e4ce508f4ecf58d65dae67c56fecba74",
+        "gitBlobSHA256": "40511f8b1e029c4f75c5867b5d67cb77e4ce508f4ecf58d65dae67c56fecba74",
+        "previousSHA256": "65a9f879bcd2ccbb0cedbcb866a70c2eb277917965258ca04eee545a658d5c7c"
+      },
+      {
+        "path": "dist/ui/ui-audio.js",
+        "bytes": 13144,
+        "sha256": "e64394f0d57e1251747be75db87a8a6f9e3e0d4c531fa4de0b619aa08ea33942",
+        "gitBlobSHA256": "e64394f0d57e1251747be75db87a8a6f9e3e0d4c531fa4de0b619aa08ea33942",
+        "previousSHA256": "b41e739657b1b897a052f1897563b3ea13cf02e3274f7605467131d097830aaa"
+      },
+      {
+        "path": "dist/app.js",
+        "bytes": 40326,
+        "sha256": "aca1e19bc5d72d4364e975a0f728b6884f41ecd6ec3233d888374c45c5042fdc",
+        "gitBlobSHA256": "aca1e19bc5d72d4364e975a0f728b6884f41ecd6ec3233d888374c45c5042fdc",
+        "previousSHA256": "59fefa03be2b7e83efcefcdbb4793261efa89fe4441bd23b751bef11021c8d8c"
+      }
+    ],
+    "removed": []
+  },
+  "bindingChanges": {
+    "routingChanges": [],
+    "removedBindings": [],
+    "labelChanges": 180,
+    "catalogChanges": [
+      {
+        "kind": "quest",
+        "currentSHA256": "1642ae6cfd3813108cdae3cc3bb4cdc8f0068e718d4458079dc6abe861d7591d",
+        "previousSHA256": "e495198caa7d5b42881e80916779d62b28fdf7aa5587284d21dfa901bba57651"
+      }
+    ]
+  },
+  "source377": {
+    "hashByteIdPathMatches": true,
+    "zipRefetched": false
+  },
+  "freshRenderProbes": {
+    "skillCards": {
+      "cards": 18,
+      "svg": 18,
+      "images": 0,
+      "markers": 18,
+      "htmlSHA256": "cf1de954f13d46446510fddc64696ad9af30af260c34de5738b5997a8fed3c16",
+      "unchangedSave": true
+    },
+    "details": 120,
+    "mutationCalls": 0,
+    "fullSaveUnchanged": true,
+    "lifecycle": [
+      {
+        "kind": "item",
+        "id": "kiemTruc",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "npc",
+        "id": "master.npc.forest.guide",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "enemy",
+        "id": "ascensionkeeper",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "area",
+        "id": "master.area.village.ruins",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      }
+    ]
+  },
+  "decodeEvidenceReused": {
+    "sourceSHA": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+    "path": "docs/master-v32/evidence/r15/asset-inventory/R15_ASSET_DECODE_SAFETY.json.gz",
+    "compressedSHA256": "7f5f1003d01f2655882d1bf7dc77508b67317c7ad4d5d4249c393ba9571f47f2",
+    "uncompressedSHA256": "6271b1df19c0ea15b5d019a7100f70c7f258904c370041e09a32e968baac1958",
+    "counts": {
+      "svgParsed": 377,
+      "webpDecoded": 52,
+      "pngDecoded": 2,
+      "documentedGeneratedWebp": 46,
+      "referencedMasterFiles": 29,
+      "legacyWebpRetainedWithoutNewLicenseClaim": 6,
+      "errors": 0,
+      "dimensionMismatches": 0
+    },
+    "reason": "All 431 fresh R18 image paths, sizes and SHA256 values match the committed R17 inventory and the exact R15 XML/pixel-decoded bytes. Current raster descriptor dimensions were compared to those retained decode results.",
+    "pixelDecodeRerunThisAudit": false,
+    "isNewBrowserDecode": false
+  },
+  "noRuntime404Claim": true,
+  "sourceMutation": false,
+  "imageGeneration": false,
+  "publicationPerformed": false,
+  "fullAssetPackAcceptanceCertified": false,
+  "remaining": "Actual R18 HTTP/cache/browser/audio/VFX acceptance is a separate gate. Shared role/parent art and valid glyph fallback remain allowed; no unique portrait quota or complete Asset Pack certification is inferred."
+}

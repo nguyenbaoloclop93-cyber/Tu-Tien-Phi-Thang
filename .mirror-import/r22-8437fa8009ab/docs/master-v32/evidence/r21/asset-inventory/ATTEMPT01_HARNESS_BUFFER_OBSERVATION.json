@@ -1,0 +1,21 @@
+{
+  "taskId": "R21-ASSET-AUDIT-ATTEMPT01",
+  "sourceSHA": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+  "status": "FAILED_HARNESS_BUFFER_LIMIT",
+  "errorCode": "ENOBUFS",
+  "operation": "local git show immutable new source PNG",
+  "path": "art-source/master-r21/village-guide-lam-an-v1.png",
+  "expectedBlobBytes": 2803417,
+  "defaultExecBufferBytes": 1048576,
+  "rawLog": {
+    "scratchPath": "/workspace/scratch/1f6a0ee39d00/release-audit/asset-inventory-r21/run-3c4e1b3-attempt01.log",
+    "sha256": "1130626bde67983084a574e77664e2d910bfd88fa7203c14c52124d2f3dfb978",
+    "bytes": 2267
+  },
+  "sourceMutation": false,
+  "inventoryVerdictProduced": false,
+  "correction": "Increase bounded local git-read maxBuffer to 16MiB and redact buffer payloads from any future error. No Git/network mutation or image/code change.",
+  "preparedScriptSHA256": "329f365f99fb39f550c3e9c76469c2a93621bbf790c4eb9b313f8212473a1604",
+  "correctedScriptSHA256": "597ea22e5a968f5a57dc320755e32764ad6d8204323f423642630b9a80dd5dd0",
+  "recordedAtUTC": "2026-12-11T08:45:04.971450+00:00"
+}

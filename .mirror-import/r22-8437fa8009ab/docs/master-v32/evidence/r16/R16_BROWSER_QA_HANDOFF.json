@@ -1,0 +1,75 @@
+{
+  "taskId": "SITE-R16-BROWSER-PREPARE",
+  "status": "QA_FROZEN_PREPARED_NOT_EXECUTED",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-compatible-r16",
+  "observedHead": "2d1cd90c89b549a5cba9d8b6ca238d88e2694903",
+  "codeFrozen": true,
+  "docsFrozen": true,
+  "files": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "sha256": "40fc35bea822a6d0f44d0813577bab13d15de735914d657286f6f42a268cd16a",
+      "bytes": 364138
+    },
+    {
+      "path": "qa/site-audio-browser.mjs",
+      "sha256": "da37b64e892195c71283a2900287791ddc514cc55701cb04a6731688349d2b32",
+      "bytes": 33479
+    },
+    {
+      "path": "qa/r16-side-story-browser.js",
+      "sha256": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca",
+      "bytes": 11491
+    },
+    {
+      "path": "qa/r16-side-story-fixtures.js",
+      "sha256": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb",
+      "bytes": 8034
+    },
+    {
+      "path": "qa/r16-source-binding.js",
+      "sha256": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132",
+      "bytes": 1246
+    },
+    {
+      "path": "tests/site-r16-side-browser-fixtures.test.js",
+      "sha256": "1ea7c1c56e547c1dc81150e938390889c3144ff62129ffce9133df9099a2ef67",
+      "bytes": 12358
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R16_BROWSER_PREPARED.md",
+      "sha256": "fb4a7fa52c2ea701c17eac97666ead2bfd92621c629c08b7c266bac2b1374c3f",
+      "bytes": 6110
+    },
+    {
+      "path": "docs/master-v32/evidence/r16/browser-preflight/FIRST_FIXTURE_DIAGNOSTIC.json",
+      "sha256": "9664774b882e2d13eb9da7a50aa57756fa4d8482f86a0cff40abda4bba087b6d",
+      "bytes": 1161
+    },
+    {
+      "path": "docs/master-v32/evidence/r16/browser-preflight/PREFLIGHT.json",
+      "sha256": "647747e2e1d04395ce99ddfc66e93be740e425550a90e0eaaf25d8c7e563e374",
+      "bytes": 8657
+    },
+    {
+      "path": "docs/master-v32/evidence/r16/browser-preflight/RETAINED_143_PROJECTION.json",
+      "sha256": "975d183eb837567cf3e4dc1b7f8f8785f1b0b1e3b0594716b11f1dbaa3e71afa",
+      "bytes": 3498
+    },
+    {
+      "path": "docs/master-v32/evidence/r16/browser-preflight/SIDE_HELPER_READ_ONLY_REVIEW.json",
+      "sha256": "902bd3325475b98e9dc7b4c6f4e263a2e420f50329370f95f760687fc3d5022e",
+      "bytes": 2110
+    }
+  ],
+  "expectedGroups": {
+    "functional": 151,
+    "separateAudio": 14
+  },
+  "actualBrowserExecuted": 0,
+  "preflight": "18/18 PASS:10 combined +8 audio; syntax/emitted routes/source gate PASS",
+  "sourceLimit": "No final runtime SOURCE_SHA or browser PASS is assigned. Parent performs the full frozen-source gates.",
+  "ownership": "Only the listed QA/new evidence files; existing runtime/test-helper integration remains parent-owned.",
+  "next": "Root commit release+QA source. Preview remains blocked. After actual ownership returns, supported host must receive exact expect-source/expect-harness/expect-runtime and pass metadata binding before Run.",
+  "rawLogs": "Local only, structured hashes in PREFLIGHT; historical failed fixture attempt retained."
+}

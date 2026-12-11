@@ -1,0 +1,25 @@
+{
+  "observed_at": "2026-12-11T09:00:21.414988+00:00",
+  "source": "New developer-provided recent-conversation context containing explicit end-user permission replies",
+  "github": {
+    "conversation": "c689756517",
+    "question": "Bạn có cho phép tải bộ mã nguồn Tu Tiên Phi Thăng đã kiểm thử (gói 76,75 MB, gồm mã, kiểm thử và tài nguyên gốc) lên kho riêng nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang tại https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang, chỉ cập nhật nhánh development và chạy CI? Hệ thống duyệt tự động yêu cầu bạn xác nhận rõ kho nhận này; main, Beta và STABLE vẫn được bảo toàn.",
+    "user_answer": "Cho phép đồng bộ nguồn vào đúng kho GitHub và các nhánh development nêu trên.",
+    "interpretation": "Named private destination and development-only source sync/CI now have explicit user permission. Reassess prior R18 approval rejection with this new evidence; do not claim any R21/R22 transfer or CI has already occurred. Prepare exact tested source and verify tool acceptance before writes. Preserve all protected refs and other-session branches.",
+    "repo": "nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+    "latest_source_tool_acceptance": "PENDING_CONCRETE_SOURCE_PREPARATION"
+  },
+  "vercel": {
+    "conversation": "c180421878",
+    "user_answer": "Cho phép tạo và dùng liên kết chia sẻ tạm 23 giờ cho đúng Preview R19 này để kiểm thử.",
+    "authorized_url": "https://tu-tien-phi-thang-beta-o1k3p9an7-tu-tien-phi-thang.vercel.app",
+    "commit_abbrev_in_question": "bdd508b",
+    "duration_hours": 23,
+    "interpretation": "Only this specific other R19 preview; not permission to change production/Beta visibility or create shares for other candidates."
+  },
+  "unchanged_blockers": [
+    "Managed native Preview ownership remains unresolved.",
+    "Official Site protected main/STABLE publication exception remains unresolved."
+  ],
+  "prior_checkpoint": "R21 checkpoint a1cd18602daf2ff9bee3ddea38a1805a9d6522a18fcb8177f5e769630080d96e predates receipt of this updated context; retain it unchanged."
+}

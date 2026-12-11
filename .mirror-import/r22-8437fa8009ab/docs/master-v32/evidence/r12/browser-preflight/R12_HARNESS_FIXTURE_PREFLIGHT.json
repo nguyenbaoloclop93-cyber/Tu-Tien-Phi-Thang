@@ -1,0 +1,163 @@
+{
+  "kind": "R12_HARNESS_FIXTURE_PREFLIGHT",
+  "observedHEAD": "0f146fd28c549493a5b3a6b142d186f956a7ce1d",
+  "harnessSHA256": "906f01371e24e850b9748fcd23b0e33a90aad740a729191d0eba8a4d54ceff48",
+  "checks": [
+    {
+      "name": "All60 sampled enemy detail fixtures pass the strict reader and preserve render state",
+      "status": "PASS",
+      "detail": {
+        "fixtures": 60,
+        "ids": [
+          "rootboar",
+          "woodking",
+          "firedragon",
+          "ascensionkeeper",
+          "wolf",
+          "forestpoacher",
+          "pineape",
+          "moonbamboo",
+          "valleytamer",
+          "sulfurwasp",
+          "snowstoat",
+          "frostwyrm",
+          "soulreaver",
+          "coppercrab",
+          "pearlsiren",
+          "siegeox",
+          "fallenidol",
+          "cloudwarden",
+          "village_normal_6",
+          "village_normal_11",
+          "village_elite_3",
+          "forest_normal_5",
+          "forest_normal_10",
+          "forest_elite_2",
+          "mountain_normal_4",
+          "mountain_normal_9",
+          "mountain_elite_1",
+          "valley_normal_3",
+          "valley_normal_8",
+          "valley_normal_13",
+          "valley_leader_1",
+          "ember_normal_7",
+          "ember_normal_12",
+          "ember_elite_4",
+          "glacier_normal_6",
+          "glacier_normal_11",
+          "glacier_elite_3",
+          "shadow_normal_5",
+          "shadow_normal_10",
+          "shadow_elite_2",
+          "sea_normal_5",
+          "sea_normal_10",
+          "sea_elite_3",
+          "battlefield_normal_6",
+          "battlefield_normal_11",
+          "abyss_normal_3",
+          "abyss_normal_8",
+          "abyss_elite_1",
+          "altar_normal_5",
+          "altar_normal_10",
+          "altar_elite_3",
+          "master.enemy.forest.seal",
+          "master.enemy.mountain.bloom",
+          "master.enemy.valley.shade",
+          "master.enemy.ember.ember",
+          "master.enemy.glacier.iron",
+          "master.enemy.glacier.war",
+          "master.enemy.shadow.seal",
+          "master.enemy.sea.bloom",
+          "master.enemy.battlefield.shade"
+        ],
+        "strictReader": true
+      }
+    },
+    {
+      "name": "Four20-enemy focus controls match a separate canonical writer after warm hooks and rejected targets do not commit",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "rootboar",
+          "focused": "village_normal_6",
+          "manualParity": true,
+          "rejections": 3
+        },
+        {
+          "id": "woodking",
+          "focused": "mountain_normal_6",
+          "manualParity": true,
+          "rejections": 3
+        },
+        {
+          "id": "firedragon",
+          "focused": "ember_normal_6",
+          "manualParity": true,
+          "rejections": 3
+        },
+        {
+          "id": "ascensionkeeper",
+          "focused": "altar_normal_6",
+          "manualParity": true,
+          "rejections": 3
+        }
+      ]
+    },
+    {
+      "name": "Three codex fixture modes remain valid and36 real view states do not mutate initialized saves",
+      "status": "PASS",
+      "detail": {
+        "states": 36
+      }
+    },
+    {
+      "name": "Six codex reward UI controls match canonical claims after real collection hooks and repeated claim aborts",
+      "status": "PASS",
+      "detail": [
+        {
+          "id": "rootboar",
+          "reward": 10
+        },
+        {
+          "id": "woodking",
+          "reward": 10
+        },
+        {
+          "id": "firedragon",
+          "reward": 10
+        },
+        {
+          "id": "ascensionkeeper",
+          "reward": 10
+        },
+        {
+          "id": "bt_ex_0",
+          "reward": 25
+        },
+        {
+          "id": "pp_01",
+          "reward": 35
+        }
+      ]
+    },
+    {
+      "name": "Mountain fixture uses canonical prior40 claims and main05 visit,talk,claim before20 chapter receipts total508",
+      "status": "PASS",
+      "detail": {
+        "previousClaims": 40,
+        "newClaims": 20,
+        "reward": 508,
+        "firstTarget": "master.npc.mountain.guide",
+        "firstArea": "master.area.mountain.road",
+        "proof": {
+          "0": "master.quest.00.main.20",
+          "1": "master.quest.01.main.20",
+          "2": "master.quest.02.main.20"
+        }
+      }
+    }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "scope": "Node only: exact fixtures, strict reader, canonical controllers and collection hooks in surrogate transactional writers. No browser/IndexedDB/CSS/image-delivery claims."
+}

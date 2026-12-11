@@ -1,0 +1,30 @@
+{
+  "capture_source_sha": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "baseline_source_sha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "baseline_file_sha256": "1b8e538df4272e4a05fc40077e813e3a46d68b66cac4a55e074bdcb181e82091",
+  "fixture_owner": "qa-glacier-side-r17",
+  "completed_receipt": "qa-glacier-side-r17/29/1796967632000",
+  "expectedJournal": {
+    "version": 1,
+    "battleId": "qa-glacier-side-r17/29/1796967632000",
+    "serial": 1,
+    "sourcePills": 0,
+    "roots": [
+      {
+        "id": "[\"qa-glacier-side-r17\",\"qa-glacier-side-r17/29/1796967632000\",\"action\",1]",
+        "characterId": "qa-glacier-side-r17",
+        "serial": 1,
+        "kind": "action",
+        "ordinal": 1,
+        "actor": "character",
+        "at": 600,
+        "cues": [
+          "strike",
+          "status"
+        ],
+        "casts": []
+      }
+    ]
+  },
+  "journal_sha256": "c58499e71f93379888ece346495bd57dec84a85bd2a43cb8bad21b07d5faff18"
+}

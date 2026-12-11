@@ -1,0 +1,43 @@
+{
+  "candidateBase": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+  "synthetic": true,
+  "noDatabaseOrPlayerWrites": true,
+  "olderReader": {
+    "source": "3d6acadec1ccdb794aae5a289b6fc5d88e7d38c7",
+    "newSelectorSixReceipt": 6,
+    "refusal": {
+      "name": "Error",
+      "message": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn."
+    },
+    "selectCopyFallsBack": true,
+    "currentLevel": 2,
+    "selectedBackupLevel": 1,
+    "rollbackRule": "Do not downgrade this new receipt to the unpatched parallel reader. Keep the corrected reader or restore an explicitly selected compatible snapshot; fallback is not a lossless code rollback."
+  },
+  "preNamespaceReader": {
+    "source": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+    "readable": true,
+    "allFieldsPreserved": true,
+    "ownerLimit": "This reader preserves the unknown namespace but its engine does not maintain its receipt/once-only guarantees."
+  },
+  "explicitSnapshotRestore": {
+    "scope": "Pure reader restoration of the exact pre-attempt snapshot, matching the copied-character part of recoverSlot; no new actual IndexedDB recovery was run.",
+    "firstOwner": "receipt-reader-boundary",
+    "secondOwner": "receipt-reader-boundary",
+    "firstId": "break/1",
+    "secondId": "break/1",
+    "firstSerial": 1,
+    "secondSerial": 1,
+    "secondReplayFlag": false,
+    "firstTo": {
+      "stage": 13,
+      "level": 2
+    },
+    "secondTo": {
+      "stage": 13,
+      "level": 2
+    },
+    "cumulativeRealmOrResourceGain": false,
+    "observation": "The optional revision/serial are monotonic within the current saved lineage, not a global identifier across an explicit full snapshot rewind. App resets its observer on recovered results. Do not claim global receipt uniqueness across manual recovery from this design."
+  }
+}

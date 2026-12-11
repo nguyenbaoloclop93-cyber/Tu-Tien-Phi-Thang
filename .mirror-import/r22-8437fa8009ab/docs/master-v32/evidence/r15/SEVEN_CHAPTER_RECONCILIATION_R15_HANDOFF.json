@@ -1,0 +1,131 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-SEVEN-CHAPTER-RECONCILIATION-R15",
+  "status": "COMPONENT_COMMITTED_VERIFIED",
+  "observedAtUtc": "2026-12-11T05:47:28.023451+00:00",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-seven-chapters-r15",
+  "branch": "development/site-seven-chapters-r15",
+  "baseSHA": "96b8ca5da6478d6d5e6e5f7d7682f432ba142e2c",
+  "sourceSHA": "c723750dedf9a8716a0cad26097775464b27238c",
+  "clean": true,
+  "reusedSourceSHA": "2c8a455dda7c9c590705b5efe3faf4eecd0487d6",
+  "changedFiles": [
+    {
+      "path": "dist/game/site-master/abyss-story-copy.js",
+      "bytes": 5345,
+      "sha256": "4772a59db5384d97112302c10632159e324b8a006cbfa640aef03de245ad736e"
+    },
+    {
+      "path": "dist/game/site-master/altar-story-copy.js",
+      "bytes": 5370,
+      "sha256": "66026d3d7301b73efe22ef9928ed7adc0d6b0b7749398ee3782e0eb7a29187f2"
+    },
+    {
+      "path": "dist/game/site-master/battlefield-story-copy.js",
+      "bytes": 5396,
+      "sha256": "30cd1c40fb19ec7b29aec035a42c1d65fededdc75ab979d845f47bb75162d9d3"
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 5390,
+      "sha256": "9060c068e746fcb27dbc1989e2059990cf8b606743ce71c9e0ea0f20fd035f6f"
+    },
+    {
+      "path": "dist/game/site-master/ember-story-copy.js",
+      "bytes": 5145,
+      "sha256": "283b940b9db1e1a22619818be2a80ed75bff0668f2e0e3a202ecfd3e13aeb2e2"
+    },
+    {
+      "path": "dist/game/site-master/glacier-story-copy.js",
+      "bytes": 5228,
+      "sha256": "cd1ef638969cb620a52156a4e73f8826e9d5526942dc071b5dd35aa112618c60"
+    },
+    {
+      "path": "dist/game/site-master/sea-story-copy.js",
+      "bytes": 5288,
+      "sha256": "b507c7a392086607f7e5a1458c3e62d83f649451ff65a9d4ec8692f4a60ddeb6"
+    },
+    {
+      "path": "dist/game/site-master/shadow-story-copy.js",
+      "bytes": 5179,
+      "sha256": "9bf6ac9361f9b5908651aa931ae4a8e9241aac5c338dfc8ef391f3f6bb4ccf4e"
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "bytes": 20938,
+      "sha256": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef"
+    },
+    {
+      "path": "docs/master-v32/SITE_SEVEN_CHAPTER_RECONCILIATION_R15.md",
+      "bytes": 5534,
+      "sha256": "746614507982fcd4c14e1973b185fd97ab1eb32fd47f17e85d2dda1d84f8af05"
+    },
+    {
+      "path": "docs/master-v32/SITE_SEVEN_CHAPTER_RECONCILIATION_R15_PROVENANCE.json",
+      "bytes": 5570,
+      "sha256": "3ebf4d92fa86be6c7529355cc3eb7b42542f271798f15e1d0d57c96f0f07622e"
+    },
+    {
+      "path": "docs/master-v32/SITE_SEVEN_CHAPTER_RECONCILIATION_R15_QA.json",
+      "bytes": 10909,
+      "sha256": "e6fd6fa330950ec7fc396989cb7317de2183fd6ba641301ca2aa6ecae3ed4240"
+    },
+    {
+      "path": "tests/fixtures/site-seven-chapter-baseline.json",
+      "bytes": 84773,
+      "sha256": "b1c29bfb0854a72c96359fa847360811f9dd7281a23aca5873b17f214af93866"
+    },
+    {
+      "path": "tests/helpers/seven-chapter-contract.js",
+      "bytes": 4055,
+      "sha256": "4fd2d344f7b66f50c464a3da76748f6773def7151309fbe3f7946e8f8cc28381"
+    },
+    {
+      "path": "tests/helpers/valley-story-contract.js",
+      "bytes": 2395,
+      "sha256": "b1861946b308c56e0fcc9897b5c28a699b024d8283a002234b3f835747238d09"
+    },
+    {
+      "path": "tests/site-seven-chapter-copy.test.js",
+      "bytes": 9342,
+      "sha256": "4e1901f5be20a69802e3998b929254a6f455935226df7e80c81bdc57b2f616e8"
+    }
+  ],
+  "tests": {
+    "focused": {
+      "pass": 26,
+      "fail": 0
+    },
+    "affected": {
+      "pass": 118,
+      "fail": 0,
+      "includesFocused": true
+    },
+    "lint": {
+      "pass": true,
+      "modules": 341,
+      "relativeImports": 1233
+    },
+    "fullSuite": "PARENT_INTEGRATION_PENDING",
+    "actualBrowser": "PENDING_FOR_RECONCILED_SOURCE",
+    "build": "PARENT_INTEGRATION_PENDING"
+  },
+  "acceptance": {
+    "newCanonicalText140": true,
+    "all550MechanicsKept": true,
+    "outside410FullRowsKept": true,
+    "earlier80MainIncludingOurValley20Kept": true,
+    "all200NpcKept": true,
+    "original7SourceModulesByteIdentical": true,
+    "oldHistoricalFixturesByteIdentical": true,
+    "canonicalAll140ClaimsAndReplay": true,
+    "actualUiControllerDirectFullStateComparisons": 14,
+    "save8Db3Preserved": true,
+    "assetsGenerated": 0,
+    "runtimeGameHandlersChanged": false
+  },
+  "handoff": "Cherry-pick only this isolated component onto the parent-owned candidate. Review new140text delta and the single Valley historical adapter before integration. Parent prepares runtime metadata/cache/fullQA/browser. Do not import parallel audio/receipt/VFX/preview or overwrite existing Valley20.",
+  "publicationPerformed": false,
+  "nativePushPerformed": false,
+  "fullR4AcceptanceCertified": false
+}

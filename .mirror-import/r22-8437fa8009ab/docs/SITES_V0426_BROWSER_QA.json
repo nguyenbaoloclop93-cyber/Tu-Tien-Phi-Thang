@@ -1,0 +1,177 @@
+{
+  "schema": 1,
+  "releaseId": "0.4.26-site-master-20",
+  "status": "PASS",
+  "observedAt": "2026-12-10T18:02:57.397597+00:00",
+  "referenceDevice": "Cloud Chromium desktop; iframe CSS viewports; not a physical mobile benchmark",
+  "syntheticData": true,
+  "storage": {
+    "status": "PASS",
+    "scenarios": 16,
+    "failed": 0,
+    "usesPlayerAccount": false,
+    "checks": [
+      "DB2 to DB3 preserves exact envelope",
+      "exact-once operation receipts",
+      "invalid and async callback atomic abort",
+      "two independent writers; BroadcastChannel disabled; takeover epoch",
+      "exact original preserved once",
+      "OPT1 Beta ruleset upgrade",
+      "OPT2 Site0.4.11 R3 upgrade",
+      "OPT3 five-package upgrade",
+      "OPT4 pill upgrade and replay",
+      "OPT5 Master upgrade and future nested namespace fencing including masterTraits",
+      "future PhamGioi blocks old backup",
+      "raw import preserves text and 500-digit values",
+      "Beta import compatible vs incompatible loadout",
+      "future optimization blocks writes",
+      "unsupported ruleset blocks downgrade",
+      "corrupt offline report explicit revision recovery"
+    ]
+  },
+  "layout": {
+    "status": "PASS",
+    "visibleContentRequired": true,
+    "pages": [
+      "cultivate",
+      "world",
+      "equipment",
+      "dao",
+      "professions",
+      "combat"
+    ],
+    "viewports": [
+      [
+        360,
+        800
+      ],
+      [
+        390,
+        844
+      ],
+      [
+        768,
+        1024
+      ],
+      [
+        1366,
+        768
+      ],
+      [
+        800,
+        390
+      ]
+    ],
+    "horizontalOverflowChecks": 30,
+    "touchChecks": 6,
+    "mobileTabCount": 5,
+    "mobileButtonHeights": [
+      51,
+      51,
+      51,
+      51,
+      51
+    ],
+    "readOnlyRenderingPreservesState": true,
+    "enemyInstances": 20,
+    "mobileEnemyGridColumns": 5,
+    "battleSaveRoundtrip": true
+  },
+  "performance": {
+    "status": "PASS",
+    "warmupFrames": 120,
+    "idleSampleFrames": 49,
+    "combatSampleFrames": 159,
+    "p95FrameMs": 16.8,
+    "maxFrameMs": 200,
+    "idleP95Ms": 16.8,
+    "idleMaxMs": 99.9,
+    "battleStepP95Ms": 0.6,
+    "battleStepMaxMs": 1.5,
+    "fullRenderMaxMs": 16.2,
+    "elapsedMs": 3331.9,
+    "startEnemies": 20,
+    "aliveAtEnd": 20,
+    "fixture": "Same seeded real battle, synthetic player HP +1000000 and enemy HP x50; survival fixture is not a balance result",
+    "measurement": "requestAnimationFrame; real battleSlice(100ms) each six frames; full view rebuild each sixty frames; no accessibility-tree traversal while measuring",
+    "earlierAttempts": [
+      {
+        "p95FrameMs": 1016.5,
+        "elapsedMs": 42173.6,
+        "maxFrameMs": 1016.5,
+        "status": "FAIL",
+        "context": "Full layout sequence and simultaneous interaction with another live game tab; no controlled idle sample"
+      },
+      {
+        "p95FrameMs": 66.7,
+        "idleP95Ms": 116.6,
+        "battleStepP95Ms": 3.7,
+        "fullRenderMaxMs": 113.9,
+        "status": "FAIL",
+        "context": "Standalone before stable warmup, accessibility observations during sampling"
+      }
+    ],
+    "interpretation": "Final target passes after warmup in this reference browser. Earlier measurements are retained; maximum-frame outliers remain and no physical-mobile FPS guarantee is made."
+  },
+  "realUiSmoke": {
+    "account": "Local synthetic QA Site 049",
+    "releaseVisible": "0.4.26",
+    "writerTakeover": true,
+    "quickBudgetSaved": {
+      "maxSpend": "20",
+      "stoneReserve": "100",
+      "maxSteps": 2,
+      "autoEnabled": false
+    },
+    "quickRejection": "0 eligible upgrades, 0 spent; reserve preserved",
+    "campaignInitializedFromPriorSave": true,
+    "mapTravelAndNpcDialogue": "Thanh Van Thon / Ky Vong dialog opened through real buttons",
+    "reloadPreservedCampaignAndBudget": true,
+    "escapeClosesModal": true,
+    "siteConsoleApplicationErrorsObserved": 0
+  },
+  "aggregation": "Storage 16/16. Layout/content/battle 40 distinct checks pass; standalone warm performance supplies the remaining frame target. These are separate observed runs, not a claim of one 41/41 invocation.",
+  "finalReleaseId": "0.4.26-site-master-20-r2",
+  "interactionHarness": {
+    "status": "PASS",
+    "method": "Actual imported masterSkillControls bound to visible synthetic iframe, separate from full app boot; real full-app smoke recorded separately",
+    "observed": [
+      {
+        "action": "masterEnemyDetail:1",
+        "input": "Enter",
+        "saveChanged": false,
+        "validSave": true
+      },
+      {
+        "action": "masterFocus:1",
+        "input": "mouse click",
+        "focus": 1,
+        "saveChanged": true,
+        "validSave": true
+      },
+      {
+        "action": "master-target",
+        "input": "select Boss then click Apply",
+        "priority": "boss",
+        "validSave": true
+      }
+    ],
+    "hitboxInitial": {
+      "count": 20,
+      "widthMin": 43.390625,
+      "heightMin": 80.71875,
+      "passes44": false
+    },
+    "hitboxFix": "Grid gap reduced from 6px to 4px; final measurement follows",
+    "hitboxFinal": {
+      "count": 20,
+      "widthMin": 45,
+      "heightMin": 80.71875,
+      "passes44": true,
+      "release": "0.4.26-site-master-20-r2"
+    },
+    "finalReadOnlySaveAndGridChecksPassed": 5
+  },
+  "finalPreviewBootSource": "./boot.js?v=0.4.26-site-master-20-r2",
+  "finalPreviewSmoke": "Published candidate source loaded through its versioned boot and new service-worker cache; 20 native target buttons have valid save/read-only behavior and >=44px targets."
+}

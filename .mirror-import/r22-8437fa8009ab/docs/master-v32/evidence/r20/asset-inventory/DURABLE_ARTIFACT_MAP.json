@@ -1,0 +1,30 @@
+{
+  "source_sha": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "gzip": "R20_RUNTIME_ASSET_INVENTORY.json.gz",
+  "compressed_sha256": "819a70b2caa4ba9d985051992accad8a2ed373847b37091183fa3526645ad98c",
+  "uncompressed_filename": "R20_RUNTIME_ASSET_INVENTORY.json",
+  "uncompressed_bytes": 4801566,
+  "uncompressed_sha256": "c5cb0f9800cb21a315380d7511d7c05a5d9abdeab97ab8a7dcf11a2e5b6aa63d",
+  "verified_exact_decompression": true,
+  "summary": "R20_ASSET_IDENTITY_SUMMARY.json",
+  "summary_sha256": "0f8d7a3adb49f8b44451a0598d099838dfa04ce12f6e32067e0fc524b03fec06",
+  "prior_inventory_commit": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+  "prior_inventory_path": "docs/master-v32/evidence/r19/asset-inventory/R19_RUNTIME_ASSET_INVENTORY.json.gz",
+  "prior_inventory_sha256": "29d2631b2e96c0116b4f3a7affc128c8fa0e8f3cfabaab1d14277bd87b9faed5",
+  "prior_pixel_XML_evidence": "docs/master-v32/evidence/r15/asset-inventory/R15_ASSET_DECODE_SAFETY.json.gz",
+  "prior_decode_sha256": "6271b1df19c0ea15b5d019a7100f70c7f258904c370041e09a32e968baac1958",
+  "decode_attribution": "R15 full pixel/XML evidence reused by exact 431-file byte identity; no fresh pixel/browser decode claim.",
+  "reproductionScripts": [
+    {
+      "path": "audit-runtime.mjs",
+      "bytes": 16788,
+      "sha256": "88a2abd98e397e5a0f22e5c08d108726b3057928fe664d4b2eccc6cfa6880399"
+    },
+    {
+      "path": "finalize-inventory.mjs",
+      "bytes": 13072,
+      "sha256": "9d189a5ef0581fbda2f1f0b2649899b349d7db167b57e4fb2d576642f5d663dd"
+    }
+  ],
+  "command": "node audit-runtime.mjs <checkout> 6ce98f096e007f14751ab1fb2f6693817710ad0b <new-output-directory> 3e2439111e1a1b553eff0924642a6793af61d1c9"
+}

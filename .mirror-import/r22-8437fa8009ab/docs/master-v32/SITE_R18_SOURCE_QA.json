@@ -1,0 +1,368 @@
+{
+  "task_id": "SITE-R18-SOURCE-QA",
+  "status": "BLOCKED",
+  "implementation_status": "COMPLETED_LOCAL_SCOPED",
+  "created_at": "2026-12-11T07:22:34.885953+00:00",
+  "base_sha": "87a00c668f3f3aceb11520442b9ddedca3a1cdf8",
+  "runtime_implementation_sha": "c134dd58678ffaa9deef4a4f1c0a77e3e147827d",
+  "source_sha": "935d38f8d66cffc48350d21699ec318f304dde7d",
+  "source_tree": "b288056b82934ea83e73a59ddd708c6ac71765c5",
+  "release_id": "0.4.27-site-r4-r18",
+  "runtime_sha256": "bf4a358f70d67e10bad22436a08609065202216a61783cbf1d66a5cd7a59d456",
+  "source_direct_runtime_sha256": "817e8a79570aa5714624e3628370fb3df97b56b365a1b67feab51ed286407965",
+  "qa": {
+    "task_id": "R18-EXACT-LOCAL-GATES",
+    "status": "PASS_LOCAL_ONLY",
+    "created_at": "2026-12-11T07:19:25.307082+00:00",
+    "implementation_source": "c134dd58678ffaa9deef4a4f1c0a77e3e147827d",
+    "release_id": "0.4.27-site-r4-r18",
+    "node": {
+      "runner": "npm test",
+      "total": 1564,
+      "passed": 1564,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "201b92949f6ba8861d16102c5c510a0602b6e74270cab6c50f5fb80b46ec47c6",
+      "duration_ms": 44149.480562,
+      "platform_runtime": "v24.24.0"
+    },
+    "lint": {
+      "modules": 440,
+      "relative_imports": 1282,
+      "status": "PASS",
+      "log_sha256": "3d9f278cb21a5fe90d2d55eec91aa6eaacc15a4ed5f7f582395750094313660f"
+    },
+    "build": {
+      "local_references": 1390,
+      "packaged_files": 656,
+      "status": "PASS",
+      "log_sha256": "3861adc2cb8a56c0ab2e1ed9873e1e94bdf38f4c1ec057fa8a442e16b882a039"
+    },
+    "worker": {
+      "status": "PASS",
+      "checks": 8666,
+      "generated_bytes": 9090561,
+      "generated_sha256": "8a6c52f68ff294baa12a66dbbf63b45b7a1c563596a8b15f86c75c2f6f208b15",
+      "proof_sha256": "49877d65921ba65c88b7a5721d2e87e72ec83e4c601876bf4b24daec6edf1d97"
+    },
+    "runtime": {
+      "manifest_sha256": "bf4a358f70d67e10bad22436a08609065202216a61783cbf1d66a5cd7a59d456",
+      "direct_sha256": "817e8a79570aa5714624e3628370fb3df97b56b365a1b67feab51ed286407965",
+      "direct_files": 656,
+      "precache": 225,
+      "lazy_images": 429,
+      "lazy_master_rasters": 32
+    },
+    "prepared_browser": {
+      "main_groups": 160,
+      "retained_ui_audio_groups": 14,
+      "new_combat_audio_groups": 10,
+      "actual_groups_executed": 0,
+      "harness_sha256": {
+        "qa/site-r4-browser.mjs": "cfe512fa4c2dacfd27b2a03144c53566d119b24bf4fb391def6e272cef07af74",
+        "qa/site-audio-browser.mjs": "2e50ff43f9938723b3a8d19b3dedf520548bafa500bb0ec335f82bbacee57347",
+        "qa/r18-side-story-browser.js": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401",
+        "qa/r18-side-story-fixtures.js": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042",
+        "qa/combat-audio-browser.mjs": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47",
+        "qa/combat-audio-dashboard.mjs": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62"
+      }
+    },
+    "mandatory_contracts": {
+      "save_version": 8,
+      "database_version": 3,
+      "optimization_version": 6,
+      "main_beta_stable_mutated": false
+    },
+    "limitations": [
+      "Node/source syntax/compiled Worker checks are local and are not actual browser, CI, live deployment or physical-device audio evidence.",
+      "QA-only preflights are included in the 1564 full Node total and are not counted again.",
+      "Generated Worker was verified after the build completed.",
+      "Another session GitHub candidate has an exact Beta rate parity failure; its CI result is not assigned to this source. Exact-source CI remains pending."
+    ]
+  },
+  "components": [
+    {
+      "region": "glacier",
+      "realm": 5,
+      "existing_side_ids": 30,
+      "component_sha": "43f5d5b0cb38bf26584cb2d2599e069e3faf68f5",
+      "integration_sha": "6dafef4ed0c99fe88d8fd07c2dcf9c62804d33ec",
+      "component_evidence": "SITE_GLACIER_SIDE_STORY_R17_QA.json",
+      "actual_enemy_kill_receipts": 20,
+      "actual_trial_battles": 9,
+      "quest_stones": 675,
+      "delivery_item": "mat11",
+      "delivery_units": 15,
+      "new_current_chapter_endings": 0
+    },
+    {
+      "region": "shadow",
+      "realm": 6,
+      "existing_side_ids": 30,
+      "component_sha": "eec491d8d5ca1a2f105461c0c089b94435d9fdb4",
+      "integration_sha": "da1e8074a9245934b2b900ae59d8991c378ef007",
+      "component_evidence": "SITE_SHADOW_SIDE_STORY_R18_QA.json",
+      "actual_enemy_kill_receipts": 20,
+      "actual_trial_battles": 9,
+      "quest_stones": 755,
+      "delivery_item": "mat13",
+      "delivery_units": 15,
+      "new_current_chapter_endings": 0
+    },
+    {
+      "region": "sea",
+      "realm": 7,
+      "existing_side_ids": 30,
+      "component_sha": "4d708da0a78c51b24bf945649adb93d33022c9cd",
+      "integration_sha": "51a80bad0e6d60820f765864649fed8e147cc595",
+      "component_evidence": "SITE_SEA_SIDE_STORY_R18_QA.json",
+      "actual_enemy_kill_receipts": 20,
+      "actual_trial_battles": 9,
+      "quest_stones": 835,
+      "delivery_item": "mat15",
+      "delivery_units": 15,
+      "new_current_chapter_endings": 0
+    },
+    {
+      "region": "battlefield",
+      "realm": 8,
+      "existing_side_ids": 30,
+      "component_sha": "33956dd3f4bce1e59b6876421e804788bea9f2b7",
+      "integration_sha": "4c97c52896b554f65f379ff44f5fe7a3c6338279",
+      "component_evidence": "SITE_BATTLEFIELD_SIDE_STORY_R18_QA.json",
+      "actual_enemy_kill_receipts": 20,
+      "actual_trial_battles": 9,
+      "quest_stones": 915,
+      "delivery_item": "mat17",
+      "delivery_units": 15,
+      "new_current_chapter_endings": 0
+    },
+    {
+      "region": "abyss",
+      "realm": 9,
+      "existing_side_ids": 30,
+      "component_sha": "8637e6d6301bcf95a3c3ad2b2e62d5cdaca5eac4",
+      "integration_sha": "40f8e28048fa9c4680f38c031f1ee20104ea7320",
+      "component_evidence": "SITE_ABYSS_SIDE_STORY_R18_QA.json",
+      "actual_enemy_kill_receipts": 20,
+      "actual_trial_battles": 9,
+      "quest_stones": 995,
+      "delivery_item": "mat19",
+      "delivery_units": 15,
+      "new_current_chapter_endings": 0
+    },
+    {
+      "region": "altar",
+      "realm": 10,
+      "existing_side_ids": 30,
+      "component_sha": "e6915f6e810a8ca7c486690bc21a6e028d2949b6",
+      "integration_sha": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+      "component_evidence": "SITE_ALTAR_SIDE_STORY_R18_QA.json",
+      "actual_enemy_kill_receipts": 20,
+      "actual_trial_battles": 9,
+      "quest_stones": 1075,
+      "delivery_item": "mat20",
+      "delivery_units": 15,
+      "new_current_chapter_endings": 0
+    },
+    {
+      "task": "optional_combat_audio",
+      "component_sha": "fbd05585595b9e085011f4f270c5db14a0dd55c5",
+      "integration_sha": "b5e93bcce77e0c339b7ecb67b40c77cf66039766",
+      "procedural_cue_families": 9,
+      "shared_UI_and_combat_voice_limit": 4,
+      "default_enabled": false,
+      "plays_only_committed_eligible_live_roots": true,
+      "component_evidence": "evidence/r18/R18_COMBAT_AUDIO_COMPONENT_HANDOFF.json"
+    }
+  ],
+  "integration_evidence": [
+    "evidence/r18/R18_COMBINED_NARRATIVE_PREFLIGHT.json",
+    "evidence/r18/journal/R18_REGIONAL_JOURNAL_QA.json",
+    "evidence/r18/R18_JOURNAL_PROJECTION_ROOT_REVIEW.json",
+    "evidence/r18/R18_RETAINED_BROWSER_ASSERTIONS.json",
+    "evidence/r18/R18_COMBAT_AUDIO_QA_ROOT_REVIEW.json"
+  ],
+  "protected": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "legacy_ids_changed": false,
+    "player_data_reset": false,
+    "schema_version_changed": false,
+    "optional_save_metadata": "combatEvents v1 on active/completed battles; bounded64roots/32castsperroot; future unsupported versions rejected without backup downgrade",
+    "catalog_main": 220,
+    "catalog_side": 330,
+    "catalog_npc": 200,
+    "catalog_trials": 110,
+    "all550_quest_mechanical_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "all550_quest_mechanics_changed": false,
+    "prior220_main_text_changed": false,
+    "all200_NPC_records_changed": false,
+    "prior431_image_bytes_changed": false,
+    "gameplay_cost_reward_rng_changed": false,
+    "breakthrough_receipt_quote_and_AUTO_Qi_guard": "retained",
+    "historical_expected_fixture_hashes_changed": false
+  },
+  "assets": {
+    "status": "VERIFIED_LOCAL_BINDINGS_AND_BYTE_IDENTITY",
+    "logical_bindings": 3591,
+    "physical_images": 431,
+    "svg": 377,
+    "webp": 52,
+    "png": 2,
+    "fonts": 2,
+    "owner_hashes": 212,
+    "all_image_bytes_equal_R17_and_R15_decode": true,
+    "new_images_this_lot": 0,
+    "label_changes": 180,
+    "art_routing_changes": 0,
+    "summary": "evidence/r18/asset-inventory/R18_ASSET_IDENTITY_SUMMARY.json",
+    "inventory": "evidence/r18/asset-inventory/R18_RUNTIME_ASSET_INVENTORY.json.gz",
+    "actual_browser_decode": "NOT_EXECUTED_ON_THIS_SOURCE"
+  },
+  "story": {
+    "main_count": 220,
+    "authored_main": 220,
+    "side_count": 330,
+    "authored_side": 330,
+    "new_authored_side_this_lot": 180,
+    "retained_authored_side": 150,
+    "npc_count": 200,
+    "role_template_NPC_dialogues_remaining_at_this_source": 198,
+    "npc_narrative_acceptance": "IN_PROGRESS; next four-NPC component is separate and not part of R18.",
+    "all550_mechanics_unchanged": true,
+    "new_quest_or_npc_ids": 0,
+    "golden_policy": "Exact180 reviewed name/desc deltas validated before older90/60 proofs. Four old whole-state fixtures preserve30log-title changes plus one exact journal; two later fixtures retain journals without removal. All historical expected hashes remain immutable."
+  },
+  "audio": {
+    "cue_families": 9,
+    "type": "Original procedural earcons",
+    "enabled_by_default": false,
+    "shared_voice_cap": 4,
+    "preference": "Separate combat-audio-v1 account preference; existing UI audio control remains independent.",
+    "observation": "After successful selected-slot commit; strict journal owner/receipt/serial continuity, freshness and route/visibility guards.",
+    "suppression": [
+      "drafts",
+      "offline backlog",
+      "load/import/recovery history",
+      "wrong owner",
+      "duplicate or stale roots",
+      "hidden/paused/non-combat UI",
+      "unknown future or corrupt preferences"
+    ],
+    "limits": "Strike is an accepted action attempt, not a guaranteed hit/damage/death signal. No exact actor attribution, performance or physical-audibility claim."
+  },
+  "ci": {
+    "status": "BLOCKED_BY_AUTOMATIC_APPROVAL_REVIEW",
+    "native_site_development": "NO_NATIVE_CI_CONFIGURED",
+    "source_sha": "935d38f8d66cffc48350d21699ec318f304dde7d",
+    "target_exact_tree": "b288056b82934ea83e73a59ddd708c6ac71765c5",
+    "transport_branch": "development/site-compatible-r18-ci-import",
+    "target_branch": "development/site-compatible-r18-ci",
+    "verified_reuse_source": "74b7c483204a5b8cc953e831676b420b88140bf3",
+    "verified_reuse_tree": "564618c47a48682543ddfcad3b0c8bcdcad43d3a",
+    "method": "Exact missing Git objects in SHA-verified bounded chunks; strict index-pack and full native tree verification before a separate CI commit. No tracked source omission or other branch overwrite.",
+    "local_two_chunk_pilot": "PASS with reordered/truncated/byte-flipped negative controls; remote exact-source CI not yet executed.",
+    "old_r15_transport_attempt": "Historical unknown large-blob API outcome retained; superseded only if this complete import succeeds.",
+    "other_source_ci": "Parallel74b7 Node1296pass/1fail exactBeta minor17 rate comparison. Not this candidate CI; no oracle/runtime test weakened.",
+    "verified_chunks_uploaded": 2,
+    "total_prepared_chunks": 49,
+    "remote_refs_created": [],
+    "remote_source_commits_created": 0,
+    "ci_runs_started": 0,
+    "blocked_action": "github.create_blob: chunk 2, 180000 bytes",
+    "block_reason": "Automatic review requires explicit end-user authorization for this exact source payload and named private repository; broad GitHub/development authorization was not accepted.",
+    "destination": "nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+    "response": "Stopped without retry, alternate transfer or indirect importer; specific async authorization request is unanswered. Independent local/native work continues.",
+    "evidence": [
+      {
+        "path": "evidence/r18/ci-transfer/R18_GITHUB_TRANSFER_BLOCKED_CHECKPOINT.json",
+        "sha256": "b943f981ce28e9acf7de6b1fa30e3de796f42f5e71ce44938a6c5d680e1080a8"
+      },
+      {
+        "path": "evidence/r18/ci-transfer/LOCAL_TWO_CHUNK_PACK_PILOT.json",
+        "sha256": "817e93284b1689f3c4d0512d28afb8e82063950b5a23e5b38133c49c67b96bf4"
+      },
+      {
+        "path": "evidence/r18/ci-transfer/R18_GITHUB_IMPORT_ASSET_LANE_REVIEW.json",
+        "sha256": "8ae9cb9a4423bd7123b775c95a6772047b2d13048791d25c8d5ea89665c735a8"
+      }
+    ]
+  },
+  "release_status": {
+    "native_development_push": {
+      "status": "PENDING_FINAL_DOCS_PUSH",
+      "runtime_source_sha": "935d38f8d66cffc48350d21699ec318f304dde7d",
+      "expected_before": "87a00c668f3f3aceb11520442b9ddedca3a1cdf8",
+      "target": "development/site-compatible-r4",
+      "force_push": false,
+      "main_changed_by_this_work": false,
+      "publication": false
+    },
+    "official_site": "NOT_RELEASED; last observed v13/native main89f45f209d249941141a7fed73ecb0fa2028c831",
+    "preview": "BLOCKED_SHARED_MANAGED_LOCK_OWNERSHIP; no retry/stop or wrong-source Run",
+    "beta": "UNCHANGED_BY_THIS_WORK",
+    "main_stable_target_exception": "UNANSWERED; existing Site publishes protected native main and is registered STABLE"
+  },
+  "fallback": {
+    "status": "VERIFIED_SCOPED_LOCAL_AND_NEW_NATIVE_REF",
+    "source_sha": "fbd473bab4a3e9927c597ba8461e2989bf635555",
+    "branch": "development/site-r16-compatible-fallback",
+    "release_id": "0.4.27-site-r4-r16-fallback",
+    "full_node": {
+      "passed": 1329,
+      "failed": 0,
+      "skipped": 0
+    },
+    "worker_checks": 8497,
+    "packaged_files": 643,
+    "direct_runtime_sha256": "1bfee5b2a5ebb709a035200c52fe1abda698bb439ff24562c7ce847b236e6b9a",
+    "required_owner_files_identical": 16,
+    "previous_candidate_pure_reader_checks": 80,
+    "all550_quest_mechanics_220main_200NPC_110trials_retained": true,
+    "saved_progress_and_historical_journal_preserved": true,
+    "evidence": "evidence/r18/fallback/R18_REGIONAL_PROGRESS_READER_QA.json",
+    "catalog_evidence": "evidence/r17/fallback/R17_CATALOG_PRESENTATION_ONLY_QA.json",
+    "push_evidence": "evidence/r17/fallback/SITE_FALLBACK_PUSH_fbd473bab4a3.json",
+    "actual_browser": "NOT_EXECUTED",
+    "older_r15_fe5_fallback": "HistoricalR15only; do not assign losslessR16/R17journalcompatibility",
+    "restore_boundary": "SnapshotrecoverycanreusefuturetupleIDs; consumersreset/baseline on recovery/load/offline/import.",
+    "expected_audio_presentation_owner_differences": [
+      "dist/app.js",
+      "dist/ui/ui-audio.js"
+    ],
+    "R18_new_region_pure_reader_checks": 102,
+    "R18_new_region_fixtures": 6,
+    "presentation_rows_reverted_relative_to_R18": 330,
+    "audio_on_fallback": "New combat audio unavailable; no game state is removed. Browser preference retention remains unverified."
+  },
+  "gates": {
+    "A": "VERIFIED_SCOPED; historical exact A–F/200/300 crosswalk remains incomplete",
+    "B": "VERIFIED_SCOPED_NODE",
+    "C": "LOCAL_INTEGRATION_PASS; ACTUAL_BROWSER_BLOCKED",
+    "D": "SCOPED_COMPATIBILITY_NODE_PASS; ACTUAL_DB_ON_THIS_SOURCE_NOT_EXECUTED",
+    "E": "IN_PROGRESS_NATURAL_BALANCE_NOT_CERTIFIED",
+    "F": "BLOCKED_ACTUAL_BROWSER_PREVIEW_OWNERSHIP",
+    "G": "LOCAL1564_NODE_LINT_BUILD_WORKER_PASS; EXACT_GITHUB_CI_BLOCKED_BY_AUTOMATIC_APPROVAL_REVIEW",
+    "H": "BLOCKED_PREVIEW_AND_UNRESOLVED_OFFICIAL_MAIN_STABLE_EXCEPTION",
+    "I": "PENDING_NO_PRODUCTION_RELEASE"
+  },
+  "parallel_reconciliation": {
+    "original_combat_source": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+    "auto_item_correction": "eaeff34bb010114d68185d025280874ea45545e2",
+    "no_whole_branch_merge": true,
+    "source_of_new_reusable_git_objects": "Other-session GitHub tree verified read-only; only identical object hashes may be reused. No other-session ref is mutated.",
+    "R18_delta": "Six regional name/desc modules plus independent committed combat-audio observer/mixer; gameplay producer/reader remains unchanged."
+  },
+  "known_limits": [
+    "Actual160 main +14 retained UI audio +10 new combat audio browser groups are prepared but not executed.",
+    "Exact-source GitHub CI is blocked by automatic approval review of the specific source transfer. Two of49 chunks were uploaded before rejection; no new refs/source commits/import/CI. An async request names the exact repository, source and refs; unanswered.",
+    "No natural1/7/30/90/180/365/730/1095-day balance acceptance or physical-device CPU/heap/audio claim.",
+    "198 role-template NPC dialogues remain at this frozen source; four existing NPCs are being prepared separately for R19.",
+    "All400 acceptance and the historical exactA-F/200/300 mapping are not complete.",
+    "Site/main/STABLE publication exception and shared Preview ownership remain unanswered.",
+    "Post-freeze AUTO11 rare-output capacity counterexample confirmed on935: workflow can mark an action done while canonical gather remains pending. R19 targeted correction is being tested; no claim of global defect-free release readiness."
+  ],
+  "next_step": "Preserve935 for exact-source CI/Preview. Resume the stopped GitHub action only after its specific approval blocker is legitimately resolved and refs/source are reverified. Continue isolated R19 NPC dialogue and confirmed AUTO11 defect work. No production release until required gates and target authorization are satisfied."
+}

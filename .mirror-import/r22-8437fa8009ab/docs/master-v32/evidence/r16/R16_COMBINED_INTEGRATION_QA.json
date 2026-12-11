@@ -1,0 +1,64 @@
+{
+  "task_id": "SITE-R16-COMBINED-STORY-PRODUCER-INTEGRATION",
+  "status": "VERIFIED_SCOPED_NODE_FULL_GATE_PENDING",
+  "base_sha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "integrated_implementation_head": "debca1a16374168470d118ea241c552085c340cc",
+  "component_commits": [
+    "c17a3ea11c9955f6cde15056f9c51f4e6273570a",
+    "d443fc472d65ac6629b1907dae2f6f458b2a1e3e",
+    "4d2cec1e0527a6b9c9d46ed4b5ddaf78cd4309e1"
+  ],
+  "wrapper_merge": "Preserved both narrow village andforest wrappers plus all11main wrappers. No generator/mechanics changes.",
+  "strict_side_projection": {
+    "records": 60,
+    "all550_mechanics_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "all550_original_full_sha256": "889fbdf530a544e0f696689e4ce4b82ffd7d2930eeb04c8fa6c30e2bae901d61",
+    "all550_expected_with60text_sha256": "a428aaad63f5b254ce4ebcf6e055b1cb4d7c34a5faf4c49d1a3c47c096aa781d",
+    "method": "Independently import frozen R15 runtime and compare actual550 candidate records against exactly old+reviewed60name/desc; retain220main/270otherSide/all200NPC/110trials. Validate all60 before any old projection; existing immutable golden fixtures unchanged.",
+    "negative_controls": "Reject scopedtext/reward/goal, unrelatedmain/side, NPCdialogue and trialreward mutations; reject supplied malformed projection rows."
+  },
+  "optional_journal_projection": {
+    "delta_evidence": "R16_VILLAGE_COMBAT_JOURNAL_DELTA.json",
+    "full_state_diff_count": 31,
+    "quest_log_titles": 30,
+    "sole_other_path": "/c/journey/lastFight/combatEvents",
+    "root_count": 4,
+    "journal_sha256": "7b7f7e80e4209f8ff7da0a7eb1e8a6b8c0677fcda3124ccf0d81db03e3298b54",
+    "old_whole_state_oracle_unchanged": true,
+    "method": "Strict readSave, canonical journal validator, character/battle identity and exact independently measured4roots must match before removing this one field in the fixed synthetic whole-state oracle. No generic journal eraser. Full projected character/receipts/events equals old fixture.",
+    "negative_controls": "Missing/changed/foreign-owner journal rejected; unrelated stone balance remains changed and cannot be hidden."
+  },
+  "runtime_guard_adjustment": {
+    "path": "dist/game/site-master/forest-side-story-copy.js",
+    "change": "Use Object.hasOwn before selecting text, matching other bounded wrappers. Unknown __proto__/constructor and unrelated IDs preserve identity.",
+    "authored_text_payload_sha256_unchanged": "3571238d94e766c1ad1d0017ec13fc74e86e5a4c4af27739d1bc775732cb6d10",
+    "editorial_payload_unchanged": true
+  },
+  "validation": {
+    "first_combined": {
+      "tests": 71,
+      "pass": 70,
+      "fail": 1,
+      "skipped": 0,
+      "log": {
+        "file": "combined-side-first.tap",
+        "bytes": 130740,
+        "sha256": "e1e59c8f952863e82990f288b9ecf0ea93fb333c7fb3d8a6a4ea291861e93750"
+      }
+    },
+    "after_explicit_journal_adapter": {
+      "tests": 73,
+      "pass": 73,
+      "fail": 0,
+      "skipped": 0,
+      "log": {
+        "file": "combined-side-reviewed.tap",
+        "bytes": 21332,
+        "sha256": "cea9c8a7493c2a65757963a9b6b94d962b07faa0a064927c6656115a3e386d31"
+      }
+    },
+    "full_suite": "PENDING_QA_FREEZE",
+    "actual_browser": "NOT_EXECUTED; Preview ownership unresolved"
+  },
+  "historical_goldens": "No existing expected hash or pre-producer state fixture was regenerated; new files describe measured additions only."
+}

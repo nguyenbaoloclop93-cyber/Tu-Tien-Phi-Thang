@@ -1,0 +1,323 @@
+{
+  "taskId": "R20-NPC-UNION",
+  "status": "COMPLETED_COMPONENT_READY_FOR_PARENT_INTEGRATION",
+  "branch": "development/site-r20-npc-union",
+  "sourceBinding": {
+    "path": "docs/master-v32/evidence/r20-npc-union/FINAL_SOURCE_BINDING.json",
+    "bytes": 15975,
+    "sha256": "681854da2007e3a5e95bd5a343d029e9692c27c52ddbfa0a91a7b1cc7e49968d"
+  },
+  "baseSha": "3e2439111e1a1b553eff0924642a6793af61d1c9",
+  "testedRuntimeSha": "f89068edd431f777687a9b7bee8ee6ff73cf6f39",
+  "cherrySequence": [
+    {
+      "original": "50a5526e48ec8bef558827e18e1416fa8dc652a6",
+      "integrated": "3cd4519d2af14f9013d70721eb9f454152aca42a",
+      "conflicts": [
+        "dist/game/site-master/campaign-catalog.js"
+      ],
+      "resolvedBy": "Union existing NPC imports/maps only; retained all other HEAD catalog bytes."
+    },
+    {
+      "original": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+      "integrated": "5718a72a8f4d9aab8e77d37ba8fe93423159a282",
+      "conflicts": [
+        "dist/game/site-master/campaign-catalog.js"
+      ],
+      "resolvedBy": "Union existing NPC imports/maps only; retained all other HEAD catalog bytes."
+    },
+    {
+      "original": "b4ac82136ed4a233cc90d82fa897b01e8729b37f",
+      "integrated": "01c9e0553f6ce397d45034b2c2b5def1d1cc3f44",
+      "conflicts": [
+        "dist/game/site-master/campaign-catalog.js"
+      ],
+      "resolvedBy": "Union existing NPC imports/maps only; retained all other HEAD catalog bytes."
+    },
+    {
+      "original": "b195ea9878d19fb614acbab91d749aa9a0fefb2b",
+      "integrated": "f89068edd431f777687a9b7bee8ee6ff73cf6f39",
+      "conflicts": [
+        "dist/game/site-master/campaign-catalog.js"
+      ],
+      "resolvedBy": "Union existing NPC imports/maps only; retained all other HEAD catalog bytes."
+    }
+  ],
+  "scope": {
+    "fullNPCs": 200,
+    "newlyAuthoredNPCs": 194,
+    "changedDialogueLeaves": 388,
+    "unchangedR19NPCs": 4,
+    "unchangedSpecialNPCs": 2,
+    "fullNPCMetadataPreserved": 200,
+    "fullQuestRecordsPreserved": 550,
+    "areas": 55,
+    "enemies": 300,
+    "trials": 110,
+    "runtimeComponentModulesByteExact": 11,
+    "oldFixturesByteExact": 71,
+    "saveVersion": 8,
+    "database": "DB3",
+    "newStateFields": 0,
+    "canonicalCharacterProjectionChanged": false
+  },
+  "preservationProof": {
+    "path": "docs/master-v32/evidence/r20-npc-union/RUNTIME_UNION_EVIDENCE.json",
+    "bytes": 21426,
+    "sha256": "81fcb6b2b32666b764ee3aa5f27b3eb8d2983cc77c8b1b09afc160a3ff979efc"
+  },
+  "validation": {
+    "unadaptedHistoricalConsumers": {
+      "stage": "APPROVED_RUNTIME_UNION_BEFORE_HISTORICAL_GUARD_ADAPTATION",
+      "source": "f89068edd431f777687a9b7bee8ee6ff73cf6f39",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=1",
+        "--test-reporter=tap",
+        "--test-name-pattern=exact4NPC dialogue|central72 catalog|village community changes only|R20 catalog integrates exactly|late54 exact|R19 projection binds|Tong An is the existing",
+        "tests/site-village-npc-dialogue.test.js",
+        "tests/site-r20-central-npc-dialogue.test.js",
+        "tests/site-village-community-npc.test.js",
+        "tests/r20-north-sea-npc-dialogue.test.js",
+        "tests/site-r20-late-realms-npc.test.js",
+        "tests/site-r19-npc-integration.test.js",
+        "tests/site-npc-tong-an.test.js"
+      ],
+      "exitCode": 1,
+      "durationSeconds": 5.169944810999368,
+      "counts": {
+        "tests": 7,
+        "suites": 0,
+        "pass": 0,
+        "fail": 7,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "R20 catalog integrates exactly 54 dialogue-only NPC changes and retains all 550 quests",
+        "Tong An is the existing forest guide and retains his real once-only quest and full NPC contracts",
+        "R19 projection binds the immutable independent200NPC fixture and changes exactly the eight reviewed dialogue leaves",
+        "central72 catalog changes exactly144 dialogue strings and preserves128other NPCs plus200metadata/full550quests",
+        "late54 exact108strings preserve146otherNPCs, all200metadata,550quests,110trials,55areas and300enemies",
+        "village community changes only exact14 dialogue arrays and preserves entire200NPC and550quest records",
+        "exact4NPC dialogue payload changes only8strings and retains196others/200mechanics/all550quests"
+      ],
+      "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/unadapted-consumers.tap",
+      "rawSHA256": "efa0b3943e6498f1b743851ae2e5f02f2dc1ab3688f0c8df1f2ea04b6d738e95",
+      "qualification": "Runtime union already independently matches exact388 approved text leaves. These expected failures show historical views have not yet been adapted; they are not gameplay/data failures."
+    },
+    "firstDedicatedAttempt": {
+      "stage": "UNION_DEDICATED_FIRST_RUN",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/site-r20-npc-union.test.js"
+      ],
+      "exitCode": 1,
+      "durationSeconds": 61.21563590799997,
+      "counts": {
+        "tests": 23,
+        "suites": 0,
+        "pass": 21,
+        "fail": 2,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [
+        "ordered complete IDs, metadata, nested costs/effects and unknown fields are checked before any projection",
+        "component selection is explicit and rejects unknown, prototype and arbitrary keep-scope values"
+      ],
+      "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/union-negative-first.tap",
+      "rawSHA256": "c1c717382d57fca1b025d3b745c47964ef1e9a99dd22ffd92a7f5a7fc02e8708"
+    },
+    "guardCorrection": {
+      "cause": [
+        "Group key could be coerced from a one-element array.",
+        "Local deepStrictEqual accepted a changed prototype; explicit plain-tree validation was required."
+      ],
+      "fix": [
+        "Require an approved scalar string group.",
+        "Check plain object/array prototypes in all caller catalog trees before any projection."
+      ],
+      "runtimeImpact": "None; these changes harden the new QA guard only.",
+      "targetedResult": {
+        "stage": "GUARD_CORRECTION_TARGETED",
+        "command": [
+          "node",
+          "--test",
+          "--test-reporter=tap",
+          "--test-name-pattern=ordered complete IDs|component selection",
+          "tests/site-r20-npc-union.test.js"
+        ],
+        "exitCode": 0,
+        "durationSeconds": 3.9924743930005206,
+        "counts": {
+          "tests": 2,
+          "suites": 0,
+          "pass": 2,
+          "fail": 0,
+          "cancelled": 0,
+          "skipped": 0,
+          "todo": 0
+        },
+        "failedTitles": [],
+        "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/guard_correction_targeted.tap",
+        "rawSHA256": "5445e3b56c5f851488211d7c1c7d91d848d80da3ad5ebf5384ec9607e271ac29",
+        "helperSHA256": "c4ecc357e8e9df13cd2571dc301dfd959198f8c2ab98ec0dcec9730ebbc126fe",
+        "testSHA256": "cc8d03a168c3b9ec5a46bcadc56b260c8d88b493e6c9a98750e29cd2374da606"
+      }
+    },
+    "finalDedicated": {
+      "stage": "UNION_FINAL",
+      "command": [
+        "node",
+        "--test",
+        "--test-reporter=tap",
+        "tests/site-r20-npc-union.test.js"
+      ],
+      "exitCode": 0,
+      "durationSeconds": 9.40128815099888,
+      "counts": {
+        "tests": 23,
+        "suites": 0,
+        "pass": 23,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/union_final.tap",
+      "rawSHA256": "932103f1239b51f9d5a1761b14d622d5af89886eff3a554751d16999c677fc35",
+      "helperSHA256": "c4ecc357e8e9df13cd2571dc301dfd959198f8c2ab98ec0dcec9730ebbc126fe",
+      "testSHA256": "cc8d03a168c3b9ec5a46bcadc56b260c8d88b493e6c9a98750e29cd2374da606"
+    },
+    "affectedIntegration": {
+      "stage": "R20_UNION_AFFECTED_INTEGRATION",
+      "command": [
+        "node",
+        "--test",
+        "--test-concurrency=2",
+        "--test-reporter=tap",
+        "tests/r20-north-sea-npc-dialogue.test.js",
+        "tests/site-abyss-side-story-copy.test.js",
+        "tests/site-altar-side-story-copy.test.js",
+        "tests/site-battlefield-side-story-copy.test.js",
+        "tests/site-blackwolfking-portrait.test.js",
+        "tests/site-boss-portrait.test.js",
+        "tests/site-codex-entity-art.test.js",
+        "tests/site-ember-side-story-copy.test.js",
+        "tests/site-enemy-art-identity.test.js",
+        "tests/site-forest-side-story-copy.test.js",
+        "tests/site-forest-story-copy.test.js",
+        "tests/site-glacier-side-story-copy.test.js",
+        "tests/site-hydra-portrait.test.js",
+        "tests/site-mountain-side-story-copy.test.js",
+        "tests/site-mountain-story-copy.test.js",
+        "tests/site-npc-portrait.test.js",
+        "tests/site-npc-storyteller.test.js",
+        "tests/site-npc-tong-an.test.js",
+        "tests/site-quest-pins.test.js",
+        "tests/site-r15-browser-fixtures.test.js",
+        "tests/site-r16-side-integration.test.js",
+        "tests/site-r17-regional-side-integration.test.js",
+        "tests/site-r18-regional-side-integration.test.js",
+        "tests/site-r19-npc-integration.test.js",
+        "tests/site-r20-central-npc-dialogue.test.js",
+        "tests/site-r20-late-realms-npc.test.js",
+        "tests/site-sea-side-story-copy.test.js",
+        "tests/site-seven-chapter-copy.test.js",
+        "tests/site-shadow-side-story-copy.test.js",
+        "tests/site-valley-side-story-copy.test.js",
+        "tests/site-valley-story-copy.test.js",
+        "tests/site-village-community-npc.test.js",
+        "tests/site-village-npc-dialogue.test.js",
+        "tests/site-village-side-story-copy.test.js",
+        "tests/site-village-story-copy.test.js"
+      ],
+      "fileCount": 35,
+      "exitCode": 0,
+      "durationSeconds": 114.66271073899952,
+      "counts": {
+        "tests": 413,
+        "suites": 0,
+        "pass": 413,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      },
+      "failedTitles": [],
+      "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-union/affected-integration.tap",
+      "rawSHA256": "b06497323fae26b9b640a90f39a2de0a5988a00c6c055a0fe1eac52653f3dc61",
+      "helperSHA256": "c4ecc357e8e9df13cd2571dc301dfd959198f8c2ab98ec0dcec9730ebbc126fe",
+      "qualification": "All R19 focused and historical consumer files plus all four new component test files. Concurrency2 bounds fixture memory; no test filtering or skips."
+    },
+    "distinctPassingCases": 436,
+    "countQualification": "23 dedicated +413 disjoint affected cases; the targeted2 are part of23 and are not counted again.",
+    "skipped": 0,
+    "commandAssemblyNote": {
+      "path": "docs/master-v32/evidence/r20-npc-union/COMMAND_ASSEMBLY_NOTE.json",
+      "bytes": 373,
+      "sha256": "01d5d7fef7cc4dc56e389562563e280a1ee7e6cddcecd9b97007422ab1c9c175"
+    },
+    "fullSuite": "PENDING_PARENT",
+    "lintBuildWorker": "PENDING_PARENT",
+    "browserIndexedDB": "PENDING_PARENT",
+    "CI": "PENDING_PARENT",
+    "released": false
+  },
+  "independentReview": {
+    "status": "SCOPED_NO_BLOCKER_FOUND",
+    "receipt": {
+      "path": "docs/master-v32/evidence/r20-npc-union/R20_NPC_UNION_INDEPENDENT_REVIEW.json",
+      "bytes": 12616,
+      "sha256": "69bba600416c95b53c8f469bc74e5aa31a494a0b20b0db141762e9d81ec950e1"
+    },
+    "reviewDidNotRerunTests": true,
+    "runtimeCatalogProof": {
+      "path": "docs/master-v32/evidence/r20-npc-union/UNION_INDEPENDENT_RUNTIME_CATALOG_COMPARISON.json",
+      "bytes": 9882,
+      "sha256": "0f5aa5aa11348ad4b400190c858195f84c21d0ad1f7455b548178bbd20fde467"
+    },
+    "sourceProof": {
+      "path": "docs/master-v32/evidence/r20-npc-union/UNION_SOURCE_BINDING_REVIEW.json",
+      "bytes": 17302,
+      "sha256": "429d1d2cdc8961d9c8069f519f2e06ab2e14d484c4b55319f731593c721a0a60"
+    },
+    "fixtureProof": {
+      "path": "docs/master-v32/evidence/r20-npc-union/ALL_PRE_ADAPTER_FIXTURES_REVIEW.json",
+      "bytes": 10951,
+      "sha256": "15155caa5d3cb3fd30992ebbedb54585760c154ea30ff605947e854e1bb7e716"
+    }
+  },
+  "ownership": {
+    "integrationHelpers": "tests/helpers/r20-npc-union-contract.js",
+    "adaptedFiles": [
+      "tests/helpers/r20-central-npc-contract.js",
+      "tests/helpers/r20-late-realms-npc-contract.js",
+      "tests/helpers/r20-north-sea-npc-contract.js",
+      "tests/helpers/village-community-npc-contract.js",
+      "tests/helpers/village-npc-dialogue-contract.js",
+      "tests/r20-north-sea-npc-dialogue.test.js",
+      "tests/site-npc-tong-an.test.js",
+      "tests/site-r19-npc-integration.test.js",
+      "tests/site-r20-central-npc-dialogue.test.js"
+    ],
+    "dedicatedTest": "tests/site-r20-npc-union.test.js",
+    "runtimeEditsAfterCherries": [],
+    "canonicalFixtureHelpersModified": [],
+    "oldExpectedHashesChanged": false
+  },
+  "handoffBoundaries": [
+    "Use the four resolved component cherry-picks in order, followed by the separate union guard commit.",
+    "Root R20 can start from final R19 docs HEAD; frozen R19 runtime3e is the before-source for these proofs.",
+    "No release/cache metadata, main QA harness, Preview, protected ref, remote push or live Site changes by this task.",
+    "Runtime/gameplay and full-state trace projections are unchanged by the union guard commit.",
+    "Raw TAP is local only; structured results, hashes and independent review are committed."
+  ]
+}

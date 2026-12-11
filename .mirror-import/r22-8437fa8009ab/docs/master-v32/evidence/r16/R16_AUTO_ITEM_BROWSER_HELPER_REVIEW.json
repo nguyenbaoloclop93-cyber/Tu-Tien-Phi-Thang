@@ -1,0 +1,27 @@
+{
+  "taskId": "R16_AUTO_ITEM_BROWSER_HELPER_REVIEW",
+  "reviewer": "release_audit",
+  "status": "REVIEWED_NO_BLOCKER_IN_SCOPE",
+  "observedAt": "2026-12-11T06:15:03Z",
+  "helper": "/workspace/scratch/1f6a0ee39d00/site-combat-producer-compatible-r16/qa/r16-combat-auto-item-browser.js",
+  "helperSHA256": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54",
+  "identityNormalizerSource": "/workspace/scratch/1f6a0ee39d00/site-combat-producer-compatible-r16/qa/r15-combat-events-browser.js",
+  "identityNormalizerSourceSHA256": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44",
+  "groupsReviewed": 2,
+  "findings": [
+    "Live/manual characters warm through actual editSlot before baseline; canonical manual consume(..., true) has same timestamp.",
+    "Only fixture identities and explicitly declared optimization.automation/journal are normalized; canonical item debit, action count, ledger counts, ledger items and unchanged stones asserted separately. Remaining gameplay and expansion state compared in full.",
+    "direct-offline-flag distinguished from actual forceOffline settleSlot; repeated instant/endpoint claims current unchanged, not envelope no-write.",
+    "Identity normalizer checks root ID tuple before changing owner identity.",
+    "Budget rejection checks committed current unchanged and makes no claim about revision; late receipts.add abort checks entire envelope and missing operation receipt.",
+    "Retry must expose the same canonical root as aborted draft once; duplicate operation must never invoke the handler and keeps whole envelope unchanged.",
+    "Peer document raw read and previewImport round trip are included but not executed by this review."
+  ],
+  "testsRun": 0,
+  "browserRun": false,
+  "limitations": [
+    "Read-only source review, not actual IndexedDB execution.",
+    "The four retained producer groups were read only where needed for the shared normalizer; their complete acceptance is not claimed here.",
+    "Fixture enemies, stage and ordinary pill stocks are provisioned; not natural progression or performance evidence."
+  ]
+}

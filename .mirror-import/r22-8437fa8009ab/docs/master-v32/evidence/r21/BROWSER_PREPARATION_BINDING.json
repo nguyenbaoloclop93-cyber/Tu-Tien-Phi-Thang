@@ -1,0 +1,88 @@
+{
+  "task_id": "R21-BROWSER-PREPARATION-BINDING",
+  "status": "PREPARED_NOT_EXECUTED",
+  "base_sha": "97004699e4bcba1704c2f5ee59d73380964aac42",
+  "mutations": [
+    {
+      "file": "qa/site-r4-browser.mjs",
+      "old_sha256": "561f199bf7b7d7bb7e3a934f2c04d50ab85e7eba955f04083544493f3cc04353",
+      "new_sha256": "274c67ee828066dd522c1593c6c91b87f95f14554bdf335d147ff10e176868b1",
+      "inverse_label_substitution_byte_exact": true,
+      "syntax_check": "PASS",
+      "previous_harness_hash_attribution_corrected": true
+    },
+    {
+      "file": "qa/site-audio-browser.mjs",
+      "old_sha256": "20245e0d622080ace1c4d690beaa2b9eea053ea5883dd3d7b670561a9c127028",
+      "new_sha256": "a26afa8d3c3164dfd48e4e42b8b259e1e866a8e354cf333313c4c6e714485f96",
+      "inverse_label_substitution_byte_exact": true,
+      "syntax_check": "PASS"
+    }
+  ],
+  "retained_helper_files": [
+    {
+      "file": "qa/combat-audio-browser.mjs",
+      "sha256": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47"
+    },
+    {
+      "file": "qa/combat-audio-dashboard.mjs",
+      "sha256": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62"
+    },
+    {
+      "file": "qa/r14-breakthrough-browser.js",
+      "sha256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78"
+    },
+    {
+      "file": "qa/r15-browser-fixtures.js",
+      "sha256": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691"
+    },
+    {
+      "file": "qa/r15-combat-events-browser.js",
+      "sha256": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44"
+    },
+    {
+      "file": "qa/r16-combat-auto-item-browser.js",
+      "sha256": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54"
+    },
+    {
+      "file": "qa/r16-side-story-browser.js",
+      "sha256": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca"
+    },
+    {
+      "file": "qa/r16-side-story-fixtures.js",
+      "sha256": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb"
+    },
+    {
+      "file": "qa/r16-source-binding.js",
+      "sha256": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132"
+    },
+    {
+      "file": "qa/r17-side-story-browser.js",
+      "sha256": "18b1585c5d7ba6e558d9bdbb0f2d7151b086c66bb47b28b740d4d414e230416b"
+    },
+    {
+      "file": "qa/r17-side-story-fixtures.js",
+      "sha256": "9793d5737dd4ca37108f0488614599986e0f40a8530f82380f41ca621e15fb62"
+    },
+    {
+      "file": "qa/r18-side-story-browser.js",
+      "sha256": "09a6d9b1093ff742e4137addef37d50c482601bacd85b395ce0f4beddd60c401"
+    },
+    {
+      "file": "qa/r18-side-story-fixtures.js",
+      "sha256": "d11c0abebf2e941b960f18f5303c317e2b1103ec939af0ca9918797fa5c6b042"
+    }
+  ],
+  "groups": {
+    "main": 160,
+    "ui_audio": 14,
+    "combat_audio": 10,
+    "actual_executed": 0
+  },
+  "limits": [
+    "Only release labels and historical-source attribution changed; no new browser behavior assertion was added.",
+    "These prepared groups do not certify the new inventory estimate or four portraits.",
+    "Managed Preview ownership and exact-source CI remain unresolved; no preview/server/proxy was started."
+  ],
+  "post_full_node_metadata_correction": "The retained previous-harness hash now names actual R20. Reversing release labels and four historical-attribution fields reproduces the entire R20 harness byte-for-byte; syntax checked. No browser assertion or runtime changed."
+}

@@ -1,0 +1,34 @@
+{
+  "status": "CAPTURED_BEFORE_PRESENTATION_EDIT",
+  "sourceSha": "b9619a908037b8582b1ad622008315c7bd970851",
+  "runtimeDiffBeforeCapture": [],
+  "newPresentationModuleExisted": false,
+  "files": [
+    {
+      "path": "tests/fixtures/site-abyss-side-baseline.json",
+      "bytes": 19172,
+      "sha256": "9cb9ac8a37d35f075389bf2a4261ec29fe6d9071c81815fd260c83de3ad0767b"
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-canonical-before.json",
+      "bytes": 93279,
+      "sha256": "ebff31624ea44d6ee89637994f76bc689ea023d2da8c4d84211bcd2e4cd5aebd"
+    },
+    {
+      "path": "tests/helpers/abyss-side-story-fixture.js",
+      "bytes": 4354,
+      "sha256": "b4e2ed7111acf01f1974a566bbf72e4e6c03b358cf5a98adedb26f7c3a6ae827"
+    }
+  ],
+  "canonical": {
+    "claims": 30,
+    "rewardStones": 995,
+    "kills": 20,
+    "trialBattleReceipts": 9,
+    "priorMainProofs": 9,
+    "currentMainEnding": false,
+    "combatJournalRetained": true,
+    "finalHP": 5351
+  },
+  "provisioning": "Stage40, material100 and stones10000; prior objectives provisioned then canonically claimed. No current side objective was forged; ordinary existing stats, no synthetic gear or injected combat events. Pure Node only."
+}

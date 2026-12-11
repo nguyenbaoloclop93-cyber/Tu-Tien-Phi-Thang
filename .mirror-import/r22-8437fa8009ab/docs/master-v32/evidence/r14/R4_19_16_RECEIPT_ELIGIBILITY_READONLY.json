@@ -1,0 +1,260 @@
+{
+  "kind": "R4_19_16_READONLY_RECEIPT_ELIGIBILITY",
+  "status": "BLOCKED_ON_UNIVERSAL_BREAKTHROUGH_OWNER_RECEIPT_CONTRACT",
+  "sourceSHA": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+  "scope": "Read-only source and committed exact-contract extraction; no implementation, tests, Node preflight, browser or gameplay mutation.",
+  "spec": {
+    "id": "R4-19-16",
+    "name": "Hiệu ứng đột phá",
+    "source": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json",
+    "exactContract": {
+      "formula": "one animation on actual successful receipt, reduced-motion static summary; no extra popup",
+      "unlock": "break success",
+      "acceptance": {
+        "caseId": "TC-R4-19-16",
+        "givenWhenThen": "replay render not replay reward",
+        "guardCase": "Read/preview/render does not change gameplay state or grant reward.",
+        "testStatus": "NOT_RUN_GAME_QA",
+        "evidence": null
+      },
+      "dataContract": {
+        "semanticKey": "breakFx",
+        "typeProposal": "manifest",
+        "scope": "CATALOG",
+        "storagePolicy": "Not a new persisted player field; use owner scope."
+      },
+      "ui": "Glow/tóm tắt",
+      "costAndRewardPolicy": "No economy mutation from presentation/QA/catalog definition; actual effects owned by source action.",
+      "autoPolicy": "Visual only",
+      "offlinePolicy": "No offline gameplay action; display derived from committed state.",
+      "dependencies": [
+        "R4-01-07"
+      ],
+      "legacyMapping": {
+        "masterV3Scope": "R18,R06; UX-002",
+        "r200ExactId": null,
+        "r300ExactId": null,
+        "status": "PARTIAL_TOPIC_MAPPING",
+        "dedupRule": "reuse existing owner; do not create second handler or IDs. MERGED means delegate to owner in formula/dependencies."
+      },
+      "sourceTrace": {
+        "status": "PATH_AND_PREDECESSOR_SCOPE_ONLY",
+        "exactAnchor": null,
+        "sourceCandidates": [
+          {
+            "sha": "783f1c89a9573d199acda247ab352e025121b693",
+            "path": "dist/assets",
+            "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/assets",
+            "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+          },
+          {
+            "sha": "783f1c89a9573d199acda247ab352e025121b693",
+            "path": "dist/asset-manifest.json",
+            "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/asset-manifest.json",
+            "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+          },
+          {
+            "sha": "783f1c89a9573d199acda247ab352e025121b693",
+            "path": "dist/ui/icons.js",
+            "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/783f1c89a9573d199acda247ab352e025121b693/dist/ui/icons.js",
+            "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+          },
+          {
+            "sha": "752fbf90a3311b277dba637ae391ad3c1696ada7",
+            "path": "dist/assets",
+            "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/blob/752fbf90a3311b277dba637ae391ad3c1696ada7/dist/assets",
+            "evidence": "TREE_PATH_OBSERVED; semantic coverage not fully audited"
+          }
+        ],
+        "note": "Ánh xạ cấp module và chủ đề; cần đọc handler/test cụ thể trước sửa."
+      }
+    },
+    "dependency": {
+      "id": "R4-01-07",
+      "source": "docs/master-v32/evidence/R4_SEMANTIC_01_10_R3.json",
+      "exactContract": {
+        "unlock": "đủ quote và ngoài trận",
+        "gameplayRuleAndFormula": "prepare/attempt/stabilize là FSM của một lần đột phá; attempt gọi ledger cũ một lần, stabilize không trao thêm realm",
+        "dataContract": {
+          "semanticKey": "breakPhase",
+          "typeProposal": "enum",
+          "scope": "PROPOSED_OPTIONAL",
+          "storagePolicy": "Existing owner adapter or optional additive field only after v8/DB3 reader+writer audit. Never grant on import."
+        },
+        "costAndRewardPolicy": "No implicit new rewards; any mutation uses actual catalog quote, exact input lots and one receipt; unresolved cost disables candidate. Formula governs output/limit.",
+        "ui": "3 bước nhỏ, bỏ popup lặp",
+        "autoPolicy": "Chỉ attempt theo handler cũ, không auto retry khi chặn",
+        "offlinePolicy": "Only existing action opt-in and legacy cap, same validation and receipt; otherwise unavailable offline. No new scheduler.",
+        "dependencies": [
+          "R4-01-06"
+        ],
+        "acceptance": {
+          "caseId": "TC-R4-01-07",
+          "givenWhenThen": "attempt cùng tx 2 lần chỉ tăng 1 cấp, Qi dư giữ",
+          "guardCase": "Invalid unlock/ownership/reserve/revision or repeated transaction: reject or idempotent result, no extra debit/grant. Synthetic fixture only.",
+          "testStatus": "NOT_RUN_GAME_QA",
+          "evidence": null
+        }
+      },
+      "reviewedOwnerGap": "Define persistence and retry ownership for a unified breakPhase before adding another FSM."
+    }
+  },
+  "conclusion": "No currently universal typed, durable successful-breakthrough receipt was found. The current manual action exposes a committed boolean, while automation can perform several attempts in one committed interval. Generic save revisions are durable transaction identity, but cannot independently classify or enumerate successful breakthrough events. Do not drive the animation from logs, playback or snapshot level differences.",
+  "candidates": [
+    {
+      "owner": "dist/game/engine.js breakthrough",
+      "lines": [
+        166,
+        221
+      ],
+      "data": "Returns boolean true for novice, minor and major success; false for failed major attempt; throws before blocked actions. No receipt ID, monotonic attempt serial or typed result is returned.",
+      "eligibility": "Boolean after fulfilled manual commit proves that action success, not a durable event identity."
+    },
+    {
+      "owner": "dist/app.js mutate and break action",
+      "lines": [
+        263,
+        276,
+        471,
+        474
+      ],
+      "data": "mutate awaits settleSlot, remembers committed c and returns only r.value.result. A manual break receives the boolean and invokes an existing notification. r.revision is retained only when slot inspection is active.",
+      "eligibility": "Narrow future manual-only adapter could pair an explicit successful break result with the committed DB revision without a player save field. This is a new presentation/transaction owner contract, not an existing universal receipt."
+    },
+    {
+      "owner": "dist/game/storage.js editSlot; dist/game/settle.js settleSlot",
+      "lines": [
+        348,
+        394
+      ],
+      "data": "Current envelope has monotonic revision and an optional operationId receipt store. Standard app mutate passes editSlot directly without an operationId. settleSlot exposes the final transaction result and may commit more than one slice.",
+      "eligibility": "Account + slot + committed revision is durable transaction identity only. No typed action ownership or one-event-per-success guarantee can be inferred."
+    },
+    {
+      "owner": "dist/game/pham-gioi/cultivation-records.js",
+      "lines": [
+        16,
+        25,
+        63,
+        73
+      ],
+      "data": "Optional phamGioi observation records successes/failures and at/from-stage/from-level/success/cost history, at most60 rows. No receipt or per-row serial; not present for every character.",
+      "eligibility": "Useful optional observability; not an all-owner receipt. Timestamp/history index/hash cannot be promoted to a guaranteed unique event ID."
+    },
+    {
+      "owner": "dist/game/optimization/automation.js AUTO-02; budget.js executeBudgeted; state.js appendJournal",
+      "lines": [
+        41,
+        46,
+        61,
+        88,
+        97,
+        101
+      ],
+      "data": "AUTO-02 calls canonical breakthrough. executeBudgeted counts an executed operation and appends a journal entry whether its returned success boolean is true or false. Journal has serial IDs but only type/title/detail strings; the returned boolean is not retained as a structured journal outcome.",
+      "eligibility": "Journal ID cannot be mapped to successful break without prohibited text inference; AUTO-02 count includes failed attempts."
+    },
+    {
+      "owner": "dist/game/engine.js cultivateLegacy",
+      "lines": [
+        308,
+        362
+      ],
+      "data": "Several successful breakthroughs can occur in a single time slice/transaction, including repeated same-time attempts, bounded by601 iterations.",
+      "eligibility": "DB revision alone cannot enumerate those individual events. A source-owned event/ordinal contract is required for full scope."
+    },
+    {
+      "owner": "dist/game/adventure.js log; dist/ui/ui-assistance.js characterUiEvents",
+      "lines": [
+        16,
+        111,
+        125
+      ],
+      "data": "Logs are at/type/text. UI derives notice IDs from at|type|text and classifies success/category using Vietnamese message regexes. It checks previous state, but is not a canonical receipt producer.",
+      "eligibility": "Explicitly unsuitable for the requested receipt-based animation. Do not reuse log IDs or battle playback fingerprints as success identities."
+    },
+    {
+      "owner": "dist/ui/pham-gioi-package-e.js; dist/app.js rawNotify/stylePrefs",
+      "lines": [
+        59,
+        73,
+        106,
+        118
+      ],
+      "data": "Existing celebration is for achievement notices; reduced-motion, motion preference and performance/economy presentation settings already exist.",
+      "eligibility": "Reusable presentation guards only; not evidence that R4-19-16 is already implemented."
+    }
+  ],
+  "requiredOwnerDecisionBeforeImplementation": [
+    "Define the typed successful-breakthrough event supplied by the real producer, including one stable identity per committed success and success/failure semantics for novice/minor/major/manual/legacy AUTO/AUTO-02.",
+    "Publish the event to presentation only after strict-reader validation and successful commit. Rolled-back drafts, failed attempts, preview/import/read/recovery and callbacks replayed from receipts must not emit it.",
+    "If a schema-free adapter is chosen, specify whether account/character/committed revision plus a producer-supplied ordinal is the identity, and how multiple interval successes, transient event delivery and reload suppression work. Do not infer the ordinal from free text/history order.",
+    "Do not silently certify a manual-only after-commit effect as the full R4-19-16 dependency contract."
+  ],
+  "presentationGuardsAfterOwnerContractExists": [
+    "Scope consumption to the authenticated account and current character; recheck scope/selection/owner status after asynchronous commit and before presentation. Discard stale callbacks on route/character/account transitions.",
+    "Show only while the document is visible and focused and the relevant current surface exists; do not queue animation for background/offline historical events. A committed static summary may be rendered without animation.",
+    "Mark a supplied receipt consumed before starting animation. Re-render, repeated callback and late completion may not restart it; no mutation of character, RNG, wallet, progression or gameplay clocks.",
+    "Hydration, reload, import, recovery, writer takeover and readonly synchronization establish a non-playing baseline. A bounded UI-only preference bookmark may persist consumed owner receipts if its owner and versioning policy are defined; never add a player save/schema field for the visual.",
+    "Respect prefers-reduced-motion, ctx.motion/no-motion, explicit performance economy and the existing presentationProfile effects preference. Reduced mode displays a static inline success summary; no extra modal or duplicated reward/notification.",
+    "Do not use paintBattleLine, playback speed, logs, timestamps alone, history positions or level-difference heuristics to generate success identity."
+  ],
+  "executedTests": 0,
+  "browserRuns": 0,
+  "runtimeEdits": 0,
+  "fullAcceptanceCertified": false,
+  "sourceArtifacts": [
+    {
+      "path": "dist/game/engine.js",
+      "sha256": "6d3faae3d7d9b18a6a5042fc538d1e1255369c63aff1907064d8dfa64beafafc"
+    },
+    {
+      "path": "dist/game/adventure.js",
+      "sha256": "779fd73ecda7563e14c70141b38c378b12f822211545513ea82b4e1f41e02c34"
+    },
+    {
+      "path": "dist/game/settle.js",
+      "sha256": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c"
+    },
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "d82625dc17551c9fa5a8ac0b6db3125950650b3530c86f5f968fc6d5448b571a"
+    },
+    {
+      "path": "dist/game/pham-gioi/cultivation-records.js",
+      "sha256": "38c4b76556df1bb8dace1ba0ac26279069ad2f7706ccfbc9f98dbd90b72c88b9"
+    },
+    {
+      "path": "dist/game/optimization/automation.js",
+      "sha256": "68934ab6b93a25aab4d977bba2c5b2884070c513e723730a2acd495c9942c1f3"
+    },
+    {
+      "path": "dist/game/optimization/budget.js",
+      "sha256": "8c6e9af76314f0df1e3f76d0a519d1f0dfae91a233358974cf647ea5df72df05"
+    },
+    {
+      "path": "dist/game/optimization/state.js",
+      "sha256": "d5714bb96b0bfab402498ac46ebd66b7baa4567a7541dc19f1c455762f76490b"
+    },
+    {
+      "path": "dist/ui/ui-assistance.js",
+      "sha256": "87fcca75aa6d2b804f4ecdee5048c9a659758bea098dd6e62381ca2705b9368e"
+    },
+    {
+      "path": "dist/ui/pham-gioi-package-e.js",
+      "sha256": "4e4c29f78393831c0b48c764e6f00761ca8154abe9da69edbf1f9887e4961eb2"
+    },
+    {
+      "path": "dist/app.js",
+      "sha256": "63dd2d9caaad46c13767d45ef26617068da58a3a3f2488b44e57a8086f8adddc"
+    },
+    {
+      "path": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json",
+      "sha256": "59d26f129d484973cb77476916a425995008b50dba3a2aed67d2c2f412e0d7c5"
+    },
+    {
+      "path": "docs/master-v32/evidence/R4_SEMANTIC_01_10_R3.json",
+      "sha256": "402847aaaa025d12c0e97b92db9eb025e2bb9c37cd9539ff43281d2d7bf06491"
+    }
+  ]
+}

@@ -1,0 +1,402 @@
+{
+  "taskId": "SITE-R17-MOUNTAIN-SIDE-01",
+  "project": "Tu Tiên Phi Thăng",
+  "status": "COMPONENT_VERIFIED_INTEGRATION_PENDING",
+  "baseSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceBinding": "Exact source hashes below; final Git commit contains this evidence and tested source. No release claim.",
+  "branch": "development/site-mountain-side-story-r17",
+  "scope": {
+    "realm": 2,
+    "areaId": "mountain",
+    "canonicalAreaName": "Thanh Vân Sơn",
+    "firstId": "master.quest.02.side.01",
+    "lastId": "master.quest.02.side.30",
+    "count": 30,
+    "allowedFields": [
+      "nameVi",
+      "desc"
+    ],
+    "oldTitlePolicy": "shared sideNames template",
+    "oldDescriptionsPresent": 0,
+    "newTitles": 30,
+    "newDescriptions": 30,
+    "noNewQuestIds": true,
+    "noNewMechanics": true
+  },
+  "runtimeFiles": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 5494,
+      "sha256": "b4d05add6dcc359a7bcbf28b600c94b5367223bc1e8101b086d644db82fd3ad0"
+    },
+    {
+      "path": "dist/game/site-master/mountain-side-story-copy.js",
+      "bytes": 9030,
+      "sha256": "3a769b1764b84668830e66c6c8a2affac24a608d2e8f6412b7552c40288d7126"
+    }
+  ],
+  "ownedValidationFiles": [
+    {
+      "path": "tests/fixtures/site-mountain-side-baseline.json",
+      "bytes": 19367,
+      "sha256": "378ea57712ac5f9c69358ebd7085855823e9bf14a1a1c3dc13e7afc6ae2b6bba"
+    },
+    {
+      "path": "tests/fixtures/site-mountain-side-canonical-before.json",
+      "bytes": 64148,
+      "sha256": "f5010b15d2c3b3f4757a30adb2de3ba7f9255768ee43420bc6f5c3ae2de9747f"
+    },
+    {
+      "path": "tests/helpers/mountain-side-story-contract.js",
+      "bytes": 2847,
+      "sha256": "d119a2840ae45482165c4f9c69412e2cfc6b7348f769713dacc0f7832e55f65a"
+    },
+    {
+      "path": "tests/helpers/mountain-side-story-fixture.js",
+      "bytes": 4395,
+      "sha256": "5b8b0fd371ec5116e0fd08e98954a30c7c43b96d347fe4eb7e7c515dcf55e911"
+    },
+    {
+      "path": "tests/site-mountain-side-story-copy.test.js",
+      "bytes": 14507,
+      "sha256": "e392a3503b94534764175e04258c0ffd19c4e721d5dcdf4a1975c0cc68fceb16"
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "dist/game/site-master/campaign.js",
+      "bytes": 9449,
+      "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "bytes": 20938,
+      "sha256": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/mountain-story-copy.js",
+      "bytes": 5159,
+      "sha256": "23c372ec05c886fac3fadd184133cb2530df7e8d40f7e6905d1ebc16bdb1ede2",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/world-catalog.js",
+      "bytes": 9193,
+      "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/combat.js",
+      "bytes": 44121,
+      "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/engine.js",
+      "bytes": 39704,
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "bytes": 42114,
+      "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "bytes": 10481,
+      "sha256": "1aecd0000e9c93e57b952f4090fee05a769f781514769ad17abcdc0e10754cc9",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/systems.js",
+      "bytes": 28227,
+      "sha256": "2ed6d8f61ac1cb824a76646701c445ff80327704f422a70d6dc664e8342dccf1",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/ui/campaign-views.js",
+      "bytes": 7343,
+      "sha256": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 38818,
+      "sha256": "59fefa03be2b7e83efcefcdbb4793261efa89fe4441bd23b751bef11021c8d8c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/sw.js",
+      "bytes": 26178,
+      "sha256": "79a82c396589df8bcd9dea84a39a331d043072531511ed5d62d4d69e45870e73",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/release.json",
+      "bytes": 2559,
+      "sha256": "2d4367ec62a54ebdb906aa3b0439b72a25060e4740f37f389672acd49c9a7f0b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/helpers/seven-chapter-contract.js",
+      "bytes": 4055,
+      "sha256": "4fd2d344f7b66f50c464a3da76748f6773def7151309fbe3f7946e8f8cc28381",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/helpers/mountain-story-contract.js",
+      "bytes": 2371,
+      "sha256": "f9a3e53ea47dc68a8fa70e7c5474fb672e983b7f37c5eaed23afbd2539a07662",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/fixtures/site-mountain-story-baseline.json",
+      "bytes": 12210,
+      "sha256": "98f2675aba005bd3b139d2341e6371818bc2ab78311b1e0f9b96043fa7898f81",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "baseline": {
+    "capturedBeforeCatalogWrapper": true,
+    "fixtures": [
+      {
+        "path": "tests/fixtures/site-mountain-side-baseline.json",
+        "bytes": 19367,
+        "sha256": "378ea57712ac5f9c69358ebd7085855823e9bf14a1a1c3dc13e7afc6ae2b6bba"
+      },
+      {
+        "path": "tests/fixtures/site-mountain-side-canonical-before.json",
+        "bytes": 64148,
+        "sha256": "f5010b15d2c3b3f4757a30adb2de3ba7f9255768ee43420bc6f5c3ae2de9747f"
+      }
+    ],
+    "actualCalls": "visit/talk/startBattle/advance/startWorldTrial/claimCampaignQuest; prior chapters use provisioned objectives with canonical claims",
+    "syntheticSetup": {
+      "stage": 40,
+      "material": {
+        "id": "mat05",
+        "count": 100
+      },
+      "initialStones": "10000",
+      "previousChapters": [
+        0,
+        1
+      ]
+    },
+    "naturalProgressionCertified": false
+  },
+  "preservation": {
+    "gameplayQuestRows": 550,
+    "mainQuestFullRows": 220,
+    "outsideSideFullRows": 300,
+    "npcFullRows": 200,
+    "trialsFullRows": 110,
+    "areaFullRows": 55,
+    "enemyFullRows": 300,
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "schemaChanged": false,
+    "unknownCharacterFieldPreserved": true,
+    "rawEnvelopeImportPreviewPure": true,
+    "actualBattleKills": 20,
+    "actualTrialBattles": 9,
+    "canonicalSideClaims": 30,
+    "canonicalSideRewardStones": 435,
+    "duplicateClaimsTested": 30,
+    "wholeStateDiffCount": 30,
+    "wholeStateDiffPaths": "c.logs.N.text only",
+    "projectionRequiresApprovedTitlesExactSuffixAndExactly30Changes": true,
+    "newChapter2EndingProof": false
+  },
+  "deliveryGuards": {
+    "realKey": "mat05",
+    "rows": 5,
+    "validSaveCases": [
+      "insufficient count",
+      "journey.locked via markItem",
+      "journey.bagStars via markItem favorite",
+      "Master reserve6 when surplus5",
+      "OPT reserve6 when surplus5"
+    ],
+    "exactBoundaryReserve": 5,
+    "allRejectionsFullStateNoChange": true,
+    "allAcceptedDebitsExact": true,
+    "rngPreserved": true,
+    "invalidTradeFavoriteIsNegativeReaderTestOnly": true
+  },
+  "ui": {
+    "runtimeChanged": false,
+    "actualCampaignPanel": true,
+    "descriptionOnceActiveAndHistory": true,
+    "rendererPure": true,
+    "oldHtmlParityExceptApprovedText": true,
+    "hostileStringsEscapedInActualRendererBody": true,
+    "actualControllerClaims": 30,
+    "strictDraftWriter": true,
+    "actualIndexedDB": false
+  },
+  "commands": {
+    "baseline": "node --test --test-reporter=tap tests/site-mountain-side-story-copy.test.js (before wrapper)",
+    "focused": "node --test --test-reporter=tap tests/site-mountain-side-story-copy.test.js",
+    "affected": "node --test --test-reporter=tap tests/site-mountain-side-story-copy.test.js tests/master-campaign.test.js tests/site-campaign-receipts.test.js tests/site-story-endpoints.test.js",
+    "historical": "node --test --test-reporter=tap tests/site-mountain-story-copy.test.js",
+    "lint": "npm run lint"
+  },
+  "testLogs": [
+    {
+      "file": "baseline-before-wrapper.tap",
+      "localOnly": true,
+      "bytes": 9619,
+      "sha256": "8694c1e1c8d7dc64bc873d6637748d0fa7e2e775aec7e4e51573b09f1797c2f0",
+      "role": "historical draft baseline; UI realm fixture corrected before final comparison",
+      "summary": {
+        "tests": 13,
+        "pass": 9,
+        "fail": 4,
+        "skipped": 0,
+        "duration_ms": 1312.830709
+      },
+      "reporter": "spec"
+    },
+    {
+      "file": "baseline-final-before-wrapper.tap",
+      "localOnly": true,
+      "bytes": 11498,
+      "sha256": "74d18d7f7daf5a783ade737498b4e3fcc79502c44531437b5cb4b16d51763f0e",
+      "role": "final before-wrapper baseline; missing authored runtime text",
+      "summary": {
+        "tests": 13,
+        "pass": 9,
+        "fail": 4,
+        "skipped": 0,
+        "duration_ms": 2062.74099
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "candidate-focused.tap",
+      "localOnly": true,
+      "bytes": 3800,
+      "sha256": "66ba8504ff5a0acfb661263cdc709ef87dfa38808f3d10089ad3863ebae7da37",
+      "role": "candidate focused",
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 4075.990969
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "affected.tap",
+      "localOnly": true,
+      "bytes": 10170,
+      "sha256": "d521ee3cd8428555aeb13609f7ea20afe2d1c7f98ca340bfa6e6ec6a32cdcac8",
+      "role": "candidate affected; includes focused",
+      "summary": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 1921.941441
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "historical-main-contract.tap",
+      "localOnly": true,
+      "bytes": 3187,
+      "sha256": "6a2ae633c61e485625c0f511dc022deca9ea90e06ecc8b2265dbaff02be96b4e",
+      "role": "existing main contract; root projection pending",
+      "summary": {
+        "tests": 6,
+        "pass": 5,
+        "fail": 1,
+        "skipped": 0,
+        "duration_ms": 724.947746
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "lint.log",
+      "localOnly": true,
+      "bytes": 286,
+      "sha256": "e2d9d093b29ac25514611ed6625ffce85ee37c910bd7d01705b1ced448fd000b",
+      "role": "source lint",
+      "summary": {},
+      "reporter": "text"
+    }
+  ],
+  "lint": {
+    "status": "PASS",
+    "modules": 363,
+    "relativeImports": 1251
+  },
+  "editorialReview": {
+    "status": "VERIFIED_SCOPED_READ_ONLY",
+    "reviewer": "root",
+    "sampleCount": 6,
+    "total": 30,
+    "sampleIds": [
+      "master.quest.02.side.04",
+      "master.quest.02.side.06",
+      "master.quest.02.side.15",
+      "master.quest.02.side.17",
+      "master.quest.02.side.23",
+      "master.quest.02.side.29"
+    ],
+    "blockingFindings": [],
+    "receipt": {
+      "path": "docs/master-v32/evidence/mountain-side-r17/ROOT_EDITORIAL_REVIEW.json",
+      "bytes": 1963,
+      "sha256": "92282ea3c4c9b81ed8111338f0fb9afa823aea1290b98c79aacbd60bb5be2721"
+    }
+  },
+  "evidence": [
+    {
+      "path": "docs/master-v32/evidence/mountain-side-r17/BASELINE_SOURCE_BINDING.json",
+      "bytes": 1970,
+      "sha256": "f3ccaf48a5679f4ecaf84a33ddf378552423979dad7abf747d339f1541fd79b6"
+    },
+    {
+      "path": "docs/master-v32/evidence/mountain-side-r17/CANONICAL_TARGETS.json",
+      "bytes": 130560,
+      "sha256": "587c30d3dfcb38634e17e73334166ee36046986e0931f914937b9da7bdc66de3"
+    },
+    {
+      "path": "docs/master-v32/evidence/mountain-side-r17/CANONICAL_BEFORE_AFTER_DELTA.json",
+      "bytes": 7911,
+      "sha256": "8daa0efa2613de63c3c9468239dbf4bf1bf4dfcd3634ebfda95227ceb9b463a4"
+    }
+  ],
+  "integration": {
+    "status": "PENDING",
+    "owner": "root",
+    "historicalContractFailure": {
+      "test": "mountain text preserves550 mechanical records,530 full outside records,40 earlier authored main quests and200 NPCs",
+      "anchor": "tests/helpers/seven-chapter-contract.js:assertSevenChapterPreservation",
+      "assertion": "all410 outside records retained",
+      "cause": "approved30 mountain side presentation delta is included in immutable historical full-record hash",
+      "currentResult": "5 PASS /1 FAIL",
+      "expectedGoldenChanged": false
+    },
+    "needed": [
+      "Extend independently verified common side-text projection to the third region; keep all old goldens unchanged",
+      "If combat producer is present, prove exact optional final-battle journal delta before normalizing that field in new canonical full-state fixture",
+      "Run combined Node/build/cache/browser against final immutable integration source"
+    ],
+    "browser": "PENDING",
+    "build": "PENDING_ROOT",
+    "release": "NOT_RELEASED"
+  },
+  "provenanceNotes": [
+    "Draft baseline UI loop selected realm0; corrected to realm2 with visible-row count5/30 before final baseline and before wrapper. First log retained locally.",
+    "No raw log files committed. Log hashes and named outcomes are retained in this structured report.",
+    "Only this region30 was authored; outside300 side records are preserved, not certified authored."
+  ]
+}

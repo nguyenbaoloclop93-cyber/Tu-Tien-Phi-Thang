@@ -1,0 +1,20 @@
+{
+  "source_sha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "note": "Full detailed structured reports are stored once as lossless gzip. Decompress to the named JSON file to inspect/reproduce; summary and original handoff preserve both original and compressed hashes. No raw browser log is added.",
+  "files": [
+    {
+      "stored": "R15_RUNTIME_ASSET_INVENTORY.json.gz",
+      "restores": "R15_RUNTIME_ASSET_INVENTORY.json",
+      "restored_bytes": 4786654,
+      "restored_sha256": "1dfc6e14cb66745849f39e2c2eb4967bb96ea1597ecf246de71fa1d5e91158fa",
+      "compression": "gzip; exact original JSON bytes"
+    },
+    {
+      "stored": "R15_ASSET_DECODE_SAFETY.json.gz",
+      "restores": "R15_ASSET_DECODE_SAFETY.json",
+      "restored_bytes": 285050,
+      "restored_sha256": "6271b1df19c0ea15b5d019a7100f70c7f258904c370041e09a32e968baac1958",
+      "compression": "gzip; exact original JSON bytes"
+    }
+  ]
+}

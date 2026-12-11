@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "taskId": "HYDRA-R13-INDEPENDENT-VISUAL-REVIEW",
+  "reviewedAtUtc": "2026-12-11T04:58:02.448665+00:00",
+  "reviewer": "assets agent",
+  "status": "PASS_SCOPED_ORIGINAL_AND_256_VIEW",
+  "target": {
+    "id": "hydra",
+    "name": "Tam Đầu Huyền Xà",
+    "catalogPath": "dist/game/world.js",
+    "catalogSHA256": "197fff4f0881eaf82a4d8a4513a9e80f9cadc1fabc43e8a5b24f896b4f361039",
+    "verifiedLore": "Ba đầu dùng ba dòng linh khí, thay nhau phun nọc và đóng băng bờ đầm.",
+    "skills": "venom frost sunder",
+    "element": "thuy",
+    "role": "caster"
+  },
+  "viewed": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-hydra-art-r13/art-source/master-r4/hydra-v1.png",
+      "sha256": "5d4c13566813f4a09260ba33c28bae80a1ec0cde33ab33b7c83abcc09bd81340",
+      "size": [
+        1254,
+        1254
+      ],
+      "status": "VIEWED"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/site-hydra-art-r13/dist/assets/enemies/hydra-v1.webp",
+      "sha256": "9d09f585cc06e23db7087f85326f01705553b9a2ab1d354fba76612cd6c47e76",
+      "size": [
+        256,
+        256
+      ],
+      "status": "VIEWED"
+    }
+  ],
+  "observations": [
+    "Exactly three distinct serpent heads remain visible.",
+    "Coiled body and neck silhouettes remain coherent at256.",
+    "Green poison on left and pale frost on right align with the verified catalog description.",
+    "Marsh setting, muted green-gold palette and fantasy treatment fit the existing portrait direction.",
+    "No visible blocking artifact in the viewed original or256 derivative."
+  ],
+  "limits": {
+    "frame32": "NOT_REVIEWED",
+    "frame64": "NOT_REVIEWED",
+    "browserRender": "PENDING",
+    "cropOrFallback": "PENDING",
+    "visualApprovalIsNotGameplayOrReleaseCertification": true
+  },
+  "sourceMutated": false,
+  "imageGeneratedByReviewer": false
+}

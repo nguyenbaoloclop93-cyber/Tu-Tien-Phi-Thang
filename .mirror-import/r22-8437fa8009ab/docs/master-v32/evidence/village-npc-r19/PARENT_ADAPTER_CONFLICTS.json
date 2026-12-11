@@ -1,0 +1,48 @@
+{
+  "status": "EXPECTED_PARENT_ADAPTER_BLOCKER_CONFIRMED_AT_BASE",
+  "candidateAffected": {
+    "tests": 46,
+    "passed": 44,
+    "failed": 2,
+    "skipped": 0,
+    "durationMs": 1957.267768
+  },
+  "pristineBaseControl": {
+    "worktree": "/workspace/scratch/1f6a0ee39d00/site-r18-regional-browser-qa",
+    "observedHEAD": "adf9cb60b2eee58ab8c3e277edbe44cb6f2d8dec",
+    "runtimeEquivalentSource": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+    "runtimeDifference": [],
+    "tests": 10,
+    "passed": 8,
+    "failed": 2,
+    "durationMs": 594.566226
+  },
+  "sameFailures": [
+    {
+      "file": "tests/site-npc-portrait.test.js",
+      "name": "the original dedicated portrait references an actual Site NPC and its once-only dialogue quest"
+    },
+    {
+      "file": "tests/site-npc-storyteller.test.js",
+      "name": "the two original portraits remain immutable while additional bindings require real NPCs"
+    }
+  ],
+  "sameAssertion": "outside460 including prior60 authored side rows",
+  "actualHashBothRuns": "4ed677f62668b359ea223fc18a7901090f73f934eb0a888db804e07ee351f4b9",
+  "expectedHistoricalHashBothRuns": "7d109c99f844bfbaad817ac2640df705dc7cf102ad47e250738fff3227e0e804",
+  "reason": "Component starts on parent-provided runtime1ac28e46 before parent R18 strict regional QA adapter; the same two tests already reject the newly authored180side rows on this pristine runtime. This failure occurs before any NPC200 hash comparison.",
+  "furtherRequired": "After parent regional adapter, integrate the new strict4dialogue projection before historical NPC200 checks. Existing golden values must remain unchanged.",
+  "modifiedOldTestsOrHelpers": false,
+  "logs": [
+    {
+      "localOnly": "/workspace/scratch/1f6a0ee39d00/release-audit/village-npc-r19/affected.log",
+      "bytes": 9818,
+      "sha256": "77bfb94e5140d30693197f4233280942268b28db0660cd7b5982f6ed8ef61ea0"
+    },
+    {
+      "localOnly": "/workspace/scratch/1f6a0ee39d00/release-audit/village-npc-r19/retained-art-baseline-at-1ac.log",
+      "bytes": 5649,
+      "sha256": "d085b4bfb258daf31db1111d11925ddc042da553fbace0b7ea800f48c785f27a"
+    }
+  ]
+}

@@ -1,0 +1,2414 @@
+{
+  "taskId": "R4-05-20",
+  "status": "BROWSER_MEASUREMENT_COMPLETE_SCOPED",
+  "fullR4AcceptanceCertified": false,
+  "releaseStatus": "NOT_RELEASED",
+  "sourceSHA": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+  "componentScope": "Actual fully visible synthetic combat-grid benchmark plus blank rAF controls; no runtime or player-data writes",
+  "rawReport": {
+    "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-stress/actual/R4_05_20_2026-12-11T05-19-56-227Z_01cc571d.json",
+    "bytes": 1616459,
+    "sha256": "d509416a7078953191189641ef18237b2b2de03b1a66606c5550d2c65c241347",
+    "immutable": true
+  },
+  "startedAt": "2026-12-11T05:14:45.409Z",
+  "endedAt": "2026-12-11T05:19:56.044Z",
+  "userTimeZone": "Asia/Saigon",
+  "startedLocal": "2026-12-11T12:14:45.409000+07:00",
+  "endedLocal": "2026-12-11T12:19:56.044000+07:00",
+  "caseCount": 6,
+  "simulationMs": 270000,
+  "wallWindowMs": 271397.45000000263,
+  "blankControlWallMs": 30259.758000000013,
+  "device": {
+    "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "platform": "Linux",
+    "hardwareConcurrency": 8,
+    "deviceMemoryGiB": 4,
+    "screen": {
+      "width": 1364,
+      "height": 1024
+    },
+    "devicePixelRatio": 1,
+    "physicalMobile": "NOT_VERIFIED"
+  },
+  "cadence": {
+    "engineMs": 1000,
+    "renderMs": 1000,
+    "style": "Actual combat content/sidebar/topbar/mobileNav generators and master-art lifecycle, full QA innerHTML replacement; production incremental app patch/leases/DB are not running"
+  },
+  "integrity": {
+    "browserSourceUnchanged": true,
+    "serverSourceUnchanged": true,
+    "sourceGitStart": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+    "sourceGitEnd": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+    "runtimeDigest": "fb05ea809407de74b5ea7aaa7d802740cea4e660e35ca27192b235e5f383e603",
+    "helperDigest": "79376fdca77bfffbbbb0733d675f446d6c8c957af84a28fa0739fc6786a4988c",
+    "bindingFullDistFileCount": 625,
+    "packagedGameFiles": 623,
+    "runtimeManifestFiles": 622,
+    "fullTreeExtrasBeyondPackaged": [
+      "server/index.js",
+      ".openai/hosting.json"
+    ],
+    "runtimeEqualToFirstRun": true,
+    "dirtyRuntimeStart": "",
+    "dirtyRuntimeEnd": "",
+    "helperFiles": [
+      {
+        "path": "fixtures.js",
+        "bytes": 10875,
+        "sha256": "8f274a523ceaf3538550d82093d79eebb4f84168a87ed6e213ca65ec1d68057e"
+      },
+      {
+        "path": "frame.html",
+        "bytes": 741,
+        "sha256": "75e3cf42d8a34d1e8306f0e1c0b3a093222bb73386c5c7469c4167259c7b78cd"
+      },
+      {
+        "path": "index.html",
+        "bytes": 2615,
+        "sha256": "a9734228dbad23cbb153759844b7435fe0cf0338bdd64d5a5b4247f5954ef853"
+      },
+      {
+        "path": "runner.js",
+        "bytes": 24407,
+        "sha256": "27daa298dd8537ee85c47e9a83fb96073b14ba8535f72c5033b94684feeba646"
+      },
+      {
+        "path": "server.mjs",
+        "bytes": 6475,
+        "sha256": "3ae7172d0f2945bc4b89e995f8cbc569bab314b1813f6f830ad66a7622871181"
+      }
+    ]
+  },
+  "visibleGridPreflight": {
+    "status": "PASS",
+    "outsideMeasuredWindows": true,
+    "freshSyntheticFixture": true,
+    "engineTicks": 0,
+    "warmup": {
+      "warmupMs": 1000,
+      "decodeTimeoutMs": 10000,
+      "images": 0,
+      "decodedPortraitsReady": 0,
+      "brokenImages": [],
+      "visibility": {
+        "frameRect": {
+          "left": 124,
+          "top": 61.15625,
+          "right": 501,
+          "bottom": 875.15625,
+          "width": 377,
+          "height": 814
+        },
+        "gridRect": {
+          "left": 52,
+          "top": 217.96875,
+          "right": 308,
+          "bottom": 585.96875,
+          "width": 256,
+          "height": 368
+        },
+        "safeBox": {
+          "left": 0,
+          "top": 60,
+          "right": 360,
+          "bottom": 744
+        },
+        "nativeCount": 20,
+        "allNativeCellsVisible": true,
+        "cellBounds": {
+          "left": 52,
+          "top": 217.96875,
+          "right": 308,
+          "bottom": 585.96875
+        },
+        "scroll": {
+          "element": "html",
+          "top": 638,
+          "left": 0
+        },
+        "deepOcclusionChecked": true
+      }
+    }
+  },
+  "guards": {
+    "spawnAndAoe": {
+      "status": "PASS",
+      "scope": "Synthetic valid-save actual scheduler, no hook substitution",
+      "initial": {
+        "active": true,
+        "aliveNative": 20,
+        "activeNative": 20,
+        "hostileSummons": 0,
+        "livingHostiles": 20,
+        "cap": 20,
+        "groupLimit": 20,
+        "elapsed": 0,
+        "actions": 0,
+        "instanceIds": [
+          "hostile:0",
+          "hostile:1",
+          "hostile:2",
+          "hostile:3",
+          "hostile:4",
+          "hostile:5",
+          "hostile:6",
+          "hostile:7",
+          "hostile:8",
+          "hostile:9",
+          "hostile:10",
+          "hostile:11",
+          "hostile:12",
+          "hostile:13",
+          "hostile:14",
+          "hostile:15",
+          "hostile:16",
+          "hostile:17",
+          "hostile:18",
+          "hostile:19"
+        ],
+        "summonIds": [],
+        "casts": {}
+      },
+      "fullCap": {
+        "active": true,
+        "aliveNative": 20,
+        "activeNative": 20,
+        "hostileSummons": 0,
+        "livingHostiles": 20,
+        "cap": 20,
+        "groupLimit": 20,
+        "elapsed": 900,
+        "actions": 1,
+        "instanceIds": [
+          "hostile:0",
+          "hostile:1",
+          "hostile:2",
+          "hostile:3",
+          "hostile:4",
+          "hostile:5",
+          "hostile:6",
+          "hostile:7",
+          "hostile:8",
+          "hostile:9",
+          "hostile:10",
+          "hostile:11",
+          "hostile:12",
+          "hostile:13",
+          "hostile:14",
+          "hostile:15",
+          "hostile:16",
+          "hostile:17",
+          "hostile:18",
+          "hostile:19"
+        ],
+        "summonIds": [],
+        "casts": {}
+      },
+      "afterAoe": {
+        "active": true,
+        "aliveNative": 19,
+        "activeNative": 19,
+        "hostileSummons": 0,
+        "livingHostiles": 19,
+        "cap": 20,
+        "groupLimit": 20,
+        "elapsed": 1200,
+        "actions": 6,
+        "instanceIds": [
+          "hostile:0",
+          "hostile:1",
+          "hostile:2",
+          "hostile:3",
+          "hostile:4",
+          "hostile:5",
+          "hostile:6",
+          "hostile:7",
+          "hostile:8",
+          "hostile:9",
+          "hostile:10",
+          "hostile:11",
+          "hostile:12",
+          "hostile:13",
+          "hostile:14",
+          "hostile:15",
+          "hostile:16",
+          "hostile:17",
+          "hostile:18",
+          "hostile:19"
+        ],
+        "summonIds": [],
+        "casts": {
+          "master.skill.enemy.004": 1,
+          "master.skill.character.002": 1
+        }
+      },
+      "afterSpawn": {
+        "active": true,
+        "aliveNative": 19,
+        "activeNative": 19,
+        "hostileSummons": 1,
+        "livingHostiles": 20,
+        "cap": 20,
+        "groupLimit": 20,
+        "elapsed": 2200,
+        "actions": 24,
+        "instanceIds": [
+          "hostile:0",
+          "hostile:1",
+          "hostile:2",
+          "hostile:3",
+          "hostile:4",
+          "hostile:5",
+          "hostile:6",
+          "hostile:7",
+          "hostile:8",
+          "hostile:9",
+          "hostile:10",
+          "hostile:11",
+          "hostile:12",
+          "hostile:13",
+          "hostile:14",
+          "hostile:15",
+          "hostile:16",
+          "hostile:17",
+          "hostile:18",
+          "hostile:19"
+        ],
+        "summonIds": [
+          "summon/1"
+        ],
+        "casts": {
+          "master.skill.enemy.004": 1,
+          "master.skill.character.002": 1,
+          "master.skill.enemy.003": 1,
+          "master.skill.enemy.009": 1,
+          "master.skill.enemy.001": 1,
+          "master.skill.enemy.008": 1
+        }
+      },
+      "damagedSlots": [
+        1,
+        2
+      ],
+      "sampledCheckpoints": 43,
+      "maxLivingHostiles": 20,
+      "fullCapNoSummonMpOrCooldown": true,
+      "fixtureEdits": [
+        "Provisioned existing stage, ledger HP, skill ownership and earned battle unlock",
+        "Enemy HP 1000000",
+        "Hero nextP 1200ms before the run",
+        "One non-focus native HP=1 after the full-cap observation"
+      ]
+    },
+    "rewardOnce": {
+      "status": "PASS",
+      "storage": "In-memory strict writer, never IndexedDB",
+      "win": true,
+      "kills": 20,
+      "rewardShares": 20,
+      "uniqueRewardShares": 20,
+      "receiptOccurrences": 1,
+      "sameTimestampWholeStateEqual": true,
+      "reloadWholeStateEqual": true,
+      "paidReceiptReplayWholeStateEqual": true,
+      "earnedStones": "42",
+      "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+    }
+  },
+  "cases": [
+    {
+      "count": 1,
+      "durationMs": 30000,
+      "status": "MEASURED",
+      "startedAt": "2026-12-11T05:15:02.924Z",
+      "endedAt": "2026-12-11T05:15:32.955Z",
+      "wallDurationMs": 30031.50000000056,
+      "simulationDurationMs": 30000,
+      "foregroundThroughout": true,
+      "viewport": {
+        "cssWidth": 375,
+        "cssHeight": 812,
+        "devicePixelRatio": 1,
+        "classification": "CSS viewport in iframe, not a physical-device claim"
+      },
+      "warmup": {
+        "warmupMs": 1000,
+        "decodeTimeoutMs": 10000,
+        "images": 0,
+        "decodedPortraitsReady": 0,
+        "brokenImages": [],
+        "visibility": {
+          "frameRect": {
+            "left": 124,
+            "top": 61.15625,
+            "right": 501,
+            "bottom": 875.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 357.96875,
+            "right": 308,
+            "bottom": 446.96875,
+            "width": 256,
+            "height": 89
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 1,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 357.96875,
+            "right": 100,
+            "bottom": 446.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 498,
+            "left": 0
+          },
+          "deepOcclusionChecked": true
+        }
+      },
+      "rafCallbackRateHz": 16.227869950450017,
+      "visibility": {
+        "policy": "Every rAF checks parent iframe and every native cell bounds, clipping and CSS visibility; warmup and each rendered tick additionally hit-test cell corners/centers for occlusion",
+        "samples": 488,
+        "minimumFullyVisibleNative": 1,
+        "final": {
+          "frameRect": {
+            "left": 124,
+            "top": 101.15625,
+            "right": 501,
+            "bottom": 915.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 357.96875,
+            "right": 308,
+            "bottom": 446.96875,
+            "width": 256,
+            "height": 89
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 1,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 357.96875,
+            "right": 100,
+            "bottom": 446.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 498,
+            "left": 0
+          },
+          "deepOcclusionChecked": false
+        },
+        "rafGuardWorkMs": {
+          "count": 488,
+          "min": 0.09999999962747097,
+          "mean": 0.43422131146281406,
+          "p50": 0.39999999944120646,
+          "p95": 0.7999999998137355,
+          "p99": 1.6000000005587935,
+          "max": 4.2000000001862645,
+          "total": 211.89999999385327
+        },
+        "deepRenderedTickChecks": 30
+      },
+      "synchronousWorkMs": {
+        "engineMs": {
+          "count": 30,
+          "min": 1.099999999627471,
+          "mean": 2.1166666666356226,
+          "p50": 1.7999999998137355,
+          "p95": 3.8999999994412065,
+          "p99": 5.1000000005587935,
+          "max": 5.1000000005587935,
+          "total": 63.49999999906868
+        },
+        "validationMs": {
+          "count": 30,
+          "min": 2.1000000005587935,
+          "mean": 3.356666666734964,
+          "p50": 3,
+          "p95": 5.300000000745058,
+          "p99": 6.400000000372529,
+          "max": 6.400000000372529,
+          "total": 100.70000000204891
+        },
+        "resetMs": {
+          "count": 30,
+          "min": 0,
+          "mean": 0.006666666641831398,
+          "p50": 0,
+          "p95": 0.09999999962747097,
+          "p99": 0.09999999962747097,
+          "max": 0.09999999962747097,
+          "total": 0.19999999925494194
+        },
+        "resetValidationMs": {
+          "count": 30,
+          "min": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "total": 0
+        },
+        "generationMs": {
+          "count": 30,
+          "min": 3.1000000005587935,
+          "mean": 5.030000000012418,
+          "p50": 4.2000000001862645,
+          "p95": 8,
+          "p99": 8.5,
+          "max": 8.5,
+          "total": 150.90000000037253
+        },
+        "domMs": {
+          "count": 30,
+          "min": 2.8999999994412065,
+          "mean": 4.349999999906868,
+          "p50": 4,
+          "p95": 7.7999999998137355,
+          "p99": 8.5,
+          "max": 8.5,
+          "total": 130.49999999720603
+        },
+        "layoutMs": {
+          "count": 30,
+          "min": 5.3999999994412065,
+          "mean": 6.92000000004967,
+          "p50": 6.5,
+          "p95": 10,
+          "p99": 10.700000000186265,
+          "max": 10.700000000186265,
+          "total": 207.60000000149012
+        },
+        "alignmentMs": {
+          "count": 30,
+          "min": 0.09999999962747097,
+          "mean": 0.2666666665735344,
+          "p50": 0.20000000018626451,
+          "p95": 0.6999999992549419,
+          "p99": 0.7999999998137355,
+          "max": 0.7999999998137355,
+          "total": 7.999999997206032
+        },
+        "visibilityMs": {
+          "count": 30,
+          "min": 1.2000000001862645,
+          "mean": 1.6733333334016303,
+          "p50": 1.5,
+          "p95": 2.599999999627471,
+          "p99": 2.599999999627471,
+          "max": 2.599999999627471,
+          "total": 50.20000000204891
+        }
+      },
+      "processCPU": {
+        "status": "NOT_AVAILABLE",
+        "reason": "No browser process CPU counter is exposed to this QA page"
+      },
+      "cyclesStarted": 1,
+      "naturalBattleEndings": [],
+      "resetCount": 0,
+      "maxLivingHostiles": 1,
+      "renderedActiveNativeRange": [
+        1,
+        1
+      ],
+      "capBreaches": 0,
+      "maximumDocumentOverflowPx": -15,
+      "frameIntervalsMs": {
+        "count": 487,
+        "min": 16.5,
+        "mean": 61.6223819301848,
+        "p50": 16.69999999999709,
+        "p95": 33.400000000001455,
+        "p99": 1016.5,
+        "max": 1016.5,
+        "total": 30010.1
+      },
+      "synchronousRenderWorkMs": {
+        "count": 30,
+        "min": 11.700000000186265,
+        "p50": 15.599999999627471,
+        "p95": 22.0,
+        "p99": 24.40000000037253,
+        "max": 24.40000000037253,
+        "mean": 16.299999999968957,
+        "total": 488.9999999990687
+      },
+      "synchronousAllLabeledWorkMs": {
+        "count": 30,
+        "min": 17.5,
+        "p50": 22.700000000186265,
+        "p95": 30.40000000037253,
+        "p99": 34.5,
+        "max": 34.5,
+        "mean": 23.71999999995654,
+        "total": 711.5999999986961
+      },
+      "heap": {
+        "start": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 20107931,
+          "totalJSHeapSize": 24911603,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "end": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 21095121,
+          "totalJSHeapSize": 32952237,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "retainedHeapComparison": "NOT_VERIFIED; no GC control or matched V050 baseline"
+      },
+      "longTasks": {
+        "supported": true,
+        "count": 1,
+        "durationsMs": {
+          "count": 1,
+          "min": 58,
+          "p50": 58,
+          "p95": 58,
+          "p99": 58,
+          "max": 58,
+          "mean": 58.0,
+          "total": 58
+        },
+        "names": [
+          "same-origin-ancestor"
+        ]
+      },
+      "longAnimationFrames": {
+        "supported": true,
+        "count": 0
+      }
+    },
+    {
+      "count": 1,
+      "durationMs": 60000,
+      "status": "MEASURED",
+      "startedAt": "2026-12-11T05:15:33.975Z",
+      "endedAt": "2026-12-11T05:16:34.008Z",
+      "wallDurationMs": 60025.300000000185,
+      "simulationDurationMs": 60000,
+      "foregroundThroughout": true,
+      "viewport": {
+        "cssWidth": 375,
+        "cssHeight": 812,
+        "devicePixelRatio": 1,
+        "classification": "CSS viewport in iframe, not a physical-device claim"
+      },
+      "warmup": {
+        "warmupMs": 1000,
+        "decodeTimeoutMs": 10000,
+        "images": 0,
+        "decodedPortraitsReady": 0,
+        "brokenImages": [],
+        "visibility": {
+          "frameRect": {
+            "left": 124,
+            "top": 101.15625,
+            "right": 501,
+            "bottom": 915.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 357.96875,
+            "right": 308,
+            "bottom": 446.96875,
+            "width": 256,
+            "height": 89
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 1,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 357.96875,
+            "right": 100,
+            "bottom": 446.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 498,
+            "left": 0
+          },
+          "deepOcclusionChecked": true
+        }
+      },
+      "rafCallbackRateHz": 9.082803503128986,
+      "visibility": {
+        "policy": "Every rAF checks parent iframe and every native cell bounds, clipping and CSS visibility; warmup and each rendered tick additionally hit-test cell corners/centers for occlusion",
+        "samples": 546,
+        "minimumFullyVisibleNative": 1,
+        "final": {
+          "frameRect": {
+            "left": 124,
+            "top": 101.15625,
+            "right": 501,
+            "bottom": 915.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 357.96875,
+            "right": 308,
+            "bottom": 446.96875,
+            "width": 256,
+            "height": 89
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 1,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 357.96875,
+            "right": 100,
+            "bottom": 446.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 498,
+            "left": 0
+          },
+          "deepOcclusionChecked": false
+        },
+        "rafGuardWorkMs": {
+          "count": 546,
+          "min": 0.10000000055879354,
+          "mean": 0.6496336996186893,
+          "p50": 0.40000000037252903,
+          "p95": 1.7000000001862645,
+          "p99": 5.2000000001862645,
+          "max": 10.400000000372529,
+          "total": 354.69999999180436
+        },
+        "deepRenderedTickChecks": 60
+      },
+      "synchronousWorkMs": {
+        "engineMs": {
+          "count": 60,
+          "min": 1.2000000001862645,
+          "mean": 4.488333333314707,
+          "p50": 2.599999999627471,
+          "p95": 10.599999999627471,
+          "p99": 36.10000000055879,
+          "max": 36.10000000055879,
+          "total": 269.2999999988824
+        },
+        "validationMs": {
+          "count": 60,
+          "min": 1.900000000372529,
+          "mean": 4.914999999990687,
+          "p50": 3.6000000005587935,
+          "p95": 10.099999999627471,
+          "p99": 18.200000000186265,
+          "max": 18.200000000186265,
+          "total": 294.8999999994412
+        },
+        "resetMs": {
+          "count": 60,
+          "min": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "total": 0
+        },
+        "resetValidationMs": {
+          "count": 60,
+          "min": 0,
+          "mean": 0,
+          "p50": 0,
+          "p95": 0,
+          "p99": 0,
+          "max": 0,
+          "total": 0
+        },
+        "generationMs": {
+          "count": 60,
+          "min": 3,
+          "mean": 7.963333333314707,
+          "p50": 5,
+          "p95": 23.100000000558794,
+          "p99": 26.899999999441206,
+          "max": 26.899999999441206,
+          "total": 477.7999999988824
+        },
+        "domMs": {
+          "count": 60,
+          "min": 3.099999999627471,
+          "mean": 7.015000000052775,
+          "p50": 4.7999999998137355,
+          "p95": 19.90000000037253,
+          "p99": 27.799999999813735,
+          "max": 27.799999999813735,
+          "total": 420.9000000031665
+        },
+        "layoutMs": {
+          "count": 60,
+          "min": 5.099999999627471,
+          "mean": 11.306666666672875,
+          "p50": 8.299999999813735,
+          "p95": 30.699999999254942,
+          "p99": 35,
+          "max": 35,
+          "total": 678.4000000003725
+        },
+        "alignmentMs": {
+          "count": 60,
+          "min": 0.09999999962747097,
+          "mean": 0.475,
+          "p50": 0.2999999998137355,
+          "p95": 0.6000000005587935,
+          "p99": 9.700000000186265,
+          "max": 9.700000000186265,
+          "total": 28.5
+        },
+        "visibilityMs": {
+          "count": 60,
+          "min": 1.199999999254942,
+          "mean": 2.601666666722546,
+          "p50": 1.7999999998137355,
+          "p95": 6.2999999998137355,
+          "p99": 19,
+          "max": 19,
+          "total": 156.10000000335276
+        }
+      },
+      "processCPU": {
+        "status": "NOT_AVAILABLE",
+        "reason": "No browser process CPU counter is exposed to this QA page"
+      },
+      "cyclesStarted": 1,
+      "naturalBattleEndings": [],
+      "resetCount": 0,
+      "maxLivingHostiles": 1,
+      "renderedActiveNativeRange": [
+        1,
+        1
+      ],
+      "capBreaches": 0,
+      "maximumDocumentOverflowPx": -15,
+      "frameIntervalsMs": {
+        "count": 545,
+        "min": 16.5,
+        "mean": 110.09816513761467,
+        "p50": 16.69999999999709,
+        "p95": 1016.4000000000087,
+        "p99": 1016.5,
+        "max": 1033.1000000000058,
+        "total": 60003.49999999999
+      },
+      "synchronousRenderWorkMs": {
+        "count": 60,
+        "min": 12.099999999627471,
+        "p50": 17.0,
+        "p95": 58.200000000186265,
+        "p99": 78.90000000037253,
+        "max": 78.90000000037253,
+        "mean": 26.28500000004036,
+        "total": 1577.1000000024214
+      },
+      "synchronousAllLabeledWorkMs": {
+        "count": 60,
+        "min": 17.200000000186265,
+        "p50": 26.700000000186265,
+        "p95": 83.5,
+        "p99": 138.2000000011176,
+        "max": 138.2000000011176,
+        "mean": 38.7650000000683,
+        "total": 2325.900000004098
+      },
+      "heap": {
+        "start": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 15625213,
+          "totalJSHeapSize": 32972753,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "end": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 19286434,
+          "totalJSHeapSize": 41520806,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "retainedHeapComparison": "NOT_VERIFIED; no GC control or matched V050 baseline"
+      },
+      "longTasks": {
+        "supported": true,
+        "count": 20,
+        "durationsMs": {
+          "count": 20,
+          "min": 53,
+          "p50": 80,
+          "p95": 132,
+          "p99": 148,
+          "max": 148,
+          "mean": 86.2,
+          "total": 1724
+        },
+        "names": [
+          "same-origin-ancestor"
+        ]
+      },
+      "longAnimationFrames": {
+        "supported": true,
+        "count": 0
+      }
+    },
+    {
+      "count": 10,
+      "durationMs": 30000,
+      "status": "MEASURED",
+      "startedAt": "2026-12-11T05:16:35.034Z",
+      "endedAt": "2026-12-11T05:17:05.442Z",
+      "wallDurationMs": 30422.408000000563,
+      "simulationDurationMs": 30000,
+      "foregroundThroughout": true,
+      "viewport": {
+        "cssWidth": 375,
+        "cssHeight": 812,
+        "devicePixelRatio": 1,
+        "classification": "CSS viewport in iframe, not a physical-device claim"
+      },
+      "warmup": {
+        "warmupMs": 1000,
+        "decodeTimeoutMs": 10000,
+        "images": 0,
+        "decodedPortraitsReady": 0,
+        "brokenImages": [],
+        "visibility": {
+          "frameRect": {
+            "left": 124,
+            "top": 101.15625,
+            "right": 501,
+            "bottom": 915.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 310.96875,
+            "right": 308,
+            "bottom": 492.96875,
+            "width": 256,
+            "height": 182
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 10,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 310.96875,
+            "right": 308,
+            "bottom": 492.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 545,
+            "left": 0
+          },
+          "deepOcclusionChecked": true
+        }
+      },
+      "rafCallbackRateHz": 10.39705976414204,
+      "visibility": {
+        "policy": "Every rAF checks parent iframe and every native cell bounds, clipping and CSS visibility; warmup and each rendered tick additionally hit-test cell corners/centers for occlusion",
+        "samples": 317,
+        "minimumFullyVisibleNative": 10,
+        "final": {
+          "frameRect": {
+            "left": 124,
+            "top": 101.15625,
+            "right": 501,
+            "bottom": 915.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 310.96875,
+            "right": 308,
+            "bottom": 492.96875,
+            "width": 256,
+            "height": 182
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 10,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 310.96875,
+            "right": 308,
+            "bottom": 492.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 545,
+            "left": 0
+          },
+          "deepOcclusionChecked": false
+        },
+        "rafGuardWorkMs": {
+          "count": 317,
+          "min": 0.19999999925494194,
+          "mean": 0.4567823344195256,
+          "p50": 0.40000000037252903,
+          "p95": 0.7999999998137355,
+          "p99": 1.099999999627471,
+          "max": 5.2000000001862645,
+          "total": 144.8000000109896
+        },
+        "deepRenderedTickChecks": 30
+      },
+      "synchronousWorkMs": {
+        "engineMs": {
+          "count": 30,
+          "min": 1.5,
+          "mean": 3.9933333333271244,
+          "p50": 3.7999999998137355,
+          "p95": 7.7000000001862645,
+          "p99": 8.399999999441206,
+          "max": 8.399999999441206,
+          "total": 119.79999999981374
+        },
+        "validationMs": {
+          "count": 30,
+          "min": 2.300000000745058,
+          "mean": 4.569999999987583,
+          "p50": 3.5,
+          "p95": 8.5,
+          "p99": 22.5,
+          "max": 22.5,
+          "total": 137.09999999962747
+        },
+        "resetMs": {
+          "count": 30,
+          "min": 0,
+          "mean": 0.02666666666045785,
+          "p50": 0,
+          "p95": 0.30000000074505806,
+          "p99": 0.39999999944120646,
+          "max": 0.39999999944120646,
+          "total": 0.7999999998137355
+        },
+        "resetValidationMs": {
+          "count": 30,
+          "min": 0,
+          "mean": 0.15,
+          "p50": 0,
+          "p95": 2.1000000005587935,
+          "p99": 2.3999999994412065,
+          "max": 2.3999999994412065,
+          "total": 4.5
+        },
+        "generationMs": {
+          "count": 30,
+          "min": 3.099999999627471,
+          "mean": 4.556666666641831,
+          "p50": 3.8999999994412065,
+          "p95": 8.5,
+          "p99": 11.299999999813735,
+          "max": 11.299999999813735,
+          "total": 136.69999999925494
+        },
+        "domMs": {
+          "count": 30,
+          "min": 3.900000000372529,
+          "mean": 4.933333333302289,
+          "p50": 4.2999999998137355,
+          "p95": 8.799999999813735,
+          "p99": 11.799999999813735,
+          "max": 11.799999999813735,
+          "total": 147.99999999906868
+        },
+        "layoutMs": {
+          "count": 30,
+          "min": 5.7000000001862645,
+          "mean": 7.2033333333209155,
+          "p50": 6.7999999998137355,
+          "p95": 11.200000000186265,
+          "p99": 11.700000000186265,
+          "max": 11.700000000186265,
+          "total": 216.09999999962747
+        },
+        "alignmentMs": {
+          "count": 30,
+          "min": 0.09999999962747097,
+          "mean": 0.21666666672875484,
+          "p50": 0.20000000018626451,
+          "p95": 0.30000000074505806,
+          "p99": 0.40000000037252903,
+          "max": 0.40000000037252903,
+          "total": 6.500000001862645
+        },
+        "visibilityMs": {
+          "count": 30,
+          "min": 2.099999999627471,
+          "mean": 2.849999999968956,
+          "p50": 2.599999999627471,
+          "p95": 4.5,
+          "p99": 5.2000000001862645,
+          "max": 5.2000000001862645,
+          "total": 85.49999999906868
+        }
+      },
+      "processCPU": {
+        "status": "NOT_AVAILABLE",
+        "reason": "No browser process CPU counter is exposed to this QA page"
+      },
+      "cyclesStarted": 3,
+      "naturalBattleEndings": [
+        {
+          "cycle": 1,
+          "deliveredTickMs": 14000,
+          "battleElapsedMs": 13278,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 2,
+          "deliveredTickMs": 14000,
+          "battleElapsedMs": 13278,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        }
+      ],
+      "resetCount": 2,
+      "maxLivingHostiles": 10,
+      "renderedActiveNativeRange": [
+        10,
+        10
+      ],
+      "capBreaches": 0,
+      "maximumDocumentOverflowPx": -15,
+      "frameIntervalsMs": {
+        "count": 316,
+        "min": 16.5,
+        "mean": 96.18103797468353,
+        "p50": 16.69999999999709,
+        "p95": 1016.3999999999942,
+        "p99": 1016.5,
+        "max": 1033.199999999997,
+        "total": 30393.208
+      },
+      "synchronousRenderWorkMs": {
+        "count": 30,
+        "min": 13.399999999441206,
+        "p50": 15.299999999813735,
+        "p95": 31.299999999813735,
+        "p99": 32.0,
+        "max": 32.0,
+        "mean": 16.693333333265038,
+        "total": 500.7999999979511
+      },
+      "synchronousAllLabeledWorkMs": {
+        "count": 30,
+        "min": 22.899999998509884,
+        "p50": 26.200000000186265,
+        "p95": 49.700000000186265,
+        "p99": 66.89999999850988,
+        "max": 66.89999999850988,
+        "mean": 28.499999999937913,
+        "total": 854.9999999981374
+      },
+      "heap": {
+        "start": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 21268154,
+          "totalJSHeapSize": 41520842,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "end": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 19874767,
+          "totalJSHeapSize": 47291195,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "retainedHeapComparison": "NOT_VERIFIED; no GC control or matched V050 baseline"
+      },
+      "longTasks": {
+        "supported": true,
+        "count": 2,
+        "durationsMs": {
+          "count": 2,
+          "min": 60,
+          "p50": 60,
+          "p95": 78,
+          "p99": 78,
+          "max": 78,
+          "mean": 69.0,
+          "total": 138
+        },
+        "names": [
+          "same-origin-ancestor"
+        ]
+      },
+      "longAnimationFrames": {
+        "supported": true,
+        "count": 0
+      }
+    },
+    {
+      "count": 10,
+      "durationMs": 60000,
+      "status": "MEASURED",
+      "startedAt": "2026-12-11T05:17:06.467Z",
+      "endedAt": "2026-12-11T05:18:06.768Z",
+      "wallDurationMs": 60304.84200000018,
+      "simulationDurationMs": 60000,
+      "foregroundThroughout": true,
+      "viewport": {
+        "cssWidth": 375,
+        "cssHeight": 812,
+        "devicePixelRatio": 1,
+        "classification": "CSS viewport in iframe, not a physical-device claim"
+      },
+      "warmup": {
+        "warmupMs": 1000,
+        "decodeTimeoutMs": 10000,
+        "images": 0,
+        "decodedPortraitsReady": 0,
+        "brokenImages": [],
+        "visibility": {
+          "frameRect": {
+            "left": 124,
+            "top": 101.15625,
+            "right": 501,
+            "bottom": 915.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 310.96875,
+            "right": 308,
+            "bottom": 492.96875,
+            "width": 256,
+            "height": 182
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 10,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 310.96875,
+            "right": 308,
+            "bottom": 492.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 545,
+            "left": 0
+          },
+          "deepOcclusionChecked": true
+        }
+      },
+      "rafCallbackRateHz": 11.454840817389552,
+      "visibility": {
+        "policy": "Every rAF checks parent iframe and every native cell bounds, clipping and CSS visibility; warmup and each rendered tick additionally hit-test cell corners/centers for occlusion",
+        "samples": 691,
+        "minimumFullyVisibleNative": 10,
+        "final": {
+          "frameRect": {
+            "left": 124,
+            "top": 101.15625,
+            "right": 501,
+            "bottom": 915.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 310.96875,
+            "right": 308,
+            "bottom": 492.96875,
+            "width": 256,
+            "height": 182
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 10,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 310.96875,
+            "right": 308,
+            "bottom": 492.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 545,
+            "left": 0
+          },
+          "deepOcclusionChecked": false
+        },
+        "rafGuardWorkMs": {
+          "count": 691,
+          "min": 0.2999999998137355,
+          "mean": 0.5835021707551438,
+          "p50": 0.5,
+          "p95": 1,
+          "p99": 3.400000000372529,
+          "max": 6.599999999627471,
+          "total": 403.19999999180436
+        },
+        "deepRenderedTickChecks": 60
+      },
+      "synchronousWorkMs": {
+        "engineMs": {
+          "count": 60,
+          "min": 1.300000000745058,
+          "mean": 4.643333333296081,
+          "p50": 3.7000000001862645,
+          "p95": 8.200000000186265,
+          "p99": 19.899999999441206,
+          "max": 19.899999999441206,
+          "total": 278.5999999977648
+        },
+        "validationMs": {
+          "count": 60,
+          "min": 2.400000000372529,
+          "mean": 3.9999999999844777,
+          "p50": 3.400000000372529,
+          "p95": 6.7999999998137355,
+          "p99": 13.600000000558794,
+          "max": 13.600000000558794,
+          "total": 239.99999999906868
+        },
+        "resetMs": {
+          "count": 60,
+          "min": 0,
+          "mean": 0.028333333351959786,
+          "p50": 0,
+          "p95": 0.30000000074505806,
+          "p99": 0.599999999627471,
+          "max": 0.599999999627471,
+          "total": 1.700000001117587
+        },
+        "resetValidationMs": {
+          "count": 60,
+          "min": 0,
+          "mean": 0.16499999999068676,
+          "p50": 0,
+          "p95": 2.2999999998137355,
+          "p99": 2.800000000745058,
+          "max": 2.800000000745058,
+          "total": 9.899999999441206
+        },
+        "generationMs": {
+          "count": 60,
+          "min": 3,
+          "mean": 5.023333333370586,
+          "p50": 4.1000000005587935,
+          "p95": 8.200000000186265,
+          "p99": 15.299999999813735,
+          "max": 15.299999999813735,
+          "total": 301.4000000022352
+        },
+        "domMs": {
+          "count": 60,
+          "min": 3.599999999627471,
+          "mean": 5.590000000006209,
+          "p50": 4.6000000005587935,
+          "p95": 11,
+          "p99": 21.100000000558794,
+          "max": 21.100000000558794,
+          "total": 335.40000000037253
+        },
+        "layoutMs": {
+          "count": 60,
+          "min": 6.099999999627471,
+          "mean": 9.979999999996895,
+          "p50": 7.5,
+          "p95": 20.399999999441206,
+          "p99": 68.6000000005588,
+          "max": 68.6000000005588,
+          "total": 598.7999999998137
+        },
+        "alignmentMs": {
+          "count": 60,
+          "min": 0.09999999962747097,
+          "mean": 0.31666666669771076,
+          "p50": 0.20000000018626451,
+          "p95": 0.599999999627471,
+          "p99": 1.8999999994412065,
+          "max": 1.8999999994412065,
+          "total": 19.000000001862645
+        },
+        "visibilityMs": {
+          "count": 60,
+          "min": 2.3999999994412065,
+          "mean": 4.279999999981373,
+          "p50": 3.099999999627471,
+          "p95": 7.699999999254942,
+          "p99": 51.299999999813735,
+          "max": 51.299999999813735,
+          "total": 256.7999999988824
+        }
+      },
+      "processCPU": {
+        "status": "NOT_AVAILABLE",
+        "reason": "No browser process CPU counter is exposed to this QA page"
+      },
+      "cyclesStarted": 5,
+      "naturalBattleEndings": [
+        {
+          "cycle": 1,
+          "deliveredTickMs": 14000,
+          "battleElapsedMs": 13278,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 2,
+          "deliveredTickMs": 14000,
+          "battleElapsedMs": 13278,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 3,
+          "deliveredTickMs": 14000,
+          "battleElapsedMs": 13278,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 4,
+          "deliveredTickMs": 14000,
+          "battleElapsedMs": 13278,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        }
+      ],
+      "resetCount": 4,
+      "maxLivingHostiles": 10,
+      "renderedActiveNativeRange": [
+        10,
+        10
+      ],
+      "capBreaches": 0,
+      "maximumDocumentOverflowPx": -15,
+      "frameIntervalsMs": {
+        "count": 690,
+        "min": 16.441999999980908,
+        "mean": 87.29933623188404,
+        "p50": 16.699999999982538,
+        "p95": 1016.3999999999942,
+        "p99": 1016.5,
+        "max": 1016.6000000000058,
+        "total": 60236.54199999999
+      },
+      "synchronousRenderWorkMs": {
+        "count": 60,
+        "min": 13.799999999813735,
+        "p50": 16.399999999441206,
+        "p95": 43.90000000037253,
+        "p99": 82.5,
+        "max": 82.5,
+        "mean": 20.59333333337369,
+        "total": 1235.6000000024214
+      },
+      "synchronousAllLabeledWorkMs": {
+        "count": 60,
+        "min": 22.399999999441206,
+        "p50": 27.40000000130385,
+        "p95": 79.20000000111759,
+        "p99": 98.0,
+        "max": 98.0,
+        "mean": 34.02666666667598,
+        "total": 2041.6000000005588
+      },
+      "heap": {
+        "start": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 22250141,
+          "totalJSHeapSize": 47293993,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "end": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 32901071,
+          "totalJSHeapSize": 63544695,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "retainedHeapComparison": "NOT_VERIFIED; no GC control or matched V050 baseline"
+      },
+      "longTasks": {
+        "supported": true,
+        "count": 7,
+        "durationsMs": {
+          "count": 7,
+          "min": 52,
+          "p50": 86,
+          "p95": 119,
+          "p99": 119,
+          "max": 119,
+          "mean": 87.0,
+          "total": 609
+        },
+        "names": [
+          "same-origin-ancestor"
+        ]
+      },
+      "longAnimationFrames": {
+        "supported": true,
+        "count": 0
+      }
+    },
+    {
+      "count": 20,
+      "durationMs": 30000,
+      "status": "MEASURED",
+      "startedAt": "2026-12-11T05:18:07.906Z",
+      "endedAt": "2026-12-11T05:18:38.418Z",
+      "wallDurationMs": 30485.700000000565,
+      "simulationDurationMs": 30000,
+      "foregroundThroughout": true,
+      "viewport": {
+        "cssWidth": 375,
+        "cssHeight": 812,
+        "devicePixelRatio": 1,
+        "classification": "CSS viewport in iframe, not a physical-device claim"
+      },
+      "warmup": {
+        "warmupMs": 1000,
+        "decodeTimeoutMs": 10000,
+        "images": 0,
+        "decodedPortraitsReady": 0,
+        "brokenImages": [],
+        "visibility": {
+          "frameRect": {
+            "left": 124,
+            "top": 101.15625,
+            "right": 501,
+            "bottom": 915.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 217.96875,
+            "right": 308,
+            "bottom": 585.96875,
+            "width": 256,
+            "height": 368
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 20,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 217.96875,
+            "right": 308,
+            "bottom": 585.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 638,
+            "left": 0
+          },
+          "deepOcclusionChecked": true
+        }
+      },
+      "rafCallbackRateHz": 13.99322675268449,
+      "visibility": {
+        "policy": "Every rAF checks parent iframe and every native cell bounds, clipping and CSS visibility; warmup and each rendered tick additionally hit-test cell corners/centers for occlusion",
+        "samples": 427,
+        "minimumFullyVisibleNative": 20,
+        "final": {
+          "frameRect": {
+            "left": 124,
+            "top": 101.15625,
+            "right": 501,
+            "bottom": 915.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 217.96875,
+            "right": 308,
+            "bottom": 585.96875,
+            "width": 256,
+            "height": 368
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 20,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 217.96875,
+            "right": 308,
+            "bottom": 585.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 638,
+            "left": 0
+          },
+          "deepOcclusionChecked": false
+        },
+        "rafGuardWorkMs": {
+          "count": 427,
+          "min": 0.2999999998137355,
+          "mean": 0.985714285763142,
+          "p50": 0.7000000001862645,
+          "p95": 1.900000000372529,
+          "p99": 5.5,
+          "max": 25.300000000745058,
+          "total": 420.9000000208616
+        },
+        "deepRenderedTickChecks": 30
+      },
+      "synchronousWorkMs": {
+        "engineMs": {
+          "count": 30,
+          "min": 2.7000000001862645,
+          "mean": 19.47333333324641,
+          "p50": 10.799999999813735,
+          "p95": 59,
+          "p99": 104.8999999994412,
+          "max": 104.8999999994412,
+          "total": 584.1999999973923
+        },
+        "validationMs": {
+          "count": 30,
+          "min": 3.5,
+          "mean": 10.533333333364377,
+          "p50": 6.7000000001862645,
+          "p95": 28,
+          "p99": 49.5,
+          "max": 49.5,
+          "total": 316.0000000009313
+        },
+        "resetMs": {
+          "count": 30,
+          "min": 0,
+          "mean": 0.05999999999379118,
+          "p50": 0,
+          "p95": 0.6000000005587935,
+          "p99": 0.8999999994412065,
+          "max": 0.8999999994412065,
+          "total": 1.7999999998137355
+        },
+        "resetValidationMs": {
+          "count": 30,
+          "min": 0,
+          "mean": 2.223333333308498,
+          "p50": 0,
+          "p95": 24.199999999254942,
+          "p99": 38,
+          "max": 38,
+          "total": 66.69999999925494
+        },
+        "generationMs": {
+          "count": 30,
+          "min": 3.400000000372529,
+          "mean": 15.159999999962746,
+          "p50": 11.5,
+          "p95": 39.09999999962747,
+          "p99": 58.5,
+          "max": 58.5,
+          "total": 454.7999999988824
+        },
+        "domMs": {
+          "count": 30,
+          "min": 4.2000000001862645,
+          "mean": 15.243333333233993,
+          "p50": 12.299999999813735,
+          "p95": 48.39999999944121,
+          "p99": 69.69999999925494,
+          "max": 69.69999999925494,
+          "total": 457.29999999701977
+        },
+        "layoutMs": {
+          "count": 30,
+          "min": 6.6000000005587935,
+          "mean": 27.510000000024835,
+          "p50": 26.799999999813735,
+          "p95": 57.799999999813735,
+          "p99": 107.40000000037253,
+          "max": 107.40000000037253,
+          "total": 825.3000000007451
+        },
+        "alignmentMs": {
+          "count": 30,
+          "min": 0.09999999962747097,
+          "mean": 0.7466666666480403,
+          "p50": 0.2999999998137355,
+          "p95": 4.5,
+          "p99": 6.2999999998137355,
+          "max": 6.2999999998137355,
+          "total": 22.399999999441206
+        },
+        "visibilityMs": {
+          "count": 30,
+          "min": 4.1000000005587935,
+          "mean": 11.87666666659837,
+          "p50": 9.700000000186265,
+          "p95": 25.399999999441206,
+          "p99": 29.59999999962747,
+          "max": 29.59999999962747,
+          "total": 356.2999999979511
+        }
+      },
+      "processCPU": {
+        "status": "NOT_AVAILABLE",
+        "reason": "No browser process CPU counter is exposed to this QA page"
+      },
+      "cyclesStarted": 4,
+      "naturalBattleEndings": [
+        {
+          "cycle": 1,
+          "deliveredTickMs": 8000,
+          "battleElapsedMs": 7625,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 2,
+          "deliveredTickMs": 8000,
+          "battleElapsedMs": 7625,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 3,
+          "deliveredTickMs": 8000,
+          "battleElapsedMs": 7625,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        }
+      ],
+      "resetCount": 3,
+      "maxLivingHostiles": 20,
+      "renderedActiveNativeRange": [
+        20,
+        20
+      ],
+      "capBreaches": 0,
+      "maximumDocumentOverflowPx": -15,
+      "frameIntervalsMs": {
+        "count": 426,
+        "min": 16.5,
+        "mean": 71.46314553990615,
+        "p50": 16.699999999982538,
+        "p95": 1016.2999999999884,
+        "p99": 1016.5,
+        "max": 1066.3999999999942,
+        "total": 30443.300000000017
+      },
+      "synchronousRenderWorkMs": {
+        "count": 30,
+        "min": 15.100000000558794,
+        "p50": 59.0,
+        "p95": 164.69999999925494,
+        "p99": 203.79999999981374,
+        "max": 203.79999999981374,
+        "mean": 57.91333333322157,
+        "total": 1737.3999999966472
+      },
+      "synchronousAllLabeledWorkMs": {
+        "count": 30,
+        "min": 26.100000000558794,
+        "p50": 103.0,
+        "p95": 307.5,
+        "p99": 360.09999999869615,
+        "max": 360.09999999869615,
+        "mean": 102.82666666638106,
+        "total": 3084.799999991432
+      },
+      "heap": {
+        "start": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 16174889,
+          "totalJSHeapSize": 63544141,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "end": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 28247306,
+          "totalJSHeapSize": 69312038,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "retainedHeapComparison": "NOT_VERIFIED; no GC control or matched V050 baseline"
+      },
+      "longTasks": {
+        "supported": true,
+        "count": 23,
+        "durationsMs": {
+          "count": 23,
+          "min": 54,
+          "p50": 142,
+          "p95": 347,
+          "p99": 402,
+          "max": 402,
+          "mean": 150.65217391304347,
+          "total": 3465
+        },
+        "names": [
+          "same-origin-ancestor"
+        ]
+      },
+      "longAnimationFrames": {
+        "supported": true,
+        "count": 0
+      }
+    },
+    {
+      "count": 20,
+      "durationMs": 60000,
+      "status": "MEASURED",
+      "startedAt": "2026-12-11T05:18:39.456Z",
+      "endedAt": "2026-12-11T05:19:39.586Z",
+      "wallDurationMs": 60127.700000000565,
+      "simulationDurationMs": 60000,
+      "foregroundThroughout": true,
+      "viewport": {
+        "cssWidth": 375,
+        "cssHeight": 812,
+        "devicePixelRatio": 1,
+        "classification": "CSS viewport in iframe, not a physical-device claim"
+      },
+      "warmup": {
+        "warmupMs": 1000,
+        "decodeTimeoutMs": 10000,
+        "images": 0,
+        "decodedPortraitsReady": 0,
+        "brokenImages": [],
+        "visibility": {
+          "frameRect": {
+            "left": 124,
+            "top": 101.15625,
+            "right": 501,
+            "bottom": 915.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 217.96875,
+            "right": 308,
+            "bottom": 585.96875,
+            "width": 256,
+            "height": 368
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 20,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 217.96875,
+            "right": 308,
+            "bottom": 585.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 638,
+            "left": 0
+          },
+          "deepOcclusionChecked": true
+        }
+      },
+      "rafCallbackRateHz": 13.913228717836065,
+      "visibility": {
+        "policy": "Every rAF checks parent iframe and every native cell bounds, clipping and CSS visibility; warmup and each rendered tick additionally hit-test cell corners/centers for occlusion",
+        "samples": 837,
+        "minimumFullyVisibleNative": 20,
+        "final": {
+          "frameRect": {
+            "left": 124,
+            "top": 101.15625,
+            "right": 501,
+            "bottom": 915.15625,
+            "width": 377,
+            "height": 814
+          },
+          "gridRect": {
+            "left": 52,
+            "top": 217.96875,
+            "right": 308,
+            "bottom": 585.96875,
+            "width": 256,
+            "height": 368
+          },
+          "safeBox": {
+            "left": 0,
+            "top": 60,
+            "right": 360,
+            "bottom": 744
+          },
+          "nativeCount": 20,
+          "allNativeCellsVisible": true,
+          "cellBounds": {
+            "left": 52,
+            "top": 217.96875,
+            "right": 308,
+            "bottom": 585.96875
+          },
+          "scroll": {
+            "element": "html",
+            "top": 638,
+            "left": 0
+          },
+          "deepOcclusionChecked": false
+        },
+        "rafGuardWorkMs": {
+          "count": 837,
+          "min": 0.20000000018626451,
+          "mean": 0.730107526882388,
+          "p50": 0.5,
+          "p95": 1.7000000001862645,
+          "p99": 5.699999999254942,
+          "max": 15.200000000186265,
+          "total": 611.1000000005588
+        },
+        "deepRenderedTickChecks": 60
+      },
+      "synchronousWorkMs": {
+        "engineMs": {
+          "count": 60,
+          "min": 1.3999999994412065,
+          "mean": 7.0900000000527745,
+          "p50": 5.199999999254942,
+          "p95": 14.900000000372529,
+          "p99": 40.60000000055879,
+          "max": 40.60000000055879,
+          "total": 425.4000000031665
+        },
+        "validationMs": {
+          "count": 60,
+          "min": 2.400000000372529,
+          "mean": 5.863333333345751,
+          "p50": 4,
+          "p95": 6.400000000372529,
+          "p99": 77,
+          "max": 77,
+          "total": 351.80000000074506
+        },
+        "resetMs": {
+          "count": 60,
+          "min": 0,
+          "mean": 0.0466666666790843,
+          "p50": 0,
+          "p95": 0.30000000074505806,
+          "p99": 0.6999999992549419,
+          "max": 0.6999999992549419,
+          "total": 2.800000000745058
+        },
+        "resetValidationMs": {
+          "count": 60,
+          "min": 0,
+          "mean": 0.33166666662630934,
+          "p50": 0,
+          "p95": 3,
+          "p99": 3.2999999998137355,
+          "max": 3.2999999998137355,
+          "total": 19.89999999757856
+        },
+        "generationMs": {
+          "count": 60,
+          "min": 3.1000000005587935,
+          "mean": 6.851666666629414,
+          "p50": 4.5,
+          "p95": 14.599999999627471,
+          "p99": 58.09999999962747,
+          "max": 58.09999999962747,
+          "total": 411.0999999977648
+        },
+        "domMs": {
+          "count": 60,
+          "min": 3.900000000372529,
+          "mean": 7.850000000108654,
+          "p50": 5.400000000372529,
+          "p95": 12.800000000745058,
+          "p99": 63.700000000186265,
+          "max": 63.700000000186265,
+          "total": 471.00000000651926
+        },
+        "layoutMs": {
+          "count": 60,
+          "min": 6.3999999994412065,
+          "mean": 9.748333333215365,
+          "p50": 8.299999999813735,
+          "p95": 14.199999999254942,
+          "p99": 48.69999999925494,
+          "max": 48.69999999925494,
+          "total": 584.899999992922
+        },
+        "alignmentMs": {
+          "count": 60,
+          "min": 0.09999999962747097,
+          "mean": 0.2883333333147069,
+          "p50": 0.20000000018626451,
+          "p95": 0.6999999992549419,
+          "p99": 1,
+          "max": 1,
+          "total": 17.299999998882413
+        },
+        "visibilityMs": {
+          "count": 60,
+          "min": 4.1000000005587935,
+          "mean": 6.7216666666635625,
+          "p50": 4.900000000372529,
+          "p95": 8.799999999813735,
+          "p99": 80.40000000037253,
+          "max": 80.40000000037253,
+          "total": 403.29999999981374
+        }
+      },
+      "processCPU": {
+        "status": "NOT_AVAILABLE",
+        "reason": "No browser process CPU counter is exposed to this QA page"
+      },
+      "cyclesStarted": 8,
+      "naturalBattleEndings": [
+        {
+          "cycle": 1,
+          "deliveredTickMs": 8000,
+          "battleElapsedMs": 7625,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 2,
+          "deliveredTickMs": 8000,
+          "battleElapsedMs": 7625,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 3,
+          "deliveredTickMs": 8000,
+          "battleElapsedMs": 7625,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 4,
+          "deliveredTickMs": 8000,
+          "battleElapsedMs": 7625,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 5,
+          "deliveredTickMs": 8000,
+          "battleElapsedMs": 7625,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 6,
+          "deliveredTickMs": 8000,
+          "battleElapsedMs": 7625,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        },
+        {
+          "cycle": 7,
+          "deliveredTickMs": 8000,
+          "battleElapsedMs": 7625,
+          "result": "retreat",
+          "actions": 300,
+          "receipt": "00000000-0000-4000-8000-000000000050/1/1796967600000"
+        }
+      ],
+      "resetCount": 7,
+      "maxLivingHostiles": 20,
+      "renderedActiveNativeRange": [
+        20,
+        20
+      ],
+      "capBreaches": 0,
+      "maximumDocumentOverflowPx": -15,
+      "frameIntervalsMs": {
+        "count": 836,
+        "min": 16.5,
+        "mean": 71.87404306220094,
+        "p50": 16.699999999982538,
+        "p95": 1016.3999999999651,
+        "p99": 1016.5,
+        "max": 1033.2000000000116,
+        "total": 60086.69999999998
+      },
+      "synchronousRenderWorkMs": {
+        "count": 60,
+        "min": 14.0,
+        "p50": 18.699999999254942,
+        "p95": 40.200000000186265,
+        "p99": 117.0,
+        "max": 117.0,
+        "mean": 24.449999999953434,
+        "total": 1466.999999997206
+      },
+      "synchronousAllLabeledWorkMs": {
+        "count": 60,
+        "min": 25.199999999254942,
+        "p50": 33.700000000186265,
+        "p95": 112.30000000074506,
+        "p99": 232.49999999906868,
+        "max": 232.49999999906868,
+        "mean": 44.79166666663562,
+        "total": 2687.4999999981374
+      },
+      "heap": {
+        "start": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 30793998,
+          "totalJSHeapSize": 69315794,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "end": {
+          "api": "performance.memory",
+          "usedJSHeapSize": 26435193,
+          "totalJSHeapSize": 76123645,
+          "jsHeapSizeLimit": 3214671872,
+          "scope": "Nonstandard browser-reported JS heap; may be shared or quantized, not retained heap or process RSS"
+        },
+        "retainedHeapComparison": "NOT_VERIFIED; no GC control or matched V050 baseline"
+      },
+      "longTasks": {
+        "supported": true,
+        "count": 17,
+        "durationsMs": {
+          "count": 17,
+          "min": 51,
+          "p50": 63,
+          "p95": 282,
+          "p99": 282,
+          "max": 282,
+          "mean": 94.76470588235294,
+          "total": 1611
+        },
+        "names": [
+          "same-origin-ancestor",
+          "self"
+        ]
+      },
+      "longAnimationFrames": {
+        "supported": true,
+        "count": 0
+      }
+    }
+  ],
+  "blankRafControls": [
+    {
+      "label": "before",
+      "durationMs": 15000,
+      "status": "MEASURED",
+      "startedAt": "2026-12-11T05:14:46.878Z",
+      "endedAt": "2026-12-11T05:15:01.891Z",
+      "wallDurationMs": 15013.058,
+      "frameIntervalsMs": {
+        "count": 895,
+        "min": 16.358000000000175,
+        "mean": 16.77436648044697,
+        "p50": 16.69999999999891,
+        "p95": 16.700000000000728,
+        "p99": 16.800000000000182,
+        "max": 50.100000000000364,
+        "total": 15013.058000000041
+      },
+      "rafCallbackRateHz": 59.61477002220334,
+      "foregroundAndFrameFullyVisible": true,
+      "gameplayAndRendererCallsUnchanged": true,
+      "before": {
+        "renderCalls": 2,
+        "engineStepCalls": 0
+      },
+      "after": {
+        "renderCalls": 2,
+        "engineStepCalls": 0
+      },
+      "visibilityWorkMs": {
+        "count": 896,
+        "min": 0,
+        "mean": 0.13526785714306502,
+        "p50": 0.09999999962747097,
+        "p95": 0.2999999998137355,
+        "p99": 1,
+        "max": 5.5,
+        "total": 121.20000000018626
+      },
+      "scope": "Empty existing styled iframe; no game/engine/render calls during control. Same rAF API and parent-visibility guard; no native-cell visibility work. This is not a matched V050 baseline or a causal diagnosis."
+    },
+    {
+      "label": "after",
+      "durationMs": 15000,
+      "status": "MEASURED",
+      "startedAt": "2026-12-11T05:19:39.590Z",
+      "endedAt": "2026-12-11T05:19:55.813Z",
+      "wallDurationMs": 15246.700000000012,
+      "frameIntervalsMs": {
+        "count": 15,
+        "min": 1016.3999999999651,
+        "mean": 1016.4466666666674,
+        "p50": 1016.4000000000233,
+        "p95": 1016.5,
+        "p99": 1016.5,
+        "max": 1016.5,
+        "total": 15246.700000000012
+      },
+      "rafCallbackRateHz": 0.9838194494546353,
+      "foregroundAndFrameFullyVisible": true,
+      "gameplayAndRendererCallsUnchanged": true,
+      "before": {
+        "renderCalls": 278,
+        "engineStepCalls": 270
+      },
+      "after": {
+        "renderCalls": 278,
+        "engineStepCalls": 270
+      },
+      "visibilityWorkMs": {
+        "count": 16,
+        "min": 0.20000000018626451,
+        "mean": 0.4187500001862645,
+        "p50": 0.30000000074505806,
+        "p95": 1.2999999998137355,
+        "p99": 1.2999999998137355,
+        "max": 1.2999999998137355,
+        "total": 6.700000002980232
+      },
+      "scope": "Empty existing styled iframe; no game/engine/render calls during control. Same rAF API and parent-visibility guard; no native-cell visibility work. This is not a matched V050 baseline or a causal diagnosis."
+    }
+  ],
+  "visibilityTotals": {
+    "rafSamplesWithAllNativeBoundsCSSAndClippingValid": 3306,
+    "deepRenderedTickChecks": 270,
+    "minimumVisibleCounts": [
+      1,
+      1,
+      10,
+      10,
+      20,
+      20
+    ],
+    "errors": 0,
+    "twentyCellFinalGridRect": {
+      "left": 52,
+      "top": 217.96875,
+      "right": 308,
+      "bottom": 585.96875,
+      "width": 256,
+      "height": 368
+    },
+    "twentyCellSafeBox": {
+      "left": 0,
+      "top": 60,
+      "right": 360,
+      "bottom": 744
+    },
+    "assertionScope": "Parent iframe fully inside parent viewport/clipping area; every native cell inside child unobscured grid/ancestor clips at every rAF. Warmup and each rendered tick additionally hit-test inset corners/center. This is sampled DOM visibility, not a GPU paint-present counter."
+  },
+  "controlInterpretation": {
+    "observation": "Before blank15s:895 intervals, P95=16.7ms,max=50.1ms. After blank15s:15 intervals, P95=max=1016.5ms. Both keep gameplay/renderer call counters unchanged.",
+    "supportedInference": "Approximately one-second rAF gaps occur in this environment even during a window with no current game-engine or game-renderer calls. Game work is not necessary for that observed gap.",
+    "notEstablished": [
+      "Specific browser throttling mechanism",
+      "Causal effect of prior game work versus browser/extension/QA overhead",
+      "GPU-presented FPS",
+      "Production or physical-device smoothness",
+      "V050 performance improvement"
+    ],
+    "scopeDifference": "Blank controls omit native-cell checks, game renderer, validation and engine work. Their sequence and workload are not matched causal experiments."
+  },
+  "acceptance": [
+    {
+      "clause": "1/10/20 hostiles ×30/60seconds same seed",
+      "status": "VERIFIED_SCOPED_BROWSER_MEASUREMENT",
+      "evidence": "Six actual foreground windows; same synthetic seed,1-second engine/render cadence, canonical fresh cycles after native endings."
+    },
+    {
+      "clause": "All native cards visible without clipping/occlusion",
+      "status": "VERIFIED_SCOPED_BROWSER",
+      "evidence": "Early20-card preflight,3306rAF geometry samples,270deep rendered ticks; all native counts1/10/20 and zero guard failures. Screenshot recorded during20/30s tick8."
+    },
+    {
+      "clause": "20 alive plus actual spawn and AoE, no cap breach",
+      "status": "VERIFIED_SYNTHETIC_BROWSER",
+      "evidence": "Actual scheduler43reader-valid guard samples; no-cap summon debit;19afterAoE plus1summon; all timingcases capBreaches0."
+    },
+    {
+      "clause": "No double reward settlement",
+      "status": "VERIFIED_STRICT_MEMORY_WRITER_IN_BROWSER",
+      "evidence": "20unique paid shares once; same-time/reload/paid-receipt replay full-state equality. Not an IndexedDB claim."
+    },
+    {
+      "clause": "Frame timing report",
+      "status": "MEASURED_WITH_ENVIRONMENT_LIMITS",
+      "evidence": "ActualrAF raw intervals +percentiles; post-control~1Hz without current engine/render calls; no GPUFPS or smoothness threshold certified."
+    },
+    {
+      "clause": "CPU report",
+      "status": "NOT_AVAILABLE",
+      "evidence": "No processCPU counter exposed to QA page; labeled synchronous wall work separately provided."
+    },
+    {
+      "clause": "Memory report",
+      "status": "MEASURED_NONSTANDARD_JS_HEAP",
+      "evidence": "performance.memory sampled; may be shared/quantized; not retainedheap/RSS or proof of no leak."
+    },
+    {
+      "clause": "Continuous single20-hostile battle60s",
+      "status": "OUTSIDE_OBSERVED_SINGLE_BATTLE_SCOPE",
+      "evidence": "Canonical300-action battle ends at7625ms delivered8000ms;60second case has8independent cycles, reported separately."
+    },
+    {
+      "clause": "R4-20-19 V050 boot30% / retainedheap20% comparative targets",
+      "status": "NOT_VERIFIED",
+      "evidence": "No matched exact V050 browser baseline measured."
+    }
+  ],
+  "historicalEvidencePreserved": {
+    "sourceSHA": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+    "rawReportSHA256": "316bd7244cc371ba45c2b59bbcd3ce4a57fcbaeb8f987ca697aa91b380850d37",
+    "observationSHA256": "94e7955bffbecce1f7d695d217e492963f339451c9f60187b121db5b00985140",
+    "limitation": "Original final enemygrid top855.97 below812viewport atscrollTop0; useful engine/full-DOM/layout observations but no visiblegrid paint acceptance. It is not relabeled by this successful scoped rerun.",
+    "comparison": "Same game bytes but changed QA viewport and guard workload; do not call timing differences a game performance improvement."
+  },
+  "limitations": [
+    "Synthetic provisioned characters only; no natural-progression claim",
+    "No IndexedDB, Service Worker, application boot/session, or player save used",
+    "10/20-hostile natural battles may end before 30/60 seconds; repeated fresh-fixture cycles are reported separately",
+    "rAF callback distribution is not GPU FPS; synchronous wall work is not process CPU",
+    "performance.memory may be shared/quantized; no retained-heap or process-memory claim",
+    "R4-20-19 boot >=30% / retained heap >=20% comparison NOT_VERIFIED without exact V050 baseline",
+    "Rendering/readSave checks, visibility guards and fixture resets add measured QA overhead; not a full-application production benchmark",
+    "Blank controls have no engine/renderer/native-cell work; presence or absence of long gaps is observed, not by itself a causal attribution",
+    "Glyph-only timing fixture:zero raster portraits; no all-boss image performance claim.",
+    "Remote Chrome CSS viewport375×812 is not a physical mobile device.",
+    "One screenshot was taken during20/30s tick8; periodic read-only CUA observations and capture add unisolated browser-automation overhead.",
+    "No productionP0/P1 cause has been established from the rAF gaps."
+  ],
+  "capturedConsoleErrors": {
+    "count": 3,
+    "origin": "chrome-extension content script",
+    "message": "Error sending browser metadata to extension",
+    "appOriginErrorsInReturnedEntries": 0,
+    "limitRequested": 10,
+    "rawExtensionIdentifierOmitted": true,
+    "interpretation": "Observed environment-origin messages; no attribution to game code or rAF gaps."
+  },
+  "browserLifecycle": {
+    "activityClosed": true,
+    "supportedPreviewStopped": true,
+    "privatePlayerStateUsed": false,
+    "sourceFrozenDuringRun": true
+  },
+  "screenshots": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-stress/R12_VISIBLE_20_GRID_DURING_STRESS.jpg",
+      "sha256": "b58fb823d10f5a93e85668a2879bdcbee78ac1440216031a24ea3934cedc685c",
+      "phase": {
+        "caseStatus": "20 đối thủ · 30 giây · tick 9 / 30 · chu kỳ 2",
+        "status": "Đang đo 20 đối thủ / 30 giây. Giữ trang ở tiền cảnh."
+      },
+      "captureMetadataSHA256": "a57471acd9b4ad1c684772d947eb968ba9b353133ce50e6ab5edf148fb8adbe3",
+      "scope": "Actual20-cell grid fully inside iframe during the fifth timed case; capture overhead not isolated."
+    }
+  ],
+  "setupNote": "Before any timed window, supported start reported an active preview lock. Root/assets/release confirmed no active task; supported stop/start restored the QA host. No failed timed case, source/helper or runtime modification occurred during setup."
+}

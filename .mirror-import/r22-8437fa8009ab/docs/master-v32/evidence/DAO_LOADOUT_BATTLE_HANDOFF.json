@@ -1,0 +1,69 @@
+{
+  "taskId": "SITE-R5-DAO-LOADOUT-BATTLE-01",
+  "baseSha": "8d376b1f4469d6c0f70e56008c9c4104fc43f0be",
+  "sourceSha": "3321c6c1839cededd5c0d83d574dbfc2352cfce8",
+  "status": "COMPONENT_FROZEN_TESTED_COMMITTED",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-dao-loadout-battle",
+  "files": {
+    "dist/game/dao-play.js": "73f03b590bce6f2b86a9634294094b34c13ba07c2c13179420caeb6537c79b3e",
+    "tests/site-dao-loadout-battle.test.js": "63a5b3260b44bbf6bc592d12a5523c06e41f375c7b0a16609a388fdab126575f",
+    "docs/SITES_R5_DAO_LOADOUT_BATTLE.md": "433f6ae5e9af956e70bd340ae7fd2950122d564043ed0fa6aa8bb90ce32085d0"
+  },
+  "contract": {
+    "specId": "R4-03-18",
+    "rule": "quote apply refs atomic, không thay in-flight skill snapshot",
+    "acceptance": "đang battle => reject"
+  },
+  "change": "Add only slot/unslot/art/first/rule to existing offer battle guard; perform rejects through same quote before mutation. Existing primary/secondary guard retained.",
+  "baseline": {
+    "total": 16,
+    "pass": 8,
+    "fail": 8,
+    "reason": "Missing expected exception/rejection: baseline allowed five direct routes, reload, stale UI confirmation and live rule selector."
+  },
+  "candidate": {
+    "affectedTests": 67,
+    "pass": 67,
+    "fail": 0,
+    "syntax": "PASS",
+    "diffCheck": "PASS",
+    "fullSuite": "NOT_RUN_COMPONENT",
+    "realIndexedDBBrowser": "PENDING_INTEGRATION"
+  },
+  "evidence": {
+    "dao-loadout-battle-baseline.tap": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/dao-loadout-battle-baseline.tap",
+      "sha256": "9be9739c18ec942ae6b11e84b17bceb6d58ae5b8b2b972f3875770a342122107"
+    },
+    "dao-loadout-battle-affected.tap": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/dao-loadout-battle-affected.tap",
+      "sha256": "597b933c4c46fd80795441498c068170aa66d75c49abd2a12011dabb381d3da1"
+    }
+  },
+  "controls": [
+    "fiveoperationsoutsidebattle",
+    "farmwaitingbetweenencounters",
+    "cultivationfocusinbattle",
+    "autoarttoggleinbattle",
+    "bookfavoriteinbattle",
+    "actualUIpositiveandrepeatconfirmation"
+  ],
+  "invariants": [
+    "Save8",
+    "DB3",
+    "OPT6",
+    "existingIDs",
+    "noRNGorcostchanges",
+    "inflightSnapshotUnchanged",
+    "noNewActionGuardsBeyondFive"
+  ],
+  "limitations": [
+    "In-flight snapshot was already preserved on baseline; new gate closes config mutation discrepancy only",
+    "UI tests use strict transaction double, not real IndexedDB",
+    "FullR4acceptance not certified"
+  ],
+  "rollback": "Independent code-only revert restores old action permissiveness, no data migration. Do not revert independent38-slotreader fix.",
+  "deployment": "NOT_PERFORMED",
+  "fullR4AcceptanceCertified": false,
+  "worktreeClean": true
+}

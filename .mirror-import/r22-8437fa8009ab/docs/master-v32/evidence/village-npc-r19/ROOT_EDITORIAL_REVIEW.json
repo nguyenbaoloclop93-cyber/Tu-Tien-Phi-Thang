@@ -1,0 +1,32 @@
+{
+  "task_id": "R19-VILLAGE-NPC-DIALOGUE-ROOT-EDITORIAL-REVIEW",
+  "status": "VERIFIED_SCOPED_READ_ONLY",
+  "created_at": "2026-12-11T07:14:17.834825+00:00",
+  "reviewer": "root",
+  "source_sha": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "module_sha256": "a162f284c14b904eb5058026ee0d1d62a1408cd9e8faed9fb1a3f265c21e5d85",
+  "payload_sha256": "f773f3bb82b8f3774c1901e6b38e347f05c8c91bd4a52dfc320001a0b88ecb6f",
+  "dossier_sha256": "4d30f0763ff561212f257390fff7370cc423e877ccbc9397748c8b9c32e2814c",
+  "reviewed_npcs": 4,
+  "reviewed_strings": 8,
+  "findings": [
+    {
+      "id": "master.npc.village.guide",
+      "check": "Both lines retain Bến Trúc routes, the old bamboo/field/shrine geography and the existing main05 jade-slip context plus the three canonical side conversations. No extra route or reward is implied."
+    },
+    {
+      "id": "master.npc.village.herbalist",
+      "check": "Both lines reflect Ruộng Ngọc Sương and main07 herb-gatherer concern, preserve the already documented lock/favorite delivery protection, and add no material or production effect."
+    },
+    {
+      "id": "master.npc.village.smith",
+      "check": "Both lines retain Gò Thiết Sa supply route, main11 craft context and owner/slot/material guidance. The supply language is descriptive and does not create a forging prerequisite."
+    },
+    {
+      "id": "master.npc.village.keeper",
+      "check": "Both lines retain Miếu Cổ inscriptions, main14 promise and existing journal trial targets, without adding a solo-only rule, companion restriction, new ending or extra return objective."
+    }
+  ],
+  "blocking_findings": [],
+  "acceptance_limit": "Only four existing NPCs and eight presentation strings were reviewed. Runtime wiring, full 200 NPC/550 quest preservation, actual controller state parity and final browser acceptance remain separate gates."
+}

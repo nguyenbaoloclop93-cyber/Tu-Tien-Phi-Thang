@@ -1,0 +1,66 @@
+{
+  "fixture_owner": "qa-village-side-r16",
+  "baseline_file_sha256": "455c8efb85eaea32d522b89eee4d543a864e5459bb9ad7d51d8810f7e88f2f3b",
+  "journal_sha256": "7b7f7e80e4209f8ff7da0a7eb1e8a6b8c0677fcda3124ccf0d81db03e3298b54",
+  "expectedJournal": {
+    "version": 1,
+    "battleId": "qa-village-side-r16/29/1796967633000",
+    "serial": 4,
+    "sourcePills": 0,
+    "roots": [
+      {
+        "id": "[\"qa-village-side-r16\",\"qa-village-side-r16/29/1796967633000\",\"action\",1]",
+        "characterId": "qa-village-side-r16",
+        "serial": 1,
+        "kind": "action",
+        "ordinal": 1,
+        "actor": "character",
+        "at": 600,
+        "cues": [
+          "strike"
+        ],
+        "casts": []
+      },
+      {
+        "id": "[\"qa-village-side-r16\",\"qa-village-side-r16/29/1796967633000\",\"action\",2]",
+        "characterId": "qa-village-side-r16",
+        "serial": 2,
+        "kind": "action",
+        "ordinal": 2,
+        "actor": "hostile:0",
+        "at": 900,
+        "cues": [
+          "strike",
+          "status"
+        ],
+        "casts": []
+      },
+      {
+        "id": "[\"qa-village-side-r16\",\"qa-village-side-r16/29/1796967633000\",\"pulse\",1000]",
+        "characterId": "qa-village-side-r16",
+        "serial": 3,
+        "kind": "pulse",
+        "ordinal": 1000,
+        "actor": "field",
+        "at": 1000,
+        "cues": [
+          "dot"
+        ],
+        "casts": []
+      },
+      {
+        "id": "[\"qa-village-side-r16\",\"qa-village-side-r16/29/1796967633000\",\"action\",3]",
+        "characterId": "qa-village-side-r16",
+        "serial": 4,
+        "kind": "action",
+        "ordinal": 3,
+        "actor": "character",
+        "at": 1039,
+        "cues": [
+          "strike"
+        ],
+        "casts": []
+      }
+    ]
+  }
+}

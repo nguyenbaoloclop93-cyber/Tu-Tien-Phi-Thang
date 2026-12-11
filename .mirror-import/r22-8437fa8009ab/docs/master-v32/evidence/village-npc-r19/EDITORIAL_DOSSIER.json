@@ -1,0 +1,157 @@
+{
+  "taskId": "SITE-R19-VILLAGE-NPC-DIALOGUE-04",
+  "status": "AWAITING_100_PERCENT_ROOT_EDITORIAL_REVIEW",
+  "source": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "sourceWorldSHA": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+  "moduleSHA": "a162f284c14b904eb5058026ee0d1d62a1408cd9e8faed9fb1a3f265c21e5d85",
+  "payloadSHA": "f773f3bb82b8f3774c1901e6b38e347f05c8c91bd4a52dfc320001a0b88ecb6f",
+  "scope": {
+    "NPCs": 4,
+    "existingStrings": 8,
+    "changedFields": [
+      "dialogue"
+    ],
+    "newIDs": 0,
+    "newGameplay": 0
+  },
+  "rows": [
+    {
+      "id": "master.npc.village.guide",
+      "name": "Lâm An",
+      "role": "guide",
+      "areaId": "master.area.village.road",
+      "areaName": "Bến Trúc",
+      "areaDesc": "Bến Trúc thuộc Thanh Vân Thôn. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+      "before": [
+        "Dẫn đường Lâm An tại Bến Trúc: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Từ Bến Trúc, lối sau lũy trúc nối ruộng thuốc với Miếu Cổ. Những nhánh nhỏ ấy đều có đường về thôn; cứ nhớ nơi mình đã qua.",
+        "Ta ghi các lối đã mở và những việc đạo hữu làm cho thôn. Ngọc giản mở đầu chuyến đi, còn bước kế tiếp nằm trên đường trước mặt."
+      ],
+      "canonicalQuestContext": [
+        {
+          "id": "master.quest.00.main.05",
+          "name": "Lâm An và lối cũ",
+          "desc": "Gặp Lâm An ở Bến Trúc để lần theo những lối quanh làng. Ngọc giản mở đầu chuyến đi; người dẫn đường giúp ngươi tìm bước kế.",
+          "prerequisite": "v31.quest.00.04",
+          "rewardStones": 10
+        },
+        {
+          "id": "master.quest.00.side.01",
+          "name": "Lâm An chỉ lối bến",
+          "desc": "Những lối nhỏ quanh thôn đều có đường về. Gặp Lâm An tại Bến Trúc để nghe người dẫn đường kể về các lối đã mở.",
+          "prerequisite": "v31.quest.00.01",
+          "rewardStones": 8
+        },
+        {
+          "id": "master.quest.00.side.12",
+          "name": "Nhật ký lối về của Lâm An",
+          "desc": "Sau phần việc ruộng thuốc, gặp Lâm An tại Bến Trúc. Người dẫn đường vẫn ghi các lối đã mở để khách qua thôn không lạc bước.",
+          "prerequisite": "master.quest.00.side.11",
+          "rewardStones": 9
+        },
+        {
+          "id": "master.quest.00.side.30",
+          "name": "Lời cuối lượt tuần ở bến",
+          "desc": "Cuối lượt tuần, gặp Lâm An tại Bến Trúc. Người dẫn đường vẫn giữ nhật ký về các lối đã mở và những việc đạo hữu làm cho thôn.",
+          "prerequisite": "master.quest.00.side.29",
+          "rewardStones": 12
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.herbalist",
+      "name": "Lâm Lan",
+      "role": "herbalist",
+      "areaId": "master.area.village.herbal",
+      "areaName": "Ruộng Ngọc Sương",
+      "areaDesc": "Ruộng Ngọc Sương thuộc Thanh Vân Thôn. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+      "before": [
+        "Dược sư Lâm Lan tại Ruộng Ngọc Sương: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Mỗi linh thảo có mùa và phẩm. Ở Ruộng Ngọc Sương, công chăm cây còn trông vào lối đi yên ổn cho người hái thuốc.",
+        "Khi giao vật tư, món đã khóa hoặc đánh dấu yêu thích vẫn được giữ lại. Đừng lẫn phần muốn gửi đi với phần đạo hữu đang dành riêng."
+      ],
+      "canonicalQuestContext": [
+        {
+          "id": "master.quest.00.main.07",
+          "name": "Hương thuốc ở Ruộng Ngọc Sương",
+          "desc": "Đường tiếp tế dẫn tới Ruộng Ngọc Sương. Gặp Lâm Lan để hiểu vì sao người hái thuốc vẫn lo mỗi lần rời vườn.",
+          "prerequisite": "master.quest.00.main.06",
+          "rewardStones": 12
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.smith",
+      "name": "Lâm Khôi",
+      "role": "smith",
+      "areaId": "master.area.village.mine",
+      "areaName": "Gò Thiết Sa",
+      "areaDesc": "Gò Thiết Sa thuộc Thanh Vân Thôn. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+      "before": [
+        "Luyện khí sư Lâm Khôi tại Gò Thiết Sa: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Vật tư từ Gò Thiết Sa đến lò cũng qua đường người đi. Ta giữ tay nghề ở đây; đạo hữu giữ yên tuyến ấy thì việc rèn mới liền mạch.",
+        "Đồ rèn phải đúng chủ thể, đúng vị trí mới dùng được. Trước khi cường hóa, đạo hữu nhớ bảo vệ phần vật liệu quý còn muốn để dành."
+      ],
+      "canonicalQuestContext": [
+        {
+          "id": "master.quest.00.main.11",
+          "name": "Bên lò của Lâm Khôi",
+          "desc": "Ở Gò Thiết Sa, Lâm Khôi gìn giữ tay nghề của làng. Nghe lời người thợ trước khi tiếp tục bảo vệ tuyến vật tư.",
+          "prerequisite": "master.quest.00.main.10",
+          "rewardStones": 16
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.keeper",
+      "name": "Lâm Ấn",
+      "role": "keeper",
+      "areaId": "master.area.village.ruins",
+      "areaName": "Miếu Cổ",
+      "areaDesc": "Miếu Cổ thuộc Thanh Vân Thôn. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+      "before": [
+        "Người giữ ấn Lâm Ấn tại Miếu Cổ: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Miếu Cổ còn dấu chữ và ấn cũ, nhưng lời hứa của người tới đây phải được giữ bằng việc làm. Khảo nghiệm đang ghi trong nhật ký có mục tiêu nào thì hãy hoàn tất đúng mục tiêu ấy.",
+        "Người trước để lại dấu trên bia; người sau nối câu chuyện bằng những việc đã làm. Ta giữ ấn, còn nhật ký sẽ nhắc đạo hữu phần việc đang mở."
+      ],
+      "canonicalQuestContext": [
+        {
+          "id": "master.quest.00.main.14",
+          "name": "Ấn cũ, lời hứa còn nguyên",
+          "desc": "Gặp Lâm Ấn tại Miếu Cổ. Người giữ ấn nhắc rằng dấu cổ chỉ có nghĩa khi người tìm đạo tự mình vượt thử thách.",
+          "prerequisite": "master.quest.00.main.13",
+          "rewardStones": 19
+        }
+      ]
+    }
+  ],
+  "constraints": [
+    "Only dialogue presentation changes; no name/role/metadata/area/gate/effect/cost/asset changes.",
+    "Preserve material lock/favorite and owner/slot guidance; keeper does not add solo/companion prohibition or an extra return objective.",
+    "Shared handlers, Save8DB3,550quests,196otherNPC,allassets remain canonical."
+  ],
+  "beforeFixtures": [
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-baseline.json",
+      "bytes": 206707,
+      "sha256": "d86bd4e80695d28948484739d36e190d85df8ab1a2e4b07fe2dabb69f6ef28ec"
+    },
+    {
+      "path": "tests/fixtures/site-village-npc-dialogue-canonical-before.json.gz",
+      "bytes": 101157,
+      "sha256": "9b072919243f10551a155d9453e424daa377f4a3b1b867d0ce84260a2b9bbbe1"
+    }
+  ]
+}

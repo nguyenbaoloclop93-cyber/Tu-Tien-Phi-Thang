@@ -1,0 +1,48 @@
+{
+  "task_id": "SITE-R17-VALLEY-SIDE-EDITORIAL-REVIEW",
+  "reviewer": "root",
+  "status": "VERIFIED_SCOPED_READ_ONLY",
+  "created_at": "2026-12-11T06:30:50.413866+00:00",
+  "source_base": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "canonical_area_name": "Vạn Thú Cốc",
+  "canonical_area_id": "valley",
+  "module_sha256": "fc05e9c8fe6df2f4bfc63d767d1fa3e1104d5798a108c04e299833f12ba3c741",
+  "scope_records": 30,
+  "reviewed_records": 6,
+  "sample_ids": [
+    "master.quest.03.side.04",
+    "master.quest.03.side.06",
+    "master.quest.03.side.09",
+    "master.quest.03.side.15",
+    "master.quest.03.side.21",
+    "master.quest.03.side.29"
+  ],
+  "findings": [
+    {
+      "id": "master.quest.03.side.04",
+      "check": "Exactly1 Vảy Hỏa Tích mat07; warmth follows canonical item description; no invented delivery destination."
+    },
+    {
+      "id": "master.quest.03.side.06",
+      "check": "Talk target Mạc Văn at Trụ Tam Xà; metadata gardener is not an extra giver-return objective; scribe dialogue supports chronicle wording."
+    },
+    {
+      "id": "master.quest.03.side.09",
+      "check": "Exactly3 Thạch Khôi Vạn Thú; actual mage role/ember+venom substantiate pháp công, no assumption of physical tank mechanics."
+    },
+    {
+      "id": "master.quest.03.side.15",
+      "check": "Exactly4 Linh Lộc Vạn Thú; canonical poison role/venom supports độc wording."
+    },
+    {
+      "id": "master.quest.03.side.21",
+      "check": "Exactly5 Lôi Điểu Vạn Thú; actual healer/mend is stated, no lightning attack inferred from name."
+    },
+    {
+      "id": "master.quest.03.side.29",
+      "check": "Tuần bốn lối defeats marshfrog=Thiềm Thạch Thanh at Bờ Trạch Lộ in75seconds; ground vibration follows canonical enemy description."
+    }
+  ],
+  "blocking_findings": [],
+  "scope_limit": "Independent editorial/target review only, not additional gameplay or actual browser proof; all330side acceptance remains pending."
+}

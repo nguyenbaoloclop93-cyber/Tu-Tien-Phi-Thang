@@ -1,0 +1,396 @@
+{
+  "schemaVersion": 1,
+  "taskId": "R4-11-18",
+  "status": "COMPONENT_VERIFIED_BROWSER_PENDING",
+  "generatedAtUtc": "2026-12-11T04:58:02.442535+00:00",
+  "baseSHA": "0f146fd28c549493a5b3a6b142d186f956a7ce1d",
+  "componentCommit": "Resolved by MAP_PINS_R13_HANDOFF.json after local commit; file hashes bind tested source.",
+  "branch": "development/site-map-pins-r13",
+  "sourceBinding": [
+    {
+      "path": "dist/ui/map-pins.js",
+      "bytes": 5611,
+      "sha256": "060ca46949408561909c3394bf61b783677deb1ed33d8b207b685253b690e184"
+    },
+    {
+      "path": "dist/ui/adventure-views.js",
+      "bytes": 39278,
+      "sha256": "8ccea9987998d8bd48c2811e1c3305d12279615c1ab039729d817a9c15fefb92"
+    },
+    {
+      "path": "dist/ui/site-master-views.js",
+      "bytes": 8026,
+      "sha256": "084cf00d868a4027552e418fd4864147ff8fc6a391be2940d5a09e3a8edb4eff"
+    },
+    {
+      "path": "tests/site-map-pins.test.js",
+      "bytes": 15162,
+      "sha256": "1f8dfca07ece7d3874ea2dfb055d7671370ce835eca094471b78642dc104f186"
+    },
+    {
+      "path": "tests/helpers/map-pin-fixture.js",
+      "bytes": 1698,
+      "sha256": "a1e010e10b1bff7397aa3e5ebc503076af1760d578ce635f55c9c95effc8b070"
+    },
+    {
+      "path": "tests/fixtures/map-pin-world-baseline.json",
+      "bytes": 4212,
+      "sha256": "a50c322cacadf13541d569bdf8b267b6b5ebaba00146ede6a2b1cbdc50a9bc99"
+    },
+    {
+      "path": "docs/master-v32/SITE_MAP_PINS_R13.md",
+      "bytes": 7753,
+      "sha256": "3eba826915c71d170a76b25f85394a639cbc6ad71139c6a330dc9d2cfa657026"
+    }
+  ],
+  "contract": {
+    "specId": "R4-11-18",
+    "formula": "max100 markers per local profile, only valid visible IDs; no save economy change",
+    "unlock": "area known",
+    "acceptance": "101st marker rejected or oldest replace explicit",
+    "dataContract": {
+      "semanticKey": "mapPins",
+      "typeProposal": "ui local map",
+      "scope": "UI_LOCAL",
+      "storagePolicy": "Not a new persisted player field; use owner scope."
+    },
+    "snapshotPath": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json",
+    "snapshotSHA256": "59d26f129d484973cb77476916a425995008b50dba3a2aed67d2c2f412e0d7c5",
+    "originalRegistrySHA256": "285d552ffc3d60fe9fa85d6e81b8900c8bc49a8c1d5cedb076139690e60d7efe",
+    "originalPackageFreshlyRead": false
+  },
+  "checks": {
+    "newTestsFinal": 15,
+    "affectedFinal": {
+      "pass": 64,
+      "fail": 0,
+      "skip": 0
+    },
+    "initialBeforeOversizedReview": {
+      "focusedPass": 14,
+      "affectedPass": 63
+    },
+    "oversizedRegressionBeforeFix": {
+      "pass": 14,
+      "fail": 1
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 318,
+      "relativeImports": 1207
+    },
+    "build": {
+      "status": "PASS",
+      "localReferences": 1291,
+      "packagedFiles": 624
+    },
+    "fullIntegrationSuite": "NOT_RUN_BY_COMPONENT",
+    "browser": "PENDING"
+  },
+  "baseline": {
+    "schemaVersion": 1,
+    "sourceSHA": "0f146fd28c549493a5b3a6b142d186f956a7ce1d",
+    "catalogCount": 55,
+    "catalogSHA256": "3f0b4d5635f82887b76bacfb5c525b4562abd007de78066156ad3def82c58f7d",
+    "cases": [
+      {
+        "case": "fresh",
+        "stateSHA256": "58c4a097a4ae5f959a6a73718c7fa8d95f764337f278e5b54a3db346491d86eb",
+        "worldHTMLSHA256": "18a0308507f52c861d40da1406534ea3b7ddd01002ad9e5e358af4780831aa90",
+        "visibleAreaIds": [
+          "village"
+        ],
+        "readerValid": true,
+        "renderPure": true
+      },
+      {
+        "case": "entryClaimed",
+        "stateSHA256": "0d6c13ddd138093791f98b601d7da6f39258f14b7a9ee6f6d10cb81280ed943d",
+        "worldHTMLSHA256": "c2a45e3918ccb6e4d5e53a12aed86c2fe678a968672a105cae2bfeb73b7d5f12",
+        "visibleAreaIds": [
+          "village",
+          "master.area.village.road",
+          "master.area.village.herbal",
+          "master.area.village.mine",
+          "master.area.village.ruins"
+        ],
+        "readerValid": true,
+        "renderPure": true
+      },
+      {
+        "case": "legacyNoStory",
+        "stateSHA256": "4c9e96412af25e9204e412bb9cd69186dc2005b13879da6a97b1e3d43d361e18",
+        "worldHTMLSHA256": "18a0308507f52c861d40da1406534ea3b7ddd01002ad9e5e358af4780831aa90",
+        "visibleAreaIds": [
+          "village"
+        ],
+        "readerValid": true,
+        "renderPure": true
+      },
+      {
+        "case": "all55LegacyClaims",
+        "stateSHA256": "c93371d8139aef79cb129ad1d99b77d745f391828286f9488ed075817cbc9e56",
+        "worldHTMLSHA256": "e7eb21152004c5566f6cf5976b68c769c36e756a474df6e7eb5e188f47261a08",
+        "visibleAreaIds": [
+          "village",
+          "forest",
+          "mountain",
+          "valley",
+          "ember",
+          "glacier",
+          "shadow",
+          "sea",
+          "battlefield",
+          "abyss",
+          "altar",
+          "master.area.village.road",
+          "master.area.village.herbal",
+          "master.area.village.mine",
+          "master.area.village.ruins",
+          "master.area.forest.road",
+          "master.area.forest.herbal",
+          "master.area.forest.mine",
+          "master.area.forest.ruins",
+          "master.area.mountain.road",
+          "master.area.mountain.herbal",
+          "master.area.mountain.mine",
+          "master.area.mountain.ruins",
+          "master.area.valley.road",
+          "master.area.valley.herbal",
+          "master.area.valley.mine",
+          "master.area.valley.ruins",
+          "master.area.ember.road",
+          "master.area.ember.herbal",
+          "master.area.ember.mine",
+          "master.area.ember.ruins",
+          "master.area.glacier.road",
+          "master.area.glacier.herbal",
+          "master.area.glacier.mine",
+          "master.area.glacier.ruins",
+          "master.area.shadow.road",
+          "master.area.shadow.herbal",
+          "master.area.shadow.mine",
+          "master.area.shadow.ruins",
+          "master.area.sea.road",
+          "master.area.sea.herbal",
+          "master.area.sea.mine",
+          "master.area.sea.ruins",
+          "master.area.battlefield.road",
+          "master.area.battlefield.herbal",
+          "master.area.battlefield.mine",
+          "master.area.battlefield.ruins",
+          "master.area.abyss.road",
+          "master.area.abyss.herbal",
+          "master.area.abyss.mine",
+          "master.area.abyss.ruins",
+          "master.area.altar.road",
+          "master.area.altar.herbal",
+          "master.area.altar.mine",
+          "master.area.altar.ruins"
+        ],
+        "readerValid": true,
+        "renderPure": true
+      },
+      {
+        "case": "battle",
+        "stateSHA256": "a01c046eb5d4f280e1718b416ef580c7efedd1d74c62da933065385607f9ae3e",
+        "worldHTMLSHA256": "9ce0b07131ee68f01de25ba11d3b4b96e70842227d4efa2258b9570a67287178",
+        "visibleAreaIds": [
+          "village"
+        ],
+        "readerValid": true,
+        "renderPure": true
+      },
+      {
+        "case": "farm",
+        "stateSHA256": "7df84a56a47ee4b71a6994128ac37936886f22552238c8e0cb43bbd6936a7b2b",
+        "worldHTMLSHA256": "9ce0b07131ee68f01de25ba11d3b4b96e70842227d4efa2258b9570a67287178",
+        "visibleAreaIds": [
+          "village"
+        ],
+        "readerValid": true,
+        "renderPure": true
+      }
+    ],
+    "guestHTMLSHA256": "16a0cb78079e7b09ecdab9b040ec7278acaab6974505a828c29f9e96feff8462",
+    "newMapControlsPresent": false
+  },
+  "oversizedBeforeFix": {
+    "task": "R13 map pins oversized preference edge",
+    "fixture": "Synthetic future version2 UI preference, no player data",
+    "runtimeSHA256": "3578411e7650116117d64595fdc9d0134488688eb6f2d59ca0ac85672fbbc9fe",
+    "sourceBase": "0f146fd28c549493a5b3a6b142d186f956a7ce1d",
+    "inputBytes": 8235,
+    "inputSHA256": "3b3203c6480ba04c1f224a677df8b7f92eba4fca0c8ca4b07732692f948da4f9",
+    "snapshotReadOnly": false,
+    "explicitToggleResult": {
+      "pinned": true,
+      "ids": [
+        "village"
+      ]
+    },
+    "writes": 1,
+    "outputSHA256": "c220c1f54851ac54a07cac6c8e23823129a619e735c8e9787359f4ca1c9a4553",
+    "rawPreserved": false,
+    "gameplayPreserved": true,
+    "status": "REPRODUCED_BEFORE_FIX"
+  },
+  "oversizedFinal": {
+    "currentAndFutureOver8192": "READ_ONLY",
+    "explicitToggle": "REJECTED_ZERO_WRITES",
+    "clearHidden": "REJECTED_ZERO_WRITES",
+    "rawPreferencePreserved": true,
+    "genericUnreadableMessage": true
+  },
+  "protectedOwners": [
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "d82625dc17551c9fa5a8ac0b6db3125950650b3530c86f5f968fc6d5448b571a",
+      "matchesBase": true
+    },
+    {
+      "path": "dist/game/combat.js",
+      "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e",
+      "matchesBase": true
+    },
+    {
+      "path": "dist/game/world.js",
+      "sha256": "197fff4f0881eaf82a4d8a4513a9e80f9cadc1fabc43e8a5b24f896b4f361039",
+      "matchesBase": true
+    },
+    {
+      "path": "dist/game/site-master/world-catalog.js",
+      "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+      "matchesBase": true
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "sha256": "5c1388d87f61771b49d6426e63f5a7b5b900e71ef8371fd2d747355a20afdc06",
+      "matchesBase": true
+    },
+    {
+      "path": "dist/scope.js",
+      "sha256": "928e0e1bdc677b33292f9e2e891157f345a62be015fd26301671b65f6053da86",
+      "matchesBase": true
+    },
+    {
+      "path": "dist/app.js",
+      "sha256": "63dd2d9caaad46c13767d45ef26617068da58a3a3f2488b44e57a8086f8adddc",
+      "matchesBase": true
+    },
+    {
+      "path": "dist/ui/views.js",
+      "sha256": "3dfd6fe52da3a0be50ef6502384bdbbc0d7d13cd0b7b34f71074223eea827fe5",
+      "matchesBase": true
+    },
+    {
+      "path": "dist/ui/quest-pins.js",
+      "sha256": "a799bee84090a9f86d026043b78a6734e25bead8b69636cb8eee7388781cfda3",
+      "matchesBase": true
+    },
+    {
+      "path": "dist/style.css",
+      "sha256": "047344e7d805782f79b82eb7f801b4663809e117ec163305419d10655e2e12ce",
+      "matchesBase": true
+    },
+    {
+      "path": "dist/sw.js",
+      "sha256": "d31e3386b44a5779de164a0c23a7dbc214ead0528ec65693499fa3a07aaf32e5",
+      "matchesBase": true
+    },
+    {
+      "path": "dist/release.json",
+      "sha256": "4e154bf79e481f30d72025232cc111921f818dc7103a5179e0a8ccce6411dd68",
+      "matchesBase": true
+    },
+    {
+      "path": "docs/SITES_RUNTIME_MANIFEST.json",
+      "sha256": "42847be8527620181c17a846ef294219fa50095b771b7dc939490caa95228917",
+      "matchesBase": true
+    }
+  ],
+  "assets": {
+    "created": 0,
+    "changed": 0,
+    "svg377Retained": true,
+    "webp50Retained": true
+  },
+  "capacity": {
+    "maximum": 100,
+    "actualAreaIds": 55,
+    "gameCatalogIdsAllTested": 55,
+    "capacity100To101": "Synthetic pure-policy tokens only; never passed to AREAS, store, renderer or save",
+    "natural101stAreaTested": false
+  },
+  "profilePolicy": {
+    "owner": "storage.pref/setPref -> scope.accountPref",
+    "key": "map-pins-v1:<character.id>",
+    "economyMutations": 0,
+    "saveSchemaChanged": false,
+    "saveVersion": 8,
+    "DBVersion": 3,
+    "hiddenPins": "Keep original preference on read, hide ID/name/navigation, retain across other pin writes, explicit remove/clear only",
+    "corruptRead": "No write",
+    "futureVersion": "Read-only",
+    "oversizedString": "Read-only"
+  },
+  "commands": {
+    "affected": "node --test tests/site-map-pins.test.js tests/site-quest-pins.test.js tests/site-story-endpoints.test.js tests/master-campaign.test.js tests/site-enemy-art-identity.test.js tests/site-campaign-receipts.test.js tests/asset-studio.test.js",
+    "lint": "npm run lint",
+    "build": "npm run build"
+  },
+  "logsOutsideGit": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/map-pins-r13-focused.log",
+      "bytes": 1764,
+      "sha256": "443ce4dc0c0fc2898ee0ef5ca42e2b48dd1af50a532b4c6289699925d9c720a0"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/map-pins-r13-affected.log",
+      "bytes": 7304,
+      "sha256": "0f55a7f1acf5184a5696017417e4e6fcdafcce77d6e68f5083fbd08a9c14aea1"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/map-pins-r13-oversized-baseline.log",
+      "bytes": 2839,
+      "sha256": "48d1723461a4156095e10bc7a25e4b4a0b32559cacfcdda75bdd6a17dc044144"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/map-pins-r13-affected-final.log",
+      "bytes": 7411,
+      "sha256": "6ab6c20ec7ef644c40f11333f5cca348bc3ce307faa6dd6b5889873097b1ff15"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/map-pins-r13-lint-final.log",
+      "bytes": 286,
+      "sha256": "31e96a2c374abb4454166bc04574569f7c088a3328646ccd3b782604fb36f979"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/map-pins-r13-build-final.log",
+      "bytes": 302,
+      "sha256": "d56031ba2be672af9151190147de3f5a62ef9388547efc4494615be076be0783"
+    }
+  ],
+  "integration": {
+    "newRuntimeFile": "dist/ui/map-pins.js",
+    "releaseManifestAndSWRegeneratedByComponent": false,
+    "parentMustRegenerateInventory": true,
+    "browserSelectors": [
+      "[data-map-pins]",
+      "[data-map-pin=\"<areaId>\"]",
+      "[data-pinned-area=\"<areaId>\"]"
+    ],
+    "controllerActions": [
+      "siteMapPin:<areaId>",
+      "siteMapPinsClearHidden"
+    ],
+    "widthsPending": [
+      320,
+      375
+    ],
+    "actualIndexedDBPinPurityPending": true
+  },
+  "fullR4AcceptanceCertified": false,
+  "pushed": false,
+  "published": false
+}

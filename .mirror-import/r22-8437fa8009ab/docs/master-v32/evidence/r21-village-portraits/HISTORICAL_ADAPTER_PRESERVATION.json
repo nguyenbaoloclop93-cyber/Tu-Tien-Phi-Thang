@@ -1,0 +1,46 @@
+{
+  "taskId": "R21-PORTRAIT-HISTORICAL-ADAPTER-REVIEW",
+  "status": "VERIFIED_SCOPED",
+  "baseSha": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "changedHistoricalTests": [
+    {
+      "path": "tests/site-npc-storyteller.test.js",
+      "beforeSha256": "3e9396ade7511e6528b9d43627dcf6bfb687e14a3fa3d41bcdce56360a13eb8a",
+      "currentSha256": "e5fac85b7bd1ca4ed8ad1e1aa0e5679e4a7d4851136809813e3d8997ddb22c05",
+      "oldHashPinsUnchangedInOrder": true,
+      "pinCount": 2
+    },
+    {
+      "path": "tests/site-npc-tong-an.test.js",
+      "beforeSha256": "e88f73b3bf4551c2a64d9c87f23576433844c2e5c648b50a3d15515a6a1f9d8f",
+      "currentSha256": "ab277b74d7b24653857ff6eed8af7d1f8dd7265440bb67e65f3e3ce925afe696",
+      "oldHashPinsUnchangedInOrder": true,
+      "pinCount": 2
+    },
+    {
+      "path": "tests/site-r20-central-npc-dialogue.test.js",
+      "beforeSha256": "1f471dd8f5236aa1476d639ec11e417727c6023f24de6f07080853571f0a2148",
+      "currentSha256": "cde650ec04d9de16a37b8ff7963d70bc15062dc1483074ba980099f36902d8b0",
+      "oldHashPinsUnchangedInOrder": true,
+      "pinCount": 0
+    },
+    {
+      "path": "tests/site-village-community-npc.test.js",
+      "beforeSha256": "ffa78a04e2cc154431319a30f8ee7b8c86432cf68415737393921a5f5a0830fd",
+      "currentSha256": "6c5e98db7f8d4d891af1dcc30f10173a93d16892c5ab7b1da1cad2cc70b45835",
+      "oldHashPinsUnchangedInOrder": true,
+      "pinCount": 0
+    },
+    {
+      "path": "tests/site-village-npc-dialogue.test.js",
+      "beforeSha256": "0e4d6d9447665fd227c67204dec581e29fae57bb16e4884ba57f5e6e3a7d13c8",
+      "currentSha256": "dc14e87f32fd506b183c28f005d2269992a695fe10c825de4dbff48117a2b608",
+      "oldHashPinsUnchangedInOrder": true,
+      "pinCount": 0
+    }
+  ],
+  "allExistingFixtureFiles": 74,
+  "allExistingFixturesByteExact": true,
+  "oldExpectedHashesChanged": false,
+  "sourceReadReview": "Five hooks project only the approved current art representation; state, dialogue, rewards, receipts, catalog/story remain compared by original assertions."
+}

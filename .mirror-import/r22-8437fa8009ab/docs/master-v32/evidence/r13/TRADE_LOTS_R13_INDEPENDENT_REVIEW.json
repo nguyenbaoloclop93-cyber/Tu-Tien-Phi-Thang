@@ -1,0 +1,47 @@
+{
+  "taskId": "R13-TRADE-LOTS-INDEPENDENT-REVIEW",
+  "sourceSHA": "d3d38cd353420d4a947f73d2a6017f18804ce65d",
+  "observedHEAD": "d3d38cd353420d4a947f73d2a6017f18804ce65d",
+  "time": "2026-12-11T12:10:20.792444+07:00",
+  "fileHashes": {
+    "dist/ui/trade-materials.js": "2a319d72ee1462766ee47f9d9cbf77e24a32cd64ee838ab21b132282aef5c96a",
+    "dist/ui/trade-views.js": "8260d56ea456611df52e94f243f0b0eda7799ead7cf5d328ce1f952044081051",
+    "tests/site-trade-material-lots.test.js": "9d4df6e8d73c6cf12a902650b5036975a541a60152ade5bc186ce30d7d65a1a3"
+  },
+  "status": "PASS_SOURCE_REVIEW",
+  "blockers": [],
+  "findings": [
+    {
+      "topic": "Historical owner",
+      "result": "tradeMaterialLots reads job.escrow only; it does not recompute allocation from the live bag, grant output, or mutate the saved batch."
+    },
+    {
+      "topic": "Quality semantics",
+      "result": "Map keys retain null separately from numeric zero. Null is labelled unrecorded; grade0 remains Phế phẩm. No materialQualityBps, weighted grade or output bonus is invented."
+    },
+    {
+      "topic": "UI controls and scope",
+      "result": "queueView appends collapsed native details after the existing row; existing queue controls and status logic remain intact."
+    },
+    {
+      "topic": "Imports and safety",
+      "result": "The existing views/trade module cycle is not extended with a top-level value read: esc and tradeMaterialLots are invoked after module initialization. Catalog labels use existing itemText; IDs/attributes are escaped."
+    },
+    {
+      "topic": "Tests reviewed",
+      "result": "Five new cases cover pure reader reload, actual consumption lots, all lifecycle/refund paths, eight real queued batches and grouping of equivalent valid escrow tuples. Source diff has no dist/game changes."
+    }
+  ],
+  "evidenceLimits": {
+    "reviewOnly": true,
+    "testsRunByReviewer": 0,
+    "browserRunsByReviewer": 0,
+    "reportedOwnerTestCount": 36,
+    "ownerResultNotReexecuted": true,
+    "actualMobileReadabilityPendingIntegration": true
+  },
+  "runtimeDiffNames": [
+    "dist/ui/trade-materials.js",
+    "dist/ui/trade-views.js"
+  ]
+}

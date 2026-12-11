@@ -1,0 +1,1058 @@
+{
+  "taskId": "SITE-R20-NPC-LATE-REALMS-54",
+  "status": "VERIFIED_SYNTHETIC_NODE_TRACES",
+  "baselineSource": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "payloadSHA256": "833af13421ca47e58d81821f782d337dae5276d43ef0b59f96bacddd4ef2880f",
+  "totals": {
+    "actors": 54,
+    "dialogOpens": 108,
+    "newDistinctLines": 108,
+    "renderedAuthoredParagraphs": 216,
+    "completeCurrentBackupRevisionRows": 272,
+    "eligibleTalkQuestClaims": 28,
+    "questRewardStones": 1425,
+    "withoutTalkObjective": 26
+  },
+  "rows": [
+    {
+      "npcId": "master.npc.battlefield.guide",
+      "realm": 8,
+      "questId": "master.quest.08.main.05",
+      "questReward": 42,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "ef9ab3753779ad21af67f21e3953cd247c9d86923a50912e69fd943514e998a0",
+      "baselineCurrentBackupRevisionSHA256": "ef9ab3753779ad21af67f21e3953cd247c9d86923a50912e69fd943514e998a0",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "601a021df25cb2d47c6642adb51aa967670b5afaf7aa9711d6ec2e225e456f71",
+      "afterTraceSHA256": "15396c1abc4955afdf301d0ba39b3254c838e7ef19c2e9598507c0a543b5416f",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.scout",
+      "realm": 8,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "d36515eb11844fee8a63cce0d375f67d30c186b8b3e73d91b722147cd1e2ebfd",
+      "baselineCurrentBackupRevisionSHA256": "d36515eb11844fee8a63cce0d375f67d30c186b8b3e73d91b722147cd1e2ebfd",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "48a2387c6ee812ea275d54b6729fb0e892b19db66869d74a44017668620b7099",
+      "afterTraceSHA256": "a3382ed7694ee42c97c1a4b4266e1b40ec2d7bae738340a28aa848c3c4409a30",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.courier",
+      "realm": 8,
+      "questId": "master.quest.08.main.16",
+      "questReward": 53,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "c7c26a98bbfdf65c623ce3199971e2d9d74f6d048685d8f1da6c88f70c42b632",
+      "baselineCurrentBackupRevisionSHA256": "c7c26a98bbfdf65c623ce3199971e2d9d74f6d048685d8f1da6c88f70c42b632",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "e8b94d9beb08737907a8e85f8246be9ed1cb3f44c6cdb82724d27fb931aeda37",
+      "afterTraceSHA256": "04250d30d64918c0fb6303663d737109bfacff7d8d7d7f325bbd0e3a734cd6e9",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.guard",
+      "realm": 8,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "57dce23cb1eb9ade8ab8570ba2a3f7950707561c4fe9ba09099bf736769876e8",
+      "baselineCurrentBackupRevisionSHA256": "57dce23cb1eb9ade8ab8570ba2a3f7950707561c4fe9ba09099bf736769876e8",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "087cb0f7aa2989c254075bc193010920ac5b25853351b77438c900a28d72b127",
+      "afterTraceSHA256": "778d79ba4dfbb1798a105799846b33e41f3cc26301e0a82084448c9751db2e8c",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.herbalist",
+      "realm": 8,
+      "questId": "master.quest.08.main.07",
+      "questReward": 44,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "9e1c4c9284be300805a45bc4583a1039893f9ff4dbc09bb2a84138d7da778002",
+      "baselineCurrentBackupRevisionSHA256": "9e1c4c9284be300805a45bc4583a1039893f9ff4dbc09bb2a84138d7da778002",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "67edd6f252aa76a02741013904d657cf9e5a6a1b6cfe6f67c9097b070d494542",
+      "afterTraceSHA256": "928d1cb395568732229d8fd7e1a12113a61ad6376a83984d8ce14502b9e5332b",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.gardener",
+      "realm": 8,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "8d74e98d80e55428bcedc731fead988c8a0112521230fb3344d1cefe4824348d",
+      "baselineCurrentBackupRevisionSHA256": "8d74e98d80e55428bcedc731fead988c8a0112521230fb3344d1cefe4824348d",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "b859c227b050349c98dff5600c6b0d8d1ce3eb2a3655423794490bbf914f2fa5",
+      "afterTraceSHA256": "2c03fc1b722b729c66c5638e4a9812e77425e2f189793423b77757abecdc4a38",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.physician",
+      "realm": 8,
+      "questId": "master.quest.08.main.09",
+      "questReward": 46,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "55ec33e6a5dc97ac4baa404cdfff40b04726c70b327813c43333c22426d1cdf1",
+      "baselineCurrentBackupRevisionSHA256": "55ec33e6a5dc97ac4baa404cdfff40b04726c70b327813c43333c22426d1cdf1",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "896926a4ebbd1222fe142bc1cc50ef36782e3afa72341a0ef5c6b297399da565",
+      "afterTraceSHA256": "c14689af1b7243a00fa41a7b4d0735207e21035d209997cc40077c56c12f7b84",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.alchemist",
+      "realm": 8,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "56e0b1a38d6fe2459cd85110cb03191812745d0c816daa92189564291fa99140",
+      "baselineCurrentBackupRevisionSHA256": "56e0b1a38d6fe2459cd85110cb03191812745d0c816daa92189564291fa99140",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "dcba1fabc1be44b6c7f52bb1e4c5588e1b48a353e53babe3f8b5c5a476a7fc21",
+      "afterTraceSHA256": "7c70ae7dcefa2b6d3beadbafaad7d8eb9ca59df312cc66ed25ed355bb8b3ef47",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.miner",
+      "realm": 8,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "de17540e1c4fcc90bcbf8b40a89e26ea35da2b8768e4213b2d3f3511c44d8381",
+      "baselineCurrentBackupRevisionSHA256": "de17540e1c4fcc90bcbf8b40a89e26ea35da2b8768e4213b2d3f3511c44d8381",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "b91cdcc59f8eb333627a602c04ca6d003b85e6462b52af3d717a71d3222a7adc",
+      "afterTraceSHA256": "a1fd1aeef01cf44bdfaa41d0fcbc12527e03cd53824cbb7dcec482eab266fd7b",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.smith",
+      "realm": 8,
+      "questId": "master.quest.08.main.11",
+      "questReward": 48,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "b8f5ac15aba0d86d0faf874fdc75bb4653e95388259b0c6aada85d634025179d",
+      "baselineCurrentBackupRevisionSHA256": "b8f5ac15aba0d86d0faf874fdc75bb4653e95388259b0c6aada85d634025179d",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "816ac31164232cf78a6fd82fa9d70cbe5bf618d518aea9cef5bff516ef12c1ee",
+      "afterTraceSHA256": "9c4bcae8fce7a35490eff1ca8eee8b6313370ed56f5d745ba151a896e9cb79dc",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.artisan",
+      "realm": 8,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "9a701f25063eedc56d61c2c48e445b605a78c1f5a2269cb2a394da29ac70e359",
+      "baselineCurrentBackupRevisionSHA256": "9a701f25063eedc56d61c2c48e445b605a78c1f5a2269cb2a394da29ac70e359",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "6d8f47ca99da648ce7f3961b527ac807977316bdca1384c2351f1cfdebea3b15",
+      "afterTraceSHA256": "a88461b77cfe5a9ef49937f7c0bc8ce0e709d048ca3314b1a4ef0cf31fee882b",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.merchant",
+      "realm": 8,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "d8e6416fa64f91e1301813822e0df656ec088cd37c5a9a7d97656dd6254e6380",
+      "baselineCurrentBackupRevisionSHA256": "d8e6416fa64f91e1301813822e0df656ec088cd37c5a9a7d97656dd6254e6380",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "40fde2b0f3561d6ef7e89e54949dd07c0a5f9c56f5d9dc8dbf45d63badb88802",
+      "afterTraceSHA256": "8c3c6487699e4b9f8af41d080b9fbc9de255fadea3343472386b0c821ce60bfe",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.scribe",
+      "realm": 8,
+      "questId": "master.quest.08.side.06",
+      "questReward": 32,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "f38a7fc91f11cd29928b187649cea9bd8fd9f33aa08fd656e6038d3f1ad71d63",
+      "baselineCurrentBackupRevisionSHA256": "f38a7fc91f11cd29928b187649cea9bd8fd9f33aa08fd656e6038d3f1ad71d63",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "9c7d4829c868252fd9e40383cb59d675cd732ac097b4ad810900ab5ff16aa8d3",
+      "afterTraceSHA256": "a39d0665f811a7450aa8b60304b0128ee31e9fb8179d6e8f9417d50a9120f03f",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.keeper",
+      "realm": 8,
+      "questId": "master.quest.08.main.14",
+      "questReward": 51,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "51bade6938b17d3db86064b0018a092896c275c2a6c7f7ee31b9eaca4ba7402a",
+      "baselineCurrentBackupRevisionSHA256": "51bade6938b17d3db86064b0018a092896c275c2a6c7f7ee31b9eaca4ba7402a",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "d3c1a0830b6467b8ae983a64ba28a10b05a6baa3d3f2a3b58df4861fdc30361a",
+      "afterTraceSHA256": "26ae39050602e8dc51a9f5626f4109c7b058a5bf524e7d106757f5753d38c6be",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.historian",
+      "realm": 8,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "c6b9a0d9fef0f36a2568db0a93f0516e24229440a471eec6fdefe6bf87709ec2",
+      "baselineCurrentBackupRevisionSHA256": "c6b9a0d9fef0f36a2568db0a93f0516e24229440a471eec6fdefe6bf87709ec2",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "1017ed0bc6183c6f444461a359fe30521d00900b666b965ec96ced7ede21ddf2",
+      "afterTraceSHA256": "83a753b44ecd97f96ffb7442de1ef9ec66d07b97a61620fe845758128ba5bd18",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.ritualist",
+      "realm": 8,
+      "questId": "master.quest.08.main.17",
+      "questReward": 54,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "cb5b382eeb899a8ddd69a42623693a4c22d258c496d4fe06cdd6966a4eb550ca",
+      "baselineCurrentBackupRevisionSHA256": "cb5b382eeb899a8ddd69a42623693a4c22d258c496d4fe06cdd6966a4eb550ca",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "2fd17d54220c2d3a0e4a1aa6571126125d2a5916c21743b7d0ac622270f19294",
+      "afterTraceSHA256": "6c20dd5aa5a18ff3227367f2859f7d13fc30746a5e16d37e6cf7426640efc1b1",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.wanderer",
+      "realm": 8,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "42e28841fb1b4d82343a070e8b8386553984795a7028080a94f52d839e0fd92f",
+      "baselineCurrentBackupRevisionSHA256": "42e28841fb1b4d82343a070e8b8386553984795a7028080a94f52d839e0fd92f",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "5ad7f7d14786c5547d03c303e562f56227b74f2a815f92aa24f4275120fbf795",
+      "afterTraceSHA256": "03febbce816b89b929bb1eb88806f53757c79350bfef718d92cdc105a187ef89",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.battlefield.elder",
+      "realm": 8,
+      "questId": "master.quest.08.main.19",
+      "questReward": 56,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "63dfa026735c64f58001d89e668e72c961860a245b55aa242ab2c1b8e7db893b",
+      "baselineCurrentBackupRevisionSHA256": "63dfa026735c64f58001d89e668e72c961860a245b55aa242ab2c1b8e7db893b",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "ac1e26c3111c254f9ef690f5e1343082779503a2a0ad481de7c6de5f50ee0e65",
+      "afterTraceSHA256": "b70da06c8ef1541ba316e9b4e8e832bd166cccd5b36c685e879bbe2fe1cd3487",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.guide",
+      "realm": 9,
+      "questId": "master.quest.09.main.05",
+      "questReward": 46,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "9f91e1dc70cc4ddba5f90893a94aa58cd5ded99c7ccb087551544e67ac21335e",
+      "baselineCurrentBackupRevisionSHA256": "9f91e1dc70cc4ddba5f90893a94aa58cd5ded99c7ccb087551544e67ac21335e",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "5349990529a0738b16f1622c65671d911b39faf4dc5f8a445bd5ff0790e96b32",
+      "afterTraceSHA256": "d25a106db89606d5b3b06690545827dc14f571ec22e665c862d4a3866fc4955c",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.scout",
+      "realm": 9,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "b93243c805653172dc8915e9824c1fb9840e17a6917d6238dfcc8b0578f1e615",
+      "baselineCurrentBackupRevisionSHA256": "b93243c805653172dc8915e9824c1fb9840e17a6917d6238dfcc8b0578f1e615",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "d47411a9655245ba05fe7d2e214b1531749d3884ed70684f1ce3b3751d41661c",
+      "afterTraceSHA256": "3ff53681a632ad2984126e7bc9808cd3156dd6ecf1d6c7a71025f8e13ceba63f",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.courier",
+      "realm": 9,
+      "questId": "master.quest.09.main.16",
+      "questReward": 57,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "7bd250f97729be8edfcfcd4397188d3476a94b0996e91ca880bfbb42c21aadb6",
+      "baselineCurrentBackupRevisionSHA256": "7bd250f97729be8edfcfcd4397188d3476a94b0996e91ca880bfbb42c21aadb6",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "0babea1d5dfb1353f5f23a446fae262441847f1611f52bb3d41d9b8c13d987a5",
+      "afterTraceSHA256": "9624120e28e588a092e8899b167027d34a8223965ee145b4cb45f32bcbe6f854",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.guard",
+      "realm": 9,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "80c52c3b618d2e9d6787479bd4650b553e414d2d56e3d819ea6e52755651acfa",
+      "baselineCurrentBackupRevisionSHA256": "80c52c3b618d2e9d6787479bd4650b553e414d2d56e3d819ea6e52755651acfa",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "2169276868b344ba169a3bed296ec908e07c5d2246d5636fca487fbac6588e2c",
+      "afterTraceSHA256": "3494c06b34df6c4408b7e5e69af594cf14732d83f22b76b98eb2765af6dddac9",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.herbalist",
+      "realm": 9,
+      "questId": "master.quest.09.main.07",
+      "questReward": 48,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "7c0053d7ecc7b7999bb48783eef456044e52934c07ac2099be17fcd47bb0c5cb",
+      "baselineCurrentBackupRevisionSHA256": "7c0053d7ecc7b7999bb48783eef456044e52934c07ac2099be17fcd47bb0c5cb",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "1ccb3bf800fc16c271c28ca8e969ff2bf9aa41a5827833a530cafa5512cc0472",
+      "afterTraceSHA256": "2d3ea8c40655063b81d654633d3e2b83f491f03f3c7dd103f6e9810813d8f5af",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.gardener",
+      "realm": 9,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "210a024ab2048b436116146aae53ecbe45ffcda7187d4616aa8950521ed180c0",
+      "baselineCurrentBackupRevisionSHA256": "210a024ab2048b436116146aae53ecbe45ffcda7187d4616aa8950521ed180c0",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "9710de3c198009a3e6ffedeb559084bda51adda6a332fc1e7710bf9d3dadb5e2",
+      "afterTraceSHA256": "c4c95fe88d15dbe57e70404c331b66a06fef15f012515604655e8086f989b9c4",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.physician",
+      "realm": 9,
+      "questId": "master.quest.09.main.09",
+      "questReward": 50,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "6d26605a7e7778d3b7e3a2446ba48ea8b49f3dce2f7553ff16cef2f2bb379578",
+      "baselineCurrentBackupRevisionSHA256": "6d26605a7e7778d3b7e3a2446ba48ea8b49f3dce2f7553ff16cef2f2bb379578",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "244741b7af765c9e69a9806c40941ca8a17fbeb1111b31299032194201956534",
+      "afterTraceSHA256": "b2e738c2485bbc763965089740ffbeaac6a2c9665706af10dcfab51a17abdaba",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.alchemist",
+      "realm": 9,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "d1fadfb6dd2d94bb3f1b6feaf66a37269717c34c0c695b2659c425c9cbfe3d53",
+      "baselineCurrentBackupRevisionSHA256": "d1fadfb6dd2d94bb3f1b6feaf66a37269717c34c0c695b2659c425c9cbfe3d53",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "5d4fd10b1552f96ee5585de32c43f0437b3d25baae786d1c9d07b6f5659584c7",
+      "afterTraceSHA256": "e5d345676b0fd385677b4f37a4cf0d0342f87bbc6cb5fd78616229bb02cba9c6",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.miner",
+      "realm": 9,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "7ab49be397c1fafc109bd5f3abad5ebd0a0648117345c77ee7323d1d94effb50",
+      "baselineCurrentBackupRevisionSHA256": "7ab49be397c1fafc109bd5f3abad5ebd0a0648117345c77ee7323d1d94effb50",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "29843b3e9592b4f83131246cf7b8a5e24bcb6532c44b7ad93eabdd835041401e",
+      "afterTraceSHA256": "993c32598af988e1a4ff751b527977cf7ce4f31fcc236e568c315ab13cc738d9",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.smith",
+      "realm": 9,
+      "questId": "master.quest.09.main.11",
+      "questReward": 52,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "6756da6f77af95325a883f9ba161896087649fed51197ce323c96674661c85ca",
+      "baselineCurrentBackupRevisionSHA256": "6756da6f77af95325a883f9ba161896087649fed51197ce323c96674661c85ca",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "11622c2404621a703d1ae6b1832764e48b51203ee42b39f2c9669bbba89c9943",
+      "afterTraceSHA256": "63efa2c09ea3e1ee3f29cc45afb1f3929ebd70eaba2acf603c6b7b992fe97be5",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.artisan",
+      "realm": 9,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "3337d18b3f066660a32139f12b15bb0b886a3c8cbc41d6880c30c25326fd7e50",
+      "baselineCurrentBackupRevisionSHA256": "3337d18b3f066660a32139f12b15bb0b886a3c8cbc41d6880c30c25326fd7e50",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "ac0e92f7abe83a119f6473de2a2793006980fafd6ce5a2045f75f9a4470183e5",
+      "afterTraceSHA256": "76df69ba251e4c17bd113b05b47ea84524c4608e981fae7d2f343982f3b13ebb",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.merchant",
+      "realm": 9,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "58a87057aa40b2f7409f305a8c3b811cd445ca8a6187dd8866de14e745475558",
+      "baselineCurrentBackupRevisionSHA256": "58a87057aa40b2f7409f305a8c3b811cd445ca8a6187dd8866de14e745475558",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "ddf18b190afa75f14facdfe82dd29a0b3ab6d877214c54ff92b21048d7c42c35",
+      "afterTraceSHA256": "5aea94dbab7e5b362234707a5606187c1bd3dd7362e2cc473b268c0ad1431aa9",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.scribe",
+      "realm": 9,
+      "questId": "master.quest.09.side.06",
+      "questReward": 35,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "298a3a80e91e2e57aaa3b2c114d9476f0beac00d63492225a02606e9f73c1a1c",
+      "baselineCurrentBackupRevisionSHA256": "298a3a80e91e2e57aaa3b2c114d9476f0beac00d63492225a02606e9f73c1a1c",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "40a762e2763bbbe77c575f9861f13a2bc49758e308d27acdf875b86f2b729b23",
+      "afterTraceSHA256": "ca8bc83dcfe2969a444067deb4603f4e4e1a5571cf83cd8be6a0622d66a4c765",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.keeper",
+      "realm": 9,
+      "questId": "master.quest.09.main.14",
+      "questReward": 55,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "f0b305c343887dcf0291afca493dfbbdb71c2d8fac7df485c4acdf28868eea6f",
+      "baselineCurrentBackupRevisionSHA256": "f0b305c343887dcf0291afca493dfbbdb71c2d8fac7df485c4acdf28868eea6f",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "8d0ed28761ad71fcb3db9b318e3ffb95355c7ec992a2e923af7d6f29f6b02a45",
+      "afterTraceSHA256": "64057517549537ce4b9d6ffe8765427399ac51b271a764f45d2950bfec8a6e8f",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.historian",
+      "realm": 9,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "df8fbfa2d6955668a8e283881756da7c0b935dfeb63bd26ae99e794b7c388643",
+      "baselineCurrentBackupRevisionSHA256": "df8fbfa2d6955668a8e283881756da7c0b935dfeb63bd26ae99e794b7c388643",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "2e67676351dfe19fd2c9a884a6591921aac69ef0dff000ce671da0fad42e1c5c",
+      "afterTraceSHA256": "f87df4bdadc1f15e1a4f29aa1205fcee04e826afcb8136d5e175ad16a6eb4d31",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.ritualist",
+      "realm": 9,
+      "questId": "master.quest.09.main.17",
+      "questReward": 58,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "577a36a15bfc64b43ca43620318e4500a84fe6d5501bbaaaf0e5e9db96484a43",
+      "baselineCurrentBackupRevisionSHA256": "577a36a15bfc64b43ca43620318e4500a84fe6d5501bbaaaf0e5e9db96484a43",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "a0ed52f6c3989637f9b59dc4e26d693aa8f7a37c7da0af5d6a8caa9b6e17b651",
+      "afterTraceSHA256": "30555f6cf1cb39776bff2b4cd0ade3d6102e6150de58586dfc7e049330ccc6da",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.wanderer",
+      "realm": 9,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "92f7e4b72dd639ece346f96accda5bc5ee1f1aa14909849de77c8c9a78d7af6d",
+      "baselineCurrentBackupRevisionSHA256": "92f7e4b72dd639ece346f96accda5bc5ee1f1aa14909849de77c8c9a78d7af6d",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "18e150b6b516b7c7b1f2511043fa579d28bf51e7d572770bc49f792d13ae161e",
+      "afterTraceSHA256": "5656ea558d29d600b7332a8552a750df585d729391d54c8e0c9e0d395a72fb53",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.abyss.elder",
+      "realm": 9,
+      "questId": "master.quest.09.main.19",
+      "questReward": 60,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "1191c238bbe717a9442a3c90b22c0615fa5451dc060d4dfe814c6f1f87b4e92c",
+      "baselineCurrentBackupRevisionSHA256": "1191c238bbe717a9442a3c90b22c0615fa5451dc060d4dfe814c6f1f87b4e92c",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "26bf32fbd6cc724c17a80ad8700b6a2ca8102bbf69d3f08a05a75ed90a4da490",
+      "afterTraceSHA256": "2adff8e0f4bccbcf0a8a1e7cfa95394d4f723f4da0cccfeca6af402b5c66a158",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.guide",
+      "realm": 10,
+      "questId": "master.quest.10.main.05",
+      "questReward": 50,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "6718181f1705bd3d4237ca799792179e855ce37248d2a7204114f6c80e323108",
+      "baselineCurrentBackupRevisionSHA256": "6718181f1705bd3d4237ca799792179e855ce37248d2a7204114f6c80e323108",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "dbd9d548c63019b4dd205d2d5884271eb5b05c7f4bc1344444512629ab465a25",
+      "afterTraceSHA256": "5d0b489ba1d6358870634618dced7f3c37533c0ef1281284ef1eaf2d520fb66d",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.scout",
+      "realm": 10,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "c76a3df061d7969c055ceb458dad2807b6cab6e81f090850c56615c3bb43781e",
+      "baselineCurrentBackupRevisionSHA256": "c76a3df061d7969c055ceb458dad2807b6cab6e81f090850c56615c3bb43781e",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "e411a07b099cb6d67a0a3d1693587e2c85c0edf8004e03414e7672a4f105ae26",
+      "afterTraceSHA256": "37030d714285f67cc2029c2eef4e46ba8395377b426022f02c411fdd75c778d7",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.courier",
+      "realm": 10,
+      "questId": "master.quest.10.main.16",
+      "questReward": 61,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "3ee83be6cc2088e12751b6e771bfdef3a12e2043dbb4019b3bcfe77f01ad5dcb",
+      "baselineCurrentBackupRevisionSHA256": "3ee83be6cc2088e12751b6e771bfdef3a12e2043dbb4019b3bcfe77f01ad5dcb",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "59de1182e80b9fed1dbc1f5da0ba4dab5afea2335673f1180b5fb5116be44950",
+      "afterTraceSHA256": "660bc8edfe46889abccfefac5c228aac197a4146c633c4a60021f6ff1d2be450",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.guard",
+      "realm": 10,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "c50d5ef185b2ace1b54f4f7dc08dcc4ffbb1424c8125f829c8d9ac5dc5419e0c",
+      "baselineCurrentBackupRevisionSHA256": "c50d5ef185b2ace1b54f4f7dc08dcc4ffbb1424c8125f829c8d9ac5dc5419e0c",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "35c83ecce74c13253c12917e47c889df4fb70dba791111010293606ae6bd1968",
+      "afterTraceSHA256": "2ee2af34584a8619767b65cdfe3198c7fbcf60aaf6183726cad38e6c8e2a98ff",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.herbalist",
+      "realm": 10,
+      "questId": "master.quest.10.main.07",
+      "questReward": 52,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "2873bce9a54573954d0faa21df3fa708e5ecbd515cc5b99b7745eda90dafaec0",
+      "baselineCurrentBackupRevisionSHA256": "2873bce9a54573954d0faa21df3fa708e5ecbd515cc5b99b7745eda90dafaec0",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "06e1cb21d84e713478e259889746a67b6a719848576c78839509fd14b55a729d",
+      "afterTraceSHA256": "0c4581ea023767b8dc4b112c43804f2528883c6f72bfb479260d33194ebd6c0f",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.gardener",
+      "realm": 10,
+      "questId": "master.quest.10.side.25",
+      "questReward": 42,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "0febb3e32ae1408ce44cef458599721b4918d1d17b8bfe6e53d4df04b1a4f0f2",
+      "baselineCurrentBackupRevisionSHA256": "0febb3e32ae1408ce44cef458599721b4918d1d17b8bfe6e53d4df04b1a4f0f2",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "b016f4cb824fd6759b4dd8a5dbc905ed6151a5f8c2032b473812fde22d7a188b",
+      "afterTraceSHA256": "0f0f310cd75af78736c110f2eb393532b63d7279966c4e1163b96e501273522e",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.physician",
+      "realm": 10,
+      "questId": "master.quest.10.main.09",
+      "questReward": 54,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "0b4fae14c114591617057680fc90cf8dcb60ac30395325787a97ca0852becf8f",
+      "baselineCurrentBackupRevisionSHA256": "0b4fae14c114591617057680fc90cf8dcb60ac30395325787a97ca0852becf8f",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "8b267cdced9813750a6ccec3be033959be9dc2a903b29c32db33d68ae3b2c89c",
+      "afterTraceSHA256": "a241065acff0c23fccc4784eaf11ed2186c73567df2f3adbf631543da60b2f75",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.alchemist",
+      "realm": 10,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "0b8ff44c4bcc183257e1daeb580607d67d38018bf66d273c7ddf1cfa9c9d9def",
+      "baselineCurrentBackupRevisionSHA256": "0b8ff44c4bcc183257e1daeb580607d67d38018bf66d273c7ddf1cfa9c9d9def",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "92c18b3cdc950bc8463f56f5b63e9da331ff01e0908026b46e3c17ddbcf77ff2",
+      "afterTraceSHA256": "5b510ed9e2ce7aa0403f533e3c7cacf33bfa484cd07e9e76b028d933755c59e7",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.miner",
+      "realm": 10,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "5ab16af1bf4b295cc9b689443eba724811787ab9e375a298a5eabca90ff3151c",
+      "baselineCurrentBackupRevisionSHA256": "5ab16af1bf4b295cc9b689443eba724811787ab9e375a298a5eabca90ff3151c",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "da82e4ac1e5adc59a5f8ed22631bfc822c57bb5c39733f1979a2b2eeaf4850e8",
+      "afterTraceSHA256": "9f49bf363a57f5a27fd6f7cd5b12c6a9d5e1997e99ad153c8df817364a302721",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.smith",
+      "realm": 10,
+      "questId": "master.quest.10.main.11",
+      "questReward": 56,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "3be6927bd96fe28557d338e2d6e8314b49a743a01884f2c0d5cf92f3b4c91b49",
+      "baselineCurrentBackupRevisionSHA256": "3be6927bd96fe28557d338e2d6e8314b49a743a01884f2c0d5cf92f3b4c91b49",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "feb26a28232a7a0cd8f347c73ec50effeb6a06b95863d0cb2f83d9d78c21ae0d",
+      "afterTraceSHA256": "a08f6d75ce08d7c1244facb3a81b1d6d9e3eceb31824977e9a6cf94dd30c807a",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.artisan",
+      "realm": 10,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "484b1aa1033508346cb82975502d53ca23cabdce1e4b2d503531953780e6da7f",
+      "baselineCurrentBackupRevisionSHA256": "484b1aa1033508346cb82975502d53ca23cabdce1e4b2d503531953780e6da7f",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "f6de53cb4c2bb04a11c9431979b1a171c6ab3c7979e870933a9dfabebc3cffcf",
+      "afterTraceSHA256": "5e5292deebf270bebab3bb04e7a23b02df5566fd6975d5d48e97fa665ac89ade",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.merchant",
+      "realm": 10,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "b1e63c35150b20999bde0c78089f8c28e0c57edc8b15f20a35c6a79477a7f7ff",
+      "baselineCurrentBackupRevisionSHA256": "b1e63c35150b20999bde0c78089f8c28e0c57edc8b15f20a35c6a79477a7f7ff",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "6073032444218227ba20069f1ddb1c22575088d20d23d874b2d98e868adea25d",
+      "afterTraceSHA256": "5ce89b45096c2f92fe5d2a1d8eec71a5cacf0e2fa0fdb2a7988994c7733f0b66",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.scribe",
+      "realm": 10,
+      "questId": "master.quest.10.side.06",
+      "questReward": 38,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "f7b3655c7c03d15e4ea5cca3dbaea88a3d0523d868029cfa73cd92fe46c6d89d",
+      "baselineCurrentBackupRevisionSHA256": "f7b3655c7c03d15e4ea5cca3dbaea88a3d0523d868029cfa73cd92fe46c6d89d",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "ab04ae21906cf16127e5ecf3b02dab6bf07099beaa6eec2e84d18974b43af0ec",
+      "afterTraceSHA256": "4749755ff3b69ef9033be9d321de74aede4567d55451de6772436c1810069fd8",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.keeper",
+      "realm": 10,
+      "questId": "master.quest.10.main.14",
+      "questReward": 59,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "ab05b9531290d923a4576d599c7b12d41beefae0197b7aafc460ddfdfdf8d5ae",
+      "baselineCurrentBackupRevisionSHA256": "ab05b9531290d923a4576d599c7b12d41beefae0197b7aafc460ddfdfdf8d5ae",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "7a44729d0b82b49f1420e2307517f2fcdb94c786bf53859972c7422e21eb547f",
+      "afterTraceSHA256": "7ba2438f8261fc0fd2836b4b06de48d4c3a8c29511f87cf287449b96c23bd894",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.historian",
+      "realm": 10,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "a765df69f30be3fe478f64e31c93cb9ee5c8e541647ad10f108a98cf7eace9d8",
+      "baselineCurrentBackupRevisionSHA256": "a765df69f30be3fe478f64e31c93cb9ee5c8e541647ad10f108a98cf7eace9d8",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "34f51861586401cf921f17aa798071f3f1a19656cd43d58ee5016d173718554d",
+      "afterTraceSHA256": "9fec1734239c6b5bd9c9a50f3278e357821c9e5dbc20e549c92d19a2e656b2ac",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.ritualist",
+      "realm": 10,
+      "questId": "master.quest.10.main.17",
+      "questReward": 62,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "5ce0a0cc045738ac8e0055c1fa2e599312610229b442a9f1c5dd85a639cf130b",
+      "baselineCurrentBackupRevisionSHA256": "5ce0a0cc045738ac8e0055c1fa2e599312610229b442a9f1c5dd85a639cf130b",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "c1b9776dd02fe8148e8f83a45c175d3a287e09b2691be8ff9da85aa587203e4f",
+      "afterTraceSHA256": "565152c25e475400560a9fb32f4e505375d8bcb902f3d72a4acfcf4aef750997",
+      "writes": 5,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.wanderer",
+      "realm": 10,
+      "questId": null,
+      "questReward": 0,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 4,
+      "completeCurrentBackupRevisionSHA256": "f140a7945554cb8e47102037b2c7f53b661eed182414c394979e28908c6d4424",
+      "baselineCurrentBackupRevisionSHA256": "f140a7945554cb8e47102037b2c7f53b661eed182414c394979e28908c6d4424",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "66f39048883bb7e8870a950238f76089d6527bc03e742c045d00597fbc39a532",
+      "afterTraceSHA256": "479a8fcd7e13897998ba75ea717a6ca7e98431c63c2d10d5832d072a522045c7",
+      "writes": 3,
+      "dialogOpens": 2
+    },
+    {
+      "npcId": "master.npc.altar.elder",
+      "realm": 10,
+      "questId": "master.quest.10.main.19",
+      "questReward": 64,
+      "changedPaths": [
+        "/dialogs/0/html",
+        "/dialogs/1/html"
+      ],
+      "stateRows": 6,
+      "completeCurrentBackupRevisionSHA256": "fd2b89e15d76afd14e35984a9eaab593a3c5255c682ebfb7939c96c16a9c9412",
+      "baselineCurrentBackupRevisionSHA256": "fd2b89e15d76afd14e35984a9eaab593a3c5255c682ebfb7939c96c16a9c9412",
+      "allStatesExact": true,
+      "allPanelsExact": true,
+      "beforeTraceSHA256": "c669094f499de436e91b3d9e672096d96e597ab16a84bddec012916aac22c679",
+      "afterTraceSHA256": "c28a5bc1b632a1e80060c9b392eb06812bc8a091de01eaa3466bb9a53e8c4870",
+      "writes": 5,
+      "dialogOpens": 2
+    }
+  ],
+  "artifact": {
+    "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-late-realms/canonical-after.json.gz",
+    "bytes": 3916094,
+    "sha256": "6631ca35163880ef4c69b9ed0827c065be52470f41aef6a2b17345ae69792c14",
+    "decodedBytes": 21718487,
+    "decodedSHA256": "ff4596f9edda54a568d94c1a0473e65e285408336a4fb327a8701e7fa73a944b"
+  },
+  "comparison": "All top-level trace fields and full current/backup/revision snapshots are exact. The only raw differences are two dialog HTML values per actor; replacing exactly two escaped authored paragraphs in each modal recovers the full frozen baseline. No character or journal fields are normalized.",
+  "limitations": [
+    "The writer is a Node strict in-memory surrogate that runs canonical storage hooks and settleSlot; no actual IndexedDB or browser execution.",
+    "Earlier objective progress is provisioned synthetic setup; all prior chapter claims and the target interaction/eligible claim use canonical owners.",
+    "Repeat talk can write a new revision with unchanged current state; this does not assert operationId receipt no-write.",
+    "These54 captures repeat the test flows for durable hash evidence and are not added to the11 test count."
+  ]
+}

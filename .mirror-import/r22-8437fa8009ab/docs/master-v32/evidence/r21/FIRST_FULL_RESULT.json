@@ -1,0 +1,22 @@
+{
+  "status": "FAILED_FIRST_INTEGRATED_RUN",
+  "implementation_source": "2476fcd8223ed140f4b32228d0906fe0cfa46cae",
+  "tests": 1782,
+  "passed": 1780,
+  "failed": 2,
+  "cancelled": 0,
+  "skipped": 0,
+  "duration_ms": 68361.774228,
+  "log_sha256": "54dd2e2b16a9ef2730cf3119a56ca96d1f56fb7aecc3936d79fcbf5b7e3e720d",
+  "failures": [
+    {
+      "file": "tests/master-asset-cache.test.js",
+      "cause": "Stale WebP count 52; actual56 after four approved new portraits."
+    },
+    {
+      "file": "tests/master-assets.test.js",
+      "cause": "Stale role-guide image expectation on the named village guide card."
+    }
+  ],
+  "fix_scope": "Update only two explicit presentation/cache expectations; retain all other assertions, immutable golden fixtures and runtime source."
+}

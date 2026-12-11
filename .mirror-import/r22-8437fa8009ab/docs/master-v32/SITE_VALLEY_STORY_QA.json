@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-R13-VALLEY-STORY-01",
+  "status": "IMPLEMENTED_NODE_VERIFIED_BROWSER_PENDING",
+  "BASE_SHA": "0f146fd28c549493a5b3a6b142d186f956a7ce1d",
+  "SOURCE_SHA": "COMMIT_CONTAINING_THIS_REPORT",
+  "scope": "Author twenty existing realm3 VanThuCoc mainquesttexts; no new quest,NPC,realm or game mechanic",
+  "fileOwnership": [
+    "dist/game/site-master/valley-story-copy.js",
+    "dist/game/site-master/story.js",
+    "dist/game/site-master/campaign-catalog.js",
+    "tests/helpers/valley-story-contract.js",
+    "tests/helpers/mountain-story-contract.js",
+    "tests/site-valley-story-copy.test.js",
+    "tests/fixtures/site-valley-story-baseline.json"
+  ],
+  "dependency": [
+    "Existing R17 canonical550quests",
+    "Verified village/forest/mountain authoredtext",
+    "Canonical chapter main20 proof",
+    "Existing story/campaign UI and strict Save8reader"
+  ],
+  "acceptance": {
+    "existingIdsEdited": 20,
+    "legacyObjectivesPreserved": 4,
+    "main": 220,
+    "side": 330,
+    "npc": 200,
+    "all550MechanicsSHA256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "outside530FullRowsSHA256": "db0dc6e30d4b66ba429d18d8ca47e90aa58dfc2f13de0148598b009fe72deef8",
+    "prior60AuthoredFullRowsSHA256": "f1931d834ee93ffca05b25a349ffb1afd291a361101a0178447f9f817c10e022",
+    "all200NPCFullRowsSHA256": "dec6908e2270b5eff7d956775ec6fe8b0e14417ce1f2174ed70e58d92101283e",
+    "canonical20ClaimTotalStones": 612,
+    "legacy04DoesNotCompleteChapter": true,
+    "canonicalEndProof": "master.quest.03.main.20",
+    "rewardReplayRefused": true,
+    "readOnlyUiStatePreserved": true,
+    "textLengths": {
+      "descriptionMin": 117,
+      "descriptionMax": 133,
+      "titleMax": 23
+    },
+    "actualBrowserAndRealDB": "PENDING_INTEGRATION"
+  },
+  "tests": {
+    "focusedIncludingPriorTextAndPins": {
+      "tests": 36,
+      "passed": 36,
+      "failed": 0,
+      "logSHA256": "2672179c807d85d3ae10703cb9d2fc2846125598a79f6adcd6e14817d5915211"
+    },
+    "affected": {
+      "tests": 76,
+      "passed": 76,
+      "failed": 0,
+      "skipped": 0,
+      "includesFocused": true,
+      "logSHA256": "a1e54767dd253aba0073eca0a1115c3dd4aaad75d0d2d7339b871b7f82d62f60"
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 318,
+      "relativeImports": 1203,
+      "logSHA256": "c157906f0620c5fa2cb31b7e4a7e35dbda0fa410f170cdf2ae0645533f5a069f"
+    },
+    "diffCheck": "PASS",
+    "baselineFailureRun": "NOT_PERFORMED; no fabricated red/green history"
+  },
+  "historicalEvidencePolicy": "All previous village/forest/mountain/pin baseline files unchanged. Mountain helper first proves valley scope20/550mechanics/530outside/60prior/200NPC then projects only original valleyrows for historical comparisons; descendant older projections reuse that proved result.",
+  "protected": {
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "idsChanged": 0,
+    "schemaChanged": false,
+    "assetBytesChanged": false,
+    "npcDialogueChanged": false,
+    "createdAssets": 0
+  },
+  "ownerSHA256": {
+    "dist/game/site-master/valley-story-copy.js": "2250d0cbe5113482c6d9d96ec43f0e64af51c186933e18fb2f91d3e5e0f50a98",
+    "dist/game/site-master/story.js": "16ebefdfedf52010acfe4c5ceeee988fcc420e2470cdd85fa25b14555207b096",
+    "dist/game/site-master/campaign-catalog.js": "0ee0e8081ce01d2b5252149cef2364d968d1f96955836272839bae89b685ac45",
+    "tests/helpers/valley-story-contract.js": "9c42948c6f231c184c04880f92c9b44e3648b57e84d09ed28eee44c2f6419fd0",
+    "tests/helpers/mountain-story-contract.js": "f9a3e53ea47dc68a8fa70e7c5474fb672e983b7f37c5eaed23afbd2539a07662",
+    "tests/site-valley-story-copy.test.js": "0118f6c24c0ce1a08a54b2cb5df605fe23cdc891a181d3352d9e638d828da2d6",
+    "tests/fixtures/site-valley-story-baseline.json": "bedff273fcec97f21c9f82569319d260c4aa5c5694ce8a3a05037a0d6cff672c"
+  },
+  "independentReview": {
+    "status": "SCOPED_NO_BLOCKER",
+    "path": "docs/master-v32/evidence/r13/R13_VALLEY_STORY_INDEPENDENT_REVIEW.json",
+    "sha256": "d16ba100e443e6a0256001129fc91e23eb6821411d1d14e80addb2f05e9e208f",
+    "followup": "Assertion error label clarifies earlier60includesmountain; predicateunchanged, no repeatedtests"
+  },
+  "limits": [
+    "Synthetic priorprogress, actual canonicalclaims and strict save reader; naturalprogression notcertified",
+    "Only20more existingtexts authored; cumulative80of550 afterintegration,remaining470editorialacceptance notcertified",
+    "No productionrelease"
+  ]
+}

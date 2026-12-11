@@ -1,0 +1,56 @@
+{
+  "task_id": "SITE-R18-GLACIER-SIDE-EDITORIAL-REVIEW",
+  "reviewer": "root",
+  "status": "VERIFIED_SCOPED_READ_ONLY",
+  "created_at": "2026-12-11T06:42:52.158411+00:00",
+  "source_base": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "canonical_area_name": "Huyền Băng Cốc",
+  "canonical_area_id": "glacier",
+  "module_sha256": "b72a5ec025d5ff206dc2f761dc847a96c577b9e34ad87a27d875c438b5b512cf",
+  "scope_records": 30,
+  "reviewed_records": 6,
+  "sample_ids": [
+    "master.quest.05.side.04",
+    "master.quest.05.side.06",
+    "master.quest.05.side.15",
+    "master.quest.05.side.21",
+    "master.quest.05.side.23",
+    "master.quest.05.side.29"
+  ],
+  "findings": [
+    {
+      "id": "master.quest.05.side.04",
+      "check": "Exactly1 Quỷ Vụ Sa mat11; canonical darkfog sand imagery remains distinct from glacier atmosphere without replacing actual delivery material; final prose removes meta validation instruction."
+    },
+    {
+      "id": "master.quest.05.side.06",
+      "check": "Talk target Hàn Văn at Kính Hồ; gardener metadata is not a second objective; scribe role and native diary dialogue preserved."
+    },
+    {
+      "id": "master.quest.05.side.15",
+      "check": "Exactly4 Thiết Giáp Trùng Hàn Sương; actual support/shield substantiates hộ thể wording."
+    },
+    {
+      "id": "master.quest.05.side.21",
+      "check": "Exactly5 Cự Mãng Hàn Sương; actual mage with ember+frost substantiates both fire and ice instead of inferring only frost from region."
+    },
+    {
+      "id": "master.quest.05.side.23",
+      "check": "Trial enemy snowstoat=Bạch Tuyết Điêu is a snowstoat, not a bird; Kính Hồ and claw/icicle imagery match actualenemy; final prose removes QA narrator wording."
+    },
+    {
+      "id": "master.quest.05.side.29",
+      "check": "Tuần bốn lối defeats snowvulture=Tuyết Thứu at Cầu Tuyết Tức in75seconds; steelbeak/snowfall imagery comes from enemy description."
+    }
+  ],
+  "editorial_revision": {
+    "prior_module_sha256": "d42094d297bc5f7ea1b0e51464d8fd75320bfab9f42a931527daa6525f77e21c",
+    "revised_ids": [
+      "master.quest.05.side.04",
+      "master.quest.05.side.23"
+    ],
+    "reason": "Remove meta QA/inventory-check wording from player narrative; keep actual objectives unchanged."
+  },
+  "blocking_findings": [],
+  "scope_limit": "Independent editorial/target review only; full330side/actualbrowser acceptance remains pending."
+}

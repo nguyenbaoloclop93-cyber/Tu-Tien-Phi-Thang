@@ -1,0 +1,51 @@
+{
+  "review": "R21 root presentation assertion follow-up",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "source_commit": "0b640e04959dffa0184c809d96cb0376fe902acf",
+  "parent": "2476fcd8223ed140f4b32228d0906fe0cfa46cae",
+  "cache_baseline": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "scope": "Read-only review of two changed test hunks; no test suite or browser run by reviewer.",
+  "source_checks": {
+    "webp_before": 52,
+    "webp_after": 56,
+    "only_added_webp": [
+      "./assets/npc/village-guide-lam-an-v1.webp",
+      "./assets/npc/village-herbalist-lam-lan-v1.webp",
+      "./assets/npc/village-keeper-lam-an-v1.webp",
+      "./assets/npc/village-smith-lam-khoi-v1.webp"
+    ],
+    "removed_webp": [],
+    "new_paths_lazy_only": true,
+    "runtime_and_immutable_fixtures_changed": false
+  },
+  "reviewed_preserved_assertions": [
+    "Full lazy image path equality to physical WebP/item SVG scan",
+    "Lazy/eager disjointness, no eager WebP",
+    "32 original master WebP and all named old portrait/enemy/area paths",
+    "377 SVG lazy assets and auth entry exclusions",
+    "SW authentication/error/non-image/redirect/quota/offline safeguards",
+    "Actual guide card exact named path and data-npc-art, talk action retained",
+    "Scout shared role portrait still present",
+    "Full character deep equality after campaignPanel render"
+  ],
+  "assertion_changes": {
+    "cache": "52 to 56 plus explicit four new approved lazy-only paths",
+    "actual_npc_card": "New approved guide preferred portrait replaces historical shared guide image expectation; scout fallback and full character equality retained"
+  },
+  "evidence_not_rewritten": {
+    "first_full": "1780 passed / 1782 total, two failures retained in FIRST_FULL_RESULT.json",
+    "targeted": "15/15 reported by root; review read structured result and verifies file bindings, does not rerun or claim independent test pass"
+  },
+  "source_hashes": {
+    "tests/master-asset-cache.test.js": "7a9865d764a0843658748f263b09068a88b37ee381b3d0b2e4166f7a86efc881",
+    "tests/master-assets.test.js": "75faef3b9a98076ffeaacae7be1380e176e25f9caed4160c88a667033c9f5aa9",
+    "dist/sw.js": "7602e47c5ef1aeac69a00a31acfff7775e6cf172faa3d1c965302db7ea4d458e",
+    "dist/ui/npc-portrait-map.js": "3a8dc1e6f4f2da84590d25b90de5fd0ccb7902b698e5a1becc60ca9f4e67b4f3",
+    "dist/ui/campaign-views.js": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083",
+    "dist/ui/master-art.js": "f965c10a73031cc9a6caaee97d315c25113a26dc85a313b6f9dbc08129ed5d42"
+  },
+  "limits": [
+    "No browser or new runtime validation performed by this review",
+    "Full integrated rerun is owned by root"
+  ]
+}

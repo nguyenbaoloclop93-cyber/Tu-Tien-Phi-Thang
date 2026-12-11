@@ -1,0 +1,80 @@
+{
+  "taskId": "R15-SKILL-FX",
+  "status": "COMPONENT_FROZEN_BROWSER_PENDING",
+  "componentSha": "70e268d9677ece3ac2de424606ceaa706fb5e40a",
+  "baseSha": "118c7060524e4315656d3d1faa4189d51efcf03e",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-skill-effects-r15",
+  "branch": "development/site-skill-effects-r15",
+  "gitClean": true,
+  "reusedSourceSha": "1541ef45bd6ff1cef7ff0ae8fa2be68dd8a2e201",
+  "files": {
+    "dist/app.js": {
+      "sha256": "5561ad3ef352bfdd26fdea413570a962e421e4856ab2a6cfb693458a4d09a7d5",
+      "bytes": 38679
+    },
+    "dist/index.html": {
+      "sha256": "6a2fce89a43da0f58600c23a91a40c8c0e686f8371e10a92c017b2a2e42ed139",
+      "bytes": 2233
+    },
+    "dist/skill-effects.css": {
+      "sha256": "192553cc5e6fddf63a19c42e41596607888492a2d0d6ef2af2d2dedee006c324",
+      "bytes": 1246
+    },
+    "dist/ui/skill-effects.js": {
+      "sha256": "5e35426ee7cf528b57997a5e3910adf5a349940fa3a95352a629418381c73754",
+      "bytes": 5310
+    },
+    "docs/master-v32/SITE_SKILL_EFFECTS_R15.md": {
+      "sha256": "e5b69f3c00c4660c49dc785b8c2927e18cf53d09ad4e57a590819253249ff37f",
+      "bytes": 4520
+    },
+    "docs/master-v32/SITE_SKILL_EFFECTS_R15_QA.json": {
+      "sha256": "cb48823eaff4e3fe166e8eb1c098b19c146381660e023365897733c6098a84be",
+      "bytes": 7852
+    },
+    "tests/site-skill-effects-app.test.js": {
+      "sha256": "0ea0fa766eeba256395ba17d6dce08b89be7fde6a6faf18f6c091987b97acbbc",
+      "bytes": 5430
+    },
+    "tests/site-skill-effects.test.js": {
+      "sha256": "6109cd110db59894191a54bc4a810e8646854247c21154c85506a354ac34d82a",
+      "bytes": 9033
+    }
+  },
+  "runtimeOwners": [
+    "dist/ui/skill-effects.js",
+    "dist/skill-effects.css",
+    "dist/app.js",
+    "dist/index.html"
+  ],
+  "tests": {
+    "finalAppFocusedAndAudio": {
+      "pass": 26,
+      "fail": 0,
+      "skip": 0
+    },
+    "earlierRelatedUnchangedGameOwners": {
+      "pass": 27,
+      "fail": 0,
+      "skip": 0
+    },
+    "uniquePassingTests": 53,
+    "reproductionBeforeAdditionalReset": {
+      "pass": 0,
+      "fail": 2
+    },
+    "lint": "339 modules / 1221 relative imports PASS",
+    "diffCheck": "PASS"
+  },
+  "resetIntegration": "Seven VFX hooks: import, controller creation before uiAudio binding, render, refresh, changed/recovered character, offline mutate, and successful selectSlot load. Last hook prevents same-character takeover offline replay.",
+  "preservation": "Entire dist/game and dist/assets, ui-audio.js and existing app bytes outside hooks remain unchanged from 118c706; origin VFX module/CSS/seven-tests exact bytes.",
+  "actualBrowser": "NOT_RUN_PREVIEW_LOCK_BLOCKED",
+  "indexedDb": "NOT_RUN; app regression used actual functions plus strict in-memory writer and DOM model",
+  "integrationRequired": [
+    "Cherry-pick component onto parent R15; manually preserve its separate breakthrough effects/receipt changes if app conflicts occur.",
+    "Regenerate manifest, Service Worker/cache partition and R15 CSS version.",
+    "Run integrated required Node/lint/build/Worker gate.",
+    "Run actual browser skill FX delta and preserved135/audio cases only after exact-source Preview ownership is available."
+  ],
+  "rollback": "Revert component; no schema or persisted gameplay changes."
+}

@@ -1,0 +1,151 @@
+{
+  "taskId": "R21-R4-15-16",
+  "status": "BEFORE_FIX_VERIFIED",
+  "baseSha": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+  "sourceRuntimeUnmodified": true,
+  "files": [
+    {
+      "path": "dist/game/trades/market.js",
+      "sha256": "23e484a1500b0b2fd9ca919882aef39694bc48fb7865dcb248636de697b2fc5e"
+    },
+    {
+      "path": "dist/game/trades/state.js",
+      "sha256": "7692efa1a13f8848ec8c54efdca2022aa483e62aee4605c13915aa4c4974729b"
+    },
+    {
+      "path": "dist/game/trades/catalog.js",
+      "sha256": "e7ec25df85080100162e7f8134b817c86ee695882768c3a7588cac4e8d01f93b"
+    },
+    {
+      "path": "dist/game/trades/merchants.js",
+      "sha256": "4e5737cfed8c9f0c3e188885d371832736d53ab999bb8d569b156afab55fa9c4"
+    },
+    {
+      "path": "dist/game/bag.js",
+      "sha256": "cfae93f43f5f3ffa852706177dc49f0a221431443383d19340494ee96e8fdcce"
+    },
+    {
+      "path": "dist/game/pham-gioi/resources.js",
+      "sha256": "bb378b30361f0d976a5ed0435175817ae084ad96e4944d6851a399b3beaf8ccf"
+    },
+    {
+      "path": "dist/game/trades/time.js",
+      "sha256": "54ced7ee45328b378f4ba93a5f19214c341ffd3a8bf25e5ad811d26860fabe0a"
+    },
+    {
+      "path": "dist/game/trades/commands.js",
+      "sha256": "596eb4db27a3db64ad177431ffa5b9a19ba6273fc435cdd5dd278ba59b903995"
+    },
+    {
+      "path": "dist/game/trades/validate.js",
+      "sha256": "0e50995a52f2c8cdfeeaafb74a946edcb6731eeb125543de15dcdf7be9621f72"
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613"
+    },
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa"
+    },
+    {
+      "path": "dist/game/pham-gioi/economy-observations.js",
+      "sha256": "4d652c1e93dbce8ea1a1a417d7fcc9825e3a0ba360218b4c4d614ac859844a50"
+    },
+    {
+      "path": "dist/ui/trade-views.js",
+      "sha256": "8260d56ea456611df52e94f243f0b0eda7799ead7cf5d328ce1f952044081051"
+    }
+  ],
+  "fixture": {
+    "path": "tests/fixtures/site-inventory-value-before.json.gz",
+    "bytes": 110889,
+    "sha256": "411b31451c2a6850dc062bd313988c0ab30a9e8d06fed058e8be07ce6e5d499a",
+    "decodedBytes": 2191168,
+    "decodedSha256": "64db26d9786d6746e06abafb45474b955741e117e23d2d2fab6004c935bc7484"
+  },
+  "quoteRows": 2724,
+  "transactionRows": 84,
+  "stockAdmission": [
+    {
+      "id": "wild04_daiVan",
+      "quantity": "999999999",
+      "reader": "PASS"
+    },
+    {
+      "id": "wild04_daiVan",
+      "quantity": "1000000000",
+      "reader": "PASS"
+    },
+    {
+      "id": "wild04_daiVan",
+      "quantity": "9007199254740991",
+      "reader": "PASS"
+    }
+  ],
+  "counterexamples": [
+    {
+      "kind": "selected-guild-quality",
+      "guild": "tuHai",
+      "held": 7,
+      "bookUnitPrice": 3,
+      "oldDisplay": "21 LT",
+      "canonicalAvailable": true,
+      "canonicalSurplus": 7,
+      "canonicalTotal": "7",
+      "bid": 1,
+      "htmlSha256": "47133b9c43bf6b8af2e94c4f8fde9fb73406462a689e19bee19e402c90be7521"
+    },
+    {
+      "kind": "favorite-protected",
+      "guild": "thanhVan",
+      "held": 7,
+      "bookUnitPrice": 3,
+      "oldDisplay": "21 LT",
+      "canonicalAvailable": false,
+      "canonicalSurplus": 0,
+      "canonicalTotal": "0",
+      "bid": 1,
+      "htmlSha256": "69085fc27e23c3bd590ab00f2ff4850a2f63b50a0171c5a02168b2eda9f52e17"
+    },
+    {
+      "kind": "shared-reserve",
+      "guild": "thanhVan",
+      "held": 7,
+      "bookUnitPrice": 3,
+      "oldDisplay": "21 LT",
+      "canonicalAvailable": true,
+      "canonicalSurplus": 2,
+      "canonicalTotal": "2",
+      "bid": 1,
+      "htmlSha256": "69085fc27e23c3bd590ab00f2ff4850a2f63b50a0171c5a02168b2eda9f52e17"
+    }
+  ],
+  "firstCounterexampleTestRun": {
+    "command": "node --test tests/site-inventory-value-counterexamples.test.js",
+    "sourceRuntime": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+    "tests": 3,
+    "pass": 0,
+    "fail": 3,
+    "skipped": 0,
+    "observedAssertions": [
+      [
+        "21 LT",
+        "7 LT"
+      ],
+      [
+        "21 LT",
+        "0 LT"
+      ],
+      [
+        "21 LT",
+        "2 LT"
+      ]
+    ],
+    "evidenceKind": "Observed exec result; raw stdout was not redirected to a file. These cases are independently reproduced in counterexamples above."
+  },
+  "limitations": [
+    "Canonical Node transactions and pure HTML; no real IndexedDB or browser execution.",
+    "Full registry was identity-verified by parent; this component only reads the two relevant exact entries."
+  ]
+}

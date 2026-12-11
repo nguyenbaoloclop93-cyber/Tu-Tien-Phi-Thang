@@ -1,0 +1,176 @@
+{
+  "task_id": "SITE-R4-INTEGRATION-08",
+  "status": "VERIFIED_SCOPED_INTEGRATION",
+  "project": "Tu Tiên Phi Thăng",
+  "release_id": "0.4.27-site-r4-r8",
+  "observed_at": "2026-12-11T10:30:55.368235+07:00",
+  "base_sha": "2770525f786fd311cc179ceaa99eaf56a986e8ff",
+  "runtime_component_head": "131f98622b08305c3f0f94f365cdf2afae3d79dd",
+  "source_binding": "Actual browser executed immutable source_sha; final QA commit records docs only. Runtime manifest unchanged.",
+  "runtime_sha256": "201b2e083eab70a68ffe4c3432321ea4086587a2a57d72bb5acbefc7d64bd76d",
+  "components": [
+    {
+      "task_id": "SITE-TRADE-GLOBAL-RESERVES",
+      "component_sha": "a2f6da00dc45e15837c9b0fa1cfb452bfb9ffeec",
+      "integration_sha": "131f98622b08305c3f0f94f365cdf2afae3d79dd"
+    }
+  ],
+  "qa": {
+    "node": {
+      "tests": 956,
+      "pass": 956,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "log_sha256": "45e19fa03b473302e1f62d8259bf1ad3bc6cd3d40fdbab507b97ae3aa7f7f498"
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 289,
+      "relative_imports": 1172,
+      "log_sha256": "4adc319f182431498e6fdf24eaf6133ba416c632a9194ec9055f3e7865226a0e"
+    },
+    "build": {
+      "status": "PASS",
+      "local_references": 1270,
+      "packaged_files": 619,
+      "log_sha256": "67e5acc7757de861d67a6796308ac9af61481499207734e27d84e02d3df0a7c7"
+    },
+    "worker": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T03:29:24.957Z",
+      "releaseId": "0.4.27-site-r4-r8",
+      "applicationVersion": "0.4.27",
+      "runtimeSha256": "201b2e083eab70a68ffe4c3432321ea4086587a2a57d72bb5acbefc7d64bd76d",
+      "generatedWorkerSha256": "3f5f1b4c287a84979ba1865342914204826ffcc0416079a86956e3afe2d8857c",
+      "generatedWorkerBytes": 8714317,
+      "runtimeAssetsCompared": 619,
+      "staticHeadRequests": 620,
+      "precacheAssets": 191,
+      "lazyAssets": 426,
+      "lazyMasterRasters": 32,
+      "excludedRoutesChecked": 21,
+      "syntheticUsers": 2,
+      "distinctAccountScopes": true,
+      "networkRequests": 0,
+      "checkCount": 8185,
+      "checks": {
+        "manifest": 1245,
+        "assetBytesAndMime": 4952,
+        "staticHead": 1859,
+        "serviceWorker": 12,
+        "release": 8,
+        "identity": 32,
+        "routing": 34,
+        "excludedRoutes": 43
+      },
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "browser": {
+      "status": "PASS",
+      "tests": 115,
+      "pass": 115,
+      "fail": 0,
+      "source_sha": "97f9024b0d3d5e7c114d59a06e72f3da686cb3d0",
+      "harness_sha256": "095f35c538ba7382f963dca6e2f17bee142586d352a1164aaf37654028f74ab7",
+      "report": "SITE_R4_R8_BROWSER_QA.json",
+      "report_sha256": "3b007b28fc911c72ff30bfc46afb22ba3749aea9bb0c043669cf4c6a71879bee",
+      "runtime_files": 619,
+      "runtime_direct_sha256": "d7b19690ca1fdde20df14c511177f19bc7db6787e3b0fb6ae08d84b81ee97e0f",
+      "nested_db_migrations": 17,
+      "all_declared_files_checked_via_browser_http": 618,
+      "new_real_db_reserve_scenarios": 22,
+      "runner_errors": []
+    }
+  },
+  "story": {
+    "edited_this_batch": 0,
+    "cumulative_main_quests_with_reviewed_authored_overlay": 40,
+    "total_main_catalog": 220,
+    "total_side_catalog": 330,
+    "npc_catalog": 200,
+    "all_previous_records_unchanged_this_batch": true,
+    "remaining_narrative_quality_globally_certified": false
+  },
+  "assets": {
+    "new_runtime_images_this_batch": 0,
+    "svg_retained": 377,
+    "old_site_webp_retained": 44,
+    "site_npc_portraits_retained": 2,
+    "boss_portrait_retained": 1,
+    "district_illustrations_total": 2,
+    "runtime_webp_total": 49,
+    "lazy_images": 426
+  },
+  "invariants": [
+    "Save V8",
+    "DB3",
+    "OPT6",
+    "all catalog IDs preserved",
+    "no new schema or save fields",
+    "existing costs/rates and explicit manual commands preserved",
+    "all prior art and quest records preserved"
+  ],
+  "rollback": {
+    "preferred_candidate": "Verified R5 runtime64e0767 / browser source d0176c8; final QA head dea502b",
+    "r6_to_r5_cross_reader": "22/22 PASS for village progression; not a new R7 forest proof",
+    "reader_writer_logic_changed_this_batch": false,
+    "new_save_fields": 0,
+    "production_rollback_executed": false,
+    "fallback_preparation": "Immutable R5 checkout built to exact aeabc54d Worker. Save rollback version before publishing candidate after target clarification.",
+    "known_reversion_effect": "R5 fallback still has the demonstrated legacy trade reserve bypass; final release rollback must preserve protection or explicitly account for this behavioral limitation."
+  },
+  "publication": {
+    "status": "BLOCKED_TARGET_CLARIFICATION",
+    "clarification_already_requested": true,
+    "answer_received": false,
+    "native_main_changed": false,
+    "github_main_changed": false,
+    "beta_changed": false,
+    "live_site_version_observed": 13
+  },
+  "full_project_complete": false,
+  "remaining": [
+    "Global feature400 and historical A-F/200/300 reconciliation/acceptance remain.",
+    "Natural progression and long-run balance are not certified by provisioned fixtures.",
+    "Dedicated district/NPC/enemy art and remaining authored narrative remain open."
+  ],
+  "trade_reserve_fix": {
+    "regressions": 18,
+    "baseline_pass": 4,
+    "baseline_fail": 14,
+    "candidate_pass": 18,
+    "candidate_fail": 0,
+    "affected_suites_pass": 49,
+    "runtime_files_changed": 1,
+    "shared_policy_owner": "dist/game/pham-gioi/resources.js: resourceCostReason",
+    "existing_formulas_costs_unlocks_preserved": true,
+    "explicit_manual_handlers_unchanged": true,
+    "no_new_save_fields": true,
+    "proof": "evidence/trade-global-reserves/HANDOFF.json"
+  },
+  "later_discovered_followups": [
+    {
+      "task_id": "SITE-COMPANION-MATERIAL-DEBIT",
+      "status": "COMPONENT_VERIFIED_R9_INTEGRATION_PENDING",
+      "component_sha": "0082720cd6122581c17127d73277fb9b957cc58a"
+    },
+    {
+      "task_id": "SITE-MISSION-RESET-COUNTDOWN",
+      "status": "COMPONENT_VERIFIED_R9_INTEGRATION_PENDING",
+      "component_sha": "6149332cd4441b156192f80709ffc1b95eef32d4"
+    },
+    {
+      "task_id": "SITE-AUTO-QUEST-CYCLE-SELECTION",
+      "status": "COMPONENT_VERIFIED_R9_INTEGRATION_PENDING",
+      "component_sha": "c17ba086d5b7711729e3def6c077ab8dc977a8bf"
+    },
+    {
+      "task_id": "SITE-SYSTEM-MATERIAL-DEBIT",
+      "status": "IN_PROGRESS_COMPONENT_R10",
+      "scope": "Later exactR8 audit confirms rootRefine crafted quality lot mismatch causes0writes; rootRefine/marrowCleanse/caveUpgrade locked materials can be consumed. No player-data loss claimed."
+    }
+  ],
+  "source_sha": "97f9024b0d3d5e7c114d59a06e72f3da686cb3d0"
+}

@@ -1,0 +1,383 @@
+{
+  "taskId": "R21-FRESH-ASSET-BINDING-AND-IDENTITY",
+  "status": "VERIFIED_LOCAL_BINDINGS_AND_BYTE_IDENTITY",
+  "sourceSHA": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+  "comparisonSourceSHA": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "comparisonEvidenceCommit": "97004699e4bcba1704c2f5ee59d73380964aac42",
+  "createdUTC": "2026-12-11T08:45:15.834Z",
+  "runtime": {
+    "sha256": "31009288c0925c61a791e61e4633c705dc601dc9e8d0257e1a61db1954133603",
+    "files": 673
+  },
+  "summary": {
+    "logicalBindings": 3591,
+    "descriptorCount": 117,
+    "catalogCounts": {
+      "item": 1257,
+      "skill": 600,
+      "enemy": 300,
+      "area": 55,
+      "npc": 200,
+      "quest": 550,
+      "trial": 110,
+      "beast": 44,
+      "puppet": 16,
+      "formation": 12,
+      "artifact": 8,
+      "spirit": 5,
+      "meridian": 20,
+      "stat": 300,
+      "scroll": 100,
+      "effect": 10,
+      "avatar": 4
+    },
+    "effectiveImageBindings": 640,
+    "effectiveGlyphBindings": 2951,
+    "effectiveImageFiles": 423,
+    "declaredInlineGlyphs": 60,
+    "physicalFileCounts": {
+      "webp": 56,
+      "png": 2,
+      "svg": 377,
+      "woff": 2
+    },
+    "physicalBytesByType": {
+      "webp": 3092164,
+      "png": 29467,
+      "svg": 550476,
+      "woff": 151512
+    },
+    "problems": 0,
+    "duplicatePhysicalByteGroups": 0
+  },
+  "logicalBindings": 3591,
+  "physicalImages": 435,
+  "physicalImageIdentitySHA256": "5921db676e28ff5baff4a1c50844aa302270df99d5c829486ba212967f8c87c1",
+  "physicalIdentityHashDefinition": "SHA256 of UTF-8 JSON.stringify(sorted path rows [{path,bytes,sha256}])",
+  "retention": {
+    "filesCompared": 431,
+    "modified": 0,
+    "removed": 0,
+    "added": 4,
+    "addedPaths": [
+      "dist/assets/npc/village-guide-lam-an-v1.webp",
+      "dist/assets/npc/village-herbalist-lam-lan-v1.webp",
+      "dist/assets/npc/village-keeper-lam-an-v1.webp",
+      "dist/assets/npc/village-smith-lam-khoi-v1.webp"
+    ],
+    "fontsCompared": 2
+  },
+  "ownerHashes": {
+    "count": 225,
+    "allMatchSourceBeforeAfter": true,
+    "added": [
+      {
+        "path": "dist/game/pham-gioi/inventory-value.js",
+        "bytes": 3759,
+        "sha256": "441f3cc92524a2436a35b164b12592656e61d5a5393cfd0a9a7e2f5c3f56ee55",
+        "gitBlobSHA256": "441f3cc92524a2436a35b164b12592656e61d5a5393cfd0a9a7e2f5c3f56ee55"
+      }
+    ],
+    "changed": [
+      {
+        "path": "dist/game/trades/market.js",
+        "bytes": 7885,
+        "sha256": "f863896fee0a3ccc895c0a918037b885d7a4231764ef9e0de655637dbf62b8cf",
+        "gitBlobSHA256": "f863896fee0a3ccc895c0a918037b885d7a4231764ef9e0de655637dbf62b8cf",
+        "previousSHA256": "23e484a1500b0b2fd9ca919882aef39694bc48fb7865dcb248636de697b2fc5e"
+      },
+      {
+        "path": "dist/ui/npc-portrait-map.js",
+        "bytes": 1746,
+        "sha256": "3a8dc1e6f4f2da84590d25b90de5fd0ccb7902b698e5a1becc60ca9f4e67b4f3",
+        "gitBlobSHA256": "3a8dc1e6f4f2da84590d25b90de5fd0ccb7902b698e5a1becc60ca9f4e67b4f3",
+        "previousSHA256": "15eeaad14001d0687ebbf0b6e709a8cea1755df922b3e30b68b57df4346cf515"
+      },
+      {
+        "path": "dist/ui/trade-views.js",
+        "bytes": 18954,
+        "sha256": "35494c99271583dba791861ee911d7f83579d42af4c108452059133f3ba58ee7",
+        "gitBlobSHA256": "35494c99271583dba791861ee911d7f83579d42af4c108452059133f3ba58ee7",
+        "previousSHA256": "8260d56ea456611df52e94f243f0b0eda7799ead7cf5d328ce1f952044081051"
+      }
+    ],
+    "removed": []
+  },
+  "bindingChanges": {
+    "routingChanges": [
+      "npc:master.npc.village.guide",
+      "npc:master.npc.village.herbalist",
+      "npc:master.npc.village.keeper",
+      "npc:master.npc.village.smith"
+    ],
+    "removedBindings": [],
+    "labelChanges": 0,
+    "catalogChanges": []
+  },
+  "source377": {
+    "hashByteIdPathMatches": true,
+    "zipRefetched": false
+  },
+  "freshRenderProbes": {
+    "skillCards": {
+      "cards": 18,
+      "svg": 18,
+      "images": 0,
+      "markers": 18,
+      "htmlSHA256": "cf1de954f13d46446510fddc64696ad9af30af260c34de5738b5997a8fed3c16",
+      "unchangedSave": true
+    },
+    "details": 120,
+    "mutationCalls": 0,
+    "fullSaveUnchanged": true,
+    "lifecycle": [
+      {
+        "kind": "item",
+        "id": "kiemTruc",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "npc",
+        "id": "master.npc.forest.guide",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "npc",
+        "id": "master.npc.village.guide",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "npc",
+        "id": "master.npc.village.herbalist",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "npc",
+        "id": "master.npc.village.smith",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "npc",
+        "id": "master.npc.village.keeper",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "enemy",
+        "id": "ascensionkeeper",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      },
+      {
+        "kind": "area",
+        "id": "master.area.village.ruins",
+        "listenerInstalls": 2,
+        "loadingFallback": true,
+        "loadedImage": true,
+        "errorFallback": true,
+        "cachedRefresh": true,
+        "retryRequestsMade": 0,
+        "kindOfProbe": "Stub DOM lifecycle only; not browser decode/network"
+      }
+    ]
+  },
+  "decodeEvidenceReused": {
+    "sourceSHA": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+    "path": "docs/master-v32/evidence/r15/asset-inventory/R15_ASSET_DECODE_SAFETY.json.gz",
+    "compressedSHA256": "7f5f1003d01f2655882d1bf7dc77508b67317c7ad4d5d4249c393ba9571f47f2",
+    "uncompressedSHA256": "6271b1df19c0ea15b5d019a7100f70c7f258904c370041e09a32e968baac1958",
+    "counts": {
+      "svgParsed": 377,
+      "webpDecoded": 52,
+      "pngDecoded": 2,
+      "documentedGeneratedWebp": 46,
+      "referencedMasterFiles": 29,
+      "legacyWebpRetainedWithoutNewLicenseClaim": 6,
+      "errors": 0,
+      "dimensionMismatches": 0
+    },
+    "reason": "All 431 retained R21 image paths, sizes and SHA256 values match the committed R20 inventory and the exact R15 XML/pixel-decoded bytes. Current raster descriptor dimensions were compared to those retained decode results.",
+    "pixelDecodeRerunThisAudit": false,
+    "isNewBrowserDecode": false
+  },
+  "addedPortraitDecode": {
+    "taskId": "R21-FOUR-NEW-PORTRAIT-LOCAL-DECODE",
+    "status": "VERIFIED_LOCAL_PIXEL_DECODE",
+    "sourceSHA": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+    "createdAtUTC": "2026-12-11T08:45:12.178343+00:00",
+    "decoder": {
+      "library": "Pillow",
+      "version": "13.0.0",
+      "operation": "Image.open then full Image.load"
+    },
+    "manifest": {
+      "path": "docs/master-v32/R21_VILLAGE_PORTRAIT_MANIFEST.json",
+      "bytes": 5459,
+      "sha256": "bd8093ede1a4dd8b970db593f663e0799baede2688e0f331da2e891d7e335e1c"
+    },
+    "generationReceipt": {
+      "path": "art-source/master-r21/village-portraits-generation.json",
+      "bytes": 4904,
+      "sha256": "ae371d3c0844a428db67fbac3c79d8bc19ff53d44af470724873831c918677a5"
+    },
+    "rows": [
+      {
+        "logicalId": "npc:master.npc.village.guide",
+        "path": "dist/assets/npc/village-guide-lam-an-v1.webp",
+        "bytes": 18882,
+        "sha256": "098143d50e04a1b5fbfbb6f926b6aa3fb74cf1e659e6193f0441a5c7de2e1df4",
+        "decoded": true,
+        "format": "WEBP",
+        "mode": "RGB",
+        "width": 256,
+        "height": 256,
+        "sourceMaster": {
+          "path": "art-source/master-r21/village-guide-lam-an-v1.png",
+          "bytes": 2803417,
+          "sha256": "eca9ff98e86e194ebbc39ff9b06726493e94c33905c4a790f0a18d808e346bee",
+          "decoded": true,
+          "format": "PNG",
+          "mode": "RGB",
+          "width": 1254,
+          "height": 1254
+        },
+        "prompt": {
+          "path": "art-source/master-r21/village-guide-lam-an-v1.prompt.txt",
+          "bytes": 2106,
+          "sha256": "a28b92e8c7260b4b4375211b34dc315197525c4bf3b1bfe48ce3a5e946dc6355"
+        }
+      },
+      {
+        "logicalId": "npc:master.npc.village.herbalist",
+        "path": "dist/assets/npc/village-herbalist-lam-lan-v1.webp",
+        "bytes": 19126,
+        "sha256": "da9c6d5df588318fa4d2cdbfd67f83491cdd223eef9c56b9f0090584013d6416",
+        "decoded": true,
+        "format": "WEBP",
+        "mode": "RGB",
+        "width": 256,
+        "height": 256,
+        "sourceMaster": {
+          "path": "art-source/master-r21/village-herbalist-lam-lan-v1.png",
+          "bytes": 2815109,
+          "sha256": "7c7bd532c6774849b4a58e85d9d3adffbf0a86a11c9cff7d45841e5e2749220d",
+          "decoded": true,
+          "format": "PNG",
+          "mode": "RGB",
+          "width": 1254,
+          "height": 1254
+        },
+        "prompt": {
+          "path": "art-source/master-r21/village-herbalist-lam-lan-v1.prompt.txt",
+          "bytes": 2054,
+          "sha256": "b18295814aeecd282c5594f596048ec58c3792013c735b5639bbd9c2ee68448a"
+        }
+      },
+      {
+        "logicalId": "npc:master.npc.village.smith",
+        "path": "dist/assets/npc/village-smith-lam-khoi-v1.webp",
+        "bytes": 16712,
+        "sha256": "b84ff99097a20aefd114a1b6a4e47fa382393eb12e0afd07b26dc16d80d37bf2",
+        "decoded": true,
+        "format": "WEBP",
+        "mode": "RGB",
+        "width": 256,
+        "height": 256,
+        "sourceMaster": {
+          "path": "art-source/master-r21/village-smith-lam-khoi-v1.png",
+          "bytes": 2693170,
+          "sha256": "55a43f983045bda3e01e7ab7ccccd1fef592f9e5177d83327b9e74f3b3463ea6",
+          "decoded": true,
+          "format": "PNG",
+          "mode": "RGB",
+          "width": 1254,
+          "height": 1254
+        },
+        "prompt": {
+          "path": "art-source/master-r21/village-smith-lam-khoi-v1.prompt.txt",
+          "bytes": 2177,
+          "sha256": "c948fd7e1b64be14d28bebbb0694abc21462c2174a9598ccb831c305c32021e4"
+        }
+      },
+      {
+        "logicalId": "npc:master.npc.village.keeper",
+        "path": "dist/assets/npc/village-keeper-lam-an-v1.webp",
+        "bytes": 15858,
+        "sha256": "3145b9361e375dcc48ec2e13f8f31cc8c632d7c492500638dbb190dc8adf09d8",
+        "decoded": true,
+        "format": "WEBP",
+        "mode": "RGB",
+        "width": 256,
+        "height": 256,
+        "sourceMaster": {
+          "path": "art-source/master-r21/village-keeper-lam-an-v1.png",
+          "bytes": 2539692,
+          "sha256": "2f88504f22926e2499d4f93d0df7ba4f8aaae82cfc44b8bf42d39db33a7e3d98",
+          "decoded": true,
+          "format": "PNG",
+          "mode": "RGB",
+          "width": 1254,
+          "height": 1254
+        },
+        "prompt": {
+          "path": "art-source/master-r21/village-keeper-lam-an-v1.prompt.txt",
+          "bytes": 2237,
+          "sha256": "c0d88274d0770d8c0ee30c7d3e8b22755ca285898cee7301db0ff6d5069c33bd"
+        }
+      }
+    ],
+    "runtimeBytes": 70578,
+    "runtimePixelDecodes": 4,
+    "masterPixelDecodes": 4,
+    "imageMutation": false,
+    "imageGeneration": false,
+    "browserDecodeClaim": false,
+    "newSubjectiveVisualReviewClaim": false
+  },
+  "noRuntime404Claim": true,
+  "sourceMutation": false,
+  "imageGeneration": false,
+  "publicationPerformed": false,
+  "fullAssetPackAcceptanceCertified": false,
+  "remaining": "Actual R21 HTTP/cache/browser/audio/VFX acceptance is a separate gate. Shared role/parent art and valid glyph fallback remain allowed; no unique portrait quota or complete Asset Pack certification is inferred."
+}

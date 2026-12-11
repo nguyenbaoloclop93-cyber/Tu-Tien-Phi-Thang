@@ -1,0 +1,24 @@
+{
+  "taskId": "R20-NPC-FOREST-MOUNTAIN-VALLEY-EMBER-72",
+  "stage": "CANDIDATE_FOCUSED",
+  "command": [
+    "node",
+    "--test",
+    "--test-reporter=tap",
+    "tests/site-r20-central-npc-dialogue.test.js"
+  ],
+  "exitCode": 0,
+  "durationSeconds": 11.92189202100053,
+  "counts": {
+    "tests": 83,
+    "suites": 0,
+    "pass": 83,
+    "fail": 0,
+    "cancelled": 0,
+    "skipped": 0,
+    "todo": 0
+  },
+  "failedTitles": [],
+  "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r20-central/focused-after.tap",
+  "rawLogSha256": "8899625f24e69612688b53dccc4152a07f4d38fcac6ca04108266244d717f98a"
+}

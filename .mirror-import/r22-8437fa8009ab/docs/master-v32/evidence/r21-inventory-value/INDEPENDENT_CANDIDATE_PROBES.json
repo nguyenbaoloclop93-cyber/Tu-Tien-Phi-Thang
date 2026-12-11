@@ -1,0 +1,192 @@
+{
+  "taskId": "R21-INVENTORY-VALUE-INDEPENDENT-CANDIDATE",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "baseSha": "15ff5b16cb0ed98dada6617830829379fdfa58fd",
+  "candidatePrecommitRuntime": {
+    "dist/game/pham-gioi/inventory-value.js": "441f3cc92524a2436a35b164b12592656e61d5a5393cfd0a9a7e2f5c3f56ee55",
+    "dist/game/trades/market.js": "f863896fee0a3ccc895c0a918037b885d7a4231764ef9e0de655637dbf62b8cf",
+    "dist/ui/trade-views.js": "35494c99271583dba791861ee911d7f83579d42af4c108452059133f3ba58ee7"
+  },
+  "preservedOwners": [
+    {
+      "path": "dist/game/trades/state.js",
+      "sha256": "7692efa1a13f8848ec8c54efdca2022aa483e62aee4605c13915aa4c4974729b",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/trades/validate.js",
+      "sha256": "0e50995a52f2c8cdfeeaafb74a946edcb6731eeb125543de15dcdf7be9621f72",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/bag.js",
+      "sha256": "cfae93f43f5f3ffa852706177dc49f0a221431443383d19340494ee96e8fdcce",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/pham-gioi/resources.js",
+      "sha256": "bb378b30361f0d976a5ed0435175817ae084ad96e4944d6851a399b3beaf8ccf",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/pham-gioi/economy-observations.js",
+      "sha256": "4d652c1e93dbce8ea1a1a417d7fcc9825e3a0ba360218b4c4d614ac859844a50",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/trades/commands.js",
+      "sha256": "596eb4db27a3db64ad177431ffa5b9a19ba6273fc435cdd5dd278ba59b903995",
+      "byteExact": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa",
+      "byteExact": true
+    }
+  ],
+  "fixture": {
+    "now": 1796967600000,
+    "seed": "r21-independent-review",
+    "synthetic": true
+  },
+  "probes": [
+    {
+      "case": "actual-capped-sale-payout",
+      "status": "PASS",
+      "quantity": 10,
+      "oldReferenceValue": "90",
+      "candidateValue": "240",
+      "actualCredit": "240"
+    },
+    {
+      "case": "reserve-keeps-tail-of-canonical-low-first-lots",
+      "status": "PASS",
+      "value": "126",
+      "remainingGrades": {
+        "2": 1,
+        "5": 4
+      }
+    },
+    {
+      "case": "whole-protection-and-reserve-no-double-count",
+      "status": "PASS",
+      "protected": {
+        "stacks": 1,
+        "quantity": "10"
+      },
+      "reserved": {
+        "stacks": 0,
+        "quantity": "0"
+      }
+    },
+    {
+      "case": "shared-reserve-plus-named-fund",
+      "status": "PASS",
+      "value": "120",
+      "included": {
+        "stacks": 1,
+        "quantity": "5"
+      },
+      "reserved": {
+        "stacks": 1,
+        "quantity": "5"
+      }
+    },
+    {
+      "case": "maximum-safe-stock-with-real-grade-partition",
+      "status": "PASS",
+      "quantity": "9007199254740991",
+      "value": "216172782113783805",
+      "nativeCap": 20,
+      "massSaleExecuted": false
+    },
+    {
+      "case": "q4-q5-retain-existing-manual-scope",
+      "status": "PASS",
+      "value": "97",
+      "extraAutoProtection": false
+    },
+    {
+      "case": "unknown-retained-and-null-lots-unpriced",
+      "status": "PASS",
+      "unknown": {
+        "stacks": 1,
+        "quantity": "7"
+      },
+      "invalid": {
+        "stacks": 1,
+        "quantity": "3"
+      },
+      "validSaveMutated": false,
+      "invalidDiagnosticOnly": true
+    },
+    {
+      "case": "all-selected-guilds-and-existing-fallback",
+      "status": "PASS",
+      "guilds": [
+        {
+          "id": "thanhVan",
+          "value": "72"
+        },
+        {
+          "id": "bachThao",
+          "value": "63"
+        },
+        {
+          "id": "linhKhi",
+          "value": "69"
+        },
+        {
+          "id": "vanBao",
+          "value": "63"
+        },
+        {
+          "id": "thienCo",
+          "value": "48"
+        },
+        {
+          "id": "tuHai",
+          "value": "57"
+        }
+      ],
+      "fallback": "thanhVan"
+    },
+    {
+      "case": "conservative-estimate-does-not-change-explicit-manual-owner",
+      "status": "PASS",
+      "estimate": "0",
+      "explicitManualCredit": "24"
+    },
+    {
+      "case": "pure-ui-large-value-selected-guild-and-exclusions",
+      "status": "PASS",
+      "quoteGuild": "vanBao",
+      "value": "189151184349560811",
+      "stateUnchanged": true,
+      "uiContextUnchanged": true
+    }
+  ],
+  "counts": {
+    "passed": 10,
+    "failed": 0
+  },
+  "scope": {
+    "nodeOnly": true,
+    "canonicalTransactionsOnDisposableClones": true,
+    "noDb": true,
+    "noBrowser": true,
+    "noPlayerData": true,
+    "noPeerSourceWrites": true,
+    "noFullSuiteRerun": true
+  },
+  "notes": [
+    "The estimator intentionally uses existing cappedTrade surplus protection and is not an execution command. Explicit native manual sales keep their existing broader scope.",
+    "Total is a fixed current selected-guild quote snapshot over accepted stock. It is not guaranteed proceeds of a sequence of future transactions.",
+    "Peer suite counts and capture provenance are reviewed separately; these ten probes were independently authored and executed."
+  ]
+}

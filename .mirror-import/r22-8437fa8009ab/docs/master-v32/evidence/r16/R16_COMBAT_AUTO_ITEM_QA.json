@@ -1,0 +1,206 @@
+{
+  "taskId": "R16-AUTO-COMBAT-ITEM-SCOPE",
+  "status": "SCOPED_IMPLEMENTATION_VERIFIED_PENDING_ROOT_INTEGRATION_AND_BROWSER",
+  "createdAt": "2026-12-11T13:09:01.728149+07:00",
+  "baseSha": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+  "branch": "development/site-combat-auto-item-r16",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-combat-auto-item-r16",
+  "testBinding": "Tests executed on the working tree before commit; exact tested runtime/test/fixture hashes and runtime diff hash are retained below. No source edit followed the successful runs.",
+  "runtimeDiffSHA256": "58999d8375cd061350cc513712c687e0c7de18dbf471b2a0a026a133cbbefe9e",
+  "runtimeChangedFiles": [
+    "dist/game/combat.js"
+  ],
+  "testedFiles": [
+    {
+      "path": "dist/game/combat.js",
+      "sha256": "2f2f5608ce0ea9f4f39121bd6d303d123fbf2ab14c7ef98b7745a15cbe82a249",
+      "bytes": 45477
+    },
+    {
+      "path": "tests/combat-auto-item-events.test.js",
+      "sha256": "7634d006f5b80fbae27d61942f8e179e7c93b54cbc51f65c70b16471c61097d6",
+      "bytes": 8570
+    },
+    {
+      "path": "tests/helpers/combat-auto-item-fixture.js",
+      "sha256": "e2d5b2c01e521f3ff48e9c32020063f27f94ce2d0af1d16e81aa4a19403d6d2f",
+      "bytes": 2243
+    },
+    {
+      "path": "tests/fixtures/combat-auto-item-r16-baseline.json",
+      "sha256": "87a2eee196b135095595e739cbf7526b9fb917f965d0fb44bb20fd673a5c3061",
+      "bytes": 12563
+    }
+  ],
+  "unchangedOwners": [
+    {
+      "path": "dist/game/combat-events.js",
+      "sha256": "24fb072df25e8b687d3bb3e2198f88ff888b3a5968d02d247e05d505bd686422",
+      "unchangedFromComponentBase": true
+    },
+    {
+      "path": "dist/game/optimization/automation.js",
+      "sha256": "68934ab6b93a25aab4d977bba2c5b2884070c513e723730a2acd495c9942c1f3",
+      "unchangedFromComponentBase": true
+    },
+    {
+      "path": "dist/game/optimization/budget.js",
+      "sha256": "8c6e9af76314f0df1e3f76d0a519d1f0dfae91a233358974cf647ea5df72df05",
+      "unchangedFromComponentBase": true
+    },
+    {
+      "path": "dist/game/engine.js",
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "unchangedFromComponentBase": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa",
+      "unchangedFromComponentBase": true
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "sha256": "c4f5706205f8f7c5346c56fe90f68445ac1e9075c9e5a8b5f918d32168045613",
+      "unchangedFromComponentBase": true
+    },
+    {
+      "path": "dist/game/breakthrough-receipts.js",
+      "sha256": "febc19440825a4914a10cb096e63b267c86cab62f163f39b3e722554da8039c3",
+      "unchangedFromComponentBase": true
+    },
+    {
+      "path": "dist/ui/cultivate-view.js",
+      "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac",
+      "unchangedFromComponentBase": true
+    },
+    {
+      "path": "dist/app.js",
+      "sha256": "4c094adf8b6c396e3eadbed1e78debf87d3e186699ef20b3b5f980781b51be0d",
+      "unchangedFromComponentBase": true
+    },
+    {
+      "path": "dist/sw.js",
+      "sha256": "4c69a70fa5a2fe3a3c57759df9281f00000f917e8bdfc02bb80b47e7c0e271c2",
+      "unchangedFromComponentBase": true
+    },
+    {
+      "path": "dist/release.json",
+      "sha256": "31e7a3994dca8c148a196484d2c88163a4bb3c645f5c4eab906765a27d888288",
+      "unchangedFromComponentBase": true
+    },
+    {
+      "path": "tests/fixtures/combat-events-r15-baseline.json",
+      "sha256": "5bdf339c08b89fe7198f21ffc629cfda481cc990657b7f9f3abc5586bbbb483e",
+      "unchangedFromComponentBase": true
+    }
+  ],
+  "finding": {
+    "classification": "P2_OBSERVABILITY_NOT_ECONOMY_LOSS",
+    "before": "External AUTO-06/AUTO-07 consumed a real pill, healed and incremented pills through executeBudgeted but auto=true bypassed the scope; next action had no item cue.",
+    "after": "Every in-battle consume enters withCombatRoot. Existing nested scope admission keeps an in-decision pill in its action root. Standalone AUTO use appends one item root after success.",
+    "canonicalBodyUnchanged": true,
+    "autoFlagForwardedUnchanged": true,
+    "newSchemaOrAudio": false
+  },
+  "baseline": {
+    "tests": 15,
+    "pass": 4,
+    "fail": 11,
+    "durationMs": 758.097461,
+    "log": {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-events-r16/auto-item-baseline-final.tap",
+      "sha256": "5e8cdd486217df1f9e9355f8443b41ee2f1dbdae13206271f6760f6215277525",
+      "bytes": 13880,
+      "tracked": false
+    },
+    "failedCases": "Four direct scheduler cases, four actual advance cases, post-budget-rejection draft observation, settle rollback draft observation, legacy Master1 auto item completion.",
+    "controlsPassing": "Nested automatic decision, manual combat item, outside-battle automatic item and existing rejection guards."
+  },
+  "candidate": {
+    "focused": {
+      "tests": 15,
+      "pass": 15,
+      "fail": 0,
+      "durationMs": 663.249918,
+      "log": {
+        "localPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-events-r16/auto-item-candidate.tap",
+        "sha256": "90fb2480a01751963a9791505ebdcb6e17c09762fcb949a965861d2981ef8c26",
+        "bytes": 3785,
+        "tracked": false
+      }
+    },
+    "affected": {
+      "tests": 144,
+      "pass": 144,
+      "fail": 0,
+      "durationMs": 3365.932061,
+      "command": "node --test --test-reporter=tap tests/combat-auto-item-events.test.js tests/combat-events.test.js tests/site-combat-events-browser-fixture.test.js tests/master-skills-runtime.test.js tests/sites-master-combat.test.js tests/site-summon-reservation.test.js tests/site-legacy-skill-resources.test.js tests/adventure.test.js tests/sites-beta-storage-offline.test.js tests/sites-beta-gameplay.test.js tests/pham-gioi-battle-records.test.js",
+      "log": {
+        "localPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-events-r16/auto-item-affected.tap",
+        "sha256": "69b92e81ba4a02716aba4ce855796df7abd71dba22ffdcf4160f79bd8b814ce4",
+        "bytes": 33777,
+        "tracked": false
+      }
+    },
+    "lint": {
+      "status": "PASS",
+      "syntaxModules": 363,
+      "relativeImportsResolved": 1243,
+      "log": {
+        "localPath": "/workspace/scratch/1f6a0ee39d00/scope-audit/combat-events-r16/auto-item-lint.log",
+        "sha256": "3796193a0f4e74168b2775975deb8a58e11e1c591c161ad9ee566d1b61768f5e",
+        "bytes": 286,
+        "tracked": false
+      }
+    },
+    "diffCheck": "PASS",
+    "fullIntegrationSuite": "NOT_RUN_HERE_ROOT_OWNS",
+    "browser": "NOT_RUN_FOR_COMPONENT"
+  },
+  "immutableOracle": {
+    "path": "tests/fixtures/combat-auto-item-r16-baseline.json",
+    "sha256": "87a2eee196b135095595e739cbf7526b9fb917f965d0fb44bb20fd673a5c3061",
+    "sourceSha": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+    "rows": 11,
+    "capture": "Actual original unchanged source, before the runtime wrapper edit; every input and output passed readSave.",
+    "projection": "Every old gameplay field is retained. Verify the new item root exactly, and verify every old event root unchanged except serial+1 before projecting the two optional journal fields. Positive controls compare complete state including the original journal.",
+    "checks": [
+      "Full state digest and serialized byte count",
+      "Exact existing debit, HP/MP, RNG and timestamps",
+      "Same scheduler instant and same advance timestamp no-op",
+      "previewImport purity and raw/JSON readSave",
+      "Canonical executeBudgeted rejects draft while live state remains byte-equivalent",
+      "Strict memory-writer settleSlot abort/retry/repeated timestamp",
+      "Legacy completed record remains free of new pills field"
+    ]
+  },
+  "readOnlyAuditArtifacts": [
+    {
+      "path": "docs/master-v32/evidence/r16/R16_COMBAT_SUMMON_ADMISSION_PROBE.json",
+      "sha256": "894b03da68284e9583131dea6e53fd4fcf65ca144d97b6a384aaa7e065bfed4d"
+    },
+    {
+      "path": "docs/master-v32/evidence/r16/R16_COMBAT_AUTO_ITEM_COUNTEREXAMPLE.json",
+      "sha256": "b6d6e10e9f5c495c9d6e2ed4fed5f9d0d1df95e01d22a4b3640628156ae4b2ae"
+    },
+    {
+      "path": "docs/master-v32/evidence/r16/R16_COMBAT_PRODUCER_INVARIANT_PROBES.json",
+      "sha256": "d94fb16f6b10133971cd03c6ed4b8133faa7f2dbace490495dfee6015953c839"
+    },
+    {
+      "path": "docs/master-v32/evidence/r16/R16_COMBAT_PRODUCER_READ_ONLY_REVIEW.json",
+      "sha256": "440081592e262e068deaeb5955572b2db8a757a3a234f20381956fb432a3804b"
+    }
+  ],
+  "integrationBoundary": {
+    "targetSourceSha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+    "mustKeepRootCore": [
+      "Fixed breakthrough-receipts selector6 reader",
+      "Prepared-grade full-panel quote",
+      "AUTO-02 Qi reserve guard",
+      "Root audio and presentation layers"
+    ],
+    "doNotMergeWholeParallelBranch": true,
+    "note": "The component is deliberately based on pinned4dbaa. Its inherited weaker unrelated receipt/audio code is not an integration payload. Port only reviewed producer hunks and this wrapper fix; root R15 remains untouched."
+  }
+}

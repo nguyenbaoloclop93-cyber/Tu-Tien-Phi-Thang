@@ -1,0 +1,526 @@
+{
+  "task_id": "SITE-R20-VILLAGE-COMMUNITY-NPC-14",
+  "base_sha": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "status": "AUTHORED_AWAITING_INDEPENDENT_EDITORIAL_REVIEW",
+  "scope": "28 dialogue strings for14 existing NPCs only; no new identity, objective, reward, area or mechanic.",
+  "module_sha256": "53a59c41db5dd2011699efc88c349b7ba2b353fc93bdfd8d75ec229d24690b99",
+  "author_review": {
+    "reviewed_NPCs": 14,
+    "reviewed_strings": 28,
+    "method": "Read all existing roles/dialogue and related main/side quest anchors, then author distinct speech grounded in those facts. No template name substitution.",
+    "limitations": "Editorial acceptance is separate from gameplay/renderer/save validation; no actual browser executed."
+  },
+  "entries": [
+    {
+      "id": "master.npc.village.scout",
+      "name": "Lâm Dực",
+      "role": "scout",
+      "areaId": "master.area.village.road",
+      "before": [
+        "Trinh sát Lâm Dực tại Bến Trúc: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Ở Bến Trúc, ta nhìn dấu chân bên đường tiếp tế trước khi nhìn bóng thú trong lùm cây. Một lối người còn phải đi mỗi ngày thì chưa thể bỏ mặc chỉ vì vừa yên được một lúc.",
+        "Thiết Giáp Trùng Thanh Diệp dùng pháp công; vẻ nặng nề của lớp giáp dễ làm người ta đoán sai cách đối phó. Đọc rõ mục tiêu trong nhật ký rồi mới bước vào lượt tuần tiếp theo."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.06",
+          "name": "Dấu chân ở Bến Trúc",
+          "desc": "Bến Trúc nối đường thuốc với lối vào làng. Theo lối Lâm An vừa nhắc, ngươi bắt đầu nhìn dấu cổ giữa sinh hoạt thường ngày.",
+          "event": "areaEntered",
+          "targetId": "master.area.village.road"
+        },
+        {
+          "id": "master.quest.00.side.02",
+          "name": "Một lượt qua Bến Trúc",
+          "desc": "Bến Trúc nối những chuyến tiếp tế với đường người đi bộ. Hãy ghé bến, nhìn lại lối qua lũy trúc trước phần việc kế tiếp.",
+          "event": "areaEntered",
+          "targetId": "master.area.village.road"
+        },
+        {
+          "id": "master.quest.00.side.21",
+          "name": "Năm lượt trừ giáp trùng",
+          "desc": "Thiết Giáp Trùng Thanh Diệp là đối thủ dùng pháp công của vùng. Đánh bại năm Thiết Giáp Trùng Thanh Diệp để hoàn tất phần việc này.",
+          "event": "enemyDefeated",
+          "targetId": "village_normal_4"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.courier",
+      "name": "Lâm Thanh",
+      "role": "courier",
+      "areaId": "master.area.village.road",
+      "before": [
+        "Trạm dịch Lâm Thanh tại Bến Trúc: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Thư tín qua Bến Trúc đi cùng những chuyến vật tư. Một chặng bị nghẽn thì người chờ thuốc và người chờ tin đều phải chờ; bởi vậy ta cứ hỏi mãi chuyện đường có thông hay chưa.",
+        "Khi lối khai thông, ta lại nối chuyến từ bến với Ruộng Ngọc Sương. Đạo hữu có thể chỉ thấy một con đường nhỏ, nhưng việc trong thôn đều phải qua đó."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.07",
+          "name": "Hương thuốc ở Ruộng Ngọc Sương",
+          "desc": "Đường tiếp tế dẫn tới Ruộng Ngọc Sương. Gặp Lâm Lan để hiểu vì sao người hái thuốc vẫn lo mỗi lần rời vườn.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.herbalist"
+        },
+        {
+          "id": "master.quest.00.main.16",
+          "name": "Thư tín qua Bến Trúc",
+          "desc": "Khai lộ đã hoàn thành. Tìm Lâm Thanh tại Bến Trúc để nghe chuyện thư tín và vật tư nay có thể tiếp tục lên đường.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.courier"
+        },
+        {
+          "id": "master.quest.00.side.03",
+          "name": "Hai bóng sói bên suối",
+          "desc": "Thanh Lang rình bên bờ suối rồi lùi vào bụi trúc. Đánh bại hai Thanh Lang để hoàn tất phần tuần tra đường đi của thôn.",
+          "event": "enemyDefeated",
+          "targetId": "wolf"
+        },
+        {
+          "id": "master.quest.00.side.22",
+          "name": "Bốn viên đá cho việc làng",
+          "desc": "Bốn Cường Hóa Thạch là phần góp cần giao lần này. Giao đủ số đá để khép mục vật tư sau những lượt đối phó giáp trùng.",
+          "event": "deliverItems",
+          "targetId": "mat01"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.guard",
+      "name": "Lâm Khang",
+      "role": "guard",
+      "areaId": "master.area.village.road",
+      "before": [
+        "Tuần vệ Lâm Khang tại Bến Trúc: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Người hái thuốc phải có đường về, người tiếp tế phải có lối qua bến. Đó là việc ta giữ ở Thanh Vân Thôn, dù trước mặt là một Thanh Lang hay cả lượt tuần dài.",
+        "Chiến bia tại Miếu Cổ đi cùng khảo nghiệm trước Thiết Giáp Trùng Thanh Diệp. Hãy đọc điều kiện của thử thách; một lời kể về chiến thắng không thay được phần việc cần hoàn tất."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.08",
+          "name": "Thanh Lang ngoài đường thuốc",
+          "desc": "Lâm Lan vẫn lo đàn Thanh Lang quanh thôn. Dẹp những con thú còn quấy phá để chuyến thuốc của làng được nối lại.",
+          "event": "enemyDefeated",
+          "targetId": "wolf"
+        },
+        {
+          "id": "master.quest.00.side.04",
+          "name": "Viên đá góp việc thôn",
+          "desc": "Một Cường Hóa Thạch là phần vật tư cần giao lần này. Góp viên đá cho việc thôn sau chuyến tuần, giữa những việc nhỏ của người nhập đạo.",
+          "event": "deliverItems",
+          "targetId": "mat01"
+        },
+        {
+          "id": "master.quest.00.side.23",
+          "name": "Khảo nghiệm bên chiến bia",
+          "desc": "Hoàn thành thử thách Đọc chiến bia: thắng Thiết Giáp Trùng Thanh Diệp tại Miếu Cổ. Dấu bia đi cùng một lần kiểm chứng sức mình.",
+          "event": "trialCompleted",
+          "targetId": "master.trial.village.tablet"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.gardener",
+      "name": "Lâm Nhu",
+      "role": "gardener",
+      "areaId": "master.area.village.herbal",
+      "before": [
+        "Dược điền Lâm Nhu tại Ruộng Ngọc Sương: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Ta chăm phần nước dưới luống, còn rễ làm phần việc không ai nhìn thấy. Ruộng Ngọc Sương nuôi người trong thôn bằng cả những công nhỏ như vậy.",
+        "Người tới đây thường hỏi linh thảo đã tốt chưa. Ta còn hỏi đường hái thuốc có yên không; cây được chăm mà người không mang về được thì lòng vẫn chưa yên."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.10",
+          "name": "Theo mạch đến Gò Thiết Sa",
+          "desc": "Rời dược điền, ngươi tìm tới Gò Thiết Sa. Những vết đục còn trên lối mạch khoáng gợi lại nét khắc mờ của ngọc giản.",
+          "event": "areaEntered",
+          "targetId": "master.area.village.mine"
+        },
+        {
+          "id": "master.quest.00.side.06",
+          "name": "Lời bia ở Miếu Cổ",
+          "desc": "Lâm Văn giữ lời giải của những tấm bia trong nhật ký. Trò chuyện với người chép bia tại Miếu Cổ để nghe một phần chuyện cũ của vùng.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.scribe"
+        },
+        {
+          "id": "master.quest.00.side.25",
+          "name": "Chuyện nước cùng rễ",
+          "desc": "Nước và rễ cùng nuôi cây trong dược điền. Gặp Lâm Nhu tại Ruộng Ngọc Sương để nghe người chăm ruộng nói về phần việc của vùng.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.gardener"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.physician",
+      "name": "Lâm Tâm",
+      "role": "physician",
+      "areaId": "master.area.village.herbal",
+      "before": [
+        "Y sư Lâm Tâm tại Ruộng Ngọc Sương: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Giữa Ruộng Ngọc Sương, điều ta muốn nghe nhất là người đi săn vẫn trở về. Giữ được sinh mệnh rồi mới tính chuyện đem thêm bao nhiêu vật tư về thôn.",
+        "Độc và hồi phục là hai việc cần cân nhắc riêng. Trước Cự Mãng Thanh Diệp, đừng vì nóng lòng khép một lượt tuần mà tiêu hết phần đan dược đã dành cho chặng sau."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.09",
+          "name": "Lời y sư Lâm Tâm",
+          "desc": "Đường thuốc đã bớt hiểm. Tại Ruộng Ngọc Sương, nghe Lâm Tâm nhắc chuyện giữ sinh mệnh trước khi tiếp tục hành trình.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.physician"
+        },
+        {
+          "id": "master.quest.00.main.11",
+          "name": "Bên lò của Lâm Khôi",
+          "desc": "Ở Gò Thiết Sa, Lâm Khôi gìn giữ tay nghề của làng. Nghe lời người thợ trước khi tiếp tục bảo vệ tuyến vật tư.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.smith"
+        },
+        {
+          "id": "master.quest.00.side.07",
+          "name": "Lời y sư giữa ruộng thuốc",
+          "desc": "Độc và hồi phục cần được cân nhắc riêng. Gặp Lâm Tâm tại Ruộng Ngọc Sương để nghe lời y sư trước những lượt săn tiếp theo.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.physician"
+        },
+        {
+          "id": "master.quest.00.side.18",
+          "name": "Hỏi y sư sau khảo nghiệm",
+          "desc": "Lâm Tâm ở Ruộng Ngọc Sương vẫn nhắc chuyện độc và hồi phục. Gặp y sư, nghe lời khuyên sau phần khảo nghiệm nơi mạch quặng.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.physician"
+        },
+        {
+          "id": "master.quest.00.side.26",
+          "name": "Từ ruộng thuốc ra bến",
+          "desc": "Đường người hái thuốc lại nối với chuyến tiếp tế qua bến. Ghé Bến Trúc để tiếp tục lượt đi quanh những lối nhỏ của Thanh Vân Thôn.",
+          "event": "areaEntered",
+          "targetId": "master.area.village.road"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.alchemist",
+      "name": "Lâm Đan",
+      "role": "alchemist",
+      "areaId": "master.area.village.herbal",
+      "before": [
+        "Đan sư Lâm Đan tại Ruộng Ngọc Sương: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Ruộng thuốc cho nguyên liệu, nhưng vào lò thì vẫn phải theo đúng đan phương. Ta xem từng món ghi trong đơn; hương thơm của một nắm linh thảo không thay được phần còn thiếu.",
+        "Ba dòng đan tu luyện có tác dụng khác nhau. Đạo hữu cứ đọc công dụng trước khi dùng, để công người chăm Ruộng Ngọc Sương không thành một lượt thử vội."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.12",
+          "name": "Dẹp tiếng gặm quanh lối hầm",
+          "desc": "Điền Thử Răng Sắt còn phá lối vận chuyển quanh thôn. Dẹp chúng để việc của thợ mỏ và lò Lâm Khôi không bị gián đoạn.",
+          "event": "enemyDefeated",
+          "targetId": "fieldrat"
+        },
+        {
+          "id": "master.quest.00.side.08",
+          "name": "Lối nước Ngọc Sương",
+          "desc": "Nước tưới và đường hái thuốc cùng nuôi một dược điền. Ghé Ruộng Ngọc Sương, nơi người trong thôn chăm giữ phần cây cỏ của mình.",
+          "event": "areaEntered",
+          "targetId": "master.area.village.herbal"
+        },
+        {
+          "id": "master.quest.00.side.27",
+          "name": "Sáu lượt chặn cự mãng",
+          "desc": "Đánh bại sáu Cự Mãng Thanh Diệp để hoàn tất phần tuần tra. Giữ vững nhịp giao chiến trước đối thủ dùng độc của vùng.",
+          "event": "enemyDefeated",
+          "targetId": "village_normal_6"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.miner",
+      "name": "Lâm Sơn",
+      "role": "miner",
+      "areaId": "master.area.village.mine",
+      "before": [
+        "Thợ mỏ Lâm Sơn tại Gò Thiết Sa: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Vết đục ở Gò Thiết Sa còn nằm trên lối mạch khoáng. Đạo hữu tìm dấu ngọc giản, còn ta nhìn những vân quặng ấy để nhớ cửa hầm và đường vận chuyển.",
+        "Điền Thử Răng Sắt quấy lối hầm thì việc thợ mỏ lẫn lò của Lâm Khôi đều vướng. Giữ yên tuyến vật tư cũng là giữ cho bàn tay làm việc trong thôn khỏi phải dừng."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.13",
+          "name": "Trở lại Miếu Cổ",
+          "desc": "Đường thuốc và lối hầm đã yên hơn. Trở lại Miếu Cổ, ngươi nhìn ngọc giản cùng những dấu tích của cả ngôi làng.",
+          "event": "areaEntered",
+          "targetId": "master.area.village.ruins"
+        },
+        {
+          "id": "master.quest.00.side.09",
+          "name": "Ba vệt đuôi đỏ",
+          "desc": "Chóp đuôi Xích Hồ đánh lửa mỗi khi lướt qua bờ ruộng. Đánh bại ba Xích Hồ để khép phần tuần tra nối với ruộng thuốc.",
+          "event": "enemyDefeated",
+          "targetId": "fox"
+        },
+        {
+          "id": "master.quest.00.side.28",
+          "name": "Phần đá cho lượt tuần cuối",
+          "desc": "Giao năm Cường Hóa Thạch cho phần vật tư lần này. Năm viên đá nối tiếp những lượt tuần tra trước khi bước vào khảo nghiệm kế tiếp.",
+          "event": "deliverItems",
+          "targetId": "mat01"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.artisan",
+      "name": "Lâm Cơ",
+      "role": "artisan",
+      "areaId": "master.area.village.mine",
+      "before": [
+        "Cơ quan sư Lâm Cơ tại Gò Thiết Sa: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Ở Gò Thiết Sa, một cơ quan muốn chạy phải có vật liệu, năng lượng và lúc sửa chữa. Ta không coi sự im lặng của nó là dấu hiệu rằng nó chẳng cần gì.",
+        "Từ lối hầm tới ruộng thuốc, việc giữ đường cuối cùng vẫn cần người thực hiện. Cơ quan giúp được phần nào thì dùng đúng phần ấy; đừng gửi cả chuyến đi vào một thứ chưa chuẩn bị đủ."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.15",
+          "name": "Khai lộ bằng chính bước chân",
+          "desc": "Trở lại Bến Trúc dự khảo nghiệm Khai lộ. Thanh Lang là phép thử đầu tiên cho lời hứa giữ đường mà ngươi vừa nhận.",
+          "event": "trialCompleted",
+          "targetId": "master.trial.village.scout"
+        },
+        {
+          "id": "master.quest.00.side.11",
+          "name": "Khảo nghiệm hộ dược",
+          "desc": "Hoàn thành thử thách Hộ dược: thắng Xích Hồ tại Ruộng Ngọc Sương. Một lượt khảo nghiệm ghi lại sức mình giữa vùng ruộng thuốc.",
+          "event": "trialCompleted",
+          "targetId": "master.trial.village.herb"
+        },
+        {
+          "id": "master.quest.00.side.30",
+          "name": "Lời cuối lượt tuần ở bến",
+          "desc": "Cuối lượt tuần, gặp Lâm An tại Bến Trúc. Người dẫn đường vẫn giữ nhật ký về các lối đã mở và những việc đạo hữu làm cho thôn.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.guide"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.merchant",
+      "name": "Lâm Bảo",
+      "role": "merchant",
+      "areaId": "master.area.village.mine",
+      "before": [
+        "Thương nhân Lâm Bảo tại Gò Thiết Sa: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Vật tư qua Gò Thiết Sa còn phải nối được với chuyến ở Bến Trúc. Ta đọc số lượng trên đơn rồi nhìn lại đường đi; thiếu một trong hai thì việc giao hàng vẫn còn dang dở.",
+        "Phần giao nào, số lượng ấy và phần thưởng ấy đều có ghi trong nhiệm vụ. Món đã nhận thưởng một lần thì sổ không mở thêm chỉ vì ta kể lại chuyện giao hàng."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.16",
+          "name": "Thư tín qua Bến Trúc",
+          "desc": "Khai lộ đã hoàn thành. Tìm Lâm Thanh tại Bến Trúc để nghe chuyện thư tín và vật tư nay có thể tiếp tục lên đường.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.courier"
+        },
+        {
+          "id": "master.quest.00.side.12",
+          "name": "Nhật ký lối về của Lâm An",
+          "desc": "Sau phần việc ruộng thuốc, gặp Lâm An tại Bến Trúc. Người dẫn đường vẫn ghi các lối đã mở để khách qua thôn không lạc bước.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.guide"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.scribe",
+      "name": "Lâm Văn",
+      "role": "scribe",
+      "areaId": "master.area.village.ruins",
+      "before": [
+        "Người chép bia Lâm Văn tại Miếu Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Trên bia Miếu Cổ, có nét dễ đọc và nét phải nhìn lâu mới nhận ra. Ta chép lại lời giải để người sau còn có chỗ đối chiếu, không phải đoán từ một câu truyền miệng.",
+        "Ngọc giản mở đầu chuyến đi, nhưng dấu khắc chưa kể hết chuyện của thôn. Đạo hữu cứ đọc lại những lời đã lưu; mỗi lần trở về từ đường thuốc hay cửa hầm, chúng lại gần gũi hơn."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.17",
+          "name": "Nhịp trận trước Miếu Cổ",
+          "desc": "Việc giữ đường còn cần bền sức. Nghe Lâm Trận tại Miếu Cổ nói về linh lực duy trì trước lượt khảo nghiệm kế tiếp.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.ritualist"
+        },
+        {
+          "id": "master.quest.00.side.06",
+          "name": "Lời bia ở Miếu Cổ",
+          "desc": "Lâm Văn giữ lời giải của những tấm bia trong nhật ký. Trò chuyện với người chép bia tại Miếu Cổ để nghe một phần chuyện cũ của vùng.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.scribe"
+        },
+        {
+          "id": "master.quest.00.side.13",
+          "name": "Dấu khắc chưa kể hết",
+          "desc": "Mỗi văn bia giữ một phần lịch sử vùng. Trò chuyện với Lâm Văn tại Miếu Cổ để nghe người chép bia nối những lời đã lưu trong nhật ký.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.scribe"
+        },
+        {
+          "id": "master.quest.00.side.24",
+          "name": "Mấy dòng sau chiến bia",
+          "desc": "Sau thử thách bên bia, trò chuyện với Lâm Văn tại Miếu Cổ. Người chép bia vẫn lưu những lời giải để đạo hữu có thể đọc lại.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.scribe"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.historian",
+      "name": "Lâm Sử",
+      "role": "historian",
+      "areaId": "master.area.village.ruins",
+      "before": [
+        "Sử quan Lâm Sử tại Miếu Cổ: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Một dấu tích quanh Miếu Cổ có thể được kể theo nhiều cách. Ta nối lời người ở bến với việc trong ruộng thuốc và cửa hầm, để câu chuyện không chỉ còn tiếng của riêng một người.",
+        "Lâm Hạc nhắc giữ căn cơ và lời hứa; ta ghi cả những việc nhỏ làm nên lời ấy. Một lượt giữ đường cho xe lương cũng có chỗ trong ký sự Thanh Vân."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.19",
+          "name": "Lời Lâm Hạc dưới mái miếu",
+          "desc": "Sau hai khảo nghiệm, gặp Lâm Hạc tại Miếu Cổ. Trưởng lão nhắc ngươi giữ căn cơ và lời hứa trước khi luận cảnh giới.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.elder"
+        },
+        {
+          "id": "master.quest.00.side.15",
+          "name": "Bốn lượt xua quạ",
+          "desc": "Ô Nha Đầu Đàn bám theo xe lương rồi lao xuống từ ngọn đa. Đánh bại bốn Ô Nha Đầu Đàn để hoàn tất phần việc tuần vệ này.",
+          "event": "enemyDefeated",
+          "targetId": "reedrook"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.ritualist",
+      "name": "Lâm Trận",
+      "role": "ritualist",
+      "areaId": "master.area.village.ruins",
+      "before": [
+        "Trận sư Lâm Trận tại Miếu Cổ: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Trước Miếu Cổ, ta thường nhắc chuyện linh lực duy trì trước chuyện trận pháp hỗ trợ được bao nhiêu. Đội hình còn đứng vững mà tài nguyên đã cạn thì chặng kế vẫn khó đi.",
+        "Giữ đường cần sức bền qua từng lượt khảo nghiệm. Đạo hữu hãy nhìn cả sinh mệnh lẫn linh lực của mình, rồi mới chọn nhịp trận phù hợp với phần việc đang mở."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.17",
+          "name": "Nhịp trận trước Miếu Cổ",
+          "desc": "Việc giữ đường còn cần bền sức. Nghe Lâm Trận tại Miếu Cổ nói về linh lực duy trì trước lượt khảo nghiệm kế tiếp.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.ritualist"
+        },
+        {
+          "id": "master.quest.00.main.20",
+          "name": "Khép ký sự Thanh Vân",
+          "desc": "Khép ký sự Tiên Duyên Khởi Nguyên: đường thuốc, cửa hầm và lời người trong thôn đã nối những nét ngọc giản thành một hành trình.",
+          "event": "storyChoice",
+          "targetId": "chapter_end"
+        },
+        {
+          "id": "master.quest.00.side.16",
+          "name": "Phần góp sau chuyến tuần",
+          "desc": "Giao ba Cường Hóa Thạch cho phần vật tư của thôn. Ba viên đá là việc còn lại sau những lượt đối phó quạ đầu đàn.",
+          "event": "deliverItems",
+          "targetId": "mat01"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.wanderer",
+      "name": "Lâm Du",
+      "role": "wanderer",
+      "areaId": "master.area.village.road",
+      "before": [
+        "Khách vân du Lâm Du tại Bến Trúc: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Ta ghé Bến Trúc rồi lại lần theo lối quanh thôn. Người mới tới thường vội nhìn chân trời; đường nối ruộng thuốc với Miếu Cổ đã đủ chuyện để nghe chậm một lần.",
+        "Những khu vực ta đi qua vẫn thuộc Phàm Giới. Mỗi lối mới là một chặng trên vùng đất này, chưa phải lời hứa có cánh cửa sang một giới khác."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.side.17",
+          "name": "Khảo nghiệm Trấn mạch",
+          "desc": "Hoàn thành thử thách Trấn mạch bằng chiến thắng trước Ô Nha Đầu Đàn tại Gò Thiết Sa. Giữ nhịp giao chiến nơi đường vào mạch quặng.",
+          "event": "trialCompleted",
+          "targetId": "master.trial.village.ore"
+        }
+      ]
+    },
+    {
+      "id": "master.npc.village.elder",
+      "name": "Lâm Hạc",
+      "role": "elder",
+      "areaId": "master.area.village.ruins",
+      "before": [
+        "Trưởng lão Lâm Hạc tại Miếu Cổ: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "after": [
+        "Lời hứa giữ đường không ở trên miệng người nhập đạo mãi được. Nó nằm trong việc đã làm cho đường thuốc, cửa hầm và những người đang chờ đạo hữu trở về.",
+        "Khi nhìn lại ngọc giản dưới mái Miếu Cổ, hãy nhìn cả phần việc còn ghi trong nhật ký. Giữ căn cơ, giữ lời hứa, rồi hãy khép ký sự Thanh Vân và luận chặng tiếp theo."
+      ],
+      "quest_anchors": [
+        {
+          "id": "master.quest.00.main.19",
+          "name": "Lời Lâm Hạc dưới mái miếu",
+          "desc": "Sau hai khảo nghiệm, gặp Lâm Hạc tại Miếu Cổ. Trưởng lão nhắc ngươi giữ căn cơ và lời hứa trước khi luận cảnh giới.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.elder"
+        },
+        {
+          "id": "master.quest.00.side.18",
+          "name": "Hỏi y sư sau khảo nghiệm",
+          "desc": "Lâm Tâm ở Ruộng Ngọc Sương vẫn nhắc chuyện độc và hồi phục. Gặp y sư, nghe lời khuyên sau phần khảo nghiệm nơi mạch quặng.",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.physician"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "sourceSha": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+  "status": "PASS",
+  "inputStrictReader": true,
+  "fixture": "Eight summons cloned from an actual canonical first cast; existing capacity and scheduling; current history preserved.",
+  "actualSchedulerAt": 800,
+  "globalSlots": 8,
+  "noNewSummon": true,
+  "noSummonDebitCooldownXpCastAnnotation": true,
+  "allOtherGameplayComparedWithActualPreProducerEngine": true,
+  "legacyStateSHA256": "d5c5fd3ffb7bfe1ee2a1a3ae7177fdb7e4dfdc012916a238ac5e105f23cfbccc",
+  "rootEvent": {
+    "id": "[\"qa-combat-events-admission-slot\",\"qa-combat-events-admission-slot/1/1796983200000\",\"action\",2]",
+    "characterId": "qa-combat-events-admission-slot",
+    "serial": 2,
+    "kind": "action",
+    "ordinal": 2,
+    "actor": "character",
+    "at": 800,
+    "cues": [
+      "strike",
+      "status"
+    ],
+    "casts": []
+  }
+}

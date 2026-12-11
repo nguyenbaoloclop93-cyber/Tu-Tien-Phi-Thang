@@ -1,0 +1,48 @@
+{
+  "task_id": "SITE-R18-ALTAR-SIDE-EDITORIAL-REVIEW",
+  "reviewer": "root",
+  "status": "VERIFIED_SCOPED_READ_ONLY",
+  "created_at": "2026-12-11T06:59:10.659453+00:00",
+  "source_base": "b9619a908037b8582b1ad622008315c7bd970851",
+  "canonical_area_name": "Phi Thăng Đài",
+  "canonical_area_id": "altar",
+  "module_sha256": "e1eb21288cc33a81d998b4446b4dfaeb89583e96eae7ab2ec392b862ed404e01",
+  "scope_records": 30,
+  "reviewed_records": 6,
+  "sample_ids": [
+    "master.quest.10.side.01",
+    "master.quest.10.side.04",
+    "master.quest.10.side.09",
+    "master.quest.10.side.18",
+    "master.quest.10.side.23",
+    "master.quest.10.side.29"
+  ],
+  "findings": [
+    {
+      "id": "master.quest.10.side.01",
+      "check": "Talk to guide Thiên An at Thềm Vấn Đạo, matching objective and local routes."
+    },
+    {
+      "id": "master.quest.10.side.04",
+      "check": "Exactly one mat20 Huyền Tinh; concentrated crystal for higher enhancements is the existing item description."
+    },
+    {
+      "id": "master.quest.10.side.09",
+      "check": "Exactly three Thiết Giáp Trùng Kiếp Lôi, not another creature inferred from the regional theme."
+    },
+    {
+      "id": "master.quest.10.side.18",
+      "check": "Talk target physician Thiên Tâm at Vườn Thiên Lộ, distinct from elder Thiên Hạc in the giver metadata."
+    },
+    {
+      "id": "master.quest.10.side.23",
+      "check": "Đọc chiến bia targets dawnfalcon, Nhật Dực Chuẩn, at Cửu Trụ Đài; dawn reflected by wings onto the inscriptions is canonical."
+    },
+    {
+      "id": "master.quest.10.side.29",
+      "check": "Tuần bốn lối targets gatechallenger, Kiếm Tu Vấn Đỉnh, at Thềm Vấn Đạo within 75 seconds. The concealed second sword stroke is canonical description, without adding gameplay."
+    }
+  ],
+  "blocking_findings": [],
+  "scope_limit": "Independent editorial and canonical target review only. Component tests and combined integration remain separately attributed; no actual browser or release acceptance is claimed."
+}

@@ -1,0 +1,81 @@
+{
+  "task_id": "SITE-R17-LOCAL-GATES",
+  "status": "VERIFIED_SCOPED_LOCAL",
+  "created_at": "2026-12-11T06:44:44.448514+00:00",
+  "base_sha": "a2753b656f50a5cb9922ff2e011bf11ea1344597",
+  "runtime_implementation_sha": "a1c011b32298dbb012a1267c6b3861de37205714",
+  "release_id": "0.4.27-site-r4-r17",
+  "runtime_sha256": "113460d45ce195784a6f7220ec6229854df10a6e63b1762a34c468731fc01799",
+  "source_direct_runtime_sha256": "1da6dba745e38c4108695560af63875729c8666aedbd97c59c370ca73dac150e",
+  "direct_runtime_hash_method": "Sorted packaged dist/path + NUL + raw bytes + NUL; includes release.json, excludes generated Worker/qa-/hidden/access-check routes.",
+  "node": {
+    "runner": "npm test",
+    "total": 1411,
+    "passed": 1411,
+    "failed": 0,
+    "skipped": 0,
+    "log_sha256": "712f5bdf7f5e7a70288ab472166e49612f6e7a2c0c1df15f2132626286b906ed",
+    "duration_ms": 30951.439299,
+    "evidence": {
+      "file": "node-full.log",
+      "bytes": 150523,
+      "sha256": "712f5bdf7f5e7a70288ab472166e49612f6e7a2c0c1df15f2132626286b906ed"
+    },
+    "scope": "All tests/*.test.js once on integrated R17; includes6 new pure regionalbrowser fixturepreflights and all priorpreflights, not actualbrowser execution."
+  },
+  "lint": {
+    "status": "PASS",
+    "modules": 400,
+    "relative_imports": 1265,
+    "evidence": {
+      "file": "lint.log",
+      "bytes": 286,
+      "sha256": "85554e796576fe559d3d096f35942c2f0f6918d860e5030b26abf592f3174359"
+    }
+  },
+  "build": {
+    "status": "PASS",
+    "references": 1371,
+    "packaged_files": 648,
+    "evidence": {
+      "file": "build.log",
+      "bytes": 302,
+      "sha256": "491bd52f14d171309332c1d90cf314cdec5781708ee9ef1dbfeb200dd08caa72"
+    }
+  },
+  "worker": {
+    "status": "PASS",
+    "checkedAt": "2026-12-11T06:44:15.606Z",
+    "releaseId": "0.4.27-site-r4-r17",
+    "applicationVersion": "0.4.27",
+    "runtimeSha256": "113460d45ce195784a6f7220ec6229854df10a6e63b1762a34c468731fc01799",
+    "generatedWorkerSha256": "861c408b558c5ff72b0bc7fea9546bb1b981c6433caee8c6e7a2b2eb5c24b5e6",
+    "generatedWorkerBytes": 9003709,
+    "runtimeAssetsCompared": 648,
+    "staticHeadRequests": 649,
+    "precacheAssets": 217,
+    "lazyAssets": 429,
+    "lazyMasterRasters": 32,
+    "excludedRoutesChecked": 21,
+    "syntheticUsers": 2,
+    "distinctAccountScopes": true,
+    "networkRequests": 0,
+    "checkCount": 8562,
+    "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+  },
+  "worker_evidence": {
+    "file": "SITES_R17_QA_WORKER.json",
+    "bytes": 952,
+    "sha256": "7a581a86ad7669ee02169d4a8becad1050c2fe9a1cec6e5ee5f569665bbd591d"
+  },
+  "verified_current_generated_worker_byte_identity": true,
+  "browser": {
+    "functional_prepared": 154,
+    "audio_prepared": 14,
+    "status": "NOT_EXECUTED",
+    "blocker": "Managed Preview lock ownership unresolved; mandatory exact source/harness/runtime/freshnamespace gate beforeRun."
+  },
+  "remote_ci": "BLOCKED_EXACT_TREE_TRANSPORT; no R17 CI execution",
+  "production": "NOT_RELEASED",
+  "full_project_acceptance": false
+}

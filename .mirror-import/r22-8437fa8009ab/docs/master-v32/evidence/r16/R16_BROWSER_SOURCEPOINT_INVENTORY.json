@@ -1,0 +1,122 @@
+{
+  "taskId": "SITE-R16-BROWSER-INVENTORY",
+  "status": "PREPARED_INVENTORY_NOT_EXECUTED",
+  "createdAt": "2026-12-11T06:19:42.322180+00:00",
+  "baseSource": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "retainedMainHarness": "qa/site-r4-browser.mjs",
+  "retainedMainHarnessSHA256": "f3d38457815033cebb297696907045348a80535c10da3eaeba135848f7f3ecef",
+  "retainedMainGroups": 143,
+  "newProducerGroups": 4,
+  "newAutoItemGroups": 2,
+  "newSideGroups": 2,
+  "expectedTotalMainGroups": 151,
+  "countQualification": "151 is the planned executed group count, not the count of literal check() call sites or any passed test count. Final helper constants and output result length must agree.",
+  "separateAudioGroups": 14,
+  "separateAudioHarnessSHA256": "79e99a893e7b22aeb84b74ce6020e8d05b8e79020c30ca96aaee5416078097c7",
+  "helpers": [
+    {
+      "path": "qa/r15-combat-events-browser.js",
+      "sha256": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44",
+      "groups": 4,
+      "names": [
+        "R15 canonical combat roots and cast owners survive whole or partitioned IndexedDB settlement",
+        "R15 a late IndexedDB abort rolls back combat roots and retry commits each storage operation once",
+        "R15 completed fights retain final roots including legacy manual items across IndexedDB reload",
+        "R15 import keeps historical root ownership and future active or completed journals never fall back"
+      ],
+      "sourceCommit": "c17a3ea11c9955f6cde15056f9c51f4e6273570a"
+    },
+    {
+      "path": "qa/r16-combat-auto-item-browser.js",
+      "sha256": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54",
+      "groups": 2,
+      "names": [
+        "R16 external AUTO items persist canonical roots with full-state manual parity through IndexedDB",
+        "R16 rejected budget drafts and late IndexedDB aborts expose no AUTO item root before one committed retry"
+      ],
+      "sourceCommit": "c17a3ea11c9955f6cde15056f9c51f4e6273570a"
+    }
+  ],
+  "requiredIntegrationSources": {
+    "village30": "d443fc472d65ac6629b1907dae2f6f458b2a1e3e",
+    "forest30": "4d2cec1e0527a6b9c9d46ed4b5ddaf78cd4309e1",
+    "compatibleProducer": "c17a3ea11c9955f6cde15056f9c51f4e6273570a",
+    "strict60SideProjection": "root-owned adapter still pending; no unconditional historical golden relaxation"
+  },
+  "integrationPoints": [
+    {
+      "owner": "qa/site-r4-browser.mjs metadata()",
+      "change": "Add SHA256 fields for both producer helpers and the new side helper/fixture. Keep direct dist digest, exact gitHead, original143 retained provenance, R15 receipt helper, storage harness and R15 fixture binding."
+    },
+    {
+      "owner": "qa/site-r4-browser.mjs GET-only QA routes",
+      "change": "Mount the existing four-group producer helper and new two-group AUTO helper under distinct /_qa/ module routes. Mount new side helper/fixture separately. Never serve QA helpers as dist or add to runtime precache."
+    },
+    {
+      "owner": "browserSuite before final runtime-byte HTTP check",
+      "change": "Import both helpers; require constants4/2; run producer with cfg,check,assert,equal,wait,s,e,statsModule,settlement,rpc,rawPut,openDB. Run AUTO helper with same existing dependencies and normalizeCombatFixtureOwner: producerQA.normalizeR15CombatFixtureOwner."
+    },
+    {
+      "owner": "browserSuite retained143",
+      "change": "Retain assertions. Update only batch labels/output metadata and add new groups. Existing main quest groups select kind=main and exact IDs; their mechanics/reward/proof assertions remain. New side descriptions can affect text layout, so keep retained mobile checks."
+    },
+    {
+      "owner": "source-bound R16 browser preflight",
+      "change": "Parse emitted dashboard/helper modules; use strict readSave on all new fixture constructions; prove retained143 source projection with an explicit whitelist. No mocked Node run substitutes for actual IndexedDB or trusted native audio."
+    }
+  ],
+  "sideGroups": [
+    {
+      "name": "R16 village30 side text, canonical receipts and delivery guards survive real DB and mobile rendering",
+      "realm": 0,
+      "ids": "master.quest.00.side.01..30",
+      "expectedQuestStones": 275,
+      "material": "mat01",
+      "deliveryUnits": 15,
+      "actualNPCSample": "master.npc.village.guide at master.area.village.road",
+      "actualTargetMetadataMismatch": "side06 targets scribe, not metadata gardener",
+      "trialEnd": {
+        "id": "master.trial.village.route",
+        "enemy": "village_normal_6",
+        "area": "master.area.village.road",
+        "timeMs": 75000
+      },
+      "chapterProofExpectation": "Side claims do not create main20 ending proof."
+    },
+    {
+      "name": "R16 forest30 side text, canonical receipts and delivery guards retain the prior village proof",
+      "realm": 1,
+      "ids": "master.quest.01.side.01..30",
+      "expectedQuestStones": 355,
+      "material": "mat03",
+      "deliveryUnits": 15,
+      "actualNPCSample": "master.npc.forest.guide at master.area.forest.road",
+      "actualTargetMetadataMismatch": "side18 targets physician, not metadata elder",
+      "trialEnd": {
+        "id": "master.trial.forest.route",
+        "enemy": "ironwoodbear",
+        "area": "master.area.forest.road",
+        "timeMs": 75000
+      },
+      "chapterProofExpectation": "Keep provisioned/canonically claimed prior village main20 proof; do not create forest main20 ending."
+    }
+  ],
+  "sideAcceptancePlan": [
+    "Construct stage40/resources provisioned fixtures with explicit synthetic names and existing IDs. Canonically claim required entry/prior-main milestones, then addSlot and no-op editSlot warm before the equality baseline.",
+    "Use actual campaign controls for visit/talk/claim and actual combat/trial owners for bounded objectives, with every real IndexedDB readback strict-reader-valid. If any progress is provisioned instead, label exactly which objectives in the report; do not call it full natural progression.",
+    "All30 claims per region must use actual storage writers/canonical handlers; compare each claim reward and exact delivery cost, preserve unknown fields/RNG where the action does not consume RNG, and compare canonical whole-state peers without erasing expansion fields.",
+    "Exercise future prerequisite refusal with the whole envelope unchanged. Sample lock, bagStars, Master reserve and OPT reserve using only legal item data; mat01/mat03 trade favorite is not valid. Keep zero-write rejection, exact boundary success and receipt replay distinctions.",
+    "Keep 30 descriptions unique and present once in completed history; render 320/375 widths with actual title/prose/button boxes. Source/frame rendering must preserve raw current/backup/revision.",
+    "Distinguish operationId replay (whole envelope unchanged, callback not executed) from a new operation repeating canonical claim (current unchanged; revision may change). Check secondary document read and import-preview purity.",
+    "Use narrow exact approved side-text projection only for old presentation comparisons after root validates the entire60-row delta. Keep gameplay,220main and outside270side equality unnormalized."
+  ],
+  "unchangedCounts": {
+    "svg": 377,
+    "webp": 52
+  },
+  "runtimeFileCount": "Take final frozen manifest/direct digest; do not infer from the previous642 files.",
+  "testsRun": 0,
+  "browserRun": false,
+  "preview": "Do not start, stop or retry until ownership coordination and an exact final source/prefix metadata match.",
+  "newRuntimeEditsByInventory": false
+}

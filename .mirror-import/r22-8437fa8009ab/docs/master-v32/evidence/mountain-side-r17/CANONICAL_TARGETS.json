@@ -1,0 +1,4430 @@
+{
+  "sourceSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceRegion": {
+    "id": "mountain",
+    "name": "Thanh Vân Sơn",
+    "stage": 5,
+    "density": 1.22,
+    "resource": "mat05",
+    "icon": "mountain",
+    "desc": "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú.",
+    "realm": 2,
+    "danger": 3,
+    "eliteChance": 0.164,
+    "hiddenChance": 0.0156,
+    "enemies": [
+      "cloudcrane",
+      "pineape",
+      "cloudram",
+      "jadeacolyte",
+      "coppercrow",
+      "mountain_normal_3",
+      "mountain_normal_4",
+      "mountain_normal_5",
+      "mountain_normal_6",
+      "mountain_normal_7",
+      "mountain_normal_8",
+      "mountain_normal_9",
+      "mountain_normal_10",
+      "mountain_normal_11",
+      "mountain_normal_12",
+      "mountain_normal_13",
+      "mountain_elite_1",
+      "mountain_elite_2",
+      "mountain_elite_3",
+      "mountain_elite_4",
+      "mountain_leader_1"
+    ],
+    "boss": "woodking",
+    "hidden": "moonbamboo",
+    "masterEnemies": [
+      "master.enemy.mountain.iron",
+      "master.enemy.mountain.ember",
+      "master.enemy.mountain.shade",
+      "master.enemy.mountain.bloom",
+      "master.enemy.mountain.seal",
+      "master.enemy.mountain.war"
+    ]
+  },
+  "counts": {
+    "side": 30,
+    "npc": 18,
+    "trials": 10,
+    "main": 20
+  },
+  "rows": [
+    {
+      "quest": {
+        "id": "master.quest.02.side.01",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Đường thuốc bình yên · Thanh Vân Sơn",
+        "event": "npcTalked",
+        "targetId": "master.npc.mountain.guide",
+        "goal": 1,
+        "npcId": "master.npc.mountain.guide",
+        "prerequisite": "v31.quest.02.01",
+        "rewardStones": 14,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.01"
+      },
+      "target": {
+        "id": "master.npc.mountain.guide",
+        "nameVi": "Vân An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 2,
+        "areaId": "master.area.mountain.road",
+        "realmGate": 5,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.mountain.guide",
+        "dialogue": [
+          "Dẫn đường Vân An tại Bậc Vân Kiều: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.mountain.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.mountain.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.02",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Tin từ bến dịch · Thanh Vân Sơn",
+        "event": "areaEntered",
+        "targetId": "master.area.mountain.road",
+        "goal": 1,
+        "npcId": "master.npc.mountain.scout",
+        "prerequisite": "master.quest.02.side.01",
+        "rewardStones": 14,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.02"
+      },
+      "target": {
+        "id": "master.area.mountain.road",
+        "name": "Bậc Vân Kiều",
+        "stage": 5,
+        "density": 1.196,
+        "resource": "mat05",
+        "icon": "compass",
+        "desc": "Bậc Vân Kiều thuộc Thanh Vân Sơn. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+        "realm": 2,
+        "danger": 3,
+        "eliteChance": 0.164,
+        "hiddenChance": 0.0156,
+        "enemies": [
+          "cloudcrane",
+          "pineape",
+          "cloudram",
+          "jadeacolyte",
+          "coppercrow",
+          "mountain_normal_3",
+          "mountain_normal_4",
+          "mountain_normal_5",
+          "mountain_normal_6",
+          "mountain_normal_7",
+          "mountain_normal_8",
+          "mountain_normal_9",
+          "mountain_normal_10",
+          "mountain_normal_11",
+          "mountain_normal_12",
+          "mountain_normal_13",
+          "mountain_elite_1",
+          "mountain_elite_2",
+          "mountain_elite_3",
+          "mountain_elite_4",
+          "mountain_leader_1",
+          "master.enemy.mountain.iron",
+          "master.enemy.mountain.ember",
+          "master.enemy.mountain.shade",
+          "master.enemy.mountain.bloom",
+          "master.enemy.mountain.seal",
+          "master.enemy.mountain.war"
+        ],
+        "boss": "woodking",
+        "hidden": "moonbamboo",
+        "masterEnemies": [
+          "master.enemy.mountain.iron",
+          "master.enemy.mountain.ember",
+          "master.enemy.mountain.shade",
+          "master.enemy.mountain.bloom",
+          "master.enemy.mountain.seal",
+          "master.enemy.mountain.war"
+        ],
+        "parentId": "mountain",
+        "districtType": "road",
+        "assetId": "area:master.area.mountain.road",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "mountain",
+          "minStage": 5
+        },
+        "requiresQuest": "v31.quest.02.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.03",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Người gác lối về · Thanh Vân Sơn",
+        "event": "enemyDefeated",
+        "targetId": "cloudram",
+        "goal": 2,
+        "npcId": "master.npc.mountain.courier",
+        "prerequisite": "master.quest.02.side.02",
+        "rewardStones": 14,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.03"
+      },
+      "target": {
+        "id": "cloudram",
+        "name": "Giác Dương Vân Lĩnh",
+        "desc": "Cặp sừng xám cày thẳng qua sườn núi, hất tung đá chắn đường.",
+        "area": "mountain",
+        "stage": 6,
+        "kind": "Dã thú",
+        "rank": "normal",
+        "element": "tho",
+        "icon": "mountain",
+        "color": "purple",
+        "hp": 154,
+        "mp": 33,
+        "atk": 12,
+        "def": 9,
+        "speed": 11,
+        "skills": [
+          "sunder"
+        ],
+        "stones": 11,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 11,
+            "max": 11,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 18,
+            "max": 24,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat05",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "guardPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat08",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ]
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.04",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Dấu thú bên đường · Thanh Vân Sơn",
+        "event": "deliverItems",
+        "targetId": "mat05",
+        "goal": 1,
+        "npcId": "master.npc.mountain.guard",
+        "prerequisite": "master.quest.02.side.03",
+        "rewardStones": 7,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.04"
+      },
+      "target": {
+        "id": "mat05",
+        "name": "Răng Nanh Thú",
+        "category": "material",
+        "desc": "Nanh nguyên vẹn của mãnh thú vùng thung lũng.",
+        "rarity": 1,
+        "price": 4,
+        "buy": 14,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.05",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Đơn dược điền · Thanh Vân Sơn",
+        "event": "trialCompleted",
+        "targetId": "master.trial.mountain.scout",
+        "goal": 1,
+        "npcId": "master.npc.mountain.herbalist",
+        "prerequisite": "master.quest.02.side.04",
+        "rewardStones": 14,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.05"
+      },
+      "target": {
+        "id": "master.trial.mountain.scout",
+        "nameVi": "Khai lộ · Thanh Vân Sơn",
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "master.area.mountain.road",
+        "enemyId": "master.enemy.mountain.iron",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "",
+        "desc": "Thắng Thiết Vệ Thanh Vân Sơn tại Bậc Vân Kiều.",
+        "rewardStones": 31,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:mountain:scout"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.06",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Thuốc cho khách lữ hành · Thanh Vân Sơn",
+        "event": "npcTalked",
+        "targetId": "master.npc.mountain.scribe",
+        "goal": 1,
+        "npcId": "master.npc.mountain.gardener",
+        "prerequisite": "master.quest.02.side.05",
+        "rewardStones": 14,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.06"
+      },
+      "target": {
+        "id": "master.npc.mountain.scribe",
+        "nameVi": "Vân Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 2,
+        "areaId": "master.area.mountain.ruins",
+        "realmGate": 5,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.mountain.scribe",
+        "dialogue": [
+          "Người chép bia Vân Văn tại Kiếm Bia: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.mountain.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.mountain.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.07",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Ghi chú người hái thuốc · Thanh Vân Sơn",
+        "event": "npcTalked",
+        "targetId": "master.npc.mountain.physician",
+        "goal": 1,
+        "npcId": "master.npc.mountain.physician",
+        "prerequisite": "v31.quest.02.01",
+        "rewardStones": 15,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.07"
+      },
+      "target": {
+        "id": "master.npc.mountain.physician",
+        "nameVi": "Vân Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 2,
+        "areaId": "master.area.mountain.herbal",
+        "realmGate": 5,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.mountain.physician",
+        "dialogue": [
+          "Y sư Vân Tâm tại Vườn Tùng Lộ: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.mountain.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.mountain.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.08",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Dập ổ thú phá vườn · Thanh Vân Sơn",
+        "event": "areaEntered",
+        "targetId": "master.area.mountain.herbal",
+        "goal": 1,
+        "npcId": "master.npc.mountain.alchemist",
+        "prerequisite": "master.quest.02.side.07",
+        "rewardStones": 15,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.08"
+      },
+      "target": {
+        "id": "master.area.mountain.herbal",
+        "name": "Vườn Tùng Lộ",
+        "stage": 5,
+        "density": 1.269,
+        "resource": "mat05",
+        "icon": "leaf",
+        "desc": "Vườn Tùng Lộ thuộc Thanh Vân Sơn. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+        "realm": 2,
+        "danger": 3,
+        "eliteChance": 0.164,
+        "hiddenChance": 0.0156,
+        "enemies": [
+          "cloudcrane",
+          "pineape",
+          "cloudram",
+          "jadeacolyte",
+          "coppercrow",
+          "mountain_normal_3",
+          "mountain_normal_4",
+          "mountain_normal_5",
+          "mountain_normal_6",
+          "mountain_normal_7",
+          "mountain_normal_8",
+          "mountain_normal_9",
+          "mountain_normal_10",
+          "mountain_normal_11",
+          "mountain_normal_12",
+          "mountain_normal_13",
+          "mountain_elite_1",
+          "mountain_elite_2",
+          "mountain_elite_3",
+          "mountain_elite_4",
+          "mountain_leader_1",
+          "master.enemy.mountain.iron",
+          "master.enemy.mountain.ember",
+          "master.enemy.mountain.shade",
+          "master.enemy.mountain.bloom",
+          "master.enemy.mountain.seal",
+          "master.enemy.mountain.war"
+        ],
+        "boss": "woodking",
+        "hidden": "moonbamboo",
+        "masterEnemies": [
+          "master.enemy.mountain.iron",
+          "master.enemy.mountain.ember",
+          "master.enemy.mountain.shade",
+          "master.enemy.mountain.bloom",
+          "master.enemy.mountain.seal",
+          "master.enemy.mountain.war"
+        ],
+        "parentId": "mountain",
+        "districtType": "herbal",
+        "assetId": "area:master.area.mountain.herbal",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "mountain",
+          "minStage": 5
+        },
+        "requiresQuest": "v31.quest.02.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.09",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Vật tư mở hầm · Thanh Vân Sơn",
+        "event": "enemyDefeated",
+        "targetId": "coppercrow",
+        "goal": 3,
+        "npcId": "master.npc.mountain.miner",
+        "prerequisite": "master.quest.02.side.08",
+        "rewardStones": 15,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.09"
+      },
+      "target": {
+        "id": "coppercrow",
+        "name": "Đồng Vũ Ưng",
+        "desc": "Đại bàng rụng một lông đồng mỗi lần bổ qua khe núi.",
+        "area": "mountain",
+        "stage": 7,
+        "kind": "Linh thú hoang dã",
+        "rank": "leader",
+        "element": "kim",
+        "icon": "swords",
+        "color": "gold",
+        "hp": 171,
+        "mp": 41,
+        "atk": 23,
+        "def": 8,
+        "speed": 18,
+        "skills": [
+          "sunder",
+          "focus"
+        ],
+        "stones": 33,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 33,
+            "max": 33,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 39,
+            "max": 51,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat05",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "antidote",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.48,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat10",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "beastCore",
+            "min": 1,
+            "max": 1,
+            "chance": 0.45,
+            "rarity": 2,
+            "condition": "win"
+          }
+        ]
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.10",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Ánh lửa lò rèn · Thanh Vân Sơn",
+        "event": "deliverItems",
+        "targetId": "mat05",
+        "goal": 2,
+        "npcId": "master.npc.mountain.smith",
+        "prerequisite": "master.quest.02.side.09",
+        "rewardStones": 7,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.10"
+      },
+      "target": {
+        "id": "mat05",
+        "name": "Răng Nanh Thú",
+        "category": "material",
+        "desc": "Nanh nguyên vẹn của mãnh thú vùng thung lũng.",
+        "rarity": 1,
+        "price": 4,
+        "buy": 14,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.11",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Vân quặng cổ · Thanh Vân Sơn",
+        "event": "trialCompleted",
+        "targetId": "master.trial.mountain.herb",
+        "goal": 1,
+        "npcId": "master.npc.mountain.artisan",
+        "prerequisite": "master.quest.02.side.10",
+        "rewardStones": 15,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.11"
+      },
+      "target": {
+        "id": "master.trial.mountain.herb",
+        "nameVi": "Hộ dược · Thanh Vân Sơn",
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "master.area.mountain.herbal",
+        "enemyId": "master.enemy.mountain.shade",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.mountain.swift",
+        "desc": "Thắng Ảnh Thích Thanh Vân Sơn tại Vườn Tùng Lộ.",
+        "rewardStones": 35,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:mountain:herb"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.12",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Giữ cửa mạch khoáng · Thanh Vân Sơn",
+        "event": "npcTalked",
+        "targetId": "master.npc.mountain.guide",
+        "goal": 1,
+        "npcId": "master.npc.mountain.merchant",
+        "prerequisite": "master.quest.02.side.11",
+        "rewardStones": 15,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.12"
+      },
+      "target": {
+        "id": "master.npc.mountain.guide",
+        "nameVi": "Vân An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 2,
+        "areaId": "master.area.mountain.road",
+        "realmGate": 5,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.mountain.guide",
+        "dialogue": [
+          "Dẫn đường Vân An tại Bậc Vân Kiều: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.mountain.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.mountain.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.13",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Bản dập văn bia · Thanh Vân Sơn",
+        "event": "npcTalked",
+        "targetId": "master.npc.mountain.scribe",
+        "goal": 1,
+        "npcId": "master.npc.mountain.scribe",
+        "prerequisite": "v31.quest.02.01",
+        "rewardStones": 16,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.13"
+      },
+      "target": {
+        "id": "master.npc.mountain.scribe",
+        "nameVi": "Vân Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 2,
+        "areaId": "master.area.mountain.ruins",
+        "realmGate": 5,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.mountain.scribe",
+        "dialogue": [
+          "Người chép bia Vân Văn tại Kiếm Bia: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.mountain.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.mountain.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.14",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Dấu ấn lưu lạc · Thanh Vân Sơn",
+        "event": "areaEntered",
+        "targetId": "master.area.mountain.mine",
+        "goal": 1,
+        "npcId": "master.npc.mountain.keeper",
+        "prerequisite": "master.quest.02.side.13",
+        "rewardStones": 16,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.14"
+      },
+      "target": {
+        "id": "master.area.mountain.mine",
+        "name": "Động Đồng Vân",
+        "stage": 5,
+        "density": 1.244,
+        "resource": "mat05",
+        "icon": "gem",
+        "desc": "Động Đồng Vân thuộc Thanh Vân Sơn. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+        "realm": 2,
+        "danger": 3,
+        "eliteChance": 0.164,
+        "hiddenChance": 0.0156,
+        "enemies": [
+          "cloudcrane",
+          "pineape",
+          "cloudram",
+          "jadeacolyte",
+          "coppercrow",
+          "mountain_normal_3",
+          "mountain_normal_4",
+          "mountain_normal_5",
+          "mountain_normal_6",
+          "mountain_normal_7",
+          "mountain_normal_8",
+          "mountain_normal_9",
+          "mountain_normal_10",
+          "mountain_normal_11",
+          "mountain_normal_12",
+          "mountain_normal_13",
+          "mountain_elite_1",
+          "mountain_elite_2",
+          "mountain_elite_3",
+          "mountain_elite_4",
+          "mountain_leader_1",
+          "master.enemy.mountain.iron",
+          "master.enemy.mountain.ember",
+          "master.enemy.mountain.shade",
+          "master.enemy.mountain.bloom",
+          "master.enemy.mountain.seal",
+          "master.enemy.mountain.war"
+        ],
+        "boss": "woodking",
+        "hidden": "moonbamboo",
+        "masterEnemies": [
+          "master.enemy.mountain.iron",
+          "master.enemy.mountain.ember",
+          "master.enemy.mountain.shade",
+          "master.enemy.mountain.bloom",
+          "master.enemy.mountain.seal",
+          "master.enemy.mountain.war"
+        ],
+        "parentId": "mountain",
+        "districtType": "mine",
+        "assetId": "area:master.area.mountain.mine",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "mountain",
+          "minStage": 5
+        },
+        "requiresQuest": "v31.quest.02.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.15",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Lời chép sử quan · Thanh Vân Sơn",
+        "event": "enemyDefeated",
+        "targetId": "mountain_normal_4",
+        "goal": 4,
+        "npcId": "master.npc.mountain.historian",
+        "prerequisite": "master.quest.02.side.14",
+        "rewardStones": 16,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.15"
+      },
+      "target": {
+        "id": "mountain_normal_4",
+        "name": "Yêu Thiềm Vân Hải",
+        "desc": "Hồi phục sống tại Thanh Vân Sơn.",
+        "area": "mountain",
+        "stage": 5,
+        "kind": "Yêu thú",
+        "rank": "normal",
+        "element": "moc",
+        "icon": "leaf",
+        "color": "jade",
+        "hp": 87,
+        "mp": 34,
+        "atk": 7,
+        "def": 5,
+        "speed": 15,
+        "skills": [
+          "mend",
+          "stun"
+        ],
+        "stones": 11,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 11,
+            "max": 11,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 18,
+            "max": 24,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat05",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "ragePill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat07",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          }
+        ],
+        "role": "healer"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.16",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Canh di tích · Thanh Vân Sơn",
+        "event": "deliverItems",
+        "targetId": "mat05",
+        "goal": 3,
+        "npcId": "master.npc.mountain.ritualist",
+        "prerequisite": "master.quest.02.side.15",
+        "rewardStones": 7,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.16"
+      },
+      "target": {
+        "id": "mat05",
+        "name": "Răng Nanh Thú",
+        "category": "material",
+        "desc": "Nanh nguyên vẹn của mãnh thú vùng thung lũng.",
+        "rarity": 1,
+        "price": 4,
+        "buy": 14,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.17",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Lộ trình vân du · Thanh Vân Sơn",
+        "event": "trialCompleted",
+        "targetId": "master.trial.mountain.ore",
+        "goal": 1,
+        "npcId": "master.npc.mountain.wanderer",
+        "prerequisite": "master.quest.02.side.16",
+        "rewardStones": 16,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.17"
+      },
+      "target": {
+        "id": "master.trial.mountain.ore",
+        "nameVi": "Trấn mạch · Thanh Vân Sơn",
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "master.area.mountain.mine",
+        "enemyId": "master.enemy.mountain.seal",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.mountain.clear",
+        "desc": "Thắng Phong Ấn Sứ Thanh Vân Sơn tại Động Đồng Vân.",
+        "rewardStones": 39,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:mountain:ore"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.18",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Lời hẹn trưởng lão · Thanh Vân Sơn",
+        "event": "npcTalked",
+        "targetId": "master.npc.mountain.physician",
+        "goal": 1,
+        "npcId": "master.npc.mountain.elder",
+        "prerequisite": "master.quest.02.side.17",
+        "rewardStones": 16,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.18"
+      },
+      "target": {
+        "id": "master.npc.mountain.physician",
+        "nameVi": "Vân Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 2,
+        "areaId": "master.area.mountain.herbal",
+        "realmGate": 5,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.mountain.physician",
+        "dialogue": [
+          "Y sư Vân Tâm tại Vườn Tùng Lộ: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.mountain.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.mountain.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.19",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Vật tư tuần vệ · Thanh Vân Sơn",
+        "event": "npcTalked",
+        "targetId": "master.npc.mountain.guide",
+        "goal": 1,
+        "npcId": "master.npc.mountain.guide",
+        "prerequisite": "v31.quest.02.01",
+        "rewardStones": 17,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.19"
+      },
+      "target": {
+        "id": "master.npc.mountain.guide",
+        "nameVi": "Vân An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 2,
+        "areaId": "master.area.mountain.road",
+        "realmGate": 5,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.mountain.guide",
+        "dialogue": [
+          "Dẫn đường Vân An tại Bậc Vân Kiều: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.mountain.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.mountain.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.20",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Nguồn nước dược điền · Thanh Vân Sơn",
+        "event": "areaEntered",
+        "targetId": "master.area.mountain.ruins",
+        "goal": 1,
+        "npcId": "master.npc.mountain.scout",
+        "prerequisite": "master.quest.02.side.19",
+        "rewardStones": 17,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.20"
+      },
+      "target": {
+        "id": "master.area.mountain.ruins",
+        "name": "Kiếm Bia",
+        "stage": 5,
+        "density": 1.293,
+        "resource": "mat05",
+        "icon": "scroll",
+        "desc": "Kiếm Bia thuộc Thanh Vân Sơn. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+        "realm": 2,
+        "danger": 3,
+        "eliteChance": 0.164,
+        "hiddenChance": 0.0156,
+        "enemies": [
+          "cloudcrane",
+          "pineape",
+          "cloudram",
+          "jadeacolyte",
+          "coppercrow",
+          "mountain_normal_3",
+          "mountain_normal_4",
+          "mountain_normal_5",
+          "mountain_normal_6",
+          "mountain_normal_7",
+          "mountain_normal_8",
+          "mountain_normal_9",
+          "mountain_normal_10",
+          "mountain_normal_11",
+          "mountain_normal_12",
+          "mountain_normal_13",
+          "mountain_elite_1",
+          "mountain_elite_2",
+          "mountain_elite_3",
+          "mountain_elite_4",
+          "mountain_leader_1",
+          "master.enemy.mountain.iron",
+          "master.enemy.mountain.ember",
+          "master.enemy.mountain.shade",
+          "master.enemy.mountain.bloom",
+          "master.enemy.mountain.seal",
+          "master.enemy.mountain.war"
+        ],
+        "boss": "woodking",
+        "hidden": "moonbamboo",
+        "masterEnemies": [
+          "master.enemy.mountain.iron",
+          "master.enemy.mountain.ember",
+          "master.enemy.mountain.shade",
+          "master.enemy.mountain.bloom",
+          "master.enemy.mountain.seal",
+          "master.enemy.mountain.war"
+        ],
+        "parentId": "mountain",
+        "districtType": "ruins",
+        "assetId": "area:master.area.mountain.ruins",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "mountain",
+          "minStage": 5
+        },
+        "requiresQuest": "v31.quest.02.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.21",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Giao quặng hộ thành · Thanh Vân Sơn",
+        "event": "enemyDefeated",
+        "targetId": "mountain_normal_6",
+        "goal": 5,
+        "npcId": "master.npc.mountain.courier",
+        "prerequisite": "master.quest.02.side.20",
+        "rewardStones": 17,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.21"
+      },
+      "target": {
+        "id": "mountain_normal_6",
+        "name": "Thạch Khôi Vân Hải",
+        "desc": "Công kích sống tại Thanh Vân Sơn.",
+        "area": "mountain",
+        "stage": 5,
+        "kind": "Linh thú hoang dã",
+        "rank": "normal",
+        "element": "thuy",
+        "icon": "drop",
+        "color": "blue",
+        "hp": 85,
+        "mp": 33,
+        "atk": 13,
+        "def": 4,
+        "speed": 18,
+        "skills": [
+          "slash",
+          "frost"
+        ],
+        "stones": 11,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 11,
+            "max": 11,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 18,
+            "max": 24,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat05",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "essence",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat06",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "attack"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.22",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Ghi dấu bốn phương · Thanh Vân Sơn",
+        "event": "deliverItems",
+        "targetId": "mat05",
+        "goal": 4,
+        "npcId": "master.npc.mountain.guard",
+        "prerequisite": "master.quest.02.side.21",
+        "rewardStones": 7,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.22"
+      },
+      "target": {
+        "id": "mat05",
+        "name": "Răng Nanh Thú",
+        "category": "material",
+        "desc": "Nanh nguyên vẹn của mãnh thú vùng thung lũng.",
+        "rarity": 1,
+        "price": 4,
+        "buy": 14,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.23",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Chuyến thư cuối ngày · Thanh Vân Sơn",
+        "event": "trialCompleted",
+        "targetId": "master.trial.mountain.tablet",
+        "goal": 1,
+        "npcId": "master.npc.mountain.herbalist",
+        "prerequisite": "master.quest.02.side.22",
+        "rewardStones": 17,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.23"
+      },
+      "target": {
+        "id": "master.trial.mountain.tablet",
+        "nameVi": "Đọc chiến bia · Thanh Vân Sơn",
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "master.area.mountain.ruins",
+        "enemyId": "cloudcrane",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.mountain.guard",
+        "desc": "Thắng Vân Hạc tại Kiếm Bia.",
+        "rewardStones": 43,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:mountain:tablet"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.24",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Hộ vệ thợ mỏ · Thanh Vân Sơn",
+        "event": "npcTalked",
+        "targetId": "master.npc.mountain.scribe",
+        "goal": 1,
+        "npcId": "master.npc.mountain.gardener",
+        "prerequisite": "master.quest.02.side.23",
+        "rewardStones": 17,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.24"
+      },
+      "target": {
+        "id": "master.npc.mountain.scribe",
+        "nameVi": "Vân Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 2,
+        "areaId": "master.area.mountain.ruins",
+        "realmGate": 5,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.mountain.scribe",
+        "dialogue": [
+          "Người chép bia Vân Văn tại Kiếm Bia: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.mountain.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.mountain.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.25",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Dược liệu cứu thương · Thanh Vân Sơn",
+        "event": "npcTalked",
+        "targetId": "master.npc.mountain.physician",
+        "goal": 1,
+        "npcId": "master.npc.mountain.physician",
+        "prerequisite": "v31.quest.02.01",
+        "rewardStones": 18,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.25"
+      },
+      "target": {
+        "id": "master.npc.mountain.physician",
+        "nameVi": "Vân Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 2,
+        "areaId": "master.area.mountain.herbal",
+        "realmGate": 5,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.mountain.physician",
+        "dialogue": [
+          "Y sư Vân Tâm tại Vườn Tùng Lộ: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.mountain.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.mountain.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.26",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Bổ sung kho vật tư · Thanh Vân Sơn",
+        "event": "areaEntered",
+        "targetId": "master.area.mountain.road",
+        "goal": 1,
+        "npcId": "master.npc.mountain.alchemist",
+        "prerequisite": "master.quest.02.side.25",
+        "rewardStones": 18,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.26"
+      },
+      "target": {
+        "id": "master.area.mountain.road",
+        "name": "Bậc Vân Kiều",
+        "stage": 5,
+        "density": 1.196,
+        "resource": "mat05",
+        "icon": "compass",
+        "desc": "Bậc Vân Kiều thuộc Thanh Vân Sơn. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+        "realm": 2,
+        "danger": 3,
+        "eliteChance": 0.164,
+        "hiddenChance": 0.0156,
+        "enemies": [
+          "cloudcrane",
+          "pineape",
+          "cloudram",
+          "jadeacolyte",
+          "coppercrow",
+          "mountain_normal_3",
+          "mountain_normal_4",
+          "mountain_normal_5",
+          "mountain_normal_6",
+          "mountain_normal_7",
+          "mountain_normal_8",
+          "mountain_normal_9",
+          "mountain_normal_10",
+          "mountain_normal_11",
+          "mountain_normal_12",
+          "mountain_normal_13",
+          "mountain_elite_1",
+          "mountain_elite_2",
+          "mountain_elite_3",
+          "mountain_elite_4",
+          "mountain_leader_1",
+          "master.enemy.mountain.iron",
+          "master.enemy.mountain.ember",
+          "master.enemy.mountain.shade",
+          "master.enemy.mountain.bloom",
+          "master.enemy.mountain.seal",
+          "master.enemy.mountain.war"
+        ],
+        "boss": "woodking",
+        "hidden": "moonbamboo",
+        "masterEnemies": [
+          "master.enemy.mountain.iron",
+          "master.enemy.mountain.ember",
+          "master.enemy.mountain.shade",
+          "master.enemy.mountain.bloom",
+          "master.enemy.mountain.seal",
+          "master.enemy.mountain.war"
+        ],
+        "parentId": "mountain",
+        "districtType": "road",
+        "assetId": "area:master.area.mountain.road",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "mountain",
+          "minStage": 5
+        },
+        "requiresQuest": "v31.quest.02.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.27",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Tin báo biên lộ · Thanh Vân Sơn",
+        "event": "enemyDefeated",
+        "targetId": "mountain_normal_8",
+        "goal": 6,
+        "npcId": "master.npc.mountain.miner",
+        "prerequisite": "master.quest.02.side.26",
+        "rewardStones": 18,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.27"
+      },
+      "target": {
+        "id": "mountain_normal_8",
+        "name": "Linh Lộc Vân Hải",
+        "desc": "Hỗ trợ sống tại Thanh Vân Sơn.",
+        "area": "mountain",
+        "stage": 6,
+        "kind": "Dã thú",
+        "rank": "normal",
+        "element": "tho",
+        "icon": "mountain",
+        "color": "purple",
+        "hp": 154,
+        "mp": 33,
+        "atk": 7,
+        "def": 9,
+        "speed": 12,
+        "skills": [
+          "shield",
+          "sunder"
+        ],
+        "stones": 11,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 11,
+            "max": 11,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 18,
+            "max": 24,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat05",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "guardPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat08",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "support"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.28",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Dấu tích được nối lại · Thanh Vân Sơn",
+        "event": "deliverItems",
+        "targetId": "mat05",
+        "goal": 5,
+        "npcId": "master.npc.mountain.smith",
+        "prerequisite": "master.quest.02.side.27",
+        "rewardStones": 7,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.28"
+      },
+      "target": {
+        "id": "mat05",
+        "name": "Răng Nanh Thú",
+        "category": "material",
+        "desc": "Nanh nguyên vẹn của mãnh thú vùng thung lũng.",
+        "rarity": 1,
+        "price": 4,
+        "buy": 14,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.29",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Khảo nghiệm địa phương · Thanh Vân Sơn",
+        "event": "trialCompleted",
+        "targetId": "master.trial.mountain.route",
+        "goal": 1,
+        "npcId": "master.npc.mountain.artisan",
+        "prerequisite": "master.quest.02.side.28",
+        "rewardStones": 18,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.29"
+      },
+      "target": {
+        "id": "master.trial.mountain.route",
+        "nameVi": "Tuần bốn lối · Thanh Vân Sơn",
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "master.area.mountain.road",
+        "enemyId": "cloudram",
+        "count": 1,
+        "timeMs": 75000,
+        "condition": "time",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.mountain.seal",
+        "desc": "Thắng Giác Dương Vân Lĩnh tại Bậc Vân Kiều trong 75 giây.",
+        "rewardStones": 47,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:mountain:route"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.02.side.30",
+        "kind": "side",
+        "chapter": 2,
+        "realm": 2,
+        "realmGate": 5,
+        "areaId": "mountain",
+        "nameVi": "Tạ ơn người giữ vùng · Thanh Vân Sơn",
+        "event": "npcTalked",
+        "targetId": "master.npc.mountain.guide",
+        "goal": 1,
+        "npcId": "master.npc.mountain.merchant",
+        "prerequisite": "master.quest.02.side.29",
+        "rewardStones": 18,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.02.side.30"
+      },
+      "target": {
+        "id": "master.npc.mountain.guide",
+        "nameVi": "Vân An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 2,
+        "areaId": "master.area.mountain.road",
+        "realmGate": 5,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.mountain.guide",
+        "dialogue": [
+          "Dẫn đường Vân An tại Bậc Vân Kiều: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.mountain.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.mountain.guide"
+          }
+        ],
+        "costs": {}
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "master.npc.mountain.guide",
+      "nameVi": "Vân An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 2,
+      "areaId": "master.area.mountain.road",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.guide",
+      "dialogue": [
+        "Dẫn đường Vân An tại Bậc Vân Kiều: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.scout",
+      "nameVi": "Vân Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 2,
+      "areaId": "master.area.mountain.road",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.scout",
+      "dialogue": [
+        "Trinh sát Vân Dực tại Bậc Vân Kiều: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.courier",
+      "nameVi": "Vân Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 2,
+      "areaId": "master.area.mountain.road",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.courier",
+      "dialogue": [
+        "Trạm dịch Vân Thanh tại Bậc Vân Kiều: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.guard",
+      "nameVi": "Vân Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 2,
+      "areaId": "master.area.mountain.road",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.guard",
+      "dialogue": [
+        "Tuần vệ Vân Khang tại Bậc Vân Kiều: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.herbalist",
+      "nameVi": "Vân Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 2,
+      "areaId": "master.area.mountain.herbal",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.herbalist",
+      "dialogue": [
+        "Dược sư Vân Lan tại Vườn Tùng Lộ: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.gardener",
+      "nameVi": "Vân Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 2,
+      "areaId": "master.area.mountain.herbal",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.gardener",
+      "dialogue": [
+        "Dược điền Vân Nhu tại Vườn Tùng Lộ: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.physician",
+      "nameVi": "Vân Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 2,
+      "areaId": "master.area.mountain.herbal",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.physician",
+      "dialogue": [
+        "Y sư Vân Tâm tại Vườn Tùng Lộ: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.alchemist",
+      "nameVi": "Vân Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 2,
+      "areaId": "master.area.mountain.herbal",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.alchemist",
+      "dialogue": [
+        "Đan sư Vân Đan tại Vườn Tùng Lộ: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.miner",
+      "nameVi": "Vân Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 2,
+      "areaId": "master.area.mountain.mine",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.miner",
+      "dialogue": [
+        "Thợ mỏ Vân Sơn tại Động Đồng Vân: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.smith",
+      "nameVi": "Vân Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 2,
+      "areaId": "master.area.mountain.mine",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.smith",
+      "dialogue": [
+        "Luyện khí sư Vân Khôi tại Động Đồng Vân: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.artisan",
+      "nameVi": "Vân Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 2,
+      "areaId": "master.area.mountain.mine",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.artisan",
+      "dialogue": [
+        "Cơ quan sư Vân Cơ tại Động Đồng Vân: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.merchant",
+      "nameVi": "Vân Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 2,
+      "areaId": "master.area.mountain.mine",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.merchant",
+      "dialogue": [
+        "Thương nhân Vân Bảo tại Động Đồng Vân: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.scribe",
+      "nameVi": "Vân Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 2,
+      "areaId": "master.area.mountain.ruins",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.scribe",
+      "dialogue": [
+        "Người chép bia Vân Văn tại Kiếm Bia: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.keeper",
+      "nameVi": "Vân Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 2,
+      "areaId": "master.area.mountain.ruins",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.keeper",
+      "dialogue": [
+        "Người giữ ấn Vân Ấn tại Kiếm Bia: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.historian",
+      "nameVi": "Vân Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 2,
+      "areaId": "master.area.mountain.ruins",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.historian",
+      "dialogue": [
+        "Sử quan Vân Sử tại Kiếm Bia: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.ritualist",
+      "nameVi": "Vân Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 2,
+      "areaId": "master.area.mountain.ruins",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.ritualist",
+      "dialogue": [
+        "Trận sư Vân Trận tại Kiếm Bia: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.wanderer",
+      "nameVi": "Vân Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 2,
+      "areaId": "master.area.mountain.road",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.wanderer",
+      "dialogue": [
+        "Khách vân du Vân Du tại Bậc Vân Kiều: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.elder",
+      "nameVi": "Vân Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 2,
+      "areaId": "master.area.mountain.ruins",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.elder",
+      "dialogue": [
+        "Trưởng lão Vân Hạc tại Kiếm Bia: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.elder"
+        }
+      ],
+      "costs": {}
+    }
+  ],
+  "trials": [
+    {
+      "id": "master.trial.mountain.scout",
+      "nameVi": "Khai lộ · Thanh Vân Sơn",
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "master.area.mountain.road",
+      "enemyId": "master.enemy.mountain.iron",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "",
+      "desc": "Thắng Thiết Vệ Thanh Vân Sơn tại Bậc Vân Kiều.",
+      "rewardStones": 31,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:mountain:scout"
+    },
+    {
+      "id": "master.trial.mountain.swift",
+      "nameVi": "Tiên phong · Thanh Vân Sơn",
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "master.area.mountain.road",
+      "enemyId": "master.enemy.mountain.ember",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.mountain.scout",
+      "desc": "Thắng Viêm Sư Thanh Vân Sơn tại Bậc Vân Kiều trong 60 giây.",
+      "rewardStones": 33,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:mountain:swift"
+    },
+    {
+      "id": "master.trial.mountain.herb",
+      "nameVi": "Hộ dược · Thanh Vân Sơn",
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "master.area.mountain.herbal",
+      "enemyId": "master.enemy.mountain.shade",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.mountain.swift",
+      "desc": "Thắng Ảnh Thích Thanh Vân Sơn tại Vườn Tùng Lộ.",
+      "rewardStones": 35,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:mountain:herb"
+    },
+    {
+      "id": "master.trial.mountain.clear",
+      "nameVi": "Thanh độc · Thanh Vân Sơn",
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "master.area.mountain.herbal",
+      "enemyId": "master.enemy.mountain.bloom",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.mountain.herb",
+      "desc": "Thắng Dược Linh Thanh Vân Sơn tại Vườn Tùng Lộ trong 75 giây.",
+      "rewardStones": 37,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:mountain:clear"
+    },
+    {
+      "id": "master.trial.mountain.ore",
+      "nameVi": "Trấn mạch · Thanh Vân Sơn",
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "master.area.mountain.mine",
+      "enemyId": "master.enemy.mountain.seal",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.mountain.clear",
+      "desc": "Thắng Phong Ấn Sứ Thanh Vân Sơn tại Động Đồng Vân.",
+      "rewardStones": 39,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:mountain:ore"
+    },
+    {
+      "id": "master.trial.mountain.guard",
+      "nameVi": "Hộ khoáng · Thanh Vân Sơn",
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "master.area.mountain.mine",
+      "enemyId": "master.enemy.mountain.war",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.mountain.ore",
+      "desc": "Thắng Chiến Hồn Thanh Vân Sơn tại Động Đồng Vân trong 60 giây.",
+      "rewardStones": 41,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:mountain:guard"
+    },
+    {
+      "id": "master.trial.mountain.tablet",
+      "nameVi": "Đọc chiến bia · Thanh Vân Sơn",
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "master.area.mountain.ruins",
+      "enemyId": "cloudcrane",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.mountain.guard",
+      "desc": "Thắng Vân Hạc tại Kiếm Bia.",
+      "rewardStones": 43,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:mountain:tablet"
+    },
+    {
+      "id": "master.trial.mountain.seal",
+      "nameVi": "Giữ pháp ấn · Thanh Vân Sơn",
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "master.area.mountain.ruins",
+      "enemyId": "pineape",
+      "count": 1,
+      "timeMs": 45000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.mountain.tablet",
+      "desc": "Thắng Tùng Viên tại Kiếm Bia trong 45 giây.",
+      "rewardStones": 45,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:mountain:seal"
+    },
+    {
+      "id": "master.trial.mountain.route",
+      "nameVi": "Tuần bốn lối · Thanh Vân Sơn",
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "master.area.mountain.road",
+      "enemyId": "cloudram",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.mountain.seal",
+      "desc": "Thắng Giác Dương Vân Lĩnh tại Bậc Vân Kiều trong 75 giây.",
+      "rewardStones": 47,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:mountain:route"
+    },
+    {
+      "id": "master.trial.mountain.guardian",
+      "nameVi": "Vấn đạo địa phương · Thanh Vân Sơn",
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "master.area.mountain.ruins",
+      "enemyId": "jadeacolyte",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.mountain.route",
+      "desc": "Thắng Kiếm Khách Áo Lục tại Kiếm Bia.",
+      "rewardStones": 49,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:mountain:guardian"
+    }
+  ],
+  "areas": [
+    {
+      "id": "mountain",
+      "name": "Thanh Vân Sơn",
+      "stage": 5,
+      "density": 1.22,
+      "resource": "mat05",
+      "icon": "mountain",
+      "desc": "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú.",
+      "realm": 2,
+      "danger": 3,
+      "eliteChance": 0.164,
+      "hiddenChance": 0.0156,
+      "enemies": [
+        "cloudcrane",
+        "pineape",
+        "cloudram",
+        "jadeacolyte",
+        "coppercrow",
+        "mountain_normal_3",
+        "mountain_normal_4",
+        "mountain_normal_5",
+        "mountain_normal_6",
+        "mountain_normal_7",
+        "mountain_normal_8",
+        "mountain_normal_9",
+        "mountain_normal_10",
+        "mountain_normal_11",
+        "mountain_normal_12",
+        "mountain_normal_13",
+        "mountain_elite_1",
+        "mountain_elite_2",
+        "mountain_elite_3",
+        "mountain_elite_4",
+        "mountain_leader_1"
+      ],
+      "boss": "woodking",
+      "hidden": "moonbamboo",
+      "masterEnemies": [
+        "master.enemy.mountain.iron",
+        "master.enemy.mountain.ember",
+        "master.enemy.mountain.shade",
+        "master.enemy.mountain.bloom",
+        "master.enemy.mountain.seal",
+        "master.enemy.mountain.war"
+      ]
+    },
+    {
+      "id": "master.area.mountain.road",
+      "name": "Bậc Vân Kiều",
+      "stage": 5,
+      "density": 1.196,
+      "resource": "mat05",
+      "icon": "compass",
+      "desc": "Bậc Vân Kiều thuộc Thanh Vân Sơn. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+      "realm": 2,
+      "danger": 3,
+      "eliteChance": 0.164,
+      "hiddenChance": 0.0156,
+      "enemies": [
+        "cloudcrane",
+        "pineape",
+        "cloudram",
+        "jadeacolyte",
+        "coppercrow",
+        "mountain_normal_3",
+        "mountain_normal_4",
+        "mountain_normal_5",
+        "mountain_normal_6",
+        "mountain_normal_7",
+        "mountain_normal_8",
+        "mountain_normal_9",
+        "mountain_normal_10",
+        "mountain_normal_11",
+        "mountain_normal_12",
+        "mountain_normal_13",
+        "mountain_elite_1",
+        "mountain_elite_2",
+        "mountain_elite_3",
+        "mountain_elite_4",
+        "mountain_leader_1",
+        "master.enemy.mountain.iron",
+        "master.enemy.mountain.ember",
+        "master.enemy.mountain.shade",
+        "master.enemy.mountain.bloom",
+        "master.enemy.mountain.seal",
+        "master.enemy.mountain.war"
+      ],
+      "boss": "woodking",
+      "hidden": "moonbamboo",
+      "masterEnemies": [
+        "master.enemy.mountain.iron",
+        "master.enemy.mountain.ember",
+        "master.enemy.mountain.shade",
+        "master.enemy.mountain.bloom",
+        "master.enemy.mountain.seal",
+        "master.enemy.mountain.war"
+      ],
+      "parentId": "mountain",
+      "districtType": "road",
+      "assetId": "area:master.area.mountain.road",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "mountain",
+        "minStage": 5
+      },
+      "requiresQuest": "v31.quest.02.01"
+    },
+    {
+      "id": "master.area.mountain.herbal",
+      "name": "Vườn Tùng Lộ",
+      "stage": 5,
+      "density": 1.269,
+      "resource": "mat05",
+      "icon": "leaf",
+      "desc": "Vườn Tùng Lộ thuộc Thanh Vân Sơn. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+      "realm": 2,
+      "danger": 3,
+      "eliteChance": 0.164,
+      "hiddenChance": 0.0156,
+      "enemies": [
+        "cloudcrane",
+        "pineape",
+        "cloudram",
+        "jadeacolyte",
+        "coppercrow",
+        "mountain_normal_3",
+        "mountain_normal_4",
+        "mountain_normal_5",
+        "mountain_normal_6",
+        "mountain_normal_7",
+        "mountain_normal_8",
+        "mountain_normal_9",
+        "mountain_normal_10",
+        "mountain_normal_11",
+        "mountain_normal_12",
+        "mountain_normal_13",
+        "mountain_elite_1",
+        "mountain_elite_2",
+        "mountain_elite_3",
+        "mountain_elite_4",
+        "mountain_leader_1",
+        "master.enemy.mountain.iron",
+        "master.enemy.mountain.ember",
+        "master.enemy.mountain.shade",
+        "master.enemy.mountain.bloom",
+        "master.enemy.mountain.seal",
+        "master.enemy.mountain.war"
+      ],
+      "boss": "woodking",
+      "hidden": "moonbamboo",
+      "masterEnemies": [
+        "master.enemy.mountain.iron",
+        "master.enemy.mountain.ember",
+        "master.enemy.mountain.shade",
+        "master.enemy.mountain.bloom",
+        "master.enemy.mountain.seal",
+        "master.enemy.mountain.war"
+      ],
+      "parentId": "mountain",
+      "districtType": "herbal",
+      "assetId": "area:master.area.mountain.herbal",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "mountain",
+        "minStage": 5
+      },
+      "requiresQuest": "v31.quest.02.01"
+    },
+    {
+      "id": "master.area.mountain.mine",
+      "name": "Động Đồng Vân",
+      "stage": 5,
+      "density": 1.244,
+      "resource": "mat05",
+      "icon": "gem",
+      "desc": "Động Đồng Vân thuộc Thanh Vân Sơn. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+      "realm": 2,
+      "danger": 3,
+      "eliteChance": 0.164,
+      "hiddenChance": 0.0156,
+      "enemies": [
+        "cloudcrane",
+        "pineape",
+        "cloudram",
+        "jadeacolyte",
+        "coppercrow",
+        "mountain_normal_3",
+        "mountain_normal_4",
+        "mountain_normal_5",
+        "mountain_normal_6",
+        "mountain_normal_7",
+        "mountain_normal_8",
+        "mountain_normal_9",
+        "mountain_normal_10",
+        "mountain_normal_11",
+        "mountain_normal_12",
+        "mountain_normal_13",
+        "mountain_elite_1",
+        "mountain_elite_2",
+        "mountain_elite_3",
+        "mountain_elite_4",
+        "mountain_leader_1",
+        "master.enemy.mountain.iron",
+        "master.enemy.mountain.ember",
+        "master.enemy.mountain.shade",
+        "master.enemy.mountain.bloom",
+        "master.enemy.mountain.seal",
+        "master.enemy.mountain.war"
+      ],
+      "boss": "woodking",
+      "hidden": "moonbamboo",
+      "masterEnemies": [
+        "master.enemy.mountain.iron",
+        "master.enemy.mountain.ember",
+        "master.enemy.mountain.shade",
+        "master.enemy.mountain.bloom",
+        "master.enemy.mountain.seal",
+        "master.enemy.mountain.war"
+      ],
+      "parentId": "mountain",
+      "districtType": "mine",
+      "assetId": "area:master.area.mountain.mine",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "mountain",
+        "minStage": 5
+      },
+      "requiresQuest": "v31.quest.02.01"
+    },
+    {
+      "id": "master.area.mountain.ruins",
+      "name": "Kiếm Bia",
+      "stage": 5,
+      "density": 1.293,
+      "resource": "mat05",
+      "icon": "scroll",
+      "desc": "Kiếm Bia thuộc Thanh Vân Sơn. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+      "realm": 2,
+      "danger": 3,
+      "eliteChance": 0.164,
+      "hiddenChance": 0.0156,
+      "enemies": [
+        "cloudcrane",
+        "pineape",
+        "cloudram",
+        "jadeacolyte",
+        "coppercrow",
+        "mountain_normal_3",
+        "mountain_normal_4",
+        "mountain_normal_5",
+        "mountain_normal_6",
+        "mountain_normal_7",
+        "mountain_normal_8",
+        "mountain_normal_9",
+        "mountain_normal_10",
+        "mountain_normal_11",
+        "mountain_normal_12",
+        "mountain_normal_13",
+        "mountain_elite_1",
+        "mountain_elite_2",
+        "mountain_elite_3",
+        "mountain_elite_4",
+        "mountain_leader_1",
+        "master.enemy.mountain.iron",
+        "master.enemy.mountain.ember",
+        "master.enemy.mountain.shade",
+        "master.enemy.mountain.bloom",
+        "master.enemy.mountain.seal",
+        "master.enemy.mountain.war"
+      ],
+      "boss": "woodking",
+      "hidden": "moonbamboo",
+      "masterEnemies": [
+        "master.enemy.mountain.iron",
+        "master.enemy.mountain.ember",
+        "master.enemy.mountain.shade",
+        "master.enemy.mountain.bloom",
+        "master.enemy.mountain.seal",
+        "master.enemy.mountain.war"
+      ],
+      "parentId": "mountain",
+      "districtType": "ruins",
+      "assetId": "area:master.area.mountain.ruins",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "mountain",
+        "minStage": 5
+      },
+      "requiresQuest": "v31.quest.02.01"
+    }
+  ],
+  "main": [
+    {
+      "id": "v31.quest.02.01",
+      "chapter": "Thanh Vân Nhập Đạo",
+      "realm": 2,
+      "areaId": "mountain",
+      "legacyMinStage": 5,
+      "prerequisite": "v31.quest.01.04",
+      "event": "areaEntered",
+      "targetId": "mountain",
+      "goal": 1,
+      "objective": "Lên núi xin truyền thừa",
+      "rewardStones": 20,
+      "desc": "Bậc đá đưa ngươi lên Thanh Vân Sơn. Trên linh mạch lộ thiên, lời xin truyền thừa phải bắt đầu bằng một bước chân vững."
+    },
+    {
+      "id": "v31.quest.02.02",
+      "chapter": "Thanh Vân Nhập Đạo",
+      "realm": 2,
+      "areaId": "mountain",
+      "legacyMinStage": 5,
+      "prerequisite": "v31.quest.02.01",
+      "event": "enemyDefeated",
+      "targetId": "jadeacolyte",
+      "goal": 3,
+      "objective": "Thử kiếm cùng đệ tử tranh mạch",
+      "rewardStones": 20,
+      "desc": "Ba Kiếm Khách Áo Lục thử đường kiếm của kẻ mới đến. Thắng họ để bước tiếp; linh mạch không nhường chỗ chỉ vì lời cầu đạo."
+    },
+    {
+      "id": "v31.quest.02.03",
+      "chapter": "Thanh Vân Nhập Đạo",
+      "realm": 2,
+      "areaId": "mountain",
+      "legacyMinStage": 5,
+      "prerequisite": "v31.quest.02.02",
+      "event": "bossDefeated",
+      "targetId": "woodking",
+      "goal": 1,
+      "objective": "Thanh Vân Yêu Hoàng thức tỉnh",
+      "rewardStones": 20,
+      "desc": "Thanh Vân Yêu Hoàng thức tỉnh giữa hơi núi. Vượt qua nó, ngươi mới có thể bình tâm nhìn lại những phù văn dẫn mình tới đây."
+    },
+    {
+      "id": "v31.quest.02.04",
+      "chapter": "Thanh Vân Nhập Đạo",
+      "realm": 2,
+      "areaId": "mountain",
+      "legacyMinStage": 5,
+      "prerequisite": "v31.quest.02.03",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "objective": "Giải mã phù văn linh căn",
+      "rewardStones": 40,
+      "desc": "Ngươi lần đọc phù văn linh căn, từ nét khắc đến khoảng trống giữa hai nét. Lời giải mở đầu câu hỏi về căn cơ; ký sự núi chưa khép."
+    },
+    {
+      "id": "master.quest.02.main.05",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Vân An chỉ bậc trong mây",
+      "event": "npcTalked",
+      "targetId": "master.npc.mountain.guide",
+      "goal": 1,
+      "prerequisite": "v31.quest.02.04",
+      "npcId": "master.npc.mountain.guide",
+      "rewardStones": 18,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.05",
+      "desc": "Ở Bậc Vân Kiều, Vân An chỉ những lối nối về sườn núi. Ngươi ghi nhớ đường trở lại trước khi mải nhìn đỉnh cao."
+    },
+    {
+      "id": "master.quest.02.main.06",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Đếm bậc khi mây xuống",
+      "event": "areaEntered",
+      "targetId": "master.area.mountain.road",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.05",
+      "npcId": "master.npc.mountain.scout",
+      "rewardStones": 19,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.06",
+      "desc": "Khảo sát Bậc Vân Kiều giữa lớp mây thấp. Đường tiếp tế phải còn rõ với người gánh nặng, cả khi bóng đỉnh núi đã khuất."
+    },
+    {
+      "id": "master.quest.02.main.07",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Giọt sương trên đầu lá",
+      "event": "npcTalked",
+      "targetId": "master.npc.mountain.herbalist",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.06",
+      "npcId": "master.npc.mountain.courier",
+      "rewardStones": 20,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.07",
+      "desc": "Vân Lan chăm thuốc ở Vườn Tùng Lộ. Nghe dược sư nói về mùa và phẩm; cùng một hơi núi, mỗi cây vẫn có lúc nên hái riêng."
+    },
+    {
+      "id": "master.quest.02.main.08",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Cánh hạc quạt dược điền",
+      "event": "enemyDefeated",
+      "targetId": "cloudcrane",
+      "goal": 2,
+      "prerequisite": "master.quest.02.main.07",
+      "npcId": "master.npc.mountain.guard",
+      "rewardStones": 21,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.08",
+      "desc": "Vân Hạc sà xuống sát những luống thuốc. Hạ hai con để dược điền yên lại; đừng để bóng cánh đẹp che khuất việc đang cần làm."
+    },
+    {
+      "id": "master.quest.02.main.09",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Vết thương sau thử kiếm",
+      "event": "npcTalked",
+      "targetId": "master.npc.mountain.physician",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.08",
+      "npcId": "master.npc.mountain.herbalist",
+      "rewardStones": 22,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.09",
+      "desc": "Tìm Vân Tâm tại Vườn Tùng Lộ. Lời y sư về độc và hồi phục khiến ngươi xét lại những vết thương mình đã bỏ qua sau thử kiếm."
+    },
+    {
+      "id": "master.quest.02.main.10",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Vân đồng trong đá lạnh",
+      "event": "areaEntered",
+      "targetId": "master.area.mountain.mine",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.09",
+      "npcId": "master.npc.mountain.gardener",
+      "rewardStones": 23,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.10",
+      "desc": "Đến Động Đồng Vân xem những vệt quặng chạy vào lòng núi. Nét đá gợi nhớ phù văn, nhưng cửa hầm vẫn cần được khảo sát bằng mắt."
+    },
+    {
+      "id": "master.quest.02.main.11",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Lời thợ bên mạch đồng",
+      "event": "npcTalked",
+      "targetId": "master.npc.mountain.smith",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.10",
+      "npcId": "master.npc.mountain.physician",
+      "rewardStones": 24,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.11",
+      "desc": "Vân Khôi làm việc ở Động Đồng Vân. Hỏi luyện khí sư về món đồ hợp chủ thể; một thanh kiếm tốt vẫn cần được đặt đúng tay."
+    },
+    {
+      "id": "master.quest.02.main.12",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Tiếng viên trước cửa động",
+      "event": "enemyDefeated",
+      "targetId": "pineape",
+      "goal": 2,
+      "prerequisite": "master.quest.02.main.11",
+      "npcId": "master.npc.mountain.alchemist",
+      "rewardStones": 25,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.12",
+      "desc": "Tùng Viên quấy nhiễu lối vào động. Hạ hai con để người mang quặng qua được; tiếng kiếm hôm nay phải có ích ngoài cuộc tỷ thí."
+    },
+    {
+      "id": "master.quest.02.main.13",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Khoảng lặng bên Kiếm Bia",
+      "event": "areaEntered",
+      "targetId": "master.area.mountain.ruins",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.12",
+      "npcId": "master.npc.mountain.miner",
+      "rewardStones": 26,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.13",
+      "desc": "Đến Kiếm Bia sau chặng đường qua động. Ngươi đứng trước nét khắc đã cũ, thử nối việc mình vừa làm với lời xin truyền thừa."
+    },
+    {
+      "id": "master.quest.02.main.14",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Vân Ấn hỏi sức tự thân",
+      "event": "npcTalked",
+      "targetId": "master.npc.mountain.keeper",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.13",
+      "npcId": "master.npc.mountain.smith",
+      "rewardStones": 27,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.14",
+      "desc": "Tại Kiếm Bia, Vân Ấn nhắc rằng sức vay mượn không thay được khảo nghiệm. Nghe người giữ ấn rồi nhìn lại đường mình đã lên núi."
+    },
+    {
+      "id": "master.quest.02.main.15",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Thiết Vệ trên bậc đá",
+      "event": "trialCompleted",
+      "targetId": "master.trial.mountain.scout",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.14",
+      "npcId": "master.npc.mountain.artisan",
+      "rewardStones": 28,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.15",
+      "desc": "Trở lại Bậc Vân Kiều, dự Khai lộ và thắng Thiết Vệ Thanh Vân Sơn. Hãy để bước chân và đường kiếm cùng trả lời khảo nghiệm."
+    },
+    {
+      "id": "master.quest.02.main.16",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Thư đi qua tầng mây",
+      "event": "npcTalked",
+      "targetId": "master.npc.mountain.courier",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.15",
+      "npcId": "master.npc.mountain.merchant",
+      "rewardStones": 29,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.16",
+      "desc": "Vân Thanh giữ trạm dịch ở Bậc Vân Kiều. Nghe chuyện thư tín và vật tư để hiểu vì sao một con đường thông cần người đi tiếp."
+    },
+    {
+      "id": "master.quest.02.main.17",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Linh lực giữa hai nét bia",
+      "event": "npcTalked",
+      "targetId": "master.npc.mountain.ritualist",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.16",
+      "npcId": "master.npc.mountain.scribe",
+      "rewardStones": 30,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.17",
+      "desc": "Gặp Vân Trận tại Kiếm Bia. Trận sư nhắc linh lực duy trì đội hình; ngươi nghĩ đến khoảng trống phải giữ giữa những lần xuất kiếm."
+    },
+    {
+      "id": "master.quest.02.main.18",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Một phút dưới hơi viêm",
+      "event": "trialCompleted",
+      "targetId": "master.trial.mountain.swift",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.17",
+      "npcId": "master.npc.mountain.keeper",
+      "rewardStones": 31,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.18",
+      "desc": "Dự Tiên phong tại Bậc Vân Kiều: thắng Viêm Sư Thanh Vân Sơn trong một phút. Hơi nóng dồn tới, đường kiếm càng cần dứt khoát."
+    },
+    {
+      "id": "master.quest.02.main.19",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Trưởng lão trước Kiếm Bia",
+      "event": "npcTalked",
+      "targetId": "master.npc.mountain.elder",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.18",
+      "npcId": "master.npc.mountain.historian",
+      "rewardStones": 32,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.19",
+      "desc": "Trưởng lão Vân Hạc đợi ở Kiếm Bia. Nghe lời xét về căn cơ và lời hứa, rồi tự hỏi mình còn nhớ người gánh quặng dưới chân núi không."
+    },
+    {
+      "id": "master.quest.02.main.20",
+      "kind": "main",
+      "chapter": 2,
+      "realm": 2,
+      "realmGate": 5,
+      "areaId": "mountain",
+      "nameVi": "Ghi tên chặng nhập đạo",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "prerequisite": "master.quest.02.main.19",
+      "npcId": "master.npc.mountain.ritualist",
+      "rewardStones": 33,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.02.main.20",
+      "desc": "Khép ký sự Thanh Vân Nhập Đạo. Phù văn vẫn nằm trên đá, còn đường thuốc, cửa động và bậc mây đã cho lời cầu đạo một ý nghĩa gần hơn."
+    }
+  ],
+  "relatedEnemies": {
+    "cloudram": {
+      "id": "cloudram",
+      "name": "Giác Dương Vân Lĩnh",
+      "desc": "Cặp sừng xám cày thẳng qua sườn núi, hất tung đá chắn đường.",
+      "area": "mountain",
+      "stage": 6,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 154,
+      "mp": 33,
+      "atk": 12,
+      "def": 9,
+      "speed": 11,
+      "skills": [
+        "sunder"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat08",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    },
+    "coppercrow": {
+      "id": "coppercrow",
+      "name": "Đồng Vũ Ưng",
+      "desc": "Đại bàng rụng một lông đồng mỗi lần bổ qua khe núi.",
+      "area": "mountain",
+      "stage": 7,
+      "kind": "Linh thú hoang dã",
+      "rank": "leader",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 171,
+      "mp": 41,
+      "atk": 23,
+      "def": 8,
+      "speed": 18,
+      "skills": [
+        "sunder",
+        "focus"
+      ],
+      "stones": 33,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 33,
+          "max": 33,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 39,
+          "max": 51,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.48,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat10",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "beastCore",
+          "min": 1,
+          "max": 1,
+          "chance": 0.45,
+          "rarity": 2,
+          "condition": "win"
+        }
+      ]
+    },
+    "mountain_normal_4": {
+      "id": "mountain_normal_4",
+      "name": "Yêu Thiềm Vân Hải",
+      "desc": "Hồi phục sống tại Thanh Vân Sơn.",
+      "area": "mountain",
+      "stage": 5,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 87,
+      "mp": 34,
+      "atk": 7,
+      "def": 5,
+      "speed": 15,
+      "skills": [
+        "mend",
+        "stun"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "healer"
+    },
+    "mountain_normal_6": {
+      "id": "mountain_normal_6",
+      "name": "Thạch Khôi Vân Hải",
+      "desc": "Công kích sống tại Thanh Vân Sơn.",
+      "area": "mountain",
+      "stage": 5,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 85,
+      "mp": 33,
+      "atk": 13,
+      "def": 4,
+      "speed": 18,
+      "skills": [
+        "slash",
+        "frost"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "essence",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat06",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "attack"
+    },
+    "mountain_normal_8": {
+      "id": "mountain_normal_8",
+      "name": "Linh Lộc Vân Hải",
+      "desc": "Hỗ trợ sống tại Thanh Vân Sơn.",
+      "area": "mountain",
+      "stage": 6,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 154,
+      "mp": 33,
+      "atk": 7,
+      "def": 9,
+      "speed": 12,
+      "skills": [
+        "shield",
+        "sunder"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat08",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "support"
+    },
+    "master.enemy.mountain.iron": {
+      "id": "master.enemy.mountain.iron",
+      "name": "Thiết Vệ Thanh Vân Sơn",
+      "desc": "Thiết Vệ bảo vệ tuyến Thanh Vân Sơn. Yêu Linh vận thanh đằng để khắc chế đội hình đối phương bằng phá chướng kích. Yêu Linh vận thanh đằng để bồi dưỡng căn cơ và bảo vệ chủ thể.",
+      "area": "mountain",
+      "stage": 5,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 145,
+      "mp": 60,
+      "atk": 9,
+      "def": 6,
+      "speed": 15,
+      "skills": [
+        "fortify"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "essence",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat06",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "tank",
+      "masterSkillIds": [
+        "master.skill.enemy.011",
+        "master.skill.enemy.016"
+      ],
+      "masterRole": "tank",
+      "source": "master-v32"
+    },
+    "master.enemy.mountain.ember": {
+      "id": "master.enemy.mountain.ember",
+      "name": "Viêm Sư Thanh Vân Sơn",
+      "desc": "Viêm Sư bảo vệ tuyến Thanh Vân Sơn. Yêu Linh vận thanh đằng để khắc chế đội hình đối phương bằng tam tài trảm. Yêu Linh vận thanh đằng để khắc chế đội hình đối phương bằng thiên uy phán.",
+      "area": "mountain",
+      "stage": 5,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "hoa",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 87,
+      "mp": 60,
+      "atk": 19,
+      "def": 5,
+      "speed": 15,
+      "skills": [
+        "ember"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "mage",
+      "masterSkillIds": [
+        "master.skill.enemy.012",
+        "master.skill.enemy.017"
+      ],
+      "masterRole": "mage",
+      "source": "master-v32"
+    },
+    "master.enemy.mountain.shade": {
+      "id": "master.enemy.mountain.shade",
+      "name": "Ảnh Thích Thanh Vân Sơn",
+      "desc": "Ảnh Thích bảo vệ tuyến Thanh Vân Sơn. Yêu Linh vận thanh đằng để che chở, dưỡng thương cho đồng minh. Yêu Linh vận thanh đằng để khắc chế đội hình đối phương bằng huyền thiên vực.",
+      "area": "mountain",
+      "stage": 6,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 111,
+      "mp": 60,
+      "atk": 17,
+      "def": 6,
+      "speed": 15,
+      "skills": [
+        "sunder"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat08",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "assassin",
+      "masterSkillIds": [
+        "master.skill.enemy.013",
+        "master.skill.enemy.018"
+      ],
+      "masterRole": "assassin",
+      "source": "master-v32"
+    },
+    "master.enemy.mountain.bloom": {
+      "id": "master.enemy.mountain.bloom",
+      "name": "Dược Linh Thanh Vân Sơn",
+      "desc": "Dược Linh bảo vệ tuyến Thanh Vân Sơn. Yêu Linh vận thanh đằng để khắc chế đội hình đối phương bằng hồi quang kình. Yêu Linh vận thanh đằng để khắc chế đội hình đối phương bằng hóa ảnh thuật.",
+      "area": "mountain",
+      "stage": 5,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 150,
+      "mp": 60,
+      "atk": 5,
+      "def": 4,
+      "speed": 15,
+      "skills": [
+        "mend"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "essence",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat06",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "healer",
+      "masterSkillIds": [
+        "master.skill.enemy.014",
+        "master.skill.enemy.019"
+      ],
+      "masterRole": "healer",
+      "source": "master-v32"
+    },
+    "master.enemy.mountain.seal": {
+      "id": "master.enemy.mountain.seal",
+      "name": "Phong Ấn Sứ Thanh Vân Sơn",
+      "desc": "Phong Ấn Sứ bảo vệ tuyến Thanh Vân Sơn. Yêu Linh vận thanh đằng để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận thanh đằng để che chở, dưỡng thương cho đồng minh.",
+      "area": "mountain",
+      "stage": 5,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 83,
+      "mp": 60,
+      "atk": 6,
+      "def": 5,
+      "speed": 17,
+      "skills": [
+        "frost"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "control",
+      "masterSkillIds": [
+        "master.skill.enemy.015",
+        "master.skill.enemy.020"
+      ],
+      "masterRole": "control",
+      "source": "master-v32"
+    },
+    "master.enemy.mountain.war": {
+      "id": "master.enemy.mountain.war",
+      "name": "Chiến Hồn Thanh Vân Sơn",
+      "desc": "Chiến Hồn bảo vệ tuyến Thanh Vân Sơn. Yêu Linh vận thanh đằng để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận thanh đằng để khắc chế đội hình đối phương bằng phá chướng kích.",
+      "area": "mountain",
+      "stage": 6,
+      "kind": "Dã thú",
+      "rank": "elite",
+      "element": "kim",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 174,
+      "mp": 60,
+      "atk": 8,
+      "def": 9,
+      "speed": 13,
+      "skills": [
+        "focus"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat08",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 1,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "rage",
+      "masterSkillIds": [
+        "master.skill.enemy.016",
+        "master.skill.enemy.011"
+      ],
+      "masterRole": "rage",
+      "source": "master-v32"
+    },
+    "cloudcrane": {
+      "id": "cloudcrane",
+      "name": "Vân Hạc",
+      "desc": "Hạc bạch đập cánh rắc sương lạnh lên những bậc thềm dốc.",
+      "area": "mountain",
+      "stage": 5,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 85,
+      "mp": 33,
+      "atk": 13,
+      "def": 4,
+      "speed": 17,
+      "skills": [
+        "frost"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "essence",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat06",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    },
+    "pineape": {
+      "id": "pineape",
+      "name": "Tùng Viên",
+      "desc": "Linh viên chuyền cành, ném quả tùng nặng vào huyệt vai.",
+      "area": "mountain",
+      "stage": 5,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 102,
+      "mp": 34,
+      "atk": 15,
+      "def": 5,
+      "speed": 14,
+      "skills": [
+        "stun"
+      ],
+      "stones": 11,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 11,
+          "max": 11,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 18,
+          "max": 24,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "ragePill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat07",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ]
+    },
+    "jadeacolyte": {
+      "id": "jadeacolyte",
+      "name": "Kiếm Khách Áo Lục",
+      "desc": "Kiếm khách tranh quyền khai mạch dựng kiếm bình trên con dốc hẹp.",
+      "area": "mountain",
+      "stage": 6,
+      "kind": "Tu sĩ đối địch",
+      "rank": "elite",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 158,
+      "mp": 38,
+      "atk": 21,
+      "def": 7,
+      "speed": 15,
+      "skills": [
+        "slash",
+        "shield"
+      ],
+      "stones": 21,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 21,
+          "max": 21,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 30,
+          "max": 39,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat05",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.35,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "beastCore",
+          "min": 1,
+          "max": 1,
+          "chance": 0.45,
+          "rarity": 2,
+          "condition": "win"
+        }
+      ]
+    }
+  }
+}

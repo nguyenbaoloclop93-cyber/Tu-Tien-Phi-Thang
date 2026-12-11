@@ -1,0 +1,25 @@
+{
+  "task_id": "R18-RETAINED-BROWSER-ASSERTIONS",
+  "status": "VERIFIED_SOURCE_ONLY",
+  "created_at": "2026-12-11T07:07:59.438068+00:00",
+  "retained_source": "b9619a908037b8582b1ad622008315c7bd970851",
+  "retained_main_groups": 154,
+  "new_main_groups": 6,
+  "expected_main_groups": 160,
+  "retained_ui_audio_groups": 14,
+  "main_browser_body_preserved_after_exact_metadata_and_added_call_projection": true,
+  "ui_audio_file_preserved_except_six_R17_to_R18_labels": true,
+  "byte_exact_retained_helpers": {
+    "qa/r16-source-binding.js": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132",
+    "qa/r16-side-story-browser.js": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca",
+    "qa/r16-side-story-fixtures.js": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb",
+    "qa/r17-side-story-browser.js": "18b1585c5d7ba6e558d9bdbb0f2d7151b086c66bb47b28b740d4d414e230416b",
+    "qa/r17-side-story-fixtures.js": "9793d5737dd4ca37108f0488614599986e0f40a8530f82380f41ca621e15fb62",
+    "qa/r15-combat-events-browser.js": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44",
+    "qa/r16-combat-auto-item-browser.js": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54"
+  },
+  "main_harness_sha256_at_review": "abcb0d2457f2d62a94d409b01393bbe85bf5b5638412a216a85a09b5c94c6da7",
+  "audio_harness_sha256": "2e50ff43f9938723b3a8d19b3dedf520548bafa500bb0ec335f82bbacee57347",
+  "browser_status": "NOT_EXECUTED",
+  "scope": "Static retained assertion body and helper identity proof only. New combat dashboard server mount may be added outside browserSuite; final source binding is checked after all QA files are committed."
+}

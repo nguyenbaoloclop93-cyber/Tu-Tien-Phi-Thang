@@ -1,0 +1,235 @@
+{
+  "source": "0b640e04959dffa0184c809d96cb0376fe902acf",
+  "scope": "Read-only source/probe on disposable in-memory characters; provisioning stage, stocks and phamGioi observer is synthetic. Channel unlocks and pill application use canonical paid handlers. No DB, browser or runtime file edits.",
+  "sourceHashes": {
+    "dist/game/engine.js": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+    "dist/game/pham-gioi/cultivation.js": "6f004d6d325ebb8464be172646677dae1eef11e35d60f0d96cc41471fc9fe321",
+    "dist/ui/cultivate-view.js": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac",
+    "dist/ui/pham-gioi-views.js": "ec2189174a07e5a1ad93c452157ff68e39ca7d3bce88b280395063395d8786c5",
+    "dist/game/cultivation-pills.js": "f8aaa8ffd243b3e56863f48a8adcd255fcf0d76e3271b31a90516ce2351bf698",
+    "dist/game/site-master/trait-sources.js": "280e02bffd73254af423a9d16b2c28c4de5aee8d006e02b0d1d0189791775460",
+    "dist/game/stats.js": "eb6925d4a701f5bddc96170d22c75358c4ae3b93f92518b67b694c2c809f67bd"
+  },
+  "paidChannels": [
+    {
+      "id": "main_lung",
+      "quote": {
+        "stones": 5,
+        "items": {
+          "channelEssence": 1,
+          "channelPill": 1
+        }
+      },
+      "actualStonesSpent": "5",
+      "afterLevel": 1
+    },
+    {
+      "id": "main_largeIntestine",
+      "quote": {
+        "stones": 7,
+        "items": {
+          "channelEssence": 1,
+          "channelPill": 1
+        }
+      },
+      "actualStonesSpent": "7",
+      "afterLevel": 1
+    },
+    {
+      "id": "main_stomach",
+      "quote": {
+        "stones": 9,
+        "items": {
+          "channelEssence": 1,
+          "channelPill": 1
+        }
+      },
+      "actualStonesSpent": "9",
+      "afterLevel": 1
+    },
+    {
+      "id": "main_spleen",
+      "quote": {
+        "stones": 11,
+        "items": {
+          "channelEssence": 2,
+          "channelPill": 1
+        }
+      },
+      "actualStonesSpent": "11",
+      "afterLevel": 1
+    }
+  ],
+  "pill": {
+    "id": "pill_time_rate_luyen_khi",
+    "application": {
+      "ok": true,
+      "reason": "APPLIED",
+      "id": "pill_time_rate_luyen_khi",
+      "grade": 3,
+      "effectType": "time_rate",
+      "realm": 2,
+      "resistanceHalf": 0,
+      "bonusBps": 2430,
+      "critMultBps": null,
+      "durationMs": 3600000,
+      "poisonDelta": 3,
+      "gain": "0",
+      "rawGain": "0",
+      "wasted": "0",
+      "revision": 1,
+      "transactionId": "r22-preview/pill"
+    }
+  },
+  "cases": [
+    {
+      "id": "before-channel",
+      "readerBeforeAndAfter": true,
+      "renderPure": true,
+      "statsRate": 8.163873836236801,
+      "bonuses": {},
+      "bucket": 0,
+      "ratePillBps": 0,
+      "mainDisplay": "8,16 tu vi/giây",
+      "pgExpectedRateLabel": "8",
+      "pgRate": 8.163873836236801,
+      "pgExpectedMilliQiPerSecond": "8433",
+      "pgEtaQiSeconds": "177",
+      "engineBaseMilliPerSecond": "8164",
+      "engineNoncriticalMilliPerSecondNumerator": "81640000",
+      "engineNoncriticalMilliPerSecondDenominator": "10000",
+      "actualQiGain": "8164",
+      "actualCarry": 0,
+      "observedDetail": {
+        "startedAt": 1796871600000,
+        "observedMs": 1000,
+        "rolls": 1,
+        "criticalRolls": 0,
+        "baseNumerator": "816400000",
+        "bonusNumerator": "0",
+        "clippedNumerator": "0",
+        "lastRoll": {
+          "second": 1796871600,
+          "realm": 2,
+          "critical": false
+        }
+      },
+      "crit": {
+        "chance": 6,
+        "bonus": 55,
+        "realm": 2
+      },
+      "frame": {
+        "rateBps": 0,
+        "critChanceBps": 600,
+        "critMultBps": 15500,
+        "yieldMultBps": 10000,
+        "nextBoundaryMs": null
+      }
+    },
+    {
+      "id": "canonical-channel-root-affinity",
+      "readerBeforeAndAfter": true,
+      "renderPure": true,
+      "statsRate": 8.278168069944117,
+      "bonuses": {
+        "physique": 0.004,
+        "constitution": 0.004,
+        "status_stun_resist": 0.003,
+        "heal_received": 0.004,
+        "pill_power": 0.003,
+        "root_affinity": 0.004
+      },
+      "bucket": 0.004,
+      "ratePillBps": 0,
+      "mainDisplay": "8,28 tu vi/giây",
+      "pgExpectedRateLabel": "8",
+      "pgRate": 8.278168069944117,
+      "pgExpectedMilliQiPerSecond": "8551",
+      "pgEtaQiSeconds": "174",
+      "engineBaseMilliPerSecond": "8311",
+      "engineNoncriticalMilliPerSecondNumerator": "83110000",
+      "engineNoncriticalMilliPerSecondDenominator": "10000",
+      "actualQiGain": "8311",
+      "actualCarry": 0,
+      "observedDetail": {
+        "startedAt": 1796871600000,
+        "observedMs": 1000,
+        "rolls": 1,
+        "criticalRolls": 0,
+        "baseNumerator": "831100000",
+        "bonusNumerator": "0",
+        "clippedNumerator": "0",
+        "lastRoll": {
+          "second": 1796871600,
+          "realm": 2,
+          "critical": false
+        }
+      },
+      "crit": {
+        "chance": 6,
+        "bonus": 55,
+        "realm": 2
+      },
+      "frame": {
+        "rateBps": 0,
+        "critChanceBps": 600,
+        "critMultBps": 15500,
+        "yieldMultBps": 10000,
+        "nextBoundaryMs": null
+      }
+    },
+    {
+      "id": "canonical-channel-plus-rate-pill",
+      "readerBeforeAndAfter": true,
+      "renderPure": true,
+      "statsRate": 8.195386389244677,
+      "bonuses": {
+        "physique": 0.004,
+        "constitution": 0.004,
+        "status_stun_resist": 0.003,
+        "heal_received": 0.004,
+        "pill_power": 0.003,
+        "root_affinity": 0.004
+      },
+      "bucket": 0.004,
+      "ratePillBps": 2430,
+      "mainDisplay": "10,19 tu vi/giây",
+      "pgExpectedRateLabel": "8",
+      "pgRate": 8.195386389244677,
+      "pgExpectedMilliQiPerSecond": "8465",
+      "pgEtaQiSeconds": "176",
+      "engineBaseMilliPerSecond": "8228",
+      "engineNoncriticalMilliPerSecondNumerator": "102274040",
+      "engineNoncriticalMilliPerSecondDenominator": "10000",
+      "actualQiGain": "10227",
+      "actualCarry": 40400,
+      "observedDetail": {
+        "startedAt": 1796871600000,
+        "observedMs": 1000,
+        "rolls": 1,
+        "criticalRolls": 0,
+        "baseNumerator": "822800000",
+        "bonusNumerator": "199940400",
+        "clippedNumerator": "0",
+        "lastRoll": {
+          "second": 1796871600,
+          "realm": 2,
+          "critical": false
+        }
+      },
+      "crit": {
+        "chance": 6,
+        "bonus": 55,
+        "realm": 2
+      },
+      "frame": {
+        "rateBps": 2430,
+        "critChanceBps": 600,
+        "critMultBps": 15500,
+        "yieldMultBps": 10000,
+        "nextBoundaryMs": 3600000
+      }
+    }
+  ]
+}

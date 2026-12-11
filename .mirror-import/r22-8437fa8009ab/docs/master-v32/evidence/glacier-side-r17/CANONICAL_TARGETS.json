@@ -1,0 +1,4497 @@
+{
+  "sourceSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceRegion": {
+    "id": "glacier",
+    "name": "Huyền Băng Cốc",
+    "stage": 17,
+    "density": 1.65,
+    "resource": "mat11",
+    "icon": "drop",
+    "desc": "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình.",
+    "realm": 5,
+    "danger": 6,
+    "eliteChance": 0.2,
+    "hiddenChance": 0.021,
+    "enemies": [
+      "snowstoat",
+      "iceshell",
+      "snowvulture",
+      "icehermit",
+      "iceknight",
+      "glacier_normal_3",
+      "glacier_normal_4",
+      "glacier_normal_5",
+      "glacier_normal_6",
+      "glacier_normal_7",
+      "glacier_normal_8",
+      "glacier_normal_9",
+      "glacier_normal_10",
+      "glacier_normal_11",
+      "glacier_normal_12",
+      "glacier_normal_13",
+      "glacier_elite_1",
+      "glacier_elite_2",
+      "glacier_elite_3",
+      "glacier_elite_4",
+      "glacier_leader_1"
+    ],
+    "boss": "frostwyrm",
+    "hidden": "mirrorseal",
+    "masterEnemies": [
+      "master.enemy.glacier.iron",
+      "master.enemy.glacier.ember",
+      "master.enemy.glacier.shade",
+      "master.enemy.glacier.bloom",
+      "master.enemy.glacier.seal",
+      "master.enemy.glacier.war"
+    ]
+  },
+  "counts": {
+    "side": 30,
+    "npc": 18,
+    "trials": 10,
+    "main": 20
+  },
+  "rows": [
+    {
+      "quest": {
+        "id": "master.quest.05.side.01",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Đường thuốc bình yên · Huyền Băng Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.glacier.guide",
+        "goal": 1,
+        "npcId": "master.npc.glacier.guide",
+        "prerequisite": "v31.quest.05.01",
+        "rewardStones": 23,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.01"
+      },
+      "target": {
+        "id": "master.npc.glacier.guide",
+        "nameVi": "Hàn An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 5,
+        "areaId": "master.area.glacier.road",
+        "realmGate": 17,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.glacier.guide",
+        "dialogue": [
+          "Dẫn đường Hàn An tại Cầu Tuyết Tức: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.glacier.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.glacier.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.02",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Tin từ bến dịch · Huyền Băng Cốc",
+        "event": "areaEntered",
+        "targetId": "master.area.glacier.road",
+        "goal": 1,
+        "npcId": "master.npc.glacier.scout",
+        "prerequisite": "master.quest.05.side.01",
+        "rewardStones": 23,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.02"
+      },
+      "target": {
+        "id": "master.area.glacier.road",
+        "name": "Cầu Tuyết Tức",
+        "stage": 17,
+        "density": 1.617,
+        "resource": "mat11",
+        "icon": "compass",
+        "desc": "Cầu Tuyết Tức thuộc Huyền Băng Cốc. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+        "realm": 5,
+        "danger": 6,
+        "eliteChance": 0.2,
+        "hiddenChance": 0.021,
+        "enemies": [
+          "snowstoat",
+          "iceshell",
+          "snowvulture",
+          "icehermit",
+          "iceknight",
+          "glacier_normal_3",
+          "glacier_normal_4",
+          "glacier_normal_5",
+          "glacier_normal_6",
+          "glacier_normal_7",
+          "glacier_normal_8",
+          "glacier_normal_9",
+          "glacier_normal_10",
+          "glacier_normal_11",
+          "glacier_normal_12",
+          "glacier_normal_13",
+          "glacier_elite_1",
+          "glacier_elite_2",
+          "glacier_elite_3",
+          "glacier_elite_4",
+          "glacier_leader_1",
+          "master.enemy.glacier.iron",
+          "master.enemy.glacier.ember",
+          "master.enemy.glacier.shade",
+          "master.enemy.glacier.bloom",
+          "master.enemy.glacier.seal",
+          "master.enemy.glacier.war"
+        ],
+        "boss": "frostwyrm",
+        "hidden": "mirrorseal",
+        "masterEnemies": [
+          "master.enemy.glacier.iron",
+          "master.enemy.glacier.ember",
+          "master.enemy.glacier.shade",
+          "master.enemy.glacier.bloom",
+          "master.enemy.glacier.seal",
+          "master.enemy.glacier.war"
+        ],
+        "parentId": "glacier",
+        "districtType": "road",
+        "assetId": "area:master.area.glacier.road",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "glacier",
+          "minStage": 17
+        },
+        "requiresQuest": "v31.quest.05.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.03",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Người gác lối về · Huyền Băng Cốc",
+        "event": "enemyDefeated",
+        "targetId": "glacier_normal_3",
+        "goal": 2,
+        "npcId": "master.npc.glacier.courier",
+        "prerequisite": "master.quest.05.side.02",
+        "rewardStones": 23,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.03"
+      },
+      "target": {
+        "id": "glacier_normal_3",
+        "name": "Lang Hàn Sương",
+        "desc": "Hồi phục sống tại Huyền Băng Cốc.",
+        "area": "glacier",
+        "stage": 17,
+        "kind": "Linh thú hoang dã",
+        "rank": "normal",
+        "element": "thuy",
+        "icon": "drop",
+        "color": "blue",
+        "hp": 281,
+        "mp": 128,
+        "atk": 23,
+        "def": 15,
+        "speed": 24,
+        "skills": [
+          "mend",
+          "frost"
+        ],
+        "stones": 21,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 21,
+            "max": 21,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 34,
+            "max": 45,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat11",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "clearPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat12",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "healer"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.04",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Dấu thú bên đường · Huyền Băng Cốc",
+        "event": "deliverItems",
+        "targetId": "mat11",
+        "goal": 1,
+        "npcId": "master.npc.glacier.guard",
+        "prerequisite": "master.quest.05.side.03",
+        "rewardStones": 10,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.04"
+      },
+      "target": {
+        "id": "mat11",
+        "name": "Quỷ Vụ Sa",
+        "category": "material",
+        "desc": "Hạt cát ngưng đọng dưới màn sương u minh.",
+        "rarity": 2,
+        "price": 9,
+        "buy": 28,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.05",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Đơn dược điền · Huyền Băng Cốc",
+        "event": "trialCompleted",
+        "targetId": "master.trial.glacier.scout",
+        "goal": 1,
+        "npcId": "master.npc.glacier.herbalist",
+        "prerequisite": "master.quest.05.side.04",
+        "rewardStones": 23,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.05"
+      },
+      "target": {
+        "id": "master.trial.glacier.scout",
+        "nameVi": "Khai lộ · Huyền Băng Cốc",
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "master.area.glacier.road",
+        "enemyId": "master.enemy.glacier.iron",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "",
+        "desc": "Thắng Thiết Vệ Huyền Băng Cốc tại Cầu Tuyết Tức.",
+        "rewardStones": 55,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:glacier:scout"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.06",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Thuốc cho khách lữ hành · Huyền Băng Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.glacier.scribe",
+        "goal": 1,
+        "npcId": "master.npc.glacier.gardener",
+        "prerequisite": "master.quest.05.side.05",
+        "rewardStones": 23,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.06"
+      },
+      "target": {
+        "id": "master.npc.glacier.scribe",
+        "nameVi": "Hàn Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 5,
+        "areaId": "master.area.glacier.ruins",
+        "realmGate": 17,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.glacier.scribe",
+        "dialogue": [
+          "Người chép bia Hàn Văn tại Kính Hồ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.glacier.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.glacier.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.07",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Ghi chú người hái thuốc · Huyền Băng Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.glacier.physician",
+        "goal": 1,
+        "npcId": "master.npc.glacier.physician",
+        "prerequisite": "v31.quest.05.01",
+        "rewardStones": 24,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.07"
+      },
+      "target": {
+        "id": "master.npc.glacier.physician",
+        "nameVi": "Hàn Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 5,
+        "areaId": "master.area.glacier.herbal",
+        "realmGate": 17,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.glacier.physician",
+        "dialogue": [
+          "Y sư Hàn Tâm tại Vườn Băng Liên: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.glacier.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.glacier.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.08",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Dập ổ thú phá vườn · Huyền Băng Cốc",
+        "event": "areaEntered",
+        "targetId": "master.area.glacier.herbal",
+        "goal": 1,
+        "npcId": "master.npc.glacier.alchemist",
+        "prerequisite": "master.quest.05.side.07",
+        "rewardStones": 24,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.08"
+      },
+      "target": {
+        "id": "master.area.glacier.herbal",
+        "name": "Vườn Băng Liên",
+        "stage": 17,
+        "density": 1.716,
+        "resource": "mat11",
+        "icon": "leaf",
+        "desc": "Vườn Băng Liên thuộc Huyền Băng Cốc. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+        "realm": 5,
+        "danger": 6,
+        "eliteChance": 0.2,
+        "hiddenChance": 0.021,
+        "enemies": [
+          "snowstoat",
+          "iceshell",
+          "snowvulture",
+          "icehermit",
+          "iceknight",
+          "glacier_normal_3",
+          "glacier_normal_4",
+          "glacier_normal_5",
+          "glacier_normal_6",
+          "glacier_normal_7",
+          "glacier_normal_8",
+          "glacier_normal_9",
+          "glacier_normal_10",
+          "glacier_normal_11",
+          "glacier_normal_12",
+          "glacier_normal_13",
+          "glacier_elite_1",
+          "glacier_elite_2",
+          "glacier_elite_3",
+          "glacier_elite_4",
+          "glacier_leader_1",
+          "master.enemy.glacier.iron",
+          "master.enemy.glacier.ember",
+          "master.enemy.glacier.shade",
+          "master.enemy.glacier.bloom",
+          "master.enemy.glacier.seal",
+          "master.enemy.glacier.war"
+        ],
+        "boss": "frostwyrm",
+        "hidden": "mirrorseal",
+        "masterEnemies": [
+          "master.enemy.glacier.iron",
+          "master.enemy.glacier.ember",
+          "master.enemy.glacier.shade",
+          "master.enemy.glacier.bloom",
+          "master.enemy.glacier.seal",
+          "master.enemy.glacier.war"
+        ],
+        "parentId": "glacier",
+        "districtType": "herbal",
+        "assetId": "area:master.area.glacier.herbal",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "glacier",
+          "minStage": 17
+        },
+        "requiresQuest": "v31.quest.05.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.09",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Vật tư mở hầm · Huyền Băng Cốc",
+        "event": "enemyDefeated",
+        "targetId": "glacier_normal_5",
+        "goal": 3,
+        "npcId": "master.npc.glacier.miner",
+        "prerequisite": "master.quest.05.side.08",
+        "rewardStones": 24,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.09"
+      },
+      "target": {
+        "id": "glacier_normal_5",
+        "name": "Ưng Hàn Sương",
+        "desc": "Công kích sống tại Huyền Băng Cốc.",
+        "area": "glacier",
+        "stage": 18,
+        "kind": "Dã thú",
+        "rank": "normal",
+        "element": "kim",
+        "icon": "swords",
+        "color": "gold",
+        "hp": 371,
+        "mp": 144,
+        "atk": 55,
+        "def": 17,
+        "speed": 25,
+        "skills": [
+          "slash",
+          "sunder"
+        ],
+        "stones": 22,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 22,
+            "max": 22,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 34,
+            "max": 45,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat11",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "hpPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat14",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "attack"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.10",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Ánh lửa lò rèn · Huyền Băng Cốc",
+        "event": "deliverItems",
+        "targetId": "mat11",
+        "goal": 2,
+        "npcId": "master.npc.glacier.smith",
+        "prerequisite": "master.quest.05.side.09",
+        "rewardStones": 10,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.10"
+      },
+      "target": {
+        "id": "mat11",
+        "name": "Quỷ Vụ Sa",
+        "category": "material",
+        "desc": "Hạt cát ngưng đọng dưới màn sương u minh.",
+        "rarity": 2,
+        "price": 9,
+        "buy": 28,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.11",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Vân quặng cổ · Huyền Băng Cốc",
+        "event": "trialCompleted",
+        "targetId": "master.trial.glacier.herb",
+        "goal": 1,
+        "npcId": "master.npc.glacier.artisan",
+        "prerequisite": "master.quest.05.side.10",
+        "rewardStones": 24,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.11"
+      },
+      "target": {
+        "id": "master.trial.glacier.herb",
+        "nameVi": "Hộ dược · Huyền Băng Cốc",
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "master.area.glacier.herbal",
+        "enemyId": "master.enemy.glacier.shade",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.glacier.swift",
+        "desc": "Thắng Ảnh Thích Huyền Băng Cốc tại Vườn Băng Liên.",
+        "rewardStones": 59,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:glacier:herb"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.12",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Giữ cửa mạch khoáng · Huyền Băng Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.glacier.guide",
+        "goal": 1,
+        "npcId": "master.npc.glacier.merchant",
+        "prerequisite": "master.quest.05.side.11",
+        "rewardStones": 24,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.12"
+      },
+      "target": {
+        "id": "master.npc.glacier.guide",
+        "nameVi": "Hàn An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 5,
+        "areaId": "master.area.glacier.road",
+        "realmGate": 17,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.glacier.guide",
+        "dialogue": [
+          "Dẫn đường Hàn An tại Cầu Tuyết Tức: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.glacier.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.glacier.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.13",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Bản dập văn bia · Huyền Băng Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.glacier.scribe",
+        "goal": 1,
+        "npcId": "master.npc.glacier.scribe",
+        "prerequisite": "v31.quest.05.01",
+        "rewardStones": 25,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.13"
+      },
+      "target": {
+        "id": "master.npc.glacier.scribe",
+        "nameVi": "Hàn Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 5,
+        "areaId": "master.area.glacier.ruins",
+        "realmGate": 17,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.glacier.scribe",
+        "dialogue": [
+          "Người chép bia Hàn Văn tại Kính Hồ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.glacier.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.glacier.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.14",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Dấu ấn lưu lạc · Huyền Băng Cốc",
+        "event": "areaEntered",
+        "targetId": "master.area.glacier.mine",
+        "goal": 1,
+        "npcId": "master.npc.glacier.keeper",
+        "prerequisite": "master.quest.05.side.13",
+        "rewardStones": 25,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.14"
+      },
+      "target": {
+        "id": "master.area.glacier.mine",
+        "name": "Hốc Hàn Tinh",
+        "stage": 17,
+        "density": 1.683,
+        "resource": "mat11",
+        "icon": "gem",
+        "desc": "Hốc Hàn Tinh thuộc Huyền Băng Cốc. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+        "realm": 5,
+        "danger": 6,
+        "eliteChance": 0.2,
+        "hiddenChance": 0.021,
+        "enemies": [
+          "snowstoat",
+          "iceshell",
+          "snowvulture",
+          "icehermit",
+          "iceknight",
+          "glacier_normal_3",
+          "glacier_normal_4",
+          "glacier_normal_5",
+          "glacier_normal_6",
+          "glacier_normal_7",
+          "glacier_normal_8",
+          "glacier_normal_9",
+          "glacier_normal_10",
+          "glacier_normal_11",
+          "glacier_normal_12",
+          "glacier_normal_13",
+          "glacier_elite_1",
+          "glacier_elite_2",
+          "glacier_elite_3",
+          "glacier_elite_4",
+          "glacier_leader_1",
+          "master.enemy.glacier.iron",
+          "master.enemy.glacier.ember",
+          "master.enemy.glacier.shade",
+          "master.enemy.glacier.bloom",
+          "master.enemy.glacier.seal",
+          "master.enemy.glacier.war"
+        ],
+        "boss": "frostwyrm",
+        "hidden": "mirrorseal",
+        "masterEnemies": [
+          "master.enemy.glacier.iron",
+          "master.enemy.glacier.ember",
+          "master.enemy.glacier.shade",
+          "master.enemy.glacier.bloom",
+          "master.enemy.glacier.seal",
+          "master.enemy.glacier.war"
+        ],
+        "parentId": "glacier",
+        "districtType": "mine",
+        "assetId": "area:master.area.glacier.mine",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "glacier",
+          "minStage": 17
+        },
+        "requiresQuest": "v31.quest.05.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.15",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Lời chép sử quan · Huyền Băng Cốc",
+        "event": "enemyDefeated",
+        "targetId": "glacier_normal_7",
+        "goal": 4,
+        "npcId": "master.npc.glacier.historian",
+        "prerequisite": "master.quest.05.side.14",
+        "rewardStones": 25,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.15"
+      },
+      "target": {
+        "id": "glacier_normal_7",
+        "name": "Thiết Giáp Trùng Hàn Sương",
+        "desc": "Hỗ trợ sống tại Huyền Băng Cốc.",
+        "area": "glacier",
+        "stage": 17,
+        "kind": "Yêu thú",
+        "rank": "normal",
+        "element": "tho",
+        "icon": "mountain",
+        "color": "purple",
+        "hp": 536,
+        "mp": 115,
+        "atk": 23,
+        "def": 33,
+        "speed": 17,
+        "skills": [
+          "shield"
+        ],
+        "stones": 21,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 21,
+            "max": 21,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 34,
+            "max": 45,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat11",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "antidote",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat13",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          }
+        ],
+        "role": "support"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.16",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Canh di tích · Huyền Băng Cốc",
+        "event": "deliverItems",
+        "targetId": "mat11",
+        "goal": 3,
+        "npcId": "master.npc.glacier.ritualist",
+        "prerequisite": "master.quest.05.side.15",
+        "rewardStones": 10,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.16"
+      },
+      "target": {
+        "id": "mat11",
+        "name": "Quỷ Vụ Sa",
+        "category": "material",
+        "desc": "Hạt cát ngưng đọng dưới màn sương u minh.",
+        "rarity": 2,
+        "price": 9,
+        "buy": 28,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.17",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Lộ trình vân du · Huyền Băng Cốc",
+        "event": "trialCompleted",
+        "targetId": "master.trial.glacier.ore",
+        "goal": 1,
+        "npcId": "master.npc.glacier.wanderer",
+        "prerequisite": "master.quest.05.side.16",
+        "rewardStones": 25,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.17"
+      },
+      "target": {
+        "id": "master.trial.glacier.ore",
+        "nameVi": "Trấn mạch · Huyền Băng Cốc",
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "master.area.glacier.mine",
+        "enemyId": "master.enemy.glacier.seal",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.glacier.clear",
+        "desc": "Thắng Phong Ấn Sứ Huyền Băng Cốc tại Hốc Hàn Tinh.",
+        "rewardStones": 63,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:glacier:ore"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.18",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Lời hẹn trưởng lão · Huyền Băng Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.glacier.physician",
+        "goal": 1,
+        "npcId": "master.npc.glacier.elder",
+        "prerequisite": "master.quest.05.side.17",
+        "rewardStones": 25,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.18"
+      },
+      "target": {
+        "id": "master.npc.glacier.physician",
+        "nameVi": "Hàn Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 5,
+        "areaId": "master.area.glacier.herbal",
+        "realmGate": 17,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.glacier.physician",
+        "dialogue": [
+          "Y sư Hàn Tâm tại Vườn Băng Liên: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.glacier.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.glacier.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.19",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Vật tư tuần vệ · Huyền Băng Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.glacier.guide",
+        "goal": 1,
+        "npcId": "master.npc.glacier.guide",
+        "prerequisite": "v31.quest.05.01",
+        "rewardStones": 26,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.19"
+      },
+      "target": {
+        "id": "master.npc.glacier.guide",
+        "nameVi": "Hàn An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 5,
+        "areaId": "master.area.glacier.road",
+        "realmGate": 17,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.glacier.guide",
+        "dialogue": [
+          "Dẫn đường Hàn An tại Cầu Tuyết Tức: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.glacier.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.glacier.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.20",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Nguồn nước dược điền · Huyền Băng Cốc",
+        "event": "areaEntered",
+        "targetId": "master.area.glacier.ruins",
+        "goal": 1,
+        "npcId": "master.npc.glacier.scout",
+        "prerequisite": "master.quest.05.side.19",
+        "rewardStones": 26,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.20"
+      },
+      "target": {
+        "id": "master.area.glacier.ruins",
+        "name": "Kính Hồ",
+        "stage": 17,
+        "density": 1.749,
+        "resource": "mat11",
+        "icon": "scroll",
+        "desc": "Kính Hồ thuộc Huyền Băng Cốc. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+        "realm": 5,
+        "danger": 6,
+        "eliteChance": 0.2,
+        "hiddenChance": 0.021,
+        "enemies": [
+          "snowstoat",
+          "iceshell",
+          "snowvulture",
+          "icehermit",
+          "iceknight",
+          "glacier_normal_3",
+          "glacier_normal_4",
+          "glacier_normal_5",
+          "glacier_normal_6",
+          "glacier_normal_7",
+          "glacier_normal_8",
+          "glacier_normal_9",
+          "glacier_normal_10",
+          "glacier_normal_11",
+          "glacier_normal_12",
+          "glacier_normal_13",
+          "glacier_elite_1",
+          "glacier_elite_2",
+          "glacier_elite_3",
+          "glacier_elite_4",
+          "glacier_leader_1",
+          "master.enemy.glacier.iron",
+          "master.enemy.glacier.ember",
+          "master.enemy.glacier.shade",
+          "master.enemy.glacier.bloom",
+          "master.enemy.glacier.seal",
+          "master.enemy.glacier.war"
+        ],
+        "boss": "frostwyrm",
+        "hidden": "mirrorseal",
+        "masterEnemies": [
+          "master.enemy.glacier.iron",
+          "master.enemy.glacier.ember",
+          "master.enemy.glacier.shade",
+          "master.enemy.glacier.bloom",
+          "master.enemy.glacier.seal",
+          "master.enemy.glacier.war"
+        ],
+        "parentId": "glacier",
+        "districtType": "ruins",
+        "assetId": "area:master.area.glacier.ruins",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "glacier",
+          "minStage": 17
+        },
+        "requiresQuest": "v31.quest.05.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.21",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Giao quặng hộ thành · Huyền Băng Cốc",
+        "event": "enemyDefeated",
+        "targetId": "glacier_normal_9",
+        "goal": 5,
+        "npcId": "master.npc.glacier.courier",
+        "prerequisite": "master.quest.05.side.20",
+        "rewardStones": 26,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.21"
+      },
+      "target": {
+        "id": "glacier_normal_9",
+        "name": "Cự Mãng Hàn Sương",
+        "desc": "Pháp công sống tại Huyền Băng Cốc.",
+        "area": "glacier",
+        "stage": 17,
+        "kind": "Linh thú hoang dã",
+        "rank": "normal",
+        "element": "thuy",
+        "icon": "drop",
+        "color": "blue",
+        "hp": 265,
+        "mp": 128,
+        "atk": 60,
+        "def": 15,
+        "speed": 24,
+        "skills": [
+          "ember",
+          "frost"
+        ],
+        "stones": 21,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 21,
+            "max": 21,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 34,
+            "max": 45,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat11",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "clearPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat12",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "mage"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.22",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Ghi dấu bốn phương · Huyền Băng Cốc",
+        "event": "deliverItems",
+        "targetId": "mat11",
+        "goal": 4,
+        "npcId": "master.npc.glacier.guard",
+        "prerequisite": "master.quest.05.side.21",
+        "rewardStones": 10,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.22"
+      },
+      "target": {
+        "id": "mat11",
+        "name": "Quỷ Vụ Sa",
+        "category": "material",
+        "desc": "Hạt cát ngưng đọng dưới màn sương u minh.",
+        "rarity": 2,
+        "price": 9,
+        "buy": 28,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.23",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Chuyến thư cuối ngày · Huyền Băng Cốc",
+        "event": "trialCompleted",
+        "targetId": "master.trial.glacier.tablet",
+        "goal": 1,
+        "npcId": "master.npc.glacier.herbalist",
+        "prerequisite": "master.quest.05.side.22",
+        "rewardStones": 26,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.23"
+      },
+      "target": {
+        "id": "master.trial.glacier.tablet",
+        "nameVi": "Đọc chiến bia · Huyền Băng Cốc",
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "master.area.glacier.ruins",
+        "enemyId": "snowstoat",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.glacier.guard",
+        "desc": "Thắng Bạch Tuyết Điêu tại Kính Hồ.",
+        "rewardStones": 67,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:glacier:tablet"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.24",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Hộ vệ thợ mỏ · Huyền Băng Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.glacier.scribe",
+        "goal": 1,
+        "npcId": "master.npc.glacier.gardener",
+        "prerequisite": "master.quest.05.side.23",
+        "rewardStones": 26,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.24"
+      },
+      "target": {
+        "id": "master.npc.glacier.scribe",
+        "nameVi": "Hàn Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 5,
+        "areaId": "master.area.glacier.ruins",
+        "realmGate": 17,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.glacier.scribe",
+        "dialogue": [
+          "Người chép bia Hàn Văn tại Kính Hồ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.glacier.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.glacier.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.25",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Dược liệu cứu thương · Huyền Băng Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.glacier.physician",
+        "goal": 1,
+        "npcId": "master.npc.glacier.physician",
+        "prerequisite": "v31.quest.05.01",
+        "rewardStones": 27,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.25"
+      },
+      "target": {
+        "id": "master.npc.glacier.physician",
+        "nameVi": "Hàn Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 5,
+        "areaId": "master.area.glacier.herbal",
+        "realmGate": 17,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.glacier.physician",
+        "dialogue": [
+          "Y sư Hàn Tâm tại Vườn Băng Liên: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.glacier.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.glacier.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.26",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Bổ sung kho vật tư · Huyền Băng Cốc",
+        "event": "areaEntered",
+        "targetId": "master.area.glacier.road",
+        "goal": 1,
+        "npcId": "master.npc.glacier.alchemist",
+        "prerequisite": "master.quest.05.side.25",
+        "rewardStones": 27,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.26"
+      },
+      "target": {
+        "id": "master.area.glacier.road",
+        "name": "Cầu Tuyết Tức",
+        "stage": 17,
+        "density": 1.617,
+        "resource": "mat11",
+        "icon": "compass",
+        "desc": "Cầu Tuyết Tức thuộc Huyền Băng Cốc. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+        "realm": 5,
+        "danger": 6,
+        "eliteChance": 0.2,
+        "hiddenChance": 0.021,
+        "enemies": [
+          "snowstoat",
+          "iceshell",
+          "snowvulture",
+          "icehermit",
+          "iceknight",
+          "glacier_normal_3",
+          "glacier_normal_4",
+          "glacier_normal_5",
+          "glacier_normal_6",
+          "glacier_normal_7",
+          "glacier_normal_8",
+          "glacier_normal_9",
+          "glacier_normal_10",
+          "glacier_normal_11",
+          "glacier_normal_12",
+          "glacier_normal_13",
+          "glacier_elite_1",
+          "glacier_elite_2",
+          "glacier_elite_3",
+          "glacier_elite_4",
+          "glacier_leader_1",
+          "master.enemy.glacier.iron",
+          "master.enemy.glacier.ember",
+          "master.enemy.glacier.shade",
+          "master.enemy.glacier.bloom",
+          "master.enemy.glacier.seal",
+          "master.enemy.glacier.war"
+        ],
+        "boss": "frostwyrm",
+        "hidden": "mirrorseal",
+        "masterEnemies": [
+          "master.enemy.glacier.iron",
+          "master.enemy.glacier.ember",
+          "master.enemy.glacier.shade",
+          "master.enemy.glacier.bloom",
+          "master.enemy.glacier.seal",
+          "master.enemy.glacier.war"
+        ],
+        "parentId": "glacier",
+        "districtType": "road",
+        "assetId": "area:master.area.glacier.road",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "glacier",
+          "minStage": 17
+        },
+        "requiresQuest": "v31.quest.05.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.27",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Tin báo biên lộ · Huyền Băng Cốc",
+        "event": "enemyDefeated",
+        "targetId": "glacier_normal_11",
+        "goal": 6,
+        "npcId": "master.npc.glacier.miner",
+        "prerequisite": "master.quest.05.side.26",
+        "rewardStones": 27,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.27"
+      },
+      "target": {
+        "id": "glacier_normal_11",
+        "name": "Sơn Viên Hàn Sương",
+        "desc": "Độc công sống tại Huyền Băng Cốc.",
+        "area": "glacier",
+        "stage": 18,
+        "kind": "Dã thú",
+        "rank": "normal",
+        "element": "kim",
+        "icon": "swords",
+        "color": "gold",
+        "hp": 334,
+        "mp": 144,
+        "atk": 47,
+        "def": 17,
+        "speed": 25,
+        "skills": [
+          "venom",
+          "sunder"
+        ],
+        "stones": 22,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 22,
+            "max": 22,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 34,
+            "max": 45,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat11",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "hpPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat14",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "poison"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.28",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Dấu tích được nối lại · Huyền Băng Cốc",
+        "event": "deliverItems",
+        "targetId": "mat11",
+        "goal": 5,
+        "npcId": "master.npc.glacier.smith",
+        "prerequisite": "master.quest.05.side.27",
+        "rewardStones": 10,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.28"
+      },
+      "target": {
+        "id": "mat11",
+        "name": "Quỷ Vụ Sa",
+        "category": "material",
+        "desc": "Hạt cát ngưng đọng dưới màn sương u minh.",
+        "rarity": 2,
+        "price": 9,
+        "buy": 28,
+        "icon": "layers",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.29",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Khảo nghiệm địa phương · Huyền Băng Cốc",
+        "event": "trialCompleted",
+        "targetId": "master.trial.glacier.route",
+        "goal": 1,
+        "npcId": "master.npc.glacier.artisan",
+        "prerequisite": "master.quest.05.side.28",
+        "rewardStones": 27,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.29"
+      },
+      "target": {
+        "id": "master.trial.glacier.route",
+        "nameVi": "Tuần bốn lối · Huyền Băng Cốc",
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "master.area.glacier.road",
+        "enemyId": "snowvulture",
+        "count": 1,
+        "timeMs": 75000,
+        "condition": "time",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.glacier.seal",
+        "desc": "Thắng Tuyết Thứu tại Cầu Tuyết Tức trong 75 giây.",
+        "rewardStones": 71,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:glacier:route"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.05.side.30",
+        "kind": "side",
+        "chapter": 5,
+        "realm": 5,
+        "realmGate": 17,
+        "areaId": "glacier",
+        "nameVi": "Tạ ơn người giữ vùng · Huyền Băng Cốc",
+        "event": "npcTalked",
+        "targetId": "master.npc.glacier.guide",
+        "goal": 1,
+        "npcId": "master.npc.glacier.merchant",
+        "prerequisite": "master.quest.05.side.29",
+        "rewardStones": 27,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.05.side.30"
+      },
+      "target": {
+        "id": "master.npc.glacier.guide",
+        "nameVi": "Hàn An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 5,
+        "areaId": "master.area.glacier.road",
+        "realmGate": 17,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.glacier.guide",
+        "dialogue": [
+          "Dẫn đường Hàn An tại Cầu Tuyết Tức: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.glacier.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.glacier.guide"
+          }
+        ],
+        "costs": {}
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "master.npc.glacier.guide",
+      "nameVi": "Hàn An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 5,
+      "areaId": "master.area.glacier.road",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.guide",
+      "dialogue": [
+        "Dẫn đường Hàn An tại Cầu Tuyết Tức: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.scout",
+      "nameVi": "Hàn Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 5,
+      "areaId": "master.area.glacier.road",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.scout",
+      "dialogue": [
+        "Trinh sát Hàn Dực tại Cầu Tuyết Tức: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.courier",
+      "nameVi": "Hàn Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 5,
+      "areaId": "master.area.glacier.road",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.courier",
+      "dialogue": [
+        "Trạm dịch Hàn Thanh tại Cầu Tuyết Tức: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.guard",
+      "nameVi": "Hàn Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 5,
+      "areaId": "master.area.glacier.road",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.guard",
+      "dialogue": [
+        "Tuần vệ Hàn Khang tại Cầu Tuyết Tức: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.herbalist",
+      "nameVi": "Hàn Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 5,
+      "areaId": "master.area.glacier.herbal",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.herbalist",
+      "dialogue": [
+        "Dược sư Hàn Lan tại Vườn Băng Liên: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.gardener",
+      "nameVi": "Hàn Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 5,
+      "areaId": "master.area.glacier.herbal",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.gardener",
+      "dialogue": [
+        "Dược điền Hàn Nhu tại Vườn Băng Liên: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.physician",
+      "nameVi": "Hàn Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 5,
+      "areaId": "master.area.glacier.herbal",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.physician",
+      "dialogue": [
+        "Y sư Hàn Tâm tại Vườn Băng Liên: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.alchemist",
+      "nameVi": "Hàn Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 5,
+      "areaId": "master.area.glacier.herbal",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.alchemist",
+      "dialogue": [
+        "Đan sư Hàn Đan tại Vườn Băng Liên: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.miner",
+      "nameVi": "Hàn Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 5,
+      "areaId": "master.area.glacier.mine",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.miner",
+      "dialogue": [
+        "Thợ mỏ Hàn Sơn tại Hốc Hàn Tinh: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.smith",
+      "nameVi": "Hàn Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 5,
+      "areaId": "master.area.glacier.mine",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.smith",
+      "dialogue": [
+        "Luyện khí sư Hàn Khôi tại Hốc Hàn Tinh: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.artisan",
+      "nameVi": "Hàn Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 5,
+      "areaId": "master.area.glacier.mine",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.artisan",
+      "dialogue": [
+        "Cơ quan sư Hàn Cơ tại Hốc Hàn Tinh: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.merchant",
+      "nameVi": "Hàn Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 5,
+      "areaId": "master.area.glacier.mine",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.merchant",
+      "dialogue": [
+        "Thương nhân Hàn Bảo tại Hốc Hàn Tinh: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.scribe",
+      "nameVi": "Hàn Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 5,
+      "areaId": "master.area.glacier.ruins",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.scribe",
+      "dialogue": [
+        "Người chép bia Hàn Văn tại Kính Hồ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.keeper",
+      "nameVi": "Hàn Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 5,
+      "areaId": "master.area.glacier.ruins",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.keeper",
+      "dialogue": [
+        "Người giữ ấn Hàn Ấn tại Kính Hồ: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.historian",
+      "nameVi": "Hàn Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 5,
+      "areaId": "master.area.glacier.ruins",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.historian",
+      "dialogue": [
+        "Sử quan Hàn Sử tại Kính Hồ: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.ritualist",
+      "nameVi": "Hàn Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 5,
+      "areaId": "master.area.glacier.ruins",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.ritualist",
+      "dialogue": [
+        "Trận sư Hàn Trận tại Kính Hồ: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.wanderer",
+      "nameVi": "Hàn Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 5,
+      "areaId": "master.area.glacier.road",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.wanderer",
+      "dialogue": [
+        "Khách vân du Hàn Du tại Cầu Tuyết Tức: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.elder",
+      "nameVi": "Hàn Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 5,
+      "areaId": "master.area.glacier.ruins",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.elder",
+      "dialogue": [
+        "Trưởng lão Hàn Hạc tại Kính Hồ: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.elder"
+        }
+      ],
+      "costs": {}
+    }
+  ],
+  "trials": [
+    {
+      "id": "master.trial.glacier.scout",
+      "nameVi": "Khai lộ · Huyền Băng Cốc",
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "master.area.glacier.road",
+      "enemyId": "master.enemy.glacier.iron",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "",
+      "desc": "Thắng Thiết Vệ Huyền Băng Cốc tại Cầu Tuyết Tức.",
+      "rewardStones": 55,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:glacier:scout"
+    },
+    {
+      "id": "master.trial.glacier.swift",
+      "nameVi": "Tiên phong · Huyền Băng Cốc",
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "master.area.glacier.road",
+      "enemyId": "master.enemy.glacier.ember",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.glacier.scout",
+      "desc": "Thắng Viêm Sư Huyền Băng Cốc tại Cầu Tuyết Tức trong 60 giây.",
+      "rewardStones": 57,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:glacier:swift"
+    },
+    {
+      "id": "master.trial.glacier.herb",
+      "nameVi": "Hộ dược · Huyền Băng Cốc",
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "master.area.glacier.herbal",
+      "enemyId": "master.enemy.glacier.shade",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.glacier.swift",
+      "desc": "Thắng Ảnh Thích Huyền Băng Cốc tại Vườn Băng Liên.",
+      "rewardStones": 59,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:glacier:herb"
+    },
+    {
+      "id": "master.trial.glacier.clear",
+      "nameVi": "Thanh độc · Huyền Băng Cốc",
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "master.area.glacier.herbal",
+      "enemyId": "master.enemy.glacier.bloom",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.glacier.herb",
+      "desc": "Thắng Dược Linh Huyền Băng Cốc tại Vườn Băng Liên trong 75 giây.",
+      "rewardStones": 61,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:glacier:clear"
+    },
+    {
+      "id": "master.trial.glacier.ore",
+      "nameVi": "Trấn mạch · Huyền Băng Cốc",
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "master.area.glacier.mine",
+      "enemyId": "master.enemy.glacier.seal",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.glacier.clear",
+      "desc": "Thắng Phong Ấn Sứ Huyền Băng Cốc tại Hốc Hàn Tinh.",
+      "rewardStones": 63,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:glacier:ore"
+    },
+    {
+      "id": "master.trial.glacier.guard",
+      "nameVi": "Hộ khoáng · Huyền Băng Cốc",
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "master.area.glacier.mine",
+      "enemyId": "master.enemy.glacier.war",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.glacier.ore",
+      "desc": "Thắng Chiến Hồn Huyền Băng Cốc tại Hốc Hàn Tinh trong 60 giây.",
+      "rewardStones": 65,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:glacier:guard"
+    },
+    {
+      "id": "master.trial.glacier.tablet",
+      "nameVi": "Đọc chiến bia · Huyền Băng Cốc",
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "master.area.glacier.ruins",
+      "enemyId": "snowstoat",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.glacier.guard",
+      "desc": "Thắng Bạch Tuyết Điêu tại Kính Hồ.",
+      "rewardStones": 67,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:glacier:tablet"
+    },
+    {
+      "id": "master.trial.glacier.seal",
+      "nameVi": "Giữ pháp ấn · Huyền Băng Cốc",
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "master.area.glacier.ruins",
+      "enemyId": "iceshell",
+      "count": 1,
+      "timeMs": 45000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.glacier.tablet",
+      "desc": "Thắng Băng Giáp Quy tại Kính Hồ trong 45 giây.",
+      "rewardStones": 69,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:glacier:seal"
+    },
+    {
+      "id": "master.trial.glacier.route",
+      "nameVi": "Tuần bốn lối · Huyền Băng Cốc",
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "master.area.glacier.road",
+      "enemyId": "snowvulture",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.glacier.seal",
+      "desc": "Thắng Tuyết Thứu tại Cầu Tuyết Tức trong 75 giây.",
+      "rewardStones": 71,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:glacier:route"
+    },
+    {
+      "id": "master.trial.glacier.guardian",
+      "nameVi": "Vấn đạo địa phương · Huyền Băng Cốc",
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "master.area.glacier.ruins",
+      "enemyId": "icehermit",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.glacier.route",
+      "desc": "Thắng Ẩn Sĩ Lam Băng tại Kính Hồ.",
+      "rewardStones": 73,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:glacier:guardian"
+    }
+  ],
+  "areas": [
+    {
+      "id": "glacier",
+      "name": "Huyền Băng Cốc",
+      "stage": 17,
+      "density": 1.65,
+      "resource": "mat11",
+      "icon": "drop",
+      "desc": "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình.",
+      "realm": 5,
+      "danger": 6,
+      "eliteChance": 0.2,
+      "hiddenChance": 0.021,
+      "enemies": [
+        "snowstoat",
+        "iceshell",
+        "snowvulture",
+        "icehermit",
+        "iceknight",
+        "glacier_normal_3",
+        "glacier_normal_4",
+        "glacier_normal_5",
+        "glacier_normal_6",
+        "glacier_normal_7",
+        "glacier_normal_8",
+        "glacier_normal_9",
+        "glacier_normal_10",
+        "glacier_normal_11",
+        "glacier_normal_12",
+        "glacier_normal_13",
+        "glacier_elite_1",
+        "glacier_elite_2",
+        "glacier_elite_3",
+        "glacier_elite_4",
+        "glacier_leader_1"
+      ],
+      "boss": "frostwyrm",
+      "hidden": "mirrorseal",
+      "masterEnemies": [
+        "master.enemy.glacier.iron",
+        "master.enemy.glacier.ember",
+        "master.enemy.glacier.shade",
+        "master.enemy.glacier.bloom",
+        "master.enemy.glacier.seal",
+        "master.enemy.glacier.war"
+      ]
+    },
+    {
+      "id": "master.area.glacier.road",
+      "name": "Cầu Tuyết Tức",
+      "stage": 17,
+      "density": 1.617,
+      "resource": "mat11",
+      "icon": "compass",
+      "desc": "Cầu Tuyết Tức thuộc Huyền Băng Cốc. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+      "realm": 5,
+      "danger": 6,
+      "eliteChance": 0.2,
+      "hiddenChance": 0.021,
+      "enemies": [
+        "snowstoat",
+        "iceshell",
+        "snowvulture",
+        "icehermit",
+        "iceknight",
+        "glacier_normal_3",
+        "glacier_normal_4",
+        "glacier_normal_5",
+        "glacier_normal_6",
+        "glacier_normal_7",
+        "glacier_normal_8",
+        "glacier_normal_9",
+        "glacier_normal_10",
+        "glacier_normal_11",
+        "glacier_normal_12",
+        "glacier_normal_13",
+        "glacier_elite_1",
+        "glacier_elite_2",
+        "glacier_elite_3",
+        "glacier_elite_4",
+        "glacier_leader_1",
+        "master.enemy.glacier.iron",
+        "master.enemy.glacier.ember",
+        "master.enemy.glacier.shade",
+        "master.enemy.glacier.bloom",
+        "master.enemy.glacier.seal",
+        "master.enemy.glacier.war"
+      ],
+      "boss": "frostwyrm",
+      "hidden": "mirrorseal",
+      "masterEnemies": [
+        "master.enemy.glacier.iron",
+        "master.enemy.glacier.ember",
+        "master.enemy.glacier.shade",
+        "master.enemy.glacier.bloom",
+        "master.enemy.glacier.seal",
+        "master.enemy.glacier.war"
+      ],
+      "parentId": "glacier",
+      "districtType": "road",
+      "assetId": "area:master.area.glacier.road",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "glacier",
+        "minStage": 17
+      },
+      "requiresQuest": "v31.quest.05.01"
+    },
+    {
+      "id": "master.area.glacier.herbal",
+      "name": "Vườn Băng Liên",
+      "stage": 17,
+      "density": 1.716,
+      "resource": "mat11",
+      "icon": "leaf",
+      "desc": "Vườn Băng Liên thuộc Huyền Băng Cốc. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+      "realm": 5,
+      "danger": 6,
+      "eliteChance": 0.2,
+      "hiddenChance": 0.021,
+      "enemies": [
+        "snowstoat",
+        "iceshell",
+        "snowvulture",
+        "icehermit",
+        "iceknight",
+        "glacier_normal_3",
+        "glacier_normal_4",
+        "glacier_normal_5",
+        "glacier_normal_6",
+        "glacier_normal_7",
+        "glacier_normal_8",
+        "glacier_normal_9",
+        "glacier_normal_10",
+        "glacier_normal_11",
+        "glacier_normal_12",
+        "glacier_normal_13",
+        "glacier_elite_1",
+        "glacier_elite_2",
+        "glacier_elite_3",
+        "glacier_elite_4",
+        "glacier_leader_1",
+        "master.enemy.glacier.iron",
+        "master.enemy.glacier.ember",
+        "master.enemy.glacier.shade",
+        "master.enemy.glacier.bloom",
+        "master.enemy.glacier.seal",
+        "master.enemy.glacier.war"
+      ],
+      "boss": "frostwyrm",
+      "hidden": "mirrorseal",
+      "masterEnemies": [
+        "master.enemy.glacier.iron",
+        "master.enemy.glacier.ember",
+        "master.enemy.glacier.shade",
+        "master.enemy.glacier.bloom",
+        "master.enemy.glacier.seal",
+        "master.enemy.glacier.war"
+      ],
+      "parentId": "glacier",
+      "districtType": "herbal",
+      "assetId": "area:master.area.glacier.herbal",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "glacier",
+        "minStage": 17
+      },
+      "requiresQuest": "v31.quest.05.01"
+    },
+    {
+      "id": "master.area.glacier.mine",
+      "name": "Hốc Hàn Tinh",
+      "stage": 17,
+      "density": 1.683,
+      "resource": "mat11",
+      "icon": "gem",
+      "desc": "Hốc Hàn Tinh thuộc Huyền Băng Cốc. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+      "realm": 5,
+      "danger": 6,
+      "eliteChance": 0.2,
+      "hiddenChance": 0.021,
+      "enemies": [
+        "snowstoat",
+        "iceshell",
+        "snowvulture",
+        "icehermit",
+        "iceknight",
+        "glacier_normal_3",
+        "glacier_normal_4",
+        "glacier_normal_5",
+        "glacier_normal_6",
+        "glacier_normal_7",
+        "glacier_normal_8",
+        "glacier_normal_9",
+        "glacier_normal_10",
+        "glacier_normal_11",
+        "glacier_normal_12",
+        "glacier_normal_13",
+        "glacier_elite_1",
+        "glacier_elite_2",
+        "glacier_elite_3",
+        "glacier_elite_4",
+        "glacier_leader_1",
+        "master.enemy.glacier.iron",
+        "master.enemy.glacier.ember",
+        "master.enemy.glacier.shade",
+        "master.enemy.glacier.bloom",
+        "master.enemy.glacier.seal",
+        "master.enemy.glacier.war"
+      ],
+      "boss": "frostwyrm",
+      "hidden": "mirrorseal",
+      "masterEnemies": [
+        "master.enemy.glacier.iron",
+        "master.enemy.glacier.ember",
+        "master.enemy.glacier.shade",
+        "master.enemy.glacier.bloom",
+        "master.enemy.glacier.seal",
+        "master.enemy.glacier.war"
+      ],
+      "parentId": "glacier",
+      "districtType": "mine",
+      "assetId": "area:master.area.glacier.mine",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "glacier",
+        "minStage": 17
+      },
+      "requiresQuest": "v31.quest.05.01"
+    },
+    {
+      "id": "master.area.glacier.ruins",
+      "name": "Kính Hồ",
+      "stage": 17,
+      "density": 1.749,
+      "resource": "mat11",
+      "icon": "scroll",
+      "desc": "Kính Hồ thuộc Huyền Băng Cốc. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+      "realm": 5,
+      "danger": 6,
+      "eliteChance": 0.2,
+      "hiddenChance": 0.021,
+      "enemies": [
+        "snowstoat",
+        "iceshell",
+        "snowvulture",
+        "icehermit",
+        "iceknight",
+        "glacier_normal_3",
+        "glacier_normal_4",
+        "glacier_normal_5",
+        "glacier_normal_6",
+        "glacier_normal_7",
+        "glacier_normal_8",
+        "glacier_normal_9",
+        "glacier_normal_10",
+        "glacier_normal_11",
+        "glacier_normal_12",
+        "glacier_normal_13",
+        "glacier_elite_1",
+        "glacier_elite_2",
+        "glacier_elite_3",
+        "glacier_elite_4",
+        "glacier_leader_1",
+        "master.enemy.glacier.iron",
+        "master.enemy.glacier.ember",
+        "master.enemy.glacier.shade",
+        "master.enemy.glacier.bloom",
+        "master.enemy.glacier.seal",
+        "master.enemy.glacier.war"
+      ],
+      "boss": "frostwyrm",
+      "hidden": "mirrorseal",
+      "masterEnemies": [
+        "master.enemy.glacier.iron",
+        "master.enemy.glacier.ember",
+        "master.enemy.glacier.shade",
+        "master.enemy.glacier.bloom",
+        "master.enemy.glacier.seal",
+        "master.enemy.glacier.war"
+      ],
+      "parentId": "glacier",
+      "districtType": "ruins",
+      "assetId": "area:master.area.glacier.ruins",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "glacier",
+        "minStage": 17
+      },
+      "requiresQuest": "v31.quest.05.01"
+    }
+  ],
+  "main": [
+    {
+      "id": "v31.quest.05.01",
+      "chapter": "Thần Hồn Cổ Chiến",
+      "realm": 5,
+      "areaId": "glacier",
+      "legacyMinStage": 17,
+      "prerequisite": "v31.quest.04.04",
+      "event": "areaEntered",
+      "targetId": "glacier",
+      "goal": 1,
+      "objective": "Đọc ký ức trong kính băng",
+      "rewardStones": 44,
+      "desc": "Huyền Băng Cốc giữ dấu chân cổ thú dưới mặt băng. Ngươi tìm ký ức trong kính lạnh, lắng nghe tiếng nứt từ lòng hồ xen giữa gió."
+    },
+    {
+      "id": "v31.quest.05.02",
+      "chapter": "Thần Hồn Cổ Chiến",
+      "realm": 5,
+      "areaId": "glacier",
+      "legacyMinStage": 17,
+      "prerequisite": "v31.quest.05.01",
+      "event": "enemyDefeated",
+      "targetId": "iceknight",
+      "goal": 3,
+      "objective": "Phá trận hộ vệ hàn tinh",
+      "rewardStones": 44,
+      "desc": "Ba Kỵ Sĩ Hàn Tinh tuần tra vết nứt trên hồ. Phá hàng hộ vệ để tiến bước; vó chiến mã bằng băng vẫn gõ cùng một nhịp cũ."
+    },
+    {
+      "id": "v31.quest.05.03",
+      "chapter": "Thần Hồn Cổ Chiến",
+      "realm": 5,
+      "areaId": "glacier",
+      "legacyMinStage": 17,
+      "prerequisite": "v31.quest.05.02",
+      "event": "bossDefeated",
+      "targetId": "frostwyrm",
+      "goal": 1,
+      "objective": "Cửu U Băng Long giữ hồn ấn",
+      "rewardStones": 44,
+      "desc": "Cửu U Băng Long giữ hồn ấn dưới hơi lạnh. Vượt lớp giáp băng trên vảy đen, ngươi phải phân biệt bóng ma giao với ảnh phản trong hồ."
+    },
+    {
+      "id": "v31.quest.05.04",
+      "chapter": "Thần Hồn Cổ Chiến",
+      "realm": 5,
+      "areaId": "glacier",
+      "legacyMinStage": 17,
+      "prerequisite": "v31.quest.05.03",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "objective": "Ổn định thần hồn trước khi nhập cấm địa",
+      "rewardStones": 88,
+      "desc": "Trước khi nghĩ đến cấm địa, ngươi ổn định thần hồn. Ký ức trong băng còn vọng lại; cần nhớ rõ tiếng nào thuộc về chính mình."
+    },
+    {
+      "id": "master.quest.05.main.05",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Hàn An nghe mặt hồ nứt",
+      "event": "npcTalked",
+      "targetId": "master.npc.glacier.guide",
+      "goal": 1,
+      "prerequisite": "v31.quest.05.04",
+      "npcId": "master.npc.glacier.guide",
+      "rewardStones": 30,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.05",
+      "desc": "Hỏi Hàn An tại Cầu Tuyết Tức về đường qua cốc. Giữa màu trắng không dứt, người dẫn đường giúp ngươi đặt lại phương hướng cho bước chân."
+    },
+    {
+      "id": "master.quest.05.main.06",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Lối qua màn tuyết",
+      "event": "areaEntered",
+      "targetId": "master.area.glacier.road",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.05",
+      "npcId": "master.npc.glacier.scout",
+      "rewardStones": 31,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.06",
+      "desc": "Khảo sát Cầu Tuyết Tức trước khi gió phủ dấu chân. Con đường tiếp tế cần được nhận rõ bằng địa hình, không chỉ bằng ký ức người đi trước."
+    },
+    {
+      "id": "master.quest.05.main.07",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Mùa thuốc dưới sương băng",
+      "event": "npcTalked",
+      "targetId": "master.npc.glacier.herbalist",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.06",
+      "npcId": "master.npc.glacier.courier",
+      "rewardStones": 32,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.07",
+      "desc": "Ở Vườn Băng Liên, Hàn Lan nói về mùa và phẩm thuốc. Ngươi chăm chú nghe: thứ được băng giữ nguyên chưa chắc đã tới lúc nên hái."
+    },
+    {
+      "id": "master.quest.05.main.08",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Vệt cào qua nhũ băng",
+      "event": "enemyDefeated",
+      "targetId": "snowstoat",
+      "goal": 2,
+      "prerequisite": "master.quest.05.main.07",
+      "npcId": "master.npc.glacier.guard",
+      "rewardStones": 33,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.08",
+      "desc": "Hai Bạch Tuyết Điêu luồn vào nơi hái thuốc. Hạ hai con chồn tuyết, để những người chăm cây qua được dãy nhũ băng có vết cào lạnh buốt."
+    },
+    {
+      "id": "master.quest.05.main.09",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Hàn Tâm gọi về hiện tại",
+      "event": "npcTalked",
+      "targetId": "master.npc.glacier.physician",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.08",
+      "npcId": "master.npc.glacier.herbalist",
+      "rewardStones": 34,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.09",
+      "desc": "Tìm Hàn Tâm tại Vườn Băng Liên. Lời y sư về độc và hồi phục kéo ngươi khỏi ký ức xa; vết thương đang có vẫn cần được nhìn rõ."
+    },
+    {
+      "id": "master.quest.05.main.10",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Vân sáng trong hốc đá",
+      "event": "areaEntered",
+      "targetId": "master.area.glacier.mine",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.09",
+      "npcId": "master.npc.glacier.gardener",
+      "rewardStones": 35,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.10",
+      "desc": "Đến Hốc Hàn Tinh khảo sát mạch khoáng. Ánh băng phản từ nhiều phía khiến nét quặng như đổi chỗ; ngươi xem kỹ từng mặt đá."
+    },
+    {
+      "id": "master.quest.05.main.11",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Đồ vật và bàn tay giữ",
+      "event": "npcTalked",
+      "targetId": "master.npc.glacier.smith",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.10",
+      "npcId": "master.npc.glacier.physician",
+      "rewardStones": 36,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.11",
+      "desc": "Hàn Khôi đợi ở Hốc Hàn Tinh. Nghe thợ nói về đồ hợp chủ thể, ngươi tự nhắc rằng truyền thừa cũ vẫn phải được dùng bởi người đang sống."
+    },
+    {
+      "id": "master.quest.05.main.12",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Mai trong chắn cửa hốc",
+      "event": "enemyDefeated",
+      "targetId": "iceshell",
+      "goal": 2,
+      "prerequisite": "master.quest.05.main.11",
+      "npcId": "master.npc.glacier.alchemist",
+      "rewardStones": 37,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.12",
+      "desc": "Hai Băng Giáp Quy nằm chặn lối vào hầm. Hạ hai con, chú ý lớp mai khúc xạ ánh sáng; bóng sáng trên vách không phải vị trí thật."
+    },
+    {
+      "id": "master.quest.05.main.13",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Đứng trước Kính Hồ",
+      "event": "areaEntered",
+      "targetId": "master.area.glacier.ruins",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.12",
+      "npcId": "master.npc.glacier.miner",
+      "rewardStones": 38,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.13",
+      "desc": "Tới Kính Hồ tìm dấu bia cổ. Mặt nước giữ ảnh người cúi xuống; ngươi đọc nét khắc, không vội xem mọi hình phản chiếu là ký ức của mình."
+    },
+    {
+      "id": "master.quest.05.main.14",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Hàn Ấn thử lòng tỉnh",
+      "event": "npcTalked",
+      "targetId": "master.npc.glacier.keeper",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.13",
+      "npcId": "master.npc.glacier.smith",
+      "rewardStones": 39,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.14",
+      "desc": "Tại Kính Hồ, Hàn Ấn nhắc phải tự vượt khảo nghiệm. Hồn ấn và ký ức chỉ là dấu dẫn đường; ngươi vẫn phải trả lời bằng sức hiện tại."
+    },
+    {
+      "id": "master.quest.05.main.15",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Bước chắc trước Thiết Vệ",
+      "event": "trialCompleted",
+      "targetId": "master.trial.glacier.scout",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.14",
+      "npcId": "master.npc.glacier.artisan",
+      "rewardStones": 40,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.15",
+      "desc": "Thắng Thiết Vệ Huyền Băng Cốc trong Khai lộ tại Cầu Tuyết Tức. Giữ chân vững trên băng trước khi nghĩ đến đường kiếm tiếp theo."
+    },
+    {
+      "id": "master.quest.05.main.16",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Bức thư còn người đợi",
+      "event": "npcTalked",
+      "targetId": "master.npc.glacier.courier",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.15",
+      "npcId": "master.npc.glacier.merchant",
+      "rewardStones": 41,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.16",
+      "desc": "Gặp Hàn Thanh ở Cầu Tuyết Tức. Chuyện thư tín và vật tư nhắc ngươi rằng bên ngoài ký ức đóng băng vẫn có người đang chờ tin."
+    },
+    {
+      "id": "master.quest.05.main.17",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Linh lực dưới ảnh hồ",
+      "event": "npcTalked",
+      "targetId": "master.npc.glacier.ritualist",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.16",
+      "npcId": "master.npc.glacier.scribe",
+      "rewardStones": 42,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.17",
+      "desc": "Hàn Trận tại Kính Hồ nói về nguồn lực giữ trận. Ngươi lắng nghe nhịp vận linh lực, lấy nó làm điểm tựa giữa những tiếng vọng cổ chiến."
+    },
+    {
+      "id": "master.quest.05.main.18",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Một phút không lạc nhịp",
+      "event": "trialCompleted",
+      "targetId": "master.trial.glacier.swift",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.17",
+      "npcId": "master.npc.glacier.keeper",
+      "rewardStones": 43,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.18",
+      "desc": "Dự Tiên phong tại Cầu Tuyết Tức: thắng Viêm Sư Huyền Băng Cốc trong một phút. Giữa hơi nóng và băng lạnh, đừng để tâm trí đi lạc."
+    },
+    {
+      "id": "master.quest.05.main.19",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Hàn Hạc hỏi điều nhớ rõ",
+      "event": "npcTalked",
+      "targetId": "master.npc.glacier.elder",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.18",
+      "npcId": "master.npc.glacier.historian",
+      "rewardStones": 44,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.19",
+      "desc": "Gặp Hàn Hạc tại Kính Hồ. Khi trưởng lão nhắc căn cơ và lời hứa, ngươi nhớ lại những người vừa gặp thay vì chỉ tiếng vọng dưới băng."
+    },
+    {
+      "id": "master.quest.05.main.20",
+      "kind": "main",
+      "chapter": 5,
+      "realm": 5,
+      "realmGate": 17,
+      "areaId": "glacier",
+      "nameVi": "Rời ký ức bằng bước thật",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "prerequisite": "master.quest.05.main.19",
+      "npcId": "master.npc.glacier.ritualist",
+      "rewardStones": 45,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.05.main.20",
+      "desc": "Khép chặng Thần Hồn Cổ Chiến. Ngươi giữ điều đã học từ kính băng, nhưng bước tiếp bằng ý chí của mình; đường tới cấm địa còn ở phía trước."
+    }
+  ],
+  "relatedEnemies": {
+    "glacier_normal_3": {
+      "id": "glacier_normal_3",
+      "name": "Lang Hàn Sương",
+      "desc": "Hồi phục sống tại Huyền Băng Cốc.",
+      "area": "glacier",
+      "stage": 17,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 281,
+      "mp": 128,
+      "atk": 23,
+      "def": 15,
+      "speed": 24,
+      "skills": [
+        "mend",
+        "frost"
+      ],
+      "stones": 21,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 21,
+          "max": 21,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat12",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "healer"
+    },
+    "glacier_normal_5": {
+      "id": "glacier_normal_5",
+      "name": "Ưng Hàn Sương",
+      "desc": "Công kích sống tại Huyền Băng Cốc.",
+      "area": "glacier",
+      "stage": 18,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 371,
+      "mp": 144,
+      "atk": 55,
+      "def": 17,
+      "speed": 25,
+      "skills": [
+        "slash",
+        "sunder"
+      ],
+      "stones": 22,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 22,
+          "max": 22,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "hpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat14",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "attack"
+    },
+    "glacier_normal_7": {
+      "id": "glacier_normal_7",
+      "name": "Thiết Giáp Trùng Hàn Sương",
+      "desc": "Hỗ trợ sống tại Huyền Băng Cốc.",
+      "area": "glacier",
+      "stage": 17,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 536,
+      "mp": 115,
+      "atk": 23,
+      "def": 33,
+      "speed": 17,
+      "skills": [
+        "shield"
+      ],
+      "stones": 21,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 21,
+          "max": 21,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "support"
+    },
+    "glacier_normal_9": {
+      "id": "glacier_normal_9",
+      "name": "Cự Mãng Hàn Sương",
+      "desc": "Pháp công sống tại Huyền Băng Cốc.",
+      "area": "glacier",
+      "stage": 17,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 265,
+      "mp": 128,
+      "atk": 60,
+      "def": 15,
+      "speed": 24,
+      "skills": [
+        "ember",
+        "frost"
+      ],
+      "stones": 21,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 21,
+          "max": 21,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat12",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "mage"
+    },
+    "glacier_normal_11": {
+      "id": "glacier_normal_11",
+      "name": "Sơn Viên Hàn Sương",
+      "desc": "Độc công sống tại Huyền Băng Cốc.",
+      "area": "glacier",
+      "stage": 18,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 334,
+      "mp": 144,
+      "atk": 47,
+      "def": 17,
+      "speed": 25,
+      "skills": [
+        "venom",
+        "sunder"
+      ],
+      "stones": 22,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 22,
+          "max": 22,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "hpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat14",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "poison"
+    },
+    "master.enemy.glacier.iron": {
+      "id": "master.enemy.glacier.iron",
+      "name": "Thiết Vệ Huyền Băng Cốc",
+      "desc": "Thiết Vệ bảo vệ tuyến Huyền Băng Cốc. Yêu Linh vận huyền nham để khắc chế đội hình đối phương bằng phá chướng kích. Yêu Linh vận huyền nham để bồi dưỡng căn cơ và bảo vệ chủ thể.",
+      "area": "glacier",
+      "stage": 17,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 563,
+      "mp": 188,
+      "atk": 36,
+      "def": 21,
+      "speed": 21,
+      "skills": [
+        "fortify"
+      ],
+      "stones": 21,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 21,
+          "max": 21,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat12",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "tank",
+      "masterSkillIds": [
+        "master.skill.enemy.041",
+        "master.skill.enemy.046"
+      ],
+      "masterRole": "tank",
+      "source": "master-v32"
+    },
+    "master.enemy.glacier.ember": {
+      "id": "master.enemy.glacier.ember",
+      "name": "Viêm Sư Huyền Băng Cốc",
+      "desc": "Viêm Sư bảo vệ tuyến Huyền Băng Cốc. Yêu Linh vận huyền nham để khắc chế đội hình đối phương bằng tam tài trảm. Yêu Linh vận huyền nham để khắc chế đội hình đối phương bằng thiên uy phán.",
+      "area": "glacier",
+      "stage": 17,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "hoa",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 456,
+      "mp": 175,
+      "atk": 53,
+      "def": 33,
+      "speed": 17,
+      "skills": [
+        "ember"
+      ],
+      "stones": 21,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 21,
+          "max": 21,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "mage",
+      "masterSkillIds": [
+        "master.skill.enemy.042",
+        "master.skill.enemy.047"
+      ],
+      "masterRole": "mage",
+      "source": "master-v32"
+    },
+    "master.enemy.glacier.shade": {
+      "id": "master.enemy.glacier.shade",
+      "name": "Ảnh Thích Huyền Băng Cốc",
+      "desc": "Ảnh Thích bảo vệ tuyến Huyền Băng Cốc. Yêu Linh vận huyền nham để che chở, dưỡng thương cho đồng minh. Yêu Linh vận huyền nham để khắc chế đội hình đối phương bằng huyền thiên vực.",
+      "area": "glacier",
+      "stage": 18,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 267,
+      "mp": 204,
+      "atk": 76,
+      "def": 12,
+      "speed": 28,
+      "skills": [
+        "sunder"
+      ],
+      "stones": 22,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 22,
+          "max": 22,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "hpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat14",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "assassin",
+      "masterSkillIds": [
+        "master.skill.enemy.043",
+        "master.skill.enemy.048"
+      ],
+      "masterRole": "assassin",
+      "source": "master-v32"
+    },
+    "master.enemy.glacier.bloom": {
+      "id": "master.enemy.glacier.bloom",
+      "name": "Dược Linh Huyền Băng Cốc",
+      "desc": "Dược Linh bảo vệ tuyến Huyền Băng Cốc. Yêu Linh vận huyền nham để khắc chế đội hình đối phương bằng hồi quang kình. Yêu Linh vận huyền nham để khắc chế đội hình đối phương bằng hóa ảnh thuật.",
+      "area": "glacier",
+      "stage": 17,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 309,
+      "mp": 188,
+      "atk": 15,
+      "def": 15,
+      "speed": 24,
+      "skills": [
+        "mend"
+      ],
+      "stones": 21,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 21,
+          "max": 21,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat12",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "healer",
+      "masterSkillIds": [
+        "master.skill.enemy.044",
+        "master.skill.enemy.049"
+      ],
+      "masterRole": "healer",
+      "source": "master-v32"
+    },
+    "master.enemy.glacier.seal": {
+      "id": "master.enemy.glacier.seal",
+      "name": "Phong Ấn Sứ Huyền Băng Cốc",
+      "desc": "Phong Ấn Sứ bảo vệ tuyến Huyền Băng Cốc. Yêu Linh vận huyền nham để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận huyền nham để che chở, dưỡng thương cho đồng minh.",
+      "area": "glacier",
+      "stage": 17,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 458,
+      "mp": 175,
+      "atk": 23,
+      "def": 33,
+      "speed": 19,
+      "skills": [
+        "frost"
+      ],
+      "stones": 21,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 21,
+          "max": 21,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "control",
+      "masterSkillIds": [
+        "master.skill.enemy.045",
+        "master.skill.enemy.050"
+      ],
+      "masterRole": "control",
+      "source": "master-v32"
+    },
+    "master.enemy.glacier.war": {
+      "id": "master.enemy.glacier.war",
+      "name": "Chiến Hồn Huyền Băng Cốc",
+      "desc": "Chiến Hồn bảo vệ tuyến Huyền Băng Cốc. Yêu Linh vận huyền nham để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận huyền nham để khắc chế đội hình đối phương bằng phá chướng kích.",
+      "area": "glacier",
+      "stage": 18,
+      "kind": "Dã thú",
+      "rank": "elite",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 464,
+      "mp": 204,
+      "atk": 63,
+      "def": 17,
+      "speed": 26,
+      "skills": [
+        "focus"
+      ],
+      "stones": 22,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 22,
+          "max": 22,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "hpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat14",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "rage",
+      "masterSkillIds": [
+        "master.skill.enemy.046",
+        "master.skill.enemy.041"
+      ],
+      "masterRole": "rage",
+      "source": "master-v32"
+    },
+    "snowstoat": {
+      "id": "snowstoat",
+      "name": "Bạch Tuyết Điêu",
+      "desc": "Chồn tuyết luồn qua nhũ băng, cào những vệt lạnh thấu xương.",
+      "area": "glacier",
+      "stage": 17,
+      "kind": "Linh thú hoang dã",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 331,
+      "mp": 128,
+      "atk": 50,
+      "def": 15,
+      "speed": 23,
+      "skills": [
+        "frost"
+      ],
+      "stones": 21,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 21,
+          "max": 21,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat12",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    },
+    "iceshell": {
+      "id": "iceshell",
+      "name": "Băng Giáp Quy",
+      "desc": "Mai rùa đóng từng tầng băng trong, khúc xạ ánh sáng từ vách cốc.",
+      "area": "glacier",
+      "stage": 17,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 536,
+      "mp": 115,
+      "atk": 42,
+      "def": 33,
+      "speed": 16,
+      "skills": [
+        "shield"
+      ],
+      "stones": 21,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 21,
+          "max": 21,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ]
+    },
+    "snowvulture": {
+      "id": "snowvulture",
+      "name": "Tuyết Thứu",
+      "desc": "Đầu mỏ như đục thép của chim thứu bổ xuống từ rìa tuyết lở.",
+      "area": "glacier",
+      "stage": 18,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 371,
+      "mp": 144,
+      "atk": 55,
+      "def": 17,
+      "speed": 24,
+      "skills": [
+        "sunder"
+      ],
+      "stones": 22,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 22,
+          "max": 22,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 34,
+          "max": 45,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "hpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat14",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    },
+    "icehermit": {
+      "id": "icehermit",
+      "name": "Ẩn Sĩ Lam Băng",
+      "desc": "Người giữ hồ vận băng khí thành kim châm và dùng tuyết dập vết thương.",
+      "area": "glacier",
+      "stage": 18,
+      "kind": "Tu sĩ đối địch",
+      "rank": "elite",
+      "element": "thuy",
+      "icon": "drop",
+      "color": "blue",
+      "hp": 633,
+      "mp": 245,
+      "atk": 62,
+      "def": 32,
+      "speed": 19,
+      "skills": [
+        "mend",
+        "frost"
+      ],
+      "stones": 41,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 41,
+          "max": 41,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 55,
+          "max": 72,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "mpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.35,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat15",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "beastCore",
+          "min": 1,
+          "max": 1,
+          "chance": 0.45,
+          "rarity": 2,
+          "condition": "win"
+        }
+      ]
+    }
+  }
+}

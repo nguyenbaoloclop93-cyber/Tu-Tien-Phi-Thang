@@ -1,0 +1,49 @@
+{
+  "taskId": "R20-NPC-FOREST-MOUNTAIN-VALLEY-EMBER-72",
+  "initialDossierSha256": "1346c426f7d2f5d3f54707940e5e5ebb1c13e5de044983c6d7b9ea836c648016",
+  "reviewer": "/root/release_audit",
+  "finding": "Static dialogue is reachable after the regional .01 claim; three elder lines asserted later .03/.04 story facts as already completed.",
+  "sourcePolicy": [
+    "dist/game/site-master/world-catalog.js:extendWorld requiresQuest .01",
+    "dist/game/site-master/campaign.js:talkToNpc stage/area/battle admission"
+  ],
+  "resolution": "Three strings changed to conditional/future phrasing; no access gate, state or other text changed.",
+  "changes": [
+    {
+      "npcId": "master.npc.mountain.elder",
+      "lineIndex": 1,
+      "before": "Phù văn đã được lần đọc, nhưng đường thuốc và cửa động vẫn có người trông vào. Khép chặng Thanh Vân Nhập Đạo mà còn giữ được lời hứa với họ thì lời xin ban đầu mới có trọng lượng.",
+      "after": "Khi lần đọc được phù văn, đừng quên người vẫn trông vào đường thuốc và cửa động. Khép chặng Thanh Vân Nhập Đạo mà giữ được lời hứa với họ, lời xin ban đầu mới có trọng lượng.",
+      "beforeSha256": "f5ebfaf982c776fb7b9a1e24f8e1fdba534f7059eb83d325b0015990300fc1a4",
+      "afterSha256": "4c00dd5092fb20cdea1c5864c93bdc291822edc95e53fa33eaf73abd28b9a6f6",
+      "newCharacters": 174
+    },
+    {
+      "npcId": "master.npc.valley.elder",
+      "lineIndex": 1,
+      "before": "Trước Trụ Tam Xà, hãy nhớ căn cơ đã giúp mình qua độc và băng của thú vương. Khi khép ký sự Thái Cổ Bí Cảnh, giữ cả chuyện con người trong cốc bên những dấu tích xưa.",
+      "after": "Trước Trụ Tam Xà, hãy giữ căn cơ vững nếu phải đương đầu với độc và băng của thú vương. Khi khép ký sự Thái Cổ Bí Cảnh, giữ cả chuyện con người trong cốc bên những dấu tích xưa.",
+      "beforeSha256": "465138c387b91587d61fd7b506f690a37c3c1bf77a3d7169f433116e6f0a866e",
+      "afterSha256": "e356fff97b08ba993ccc8d70c4036e528d5385fdda077c34e2cfa1257a94f136",
+      "newCharacters": 177
+    },
+    {
+      "npcId": "master.npc.ember.elder",
+      "lineIndex": 0,
+      "before": "Giao kèo được lập lại sau trận lửa còn phải sống trong việc đạo hữu làm tiếp. Căn cơ và lời hứa đều cần bền, với linh thú bên mình lẫn người đang ở lại dưới núi.",
+      "after": "Nếu lập lại giao kèo sau trận lửa, đạo hữu còn phải giữ nó qua những việc về sau. Căn cơ và lời hứa đều cần bền, với linh thú bên mình lẫn người ở lại dưới núi.",
+      "beforeSha256": "386326828c8479ae610cab3b1252f62c50e0bf1ab6aaa2a8a0ed318213bf5232",
+      "afterSha256": "f1be4ce3c6186adc34493d9d76a0513f6c2b58bede0f191accc462d04cce0377",
+      "newCharacters": 160
+    }
+  ],
+  "independentRecheck": {
+    "status": "SCOPED_NO_BLOCKER_FOUND",
+    "receipt": {
+      "path": "docs/master-v32/evidence/r20-central/RELEASE_AUDIT_EDITORIAL_REVIEW.json",
+      "bytes": 13929,
+      "sha256": "31efbe577e28a793502a3ffdf2dcacec22ef9aa06856f6316b588a9049bbfbd6"
+    },
+    "exactlyThreeStringsChanged": true
+  }
+}

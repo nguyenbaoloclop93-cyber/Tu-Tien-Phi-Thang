@@ -1,0 +1,35 @@
+{
+  "taskId": "R4-05-20",
+  "status": "HISTORICAL_MEASUREMENT_WITH_MATERIAL_SCOPE_LIMITATION",
+  "sourceSHA": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "files": [
+    {
+      "path": "docs/master-v32/evidence/r12/R4_05_20_2026-12-11T05-03-28-969Z_d2140cf8.json",
+      "bytes": 1280077,
+      "sha256": "316bd7244cc371ba45c2b59bbcd3ce4a57fcbaeb8f987ca697aa91b380850d37"
+    },
+    {
+      "path": "docs/master-v32/evidence/r12/R12_ACTUAL_COMBAT_STRESS_OBSERVATION.json",
+      "bytes": 47511,
+      "sha256": "94e7955bffbecce1f7d695d217e492963f339451c9f60187b121db5b00985140"
+    },
+    {
+      "path": "docs/master-v32/evidence/r12/R12_ACTUAL_COMBAT_STRESS.md",
+      "bytes": 4586,
+      "sha256": "3f0e18b84a3e4d3dd7c2f7f173f7ae7615a1d050078250058613baac7733b041"
+    },
+    {
+      "path": "docs/master-v32/evidence/r12/R12_COMBAT_STRESS_COMPLETE.jpg",
+      "bytes": 51217,
+      "sha256": "d0620e9a6794454e250e06ff448368a714829fbb354365b761450c339137d3e5"
+    },
+    {
+      "path": "docs/master-v32/evidence/r12/R12_COMBAT_STRESS_COMPLETE_HEADER.jpg",
+      "bytes": 52030,
+      "sha256": "96e28c9f0f6ce999e01ba70c650331637cbd810037b078a651fd4e688be67e84"
+    }
+  ],
+  "evidencePolicy": "Copies are byte-exact. Original raw and observations remain unchanged; revised helper run will receive separate evidence files and exact SOURCE binding.",
+  "consequence": "First run demonstrates synthetic engine/full-DOM and data guards only. Enemy grid was below final iframe viewport, with no per-tick intersection checks; do not use it to certify visible-grid rendering or GPU FPS.",
+  "followup": "QA-only visibility guards and blank rAF controls are in progress. Gameplay/runtime remain frozen."
+}

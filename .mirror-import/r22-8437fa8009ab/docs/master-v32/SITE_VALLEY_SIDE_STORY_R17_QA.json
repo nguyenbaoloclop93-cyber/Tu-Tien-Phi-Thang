@@ -1,0 +1,389 @@
+{
+  "taskId": "SITE-R17-VALLEY-SIDE-01",
+  "project": "Tu Tiên Phi Thăng",
+  "status": "COMPONENT_VERIFIED_INTEGRATION_PENDING",
+  "baseSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceBinding": "Exact source hashes below; final Git commit contains this evidence and tested source. No release claim.",
+  "branch": "development/site-valley-side-story-r17",
+  "scope": {
+    "realm": 3,
+    "areaId": "valley",
+    "canonicalAreaName": "Vạn Thú Cốc",
+    "firstId": "master.quest.03.side.01",
+    "lastId": "master.quest.03.side.30",
+    "count": 30,
+    "allowedFields": [
+      "nameVi",
+      "desc"
+    ],
+    "oldTitlePolicy": "shared sideNames template",
+    "oldDescriptionsPresent": 0,
+    "newTitles": 30,
+    "newDescriptions": 30,
+    "noNewQuestIds": true,
+    "noNewMechanics": true
+  },
+  "runtimeFiles": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 5488,
+      "sha256": "e95c129d37e1033aac036753fb7fcccd9bf33f7a81ae71a6b37917809087a4b3"
+    },
+    {
+      "path": "dist/game/site-master/valley-side-story-copy.js",
+      "bytes": 8878,
+      "sha256": "fc05e9c8fe6df2f4bfc63d767d1fa3e1104d5798a108c04e299833f12ba3c741"
+    }
+  ],
+  "ownedValidationFiles": [
+    {
+      "path": "tests/fixtures/site-valley-side-baseline.json",
+      "bytes": 19237,
+      "sha256": "aa505c681779cc1ced9cc0e9b6d01bd33a7bae5948e82754a324196889ea31a1"
+    },
+    {
+      "path": "tests/fixtures/site-valley-side-canonical-before.json",
+      "bytes": 71857,
+      "sha256": "ead0e789ea499f5b43d77391d2ee9d930ad18be2fc2a08e7646a31c8567809b9"
+    },
+    {
+      "path": "tests/helpers/valley-side-story-contract.js",
+      "bytes": 2799,
+      "sha256": "7127ab053ee64b715fa353ebaa5f394d48397efc5b5bc259ed0a12cfb0f3a545"
+    },
+    {
+      "path": "tests/helpers/valley-side-story-fixture.js",
+      "bytes": 4360,
+      "sha256": "713c0a6b76ee4a424d4daea8b5dad683c5cc797aff92487bdd360a51f516a7a6"
+    },
+    {
+      "path": "tests/site-valley-side-story-copy.test.js",
+      "bytes": 14506,
+      "sha256": "44fa7a8bc161d23bc2f0bfb08c67fc608f764728620376939de681dc97b19bc5"
+    }
+  ],
+  "protectedFiles": [
+    {
+      "path": "dist/game/site-master/campaign.js",
+      "bytes": 9449,
+      "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "bytes": 20938,
+      "sha256": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/valley-story-copy.js",
+      "bytes": 5182,
+      "sha256": "2250d0cbe5113482c6d9d96ec43f0e64af51c186933e18fb2f91d3e5e0f50a98",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/site-master/world-catalog.js",
+      "bytes": 9193,
+      "sha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/combat.js",
+      "bytes": 44121,
+      "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/engine.js",
+      "bytes": 39704,
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "bytes": 42114,
+      "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/validate-adventure.js",
+      "bytes": 10481,
+      "sha256": "1aecd0000e9c93e57b952f4090fee05a769f781514769ad17abcdc0e10754cc9",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/game/systems.js",
+      "bytes": 28227,
+      "sha256": "2ed6d8f61ac1cb824a76646701c445ff80327704f422a70d6dc664e8342dccf1",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/ui/campaign-views.js",
+      "bytes": 7343,
+      "sha256": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 38818,
+      "sha256": "59fefa03be2b7e83efcefcdbb4793261efa89fe4441bd23b751bef11021c8d8c",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/sw.js",
+      "bytes": 26178,
+      "sha256": "79a82c396589df8bcd9dea84a39a331d043072531511ed5d62d4d69e45870e73",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "dist/release.json",
+      "bytes": 2559,
+      "sha256": "2d4367ec62a54ebdb906aa3b0439b72a25060e4740f37f389672acd49c9a7f0b",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/helpers/seven-chapter-contract.js",
+      "bytes": 4055,
+      "sha256": "4fd2d344f7b66f50c464a3da76748f6773def7151309fbe3f7946e8f8cc28381",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/helpers/valley-story-contract.js",
+      "bytes": 2395,
+      "sha256": "b1861946b308c56e0fcc9897b5c28a699b024d8283a002234b3f835747238d09",
+      "byteIdenticalToBase": true
+    },
+    {
+      "path": "tests/fixtures/site-valley-story-baseline.json",
+      "bytes": 11885,
+      "sha256": "bedff273fcec97f21c9f82569319d260c4aa5c5694ce8a3a05037a0d6cff672c",
+      "byteIdenticalToBase": true
+    }
+  ],
+  "baseline": {
+    "capturedBeforeCatalogWrapper": true,
+    "fixtures": [
+      {
+        "path": "tests/fixtures/site-valley-side-baseline.json",
+        "bytes": 19237,
+        "sha256": "aa505c681779cc1ced9cc0e9b6d01bd33a7bae5948e82754a324196889ea31a1"
+      },
+      {
+        "path": "tests/fixtures/site-valley-side-canonical-before.json",
+        "bytes": 71857,
+        "sha256": "ead0e789ea499f5b43d77391d2ee9d930ad18be2fc2a08e7646a31c8567809b9"
+      }
+    ],
+    "actualCalls": "visit/talk/startBattle/advance/startWorldTrial/claimCampaignQuest; prior chapters use provisioned objectives with canonical claims",
+    "syntheticSetup": {
+      "stage": 40,
+      "material": {
+        "id": "mat07",
+        "count": 100
+      },
+      "initialStones": "10000",
+      "previousChapters": [
+        0,
+        1,
+        2
+      ]
+    },
+    "naturalProgressionCertified": false
+  },
+  "preservation": {
+    "gameplayQuestRows": 550,
+    "mainQuestFullRows": 220,
+    "outsideSideFullRows": 300,
+    "npcFullRows": 200,
+    "trialsFullRows": 110,
+    "areaFullRows": 55,
+    "enemyFullRows": 300,
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "schemaChanged": false,
+    "unknownCharacterFieldPreserved": true,
+    "rawEnvelopeImportPreviewPure": true,
+    "actualBattleKills": 20,
+    "actualTrialBattles": 9,
+    "canonicalSideClaims": 30,
+    "canonicalSideRewardStones": 515,
+    "duplicateClaimsTested": 30,
+    "wholeStateDiffCount": 30,
+    "wholeStateDiffPaths": "c.logs.N.text only",
+    "projectionRequiresApprovedTitlesExactSuffixAndExactly30Changes": true,
+    "newChapter3EndingProof": false
+  },
+  "deliveryGuards": {
+    "realKey": "mat07",
+    "rows": 5,
+    "validSaveCases": [
+      "insufficient count",
+      "journey.locked via markItem",
+      "journey.bagStars via markItem favorite",
+      "Master reserve6 when surplus5",
+      "OPT reserve6 when surplus5"
+    ],
+    "exactBoundaryReserve": 5,
+    "allRejectionsFullStateNoChange": true,
+    "allAcceptedDebitsExact": true,
+    "rngPreserved": true,
+    "invalidTradeFavoriteIsNegativeReaderTestOnly": true
+  },
+  "ui": {
+    "runtimeChanged": false,
+    "actualCampaignPanel": true,
+    "descriptionOnceActiveAndHistory": true,
+    "rendererPure": true,
+    "oldHtmlParityExceptApprovedText": true,
+    "hostileStringsEscapedInActualRendererBody": true,
+    "actualControllerClaims": 30,
+    "strictDraftWriter": true,
+    "actualIndexedDB": false
+  },
+  "commands": {
+    "baseline": "node --test --test-reporter=tap tests/site-valley-side-story-copy.test.js (before wrapper)",
+    "focused": "node --test --test-reporter=tap tests/site-valley-side-story-copy.test.js",
+    "affected": "node --test --test-reporter=tap tests/site-valley-side-story-copy.test.js tests/master-campaign.test.js tests/site-campaign-receipts.test.js tests/site-story-endpoints.test.js",
+    "historical": "node --test --test-reporter=tap tests/site-valley-story-copy.test.js",
+    "lint": "npm run lint"
+  },
+  "testLogs": [
+    {
+      "file": "baseline-before-wrapper.tap",
+      "localOnly": true,
+      "bytes": 11361,
+      "sha256": "9b7c1552a6b1268a7de15b056b21ff759f4aa2f0f93f39898f4812d7e342d3bb",
+      "role": "exact before-wrapper baseline; missing authored runtime text",
+      "summary": {
+        "tests": 13,
+        "pass": 9,
+        "fail": 4,
+        "skipped": 0,
+        "duration_ms": 1458.946389
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "candidate-focused.tap",
+      "localOnly": true,
+      "bytes": 3751,
+      "sha256": "36ed06d86a76953f4b0146ed20250e84335fae1f6707f5a9c31c7e054a1d9089",
+      "role": "candidate focused",
+      "summary": {
+        "tests": 13,
+        "pass": 13,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 1953.579074
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "affected.tap",
+      "localOnly": true,
+      "bytes": 10127,
+      "sha256": "66bee59d091be9318c192c509cd5f9dc8dc31db680efe0324270f54ee5aa9e62",
+      "role": "candidate affected; includes focused",
+      "summary": {
+        "tests": 37,
+        "pass": 37,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 1770.462807
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "historical-main-contract.tap",
+      "localOnly": true,
+      "bytes": 2996,
+      "sha256": "3678499484d2eb8a0c01fd408a19232f7faf1c30efeddfc87d351c1db2b9a92b",
+      "role": "existing main contract; root projection pending",
+      "summary": {
+        "tests": 6,
+        "pass": 5,
+        "fail": 1,
+        "skipped": 0,
+        "duration_ms": 751.630712
+      },
+      "reporter": "tap"
+    },
+    {
+      "file": "lint.log",
+      "localOnly": true,
+      "bytes": 286,
+      "sha256": "e2d9d093b29ac25514611ed6625ffce85ee37c910bd7d01705b1ced448fd000b",
+      "role": "source lint",
+      "summary": {},
+      "reporter": "text"
+    }
+  ],
+  "lint": {
+    "status": "PASS",
+    "modules": 363,
+    "relativeImports": 1251
+  },
+  "editorialReview": {
+    "status": "VERIFIED_SCOPED_READ_ONLY",
+    "reviewer": "root",
+    "sampleCount": 6,
+    "total": 30,
+    "sampleIds": [
+      "master.quest.03.side.04",
+      "master.quest.03.side.06",
+      "master.quest.03.side.09",
+      "master.quest.03.side.15",
+      "master.quest.03.side.21",
+      "master.quest.03.side.29"
+    ],
+    "blockingFindings": [],
+    "receipt": {
+      "path": "docs/master-v32/evidence/valley-side-r17/ROOT_EDITORIAL_REVIEW.json",
+      "bytes": 1987,
+      "sha256": "ee8c54c9c0f21bd61db1dec71875d4b3fa879db80c202b8cad1479998fc5251d"
+    }
+  },
+  "evidence": [
+    {
+      "path": "docs/master-v32/evidence/valley-side-r17/BASELINE_SOURCE_BINDING.json",
+      "bytes": 1964,
+      "sha256": "010f3468f11c1efccb75bcd4cb8ff87e05bb9fc76989da1032f61a13753c6ca5"
+    },
+    {
+      "path": "docs/master-v32/evidence/valley-side-r17/CANONICAL_TARGETS.json",
+      "bytes": 128297,
+      "sha256": "da39eb686b4f84e99444b440e1299df5b02e72eebdc30f5bacc9c7af5f2b081f"
+    },
+    {
+      "path": "docs/master-v32/evidence/valley-side-r17/CANONICAL_BEFORE_AFTER_DELTA.json",
+      "bytes": 8038,
+      "sha256": "8a9a9d395b6ee7f640e8f031f6e5a24fcdc8893f6cfcdcc7052564ba3042de64"
+    }
+  ],
+  "integration": {
+    "status": "PENDING",
+    "owner": "root",
+    "historicalContractFailure": {
+      "test": "valley text preserves550 mechanical records,530 full outside records,60 earlier authored main quests and200 NPCs",
+      "anchor": "tests/helpers/seven-chapter-contract.js:assertSevenChapterPreservation",
+      "assertion": "all410 outside records retained",
+      "cause": "approved30 valley side presentation delta is included in immutable historical full-record hash",
+      "currentResult": "5 PASS /1 FAIL",
+      "expectedGoldenChanged": false
+    },
+    "needed": [
+      "Extend independently verified common side-text projection to this fourth region; keep all old goldens unchanged",
+      "If combat producer is present, prove exact optional final-battle journal delta before normalizing that field in new canonical full-state fixture",
+      "Run combined Node/build/cache/browser against final immutable integration source"
+    ],
+    "browser": "PENDING",
+    "build": "PENDING_ROOT",
+    "release": "NOT_RELEASED"
+  },
+  "provenanceNotes": [
+    "Baseline fixtures captured from exact116 before connecting the new module to campaign-catalog; same final13test suite used before and after wrapper.",
+    "No raw log files committed. Log hashes and named outcomes are retained in this structured report.",
+    "Only this region30 was authored; outside300 side records are preserved, not certified authored.",
+    "Independent source review specifically checked mage/poison/healer roles rather than inferring skills from creature names."
+  ]
+}

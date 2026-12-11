@@ -1,0 +1,279 @@
+{
+  "taskId": "R21-VILLAGE-PORTRAITS-INDEPENDENT-REVIEW",
+  "reviewer": "scope_audit",
+  "status": "SCOPED_NO_BLOCKER_FOUND",
+  "recommendation": "Eligible to integrate the four exact NPC preferences plus narrow historical presentation adapters. Parent integration/release gates remain pending.",
+  "baseSha": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "baseTree": "8282992b802e6707ff4939388392b2e9582f38e2",
+  "bindingKind": "Frozen precommit runtime/helper/test bytes",
+  "sourceBindings": [
+    {
+      "path": "dist/ui/npc-portrait-map.js",
+      "sha256": "3a8dc1e6f4f2da84590d25b90de5fd0ccb7902b698e5a1becc60ca9f4e67b4f3",
+      "bytes": 1746
+    },
+    {
+      "path": "tests/helpers/r21-village-portrait-contract.js",
+      "sha256": "d65c77eb587c4660dd7375a417c29ee07e9c17939ff70484ead479e35816c705",
+      "bytes": 7858
+    },
+    {
+      "path": "tests/site-village-portraits.test.js",
+      "sha256": "4b6bf02d9ea284f3a93dcae2836669b293fd1e4a87e8d8f5aed43f6481f75be0",
+      "bytes": 12897
+    },
+    {
+      "path": "tests/fixtures/r21-village-portrait-baseline.json",
+      "sha256": "f89ccc330675bb0351ec48dbe4225b1814eebc05f8e013d74b66421f77617d3b",
+      "bytes": 320544
+    },
+    {
+      "path": "tests/fixtures/r21-village-portrait-before.json.gz",
+      "sha256": "308ccef201280a06d3ccfd0bb8fd71b3061c1f38b0b31f859403ae63d1634f0f",
+      "bytes": 32547
+    }
+  ],
+  "targetIds": [
+    "master.npc.village.guide",
+    "master.npc.village.herbalist",
+    "master.npc.village.smith",
+    "master.npc.village.keeper"
+  ],
+  "observedScope": {
+    "newExactNpcPreferences": 4,
+    "totalExactNpcPreferences": 7,
+    "otherNpcArtAndHtmlUnchanged": 196,
+    "existingImageFilesByteExact": 431,
+    "existingSvgSubsetByteExact": 377,
+    "newWebpFiles": 4,
+    "newRuntimeImageBytes": 70578,
+    "decodedDimensions": [
+      256,
+      256
+    ],
+    "uniqueNewRuntimeAndMasterHashes": 4,
+    "existingRuntimeBlobCount": 668,
+    "onlyChangedExistingRuntimeFile": "dist/ui/npc-portrait-map.js",
+    "npcCatalog": {
+      "count": 200,
+      "unchanged": true
+    },
+    "questCatalog": {
+      "count": 550,
+      "unchanged": true
+    },
+    "historicalFixtureFilesByteExact": 74,
+    "historicalExpectedHashesRewritten": false,
+    "canonicalPreArtTraces": 4,
+    "canonicalPreArtEnvelopes": 24
+  },
+  "checks": [
+    {
+      "clause": "Map admission and complete descriptor/fallback contract",
+      "finding": "Exact old3+reviewed4 map; every ordered200 current descriptor validated, all4 preferred paths/assetIDs/sizes/sharing exact; old fallback descriptor retained.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "clause": "Historical art-row projection",
+      "finding": "Caller rows require plain JSON, known unique NPC IDs and exact reviewed current descriptor/HTML before replacing four approved image representations. Non-target row changes remain in output for original golden assertions.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "clause": "Full current NPC and quest contract",
+      "finding": "Plain-JSON tree fence precedes complete200NPC/550quest hashes. Source comparison independently proves all old runtime blobs except map byte exact. No catalog/dialogue projection in this helper.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "clause": "Trace and compact-panel adapter",
+      "finding": "Only panels HTML or exact rerendered current digest+byte count is converted. Hashed panels require one matching state label and an unchanged pure campaign render. No state, save, RNG, receipt, reward, revision, dialogue, route or notice rewriting.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "clause": "Malformed mappings and hidden data",
+      "finding": "Four original independent malformed-input counterexamples now reject; valid complete current contract still passes. Peer-added tests also cover hidden/symbol/accessor/row-prototype inputs and do not invoke getters.",
+      "status": "VERIFIED_SCOPED"
+    },
+    {
+      "clause": "Images and old artifacts",
+      "finding": "Independent full Git/file comparison preserves431oldimages incl377SVG and74oldfixtures; PIL decoded4newWebP, verified256square and all runtime/master hashes. No repeat visual judgment.",
+      "status": "VERIFIED_SCOPED"
+    }
+  ],
+  "historicalFindings": {
+    "preAdapterPeerRun": {
+      "tests": 117,
+      "pass": 109,
+      "fail": 8,
+      "classification": "Expected old HTML/renderer golden deltas before selective adapters; retained as evidence, not relabeled PASS"
+    },
+    "initialNewFocused": {
+      "tests": 11,
+      "pass": 11,
+      "independentGuardGapStillPresent": true
+    },
+    "initialAffectedWithAdapters": {
+      "tests": 128,
+      "pass": 128,
+      "independentGuardGapStillPresent": true
+    },
+    "independentGuardFirst": {
+      "helperSha256": "a2b0c47f069a07f3794c07195b5fd54249345104e7b9ab5e2e0a4f68e9d36a89",
+      "invalidInputsAccepted": 4,
+      "positiveWrongPathRejection": true,
+      "classification": "QA helper strictness gap; no gameplay/save bug"
+    },
+    "correction": "Local recursive plain-JSON guard rejects custom prototypes, hidden/symbol/accessor keys, sparse/extended arrays and non-JSON values before digest/deep comparisons; runtime/images/goldens unchanged.",
+    "independentGuardFinal": {
+      "originalFourRejected": 4,
+      "validCurrentContractPass": true
+    }
+  },
+  "peerQaReviewed": {
+    "focused": {
+      "tests": 12,
+      "pass": 12,
+      "fail": 0
+    },
+    "affectedIncludesFocused": {
+      "tests": 129,
+      "pass": 129,
+      "fail": 0
+    },
+    "distinctPeerPassingTests": 129,
+    "lint": {
+      "modules": 478,
+      "relativeImports": 1294
+    },
+    "logs": [
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-village-portraits/pre-adapter.tap",
+        "sha256": "aba02234e30d4112a772395d1a462d80e9fc0d86e314261d682b05aa44462690",
+        "bytes": 36758,
+        "summary": {
+          "tests": "117",
+          "pass": "109",
+          "fail": "8",
+          "cancelled": "0",
+          "skipped": "0",
+          "todo": "0",
+          "duration_ms": "11744.287866"
+        },
+        "execution": "Peer-owned run; reviewed by reading exact log, not rerun"
+      },
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-village-portraits/focused-first.tap",
+        "sha256": "b8287ebcb45bbd5267df98308e1d9df730cb8bf0e231c65c982644b761b6bcf0",
+        "bytes": 3173,
+        "summary": {
+          "tests": "11",
+          "pass": "11",
+          "fail": "0",
+          "cancelled": "0",
+          "skipped": "0",
+          "todo": "0",
+          "duration_ms": "2103.635742"
+        },
+        "execution": "Peer-owned run; reviewed by reading exact log, not rerun"
+      },
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-village-portraits/affected-final.tap",
+        "sha256": "820088547f015ac84fcefbb3fe195a2b7ae05a21b82fd8522ac275e9ecbea07e",
+        "bytes": 37041,
+        "summary": {
+          "tests": "128",
+          "pass": "128",
+          "fail": "0",
+          "cancelled": "0",
+          "skipped": "0",
+          "todo": "0",
+          "duration_ms": "15261.975813"
+        },
+        "execution": "Peer-owned run; reviewed by reading exact log, not rerun"
+      },
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-village-portraits/focused-guard-final.tap",
+        "sha256": "c7dfdd2030b5e262e10a285b6ce285303ced7cf0439324b33ab36d9803f83baa",
+        "bytes": 3413,
+        "summary": {
+          "tests": "12",
+          "pass": "12",
+          "fail": "0",
+          "cancelled": "0",
+          "skipped": "0",
+          "todo": "0",
+          "duration_ms": "2774.595289"
+        },
+        "execution": "Peer-owned run; reviewed by reading exact log, not rerun"
+      },
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-village-portraits/affected-guard-final.tap",
+        "sha256": "758cd9dae23ec5c3e7e935f03797079eef41963c2ec76b64cee56258d71fd436",
+        "bytes": 37277,
+        "summary": {
+          "tests": "129",
+          "pass": "129",
+          "fail": "0",
+          "cancelled": "0",
+          "skipped": "0",
+          "todo": "0",
+          "duration_ms": "10723.178037"
+        },
+        "execution": "Peer-owned run; reviewed by reading exact log, not rerun"
+      },
+      {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-village-portraits/lint-guard-final.log",
+        "sha256": "675e48fdc8a94e3da0ad1f9390512730d54e1b9224fe91b8b0ebf01c10fbaf11",
+        "bytes": 286,
+        "summary": {},
+        "execution": "Peer-owned run; reviewed by reading exact log, not rerun"
+      }
+    ]
+  },
+  "independentProofs": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r21-village-portraits/INDEPENDENT_CATALOG_COMPARISON.json",
+      "sha256": "64146eba0d50ff7bc05592c61315b4e7a0726a256a045a2212cc2248578a739c",
+      "bytes": 2975
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r21-village-portraits/INDEPENDENT_ASSET_DECODE.json",
+      "sha256": "8278625eb28bb873e9880725b0cdaa55b7bf0c7a5e1f0f6e9b75f06e7e9e0399",
+      "bytes": 2385
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r21-village-portraits/PRE_ART_FIXTURE_BINDING.json",
+      "sha256": "604f85bece653ee6014231c96e75e0856e6939d30ebd66042410636ad341c8cd",
+      "bytes": 963
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r21-village-portraits/HISTORICAL_ADAPTER_PRESERVATION.json",
+      "sha256": "eadf15981f84e5cda88a8d9973bce0085118c1a7e2dad051dea9ad1277b167fd",
+      "bytes": 2030
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r21-village-portraits/GUARD_COUNTEREXAMPLES_FIRST.json",
+      "sha256": "b3cfa3f220b0177073e87f70e202ead88405d51df203d7026b08246c05659ef0",
+      "bytes": 1003
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/r21-village-portraits/GUARD_COUNTEREXAMPLES_FIXED.json",
+      "sha256": "1b004dcc90a5d6e339fe081f9b533526d9ddf4ff39e1ea5565d251766dbb68ea",
+      "bytes": 946
+    }
+  ],
+  "visualReview": {
+    "owner": "root",
+    "path": "/workspace/scratch/1f6a0ee39d00/site-village-portraits-r21/docs/master-v32/evidence/r21-village-portraits/ROOT_VISUAL_REVIEW.json",
+    "sha256": "3877d9acd13afaf3efeec91f28a486bb7d71850ac4c61ba70fcae3a1389231a6",
+    "status": "SCOPED_VISUAL_PASS",
+    "notRepeatedByThisReviewer": true
+  },
+  "findings": [],
+  "limitations": [
+    "This is a four-NPC art component; it does not certify200unique NPC portraits.",
+    "Independent source/catalog/asset checks and four bounded malformed-input replays only; no fullsuite or canonical trace rerun by this reviewer.",
+    "Actual browser/image-network fallback and integrated PWA/cache verification remain root/release gates. Existing lifecycle implementation is byte-preserved and its meaningful focused mock tests were source-reviewed.",
+    "No player data, DB writes, code edits in peer checkout, publication, or remote mutation by this reviewer."
+  ],
+  "releaseStatus": "NOT_RELEASED"
+}

@@ -1,0 +1,4493 @@
+{
+  "sourceSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "sourceRegion": {
+    "id": "ember",
+    "name": "Xích Viêm Sơn Mạch",
+    "stage": 13,
+    "density": 1.49,
+    "resource": "mat09",
+    "icon": "flame",
+    "desc": "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc.",
+    "realm": 4,
+    "danger": 5,
+    "eliteChance": 0.188,
+    "hiddenChance": 0.0192,
+    "enemies": [
+      "cinderskink",
+      "basaltguard",
+      "sulfurwasp",
+      "coalsmith",
+      "magmastag",
+      "ember_normal_3",
+      "ember_normal_4",
+      "ember_normal_5",
+      "ember_normal_6",
+      "ember_normal_7",
+      "ember_normal_8",
+      "ember_normal_9",
+      "ember_normal_10",
+      "ember_normal_11",
+      "ember_normal_12",
+      "ember_normal_13",
+      "ember_elite_1",
+      "ember_elite_2",
+      "ember_elite_3",
+      "ember_elite_4",
+      "ember_leader_1"
+    ],
+    "boss": "firedragon",
+    "hidden": "furnacebird",
+    "masterEnemies": [
+      "master.enemy.ember.iron",
+      "master.enemy.ember.ember",
+      "master.enemy.ember.shade",
+      "master.enemy.ember.bloom",
+      "master.enemy.ember.seal",
+      "master.enemy.ember.war"
+    ]
+  },
+  "counts": {
+    "side": 30,
+    "npc": 18,
+    "trials": 10,
+    "main": 20
+  },
+  "rows": [
+    {
+      "quest": {
+        "id": "master.quest.04.side.01",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Đường thuốc bình yên · Xích Viêm Sơn Mạch",
+        "event": "npcTalked",
+        "targetId": "master.npc.ember.guide",
+        "goal": 1,
+        "npcId": "master.npc.ember.guide",
+        "prerequisite": "v31.quest.04.01",
+        "rewardStones": 20,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.01"
+      },
+      "target": {
+        "id": "master.npc.ember.guide",
+        "nameVi": "Viêm An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 4,
+        "areaId": "master.area.ember.road",
+        "realmGate": 13,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.ember.guide",
+        "dialogue": [
+          "Dẫn đường Viêm An tại Lối Hắc Nham: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.ember.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.ember.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.02",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Tin từ bến dịch · Xích Viêm Sơn Mạch",
+        "event": "areaEntered",
+        "targetId": "master.area.ember.road",
+        "goal": 1,
+        "npcId": "master.npc.ember.scout",
+        "prerequisite": "master.quest.04.side.01",
+        "rewardStones": 20,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.02"
+      },
+      "target": {
+        "id": "master.area.ember.road",
+        "name": "Lối Hắc Nham",
+        "stage": 13,
+        "density": 1.46,
+        "resource": "mat09",
+        "icon": "compass",
+        "desc": "Lối Hắc Nham thuộc Xích Viêm Sơn Mạch. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+        "realm": 4,
+        "danger": 5,
+        "eliteChance": 0.188,
+        "hiddenChance": 0.0192,
+        "enemies": [
+          "cinderskink",
+          "basaltguard",
+          "sulfurwasp",
+          "coalsmith",
+          "magmastag",
+          "ember_normal_3",
+          "ember_normal_4",
+          "ember_normal_5",
+          "ember_normal_6",
+          "ember_normal_7",
+          "ember_normal_8",
+          "ember_normal_9",
+          "ember_normal_10",
+          "ember_normal_11",
+          "ember_normal_12",
+          "ember_normal_13",
+          "ember_elite_1",
+          "ember_elite_2",
+          "ember_elite_3",
+          "ember_elite_4",
+          "ember_leader_1",
+          "master.enemy.ember.iron",
+          "master.enemy.ember.ember",
+          "master.enemy.ember.shade",
+          "master.enemy.ember.bloom",
+          "master.enemy.ember.seal",
+          "master.enemy.ember.war"
+        ],
+        "boss": "firedragon",
+        "hidden": "furnacebird",
+        "masterEnemies": [
+          "master.enemy.ember.iron",
+          "master.enemy.ember.ember",
+          "master.enemy.ember.shade",
+          "master.enemy.ember.bloom",
+          "master.enemy.ember.seal",
+          "master.enemy.ember.war"
+        ],
+        "parentId": "ember",
+        "districtType": "road",
+        "assetId": "area:master.area.ember.road",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "ember",
+          "minStage": 13
+        },
+        "requiresQuest": "v31.quest.04.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.03",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Người gác lối về · Xích Viêm Sơn Mạch",
+        "event": "enemyDefeated",
+        "targetId": "magmastag",
+        "goal": 2,
+        "npcId": "master.npc.ember.courier",
+        "prerequisite": "master.quest.04.side.02",
+        "rewardStones": 20,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.03"
+      },
+      "target": {
+        "id": "magmastag",
+        "name": "Nham Lộc Liệt Giác",
+        "desc": "Sừng hươu đâm thủng vỏ đá, tuôn lên mạch nhiệt dưới chân đối thủ.",
+        "area": "ember",
+        "stage": 15,
+        "kind": "Linh thú hoang dã",
+        "rank": "leader",
+        "element": "hoa",
+        "icon": "flame",
+        "color": "red",
+        "hp": 510,
+        "mp": 106,
+        "atk": 65,
+        "def": 25,
+        "speed": 19,
+        "skills": [
+          "focus",
+          "stun"
+        ],
+        "stones": 52,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 52,
+            "max": 52,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 61,
+            "max": 80,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat09",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "mpPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.48,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat14",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "beastCore",
+            "min": 1,
+            "max": 1,
+            "chance": 0.45,
+            "rarity": 2,
+            "condition": "win"
+          }
+        ]
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.04",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Dấu thú bên đường · Xích Viêm Sơn Mạch",
+        "event": "deliverItems",
+        "targetId": "mat09",
+        "goal": 1,
+        "npcId": "master.npc.ember.guard",
+        "prerequisite": "master.quest.04.side.03",
+        "rewardStones": 9,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.04"
+      },
+      "target": {
+        "id": "mat09",
+        "name": "Hàn Ngọc Thô",
+        "category": "ore",
+        "desc": "Đá ngọc trắng đục khai thác ở đáy khe băng.",
+        "rarity": 2,
+        "price": 7,
+        "buy": 22,
+        "icon": "gem",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.05",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Đơn dược điền · Xích Viêm Sơn Mạch",
+        "event": "trialCompleted",
+        "targetId": "master.trial.ember.scout",
+        "goal": 1,
+        "npcId": "master.npc.ember.herbalist",
+        "prerequisite": "master.quest.04.side.04",
+        "rewardStones": 20,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.05"
+      },
+      "target": {
+        "id": "master.trial.ember.scout",
+        "nameVi": "Khai lộ · Xích Viêm Sơn Mạch",
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "master.area.ember.road",
+        "enemyId": "master.enemy.ember.iron",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "",
+        "desc": "Thắng Thiết Vệ Xích Viêm Sơn Mạch tại Lối Hắc Nham.",
+        "rewardStones": 47,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:ember:scout"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.06",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Thuốc cho khách lữ hành · Xích Viêm Sơn Mạch",
+        "event": "npcTalked",
+        "targetId": "master.npc.ember.scribe",
+        "goal": 1,
+        "npcId": "master.npc.ember.gardener",
+        "prerequisite": "master.quest.04.side.05",
+        "rewardStones": 20,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.06"
+      },
+      "target": {
+        "id": "master.npc.ember.scribe",
+        "nameVi": "Viêm Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 4,
+        "areaId": "master.area.ember.ruins",
+        "realmGate": 13,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.ember.scribe",
+        "dialogue": [
+          "Người chép bia Viêm Văn tại Lò Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.ember.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.ember.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.07",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Ghi chú người hái thuốc · Xích Viêm Sơn Mạch",
+        "event": "npcTalked",
+        "targetId": "master.npc.ember.physician",
+        "goal": 1,
+        "npcId": "master.npc.ember.physician",
+        "prerequisite": "v31.quest.04.01",
+        "rewardStones": 21,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.07"
+      },
+      "target": {
+        "id": "master.npc.ember.physician",
+        "nameVi": "Viêm Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 4,
+        "areaId": "master.area.ember.herbal",
+        "realmGate": 13,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.ember.physician",
+        "dialogue": [
+          "Y sư Viêm Tâm tại Vườn Xích Chi: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.ember.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.ember.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.08",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Dập ổ thú phá vườn · Xích Viêm Sơn Mạch",
+        "event": "areaEntered",
+        "targetId": "master.area.ember.herbal",
+        "goal": 1,
+        "npcId": "master.npc.ember.alchemist",
+        "prerequisite": "master.quest.04.side.07",
+        "rewardStones": 21,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.08"
+      },
+      "target": {
+        "id": "master.area.ember.herbal",
+        "name": "Vườn Xích Chi",
+        "stage": 13,
+        "density": 1.55,
+        "resource": "mat09",
+        "icon": "leaf",
+        "desc": "Vườn Xích Chi thuộc Xích Viêm Sơn Mạch. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+        "realm": 4,
+        "danger": 5,
+        "eliteChance": 0.188,
+        "hiddenChance": 0.0192,
+        "enemies": [
+          "cinderskink",
+          "basaltguard",
+          "sulfurwasp",
+          "coalsmith",
+          "magmastag",
+          "ember_normal_3",
+          "ember_normal_4",
+          "ember_normal_5",
+          "ember_normal_6",
+          "ember_normal_7",
+          "ember_normal_8",
+          "ember_normal_9",
+          "ember_normal_10",
+          "ember_normal_11",
+          "ember_normal_12",
+          "ember_normal_13",
+          "ember_elite_1",
+          "ember_elite_2",
+          "ember_elite_3",
+          "ember_elite_4",
+          "ember_leader_1",
+          "master.enemy.ember.iron",
+          "master.enemy.ember.ember",
+          "master.enemy.ember.shade",
+          "master.enemy.ember.bloom",
+          "master.enemy.ember.seal",
+          "master.enemy.ember.war"
+        ],
+        "boss": "firedragon",
+        "hidden": "furnacebird",
+        "masterEnemies": [
+          "master.enemy.ember.iron",
+          "master.enemy.ember.ember",
+          "master.enemy.ember.shade",
+          "master.enemy.ember.bloom",
+          "master.enemy.ember.seal",
+          "master.enemy.ember.war"
+        ],
+        "parentId": "ember",
+        "districtType": "herbal",
+        "assetId": "area:master.area.ember.herbal",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "ember",
+          "minStage": 13
+        },
+        "requiresQuest": "v31.quest.04.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.09",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Vật tư mở hầm · Xích Viêm Sơn Mạch",
+        "event": "enemyDefeated",
+        "targetId": "ember_normal_4",
+        "goal": 3,
+        "npcId": "master.npc.ember.miner",
+        "prerequisite": "master.quest.04.side.08",
+        "rewardStones": 21,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.09"
+      },
+      "target": {
+        "id": "ember_normal_4",
+        "name": "Lôi Điểu Xích Viêm",
+        "desc": "Hỗ trợ sống tại Xích Viêm Sơn Mạch.",
+        "area": "ember",
+        "stage": 13,
+        "kind": "Khôi lỗi",
+        "rank": "normal",
+        "element": "tho",
+        "icon": "mountain",
+        "color": "purple",
+        "hp": 341,
+        "mp": 73,
+        "atk": 15,
+        "def": 21,
+        "speed": 15,
+        "skills": [
+          "shield",
+          "fortify"
+        ],
+        "stones": 18,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 18,
+            "max": 18,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 29,
+            "max": 38,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat09",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "clearPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat11",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          }
+        ],
+        "role": "support"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.10",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Ánh lửa lò rèn · Xích Viêm Sơn Mạch",
+        "event": "deliverItems",
+        "targetId": "mat09",
+        "goal": 2,
+        "npcId": "master.npc.ember.smith",
+        "prerequisite": "master.quest.04.side.09",
+        "rewardStones": 9,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.10"
+      },
+      "target": {
+        "id": "mat09",
+        "name": "Hàn Ngọc Thô",
+        "category": "ore",
+        "desc": "Đá ngọc trắng đục khai thác ở đáy khe băng.",
+        "rarity": 2,
+        "price": 7,
+        "buy": 22,
+        "icon": "gem",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.11",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Vân quặng cổ · Xích Viêm Sơn Mạch",
+        "event": "trialCompleted",
+        "targetId": "master.trial.ember.herb",
+        "goal": 1,
+        "npcId": "master.npc.ember.artisan",
+        "prerequisite": "master.quest.04.side.10",
+        "rewardStones": 21,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.11"
+      },
+      "target": {
+        "id": "master.trial.ember.herb",
+        "nameVi": "Hộ dược · Xích Viêm Sơn Mạch",
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "master.area.ember.herbal",
+        "enemyId": "master.enemy.ember.shade",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.ember.swift",
+        "desc": "Thắng Ảnh Thích Xích Viêm Sơn Mạch tại Vườn Xích Chi.",
+        "rewardStones": 51,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:ember:herb"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.12",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Giữ cửa mạch khoáng · Xích Viêm Sơn Mạch",
+        "event": "npcTalked",
+        "targetId": "master.npc.ember.guide",
+        "goal": 1,
+        "npcId": "master.npc.ember.merchant",
+        "prerequisite": "master.quest.04.side.11",
+        "rewardStones": 21,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.12"
+      },
+      "target": {
+        "id": "master.npc.ember.guide",
+        "nameVi": "Viêm An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 4,
+        "areaId": "master.area.ember.road",
+        "realmGate": 13,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.ember.guide",
+        "dialogue": [
+          "Dẫn đường Viêm An tại Lối Hắc Nham: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.ember.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.ember.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.13",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Bản dập văn bia · Xích Viêm Sơn Mạch",
+        "event": "npcTalked",
+        "targetId": "master.npc.ember.scribe",
+        "goal": 1,
+        "npcId": "master.npc.ember.scribe",
+        "prerequisite": "v31.quest.04.01",
+        "rewardStones": 22,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.13"
+      },
+      "target": {
+        "id": "master.npc.ember.scribe",
+        "nameVi": "Viêm Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 4,
+        "areaId": "master.area.ember.ruins",
+        "realmGate": 13,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.ember.scribe",
+        "dialogue": [
+          "Người chép bia Viêm Văn tại Lò Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.ember.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.ember.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.14",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Dấu ấn lưu lạc · Xích Viêm Sơn Mạch",
+        "event": "areaEntered",
+        "targetId": "master.area.ember.mine",
+        "goal": 1,
+        "npcId": "master.npc.ember.keeper",
+        "prerequisite": "master.quest.04.side.13",
+        "rewardStones": 22,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.14"
+      },
+      "target": {
+        "id": "master.area.ember.mine",
+        "name": "Mạch Lưu Hỏa",
+        "stage": 13,
+        "density": 1.52,
+        "resource": "mat09",
+        "icon": "gem",
+        "desc": "Mạch Lưu Hỏa thuộc Xích Viêm Sơn Mạch. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+        "realm": 4,
+        "danger": 5,
+        "eliteChance": 0.188,
+        "hiddenChance": 0.0192,
+        "enemies": [
+          "cinderskink",
+          "basaltguard",
+          "sulfurwasp",
+          "coalsmith",
+          "magmastag",
+          "ember_normal_3",
+          "ember_normal_4",
+          "ember_normal_5",
+          "ember_normal_6",
+          "ember_normal_7",
+          "ember_normal_8",
+          "ember_normal_9",
+          "ember_normal_10",
+          "ember_normal_11",
+          "ember_normal_12",
+          "ember_normal_13",
+          "ember_elite_1",
+          "ember_elite_2",
+          "ember_elite_3",
+          "ember_elite_4",
+          "ember_leader_1",
+          "master.enemy.ember.iron",
+          "master.enemy.ember.ember",
+          "master.enemy.ember.shade",
+          "master.enemy.ember.bloom",
+          "master.enemy.ember.seal",
+          "master.enemy.ember.war"
+        ],
+        "boss": "firedragon",
+        "hidden": "furnacebird",
+        "masterEnemies": [
+          "master.enemy.ember.iron",
+          "master.enemy.ember.ember",
+          "master.enemy.ember.shade",
+          "master.enemy.ember.bloom",
+          "master.enemy.ember.seal",
+          "master.enemy.ember.war"
+        ],
+        "parentId": "ember",
+        "districtType": "mine",
+        "assetId": "area:master.area.ember.mine",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "ember",
+          "minStage": 13
+        },
+        "requiresQuest": "v31.quest.04.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.15",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Lời chép sử quan · Xích Viêm Sơn Mạch",
+        "event": "enemyDefeated",
+        "targetId": "ember_normal_6",
+        "goal": 4,
+        "npcId": "master.npc.ember.historian",
+        "prerequisite": "master.quest.04.side.14",
+        "rewardStones": 22,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.15"
+      },
+      "target": {
+        "id": "ember_normal_6",
+        "name": "Lang Xích Viêm",
+        "desc": "Pháp công sống tại Xích Viêm Sơn Mạch.",
+        "area": "ember",
+        "stage": 13,
+        "kind": "Yêu thú",
+        "rank": "normal",
+        "element": "hoa",
+        "icon": "flame",
+        "color": "red",
+        "hp": 168,
+        "mp": 82,
+        "atk": 37,
+        "def": 10,
+        "speed": 22,
+        "skills": [
+          "ember"
+        ],
+        "stones": 18,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 18,
+            "max": 18,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 29,
+            "max": 38,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat09",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "guardPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat10",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "mage"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.16",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Canh di tích · Xích Viêm Sơn Mạch",
+        "event": "deliverItems",
+        "targetId": "mat09",
+        "goal": 3,
+        "npcId": "master.npc.ember.ritualist",
+        "prerequisite": "master.quest.04.side.15",
+        "rewardStones": 9,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.16"
+      },
+      "target": {
+        "id": "mat09",
+        "name": "Hàn Ngọc Thô",
+        "category": "ore",
+        "desc": "Đá ngọc trắng đục khai thác ở đáy khe băng.",
+        "rarity": 2,
+        "price": 7,
+        "buy": 22,
+        "icon": "gem",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.17",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Lộ trình vân du · Xích Viêm Sơn Mạch",
+        "event": "trialCompleted",
+        "targetId": "master.trial.ember.ore",
+        "goal": 1,
+        "npcId": "master.npc.ember.wanderer",
+        "prerequisite": "master.quest.04.side.16",
+        "rewardStones": 22,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.17"
+      },
+      "target": {
+        "id": "master.trial.ember.ore",
+        "nameVi": "Trấn mạch · Xích Viêm Sơn Mạch",
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "master.area.ember.mine",
+        "enemyId": "master.enemy.ember.seal",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.ember.clear",
+        "desc": "Thắng Phong Ấn Sứ Xích Viêm Sơn Mạch tại Mạch Lưu Hỏa.",
+        "rewardStones": 55,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:ember:ore"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.18",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Lời hẹn trưởng lão · Xích Viêm Sơn Mạch",
+        "event": "npcTalked",
+        "targetId": "master.npc.ember.physician",
+        "goal": 1,
+        "npcId": "master.npc.ember.elder",
+        "prerequisite": "master.quest.04.side.17",
+        "rewardStones": 22,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.18"
+      },
+      "target": {
+        "id": "master.npc.ember.physician",
+        "nameVi": "Viêm Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 4,
+        "areaId": "master.area.ember.herbal",
+        "realmGate": 13,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.ember.physician",
+        "dialogue": [
+          "Y sư Viêm Tâm tại Vườn Xích Chi: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.ember.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.ember.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.19",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Vật tư tuần vệ · Xích Viêm Sơn Mạch",
+        "event": "npcTalked",
+        "targetId": "master.npc.ember.guide",
+        "goal": 1,
+        "npcId": "master.npc.ember.guide",
+        "prerequisite": "v31.quest.04.01",
+        "rewardStones": 23,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.19"
+      },
+      "target": {
+        "id": "master.npc.ember.guide",
+        "nameVi": "Viêm An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 4,
+        "areaId": "master.area.ember.road",
+        "realmGate": 13,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.ember.guide",
+        "dialogue": [
+          "Dẫn đường Viêm An tại Lối Hắc Nham: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.ember.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.ember.guide"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.20",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Nguồn nước dược điền · Xích Viêm Sơn Mạch",
+        "event": "areaEntered",
+        "targetId": "master.area.ember.ruins",
+        "goal": 1,
+        "npcId": "master.npc.ember.scout",
+        "prerequisite": "master.quest.04.side.19",
+        "rewardStones": 23,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.20"
+      },
+      "target": {
+        "id": "master.area.ember.ruins",
+        "name": "Lò Cổ",
+        "stage": 13,
+        "density": 1.579,
+        "resource": "mat09",
+        "icon": "scroll",
+        "desc": "Lò Cổ thuộc Xích Viêm Sơn Mạch. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+        "realm": 4,
+        "danger": 5,
+        "eliteChance": 0.188,
+        "hiddenChance": 0.0192,
+        "enemies": [
+          "cinderskink",
+          "basaltguard",
+          "sulfurwasp",
+          "coalsmith",
+          "magmastag",
+          "ember_normal_3",
+          "ember_normal_4",
+          "ember_normal_5",
+          "ember_normal_6",
+          "ember_normal_7",
+          "ember_normal_8",
+          "ember_normal_9",
+          "ember_normal_10",
+          "ember_normal_11",
+          "ember_normal_12",
+          "ember_normal_13",
+          "ember_elite_1",
+          "ember_elite_2",
+          "ember_elite_3",
+          "ember_elite_4",
+          "ember_leader_1",
+          "master.enemy.ember.iron",
+          "master.enemy.ember.ember",
+          "master.enemy.ember.shade",
+          "master.enemy.ember.bloom",
+          "master.enemy.ember.seal",
+          "master.enemy.ember.war"
+        ],
+        "boss": "firedragon",
+        "hidden": "furnacebird",
+        "masterEnemies": [
+          "master.enemy.ember.iron",
+          "master.enemy.ember.ember",
+          "master.enemy.ember.shade",
+          "master.enemy.ember.bloom",
+          "master.enemy.ember.seal",
+          "master.enemy.ember.war"
+        ],
+        "parentId": "ember",
+        "districtType": "ruins",
+        "assetId": "area:master.area.ember.ruins",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "ember",
+          "minStage": 13
+        },
+        "requiresQuest": "v31.quest.04.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.21",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Giao quặng hộ thành · Xích Viêm Sơn Mạch",
+        "event": "enemyDefeated",
+        "targetId": "ember_normal_8",
+        "goal": 5,
+        "npcId": "master.npc.ember.courier",
+        "prerequisite": "master.quest.04.side.20",
+        "rewardStones": 23,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.21"
+      },
+      "target": {
+        "id": "ember_normal_8",
+        "name": "Ưng Xích Viêm",
+        "desc": "Độc công sống tại Xích Viêm Sơn Mạch.",
+        "area": "ember",
+        "stage": 14,
+        "kind": "Dã thú",
+        "rank": "normal",
+        "element": "moc",
+        "icon": "leaf",
+        "color": "jade",
+        "hp": 214,
+        "mp": 170,
+        "atk": 32,
+        "def": 10,
+        "speed": 19,
+        "skills": [
+          "venom"
+        ],
+        "stones": 19,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 19,
+            "max": 19,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 29,
+            "max": 38,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat09",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "antidote",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat12",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "herb",
+            "min": 1,
+            "max": 2,
+            "chance": 0.42,
+            "rarity": 0,
+            "condition": "win"
+          }
+        ],
+        "role": "poison"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.22",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Ghi dấu bốn phương · Xích Viêm Sơn Mạch",
+        "event": "deliverItems",
+        "targetId": "mat09",
+        "goal": 4,
+        "npcId": "master.npc.ember.guard",
+        "prerequisite": "master.quest.04.side.21",
+        "rewardStones": 9,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.22"
+      },
+      "target": {
+        "id": "mat09",
+        "name": "Hàn Ngọc Thô",
+        "category": "ore",
+        "desc": "Đá ngọc trắng đục khai thác ở đáy khe băng.",
+        "rarity": 2,
+        "price": 7,
+        "buy": 22,
+        "icon": "gem",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.23",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Chuyến thư cuối ngày · Xích Viêm Sơn Mạch",
+        "event": "trialCompleted",
+        "targetId": "master.trial.ember.tablet",
+        "goal": 1,
+        "npcId": "master.npc.ember.herbalist",
+        "prerequisite": "master.quest.04.side.22",
+        "rewardStones": 23,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.23"
+      },
+      "target": {
+        "id": "master.trial.ember.tablet",
+        "nameVi": "Đọc chiến bia · Xích Viêm Sơn Mạch",
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "master.area.ember.ruins",
+        "enemyId": "cinderskink",
+        "count": 1,
+        "timeMs": 90000,
+        "condition": "win",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.ember.guard",
+        "desc": "Thắng Thằn Lằn Tàn Lửa tại Lò Cổ.",
+        "rewardStones": 59,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:ember:tablet"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.24",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Hộ vệ thợ mỏ · Xích Viêm Sơn Mạch",
+        "event": "npcTalked",
+        "targetId": "master.npc.ember.scribe",
+        "goal": 1,
+        "npcId": "master.npc.ember.gardener",
+        "prerequisite": "master.quest.04.side.23",
+        "rewardStones": 23,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.24"
+      },
+      "target": {
+        "id": "master.npc.ember.scribe",
+        "nameVi": "Viêm Văn",
+        "title": "Người chép bia",
+        "role": "scribe",
+        "realm": 4,
+        "areaId": "master.area.ember.ruins",
+        "realmGate": 13,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.ember.scribe",
+        "dialogue": [
+          "Người chép bia Viêm Văn tại Lò Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+          "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.ember.ruins"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.ember.scribe"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.25",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Dược liệu cứu thương · Xích Viêm Sơn Mạch",
+        "event": "npcTalked",
+        "targetId": "master.npc.ember.physician",
+        "goal": 1,
+        "npcId": "master.npc.ember.physician",
+        "prerequisite": "v31.quest.04.01",
+        "rewardStones": 24,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.25"
+      },
+      "target": {
+        "id": "master.npc.ember.physician",
+        "nameVi": "Viêm Tâm",
+        "title": "Y sư",
+        "role": "physician",
+        "realm": 4,
+        "areaId": "master.area.ember.herbal",
+        "realmGate": 13,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.ember.physician",
+        "dialogue": [
+          "Y sư Viêm Tâm tại Vườn Xích Chi: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+          "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.ember.herbal"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.ember.physician"
+          }
+        ],
+        "costs": {}
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.26",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Bổ sung kho vật tư · Xích Viêm Sơn Mạch",
+        "event": "areaEntered",
+        "targetId": "master.area.ember.road",
+        "goal": 1,
+        "npcId": "master.npc.ember.alchemist",
+        "prerequisite": "master.quest.04.side.25",
+        "rewardStones": 24,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.26"
+      },
+      "target": {
+        "id": "master.area.ember.road",
+        "name": "Lối Hắc Nham",
+        "stage": 13,
+        "density": 1.46,
+        "resource": "mat09",
+        "icon": "compass",
+        "desc": "Lối Hắc Nham thuộc Xích Viêm Sơn Mạch. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+        "realm": 4,
+        "danger": 5,
+        "eliteChance": 0.188,
+        "hiddenChance": 0.0192,
+        "enemies": [
+          "cinderskink",
+          "basaltguard",
+          "sulfurwasp",
+          "coalsmith",
+          "magmastag",
+          "ember_normal_3",
+          "ember_normal_4",
+          "ember_normal_5",
+          "ember_normal_6",
+          "ember_normal_7",
+          "ember_normal_8",
+          "ember_normal_9",
+          "ember_normal_10",
+          "ember_normal_11",
+          "ember_normal_12",
+          "ember_normal_13",
+          "ember_elite_1",
+          "ember_elite_2",
+          "ember_elite_3",
+          "ember_elite_4",
+          "ember_leader_1",
+          "master.enemy.ember.iron",
+          "master.enemy.ember.ember",
+          "master.enemy.ember.shade",
+          "master.enemy.ember.bloom",
+          "master.enemy.ember.seal",
+          "master.enemy.ember.war"
+        ],
+        "boss": "firedragon",
+        "hidden": "furnacebird",
+        "masterEnemies": [
+          "master.enemy.ember.iron",
+          "master.enemy.ember.ember",
+          "master.enemy.ember.shade",
+          "master.enemy.ember.bloom",
+          "master.enemy.ember.seal",
+          "master.enemy.ember.war"
+        ],
+        "parentId": "ember",
+        "districtType": "road",
+        "assetId": "area:master.area.ember.road",
+        "balanceVersion": 1,
+        "requirements": {
+          "parentArea": "ember",
+          "minStage": 13
+        },
+        "requiresQuest": "v31.quest.04.01"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.27",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Tin báo biên lộ · Xích Viêm Sơn Mạch",
+        "event": "enemyDefeated",
+        "targetId": "ember_normal_10",
+        "goal": 6,
+        "npcId": "master.npc.ember.miner",
+        "prerequisite": "master.quest.04.side.26",
+        "rewardStones": 24,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.27"
+      },
+      "target": {
+        "id": "ember_normal_10",
+        "name": "Thiết Giáp Trùng Xích Viêm",
+        "desc": "Hồi phục sống tại Xích Viêm Sơn Mạch.",
+        "area": "ember",
+        "stage": 13,
+        "kind": "Khôi lỗi",
+        "rank": "normal",
+        "element": "tho",
+        "icon": "mountain",
+        "color": "purple",
+        "hp": 290,
+        "mp": 73,
+        "atk": 12,
+        "def": 21,
+        "speed": 15,
+        "skills": [
+          "mend",
+          "fortify"
+        ],
+        "stones": 18,
+        "loot": [
+          {
+            "id": "stones",
+            "min": 18,
+            "max": 18,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "qi",
+            "min": 29,
+            "max": 38,
+            "chance": 1,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat09",
+            "min": 1,
+            "max": 2,
+            "chance": 0.38,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "clearPill",
+            "min": 1,
+            "max": 1,
+            "chance": 0.16,
+            "rarity": 1,
+            "condition": "win"
+          },
+          {
+            "id": "gear",
+            "min": 1,
+            "max": 1,
+            "chance": 0.17,
+            "rarity": 0,
+            "condition": "win"
+          },
+          {
+            "id": "mat11",
+            "min": 1,
+            "max": 1,
+            "chance": 0.25,
+            "rarity": 1,
+            "condition": "win"
+          }
+        ],
+        "role": "healer"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.28",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Dấu tích được nối lại · Xích Viêm Sơn Mạch",
+        "event": "deliverItems",
+        "targetId": "mat09",
+        "goal": 5,
+        "npcId": "master.npc.ember.smith",
+        "prerequisite": "master.quest.04.side.27",
+        "rewardStones": 9,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.28"
+      },
+      "target": {
+        "id": "mat09",
+        "name": "Hàn Ngọc Thô",
+        "category": "ore",
+        "desc": "Đá ngọc trắng đục khai thác ở đáy khe băng.",
+        "rarity": 2,
+        "price": 7,
+        "buy": 22,
+        "icon": "gem",
+        "color": "gold",
+        "cooldown": 0,
+        "duration": 0,
+        "effect": null,
+        "magnitude": 0,
+        "maxStackEffect": 1
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.29",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Khảo nghiệm địa phương · Xích Viêm Sơn Mạch",
+        "event": "trialCompleted",
+        "targetId": "master.trial.ember.route",
+        "goal": 1,
+        "npcId": "master.npc.ember.artisan",
+        "prerequisite": "master.quest.04.side.28",
+        "rewardStones": 24,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.29"
+      },
+      "target": {
+        "id": "master.trial.ember.route",
+        "nameVi": "Tuần bốn lối · Xích Viêm Sơn Mạch",
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "master.area.ember.road",
+        "enemyId": "sulfurwasp",
+        "count": 1,
+        "timeMs": 75000,
+        "condition": "time",
+        "version": 1,
+        "status": "active",
+        "prerequisite": "master.trial.ember.seal",
+        "desc": "Thắng Phong Châm Lưu Hoàng tại Lối Hắc Nham trong 75 giây.",
+        "rewardStones": 63,
+        "repeatPolicy": "replay_no_extra_reward",
+        "assetId": "trial:ember:route"
+      }
+    },
+    {
+      "quest": {
+        "id": "master.quest.04.side.30",
+        "kind": "side",
+        "chapter": 4,
+        "realm": 4,
+        "realmGate": 13,
+        "areaId": "ember",
+        "nameVi": "Tạ ơn người giữ vùng · Xích Viêm Sơn Mạch",
+        "event": "npcTalked",
+        "targetId": "master.npc.ember.guide",
+        "goal": 1,
+        "npcId": "master.npc.ember.merchant",
+        "prerequisite": "master.quest.04.side.29",
+        "rewardStones": 24,
+        "repeatPolicy": "once",
+        "version": 1,
+        "status": "active",
+        "balanceVersion": 1,
+        "assetId": "quest:master.quest.04.side.30"
+      },
+      "target": {
+        "id": "master.npc.ember.guide",
+        "nameVi": "Viêm An",
+        "title": "Dẫn đường",
+        "role": "guide",
+        "realm": 4,
+        "areaId": "master.area.ember.road",
+        "realmGate": 13,
+        "owner": "world",
+        "version": 1,
+        "status": "active",
+        "assetId": "npc:master.npc.ember.guide",
+        "dialogue": [
+          "Dẫn đường Viêm An tại Lối Hắc Nham: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+          "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+        ],
+        "requirements": {
+          "areaId": "master.area.ember.road"
+        },
+        "effects": [
+          {
+            "type": "dialogue",
+            "event": "npcTalked",
+            "targetId": "master.npc.ember.guide"
+          }
+        ],
+        "costs": {}
+      }
+    }
+  ],
+  "npcs": [
+    {
+      "id": "master.npc.ember.guide",
+      "nameVi": "Viêm An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 4,
+      "areaId": "master.area.ember.road",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.guide",
+      "dialogue": [
+        "Dẫn đường Viêm An tại Lối Hắc Nham: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.scout",
+      "nameVi": "Viêm Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 4,
+      "areaId": "master.area.ember.road",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.scout",
+      "dialogue": [
+        "Trinh sát Viêm Dực tại Lối Hắc Nham: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.courier",
+      "nameVi": "Viêm Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 4,
+      "areaId": "master.area.ember.road",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.courier",
+      "dialogue": [
+        "Trạm dịch Viêm Thanh tại Lối Hắc Nham: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.guard",
+      "nameVi": "Viêm Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 4,
+      "areaId": "master.area.ember.road",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.guard",
+      "dialogue": [
+        "Tuần vệ Viêm Khang tại Lối Hắc Nham: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.herbalist",
+      "nameVi": "Viêm Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 4,
+      "areaId": "master.area.ember.herbal",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.herbalist",
+      "dialogue": [
+        "Dược sư Viêm Lan tại Vườn Xích Chi: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.gardener",
+      "nameVi": "Viêm Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 4,
+      "areaId": "master.area.ember.herbal",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.gardener",
+      "dialogue": [
+        "Dược điền Viêm Nhu tại Vườn Xích Chi: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.physician",
+      "nameVi": "Viêm Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 4,
+      "areaId": "master.area.ember.herbal",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.physician",
+      "dialogue": [
+        "Y sư Viêm Tâm tại Vườn Xích Chi: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.alchemist",
+      "nameVi": "Viêm Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 4,
+      "areaId": "master.area.ember.herbal",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.alchemist",
+      "dialogue": [
+        "Đan sư Viêm Đan tại Vườn Xích Chi: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.miner",
+      "nameVi": "Viêm Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 4,
+      "areaId": "master.area.ember.mine",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.miner",
+      "dialogue": [
+        "Thợ mỏ Viêm Sơn tại Mạch Lưu Hỏa: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.smith",
+      "nameVi": "Viêm Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 4,
+      "areaId": "master.area.ember.mine",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.smith",
+      "dialogue": [
+        "Luyện khí sư Viêm Khôi tại Mạch Lưu Hỏa: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.artisan",
+      "nameVi": "Viêm Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 4,
+      "areaId": "master.area.ember.mine",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.artisan",
+      "dialogue": [
+        "Cơ quan sư Viêm Cơ tại Mạch Lưu Hỏa: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.merchant",
+      "nameVi": "Viêm Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 4,
+      "areaId": "master.area.ember.mine",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.merchant",
+      "dialogue": [
+        "Thương nhân Viêm Bảo tại Mạch Lưu Hỏa: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.scribe",
+      "nameVi": "Viêm Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 4,
+      "areaId": "master.area.ember.ruins",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.scribe",
+      "dialogue": [
+        "Người chép bia Viêm Văn tại Lò Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.keeper",
+      "nameVi": "Viêm Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 4,
+      "areaId": "master.area.ember.ruins",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.keeper",
+      "dialogue": [
+        "Người giữ ấn Viêm Ấn tại Lò Cổ: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.historian",
+      "nameVi": "Viêm Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 4,
+      "areaId": "master.area.ember.ruins",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.historian",
+      "dialogue": [
+        "Sử quan Viêm Sử tại Lò Cổ: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.ritualist",
+      "nameVi": "Viêm Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 4,
+      "areaId": "master.area.ember.ruins",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.ritualist",
+      "dialogue": [
+        "Trận sư Viêm Trận tại Lò Cổ: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.wanderer",
+      "nameVi": "Viêm Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 4,
+      "areaId": "master.area.ember.road",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.wanderer",
+      "dialogue": [
+        "Khách vân du Viêm Du tại Lối Hắc Nham: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.elder",
+      "nameVi": "Viêm Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 4,
+      "areaId": "master.area.ember.ruins",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.elder",
+      "dialogue": [
+        "Trưởng lão Viêm Hạc tại Lò Cổ: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.elder"
+        }
+      ],
+      "costs": {}
+    }
+  ],
+  "trials": [
+    {
+      "id": "master.trial.ember.scout",
+      "nameVi": "Khai lộ · Xích Viêm Sơn Mạch",
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "master.area.ember.road",
+      "enemyId": "master.enemy.ember.iron",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "",
+      "desc": "Thắng Thiết Vệ Xích Viêm Sơn Mạch tại Lối Hắc Nham.",
+      "rewardStones": 47,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:ember:scout"
+    },
+    {
+      "id": "master.trial.ember.swift",
+      "nameVi": "Tiên phong · Xích Viêm Sơn Mạch",
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "master.area.ember.road",
+      "enemyId": "master.enemy.ember.ember",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.ember.scout",
+      "desc": "Thắng Viêm Sư Xích Viêm Sơn Mạch tại Lối Hắc Nham trong 60 giây.",
+      "rewardStones": 49,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:ember:swift"
+    },
+    {
+      "id": "master.trial.ember.herb",
+      "nameVi": "Hộ dược · Xích Viêm Sơn Mạch",
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "master.area.ember.herbal",
+      "enemyId": "master.enemy.ember.shade",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.ember.swift",
+      "desc": "Thắng Ảnh Thích Xích Viêm Sơn Mạch tại Vườn Xích Chi.",
+      "rewardStones": 51,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:ember:herb"
+    },
+    {
+      "id": "master.trial.ember.clear",
+      "nameVi": "Thanh độc · Xích Viêm Sơn Mạch",
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "master.area.ember.herbal",
+      "enemyId": "master.enemy.ember.bloom",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.ember.herb",
+      "desc": "Thắng Dược Linh Xích Viêm Sơn Mạch tại Vườn Xích Chi trong 75 giây.",
+      "rewardStones": 53,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:ember:clear"
+    },
+    {
+      "id": "master.trial.ember.ore",
+      "nameVi": "Trấn mạch · Xích Viêm Sơn Mạch",
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "master.area.ember.mine",
+      "enemyId": "master.enemy.ember.seal",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.ember.clear",
+      "desc": "Thắng Phong Ấn Sứ Xích Viêm Sơn Mạch tại Mạch Lưu Hỏa.",
+      "rewardStones": 55,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:ember:ore"
+    },
+    {
+      "id": "master.trial.ember.guard",
+      "nameVi": "Hộ khoáng · Xích Viêm Sơn Mạch",
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "master.area.ember.mine",
+      "enemyId": "master.enemy.ember.war",
+      "count": 1,
+      "timeMs": 60000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.ember.ore",
+      "desc": "Thắng Chiến Hồn Xích Viêm Sơn Mạch tại Mạch Lưu Hỏa trong 60 giây.",
+      "rewardStones": 57,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:ember:guard"
+    },
+    {
+      "id": "master.trial.ember.tablet",
+      "nameVi": "Đọc chiến bia · Xích Viêm Sơn Mạch",
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "master.area.ember.ruins",
+      "enemyId": "cinderskink",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.ember.guard",
+      "desc": "Thắng Thằn Lằn Tàn Lửa tại Lò Cổ.",
+      "rewardStones": 59,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:ember:tablet"
+    },
+    {
+      "id": "master.trial.ember.seal",
+      "nameVi": "Giữ pháp ấn · Xích Viêm Sơn Mạch",
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "master.area.ember.ruins",
+      "enemyId": "basaltguard",
+      "count": 1,
+      "timeMs": 45000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.ember.tablet",
+      "desc": "Thắng Khôi Lỗi Huyền Nham tại Lò Cổ trong 45 giây.",
+      "rewardStones": 61,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:ember:seal"
+    },
+    {
+      "id": "master.trial.ember.route",
+      "nameVi": "Tuần bốn lối · Xích Viêm Sơn Mạch",
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "master.area.ember.road",
+      "enemyId": "sulfurwasp",
+      "count": 1,
+      "timeMs": 75000,
+      "condition": "time",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.ember.seal",
+      "desc": "Thắng Phong Châm Lưu Hoàng tại Lối Hắc Nham trong 75 giây.",
+      "rewardStones": 63,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:ember:route"
+    },
+    {
+      "id": "master.trial.ember.guardian",
+      "nameVi": "Vấn đạo địa phương · Xích Viêm Sơn Mạch",
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "master.area.ember.ruins",
+      "enemyId": "coalsmith",
+      "count": 1,
+      "timeMs": 90000,
+      "condition": "win",
+      "version": 1,
+      "status": "active",
+      "prerequisite": "master.trial.ember.route",
+      "desc": "Thắng Hắc Hỏa Tượng Sư tại Lò Cổ.",
+      "rewardStones": 65,
+      "repeatPolicy": "replay_no_extra_reward",
+      "assetId": "trial:ember:guardian"
+    }
+  ],
+  "areas": [
+    {
+      "id": "ember",
+      "name": "Xích Viêm Sơn Mạch",
+      "stage": 13,
+      "density": 1.49,
+      "resource": "mat09",
+      "icon": "flame",
+      "desc": "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc.",
+      "realm": 4,
+      "danger": 5,
+      "eliteChance": 0.188,
+      "hiddenChance": 0.0192,
+      "enemies": [
+        "cinderskink",
+        "basaltguard",
+        "sulfurwasp",
+        "coalsmith",
+        "magmastag",
+        "ember_normal_3",
+        "ember_normal_4",
+        "ember_normal_5",
+        "ember_normal_6",
+        "ember_normal_7",
+        "ember_normal_8",
+        "ember_normal_9",
+        "ember_normal_10",
+        "ember_normal_11",
+        "ember_normal_12",
+        "ember_normal_13",
+        "ember_elite_1",
+        "ember_elite_2",
+        "ember_elite_3",
+        "ember_elite_4",
+        "ember_leader_1"
+      ],
+      "boss": "firedragon",
+      "hidden": "furnacebird",
+      "masterEnemies": [
+        "master.enemy.ember.iron",
+        "master.enemy.ember.ember",
+        "master.enemy.ember.shade",
+        "master.enemy.ember.bloom",
+        "master.enemy.ember.seal",
+        "master.enemy.ember.war"
+      ]
+    },
+    {
+      "id": "master.area.ember.road",
+      "name": "Lối Hắc Nham",
+      "stage": 13,
+      "density": 1.46,
+      "resource": "mat09",
+      "icon": "compass",
+      "desc": "Lối Hắc Nham thuộc Xích Viêm Sơn Mạch. Bảo vệ đường tiếp tế, gặp trinh sát và mở lối an toàn cho người đi đường.",
+      "realm": 4,
+      "danger": 5,
+      "eliteChance": 0.188,
+      "hiddenChance": 0.0192,
+      "enemies": [
+        "cinderskink",
+        "basaltguard",
+        "sulfurwasp",
+        "coalsmith",
+        "magmastag",
+        "ember_normal_3",
+        "ember_normal_4",
+        "ember_normal_5",
+        "ember_normal_6",
+        "ember_normal_7",
+        "ember_normal_8",
+        "ember_normal_9",
+        "ember_normal_10",
+        "ember_normal_11",
+        "ember_normal_12",
+        "ember_normal_13",
+        "ember_elite_1",
+        "ember_elite_2",
+        "ember_elite_3",
+        "ember_elite_4",
+        "ember_leader_1",
+        "master.enemy.ember.iron",
+        "master.enemy.ember.ember",
+        "master.enemy.ember.shade",
+        "master.enemy.ember.bloom",
+        "master.enemy.ember.seal",
+        "master.enemy.ember.war"
+      ],
+      "boss": "firedragon",
+      "hidden": "furnacebird",
+      "masterEnemies": [
+        "master.enemy.ember.iron",
+        "master.enemy.ember.ember",
+        "master.enemy.ember.shade",
+        "master.enemy.ember.bloom",
+        "master.enemy.ember.seal",
+        "master.enemy.ember.war"
+      ],
+      "parentId": "ember",
+      "districtType": "road",
+      "assetId": "area:master.area.ember.road",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "ember",
+        "minStage": 13
+      },
+      "requiresQuest": "v31.quest.04.01"
+    },
+    {
+      "id": "master.area.ember.herbal",
+      "name": "Vườn Xích Chi",
+      "stage": 13,
+      "density": 1.55,
+      "resource": "mat09",
+      "icon": "leaf",
+      "desc": "Vườn Xích Chi thuộc Xích Viêm Sơn Mạch. Tìm mạch nước tưới dược điền, bảo vệ người hái thuốc và nhận đơn dược liệu.",
+      "realm": 4,
+      "danger": 5,
+      "eliteChance": 0.188,
+      "hiddenChance": 0.0192,
+      "enemies": [
+        "cinderskink",
+        "basaltguard",
+        "sulfurwasp",
+        "coalsmith",
+        "magmastag",
+        "ember_normal_3",
+        "ember_normal_4",
+        "ember_normal_5",
+        "ember_normal_6",
+        "ember_normal_7",
+        "ember_normal_8",
+        "ember_normal_9",
+        "ember_normal_10",
+        "ember_normal_11",
+        "ember_normal_12",
+        "ember_normal_13",
+        "ember_elite_1",
+        "ember_elite_2",
+        "ember_elite_3",
+        "ember_elite_4",
+        "ember_leader_1",
+        "master.enemy.ember.iron",
+        "master.enemy.ember.ember",
+        "master.enemy.ember.shade",
+        "master.enemy.ember.bloom",
+        "master.enemy.ember.seal",
+        "master.enemy.ember.war"
+      ],
+      "boss": "firedragon",
+      "hidden": "furnacebird",
+      "masterEnemies": [
+        "master.enemy.ember.iron",
+        "master.enemy.ember.ember",
+        "master.enemy.ember.shade",
+        "master.enemy.ember.bloom",
+        "master.enemy.ember.seal",
+        "master.enemy.ember.war"
+      ],
+      "parentId": "ember",
+      "districtType": "herbal",
+      "assetId": "area:master.area.ember.herbal",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "ember",
+        "minStage": 13
+      },
+      "requiresQuest": "v31.quest.04.01"
+    },
+    {
+      "id": "master.area.ember.mine",
+      "name": "Mạch Lưu Hỏa",
+      "stage": 13,
+      "density": 1.52,
+      "resource": "mat09",
+      "icon": "gem",
+      "desc": "Mạch Lưu Hỏa thuộc Xích Viêm Sơn Mạch. Khảo sát vân quặng, giữ cửa hầm và đưa vật tư đến tổ luyện khí.",
+      "realm": 4,
+      "danger": 5,
+      "eliteChance": 0.188,
+      "hiddenChance": 0.0192,
+      "enemies": [
+        "cinderskink",
+        "basaltguard",
+        "sulfurwasp",
+        "coalsmith",
+        "magmastag",
+        "ember_normal_3",
+        "ember_normal_4",
+        "ember_normal_5",
+        "ember_normal_6",
+        "ember_normal_7",
+        "ember_normal_8",
+        "ember_normal_9",
+        "ember_normal_10",
+        "ember_normal_11",
+        "ember_normal_12",
+        "ember_normal_13",
+        "ember_elite_1",
+        "ember_elite_2",
+        "ember_elite_3",
+        "ember_elite_4",
+        "ember_leader_1",
+        "master.enemy.ember.iron",
+        "master.enemy.ember.ember",
+        "master.enemy.ember.shade",
+        "master.enemy.ember.bloom",
+        "master.enemy.ember.seal",
+        "master.enemy.ember.war"
+      ],
+      "boss": "firedragon",
+      "hidden": "furnacebird",
+      "masterEnemies": [
+        "master.enemy.ember.iron",
+        "master.enemy.ember.ember",
+        "master.enemy.ember.shade",
+        "master.enemy.ember.bloom",
+        "master.enemy.ember.seal",
+        "master.enemy.ember.war"
+      ],
+      "parentId": "ember",
+      "districtType": "mine",
+      "assetId": "area:master.area.ember.mine",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "ember",
+        "minStage": 13
+      },
+      "requiresQuest": "v31.quest.04.01"
+    },
+    {
+      "id": "master.area.ember.ruins",
+      "name": "Lò Cổ",
+      "stage": 13,
+      "density": 1.579,
+      "resource": "mat09",
+      "icon": "scroll",
+      "desc": "Lò Cổ thuộc Xích Viêm Sơn Mạch. Giải dấu tích trên bia cổ, lần theo người giữ ấn và hoàn thành khảo nghiệm địa phương.",
+      "realm": 4,
+      "danger": 5,
+      "eliteChance": 0.188,
+      "hiddenChance": 0.0192,
+      "enemies": [
+        "cinderskink",
+        "basaltguard",
+        "sulfurwasp",
+        "coalsmith",
+        "magmastag",
+        "ember_normal_3",
+        "ember_normal_4",
+        "ember_normal_5",
+        "ember_normal_6",
+        "ember_normal_7",
+        "ember_normal_8",
+        "ember_normal_9",
+        "ember_normal_10",
+        "ember_normal_11",
+        "ember_normal_12",
+        "ember_normal_13",
+        "ember_elite_1",
+        "ember_elite_2",
+        "ember_elite_3",
+        "ember_elite_4",
+        "ember_leader_1",
+        "master.enemy.ember.iron",
+        "master.enemy.ember.ember",
+        "master.enemy.ember.shade",
+        "master.enemy.ember.bloom",
+        "master.enemy.ember.seal",
+        "master.enemy.ember.war"
+      ],
+      "boss": "firedragon",
+      "hidden": "furnacebird",
+      "masterEnemies": [
+        "master.enemy.ember.iron",
+        "master.enemy.ember.ember",
+        "master.enemy.ember.shade",
+        "master.enemy.ember.bloom",
+        "master.enemy.ember.seal",
+        "master.enemy.ember.war"
+      ],
+      "parentId": "ember",
+      "districtType": "ruins",
+      "assetId": "area:master.area.ember.ruins",
+      "balanceVersion": 1,
+      "requirements": {
+        "parentArea": "ember",
+        "minStage": 13
+      },
+      "requiresQuest": "v31.quest.04.01"
+    }
+  ],
+  "main": [
+    {
+      "id": "v31.quest.04.01",
+      "chapter": "Vạn Yêu Tranh Phong",
+      "realm": 4,
+      "areaId": "ember",
+      "legacyMinStage": 13,
+      "prerequisite": "v31.quest.03.04",
+      "event": "areaEntered",
+      "targetId": "ember",
+      "goal": 1,
+      "objective": "Điều tra dòng dung nham biến dị",
+      "rewardStones": 36,
+      "desc": "Ở Xích Viêm Sơn Mạch, đá đen trôi lệch giữa dòng dung nham. Ngươi tìm dấu biến dị trước khi hơi nóng xóa hết vết đường trên sườn núi."
+    },
+    {
+      "id": "v31.quest.04.02",
+      "chapter": "Vạn Yêu Tranh Phong",
+      "realm": 4,
+      "areaId": "ember",
+      "legacyMinStage": 13,
+      "prerequisite": "v31.quest.04.01",
+      "event": "enemyDefeated",
+      "targetId": "basaltguard",
+      "goal": 3,
+      "objective": "Ngăn khôi lỗi lò rèn nổi loạn",
+      "rewardStones": 36,
+      "desc": "Ba Khôi Lỗi Huyền Nham rời vị trí coi lò. Chặn chúng để lần tới nguồn náo loạn; những vết vá trên vai vẫn đỏ như đá vừa nung."
+    },
+    {
+      "id": "v31.quest.04.03",
+      "chapter": "Vạn Yêu Tranh Phong",
+      "realm": 4,
+      "areaId": "ember",
+      "legacyMinStage": 13,
+      "prerequisite": "v31.quest.04.02",
+      "event": "bossDefeated",
+      "targetId": "firedragon",
+      "goal": 1,
+      "objective": "Xích Viêm Ma Hoàng bộc phát",
+      "rewardStones": 36,
+      "desc": "Xích Viêm Ma Hoàng khiến đầm dung nham dậy sóng. Đối mặt lớp long lân rực trắng, ngươi phải giữ đường thoát giữa những đợt hỏa tâm."
+    },
+    {
+      "id": "v31.quest.04.04",
+      "chapter": "Vạn Yêu Tranh Phong",
+      "realm": 4,
+      "areaId": "ember",
+      "legacyMinStage": 13,
+      "prerequisite": "v31.quest.04.03",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "objective": "Tái lập giao kèo với linh thú",
+      "rewardStones": 72,
+      "desc": "Ngươi tái lập giao kèo với linh thú giữa tiếng lò ngân. Lời hẹn cần bền hơn một trận thắng; quanh sơn mạch còn những nơi phải đi qua."
+    },
+    {
+      "id": "master.quest.04.main.05",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Viêm An nhìn dòng nham",
+      "event": "npcTalked",
+      "targetId": "master.npc.ember.guide",
+      "goal": 1,
+      "prerequisite": "v31.quest.04.04",
+      "npcId": "master.npc.ember.guide",
+      "rewardStones": 26,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.05",
+      "desc": "Tìm Viêm An tại Lối Hắc Nham. Người dẫn đường quen những lối nối về chân núi; ngươi hỏi đâu còn là đường khi đá đen bắt đầu dịch chuyển."
+    },
+    {
+      "id": "master.quest.04.main.06",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Dấu chân trên đá nguội",
+      "event": "areaEntered",
+      "targetId": "master.area.ember.road",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.05",
+      "npcId": "master.npc.ember.scout",
+      "rewardStones": 27,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.06",
+      "desc": "Khảo sát Lối Hắc Nham qua các dải đá vừa nguội. Đường tiếp tế phải còn đủ rõ để người mang thuốc không bước nhầm vào khe đỏ."
+    },
+    {
+      "id": "master.quest.04.main.07",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Mầm chi sát lửa",
+      "event": "npcTalked",
+      "targetId": "master.npc.ember.herbalist",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.06",
+      "npcId": "master.npc.ember.courier",
+      "rewardStones": 28,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.07",
+      "desc": "Viêm Lan chăm thuốc tại Vườn Xích Chi. Hỏi về mùa và phẩm linh thảo; ngươi muốn hiểu sức sống nhỏ bé vẫn bền bên dòng nham nóng."
+    },
+    {
+      "id": "master.quest.04.main.08",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Tàn than vào luống chi",
+      "event": "enemyDefeated",
+      "targetId": "cinderskink",
+      "goal": 2,
+      "prerequisite": "master.quest.04.main.07",
+      "npcId": "master.npc.ember.guard",
+      "rewardStones": 29,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.08",
+      "desc": "Hai Thằn Lằn Tàn Lửa bò sát luống thuốc. Hạ hai con trước khi người hái chi quay lại; mỗi vệt than đều cho biết chúng vừa đi đâu."
+    },
+    {
+      "id": "master.quest.04.main.09",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Vết bỏng dưới áo giáp",
+      "event": "npcTalked",
+      "targetId": "master.npc.ember.physician",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.08",
+      "npcId": "master.npc.ember.herbalist",
+      "rewardStones": 30,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.09",
+      "desc": "Gặp Viêm Tâm ở Vườn Xích Chi. Nghe y sư phân biệt độc và hồi phục, ngươi nhìn lại vết thương còn giấu dưới lớp giáp nóng."
+    },
+    {
+      "id": "master.quest.04.main.10",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Quặng trong dòng sáng đỏ",
+      "event": "areaEntered",
+      "targetId": "master.area.ember.mine",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.09",
+      "npcId": "master.npc.ember.gardener",
+      "rewardStones": 31,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.10",
+      "desc": "Đến Mạch Lưu Hỏa xem vân quặng nơi ánh nham hắt lên. Cửa hầm cần được nhìn tận mắt trước khi chuyện dựng lại lò trở thành lời hứa."
+    },
+    {
+      "id": "master.quest.04.main.11",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Viêm Khôi chọn đúng thép",
+      "event": "npcTalked",
+      "targetId": "master.npc.ember.smith",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.10",
+      "npcId": "master.npc.ember.physician",
+      "rewardStones": 32,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.11",
+      "desc": "Viêm Khôi làm việc tại Mạch Lưu Hỏa. Lời thợ về trang bị hợp chủ thể nhắc ngươi rằng thứ chịu được lửa chưa chắc hợp mọi bàn tay."
+    },
+    {
+      "id": "master.quest.04.main.12",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Vai đá chắn cửa hầm",
+      "event": "enemyDefeated",
+      "targetId": "basaltguard",
+      "goal": 2,
+      "prerequisite": "master.quest.04.main.11",
+      "npcId": "master.npc.ember.alchemist",
+      "rewardStones": 33,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.12",
+      "desc": "Hai Khôi Lỗi Huyền Nham chặn lối thợ qua. Hạ hai khôi lỗi, mở đường vào hầm; tiếng đá va nhau dội mãi qua những lò bỏ hoang."
+    },
+    {
+      "id": "master.quest.04.main.13",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Tro phủ nét bia lò",
+      "event": "areaEntered",
+      "targetId": "master.area.ember.ruins",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.12",
+      "npcId": "master.npc.ember.miner",
+      "rewardStones": 34,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.13",
+      "desc": "Tới Lò Cổ, quan sát dấu khắc dưới lớp tro. Ngươi tìm những gì còn đọc được giữa một nơi từng làm ra công cụ, rồi bị chính lửa bỏ lại."
+    },
+    {
+      "id": "master.quest.04.main.14",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Lời ấn trước miệng lò",
+      "event": "npcTalked",
+      "targetId": "master.npc.ember.keeper",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.13",
+      "npcId": "master.npc.ember.smith",
+      "rewardStones": 35,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.14",
+      "desc": "Viêm Ấn đợi ở Lò Cổ. Người giữ ấn yêu cầu sức tự thân trong khảo nghiệm; lời giao kèo với linh thú không thay được phần việc của ngươi."
+    },
+    {
+      "id": "master.quest.04.main.15",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Qua cửa Thiết Vệ",
+      "event": "trialCompleted",
+      "targetId": "master.trial.ember.scout",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.14",
+      "npcId": "master.npc.ember.artisan",
+      "rewardStones": 36,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.15",
+      "desc": "Trở về Lối Hắc Nham, thắng Thiết Vệ Xích Viêm Sơn Mạch trong Khai lộ. Giữa nền đá hẹp, một bước chắc còn quý hơn tiếng hô lớn."
+    },
+    {
+      "id": "master.quest.04.main.16",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Thư chưa cháy cạnh",
+      "event": "npcTalked",
+      "targetId": "master.npc.ember.courier",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.15",
+      "npcId": "master.npc.ember.merchant",
+      "rewardStones": 37,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.16",
+      "desc": "Hỏi Viêm Thanh tại Lối Hắc Nham về trạm dịch. Nghe việc chuyển thư và vật tư, ngươi nhớ sơn mạch còn cần những chuyến đi bình thường."
+    },
+    {
+      "id": "master.quest.04.main.17",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Lửa lò và mạch trận",
+      "event": "npcTalked",
+      "targetId": "master.npc.ember.ritualist",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.16",
+      "npcId": "master.npc.ember.scribe",
+      "rewardStones": 38,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.17",
+      "desc": "Ở Lò Cổ, Viêm Trận nhắc linh lực để giữ trận pháp. Ngươi so nhịp vận lực với lửa lò: muốn cháy bền phải biết phần nào đang cạn."
+    },
+    {
+      "id": "master.quest.04.main.18",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Tiên phong giữa nham quang",
+      "event": "trialCompleted",
+      "targetId": "master.trial.ember.swift",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.17",
+      "npcId": "master.npc.ember.keeper",
+      "rewardStones": 39,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.18",
+      "desc": "Tại Lối Hắc Nham, thắng Viêm Sư Xích Viêm Sơn Mạch trong một phút để qua Tiên phong. Giữ nhịp kiếm ngay khi ánh lửa che kín tầm mắt."
+    },
+    {
+      "id": "master.quest.04.main.19",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Viêm Hạc nhắc lời giao kèo",
+      "event": "npcTalked",
+      "targetId": "master.npc.ember.elder",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.18",
+      "npcId": "master.npc.ember.historian",
+      "rewardStones": 40,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.19",
+      "desc": "Gặp Viêm Hạc tại Lò Cổ. Trưởng lão nhắc giữ căn cơ và lời hứa; ngươi nghĩ về linh thú bên mình, rồi về những người còn ở lại giữ lò."
+    },
+    {
+      "id": "master.quest.04.main.20",
+      "kind": "main",
+      "chapter": 4,
+      "realm": 4,
+      "realmGate": 13,
+      "areaId": "ember",
+      "nameVi": "Giữ lời sau trận lửa",
+      "event": "storyChoice",
+      "targetId": "chapter_end",
+      "goal": 1,
+      "prerequisite": "master.quest.04.main.19",
+      "npcId": "master.npc.ember.ritualist",
+      "rewardStones": 41,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.04.main.20",
+      "desc": "Khép chặng Vạn Yêu Tranh Phong. Lửa vẫn chảy trong núi, nhưng lời giao kèo đã có thêm đường thuốc, cửa hầm và những chuyến thư để gìn giữ."
+    }
+  ],
+  "relatedEnemies": {
+    "magmastag": {
+      "id": "magmastag",
+      "name": "Nham Lộc Liệt Giác",
+      "desc": "Sừng hươu đâm thủng vỏ đá, tuôn lên mạch nhiệt dưới chân đối thủ.",
+      "area": "ember",
+      "stage": 15,
+      "kind": "Linh thú hoang dã",
+      "rank": "leader",
+      "element": "hoa",
+      "icon": "flame",
+      "color": "red",
+      "hp": 510,
+      "mp": 106,
+      "atk": 65,
+      "def": 25,
+      "speed": 19,
+      "skills": [
+        "focus",
+        "stun"
+      ],
+      "stones": 52,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 52,
+          "max": 52,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 61,
+          "max": 80,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "mpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.48,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat14",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "beastCore",
+          "min": 1,
+          "max": 1,
+          "chance": 0.45,
+          "rarity": 2,
+          "condition": "win"
+        }
+      ]
+    },
+    "ember_normal_4": {
+      "id": "ember_normal_4",
+      "name": "Lôi Điểu Xích Viêm",
+      "desc": "Hỗ trợ sống tại Xích Viêm Sơn Mạch.",
+      "area": "ember",
+      "stage": 13,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 341,
+      "mp": 73,
+      "atk": 15,
+      "def": 21,
+      "speed": 15,
+      "skills": [
+        "shield",
+        "fortify"
+      ],
+      "stones": 18,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 18,
+          "max": 18,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "support"
+    },
+    "ember_normal_6": {
+      "id": "ember_normal_6",
+      "name": "Lang Xích Viêm",
+      "desc": "Pháp công sống tại Xích Viêm Sơn Mạch.",
+      "area": "ember",
+      "stage": 13,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "hoa",
+      "icon": "flame",
+      "color": "red",
+      "hp": 168,
+      "mp": 82,
+      "atk": 37,
+      "def": 10,
+      "speed": 22,
+      "skills": [
+        "ember"
+      ],
+      "stones": 18,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 18,
+          "max": 18,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat10",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "mage"
+    },
+    "ember_normal_8": {
+      "id": "ember_normal_8",
+      "name": "Ưng Xích Viêm",
+      "desc": "Độc công sống tại Xích Viêm Sơn Mạch.",
+      "area": "ember",
+      "stage": 14,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 214,
+      "mp": 170,
+      "atk": 32,
+      "def": 10,
+      "speed": 19,
+      "skills": [
+        "venom"
+      ],
+      "stones": 19,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 19,
+          "max": 19,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat12",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ],
+      "role": "poison"
+    },
+    "ember_normal_10": {
+      "id": "ember_normal_10",
+      "name": "Thiết Giáp Trùng Xích Viêm",
+      "desc": "Hồi phục sống tại Xích Viêm Sơn Mạch.",
+      "area": "ember",
+      "stage": 13,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 290,
+      "mp": 73,
+      "atk": 12,
+      "def": 21,
+      "speed": 15,
+      "skills": [
+        "mend",
+        "fortify"
+      ],
+      "stones": 18,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 18,
+          "max": 18,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "healer"
+    },
+    "master.enemy.ember.iron": {
+      "id": "master.enemy.ember.iron",
+      "name": "Thiết Vệ Xích Viêm Sơn Mạch",
+      "desc": "Thiết Vệ bảo vệ tuyến Xích Viêm Sơn Mạch. Yêu Linh vận xích diệm để khắc chế đội hình đối phương bằng phá chướng kích. Yêu Linh vận xích diệm để bồi dưỡng căn cơ và bảo vệ chủ thể.",
+      "area": "ember",
+      "stage": 13,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "kim",
+      "icon": "flame",
+      "color": "red",
+      "hp": 357,
+      "mp": 130,
+      "atk": 22,
+      "def": 14,
+      "speed": 19,
+      "skills": [
+        "fortify"
+      ],
+      "stones": 18,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 18,
+          "max": 18,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat10",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "tank",
+      "masterSkillIds": [
+        "master.skill.enemy.031",
+        "master.skill.enemy.036"
+      ],
+      "masterRole": "tank",
+      "source": "master-v32"
+    },
+    "master.enemy.ember.ember": {
+      "id": "master.enemy.ember.ember",
+      "name": "Viêm Sư Xích Viêm Sơn Mạch",
+      "desc": "Viêm Sư bảo vệ tuyến Xích Viêm Sơn Mạch. Yêu Linh vận xích diệm để khắc chế đội hình đối phương bằng tam tài trảm. Yêu Linh vận xích diệm để khắc chế đội hình đối phương bằng thiên uy phán.",
+      "area": "ember",
+      "stage": 13,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "hoa",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 290,
+      "mp": 121,
+      "atk": 34,
+      "def": 21,
+      "speed": 15,
+      "skills": [
+        "ember"
+      ],
+      "stones": 18,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 18,
+          "max": 18,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "mage",
+      "masterSkillIds": [
+        "master.skill.enemy.032",
+        "master.skill.enemy.037"
+      ],
+      "masterRole": "mage",
+      "source": "master-v32"
+    },
+    "master.enemy.ember.shade": {
+      "id": "master.enemy.ember.shade",
+      "name": "Ảnh Thích Xích Viêm Sơn Mạch",
+      "desc": "Ảnh Thích bảo vệ tuyến Xích Viêm Sơn Mạch. Yêu Linh vận xích diệm để che chở, dưỡng thương cho đồng minh. Yêu Linh vận xích diệm để khắc chế đội hình đối phương bằng huyền thiên vực.",
+      "area": "ember",
+      "stage": 14,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "thuy",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 171,
+      "mp": 218,
+      "atk": 52,
+      "def": 7,
+      "speed": 22,
+      "skills": [
+        "sunder"
+      ],
+      "stones": 19,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 19,
+          "max": 19,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat12",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "assassin",
+      "masterSkillIds": [
+        "master.skill.enemy.033",
+        "master.skill.enemy.038"
+      ],
+      "masterRole": "assassin",
+      "source": "master-v32"
+    },
+    "master.enemy.ember.bloom": {
+      "id": "master.enemy.ember.bloom",
+      "name": "Dược Linh Xích Viêm Sơn Mạch",
+      "desc": "Dược Linh bảo vệ tuyến Xích Viêm Sơn Mạch. Yêu Linh vận xích diệm để khắc chế đội hình đối phương bằng hồi quang kình. Yêu Linh vận xích diệm để khắc chế đội hình đối phương bằng hóa ảnh thuật.",
+      "area": "ember",
+      "stage": 13,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "flame",
+      "color": "red",
+      "hp": 162,
+      "mp": 130,
+      "atk": 27,
+      "def": 10,
+      "speed": 25,
+      "skills": [
+        "mend"
+      ],
+      "stones": 18,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 18,
+          "max": 18,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat10",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "healer",
+      "masterSkillIds": [
+        "master.skill.enemy.034",
+        "master.skill.enemy.039"
+      ],
+      "masterRole": "healer",
+      "source": "master-v32"
+    },
+    "master.enemy.ember.seal": {
+      "id": "master.enemy.ember.seal",
+      "name": "Phong Ấn Sứ Xích Viêm Sơn Mạch",
+      "desc": "Phong Ấn Sứ bảo vệ tuyến Xích Viêm Sơn Mạch. Yêu Linh vận xích diệm để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận xích diệm để che chở, dưỡng thương cho đồng minh.",
+      "area": "ember",
+      "stage": 13,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 324,
+      "mp": 121,
+      "atk": 14,
+      "def": 21,
+      "speed": 17,
+      "skills": [
+        "frost"
+      ],
+      "stones": 18,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 18,
+          "max": 18,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "control",
+      "masterSkillIds": [
+        "master.skill.enemy.035",
+        "master.skill.enemy.040"
+      ],
+      "masterRole": "control",
+      "source": "master-v32"
+    },
+    "master.enemy.ember.war": {
+      "id": "master.enemy.ember.war",
+      "name": "Chiến Hồn Xích Viêm Sơn Mạch",
+      "desc": "Chiến Hồn bảo vệ tuyến Xích Viêm Sơn Mạch. Yêu Linh vận xích diệm để bồi dưỡng căn cơ và bảo vệ chủ thể. Yêu Linh vận xích diệm để khắc chế đội hình đối phương bằng phá chướng kích.",
+      "area": "ember",
+      "stage": 14,
+      "kind": "Dã thú",
+      "rank": "elite",
+      "element": "kim",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 328,
+      "mp": 218,
+      "atk": 53,
+      "def": 10,
+      "speed": 20,
+      "skills": [
+        "focus"
+      ],
+      "stones": 19,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 19,
+          "max": 19,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 2,
+          "max": 3,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat12",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "scrollPage",
+          "min": 1,
+          "max": 2,
+          "chance": 0.22,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ],
+      "role": "rage",
+      "masterSkillIds": [
+        "master.skill.enemy.036",
+        "master.skill.enemy.031"
+      ],
+      "masterRole": "rage",
+      "source": "master-v32"
+    },
+    "cinderskink": {
+      "id": "cinderskink",
+      "name": "Thằn Lằn Tàn Lửa",
+      "desc": "Mỗi bước bò để lại một tàn than hồng giữa các khe nham.",
+      "area": "ember",
+      "stage": 13,
+      "kind": "Yêu thú",
+      "rank": "normal",
+      "element": "hoa",
+      "icon": "flame",
+      "color": "red",
+      "hp": 210,
+      "mp": 82,
+      "atk": 31,
+      "def": 10,
+      "speed": 21,
+      "skills": [
+        "ember"
+      ],
+      "stones": 18,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 18,
+          "max": 18,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "guardPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat10",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    },
+    "basaltguard": {
+      "id": "basaltguard",
+      "name": "Khôi Lỗi Huyền Nham",
+      "desc": "Khôi lỗi coi lò bồi thêm đá núi lửa vào vết nứt trên vai.",
+      "area": "ember",
+      "stage": 13,
+      "kind": "Khôi lỗi",
+      "rank": "normal",
+      "element": "tho",
+      "icon": "mountain",
+      "color": "purple",
+      "hp": 341,
+      "mp": 73,
+      "atk": 27,
+      "def": 21,
+      "speed": 14,
+      "skills": [
+        "fortify"
+      ],
+      "stones": 18,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 18,
+          "max": 18,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "clearPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat11",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        }
+      ]
+    },
+    "sulfurwasp": {
+      "id": "sulfurwasp",
+      "name": "Phong Châm Lưu Hoàng",
+      "desc": "Kim chích ngả vàng do nhiều đời làm tổ trên miệng phun khí độc.",
+      "area": "ember",
+      "stage": 14,
+      "kind": "Dã thú",
+      "rank": "normal",
+      "element": "moc",
+      "icon": "leaf",
+      "color": "jade",
+      "hp": 238,
+      "mp": 170,
+      "atk": 38,
+      "def": 10,
+      "speed": 18,
+      "skills": [
+        "venom"
+      ],
+      "stones": 19,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 19,
+          "max": 19,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 29,
+          "max": 38,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.17,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat12",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "herb",
+          "min": 1,
+          "max": 2,
+          "chance": 0.42,
+          "rarity": 0,
+          "condition": "win"
+        }
+      ]
+    },
+    "coalsmith": {
+      "id": "coalsmith",
+      "name": "Hắc Hỏa Tượng Sư",
+      "desc": "Thợ rèn sa ngã nện búa nung đỏ vào chỗ mềm trên áo giáp.",
+      "area": "ember",
+      "stage": 14,
+      "kind": "Tà tu",
+      "rank": "elite",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 390,
+      "mp": 95,
+      "atk": 52,
+      "def": 18,
+      "speed": 19,
+      "skills": [
+        "sunder",
+        "ember"
+      ],
+      "stones": 34,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 34,
+          "max": 34,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 47,
+          "max": 62,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 2,
+          "chance": 0.38,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "hpPill",
+          "min": 1,
+          "max": 1,
+          "chance": 0.16,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 0.35,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat13",
+          "min": 1,
+          "max": 1,
+          "chance": 0.25,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "beastCore",
+          "min": 1,
+          "max": 1,
+          "chance": 0.45,
+          "rarity": 2,
+          "condition": "win"
+        }
+      ]
+    }
+  }
+}

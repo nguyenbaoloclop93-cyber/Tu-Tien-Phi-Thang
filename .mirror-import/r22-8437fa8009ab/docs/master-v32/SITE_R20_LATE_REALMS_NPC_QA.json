@@ -1,0 +1,297 @@
+{
+  "taskId": "SITE-R20-NPC-LATE-REALMS-54",
+  "status": "VERIFIED_COMPONENT_WITH_PARENT_GOLDEN_ADAPTER_PENDING",
+  "BASE_SHA": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "observedHEADDuringQA": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "sourceBinding": "Tests ran on the isolated working tree based on f1fc803. Exact runtime/helper/test hashes below bind the final tested bytes; final commit SHA is in a separate handoff, without claiming a post-commit rerun.",
+  "scope": {
+    "ordinaryNPCs": 54,
+    "dialogueStrings": 108,
+    "realms": [
+      8,
+      9,
+      10
+    ],
+    "canonicalRegionNames": [
+      "Thượng Cổ Chiến Trường",
+      "Thiên Uyên",
+      "Phi Thăng Đài"
+    ],
+    "specialWitnessUnchanged": true,
+    "otherNPCsUnchanged": 146,
+    "allNPCMetadataUnchanged": 200,
+    "allQuestRecordsUnchanged": 550,
+    "schema": "Save8/DB3 unchanged",
+    "assetsCreated": 0,
+    "assetsIntegrated": 0
+  },
+  "files": {
+    "dist/game/site-master/campaign-catalog.js": {
+      "bytes": 6770,
+      "sha256": "0e34b7ad1a614815265c9af053d0aae48dff304d965a6ec40f8d064e73a06d36"
+    },
+    "dist/game/site-master/battlefield-npc-dialogue.js": {
+      "bytes": 7544,
+      "sha256": "e67e3bdb2676aea396987389e45c0ed0e316b2de58d2d931e122b818ae03cb4f"
+    },
+    "dist/game/site-master/abyss-npc-dialogue.js": {
+      "bytes": 7463,
+      "sha256": "7296a9724ea3bfdc72031e965cbae25f2cf2bfdf68f04d0eec144a50794c5d71"
+    },
+    "dist/game/site-master/altar-npc-dialogue.js": {
+      "bytes": 7597,
+      "sha256": "45542193c5f66709cbec366568fd625346558e753d761f4703f1a9e579752878"
+    },
+    "tests/helpers/r20-late-realms-npc-fixture.js": {
+      "bytes": 5536,
+      "sha256": "377b0224103627aa1b445b88a5bf437e46447b9bf2733abd36b62961b4a8dbc6"
+    },
+    "tests/helpers/r20-late-realms-npc-contract.js": {
+      "bytes": 2775,
+      "sha256": "3e374f62cb02226032a7ece323bbea6b5ece166f6929377980c213f057a5923e"
+    },
+    "tests/site-r20-late-realms-npc.test.js": {
+      "bytes": 12535,
+      "sha256": "51e498be81c1de53904f9ef422632f8f1d1c459cf36dbe2931420a23acfaa96a"
+    },
+    "tests/fixtures/r20-late-realms-catalog-before.json.gz": {
+      "bytes": 100900,
+      "sha256": "d27d5fea37a9c7a310b85f3c63603b3e0230b98f97deb51f49364b91be749b8c"
+    },
+    "tests/fixtures/r20-late-realms-canonical-before.json.gz": {
+      "bytes": 3917765,
+      "sha256": "ae163e9c187419b906ed6ee2220beff77e43fe9d21afbdfbe98df09a6ccb3b21"
+    },
+    "tests/fixtures/r20-late-realms-html-before.json.gz": {
+      "bytes": 84824,
+      "sha256": "d43b6b21307af51649f8fc3a9db922c3faa9df7977357ad6abc5fd8ddbb98be2"
+    }
+  },
+  "preservedRuntimeOwners": {
+    "dist/game/site-master/world-catalog.js": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+    "dist/game/site-master/campaign.js": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37",
+    "dist/game/site-master/story.js": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef",
+    "dist/game/engine.js": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+    "dist/game/storage.js": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa",
+    "dist/game/settle.js": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c",
+    "dist/ui/campaign-views.js": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083"
+  },
+  "sourceIntegrity": {
+    "taskId": "SITE-R20-NPC-LATE-REALMS-54",
+    "sourceBase": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+    "status": "VERIFIED_SOURCE_CONTRACT",
+    "acceptance": {
+      "ids": [
+        "master.npc.battlefield.guide",
+        "master.npc.battlefield.scout",
+        "master.npc.battlefield.courier",
+        "master.npc.battlefield.guard",
+        "master.npc.battlefield.herbalist",
+        "master.npc.battlefield.gardener",
+        "master.npc.battlefield.physician",
+        "master.npc.battlefield.alchemist",
+        "master.npc.battlefield.miner",
+        "master.npc.battlefield.smith",
+        "master.npc.battlefield.artisan",
+        "master.npc.battlefield.merchant",
+        "master.npc.battlefield.scribe",
+        "master.npc.battlefield.keeper",
+        "master.npc.battlefield.historian",
+        "master.npc.battlefield.ritualist",
+        "master.npc.battlefield.wanderer",
+        "master.npc.battlefield.elder",
+        "master.npc.abyss.guide",
+        "master.npc.abyss.scout",
+        "master.npc.abyss.courier",
+        "master.npc.abyss.guard",
+        "master.npc.abyss.herbalist",
+        "master.npc.abyss.gardener",
+        "master.npc.abyss.physician",
+        "master.npc.abyss.alchemist",
+        "master.npc.abyss.miner",
+        "master.npc.abyss.smith",
+        "master.npc.abyss.artisan",
+        "master.npc.abyss.merchant",
+        "master.npc.abyss.scribe",
+        "master.npc.abyss.keeper",
+        "master.npc.abyss.historian",
+        "master.npc.abyss.ritualist",
+        "master.npc.abyss.wanderer",
+        "master.npc.abyss.elder",
+        "master.npc.altar.guide",
+        "master.npc.altar.scout",
+        "master.npc.altar.courier",
+        "master.npc.altar.guard",
+        "master.npc.altar.herbalist",
+        "master.npc.altar.gardener",
+        "master.npc.altar.physician",
+        "master.npc.altar.alchemist",
+        "master.npc.altar.miner",
+        "master.npc.altar.smith",
+        "master.npc.altar.artisan",
+        "master.npc.altar.merchant",
+        "master.npc.altar.scribe",
+        "master.npc.altar.keeper",
+        "master.npc.altar.historian",
+        "master.npc.altar.ritualist",
+        "master.npc.altar.wanderer",
+        "master.npc.altar.elder"
+      ],
+      "changedDialogueStrings": 108,
+      "otherNpcs": 146,
+      "quests": 550
+    },
+    "payloadSHA256": "833af13421ca47e58d81821f782d337dae5276d43ef0b59f96bacddd4ef2880f",
+    "hashes": {
+      "currentNPC200": "4c30d7a19327150ed74a0dc15987d22b1e48e80fd84f1cd4c479ef20e1422242",
+      "restoredBeforeNPC200": "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+      "beforeNPC200": "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+      "other146": "f9d2f55151f06bfc4dbdb785dbeb742234c277bd1434efb186672b8b0f0f5a86",
+      "all200Metadata": "ddf0f6c8f7b1a872ca515946a2dde692f3b69753d1e962c4b151b4ea4618770b",
+      "all550QuestRecords": "dc6662951b27ad0091f49fe7642f317dd375ef026b74b9399f183763a50bc953",
+      "all110Trials": "ed3a2ff4a4ffbf20240df0c714130270fdc925a8843c97bdeb08e06637715a92",
+      "all55Areas": "3f0b4d5635f82887b76bacfb5c525b4562abd007de78066156ad3def82c58f7d",
+      "all300Enemies": "fcf6a86adec9df219445085740434db421d109dd39c97dd9bec2a41b6ff77ae2"
+    },
+    "exports": {
+      "withBattlefieldNpcDialogue": "dist/game/site-master/battlefield-npc-dialogue.js",
+      "withAbyssNpcDialogue": "dist/game/site-master/abyss-npc-dialogue.js",
+      "withAltarNpcDialogue": "dist/game/site-master/altar-npc-dialogue.js",
+      "strictComponentInverseProjection": "tests/helpers/r20-late-realms-npc-contract.js:beforeLateNpcDialogue"
+    },
+    "limitations": [
+      "The inverse projection first asserts the exact current54 payload and unchanged other146 NPCs plus all metadata/quests/world records.",
+      "Parent composition must account for other independently approved NPC batches explicitly before using this component-local contract. No historical baseline hashes are changed here."
+    ]
+  },
+  "editorial": {
+    "authorReview": "54NPC/108lines read against frozen roles/areas/quests",
+    "independentReview": "assets read108/108 initial lines and separately approved the one-line first-person correction",
+    "reviewedDraftSHA256": "9e065d8361dffc527279feda0263b2396dbcef09ec91e62ad0d3c32124484947",
+    "finalDossierSHA256": "a2116f30c4f94c321cfb7fc614b4cf87f23f26bc08709a0c23c1db9028e10017",
+    "finalPayloadSHA256": "833af13421ca47e58d81821f782d337dae5276d43ef0b59f96bacddd4ef2880f",
+    "finalCorrection": {
+      "npcId": "master.npc.altar.keeper",
+      "line": 1,
+      "before": "Thiên Ấn hỏi câu trả lời từ sức và điều đạo hữu đã học được; những trụ cổ đứng quanh đây không trả lời hộ người đang bước tới.",
+      "after": "Ta chờ lời đáp từ những điều đạo hữu đã học và sức mình đang có; những trụ cổ không trả lời hộ người đang bước tới.",
+      "reason": "Use direct first-person NPC voice; approved by independent reviewer with no new mechanic or solo gate.",
+      "other107LinesUnchanged": true
+    }
+  },
+  "tests": {
+    "preWiring": {
+      "localLog": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-late-realms/pre-wiring-tests.log",
+      "bytes": 9310,
+      "sha256": "de8b8e4f3e7ef29daae68044e0ff8c63a501275384cb0b4c8578268949712351",
+      "summary": {
+        "tests": 11,
+        "pass": 6,
+        "fail": 5,
+        "skipped": 0,
+        "duration_ms": 4380.384587
+      },
+      "failedTests": [
+        "late54 exact108strings preserve146otherNPCs, all200metadata,550quests,110trials,55areas and300enemies (6.557474ms)",
+        "all18 real controller visit/talk/repeat and eligible claim traces preserve full baseline in realm8 (260.203361ms)",
+        "all18 real controller visit/talk/repeat and eligible claim traces preserve full baseline in realm9 (184.463317ms)",
+        "all18 real controller visit/talk/repeat and eligible claim traces preserve full baseline in realm10 (78.274995ms)",
+        "all54 direct talk outputs are independent copies and repeat talk grants no currency/items or extra objective progress (20.385315ms)"
+      ]
+    },
+    "initialFocused": {
+      "localLog": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-late-realms/candidate-focused.log",
+      "bytes": 1419,
+      "sha256": "85bb2b4445de9f31f1d245dd0ef73b40599c9d23f139e3bb77f4f7271522758d",
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 12900.957175
+      },
+      "failedTests": []
+    },
+    "finalFocused": {
+      "localLog": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-late-realms/candidate-final-focused.log",
+      "bytes": 1417,
+      "sha256": "5da9b150ded1eac7c3e6f222b9706e56552a735129f0422f0bf6e138440981bc",
+      "summary": {
+        "tests": 11,
+        "pass": 11,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 15074.034893
+      },
+      "failedTests": []
+    },
+    "affected": {
+      "localLog": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-late-realms/affected-current.log",
+      "bytes": 24868,
+      "sha256": "4a64dc95bb1a331c6cbe7f74bbdcf834e7c6fa1023ae6a6ed591ede7253f252a",
+      "summary": {
+        "tests": 70,
+        "pass": 61,
+        "fail": 9,
+        "skipped": 0,
+        "duration_ms": 4057.335747
+      },
+      "failedTests": [
+        "abyss side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials (201.317526ms)",
+        "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert (727.528463ms)",
+        "altar side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials (37.537023ms)",
+        "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert (615.315182ms)",
+        "battlefield side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials (45.716604ms)",
+        "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert (603.804584ms)",
+        "the original dedicated portrait references an actual Site NPC and its once-only dialogue quest (154.203891ms)",
+        "the two original portraits remain immutable while additional bindings require real NPCs (206.922614ms)",
+        "Tong An is the existing forest guide and retains his real once-only quest and full NPC contracts (13.322893ms)"
+      ],
+      "status": "FAILED_KNOWN_HISTORICAL_NPC_HASH_CONTRACTS",
+      "qualification": "Executed against the initially reviewed108-line payload before the one-line first-person editorial correction. No affected rerun is claimed; parent owns full combined integration. Final focused suite validates the corrected payload and all state parity."
+    }
+  },
+  "canonicalTraceTotals": {
+    "actors": 54,
+    "dialogOpens": 108,
+    "newDistinctLines": 108,
+    "renderedAuthoredParagraphs": 216,
+    "completeCurrentBackupRevisionRows": 272,
+    "eligibleTalkQuestClaims": 28,
+    "questRewardStones": 1425,
+    "withoutTalkObjective": 26
+  },
+  "canonicalTraceComparison": "All top-level trace fields and full current/backup/revision snapshots are exact. The only raw differences are two dialog HTML values per actor; replacing exactly two escaped authored paragraphs in each modal recovers the full frozen baseline. No character or journal fields are normalized.",
+  "baselineCapture": {
+    "catalogSource": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+    "capturedBeforeRuntimeEdits": true,
+    "catalogRawBytes": 1322834,
+    "catalogRawSHA256": "ca4ea6a3097653fc8793fb0292e102f4e4b0ee97544deec3a8da0bd28905099a",
+    "originalStatesAndHTML": "Lossless gzip fixtures retain all character rows and all rendered pre-change panels/dialogues. No field stripping or historical golden regeneration."
+  },
+  "lint": {
+    "status": "PASS",
+    "modules": 446,
+    "imports": 1285,
+    "logSHA256": "681d72f0cd17f83bc1b0bace8edb48c842b18909838f6bde7e7853800defd7ad",
+    "qualification": "Lint preceded the one-line prose and corresponding literal payload-hash correction. No imports or executable logic changed; final changed modules/contract syntax and diff checks passed."
+  },
+  "syntaxAndDiff": "PASS",
+  "historicalHelpersOrOraclesEdited": false,
+  "limitations": [
+    "Canonical Node handlers and a strict in-memory writer surrogate are exercised; actual IndexedDB, browser, mobile layout, Preview and live Site are NOT_EXECUTED.",
+    "Earlier objective progress is provisioned synthetic setup while prerequisite claims use canonical owners. The54 target visits/talks and28 eligible claims/replays are actual owner/controller calls; this is not natural progression.",
+    "Repeated talk/claim can commit a new revision with unchanged current state. No operationId duplicate/no-write receipt assertion is claimed.",
+    "The nine affected historical NPC hash failures remain explicit. Parent must compose independently reviewed batches while preserving their historical oracles, then run the full integrated suite.",
+    "The extra hash capture repeats54 traces for evidence and does not increase the11 test count."
+  ],
+  "integrationNext": [
+    "Cherry-pick this component; resolve only the catalog import/map line alongside other disjoint NPC batches.",
+    "Use final reviewed payload108 hashes; preserve146others in this component proof and verify the approved union globally before historical NPC projection.",
+    "Keep Tề Chứng Đạo and Kỷ Vọng text byte-identical; keep portrait direct assertions intact.",
+    "Regenerate release metadata/cache and run full integrated Node/lint/build/Worker/CI.",
+    "Keep browser/Preview blocked until environment ownership and exact source metadata are available."
+  ],
+  "release": "NOT_RELEASED",
+  "protectedTargets": "main/Beta/STABLE/liveSite/player data untouched"
+}

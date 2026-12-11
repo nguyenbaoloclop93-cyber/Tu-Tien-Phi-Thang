@@ -1,0 +1,193 @@
+{
+  "taskId": "SITE-R7-FOREST-STORY-01",
+  "project": "Tu Tiên Phi Thăng",
+  "createdAt": "2026-12-11T03:15:25.854Z",
+  "baseSha": "151d6f014425cfae7ebb4cde75c60909df7d54c2",
+  "sourceSha": "a3661b0cca84b282a483a99da2e3896b7e9a5d17",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-forest-story-copy",
+  "status": "COMPLETED",
+  "verification": "VERIFIED_COMPONENT",
+  "releaseStatus": "PENDING",
+  "clean": true,
+  "files": [
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "sha256": "067937ebdda10be9293ee5cc02d36e782b20ca95a3ac584a89c1f7cdacaba893"
+    },
+    {
+      "path": "dist/game/site-master/forest-story-copy.js",
+      "sha256": "da8ddc6900fbc53e7f7303a7784626bab794b7c514a71f271739a6388e5d9c0c"
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "sha256": "80a3b11c64ffd4ed26725b58ca404bd709e5a48e377f006a7f5d5f517d4bf8d4"
+    },
+    {
+      "path": "docs/SITES_R7_FOREST_STORY_COPY.md",
+      "sha256": "983a4bc63568eb03bd703d7d134d6e4a5b5d5a0804e387d552d9243785e433e6"
+    },
+    {
+      "path": "tests/fixtures/site-forest-story-baseline.json",
+      "sha256": "36abec826341c052eb7ec2b7d4473f282d993e8c21f1005c9648395e66292d00"
+    },
+    {
+      "path": "tests/helpers/forest-story-contract.js",
+      "sha256": "04e5f27970629860f506c2015b69f4f4677563f1856847bc3bcdc69e29aa3547"
+    },
+    {
+      "path": "tests/helpers/village-story-contract.js",
+      "sha256": "320bf722c5b3b76356b952eb2d9255855e58f05681a59ca455b4ed3e9aed4f6e"
+    },
+    {
+      "path": "tests/site-forest-story-copy.test.js",
+      "sha256": "022d4478d4c8543443c0f6801b3784f793594df19de71a5a2a26e7236ec6aecc"
+    },
+    {
+      "path": "tests/site-village-story-copy.test.js",
+      "sha256": "8d7be036901f5f05842ab6ab55dc3e689623f93f070013dff3587ade94a63f90"
+    }
+  ],
+  "scopeIds": [
+    "v31.quest.01.01",
+    "v31.quest.01.02",
+    "v31.quest.01.03",
+    "v31.quest.01.04",
+    "master.quest.01.main.05",
+    "master.quest.01.main.06",
+    "master.quest.01.main.07",
+    "master.quest.01.main.08",
+    "master.quest.01.main.09",
+    "master.quest.01.main.10",
+    "master.quest.01.main.11",
+    "master.quest.01.main.12",
+    "master.quest.01.main.13",
+    "master.quest.01.main.14",
+    "master.quest.01.main.15",
+    "master.quest.01.main.16",
+    "master.quest.01.main.17",
+    "master.quest.01.main.18",
+    "master.quest.01.main.19",
+    "master.quest.01.main.20"
+  ],
+  "region": "forest",
+  "regionName": "Hắc Phong Lâm",
+  "chapter": "Phàm Thể Thoát Thai",
+  "counts": {
+    "editedMainQuests": 20,
+    "legacyObjectivesPreserved": 4,
+    "extensionTitlesAuthored": 16,
+    "descriptionsAuthored": 20,
+    "allGameplayRowsUnchanged": 550,
+    "outsideScopeFullRowsUnchanged": 530,
+    "npcsUnchanged": 200,
+    "priorVillageFullRowsUnchanged": 20,
+    "assetsCreated": 0
+  },
+  "immutable": [
+    {
+      "path": "dist/game/site-master/world-catalog.js",
+      "beforeSha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+      "afterSha256": "8ca282e7661391309c59fa05187a0342caf1b408c843d5644f3c0374bfbbce37",
+      "unchanged": true
+    },
+    {
+      "path": "dist/game/site-master/village-story-copy.js",
+      "beforeSha256": "cb4909eb820fd65941595df45931fa5771cf57c4bdc37a94915c167370b44d0e",
+      "afterSha256": "cb4909eb820fd65941595df45931fa5771cf57c4bdc37a94915c167370b44d0e",
+      "unchanged": true
+    },
+    {
+      "path": "dist/ui/site-master-views.js",
+      "beforeSha256": "28c23ce3f8e13a5b85b3e5bbf7bd067eb9edd52514341da1abcae0a5aa5faf43",
+      "afterSha256": "28c23ce3f8e13a5b85b3e5bbf7bd067eb9edd52514341da1abcae0a5aa5faf43",
+      "unchanged": true
+    },
+    {
+      "path": "dist/ui/campaign-views.js",
+      "beforeSha256": "8d08905e96695d0c80b04e19690c61601bd9d8804047ab7246ed538a0866d61a",
+      "afterSha256": "8d08905e96695d0c80b04e19690c61601bd9d8804047ab7246ed538a0866d61a",
+      "unchanged": true
+    },
+    {
+      "path": "tests/fixtures/site-village-story-baseline.json",
+      "beforeSha256": "f23ef08631b8903d46075155ec1e0857dbb1a037405d04a8cec46bb534f6246e",
+      "afterSha256": "f23ef08631b8903d46075155ec1e0857dbb1a037405d04a8cec46bb534f6246e",
+      "unchanged": true
+    },
+    {
+      "path": "docs/master-v32/SITE_NPC_PORTRAIT_MANIFEST.json",
+      "beforeSha256": "9e3594a98ed03c7fa8f429f6a8b1b753369136b25496fad74fba8d7c9df4fa27",
+      "afterSha256": "9e3594a98ed03c7fa8f429f6a8b1b753369136b25496fad74fba8d7c9df4fa27",
+      "unchanged": true
+    },
+    {
+      "path": "docs/master-v32/SITE_NPC_STORYTELLER_MANIFEST.json",
+      "beforeSha256": "02603d23db66d9021480f30627ff6230ecb022fe3da454782c279f4dd0aa07f7",
+      "afterSha256": "02603d23db66d9021480f30627ff6230ecb022fe3da454782c279f4dd0aa07f7",
+      "unchanged": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/FOREST_STORY_BASELINE.json",
+      "sha256": "36abec826341c052eb7ec2b7d4473f282d993e8c21f1005c9648395e66292d00"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/FOREST_STORY_SOURCE_CONTEXT.json",
+      "sha256": "dd6d6a5674c6d06b69f2965523ea769ce2489403e5bf4971fe1dcde8f7481a5a"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/FOREST_STORY_REVIEW.json",
+      "sha256": "99ba8c52e6e27a37546e4088fbd9253172c3830f7ad49626285fd5400c610f2b"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/forest-story-affected.tap",
+      "sha256": "8038df75d7ea7fe80c076f42b64e244878e38b24224d9ca7d795ce0041bd6002"
+    }
+  ],
+  "validation": {
+    "affectedTests": {
+      "pass": 46,
+      "fail": 0,
+      "command": "node --test --test-reporter=tap tests/site-forest-story-copy.test.js tests/site-village-story-copy.test.js tests/site-npc-portrait.test.js tests/site-npc-storyteller.test.js tests/master-campaign.test.js tests/site-story-endpoints.test.js tests/site-campaign-receipts.test.js"
+    },
+    "syntax": "PASS three runtime modules and two contract helpers",
+    "diffCheck": "PASS",
+    "ui": "Existing R6 panels render actual catalog text once with target/reward; full character unchanged",
+    "claimTest": "Synthetic progress with actual claim handlers; all20 exact rewards and replay no-op; village0 and forest1 canonical main20 proofs preserved",
+    "initialFixtureCorrection": "The first test fixture had stage1 with realmLevel0; corrected fixture to realmLevel1 and verified readSave before test actions. No runtime reader defect or change.",
+    "saveVersion": 8,
+    "DB": 3,
+    "OPT": 6,
+    "schemaChanged": false,
+    "fullR4AcceptanceCertified": false,
+    "other530QuestAuthorshipCertified": false
+  },
+  "dependencies": [
+    "Parent integration after village component151d6f0",
+    "Normal runtime inventory/service-worker generation includes forest-story-copy.js",
+    "Parent combined suite, required CI, browser and authorized release gates"
+  ],
+  "gates": {
+    "A": "VERIFIED exact151d6f0 source,20IDs and actual targets",
+    "B": "NOT_APPLICABLE gameplay preserved",
+    "C": "VERIFIED component catalog integration; existingUI reuse",
+    "D": "VERIFIED550 mechanics/530 outside/200NPC/20village/SaveV8 reads",
+    "E": "NOT_APPLICABLE costs/rewards/RNG unchanged",
+    "F": "PARTIAL compact130char prose with pure Node-rendered UI; browser pending",
+    "G": "VERIFIED affected46/46; combined CI pending",
+    "H": "PENDING",
+    "I": "PENDING"
+  },
+  "rollback": "Revert forest overlay/import/application changes and bounded historical-test adapter as a unit; village prose/UI remain. No save migration or reward rollback required.",
+  "sourceCaveat": "Preexisting blackwolfking desc says Lang Vương while canonical name/objective says Hắc Hùng Bá Chủ. New prose follows canonical name; enemy source untouched.",
+  "remaining": [
+    "Only20forest mainquests authored here; other530 preserved without blanket authored certification",
+    "Full400-record/master backlog and official release gates remain separate"
+  ],
+  "notes": [
+    "Historical village helper validates actual R7 preservation before projecting exact20forest rows back for immutable R6 outside golden; no old hash replaced",
+    "All UI files, village prose module, world-catalog, R6 baseline and2NPC manifests unchanged",
+    "No shared integration checkout, release metadata, main, Beta, STABLE or Site modified"
+  ]
+}

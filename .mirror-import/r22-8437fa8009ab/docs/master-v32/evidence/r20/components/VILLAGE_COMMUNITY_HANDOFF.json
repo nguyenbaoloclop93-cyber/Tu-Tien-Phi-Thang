@@ -1,0 +1,35 @@
+{
+  "task_id": "SITE-R20-VILLAGE-COMMUNITY-NPC-14",
+  "status": "VERIFIED_COMPONENT_LOCAL_NOT_INTEGRATED",
+  "BASE_SHA": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "SOURCE_SHA": "50a5526e48ec8bef558827e18e1416fa8dc652a6",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-village-community",
+  "branch": "development/site-r20-npc-village-community",
+  "runtime_files": [
+    "dist/game/site-master/village-community-npc-dialogue.js",
+    "dist/game/site-master/campaign-catalog.js"
+  ],
+  "runtime_hashes": [
+    {
+      "path": "dist/game/site-master/village-community-npc-dialogue.js",
+      "bytes": 7245,
+      "sha256": "53a59c41db5dd2011699efc88c349b7ba2b353fc93bdfd8d75ec229d24690b99"
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 6610,
+      "sha256": "c43d0425acc42798ec5142a9c1f7f026bb2d24dc508eacf1f3f1458c6d5d7b9d"
+    }
+  ],
+  "targeted_passed": 7,
+  "NPCs": 14,
+  "authored_strings": 28,
+  "canonical_envelopes": 84,
+  "independent_editorial_reviewed_strings": 28,
+  "independent_code_review_sha256": "f0df7b0b96c5247191739b84245fae89eddb97931268d36ebc24412635ab728f",
+  "source_qa": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-village-community/docs/master-v32/SITE_VILLAGE_COMMUNITY_NPC_R20_QA.json",
+  "source_qa_sha256": "177e75ce21a5e89f197d08dd6070cf55823b52f6b66532bd081f89982126bce9",
+  "next_step": "Cherry-pick on R19 with sibling R20 regional components; compose strict proven text deltas for historical200NPC oracles, then full gates. No historical golden or player-state projection changed.",
+  "actual_browser": false,
+  "push": false
+}

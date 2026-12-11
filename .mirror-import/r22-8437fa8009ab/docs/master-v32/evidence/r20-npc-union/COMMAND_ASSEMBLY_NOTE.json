@@ -1,0 +1,7 @@
+{
+  "status": "COMMAND_ASSEMBLY_CORRECTED_BEFORE_TEST_EXECUTION",
+  "initialGuard": "Expected35files, got33; assertion stopped before spawning Node.",
+  "cause": "Positional command slicing dropped first test file from both historical lists.",
+  "correction": "Select every explicit .test.js argument from each preserved command instead.",
+  "testsRunInRejectedSetup": 0
+}

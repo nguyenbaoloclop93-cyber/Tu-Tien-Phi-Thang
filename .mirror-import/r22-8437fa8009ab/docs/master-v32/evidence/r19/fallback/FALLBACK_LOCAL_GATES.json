@@ -1,0 +1,69 @@
+{
+  "task_id": "R19-COMPATIBLE-FALLBACK-LOCAL-GATES",
+  "status": "PASS_LOCAL_ONLY",
+  "created_at": "2026-12-11T07:56:30.867262+00:00",
+  "BASE_SHA": "fbd473bab4a3e9927c597ba8461e2989bf635555",
+  "implementation_sha": "498042bdbc4e96767adad6b322cc13c618097d65",
+  "functional_sha": "109645f4b686ad3d70ed6f9a619b0740ff1b600d",
+  "candidate_source_sha": "3e2439111e1a1b553eff0924642a6793af61d1c9",
+  "release_id": "0.4.27-site-r4-r19-fallback",
+  "node": {
+    "total": 1344,
+    "passed": 1344,
+    "failed": 0,
+    "skipped": 0,
+    "duration_ms": 36374.483994,
+    "log_sha256": "6485c230475a231ccab2dc0543de7d3fdcac1b1eacfd1472a1ca8d98f96750ef",
+    "runtime": "v24.24.0"
+  },
+  "lint": {
+    "status": "PASS",
+    "modules": 370,
+    "imports": 1256,
+    "log_sha256": "36e7a7510d36d16b5aa30216002c04b25c718e2c454589a9de4d041baceb1808"
+  },
+  "build": {
+    "status": "PASS",
+    "references": 1361,
+    "files": 643,
+    "log_sha256": "c8ab4c981193067d5aa186bb811feefc5985c96421c8367216bca90543d7e7e8"
+  },
+  "worker": {
+    "checks": 8497,
+    "bytes": 8947148,
+    "sha256": "4f73dac4ea8ba6d133f6505df34ddcab826d847aa2d14bd8f82764dd94a577f8",
+    "proof_sha256": "c22f729ad3bfd6e9d254f6fbd819a5d8052a6b70b7f1798fcd1f3d02106dff3c"
+  },
+  "runtime": {
+    "manifest_sha256": "85c9447a2c0d817d47d9735ab395a90688e3e79a42d3c22f372ae49e17e76cd8",
+    "direct_sha256": "7a43c949f2d1295382db0d78c6e02da45e19daa4827568afcf6ce3d897ff2f2e",
+    "files": 643,
+    "precache": 212,
+    "lazy": 429,
+    "lazy_master_rasters": 32
+  },
+  "reader": {
+    "checks": 237,
+    "cases": 27,
+    "candidate_NPC_envelopes": 24,
+    "AUTO11_gather_states": 3,
+    "identical_owner_files": 16,
+    "expected_UI_audio_differences": 2,
+    "proof_sha256": "9b17a68fca58b851d56036ed066a782b603605cf800f9bb63986a558de265289"
+  },
+  "protection": {
+    "save": 8,
+    "DB": 3,
+    "OPT": 6,
+    "reset": false,
+    "old_fallback_refs_changed": false,
+    "schema_bump": false,
+    "new_ids": false
+  },
+  "limitations": [
+    "No actual browser/IndexedDB/player-data/cache/published rollback has been performed.",
+    "Full local tests are specific to this fallback and are not assigned to the candidate or other fallback sources.",
+    "The fallback reverts330 side-quest and4 NPC dialogue presentation records and does not provide the newer combat audio. Progress, identity and historical journals remain reader-compatible.",
+    "The known AUTO11 rare-capacity defect is corrected in this fallback; its core owner matches currentR19 byte-for-byte."
+  ]
+}

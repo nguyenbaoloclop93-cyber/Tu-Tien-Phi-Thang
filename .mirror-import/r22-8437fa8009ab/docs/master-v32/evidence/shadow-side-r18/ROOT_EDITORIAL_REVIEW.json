@@ -1,0 +1,48 @@
+{
+  "task_id": "SITE-R18-SHADOW-SIDE-EDITORIAL-REVIEW",
+  "reviewer": "root",
+  "status": "VERIFIED_SCOPED_READ_ONLY",
+  "created_at": "2026-12-11T06:50:27.289250+00:00",
+  "source_base": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "canonical_area_name": "U Minh Cấm Địa",
+  "canonical_area_id": "shadow",
+  "module_sha256": "a8ba1f0536f41d66e393ecf82e3d86bb0d4164d3f114fe3e99dfb88ac573ffc7",
+  "scope_records": 30,
+  "reviewed_records": 6,
+  "sample_ids": [
+    "master.quest.06.side.04",
+    "master.quest.06.side.06",
+    "master.quest.06.side.09",
+    "master.quest.06.side.21",
+    "master.quest.06.side.23",
+    "master.quest.06.side.29"
+  ],
+  "findings": [
+    {
+      "id": "master.quest.06.side.04",
+      "check": "Exactly1 Mẫu Thiết Biển Sâu mat13; heavy dense ore imagery comes from actual item despite shadow region. No material substitution."
+    },
+    {
+      "id": "master.quest.06.side.06",
+      "check": "Talk target Uông Văn at Bia Vô Danh, not gardener metadata; native dialogue supports nameless stones and written history."
+    },
+    {
+      "id": "master.quest.06.side.09",
+      "check": "Exactly3 Cự Mãng U Minh; actual healer/mend+weaken supports healing and weakening language."
+    },
+    {
+      "id": "master.quest.06.side.21",
+      "check": "Exactly5 Yêu Thiềm U Minh; actual support/shield+stun supports shielding and interrupted steps."
+    },
+    {
+      "id": "master.quest.06.side.23",
+      "check": "Đọc chiến bia defeats ghostbat=Phệ Âm Bức at Bia Vô Danh; sound-absorbing wings come from canonical description."
+    },
+    {
+      "id": "master.quest.06.side.29",
+      "check": "Tuần bốn lối defeats ashjackal=Minh Khuyển Tro Tàn at Đường Dẫn Đăng within75seconds; ash breath burning talismans comes from canonical description."
+    }
+  ],
+  "blocking_findings": [],
+  "scope_limit": "Independent editorial/target review only; full330side/actualbrowser acceptance remains pending."
+}

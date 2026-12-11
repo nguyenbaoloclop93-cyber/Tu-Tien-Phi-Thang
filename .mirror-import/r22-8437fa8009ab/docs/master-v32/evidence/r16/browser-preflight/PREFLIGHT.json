@@ -1,0 +1,188 @@
+{
+  "taskId": "SITE-R16-BROWSER-PREPARE",
+  "status": "PREPARED_NOT_EXECUTED",
+  "createdAt": "2026-12-11T06:30:40.517023+00:00",
+  "baseFrozenSource": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "integrationHeadAtAssignment": "debca1a16374168470d118ea241c552085c340cc",
+  "observedHeadAtEvidence": "2d1cd90c89b549a5cba9d8b6ca238d88e2694903",
+  "sourceLimit": "These are QA preparation tests on the integration worktree. Root owns final release/source freeze; no future commit is labelled as the executed browser source.",
+  "composition": {
+    "retainedMain": 143,
+    "newProducer": 4,
+    "newAutoItem": 2,
+    "newSideStory": 2,
+    "expectedMain": 151,
+    "separateAudio": 14,
+    "actualBrowserExecuted": 0
+  },
+  "files": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "sha256": "40fc35bea822a6d0f44d0813577bab13d15de735914d657286f6f42a268cd16a",
+      "bytes": 364138
+    },
+    {
+      "path": "qa/site-audio-browser.mjs",
+      "sha256": "da37b64e892195c71283a2900287791ddc514cc55701cb04a6731688349d2b32",
+      "bytes": 33479
+    },
+    {
+      "path": "qa/r16-side-story-browser.js",
+      "sha256": "f9f02fe1897298199066ee5f8da6d69c186d73f5a7b4201c7392dd7bccdf3bca",
+      "bytes": 11491
+    },
+    {
+      "path": "qa/r16-side-story-fixtures.js",
+      "sha256": "fa072b3bc6edc249f9bc600f296b70884745adb4cb363c7127c373f0fe6fd5cb",
+      "bytes": 8034
+    },
+    {
+      "path": "qa/r16-source-binding.js",
+      "sha256": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132",
+      "bytes": 1246
+    },
+    {
+      "path": "tests/site-r16-side-browser-fixtures.test.js",
+      "sha256": "1ea7c1c56e547c1dc81150e938390889c3144ff62129ffce9133df9099a2ef67",
+      "bytes": 12358
+    }
+  ],
+  "exactReusedProducerHelpers": {
+    "qa/r15-combat-events-browser.js": "43ff6569eb78b457b8e1043bd721bc480728e7ab3c724660bf5499cf56043d44",
+    "qa/r16-combat-auto-item-browser.js": "a8d3baa6a0eccf4a34721989a7122ed958f1c473b15e6367fbbf40e1744cfd54"
+  },
+  "retainedProof": {
+    "path": "docs/master-v32/evidence/r16/browser-preflight/RETAINED_143_PROJECTION.json",
+    "sha256": "975d183eb837567cf3e4dc1b7f8f8785f1b0b1e3b0594716b11f1dbaa3e71afa",
+    "retainedAssertions": "The full retained body and final HTTP-byte check match R15 exactly after only one informational current-runtime label is restored. Existing assertion logic was not replaced.",
+    "audio": "Inverse six label tokens and one header comment restores exactly the R15 audio bytes; 14 acceptance behaviors unchanged."
+  },
+  "preflight": {
+    "final": {
+      "pass": 18,
+      "fail": 0,
+      "skipped": 0,
+      "parts": [
+        {
+          "command": "node --test tests/site-r16-side-browser-fixtures.test.js tests/site-combat-events-browser-fixture.test.js tests/site-combat-auto-item-browser-fixture.test.js",
+          "pass": 10,
+          "newSideAndBindingTests": 6,
+          "existingProducerAndAutoFixtureTests": 4
+        },
+        {
+          "command": "node --test tests/site-audio-browser-harness.test.js",
+          "pass": 8
+        }
+      ]
+    },
+    "syntax": "node --check passed for main, audio and side runner; emitted dashboard module parses in an async wrapper without executing DOM/HTTP.",
+    "routes": "Mounted helper URLs resolve to their actual QA files; the side runner relative fixture import resolves to /_qa/r16-side-story-fixtures.js. No Preview was launched.",
+    "firstAttempt": {
+      "pass": 3,
+      "fail": 2,
+      "status": "QA_IDENTITY_NORMALIZER_INCOMPLETE",
+      "preservedDiagnostic": "FIRST_FIXTURE_DIAGNOSTIC.json",
+      "exactPaths": [
+        "missions.campaign.lastReceipt",
+        "missions.story.lastReceipt"
+      ],
+      "repair": "Normalize only known native fixture receipt identity references in the new side helper, including trial references, after the retained producer normalizer validates canonical root tuples. No runtime or reader change.",
+      "secondAttempt": "5/5 PASS; then a sixth emitted-page/source-route test was added and the final10+8 affected preflight passed."
+    },
+    "actualIndexedDB": "NOT_EXECUTED",
+    "actualDOMLayout": "NOT_EXECUTED",
+    "nativeAudio": "NOT_EXECUTED",
+    "fullSuite": "ROOT_INTEGRATION_GATE_PENDING"
+  },
+  "sideCoveragePrepared": {
+    "realClaimsPerRegion": 30,
+    "expectedRewards": {
+      "village": 275,
+      "forest": 355
+    },
+    "expectedDelivery": {
+      "village": {
+        "item": "mat01",
+        "units": 15
+      },
+      "forest": {
+        "item": "mat03",
+        "units": 15
+      }
+    },
+    "canonicalObjectivesPerRegion": {
+      "npcObjectives": 10,
+      "areaObjectives": 5,
+      "enemyKillReceipts": 20,
+      "trialBattleReceipts": 9
+    },
+    "guards": [
+      "locked",
+      "bagStars",
+      "Master reserve shortage1",
+      "OPT reserve shortage1",
+      "exact both-reserve boundary"
+    ],
+    "stateComparison": "Live and separately persisted manual controls share every canonical gameplay owner and writer hook. Only the successful control claim log title is replaced with its committed pre-text value. The live projection normalizes exactly30 log titles plus specific synthetic ID/receipt references; it retains every other gameplay, economy, combat-journal, RNG and expansion field.",
+    "replay": "For all30 claims per region, operationId replay must keep the whole envelope and never invoke the callback; a separate new canonical claim replay asserts current equality, not revision equality.",
+    "storyProof": "Side claims cannot create the current realm main ending; forest keeps the prior village main20 proof.",
+    "render": "Prepared actual 320/375 frame boxes, title/description uniqueness, pure rendering, import-preview and peer document reads. Not yet observed in a browser."
+  },
+  "beforeRunGate": {
+    "requiredCLI": [
+      "--expect-source <immutable40hex>",
+      "--expect-harness <main64hex>",
+      "--expect-runtime <direct-dist64hex>"
+    ],
+    "readOnlyMetadataAvailableOnMissingArgs": true,
+    "runInitiallyDisabled": true,
+    "checks": [
+      "Exact HEAD, main harness hash and direct runtime digest",
+      "Fresh runId/prefix/accountScope match the same metadata process",
+      "Every mounted QA source and baseline is Git-tracked and unchanged at HEAD",
+      "The same gate runs again inside browserSuite before session/storage work",
+      "Final helper/source hashes and151-result count must match"
+    ],
+    "previewPolicy": "No start/stop/retry. Existing managed Preview ownership remains unresolved; require exact externally observed metadata before Run even after ownership is available."
+  },
+  "review": {
+    "status": "READ_ONLY_NO_BLOCKER_IN_SCOPE",
+    "path": "docs/master-v32/evidence/r16/browser-preflight/SIDE_HELPER_READ_ONLY_REVIEW.json",
+    "sha256": "902bd3325475b98e9dc7b4c6f4e263a2e420f50329370f95f760687fc3d5022e",
+    "testsByReviewer": 0
+  },
+  "logs": [
+    {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/r16-browser-preflight/fixture-first.tap",
+      "bytes": 19598,
+      "sha256": "71666a3921af9cb35e736e36d5c9d927495e83a8bdfdbe95cc91990515082010"
+    },
+    {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/r16-browser-preflight/fixture-second.tap",
+      "bytes": 746,
+      "sha256": "88b1ba92c3014e620274fc84f3afb9a274c63d81c0e40b8382057f47ff7e7559"
+    },
+    {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/r16-browser-preflight/combined-first.tap",
+      "bytes": 1233,
+      "sha256": "239543828dbc5ad53381912fa7e0ca2d73d18b7a499fb4f1bfad61cd941dafae"
+    },
+    {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/r16-browser-preflight/combined-final.tap",
+      "bytes": 1343,
+      "sha256": "820ff1ba487020aca09c88a66b2e3e7b59e40b8c6ee3121f7b41167ca4b25be3"
+    },
+    {
+      "localPath": "/workspace/scratch/1f6a0ee39d00/release-audit/r16-browser-preflight/audio-labels.tap",
+      "bytes": 942,
+      "sha256": "a776d37c5a07cb3158e33891b5d8829d1e98727c621635f576cd4c39e225c265"
+    }
+  ],
+  "limitations": [
+    "No functional browser result for R16 is claimed.",
+    "No previous foreign branch browser PASS is inherited. Retained assertions are retained code, not fresh executed evidence.",
+    "Node strict writer models reproduce current read/save hooks but do not substitute for IndexedDB rollback, responsive layout or trusted native audio.",
+    "Stage, stock, prior chapter progress and durable enemies are provisioned; no natural progression, long-term balance or performance claim.",
+    "Only QA owners changed in this preparation. Runtime, existing test helpers and release metadata are root/component-owned."
+  ]
+}

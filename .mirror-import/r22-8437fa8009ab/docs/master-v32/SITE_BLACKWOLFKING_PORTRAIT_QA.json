@@ -1,0 +1,138 @@
+{
+  "task_id": "ASSET-SITE-BLACKWOLFKING-001",
+  "status": "IMPLEMENTED_NODE_VERIFIED_BROWSER_PENDING",
+  "BASE_SHA": "b6100cf2c5bf95fffecf2caa92ecc6b344f27126",
+  "created_at_utc": "2026-12-11T05:46:22.093550+00:00",
+  "runtime_scope": [
+    "dist/ui/enemy-portrait-map.js",
+    "dist/assets/enemies/blackwolfking-v1.webp"
+  ],
+  "canonical_identity": "blackwolfking remains the same ID; current catalog name Hắc Hùng Bá Chủ identifies a bear. Legacy wolf text is documented, not rewritten.",
+  "baseline": {
+    "tests": 5,
+    "pass": 1,
+    "fail": 4,
+    "evidence": {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/blackwolfking-baseline.tap",
+      "bytes": 4591,
+      "sha256": "a0b86f2daf07bdf11a46eb2d3ca31caad44b0b760006cea1a81bf7a938fdee2f"
+    },
+    "reason": "No preferred image layer existed before the mapping; provenance-only test already passed."
+  },
+  "first_related_run": {
+    "tests": 27,
+    "pass": 25,
+    "fail": 2,
+    "evidence": {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/blackwolfking-candidate.tap",
+      "bytes": 9176,
+      "sha256": "7c1469d700df8fac9c289e4e9616196688708f150e8c44b44316629142b4ff2e"
+    },
+    "reason": "Historical aggregate image expectations still counted5 enemy and7 codex entity images; both now require one additional independently verified bear mapping. No gameplay/state/hash mismatch."
+  },
+  "final_related": {
+    "tests": 27,
+    "pass": 27,
+    "fail": 0,
+    "skipped": 0,
+    "includes_new_focused": 5,
+    "evidence": {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/blackwolfking-reviewed.tap",
+      "bytes": 7485,
+      "sha256": "468c3dba44866195c66f78b8b5c116f6759c694ce3f800bf7e1cf473909735d5"
+    },
+    "command": "node --test --test-reporter=tap tests/site-blackwolfking-portrait.test.js tests/site-hydra-portrait.test.js tests/site-boss-portrait.test.js tests/site-enemy-art-identity.test.js tests/site-codex-entity-art.test.js"
+  },
+  "lint": {
+    "status": "PASS",
+    "modules": 328,
+    "relative_imports": 1214,
+    "evidence": {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/blackwolfking-lint.log",
+      "bytes": 286,
+      "sha256": "f6c38c3383959becddb94d1fd22e3356eb0ac45cbeb5d7a05baa9835a4df40c7"
+    }
+  },
+  "integrity": {
+    "previous430_images_byte_exact": true,
+    "original377_svg_unchanged": true,
+    "other299_enemy_bindings_byte_equivalent": true,
+    "all300_enemy_records_unchanged": true,
+    "all55_areas_unchanged": true,
+    "all550_quest_mechanics_unchanged": true,
+    "all200_npc_records_unchanged": true,
+    "historical_goldens_changed": false,
+    "history_projection_rule": "assertBlackwolfkingPreservation verifies all prior430 bytes, the exact new descriptor, full catalogs and every other299 binding before the old Hydra/boss/view baselines permit that single extra layer. Old expected hashes are not regenerated.",
+    "render_contexts": 18,
+    "complete_markup_except_exact_new_layer": true,
+    "full_character_and_rng_unchanged_by_views": true,
+    "canonical_codex_claim_once_and_replay_refused": true,
+    "save_version": 8,
+    "database_version": 3
+  },
+  "art": {
+    "created_original_images": 1,
+    "integrated_runtime_images": 1,
+    "runtime_webp_bytes": 16764,
+    "runtime_webp_sha256": "788d92708450be5ca78a79a7b513eda051c0b2aed9aeb4d15da9ba5862b547a3",
+    "total_physical_images": 431,
+    "svg": 377,
+    "webp": 52,
+    "pwa_png": 2,
+    "exact_enemy_images": 6,
+    "codex_entity_images": 8
+  },
+  "browser": {
+    "status": "PENDING",
+    "required": [
+      "Exact source and asset HTTP hashes",
+      "Cold first-demand loading plus retained glyph on error",
+      "32px20-actor grid and64px detail identity/focus",
+      "Seen/unseen/claimed codex states and canonical one-time reward",
+      "No previous asset cache or player-data reset"
+    ]
+  },
+  "release_status": "NOT_RELEASED",
+  "source_files": [
+    {
+      "path": "dist/ui/enemy-portrait-map.js",
+      "bytes": 734,
+      "sha256": "576ef906d674216e4e34f88d93475e6ce16d015648b2b3672b76d96e7526c119"
+    },
+    {
+      "path": "tests/helpers/blackwolfking-art-contract.js",
+      "bytes": 3195,
+      "sha256": "ff266b4028131248f07c14e188a140b73c57830cc634e2ddf9e53f7820255c1b"
+    },
+    {
+      "path": "tests/site-blackwolfking-portrait.test.js",
+      "bytes": 6854,
+      "sha256": "cdb2cb3eed94725b230755b11b34224798a2fa2d436b6a4a8a9fa86d21586267"
+    },
+    {
+      "path": "tests/helpers/hydra-art-contract.js",
+      "bytes": 1828,
+      "sha256": "f14fe8280755bc5810c6ae3f0e138e757dce997d432463e89cb80be4810d598c"
+    },
+    {
+      "path": "tests/site-hydra-portrait.test.js",
+      "bytes": 6449,
+      "sha256": "8a48c97af6ad9ce897443135224cef4f8a4117a3b508487921a975d3da2a6685"
+    },
+    {
+      "path": "tests/site-boss-portrait.test.js",
+      "bytes": 7189,
+      "sha256": "f139ee7a536b302d5a9247f16af2194f5cf4f6541eacb87b2cd70b84d1aa2d9d"
+    },
+    {
+      "path": "tests/site-enemy-art-identity.test.js",
+      "bytes": 9324,
+      "sha256": "fbdc376d17b88bc0dad321a475173564b279d39065c0554c320564a0c4baba88"
+    },
+    {
+      "path": "tests/site-codex-entity-art.test.js",
+      "bytes": 6273,
+      "sha256": "bfde015a3b4af79d7e2b53e9bef3fc58185c60aeb269197d8ff9e6b87689063f"
+    }
+  ]
+}

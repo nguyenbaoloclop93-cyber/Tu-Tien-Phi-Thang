@@ -1,0 +1,59 @@
+{
+  "taskId": "SITE-R16-FOREST-SIDE-EDITORIAL-REVIEW",
+  "reviewer": "release_audit",
+  "status": "REVIEWED_NO_BLOCKER_IN_SAMPLE",
+  "observedAt": "2026-12-11T06:15:03Z",
+  "baseSha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "module": "dist/game/site-master/forest-side-story-copy.js",
+  "moduleSHA256": "f35fac84b27be69397f4c2cacef36f813a7c74fa95664cd2ce379c2ed42a2992",
+  "sampleCount": 6,
+  "scopeCount": 30,
+  "method": "Read the exact six authored rows and actual current campaign, NPC, goods, enemy and trial definitions. No tests or browser executed by this review.",
+  "rows": [
+    {
+      "id": "master.quest.01.side.01",
+      "event": "npcTalked",
+      "target": "master.npc.forest.guide",
+      "checked": "Tống An at Đèo Phong Ngữ; claw marks and forest wind match existing dialogue."
+    },
+    {
+      "id": "master.quest.01.side.04",
+      "event": "deliverItems",
+      "target": "mat03",
+      "goal": 1,
+      "checked": "Exactly one Mộc Tâm; replacement-pole framing is prose only and adds no repair action or delivery NPC gate."
+    },
+    {
+      "id": "master.quest.01.side.09",
+      "event": "enemyDefeated",
+      "target": "forestpoacher",
+      "goal": 3,
+      "checked": "Three Kẻ Săn Sương Đen; powder-on-eyes/armor description matches the enemy source."
+    },
+    {
+      "id": "master.quest.01.side.18",
+      "event": "npcTalked",
+      "target": "master.npc.forest.physician",
+      "metadataNpcId": "master.npc.forest.elder",
+      "checked": "Tống Tâm at Vườn Dạ Lan remains the actual target; copy does not redirect to metadata elder."
+    },
+    {
+      "id": "master.quest.01.side.23",
+      "event": "trialCompleted",
+      "target": "master.trial.forest.tablet",
+      "checked": "Miêu Rừng Vân Mộc at Đài Lang Ấn in the existing Đọc chiến bia trial, not a generic hunt."
+    },
+    {
+      "id": "master.quest.01.side.29",
+      "event": "trialCompleted",
+      "target": "master.trial.forest.route",
+      "timeMs": 75000,
+      "checked": "Hùng Thiết Bì at Đèo Phong Ngữ, exactly 75 seconds; no new reward or gate."
+    }
+  ],
+  "limitations": [
+    "This is an explicit six-of-thirty editorial sample, not all-thirty independent content acceptance.",
+    "No runtime, save, controller or browser PASS is implied.",
+    "Component mechanics and integration projections remain covered by their separate source/test evidence."
+  ]
+}

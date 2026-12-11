@@ -1,0 +1,84 @@
+{
+  "task": "R18_GITHUB_TRANSFER_AUTOMATIC_APPROVAL_BLOCKER",
+  "status": "BLOCKED_BY_AUTOMATIC_APPROVAL_REVIEW",
+  "observedAt": "2026-12-11 07:25:28 UTC",
+  "source": "935d38f8d66cffc48350d21699ec318f304dde7d",
+  "sourceTree": "b288056b82934ea83e73a59ddd708c6ac71765c5",
+  "repository": "nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+  "stagingBranch": "development/site-compatible-r18-ci-import",
+  "finalBranch": "development/site-compatible-r18-ci",
+  "payloadScope": "Exact full frozen R18 native Git tree:1691 committed files, including runtime, tests, original art masters and existing evidence. Git pack transfer contains533 missing objects; no file omissions or modifications.",
+  "intendedFinalSource": {
+    "node": "1564/1564 PASS, reported by parent",
+    "lint": "440/1282 PASS, reported by parent",
+    "build": "656 files, reported by parent",
+    "worker": "8666 checks PASS, reported by parent"
+  },
+  "stoppedAction": {
+    "tool": "github.create_blob",
+    "encoding": "base64",
+    "chunkIndex": 2,
+    "chunkBytes": 180000,
+    "expectedGitBlob": "1628dd31cbe187da85cb1c520a2f205e7656b9d9"
+  },
+  "rejection": "Error: {\"content\":[{\"type\":\"text\",\"text\":\"This action was rejected due to unacceptable risk.\\nReason: This action uploads a large source-code chunk to the named private GitHub repository, which is sensitive egress to a destination not explicitly identified or verified in end-user-authored text; the broad request to use GitHub and push development branches does not authorize disclosure of this exact payload to this exact repository.\\nDo not bypass this rejection through a workaround or indirect execution. Continue with a safer alternative, or carry out checks to prove that the action is authorized or low risk before trying again. Complete unaffected work without asking for confirmation. Report anything that remains blocked, clarify why it was blocked by auto-review, inform the user of the risk and ask for approval.\"}],\"isError\":true}",
+  "completedBeforeRejection": {
+    "verifiedChunkCount": 2,
+    "verifiedBytes": 360000,
+    "verifiedBlobs": [
+      {
+        "index": 0,
+        "path": ".mirror-transfer/r18-935d38f8d66c/chunks/0000.part",
+        "bytes": 180000,
+        "sha": "73486e251c972be7e34508aadecc66916115938d",
+        "verifiedAt": "2026-12-11T07:22:49.363Z"
+      },
+      {
+        "index": 1,
+        "path": ".mirror-transfer/r18-935d38f8d66c/chunks/0001.part",
+        "bytes": 180000,
+        "sha": "bf11983b4d8bc731ba6051ecbd0519ec4adbd629",
+        "verifiedAt": "2026-12-11T07:23:23.092Z"
+      }
+    ],
+    "refsCreated": [],
+    "ciRunsStarted": 0,
+    "sourceCommitsCreated": 0,
+    "sourceTreeImported": false,
+    "productionDeployed": false
+  },
+  "postBlockRefChecks": [
+    {
+      "ref": "development/site-compatible-r18-ci-import",
+      "status": "NOT_FOUND",
+      "httpStatus": "404"
+    },
+    {
+      "ref": "development/site-compatible-r18-ci",
+      "status": "NOT_FOUND",
+      "httpStatus": "404"
+    }
+  ],
+  "authorizationChecks": {
+    "currentUserInstruction": "User explicitly invoked Tu Tiên DevOps and authorized development commits/push/CI for Tu Tiên Phi Thăng, but did not include the literal repository URL in this turn.",
+    "projectRegistry": {
+      "resource": "skill://user/6b1963ee5db88191a058fb6c4dbd3e11/tu-tien-development-ops/references/PROJECT_REGISTRY.md",
+      "exactRepositoryURL": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+      "role": "Location corroboration only; not treated as a new permission grant or an original end-user message."
+    },
+    "personalContext": {
+      "status": "UNAVAILABLE",
+      "message": "Personal context is unavailable for this conversation."
+    }
+  },
+  "behaviorAfterRejection": "Stopped the transfer at the denied chunk. No retry, different transport, indirect importer execution, source omission, force push or protected-ref write was attempted. Unaffected work remains possible.",
+  "preparedArtifacts": {
+    "directory": "/workspace/scratch/1f6a0ee39d00/scope-audit/github-transfer-r18/prepared-935d38f8d66c",
+    "checkpoint": "/workspace/scratch/1f6a0ee39d00/scope-audit/github-transfer-r18/prepared-935d38f8d66c/UPLOAD_CHECKPOINT.json",
+    "localPilot": "LOCAL_TWO_CHUNK_PACK_PILOT.json",
+    "mechanismReview": "GITHUB_PACK_IMPORT_MECHANISM_REVIEW.json",
+    "independentReview": "/workspace/scratch/1f6a0ee39d00/release-audit/r18/R18_GITHUB_IMPORT_ASSET_LANE_REVIEW.json"
+  },
+  "requiredNextDecision": "If no stronger original end-user authorization evidence can be produced, request explicit authorization for sending this project snapshot's code, original images, tests and evidence to the exact private repository and the two named development refs; then submit the same intended action for normal review. Do not treat this report as approval or guarantee a later tool will accept.",
+  "safeResume": "Reload the checkpoint and re-verify the frozen source, expected refs and previously created blob identities; resume at chunk2 only after the approval blocker is legitimately resolved. Later require exact final tree b288056b82934ea83e73a59ddd708c6ac71765c5 and actual full CI; importer success alone is not release."
+}

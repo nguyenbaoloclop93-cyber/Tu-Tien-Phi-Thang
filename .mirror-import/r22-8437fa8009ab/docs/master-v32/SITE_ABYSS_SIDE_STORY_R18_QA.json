@@ -1,0 +1,192 @@
+{
+  "taskId": "SITE-R18-ABYSS-SIDE-01",
+  "status": "VERIFIED_COMPONENT_LOCAL_NOT_RELEASED",
+  "baseSHA": "b9619a908037b8582b1ad622008315c7bd970851",
+  "branch": "development/site-abyss-side-r18",
+  "scope": {
+    "realm": 9,
+    "areaId": "abyss",
+    "regionName": "Thiên Uyên",
+    "existingSideRows": 30,
+    "changedFields": [
+      "nameVi",
+      "desc"
+    ],
+    "priorAuthoredSideRowsPreserved": 150,
+    "allQuestMechanicsPreserved": 550,
+    "allMainTextRowsPreserved": 220,
+    "otherSideRowsPreserved": 300,
+    "npcsPreserved": 200,
+    "trialsPreserved": 110,
+    "areasPreserved": 55,
+    "enemiesPreserved": 300
+  },
+  "runtimeOwners": [
+    "dist/game/site-master/abyss-side-story-copy.js",
+    "dist/game/site-master/campaign-catalog.js"
+  ],
+  "files": [
+    {
+      "path": "dist/game/site-master/abyss-side-story-copy.js",
+      "sha256": "882eb17f55289693d2c1ca1a4360bf650bee58fc99fdb1862c810529acb8e65d",
+      "bytes": 8648
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "sha256": "c54f312adf1e79354d2bc3a37a358e61018bab1185aa08d35838137421005121",
+      "bytes": 5973
+    },
+    {
+      "path": "tests/helpers/abyss-side-story-fixture.js",
+      "sha256": "b4e2ed7111acf01f1974a566bbf72e4e6c03b358cf5a98adedb26f7c3a6ae827",
+      "bytes": 4354
+    },
+    {
+      "path": "tests/helpers/abyss-side-story-contract.js",
+      "sha256": "aaae019b053e4f3b9f0b9037b444fd9209e42bdf403f25ba9632b7c8fa6a0267",
+      "bytes": 2921
+    },
+    {
+      "path": "tests/site-abyss-side-story-copy.test.js",
+      "sha256": "5fd90f1dcb61a0c005c86a659add8634d371bebed732a1ba9f1e9584de1e3aea",
+      "bytes": 14559
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-baseline.json",
+      "sha256": "9cb9ac8a37d35f075389bf2a4261ec29fe6d9071c81815fd260c83de3ad0767b",
+      "bytes": 19172
+    },
+    {
+      "path": "tests/fixtures/site-abyss-side-canonical-before.json",
+      "sha256": "ebff31624ea44d6ee89637994f76bc689ea023d2da8c4d84211bcd2e4cd5aebd",
+      "bytes": 93279
+    }
+  ],
+  "executed": {
+    "beforeIntegrationAcceptance": {
+      "passed": 9,
+      "failed": 4,
+      "interpretation": "Expected unwired-catalog failure with the new test/module present; exact base catalog restored temporarily, then original candidate bytes restored."
+    },
+    "initialFocused": {
+      "passed": 13,
+      "failed": 0
+    },
+    "lint": {
+      "modules": 404,
+      "relativeImports": 1266,
+      "status": "PASS",
+      "beforeTwoDescriptionRefinements": true
+    },
+    "syntax": "PASS_FINAL_MODULE_AFTER_EDITORIAL",
+    "wholeStateDelta": {
+      "status": "PASS_EXACT_WHOLE_STATE_DELTA",
+      "changedPaths": 30,
+      "only": "c.logs[*].text",
+      "combatJournalProjection": false,
+      "beforeFileSHA256": "ebff31624ea44d6ee89637994f76bc689ea023d2da8c4d84211bcd2e4cd5aebd",
+      "afterStateSHA256": "4eaee1950b19bbaba8ab842d475cb75079ffe57c92a7f9689332fd9c0c47f834"
+    },
+    "affectedBeforeEditorialRefinement": {
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 3379.574661,
+      "files": [
+        "tests/site-abyss-side-story-copy.test.js",
+        "tests/master-campaign.test.js",
+        "tests/site-campaign-receipts.test.js",
+        "tests/site-story-endpoints.test.js"
+      ]
+    },
+    "finalFocusedAfterEditorial": {
+      "passed": 13,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2150.358559,
+      "scope": "Exact final two-description revision and new authored-text hash. Other25 affected tests were not rerun; no names, objectives, runtime handlers or imports changed."
+    }
+  },
+  "canonical": {
+    "questClaims": 30,
+    "questStones": 995,
+    "materialId": "mat19",
+    "materialName": "Tàn Phù Thiên Môn",
+    "deliveredUnits": 15,
+    "enemyKills": 20,
+    "trialBattleReceipts": 9,
+    "trialRewardClaims": 0,
+    "priorMainEndingsPreserved": 9,
+    "currentMainEndingGranted": false,
+    "claimReplays": 30,
+    "unknownFieldsPreserved": true,
+    "strictSave8Reader": true,
+    "purePreviewImport": true,
+    "controllerClaims": 30,
+    "deliveryGuards": [
+      "insufficient",
+      "locked",
+      "bag star",
+      "Master reserve",
+      "OPT reserve",
+      "both reserves exact boundary"
+    ]
+  },
+  "ui": {
+    "node": "Actual renderer active/history, exact non-text HTML parity, escaped hostile strings and pure save state PASS",
+    "browser": "NOT_EXECUTED"
+  },
+  "editorialReview": {
+    "status": "PASS_SCOPED_ROOT_REVIEW",
+    "sample": [
+      1,
+      4,
+      9,
+      18,
+      23,
+      29
+    ],
+    "sampleSize": 6,
+    "total": 30,
+    "receipt": "evidence/abyss-side-r18/ROOT_EDITORIAL_REVIEW.json",
+    "sha256": "5a6a6af15fdce18a6eb4b9110e2c34d374015940c1250eed88f078ddbb44001b"
+  },
+  "rawLogs": {
+    "first-focused.log": {
+      "bytes": 1733,
+      "sha256": "093c6baf178dcb5a3ab76e3333fd4b8eb82bce6b6381897426b657eefe4dc138"
+    },
+    "baseline-fixture-probe.log": {
+      "bytes": 2574,
+      "sha256": "a72bcd8c7daac1570c12ff55953eccb2633a48dd50f11e52e19b83551b80abb8"
+    },
+    "affected-final.log": {
+      "bytes": 4622,
+      "sha256": "a39d4ad69e29ceae1dda1c6f52cc20ff0fbb049c44a98605efebe182c8e4d53f"
+    },
+    "lint.log": {
+      "bytes": 286,
+      "sha256": "e048c7d137552ada4c6717973be719c000293acbbcf5c4eae2ca7232e8fe8279"
+    },
+    "editorial-final-focused.log": {
+      "bytes": 1733,
+      "sha256": "e28375b960610d413d316e0e050a2cdf53485cf69f5a39b990f001937b543279"
+    },
+    "unwired-baseline.log": {
+      "bytes": 9458,
+      "sha256": "2c216486e30e2321bd4b6815d920244a4cef2c30b7278fdb7bd7dd05a99f62d7"
+    }
+  },
+  "fullSuite": "NOT_EXECUTED_ON_ISOLATED_COMPONENT; root owns strict combined projections and full release gates",
+  "integrationNotes": [
+    "New baselines are captured on b961 with all150 earlier authored side texts and existing combat journals. They are not the older116 baselines.",
+    "Do not strip combat journals from this component; the full before/after evidence differs only in30 exact claim-title strings.",
+    "Future common adapters must preserve the prior150 authored rows while proving any independently added sibling regions; do not normalize this contract wholesale back to116.",
+    "No old golden, existing test/helper, QA browser harness, app, actor, schema, cache/release file or asset was edited.",
+    "Prepare the release manifest/cache and run the combined suite after safe catalog wrapper integration."
+  ],
+  "limitations": [
+    "Synthetic stage 40, 100 mat19 and 10000 stones are provisioned. Prior objective progress is provisioned then canonically claimed. All 30 current side objectives use actual owners, 20 kills and 9 trials; no objective events or combat journals are forged.",
+    "No player data, IndexedDB, browser, Preview, publish, production, main/Beta/STABLE or backup mutation."
+  ]
+}

@@ -1,0 +1,216 @@
+{
+  "taskId": "R18-REGIONAL-COMBAT-JOURNAL-INTEGRATION",
+  "status": "VERIFIED_SCOPED_QA_ONLY",
+  "measuredSourceSha": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "immutableBaselineSourceSha": "11658275e6bf77bb47cc396e8d846f2e42dd8178",
+  "testWorkingTreeHead": "bfe28ea7bea06cb93d420a5a5b9bbfda175c615e",
+  "runtimeChangedByThisTask": false,
+  "commonProseHelpersChangedByThisTask": false,
+  "oldGoldensChanged": false,
+  "committedByThisAgent": false,
+  "ownedFiles": [
+    {
+      "path": "tests/helpers/r18-regional-combat-journal-contract.js",
+      "bytes": 3368,
+      "sha256": "d10a597417afb2477678b9b77f841ca239adde8ec65818d1cf1f3cd6758ad497"
+    },
+    {
+      "path": "tests/site-r18-regional-combat-journal.test.js",
+      "bytes": 7965,
+      "sha256": "97f7f7ab2ff487b5c7befb6edc71a97dca4e7fd5b9b75ba6115959b0a01a2418"
+    },
+    {
+      "path": "tests/fixtures/r18-glacier-side-combat-journal.json",
+      "bytes": 954,
+      "sha256": "65efb5378492f6356e6b85944f9c659c100096d29e1de741b00cbce7f0146455"
+    },
+    {
+      "path": "tests/fixtures/r18-shadow-side-combat-journal.json",
+      "bytes": 948,
+      "sha256": "82df7c9c788c2df7854a203702abcebacd271eed943344763da87e903987f38b"
+    },
+    {
+      "path": "tests/fixtures/r18-sea-side-combat-journal.json",
+      "bytes": 930,
+      "sha256": "189eb5de1367f4b24a2c169f94f28ba2ce406baa4b71e29f598d9b12f102710c"
+    },
+    {
+      "path": "tests/fixtures/r18-battlefield-side-combat-journal.json",
+      "bytes": 2048,
+      "sha256": "0aacf72e486a5a80ab6aa2c3890ee8c89309cad437c8f4ce3189492140c504ac"
+    },
+    {
+      "path": "tests/site-glacier-side-story-copy.test.js",
+      "bytes": 14932,
+      "sha256": "809791bd61be7f079964f12478926d918e47f83541ee171f930b95c4102fe440"
+    },
+    {
+      "path": "tests/site-shadow-side-story-copy.test.js",
+      "bytes": 14866,
+      "sha256": "03aa5490bdba960aa3e6cbfe8fe8f891a50b5ecf4eb987a82f56e67ca2e59737"
+    },
+    {
+      "path": "tests/site-sea-side-story-copy.test.js",
+      "bytes": 14766,
+      "sha256": "fd02645d8beac728b26d993e414d6058020cd48d4cff216357da46a85d057108"
+    },
+    {
+      "path": "tests/site-battlefield-side-story-copy.test.js",
+      "bytes": 15338,
+      "sha256": "f6ea97a16b86cd80350af74153e1141971980c6e536356252b67c17445f774ca"
+    }
+  ],
+  "canonicalCapture": {
+    "scenarios": 4,
+    "perScenarioDiffs": 31,
+    "perScenarioReviewedLogTitleChanges": 30,
+    "otherDifference": "c.journey.lastFight.combatEvents",
+    "fullStateComparedBeforeProjection": true,
+    "sourceAndHeadStableDuringCapture": true,
+    "rows": [
+      {
+        "region": "glacier",
+        "owner": "qa-glacier-side-r17",
+        "receipt": "qa-glacier-side-r17/29/1796967632000",
+        "roots": 1,
+        "oldFixtureSha256": "1b8e538df4272e4a05fc40077e813e3a46d68b66cac4a55e074bdcb181e82091",
+        "newJournalFileSha256": "65efb5378492f6356e6b85944f9c659c100096d29e1de741b00cbce7f0146455",
+        "journalSha256": "c58499e71f93379888ece346495bd57dec84a85bd2a43cb8bad21b07d5faff18"
+      },
+      {
+        "region": "shadow",
+        "owner": "qa-shadow-side-r18",
+        "receipt": "qa-shadow-side-r18/29/1796967634000",
+        "roots": 1,
+        "oldFixtureSha256": "76c6c8670cfe34203e973f019c97524b1f46ca0ce4213c3a800f6e569825e5b2",
+        "newJournalFileSha256": "82df7c9c788c2df7854a203702abcebacd271eed943344763da87e903987f38b",
+        "journalSha256": "71812afcea9ce68b2e8f832b5c69549c4742a64371a7821a8393c1b1b9b27c6a"
+      },
+      {
+        "region": "sea",
+        "owner": "qa-sea-side-r18",
+        "receipt": "qa-sea-side-r18/29/1796967637000",
+        "roots": 1,
+        "oldFixtureSha256": "835ed70fc09709a552bfb0d43007913b26d64e75a3179d3803269823558cb3a0",
+        "newJournalFileSha256": "189eb5de1367f4b24a2c169f94f28ba2ce406baa4b71e29f598d9b12f102710c",
+        "journalSha256": "6976ce9db7e4ed60ebdf923a038baa8e526e513b23ca509eecc163c0df8271ed"
+      },
+      {
+        "region": "battlefield",
+        "owner": "qa-battlefield-side-r18",
+        "receipt": "qa-battlefield-side-r18/29/1796967652000",
+        "roots": 4,
+        "oldFixtureSha256": "0434cc8ba498a765af4964bb740ceab51de3526f36784cc4ced3a28054508ade",
+        "newJournalFileSha256": "0aacf72e486a5a80ab6aa2c3890ee8c89309cad437c8f4ce3189492140c504ac",
+        "journalSha256": "9d13953ec0fd73a28d6b8652ba6d7a88b19392b50f84b5b5a36b6ff01da37ed0"
+      }
+    ]
+  },
+  "projectionGuards": [
+    "Hardcoded hashes of all4 immutable old full-state fixtures and all4 captured journal JSON files",
+    "Capture source and baseline source bound; expectedJournal JSON digest checked",
+    "readSave(current) equals current; completed fixed fixture owner and battle=null",
+    "Completed receipt equals immutable old receipt; journal battleId equals receipt; roots belong to fixture owner",
+    "validCombatEvents against actual completed record; deep exact captured journal including unknown fields",
+    "Clone character and delete only journey.lastFight.combatEvents"
+  ],
+  "testCoverage": {
+    "actualCanonicalFlows": 4,
+    "fullCaseIncludes": [
+      "character",
+      "receipts",
+      "events"
+    ],
+    "readerValidNegativeInputs": [
+      "absent optional journal",
+      "changed allowed cue",
+      "unknown journal field",
+      "unknown root field",
+      "foreign character owner",
+      "foreign root character with valid reconstructed root ID",
+      "foreign completed receipt with matching reconstructed journal IDs"
+    ],
+    "otherRefusals": [
+      "wrong fixed region",
+      "unknown/prototype/null/undefined region",
+      "new actual canonical battle active"
+    ],
+    "unrelatedChangesStillVisible": [
+      "stones",
+      "RNG",
+      "material inventory",
+      "unknown character extension"
+    ],
+    "inputMutation": false,
+    "reviewedProseHashesCheckedBeforeTitleProjection": true
+  },
+  "testLogs": [
+    {
+      "file": "focused-new-journal.tap",
+      "localOnly": true,
+      "bytes": 5956,
+      "sha256": "e7fe1b106eb59cf0e80b96969b08210f1d6e81ceed9dfaa1f104330e1d961130",
+      "summary": {
+        "tests": 21,
+        "pass": 21,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 2026.43212
+      }
+    },
+    {
+      "file": "component-before-projection.tap",
+      "localOnly": true,
+      "bytes": 609895,
+      "sha256": "89147d82f20602b9a710e28c336f4736845dde24fe3d8ed57b32eb692a66c783",
+      "summary": {
+        "tests": 52,
+        "pass": 48,
+        "fail": 4,
+        "skipped": 0,
+        "duration_ms": 11303.547671
+      }
+    },
+    {
+      "file": "affected-73.tap",
+      "localOnly": true,
+      "bytes": 20562,
+      "sha256": "74cc8e2e7621712c241d6ed25377880823bac3475da678ec9b1d2275a3d84f4b",
+      "summary": {
+        "tests": 73,
+        "pass": 73,
+        "fail": 0,
+        "skipped": 0,
+        "duration_ms": 7782.689141
+      }
+    }
+  ],
+  "commands": {
+    "focused": "node --test --test-reporter=tap tests/site-r18-regional-combat-journal.test.js",
+    "affected": "node --test --test-reporter=tap tests/site-r18-regional-combat-journal.test.js tests/site-glacier-side-story-copy.test.js tests/site-shadow-side-story-copy.test.js tests/site-sea-side-story-copy.test.js tests/site-battlefield-side-story-copy.test.js"
+  },
+  "evidence": [
+    {
+      "path": "docs/master-v32/evidence/r18/journal/INITIAL_CAPTURE_SETUP_OBSERVATION.json",
+      "bytes": 620,
+      "sha256": "13eb12ce490cdd4aa953692823c6952dd415a4d7ed633fa192cd211afb7c33cd"
+    },
+    {
+      "path": "docs/master-v32/evidence/r18/journal/CAPTURE_SOURCE_BINDING.json",
+      "bytes": 6322,
+      "sha256": "4ff8d45e652b8c2bd55185c1ca74ced5ad5050571f00f2c91c7fd23d6b297cf1"
+    },
+    {
+      "path": "docs/master-v32/evidence/r18/journal/CANONICAL_CURRENT_VS_116_DELTA.json",
+      "bytes": 49033,
+      "sha256": "1f122252156bccd1b654a37f15de2b350508f60a9ab7effeb397c9805a60025a"
+    }
+  ],
+  "notes": [
+    "The first capture import saw a parent-owned cherry-pick conflict before any flow ran; retained as setup observation, not frozen candidate runtime failure.",
+    "The component-before-projection command was already running when parent advised the independent31delta capture was sufficient; its48PASS/4FAIL is retained locally, with no repeated baseline run.",
+    "After capture, parent prepared release/cache metadata; all captured game owners, fixture helpers and immutable golden bytes remained equal when this report was written.",
+    "No raw TAP or full candidate-state dumps copied into Git. Only structured source/delta/QA evidence is copied.",
+    "No new runtime acceptance, browser result or release claim; root owns combined commit/full QA."
+  ]
+}

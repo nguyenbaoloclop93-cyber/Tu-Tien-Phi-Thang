@@ -1,0 +1,181 @@
+{
+  "taskId": "ASSET-SITE-BLACKWOLFKING-001",
+  "state": "ELIGIBLE_MISSING_EXACT_PORTRAIT",
+  "sourceSHA": "b6100cf2c5bf95fffecf2caa92ecc6b344f27126",
+  "target": {
+    "enemy": {
+      "id": "blackwolfking",
+      "name": "Hắc Hùng Bá Chủ",
+      "desc": "Khi huyết khí dâng cao, Lang Vương gầm lên và tung những cú vồ dồn dập.",
+      "area": "forest",
+      "stage": 2,
+      "kind": "Boss khu vực",
+      "rank": "boss",
+      "element": "kim",
+      "icon": "swords",
+      "color": "gold",
+      "hp": 157,
+      "mp": 24,
+      "atk": 16,
+      "def": 7,
+      "speed": 13,
+      "skills": [
+        "focus",
+        "sunder",
+        "slash"
+      ],
+      "stones": 42,
+      "loot": [
+        {
+          "id": "stones",
+          "min": 42,
+          "max": 42,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "qi",
+          "min": 51,
+          "max": 67,
+          "chance": 1,
+          "rarity": 0,
+          "condition": "win"
+        },
+        {
+          "id": "mat03",
+          "min": 1,
+          "max": 4,
+          "chance": 1,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "antidote",
+          "min": 1,
+          "max": 2,
+          "chance": 0.36,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "gear",
+          "min": 1,
+          "max": 1,
+          "chance": 1,
+          "rarity": 2,
+          "condition": "win"
+        },
+        {
+          "id": "mat09",
+          "min": 1,
+          "max": 3,
+          "chance": 0.7,
+          "rarity": 1,
+          "condition": "win"
+        },
+        {
+          "id": "beastCore",
+          "min": 1,
+          "max": 3,
+          "chance": 1,
+          "rarity": 2,
+          "condition": "win"
+        },
+        {
+          "id": "relic",
+          "min": 1,
+          "max": 1,
+          "chance": 0.38,
+          "rarity": 3,
+          "condition": "boss"
+        }
+      ],
+      "phase": "fury",
+      "role": "rage"
+    },
+    "area": {
+      "id": "forest",
+      "name": "Hắc Phong Lâm",
+      "boss": "blackwolfking",
+      "desc": "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen."
+    },
+    "quest": {
+      "id": "v31.quest.01.03",
+      "chapter": "Phàm Thể Thoát Thai",
+      "realm": 1,
+      "areaId": "forest",
+      "legacyMinStage": 1,
+      "prerequisite": "v31.quest.01.02",
+      "event": "bossDefeated",
+      "targetId": "blackwolfking",
+      "goal": 1,
+      "objective": "Hắc Hùng Bá Chủ chặn đường",
+      "rewardStones": 12,
+      "desc": "Tơ đã đứt, nhưng Hắc Hùng Bá Chủ vẫn chắn lối. Vượt qua nó để biết sức mình chịu được đến đâu giữa gió đen."
+    }
+  },
+  "artBefore": {
+    "icon": "swords",
+    "shared": true,
+    "sharing": "category_symbol",
+    "type": "glyph",
+    "assetId": "glyph:swords",
+    "path": "./ui/icons.js",
+    "symbol": "swords",
+    "width": 24,
+    "height": 24,
+    "kind": "enemy",
+    "id": "blackwolfking",
+    "logicalId": "enemy:blackwolfking"
+  },
+  "sourceFileHashes": {
+    "dist/game/world.js": "197fff4f0881eaf82a4d8a4513a9e80f9cadc1fabc43e8a5b24f896b4f361039",
+    "dist/game/encounter-catalog.js": "092a3d3f24953124ff40e766a187fd147fdf8e2a36789223f74d14d5f56e188f",
+    "dist/game/site-master/story.js": "16ebefdfedf52010acfe4c5ceeee988fcc420e2470cdd85fa25b14555207b096",
+    "dist/game/site-master/forest-story-copy.js": "da8ddc6900fbc53e7f7303a7784626bab794b7c514a71f271739a6388e5d9c0c",
+    "dist/ui/enemy-portrait-map.js": "88ccaadf98d6f7cfc1ec90a9d3905c45faac0c2a089371d048b916ef30b47ee5",
+    "dist/ui/master-art.js": "f965c10a73031cc9a6caaee97d315c25113a26dc85a313b6f9dbc08129ed5d42",
+    "dist/ui/adventure-views.js": "8ccea9987998d8bd48c2811e1c3305d12279615c1ab039729d817a9c15fefb92",
+    "dist/ui/master-skill-views.js": "d607edc8a85ce8faf923b956ce66516c1a2dbd6e09dac5600012f087fc73b3cf",
+    "dist/ui/codex-views.js": "e5cb1bd5b8e2b27499de22e2a55b83b2b78c8a0da4b8f3cbd3281f17b57dabd4"
+  },
+  "nameResolution": {
+    "canonical": "Hắc Hùng Bá Chủ",
+    "legacyRosterName": "Hắc Phong Lang Vương",
+    "legacyID": "blackwolfking",
+    "legacyDescriptionStillPresent": "Khi huyết khí dâng cao, Lang Vương gầm lên và tung những cú vồ dồn dập.",
+    "existingEvidence": "docs/master-v32/evidence/FOREST_STORY_HANDOFF.json",
+    "decision": "Follow current runtime name, story objective and authored forest quest text: black bear. Preserve every existing ID/name/description and gameplay field. Parent explicitly confirmed this scope."
+  },
+  "prompt": {
+    "path": "art-source/prompts/blackwolfking-v1.txt",
+    "bytes": 1741,
+    "sha256": "1190d0e5ad2e1d1b886beb55415f4e3c055f5a68090cd3d3b4b2ac1e1b5a60c1"
+  },
+  "ownership": [
+    "dist/ui/enemy-portrait-map.js",
+    "dist/assets/enemies/blackwolfking-v1.webp",
+    "art-source/master-r4/blackwolfking-v1.png",
+    "art-source/prompts/blackwolfking-v1.txt",
+    "new dedicated tests/provenance/docs",
+    "tests/helpers/hydra-art-contract.js narrow approved delta adapter",
+    "tests/site-hydra-portrait.test.js retained mapping assertions"
+  ],
+  "preservation": {
+    "oldRuntimeImages": 430,
+    "allVerifiedBeforeGeneration": true,
+    "oldSVG": 377,
+    "oldWebP": 51,
+    "oldPNG": 2,
+    "otherEnemyBindings": 299,
+    "gameplayFilesChanged": 0,
+    "historicalManifestWillRemainByteIdentical": true
+  },
+  "baseline": {
+    "path": "tests/fixtures/blackwolfking-art-baseline.json",
+    "sha256": "4d991d7c7d452a9086410b0f81d01fc17726ca850b564880963f7788de3b26b5"
+  },
+  "imageGenerationStatus": "NOT_STARTED",
+  "publicationPerformed": false
+}

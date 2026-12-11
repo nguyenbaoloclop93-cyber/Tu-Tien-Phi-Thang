@@ -1,0 +1,79 @@
+{
+  "taskId": "SITE-NPC-VILLAGE-PORTRAITS-04",
+  "base": "6ce98f096e007f14751ab1fb2f6693817710ad0b",
+  "status": "AUTHOR_VISUAL_REVIEW_APPROVED",
+  "reviewedAtUtc": "2026-12-11T08:28:11.905Z",
+  "reviewedOriginalMasters": [
+    {
+      "id": "master.npc.village.guide",
+      "path": "art-source/master-r21/village-guide-lam-an-v1.png",
+      "sha256": "eca9ff98e86e194ebbc39ff9b06726493e94c33905c4a790f0a18d808e346bee"
+    },
+    {
+      "id": "master.npc.village.herbalist",
+      "path": "art-source/master-r21/village-herbalist-lam-lan-v1.png",
+      "sha256": "7c7bd532c6774849b4a58e85d9d3adffbf0a86a11c9cff7d45841e5e2749220d"
+    },
+    {
+      "id": "master.npc.village.smith",
+      "path": "art-source/master-r21/village-smith-lam-khoi-v1.png",
+      "sha256": "55a43f983045bda3e01e7ab7ccccd1fef592f9e5177d83327b9e74f3b3463ea6"
+    },
+    {
+      "id": "master.npc.village.keeper",
+      "path": "art-source/master-r21/village-keeper-lam-an-v1.png",
+      "sha256": "2f88504f22926e2499d4f93d0df7ba4f8aaae82cfc44b8bf42d39db33a7e3d98"
+    }
+  ],
+  "reviewedRuntimeImages": [
+    {
+      "id": "master.npc.village.guide",
+      "path": "dist/assets/npc/village-guide-lam-an-v1.webp",
+      "sha256": "098143d50e04a1b5fbfbb6f926b6aa3fb74cf1e659e6193f0441a5c7de2e1df4",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "master.npc.village.herbalist",
+      "path": "dist/assets/npc/village-herbalist-lam-lan-v1.webp",
+      "sha256": "da9c6d5df588318fa4d2cdbfd67f83491cdd223eef9c56b9f0090584013d6416",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "master.npc.village.smith",
+      "path": "dist/assets/npc/village-smith-lam-khoi-v1.webp",
+      "sha256": "b84ff99097a20aefd114a1b6a4e47fa382393eb12e0afd07b26dc16d80d37bf2",
+      "width": 256,
+      "height": 256
+    },
+    {
+      "id": "master.npc.village.keeper",
+      "path": "dist/assets/npc/village-keeper-lam-an-v1.webp",
+      "sha256": "3145b9361e375dcc48ec2e13f8f31cc8c632d7c492500638dbb190dc8adf09d8",
+      "width": 256,
+      "height": 256
+    }
+  ],
+  "scaleSheet": {
+    "path": "docs/master-v32/assets/r21-village-portraits-scales.png",
+    "bytes": 767085,
+    "sha256": "de1cb3aa69b7dbd25c911dc5f5b18103ca099b642b72033aded2c09ae84463b5",
+    "scales": [
+      64,
+      80,
+      128,
+      256
+    ],
+    "browserRender": false
+  },
+  "observations": {
+    "faceReadability": "All four faces remain recognizable at64/80/128/256. Background role cues remain secondary.",
+    "distinction": "Guide young adult with travel shawl/compass; mature herbalist with basket/leaves; smith with work apron/hammer; keeper with dark robes/old shrine. Faces and backgrounds are distinct.",
+    "anatomy": "No blocking facial anatomy issue observed; hands remain outside crop.",
+    "text": "No readable words, UI, watermark or logo in the runtime images.",
+    "scope": "Gender/age/appearance are artistic interpretations following existing role art, not newly declared gameplay or lore."
+  },
+  "actualBrowser": false,
+  "independentParentReview": "PENDING"
+}

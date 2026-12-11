@@ -1,0 +1,5626 @@
+{
+  "sourceSha": "1ac28e46f4c8b240be152f6d707aeabfe72e4a6f",
+  "scopeIds": [
+    "master.npc.village.guide",
+    "master.npc.village.herbalist",
+    "master.npc.village.smith",
+    "master.npc.village.keeper"
+  ],
+  "npcs": [
+    {
+      "id": "master.npc.village.guide",
+      "nameVi": "Lâm An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 0,
+      "areaId": "master.area.village.road",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.guide",
+      "dialogue": [
+        "Dẫn đường Lâm An tại Bến Trúc: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.scout",
+      "nameVi": "Lâm Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 0,
+      "areaId": "master.area.village.road",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.scout",
+      "dialogue": [
+        "Trinh sát Lâm Dực tại Bến Trúc: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.courier",
+      "nameVi": "Lâm Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 0,
+      "areaId": "master.area.village.road",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.courier",
+      "dialogue": [
+        "Trạm dịch Lâm Thanh tại Bến Trúc: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.guard",
+      "nameVi": "Lâm Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 0,
+      "areaId": "master.area.village.road",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.guard",
+      "dialogue": [
+        "Tuần vệ Lâm Khang tại Bến Trúc: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.herbalist",
+      "nameVi": "Lâm Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 0,
+      "areaId": "master.area.village.herbal",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.herbalist",
+      "dialogue": [
+        "Dược sư Lâm Lan tại Ruộng Ngọc Sương: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.gardener",
+      "nameVi": "Lâm Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 0,
+      "areaId": "master.area.village.herbal",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.gardener",
+      "dialogue": [
+        "Dược điền Lâm Nhu tại Ruộng Ngọc Sương: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.physician",
+      "nameVi": "Lâm Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 0,
+      "areaId": "master.area.village.herbal",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.physician",
+      "dialogue": [
+        "Y sư Lâm Tâm tại Ruộng Ngọc Sương: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.alchemist",
+      "nameVi": "Lâm Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 0,
+      "areaId": "master.area.village.herbal",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.alchemist",
+      "dialogue": [
+        "Đan sư Lâm Đan tại Ruộng Ngọc Sương: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.miner",
+      "nameVi": "Lâm Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 0,
+      "areaId": "master.area.village.mine",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.miner",
+      "dialogue": [
+        "Thợ mỏ Lâm Sơn tại Gò Thiết Sa: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.smith",
+      "nameVi": "Lâm Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 0,
+      "areaId": "master.area.village.mine",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.smith",
+      "dialogue": [
+        "Luyện khí sư Lâm Khôi tại Gò Thiết Sa: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.artisan",
+      "nameVi": "Lâm Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 0,
+      "areaId": "master.area.village.mine",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.artisan",
+      "dialogue": [
+        "Cơ quan sư Lâm Cơ tại Gò Thiết Sa: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.merchant",
+      "nameVi": "Lâm Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 0,
+      "areaId": "master.area.village.mine",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.merchant",
+      "dialogue": [
+        "Thương nhân Lâm Bảo tại Gò Thiết Sa: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.scribe",
+      "nameVi": "Lâm Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 0,
+      "areaId": "master.area.village.ruins",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.scribe",
+      "dialogue": [
+        "Người chép bia Lâm Văn tại Miếu Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.keeper",
+      "nameVi": "Lâm Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 0,
+      "areaId": "master.area.village.ruins",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.keeper",
+      "dialogue": [
+        "Người giữ ấn Lâm Ấn tại Miếu Cổ: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.historian",
+      "nameVi": "Lâm Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 0,
+      "areaId": "master.area.village.ruins",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.historian",
+      "dialogue": [
+        "Sử quan Lâm Sử tại Miếu Cổ: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.ritualist",
+      "nameVi": "Lâm Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 0,
+      "areaId": "master.area.village.ruins",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.ritualist",
+      "dialogue": [
+        "Trận sư Lâm Trận tại Miếu Cổ: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.wanderer",
+      "nameVi": "Lâm Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 0,
+      "areaId": "master.area.village.road",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.wanderer",
+      "dialogue": [
+        "Khách vân du Lâm Du tại Bến Trúc: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.elder",
+      "nameVi": "Lâm Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 0,
+      "areaId": "master.area.village.ruins",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.elder",
+      "dialogue": [
+        "Trưởng lão Lâm Hạc tại Miếu Cổ: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Đường mòn sau lũy trúc dẫn từ ruộng thuốc tới ngôi miếu bỏ hoang. Dân thôn nhờ người nhập đạo giữ yên đường hái thuốc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.village.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.elder"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.guide",
+      "nameVi": "Tống An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 1,
+      "areaId": "master.area.forest.road",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.guide",
+      "dialogue": [
+        "Dẫn đường Tống An tại Đèo Phong Ngữ: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.scout",
+      "nameVi": "Tống Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 1,
+      "areaId": "master.area.forest.road",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.scout",
+      "dialogue": [
+        "Trinh sát Tống Dực tại Đèo Phong Ngữ: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.courier",
+      "nameVi": "Tống Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 1,
+      "areaId": "master.area.forest.road",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.courier",
+      "dialogue": [
+        "Trạm dịch Tống Thanh tại Đèo Phong Ngữ: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.guard",
+      "nameVi": "Tống Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 1,
+      "areaId": "master.area.forest.road",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.guard",
+      "dialogue": [
+        "Tuần vệ Tống Khang tại Đèo Phong Ngữ: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.herbalist",
+      "nameVi": "Tống Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 1,
+      "areaId": "master.area.forest.herbal",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.herbalist",
+      "dialogue": [
+        "Dược sư Tống Lan tại Vườn Dạ Lan: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.gardener",
+      "nameVi": "Tống Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 1,
+      "areaId": "master.area.forest.herbal",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.gardener",
+      "dialogue": [
+        "Dược điền Tống Nhu tại Vườn Dạ Lan: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.physician",
+      "nameVi": "Tống Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 1,
+      "areaId": "master.area.forest.herbal",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.physician",
+      "dialogue": [
+        "Y sư Tống Tâm tại Vườn Dạ Lan: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.alchemist",
+      "nameVi": "Tống Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 1,
+      "areaId": "master.area.forest.herbal",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.alchemist",
+      "dialogue": [
+        "Đan sư Tống Đan tại Vườn Dạ Lan: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.miner",
+      "nameVi": "Tống Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 1,
+      "areaId": "master.area.forest.mine",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.miner",
+      "dialogue": [
+        "Thợ mỏ Tống Sơn tại Hầm Thiết Mộc: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.smith",
+      "nameVi": "Tống Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 1,
+      "areaId": "master.area.forest.mine",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.smith",
+      "dialogue": [
+        "Luyện khí sư Tống Khôi tại Hầm Thiết Mộc: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.artisan",
+      "nameVi": "Tống Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 1,
+      "areaId": "master.area.forest.mine",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.artisan",
+      "dialogue": [
+        "Cơ quan sư Tống Cơ tại Hầm Thiết Mộc: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.merchant",
+      "nameVi": "Tống Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 1,
+      "areaId": "master.area.forest.mine",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.merchant",
+      "dialogue": [
+        "Thương nhân Tống Bảo tại Hầm Thiết Mộc: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.scribe",
+      "nameVi": "Tống Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 1,
+      "areaId": "master.area.forest.ruins",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.scribe",
+      "dialogue": [
+        "Người chép bia Tống Văn tại Đài Lang Ấn: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.keeper",
+      "nameVi": "Tống Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 1,
+      "areaId": "master.area.forest.ruins",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.keeper",
+      "dialogue": [
+        "Người giữ ấn Tống Ấn tại Đài Lang Ấn: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.historian",
+      "nameVi": "Tống Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 1,
+      "areaId": "master.area.forest.ruins",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.historian",
+      "dialogue": [
+        "Sử quan Tống Sử tại Đài Lang Ấn: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.ritualist",
+      "nameVi": "Tống Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 1,
+      "areaId": "master.area.forest.ruins",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.ritualist",
+      "dialogue": [
+        "Trận sư Tống Trận tại Đài Lang Ấn: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.wanderer",
+      "nameVi": "Tống Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 1,
+      "areaId": "master.area.forest.road",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.wanderer",
+      "dialogue": [
+        "Khách vân du Tống Du tại Đèo Phong Ngữ: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.forest.elder",
+      "nameVi": "Tống Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 1,
+      "areaId": "master.area.forest.ruins",
+      "realmGate": 1,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.forest.elder",
+      "dialogue": [
+        "Trưởng lão Tống Hạc tại Đài Lang Ấn: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Gió rít xuyên rừng tùng tối. Dấu vuốt trên vỏ cây vạch đường về hang của bầy sói đen. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.forest.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.forest.elder"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.guide",
+      "nameVi": "Vân An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 2,
+      "areaId": "master.area.mountain.road",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.guide",
+      "dialogue": [
+        "Dẫn đường Vân An tại Bậc Vân Kiều: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.scout",
+      "nameVi": "Vân Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 2,
+      "areaId": "master.area.mountain.road",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.scout",
+      "dialogue": [
+        "Trinh sát Vân Dực tại Bậc Vân Kiều: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.courier",
+      "nameVi": "Vân Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 2,
+      "areaId": "master.area.mountain.road",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.courier",
+      "dialogue": [
+        "Trạm dịch Vân Thanh tại Bậc Vân Kiều: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.guard",
+      "nameVi": "Vân Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 2,
+      "areaId": "master.area.mountain.road",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.guard",
+      "dialogue": [
+        "Tuần vệ Vân Khang tại Bậc Vân Kiều: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.herbalist",
+      "nameVi": "Vân Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 2,
+      "areaId": "master.area.mountain.herbal",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.herbalist",
+      "dialogue": [
+        "Dược sư Vân Lan tại Vườn Tùng Lộ: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.gardener",
+      "nameVi": "Vân Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 2,
+      "areaId": "master.area.mountain.herbal",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.gardener",
+      "dialogue": [
+        "Dược điền Vân Nhu tại Vườn Tùng Lộ: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.physician",
+      "nameVi": "Vân Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 2,
+      "areaId": "master.area.mountain.herbal",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.physician",
+      "dialogue": [
+        "Y sư Vân Tâm tại Vườn Tùng Lộ: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.alchemist",
+      "nameVi": "Vân Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 2,
+      "areaId": "master.area.mountain.herbal",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.alchemist",
+      "dialogue": [
+        "Đan sư Vân Đan tại Vườn Tùng Lộ: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.miner",
+      "nameVi": "Vân Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 2,
+      "areaId": "master.area.mountain.mine",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.miner",
+      "dialogue": [
+        "Thợ mỏ Vân Sơn tại Động Đồng Vân: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.smith",
+      "nameVi": "Vân Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 2,
+      "areaId": "master.area.mountain.mine",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.smith",
+      "dialogue": [
+        "Luyện khí sư Vân Khôi tại Động Đồng Vân: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.artisan",
+      "nameVi": "Vân Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 2,
+      "areaId": "master.area.mountain.mine",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.artisan",
+      "dialogue": [
+        "Cơ quan sư Vân Cơ tại Động Đồng Vân: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.merchant",
+      "nameVi": "Vân Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 2,
+      "areaId": "master.area.mountain.mine",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.merchant",
+      "dialogue": [
+        "Thương nhân Vân Bảo tại Động Đồng Vân: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.scribe",
+      "nameVi": "Vân Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 2,
+      "areaId": "master.area.mountain.ruins",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.scribe",
+      "dialogue": [
+        "Người chép bia Vân Văn tại Kiếm Bia: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.keeper",
+      "nameVi": "Vân Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 2,
+      "areaId": "master.area.mountain.ruins",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.keeper",
+      "dialogue": [
+        "Người giữ ấn Vân Ấn tại Kiếm Bia: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.historian",
+      "nameVi": "Vân Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 2,
+      "areaId": "master.area.mountain.ruins",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.historian",
+      "dialogue": [
+        "Sử quan Vân Sử tại Kiếm Bia: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.ritualist",
+      "nameVi": "Vân Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 2,
+      "areaId": "master.area.mountain.ruins",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.ritualist",
+      "dialogue": [
+        "Trận sư Vân Trận tại Kiếm Bia: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.wanderer",
+      "nameVi": "Vân Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 2,
+      "areaId": "master.area.mountain.road",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.wanderer",
+      "dialogue": [
+        "Khách vân du Vân Du tại Bậc Vân Kiều: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.mountain.elder",
+      "nameVi": "Vân Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 2,
+      "areaId": "master.area.mountain.ruins",
+      "realmGate": 5,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.mountain.elder",
+      "dialogue": [
+        "Trưởng lão Vân Hạc tại Kiếm Bia: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Bậc đá xuyên tầng mây đưa đến rừng tùng nơi linh mạch lộ thiên. Hơi núi nuôi dưỡng các giống linh thú. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.mountain.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.mountain.elder"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.guide",
+      "nameVi": "Mạc An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 3,
+      "areaId": "master.area.valley.road",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.guide",
+      "dialogue": [
+        "Dẫn đường Mạc An tại Bờ Trạch Lộ: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.scout",
+      "nameVi": "Mạc Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 3,
+      "areaId": "master.area.valley.road",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.scout",
+      "dialogue": [
+        "Trinh sát Mạc Dực tại Bờ Trạch Lộ: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.courier",
+      "nameVi": "Mạc Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 3,
+      "areaId": "master.area.valley.road",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.courier",
+      "dialogue": [
+        "Trạm dịch Mạc Thanh tại Bờ Trạch Lộ: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.guard",
+      "nameVi": "Mạc Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 3,
+      "areaId": "master.area.valley.road",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.guard",
+      "dialogue": [
+        "Tuần vệ Mạc Khang tại Bờ Trạch Lộ: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.herbalist",
+      "nameVi": "Mạc Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 3,
+      "areaId": "master.area.valley.herbal",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.herbalist",
+      "dialogue": [
+        "Dược sư Mạc Lan tại Đầm Huyết Liên: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.gardener",
+      "nameVi": "Mạc Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 3,
+      "areaId": "master.area.valley.herbal",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.gardener",
+      "dialogue": [
+        "Dược điền Mạc Nhu tại Đầm Huyết Liên: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.physician",
+      "nameVi": "Mạc Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 3,
+      "areaId": "master.area.valley.herbal",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.physician",
+      "dialogue": [
+        "Y sư Mạc Tâm tại Đầm Huyết Liên: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.alchemist",
+      "nameVi": "Mạc Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 3,
+      "areaId": "master.area.valley.herbal",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.alchemist",
+      "dialogue": [
+        "Đan sư Mạc Đan tại Đầm Huyết Liên: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.miner",
+      "nameVi": "Mạc Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 3,
+      "areaId": "master.area.valley.mine",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.miner",
+      "dialogue": [
+        "Thợ mỏ Mạc Sơn tại Hang Hổ Phách: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.smith",
+      "nameVi": "Mạc Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 3,
+      "areaId": "master.area.valley.mine",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.smith",
+      "dialogue": [
+        "Luyện khí sư Mạc Khôi tại Hang Hổ Phách: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.artisan",
+      "nameVi": "Mạc Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 3,
+      "areaId": "master.area.valley.mine",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.artisan",
+      "dialogue": [
+        "Cơ quan sư Mạc Cơ tại Hang Hổ Phách: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.merchant",
+      "nameVi": "Mạc Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 3,
+      "areaId": "master.area.valley.mine",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.merchant",
+      "dialogue": [
+        "Thương nhân Mạc Bảo tại Hang Hổ Phách: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.scribe",
+      "nameVi": "Mạc Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 3,
+      "areaId": "master.area.valley.ruins",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.scribe",
+      "dialogue": [
+        "Người chép bia Mạc Văn tại Trụ Tam Xà: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.keeper",
+      "nameVi": "Mạc Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 3,
+      "areaId": "master.area.valley.ruins",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.keeper",
+      "dialogue": [
+        "Người giữ ấn Mạc Ấn tại Trụ Tam Xà: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.historian",
+      "nameVi": "Mạc Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 3,
+      "areaId": "master.area.valley.ruins",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.historian",
+      "dialogue": [
+        "Sử quan Mạc Sử tại Trụ Tam Xà: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.ritualist",
+      "nameVi": "Mạc Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 3,
+      "areaId": "master.area.valley.ruins",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.ritualist",
+      "dialogue": [
+        "Trận sư Mạc Trận tại Trụ Tam Xà: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.wanderer",
+      "nameVi": "Mạc Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 3,
+      "areaId": "master.area.valley.road",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.wanderer",
+      "dialogue": [
+        "Khách vân du Mạc Du tại Bờ Trạch Lộ: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.valley.elder",
+      "nameVi": "Mạc Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 3,
+      "areaId": "master.area.valley.ruins",
+      "realmGate": 9,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.valley.elder",
+      "dialogue": [
+        "Trưởng lão Mạc Hạc tại Trụ Tam Xà: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Hơi độc lơ lửng trên đầm lầy. Bầy thú tụ về cốc theo mùa thay vảy của Huyền Xà. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.valley.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.valley.elder"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.guide",
+      "nameVi": "Viêm An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 4,
+      "areaId": "master.area.ember.road",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.guide",
+      "dialogue": [
+        "Dẫn đường Viêm An tại Lối Hắc Nham: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.scout",
+      "nameVi": "Viêm Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 4,
+      "areaId": "master.area.ember.road",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.scout",
+      "dialogue": [
+        "Trinh sát Viêm Dực tại Lối Hắc Nham: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.courier",
+      "nameVi": "Viêm Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 4,
+      "areaId": "master.area.ember.road",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.courier",
+      "dialogue": [
+        "Trạm dịch Viêm Thanh tại Lối Hắc Nham: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.guard",
+      "nameVi": "Viêm Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 4,
+      "areaId": "master.area.ember.road",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.guard",
+      "dialogue": [
+        "Tuần vệ Viêm Khang tại Lối Hắc Nham: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.herbalist",
+      "nameVi": "Viêm Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 4,
+      "areaId": "master.area.ember.herbal",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.herbalist",
+      "dialogue": [
+        "Dược sư Viêm Lan tại Vườn Xích Chi: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.gardener",
+      "nameVi": "Viêm Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 4,
+      "areaId": "master.area.ember.herbal",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.gardener",
+      "dialogue": [
+        "Dược điền Viêm Nhu tại Vườn Xích Chi: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.physician",
+      "nameVi": "Viêm Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 4,
+      "areaId": "master.area.ember.herbal",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.physician",
+      "dialogue": [
+        "Y sư Viêm Tâm tại Vườn Xích Chi: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.alchemist",
+      "nameVi": "Viêm Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 4,
+      "areaId": "master.area.ember.herbal",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.alchemist",
+      "dialogue": [
+        "Đan sư Viêm Đan tại Vườn Xích Chi: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.miner",
+      "nameVi": "Viêm Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 4,
+      "areaId": "master.area.ember.mine",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.miner",
+      "dialogue": [
+        "Thợ mỏ Viêm Sơn tại Mạch Lưu Hỏa: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.smith",
+      "nameVi": "Viêm Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 4,
+      "areaId": "master.area.ember.mine",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.smith",
+      "dialogue": [
+        "Luyện khí sư Viêm Khôi tại Mạch Lưu Hỏa: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.artisan",
+      "nameVi": "Viêm Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 4,
+      "areaId": "master.area.ember.mine",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.artisan",
+      "dialogue": [
+        "Cơ quan sư Viêm Cơ tại Mạch Lưu Hỏa: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.merchant",
+      "nameVi": "Viêm Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 4,
+      "areaId": "master.area.ember.mine",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.merchant",
+      "dialogue": [
+        "Thương nhân Viêm Bảo tại Mạch Lưu Hỏa: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.scribe",
+      "nameVi": "Viêm Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 4,
+      "areaId": "master.area.ember.ruins",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.scribe",
+      "dialogue": [
+        "Người chép bia Viêm Văn tại Lò Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.keeper",
+      "nameVi": "Viêm Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 4,
+      "areaId": "master.area.ember.ruins",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.keeper",
+      "dialogue": [
+        "Người giữ ấn Viêm Ấn tại Lò Cổ: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.historian",
+      "nameVi": "Viêm Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 4,
+      "areaId": "master.area.ember.ruins",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.historian",
+      "dialogue": [
+        "Sử quan Viêm Sử tại Lò Cổ: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.ritualist",
+      "nameVi": "Viêm Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 4,
+      "areaId": "master.area.ember.ruins",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.ritualist",
+      "dialogue": [
+        "Trận sư Viêm Trận tại Lò Cổ: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.wanderer",
+      "nameVi": "Viêm Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 4,
+      "areaId": "master.area.ember.road",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.wanderer",
+      "dialogue": [
+        "Khách vân du Viêm Du tại Lối Hắc Nham: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.ember.elder",
+      "nameVi": "Viêm Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 4,
+      "areaId": "master.area.ember.ruins",
+      "realmGate": 13,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.ember.elder",
+      "dialogue": [
+        "Trưởng lão Viêm Hạc tại Lò Cổ: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Đá đen trôi trên những dòng dung nham. Lò rèn bỏ hoang vẫn đỏ lửa mỗi khi hỏa long tỉnh giấc. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.ember.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.ember.elder"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.guide",
+      "nameVi": "Hàn An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 5,
+      "areaId": "master.area.glacier.road",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.guide",
+      "dialogue": [
+        "Dẫn đường Hàn An tại Cầu Tuyết Tức: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.scout",
+      "nameVi": "Hàn Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 5,
+      "areaId": "master.area.glacier.road",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.scout",
+      "dialogue": [
+        "Trinh sát Hàn Dực tại Cầu Tuyết Tức: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.courier",
+      "nameVi": "Hàn Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 5,
+      "areaId": "master.area.glacier.road",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.courier",
+      "dialogue": [
+        "Trạm dịch Hàn Thanh tại Cầu Tuyết Tức: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.guard",
+      "nameVi": "Hàn Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 5,
+      "areaId": "master.area.glacier.road",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.guard",
+      "dialogue": [
+        "Tuần vệ Hàn Khang tại Cầu Tuyết Tức: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.herbalist",
+      "nameVi": "Hàn Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 5,
+      "areaId": "master.area.glacier.herbal",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.herbalist",
+      "dialogue": [
+        "Dược sư Hàn Lan tại Vườn Băng Liên: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.gardener",
+      "nameVi": "Hàn Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 5,
+      "areaId": "master.area.glacier.herbal",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.gardener",
+      "dialogue": [
+        "Dược điền Hàn Nhu tại Vườn Băng Liên: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.physician",
+      "nameVi": "Hàn Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 5,
+      "areaId": "master.area.glacier.herbal",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.physician",
+      "dialogue": [
+        "Y sư Hàn Tâm tại Vườn Băng Liên: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.alchemist",
+      "nameVi": "Hàn Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 5,
+      "areaId": "master.area.glacier.herbal",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.alchemist",
+      "dialogue": [
+        "Đan sư Hàn Đan tại Vườn Băng Liên: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.miner",
+      "nameVi": "Hàn Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 5,
+      "areaId": "master.area.glacier.mine",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.miner",
+      "dialogue": [
+        "Thợ mỏ Hàn Sơn tại Hốc Hàn Tinh: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.smith",
+      "nameVi": "Hàn Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 5,
+      "areaId": "master.area.glacier.mine",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.smith",
+      "dialogue": [
+        "Luyện khí sư Hàn Khôi tại Hốc Hàn Tinh: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.artisan",
+      "nameVi": "Hàn Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 5,
+      "areaId": "master.area.glacier.mine",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.artisan",
+      "dialogue": [
+        "Cơ quan sư Hàn Cơ tại Hốc Hàn Tinh: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.merchant",
+      "nameVi": "Hàn Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 5,
+      "areaId": "master.area.glacier.mine",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.merchant",
+      "dialogue": [
+        "Thương nhân Hàn Bảo tại Hốc Hàn Tinh: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.scribe",
+      "nameVi": "Hàn Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 5,
+      "areaId": "master.area.glacier.ruins",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.scribe",
+      "dialogue": [
+        "Người chép bia Hàn Văn tại Kính Hồ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.keeper",
+      "nameVi": "Hàn Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 5,
+      "areaId": "master.area.glacier.ruins",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.keeper",
+      "dialogue": [
+        "Người giữ ấn Hàn Ấn tại Kính Hồ: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.historian",
+      "nameVi": "Hàn Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 5,
+      "areaId": "master.area.glacier.ruins",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.historian",
+      "dialogue": [
+        "Sử quan Hàn Sử tại Kính Hồ: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.ritualist",
+      "nameVi": "Hàn Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 5,
+      "areaId": "master.area.glacier.ruins",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.ritualist",
+      "dialogue": [
+        "Trận sư Hàn Trận tại Kính Hồ: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.wanderer",
+      "nameVi": "Hàn Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 5,
+      "areaId": "master.area.glacier.road",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.wanderer",
+      "dialogue": [
+        "Khách vân du Hàn Du tại Cầu Tuyết Tức: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.glacier.elder",
+      "nameVi": "Hàn Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 5,
+      "areaId": "master.area.glacier.ruins",
+      "realmGate": 17,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.glacier.elder",
+      "dialogue": [
+        "Trưởng lão Hàn Hạc tại Kính Hồ: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Dưới lớp băng vạn niên còn nguyên dấu chân cổ thú. Tiếng nứt từ lòng hồ báo hiệu ma giao trở mình. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.glacier.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.glacier.elder"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.guide",
+      "nameVi": "Uông An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 6,
+      "areaId": "master.area.shadow.road",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.guide",
+      "dialogue": [
+        "Dẫn đường Uông An tại Đường Dẫn Đăng: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.scout",
+      "nameVi": "Uông Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 6,
+      "areaId": "master.area.shadow.road",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.scout",
+      "dialogue": [
+        "Trinh sát Uông Dực tại Đường Dẫn Đăng: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.courier",
+      "nameVi": "Uông Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 6,
+      "areaId": "master.area.shadow.road",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.courier",
+      "dialogue": [
+        "Trạm dịch Uông Thanh tại Đường Dẫn Đăng: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.guard",
+      "nameVi": "Uông Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 6,
+      "areaId": "master.area.shadow.road",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.guard",
+      "dialogue": [
+        "Tuần vệ Uông Khang tại Đường Dẫn Đăng: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.herbalist",
+      "nameVi": "Uông Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 6,
+      "areaId": "master.area.shadow.herbal",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.herbalist",
+      "dialogue": [
+        "Dược sư Uông Lan tại Vườn U Lan: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.gardener",
+      "nameVi": "Uông Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 6,
+      "areaId": "master.area.shadow.herbal",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.gardener",
+      "dialogue": [
+        "Dược điền Uông Nhu tại Vườn U Lan: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.physician",
+      "nameVi": "Uông Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 6,
+      "areaId": "master.area.shadow.herbal",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.physician",
+      "dialogue": [
+        "Y sư Uông Tâm tại Vườn U Lan: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.alchemist",
+      "nameVi": "Uông Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 6,
+      "areaId": "master.area.shadow.herbal",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.alchemist",
+      "dialogue": [
+        "Đan sư Uông Đan tại Vườn U Lan: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.miner",
+      "nameVi": "Uông Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 6,
+      "areaId": "master.area.shadow.mine",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.miner",
+      "dialogue": [
+        "Thợ mỏ Uông Sơn tại Mạch Minh Thạch: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.smith",
+      "nameVi": "Uông Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 6,
+      "areaId": "master.area.shadow.mine",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.smith",
+      "dialogue": [
+        "Luyện khí sư Uông Khôi tại Mạch Minh Thạch: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.artisan",
+      "nameVi": "Uông Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 6,
+      "areaId": "master.area.shadow.mine",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.artisan",
+      "dialogue": [
+        "Cơ quan sư Uông Cơ tại Mạch Minh Thạch: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.merchant",
+      "nameVi": "Uông Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 6,
+      "areaId": "master.area.shadow.mine",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.merchant",
+      "dialogue": [
+        "Thương nhân Uông Bảo tại Mạch Minh Thạch: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.scribe",
+      "nameVi": "Uông Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 6,
+      "areaId": "master.area.shadow.ruins",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.scribe",
+      "dialogue": [
+        "Người chép bia Uông Văn tại Bia Vô Danh: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.keeper",
+      "nameVi": "Uông Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 6,
+      "areaId": "master.area.shadow.ruins",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.keeper",
+      "dialogue": [
+        "Người giữ ấn Uông Ấn tại Bia Vô Danh: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.historian",
+      "nameVi": "Uông Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 6,
+      "areaId": "master.area.shadow.ruins",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.historian",
+      "dialogue": [
+        "Sử quan Uông Sử tại Bia Vô Danh: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.ritualist",
+      "nameVi": "Uông Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 6,
+      "areaId": "master.area.shadow.ruins",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.ritualist",
+      "dialogue": [
+        "Trận sư Uông Trận tại Bia Vô Danh: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.wanderer",
+      "nameVi": "Uông Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 6,
+      "areaId": "master.area.shadow.road",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.wanderer",
+      "dialogue": [
+        "Khách vân du Uông Du tại Đường Dẫn Đăng: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.shadow.elder",
+      "nameVi": "Uông Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 6,
+      "areaId": "master.area.shadow.ruins",
+      "realmGate": 21,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.shadow.elder",
+      "dialogue": [
+        "Trưởng lão Uông Hạc tại Bia Vô Danh: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Đèn dẫn hồn dọc con đường đá đã tắt. Minh khí tuôn lên từ những tấm bia mất tên. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.shadow.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.shadow.elder"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.guide",
+      "nameVi": "Hải An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 7,
+      "areaId": "master.area.sea.road",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.guide",
+      "dialogue": [
+        "Dẫn đường Hải An tại Bến Triều Âm: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.scout",
+      "nameVi": "Hải Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 7,
+      "areaId": "master.area.sea.road",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.scout",
+      "dialogue": [
+        "Trinh sát Hải Dực tại Bến Triều Âm: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.courier",
+      "nameVi": "Hải Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 7,
+      "areaId": "master.area.sea.road",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.courier",
+      "dialogue": [
+        "Trạm dịch Hải Thanh tại Bến Triều Âm: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.guard",
+      "nameVi": "Hải Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 7,
+      "areaId": "master.area.sea.road",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.guard",
+      "dialogue": [
+        "Tuần vệ Hải Khang tại Bến Triều Âm: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.herbalist",
+      "nameVi": "Hải Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 7,
+      "areaId": "master.area.sea.herbal",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.herbalist",
+      "dialogue": [
+        "Dược sư Hải Lan tại Vườn Hải Chi: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.gardener",
+      "nameVi": "Hải Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 7,
+      "areaId": "master.area.sea.herbal",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.gardener",
+      "dialogue": [
+        "Dược điền Hải Nhu tại Vườn Hải Chi: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.physician",
+      "nameVi": "Hải Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 7,
+      "areaId": "master.area.sea.herbal",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.physician",
+      "dialogue": [
+        "Y sư Hải Tâm tại Vườn Hải Chi: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.alchemist",
+      "nameVi": "Hải Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 7,
+      "areaId": "master.area.sea.herbal",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.alchemist",
+      "dialogue": [
+        "Đan sư Hải Đan tại Vườn Hải Chi: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.miner",
+      "nameVi": "Hải Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 7,
+      "areaId": "master.area.sea.mine",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.miner",
+      "dialogue": [
+        "Thợ mỏ Hải Sơn tại Rạn Ngọc San: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.smith",
+      "nameVi": "Hải Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 7,
+      "areaId": "master.area.sea.mine",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.smith",
+      "dialogue": [
+        "Luyện khí sư Hải Khôi tại Rạn Ngọc San: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.artisan",
+      "nameVi": "Hải Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 7,
+      "areaId": "master.area.sea.mine",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.artisan",
+      "dialogue": [
+        "Cơ quan sư Hải Cơ tại Rạn Ngọc San: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.merchant",
+      "nameVi": "Hải Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 7,
+      "areaId": "master.area.sea.mine",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.merchant",
+      "dialogue": [
+        "Thương nhân Hải Bảo tại Rạn Ngọc San: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.scribe",
+      "nameVi": "Hải Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 7,
+      "areaId": "master.area.sea.ruins",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.scribe",
+      "dialogue": [
+        "Người chép bia Hải Văn tại Điện Thủy Ấn: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.keeper",
+      "nameVi": "Hải Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 7,
+      "areaId": "master.area.sea.ruins",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.keeper",
+      "dialogue": [
+        "Người giữ ấn Hải Ấn tại Điện Thủy Ấn: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.historian",
+      "nameVi": "Hải Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 7,
+      "areaId": "master.area.sea.ruins",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.historian",
+      "dialogue": [
+        "Sử quan Hải Sử tại Điện Thủy Ấn: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.ritualist",
+      "nameVi": "Hải Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 7,
+      "areaId": "master.area.sea.ruins",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.ritualist",
+      "dialogue": [
+        "Trận sư Hải Trận tại Điện Thủy Ấn: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.wanderer",
+      "nameVi": "Hải Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 7,
+      "areaId": "master.area.sea.road",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.wanderer",
+      "dialogue": [
+        "Khách vân du Hải Du tại Bến Triều Âm: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.sea.elder",
+      "nameVi": "Hải Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 7,
+      "areaId": "master.area.sea.ruins",
+      "realmGate": 25,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.sea.elder",
+      "dialogue": [
+        "Trưởng lão Hải Hạc tại Điện Thủy Ấn: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Luồng chảy linh khí tụ dưới quần đảo san hô. Sau mỗi đợt thủy triều, tiếng hát của cự kình lại gần hơn. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.sea.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.sea.elder"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.guide",
+      "nameVi": "Lục An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 8,
+      "areaId": "master.area.battlefield.road",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.guide",
+      "dialogue": [
+        "Dẫn đường Lục An tại Lối Cờ Gãy: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.scout",
+      "nameVi": "Lục Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 8,
+      "areaId": "master.area.battlefield.road",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.scout",
+      "dialogue": [
+        "Trinh sát Lục Dực tại Lối Cờ Gãy: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.courier",
+      "nameVi": "Lục Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 8,
+      "areaId": "master.area.battlefield.road",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.courier",
+      "dialogue": [
+        "Trạm dịch Lục Thanh tại Lối Cờ Gãy: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.guard",
+      "nameVi": "Lục Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 8,
+      "areaId": "master.area.battlefield.road",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.guard",
+      "dialogue": [
+        "Tuần vệ Lục Khang tại Lối Cờ Gãy: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.herbalist",
+      "nameVi": "Lục Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 8,
+      "areaId": "master.area.battlefield.herbal",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.herbalist",
+      "dialogue": [
+        "Dược sư Lục Lan tại Vườn Huyết Sa: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.gardener",
+      "nameVi": "Lục Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 8,
+      "areaId": "master.area.battlefield.herbal",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.gardener",
+      "dialogue": [
+        "Dược điền Lục Nhu tại Vườn Huyết Sa: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.physician",
+      "nameVi": "Lục Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 8,
+      "areaId": "master.area.battlefield.herbal",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.physician",
+      "dialogue": [
+        "Y sư Lục Tâm tại Vườn Huyết Sa: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.alchemist",
+      "nameVi": "Lục Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 8,
+      "areaId": "master.area.battlefield.herbal",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.alchemist",
+      "dialogue": [
+        "Đan sư Lục Đan tại Vườn Huyết Sa: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.miner",
+      "nameVi": "Lục Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 8,
+      "areaId": "master.area.battlefield.mine",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.miner",
+      "dialogue": [
+        "Thợ mỏ Lục Sơn tại Hầm Binh Thiết: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.smith",
+      "nameVi": "Lục Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 8,
+      "areaId": "master.area.battlefield.mine",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.smith",
+      "dialogue": [
+        "Luyện khí sư Lục Khôi tại Hầm Binh Thiết: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.artisan",
+      "nameVi": "Lục Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 8,
+      "areaId": "master.area.battlefield.mine",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.artisan",
+      "dialogue": [
+        "Cơ quan sư Lục Cơ tại Hầm Binh Thiết: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.merchant",
+      "nameVi": "Lục Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 8,
+      "areaId": "master.area.battlefield.mine",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.merchant",
+      "dialogue": [
+        "Thương nhân Lục Bảo tại Hầm Binh Thiết: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.scribe",
+      "nameVi": "Lục Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 8,
+      "areaId": "master.area.battlefield.ruins",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.scribe",
+      "dialogue": [
+        "Người chép bia Lục Văn tại Trống Chiến Cổ: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.keeper",
+      "nameVi": "Lục Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 8,
+      "areaId": "master.area.battlefield.ruins",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.keeper",
+      "dialogue": [
+        "Người giữ ấn Lục Ấn tại Trống Chiến Cổ: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.historian",
+      "nameVi": "Lục Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 8,
+      "areaId": "master.area.battlefield.ruins",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.historian",
+      "dialogue": [
+        "Sử quan Lục Sử tại Trống Chiến Cổ: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.ritualist",
+      "nameVi": "Lục Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 8,
+      "areaId": "master.area.battlefield.ruins",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.ritualist",
+      "dialogue": [
+        "Trận sư Lục Trận tại Trống Chiến Cổ: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.wanderer",
+      "nameVi": "Lục Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 8,
+      "areaId": "master.area.battlefield.road",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.wanderer",
+      "dialogue": [
+        "Khách vân du Lục Du tại Lối Cờ Gãy: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.battlefield.elder",
+      "nameVi": "Lục Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 8,
+      "areaId": "master.area.battlefield.ruins",
+      "realmGate": 29,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.battlefield.elder",
+      "dialogue": [
+        "Trưởng lão Lục Hạc tại Trống Chiến Cổ: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Chiến kỳ mục nát vùi giữa biển binh khí. Mỗi hồi trống dưới đất lại gọi một đạo quân gầy dựng từ tàn niệm. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.battlefield.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.battlefield.elder"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.guide",
+      "nameVi": "Mặc An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 9,
+      "areaId": "master.area.abyss.road",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.guide",
+      "dialogue": [
+        "Dẫn đường Mặc An tại Cầu Hư Vân: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.scout",
+      "nameVi": "Mặc Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 9,
+      "areaId": "master.area.abyss.road",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.scout",
+      "dialogue": [
+        "Trinh sát Mặc Dực tại Cầu Hư Vân: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.courier",
+      "nameVi": "Mặc Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 9,
+      "areaId": "master.area.abyss.road",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.courier",
+      "dialogue": [
+        "Trạm dịch Mặc Thanh tại Cầu Hư Vân: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.guard",
+      "nameVi": "Mặc Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 9,
+      "areaId": "master.area.abyss.road",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.guard",
+      "dialogue": [
+        "Tuần vệ Mặc Khang tại Cầu Hư Vân: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.herbalist",
+      "nameVi": "Mặc Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 9,
+      "areaId": "master.area.abyss.herbal",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.herbalist",
+      "dialogue": [
+        "Dược sư Mặc Lan tại Vườn Mặc Liên: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.gardener",
+      "nameVi": "Mặc Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 9,
+      "areaId": "master.area.abyss.herbal",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.gardener",
+      "dialogue": [
+        "Dược điền Mặc Nhu tại Vườn Mặc Liên: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.physician",
+      "nameVi": "Mặc Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 9,
+      "areaId": "master.area.abyss.herbal",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.physician",
+      "dialogue": [
+        "Y sư Mặc Tâm tại Vườn Mặc Liên: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.alchemist",
+      "nameVi": "Mặc Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 9,
+      "areaId": "master.area.abyss.herbal",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.alchemist",
+      "dialogue": [
+        "Đan sư Mặc Đan tại Vườn Mặc Liên: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.miner",
+      "nameVi": "Mặc Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 9,
+      "areaId": "master.area.abyss.mine",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.miner",
+      "dialogue": [
+        "Thợ mỏ Mặc Sơn tại Mạch Liệt Không: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.smith",
+      "nameVi": "Mặc Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 9,
+      "areaId": "master.area.abyss.mine",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.smith",
+      "dialogue": [
+        "Luyện khí sư Mặc Khôi tại Mạch Liệt Không: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.artisan",
+      "nameVi": "Mặc Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 9,
+      "areaId": "master.area.abyss.mine",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.artisan",
+      "dialogue": [
+        "Cơ quan sư Mặc Cơ tại Mạch Liệt Không: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.merchant",
+      "nameVi": "Mặc Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 9,
+      "areaId": "master.area.abyss.mine",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.merchant",
+      "dialogue": [
+        "Thương nhân Mặc Bảo tại Mạch Liệt Không: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.scribe",
+      "nameVi": "Mặc Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 9,
+      "areaId": "master.area.abyss.ruins",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.scribe",
+      "dialogue": [
+        "Người chép bia Mặc Văn tại Điện Đoạn Giới: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.keeper",
+      "nameVi": "Mặc Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 9,
+      "areaId": "master.area.abyss.ruins",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.keeper",
+      "dialogue": [
+        "Người giữ ấn Mặc Ấn tại Điện Đoạn Giới: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.historian",
+      "nameVi": "Mặc Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 9,
+      "areaId": "master.area.abyss.ruins",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.historian",
+      "dialogue": [
+        "Sử quan Mặc Sử tại Điện Đoạn Giới: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.ritualist",
+      "nameVi": "Mặc Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 9,
+      "areaId": "master.area.abyss.ruins",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.ritualist",
+      "dialogue": [
+        "Trận sư Mặc Trận tại Điện Đoạn Giới: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.wanderer",
+      "nameVi": "Mặc Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 9,
+      "areaId": "master.area.abyss.road",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.wanderer",
+      "dialogue": [
+        "Khách vân du Mặc Du tại Cầu Hư Vân: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.abyss.elder",
+      "nameVi": "Mặc Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 9,
+      "areaId": "master.area.abyss.ruins",
+      "realmGate": 33,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.abyss.elder",
+      "dialogue": [
+        "Trưởng lão Mặc Hạc tại Điện Đoạn Giới: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Ánh ngày biến mất sau tầng mây đen dưới vực. Các đảo đá trôi dạt kéo thành trận đồ quanh tòa ma điện. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.abyss.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.abyss.elder"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.guide",
+      "nameVi": "Thiên An",
+      "title": "Dẫn đường",
+      "role": "guide",
+      "realm": 10,
+      "areaId": "master.area.altar.road",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.guide",
+      "dialogue": [
+        "Dẫn đường Thiên An tại Thềm Vấn Đạo: Các lối đi nối về trung tâm. Ta ghi lại đường đã mở để đạo hữu không lạc bước.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.guide"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.scout",
+      "nameVi": "Thiên Dực",
+      "title": "Trinh sát",
+      "role": "scout",
+      "realm": 10,
+      "areaId": "master.area.altar.road",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.scout",
+      "dialogue": [
+        "Trinh sát Thiên Dực tại Thềm Vấn Đạo: Ta theo dõi đàn thú ở đường tiếp tế. Hạ mục tiêu trong nhiệm vụ rồi trở lại báo tin.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.scout"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.courier",
+      "nameVi": "Thiên Thanh",
+      "title": "Trạm dịch",
+      "role": "courier",
+      "realm": 10,
+      "areaId": "master.area.altar.road",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.courier",
+      "dialogue": [
+        "Trạm dịch Thiên Thanh tại Thềm Vấn Đạo: Đường thông thì thư tín và vật tư mới đến được nơi. Hãy giúp ta khảo sát chặng kế.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.courier"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.guard",
+      "nameVi": "Thiên Khang",
+      "title": "Tuần vệ",
+      "role": "guard",
+      "realm": 10,
+      "areaId": "master.area.altar.road",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.guard",
+      "dialogue": [
+        "Tuần vệ Thiên Khang tại Thềm Vấn Đạo: Một trận thắng phải giữ được người hộ tống. Khảo nghiệm của ta yêu cầu thắng trong giới hạn đã ghi.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.guard"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.herbalist",
+      "nameVi": "Thiên Lan",
+      "title": "Dược sư",
+      "role": "herbalist",
+      "realm": 10,
+      "areaId": "master.area.altar.herbal",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.herbalist",
+      "dialogue": [
+        "Dược sư Thiên Lan tại Vườn Thiên Lộ: Mỗi linh thảo có mùa và phẩm. Vật liệu khóa hoặc yêu thích sẽ được giữ lại khi giao hàng.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.herbalist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.gardener",
+      "nameVi": "Thiên Nhu",
+      "title": "Dược điền",
+      "role": "gardener",
+      "realm": 10,
+      "areaId": "master.area.altar.herbal",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.gardener",
+      "dialogue": [
+        "Dược điền Thiên Nhu tại Vườn Thiên Lộ: Nước và rễ cùng nuôi cây. Vật tư giao tới đây dùng cho dược điền của vùng.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.gardener"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.physician",
+      "nameVi": "Thiên Tâm",
+      "title": "Y sư",
+      "role": "physician",
+      "realm": 10,
+      "areaId": "master.area.altar.herbal",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.physician",
+      "dialogue": [
+        "Y sư Thiên Tâm tại Vườn Thiên Lộ: Độc và hồi phục cần được cân nhắc riêng. Đừng dùng đan quý chỉ để thử một lượt săn.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.physician"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.alchemist",
+      "nameVi": "Thiên Đan",
+      "title": "Đan sư",
+      "role": "alchemist",
+      "realm": 10,
+      "areaId": "master.area.altar.herbal",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.alchemist",
+      "dialogue": [
+        "Đan sư Thiên Đan tại Vườn Thiên Lộ: Ba dòng đan tu luyện có tác dụng khác nhau. Ta chỉ nhận nguyên liệu được ghi rõ trong đơn.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.herbal"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.alchemist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.miner",
+      "nameVi": "Thiên Sơn",
+      "title": "Thợ mỏ",
+      "role": "miner",
+      "realm": 10,
+      "areaId": "master.area.altar.mine",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.miner",
+      "dialogue": [
+        "Thợ mỏ Thiên Sơn tại Mạch Vân Ngọc: Vân quặng cho biết cửa hầm an toàn. Hãy dẹp mục tiêu gần mạch khoáng trước.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.miner"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.smith",
+      "nameVi": "Thiên Khôi",
+      "title": "Luyện khí sư",
+      "role": "smith",
+      "realm": 10,
+      "areaId": "master.area.altar.mine",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.smith",
+      "dialogue": [
+        "Luyện khí sư Thiên Khôi tại Mạch Vân Ngọc: Trang bị phải hợp chủ thể và vị trí. Bảo vệ vật liệu quý trước khi cường hóa.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.smith"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.artisan",
+      "nameVi": "Thiên Cơ",
+      "title": "Cơ quan sư",
+      "role": "artisan",
+      "realm": 10,
+      "areaId": "master.area.altar.mine",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.artisan",
+      "dialogue": [
+        "Cơ quan sư Thiên Cơ tại Mạch Vân Ngọc: Cơ quan cần vật liệu, năng lượng và sửa chữa. Không có vận hành vô hạn miễn phí.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.artisan"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.merchant",
+      "nameVi": "Thiên Bảo",
+      "title": "Thương nhân",
+      "role": "merchant",
+      "realm": 10,
+      "areaId": "master.area.altar.mine",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.merchant",
+      "dialogue": [
+        "Thương nhân Thiên Bảo tại Mạch Vân Ngọc: Giá trị đơn giao hàng và số lượng được ghi trong nhiệm vụ, nhận thưởng một lần.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.mine"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.merchant"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.scribe",
+      "nameVi": "Thiên Văn",
+      "title": "Người chép bia",
+      "role": "scribe",
+      "realm": 10,
+      "areaId": "master.area.altar.ruins",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.scribe",
+      "dialogue": [
+        "Người chép bia Thiên Văn tại Cửu Trụ Đài: Mỗi văn bia kể một phần lịch sử vùng. Ta lưu lời giải vào nhật ký để đạo hữu đọc lại.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.scribe"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.keeper",
+      "nameVi": "Thiên Ấn",
+      "title": "Người giữ ấn",
+      "role": "keeper",
+      "realm": 10,
+      "areaId": "master.area.altar.ruins",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.keeper",
+      "dialogue": [
+        "Người giữ ấn Thiên Ấn tại Cửu Trụ Đài: Ấn không mở bằng sức mạnh vay mượn. Hãy hoàn thành khảo nghiệm đang có tên trong nhật ký.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.keeper"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.historian",
+      "nameVi": "Thiên Sử",
+      "title": "Sử quan",
+      "role": "historian",
+      "realm": 10,
+      "areaId": "master.area.altar.ruins",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.historian",
+      "dialogue": [
+        "Sử quan Thiên Sử tại Cửu Trụ Đài: Một dấu tích có nhiều lời kể. Khám phá các địa điểm rồi nối chúng thành một câu chuyện.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.historian"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.ritualist",
+      "nameVi": "Thiên Trận",
+      "title": "Trận sư",
+      "role": "ritualist",
+      "realm": 10,
+      "areaId": "master.area.altar.ruins",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.ritualist",
+      "dialogue": [
+        "Trận sư Thiên Trận tại Cửu Trụ Đài: Trận pháp hỗ trợ đội hình nhưng vẫn cần linh lực duy trì. Hãy theo dõi cả tài nguyên lẫn sinh mệnh.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.ritualist"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.wanderer",
+      "nameVi": "Thiên Du",
+      "title": "Khách vân du",
+      "role": "wanderer",
+      "realm": 10,
+      "areaId": "master.area.altar.road",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.wanderer",
+      "dialogue": [
+        "Khách vân du Thiên Du tại Thềm Vấn Đạo: Ta đi qua các khu vực Phàm Giới. Những đường mới vẫn thuộc vùng đất này, chưa mở sang giới khác.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.road"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.wanderer"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.elder",
+      "nameVi": "Thiên Hạc",
+      "title": "Trưởng lão",
+      "role": "elder",
+      "realm": 10,
+      "areaId": "master.area.altar.ruins",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.elder",
+      "dialogue": [
+        "Trưởng lão Thiên Hạc tại Cửu Trụ Đài: Giữ căn cơ, giữ lời hứa, rồi mới luận cảnh giới. Kết thúc chương khi các việc trong vùng đã hoàn thành.",
+        "Chín tầng thềm ngọc nằm giữa biển mây. Người giữ đài thử kiếm khí của khách trước cổng cổ. Ta sẽ giữ nhật ký về những việc đạo hữu hoàn tất ở đây."
+      ],
+      "requirements": {
+        "areaId": "master.area.altar.ruins"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.elder"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.village.storyteller",
+      "nameVi": "Kỷ Vọng",
+      "title": "Người kể chuyện",
+      "role": "historian",
+      "realm": 0,
+      "areaId": "village",
+      "realmGate": 0,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.village.storyteller",
+      "dialogue": [
+        "Ngọc giản bên miếu cổ mở đầu hành trình. Mỗi chương có việc chính và việc giúp dân vùng.",
+        "Hội thoại có thể đọc lại; phần thưởng của một nhiệm vụ chỉ nhận một lần."
+      ],
+      "requirements": {
+        "areaId": "village"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.village.storyteller"
+        }
+      ],
+      "costs": {}
+    },
+    {
+      "id": "master.npc.altar.witness",
+      "nameVi": "Tề Chứng Đạo",
+      "title": "Chứng đạo nhân",
+      "role": "keeper",
+      "realm": 10,
+      "areaId": "altar",
+      "realmGate": 37,
+      "owner": "world",
+      "version": 1,
+      "status": "active",
+      "assetId": "npc:master.npc.altar.witness",
+      "dialogue": [
+        "Cửu trụ ghi lại hành trình qua mười một vùng Phàm Giới. Chưa có cánh cổng sang một thế giới mới trong khảo nghiệm này.",
+        "Hãy kiểm tra những mục tiêu còn lại trước khi kết chương Phi Thăng Đài."
+      ],
+      "requirements": {
+        "areaId": "altar"
+      },
+      "effects": [
+        {
+          "type": "dialogue",
+          "event": "npcTalked",
+          "targetId": "master.npc.altar.witness"
+        }
+      ],
+      "costs": {}
+    }
+  ],
+  "counts": {
+    "chapters": 11,
+    "main": 220,
+    "side": 330,
+    "npc": 200,
+    "areas": 55,
+    "trials": 110
+  },
+  "npc200Sha256": "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+  "npcMechanics200Sha256": "ddf0f6c8f7b1a872ca515946a2dde692f3b69753d1e962c4b151b4ea4618770b",
+  "outside196Sha256": "3c26f5418ff6b5a51578822ffcfca2233bec9ac7019eee34d79fc8236e7a4d7f",
+  "all550QuestRecordsSha256": "dc6662951b27ad0091f49fe7642f317dd375ef026b74b9399f183763a50bc953",
+  "trials110Sha256": "ed3a2ff4a4ffbf20240df0c714130270fdc925a8843c97bdeb08e06637715a92",
+  "areas55Sha256": "3f0b4d5635f82887b76bacfb5c525b4562abd007de78066156ad3def82c58f7d",
+  "enemies300Sha256": "fcf6a86adec9df219445085740434db421d109dd39c97dd9bec2a41b6ff77ae2"
+}

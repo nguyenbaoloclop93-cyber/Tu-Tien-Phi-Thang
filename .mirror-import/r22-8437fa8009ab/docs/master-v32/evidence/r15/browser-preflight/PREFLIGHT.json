@@ -1,0 +1,197 @@
+{
+  "kind": "R15_BROWSER_HARNESS_PREFLIGHT",
+  "recordedAt": "2026-12-11T06:04:41.224535+00:00",
+  "status": "PREPARED_NODE_VERIFIED_BROWSER_BLOCKED",
+  "baseFrozenSource": "118c7060524e4315656d3d1faa4189d51efcf03e",
+  "observedIntegrationHead": "9d804c7f4b987c397a29144116340e856f9ea8a0",
+  "runtimeFreeze": "PENDING_PARENT_INTEGRATION_METADATA_AND_REQUIRED_GATES",
+  "files": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "bytes": 359838,
+      "sha256": "f3d38457815033cebb297696907045348a80535c10da3eaeba135848f7f3ecef"
+    },
+    {
+      "path": "qa/site-audio-browser.mjs",
+      "bytes": 33459,
+      "sha256": "79e99a893e7b22aeb84b74ce6020e8d05b8e79020c30ca96aaee5416078097c7"
+    },
+    {
+      "path": "qa/r14-breakthrough-browser.js",
+      "bytes": 24343,
+      "sha256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78"
+    },
+    {
+      "path": "qa/r15-browser-fixtures.js",
+      "bytes": 3229,
+      "sha256": "10d6b8968a6010583d575a164bc27783870239d7b4461bed32e94b711a988691"
+    },
+    {
+      "path": "tests/site-r15-browser-fixtures.test.js",
+      "bytes": 12243,
+      "sha256": "24082243d42646687b2aefab469328002f7c9c1498dcc58be7951649548896bc"
+    },
+    {
+      "path": "tests/site-auto02-reserve-browser-fixture.test.js",
+      "bytes": 5060,
+      "sha256": "169d103f0ffa0ef46486a7613d8d4d21f208fcb07fa5e43e4887ea3e85fb45cb"
+    },
+    {
+      "path": "tests/site-audio-browser-harness.test.js",
+      "bytes": 7151,
+      "sha256": "5556c9c301b8dae58324d1912bfe759364fdec4fe3033932b8963324fd19fd78"
+    }
+  ],
+  "runtimeOwnersAtPreflight": [
+    {
+      "path": "dist/game/engine.js",
+      "bytes": 39704,
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61"
+    },
+    {
+      "path": "dist/game/storage.js",
+      "bytes": 42114,
+      "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135"
+    },
+    {
+      "path": "dist/game/settle.js",
+      "bytes": 3925,
+      "sha256": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c"
+    },
+    {
+      "path": "dist/game/breakthrough-receipts.js",
+      "bytes": 9283,
+      "sha256": "53fb799bb4d1be203bb6f52a1e7e46b69699f243c4cd5dfda5eee73ec232f1f5"
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "bytes": 20938,
+      "sha256": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef"
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 5390,
+      "sha256": "9060c068e746fcb27dbc1989e2059990cf8b606743ce71c9e0ea0f20fd035f6f"
+    },
+    {
+      "path": "dist/ui/cultivate-view.js",
+      "bytes": 11299,
+      "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac"
+    },
+    {
+      "path": "dist/ui/cultivation-actions.js",
+      "bytes": 6289,
+      "sha256": "7cd8c7c3581e764ffb6365f5056c0581e196091c531dc26f7de42f5ceaf7825b"
+    },
+    {
+      "path": "dist/ui/skill-effects.js",
+      "bytes": 5310,
+      "sha256": "5e35426ee7cf528b57997a5e3910adf5a349940fa3a95352a629418381c73754"
+    },
+    {
+      "path": "dist/ui/breakthrough-effects.js",
+      "bytes": 4639,
+      "sha256": "67d76732bce4cf27ba6a71516e975ace71f2dedb325a761a1b25f7cfaa6bd00d"
+    },
+    {
+      "path": "dist/ui/enemy-portrait-map.js",
+      "bytes": 734,
+      "sha256": "576ef906d674216e4e34f88d93475e6ce16d015648b2b3672b76d96e7526c119"
+    }
+  ],
+  "retainedProjection": {
+    "kind": "R15_QA_RETAINED_SOURCE_PROJECTION",
+    "baseSha": "118c7060524e4315656d3d1faa4189d51efcf03e",
+    "retainedGroups": 135,
+    "retainedMainSha256": "72acc5344cfc7d7174a82ed50788f0308e331099fe1e4e2b244346873ba5a934",
+    "newGroups": 8,
+    "newGroupBreakdown": {
+      "sevenChapters140": 1,
+      "blackwolfkingPortrait": 1,
+      "skillFx": 1,
+      "auditedReceiptAndGlow": 5
+    },
+    "expectedGroups": 143,
+    "retainedAssertionsMatch": true,
+    "whitelist": [
+      "Remove three new groups and imported helper invocation/report metadata",
+      "Revert R15 artifact/delta labels and QA-only helper hash/routes",
+      "WebP count51→52 for one exact bear asset",
+      "Known exact intrinsic256 portraits: ascensionkeeper,hydra,blackwolfking; existing512 boss expectation kept",
+      "Ignore blank separator lines only"
+    ],
+    "mainSha256": "f3d38457815033cebb297696907045348a80535c10da3eaeba135848f7f3ecef",
+    "auditedReceiptHelperByteExact": true,
+    "auditedReceiptHelperSha256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78",
+    "audioOnlyLabelChange": "R14→R15; exact prior file recovered after inverse substitution",
+    "priorAudioSha256": "d3185100d43ffaea9ed6352049c3a5b93ce6e21f6fda748197e87315b9a9441f",
+    "audioSha256": "79e99a893e7b22aeb84b74ce6020e8d05b8e79020c30ca96aaee5416078097c7",
+    "actualBrowserStatus": "NOT_EXECUTED_PREVIEW_OWNERSHIP_BLOCKED"
+  },
+  "syntax": {
+    "status": "PASS",
+    "files": [
+      "qa/site-r4-browser.mjs",
+      "qa/site-audio-browser.mjs",
+      "qa/r14-breakthrough-browser.js",
+      "qa/r15-browser-fixtures.js"
+    ],
+    "scope": "node --check plus extracted browserSuite vm.Script parse; no server started"
+  },
+  "node": {
+    "command": "node --test tests/site-r15-browser-fixtures.test.js tests/site-auto02-reserve-browser-fixture.test.js tests/site-audio-browser-harness.test.js",
+    "pass": 25,
+    "fail": 0,
+    "skip": 0,
+    "newR15PreflightCases": 15,
+    "existingReserveCases": 2,
+    "existingStandaloneAudioCases": 8,
+    "durationMs": 2485.76665,
+    "log": {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r15-browser-preflight/first.log",
+      "bytes": 2833,
+      "sha256": "e2bdb1b697c03726f060213817ec78a9cd4bd6e3b21e59965ce76a48a5bcda82"
+    },
+    "scope": "Actual reader/engine/owners and a memory writer applying current canonicalization hooks. Native IndexedDB, browser CSS/layout, animation and AudioContext were not executed."
+  },
+  "newFunctionalGroups": [
+    {
+      "name": "Seven reconciled main chapters",
+      "groups": 1,
+      "coverage": "140 existingIDs, realms4..10, exact20rows/chapter and rewards716/820/924/1028/1132/1236/1340; firstNPC visit/talk/claim via controller; .04 remains incomplete and .20 completes; old80main remain their original groups."
+    },
+    {
+      "name": "Exact bear portrait",
+      "groups": 1,
+      "coverage": "blackwolfking/Hắc Hùng Bá Chủ; intrinsic256; selected/20active32grid64detail; normal actor focus; 6codex states and10stone canonical claim/replay; eager first-demand cache/fallback, not viewport-native lazy proof."
+    },
+    {
+      "name": "Committed skill effects",
+      "groups": 1,
+      "coverage": "Actual DOM/CSS planned at320/375; synchronous20s engine equivalence under32/16/0budgets; distinct actualDB cast/readback/import/operation-replay observer-purity case; motion/adaptive suppression and bounded cleanup."
+    },
+    {
+      "name": "Audited receipt/glow helper",
+      "groups": 5,
+      "coverage": "Prepared/attempt/stabilized controls; stale/replay and injected transaction failure; writer takeover; same-time automatic attempts/partition; import/futureprimary fence; oneglow bound and suppression; original helper bytes retained."
+    }
+  ],
+  "standaloneAudio": {
+    "expectedGroups": 14,
+    "behaviorUnchangedFromBase": true,
+    "onlyLabelsChanged": "R14→R15",
+    "actualTrustedGestureNativeAudio": "PENDING",
+    "output": "docs/master-v32/SITE_R4_R15_AUDIO_BROWSER_QA.json"
+  },
+  "boundaries": [
+    "R13 and R14 browser runs for this primary lineage remain blocked; no foreign parallel137 result is inherited.",
+    "Five receipt helper group names retain the historical R14 label; actual execution must bind the new immutable R15 source, which is not frozen yet.",
+    "AUTO minimum selector6 and mixed-grade prepared5 full-panel quote corrections have separate Node evidence; these five receipt fixtures do not add browser claims for those corrections.",
+    "Resource/stage/objective provisioning is explicit, not natural progression. Repeated canonical claim checks compare current state where no storage operationId is used, not an unchanged envelope.",
+    "Skill budget comparison executes simulated20s synchronously; it is not a wall-clock performance benchmark.",
+    "Audio passthrough test doubles are Node-only; trusted click/native AudioContext must be observed on the standalone browser flow.",
+    "No Preview status/start/stop/retry or CUA action occurred during this preparation.",
+    "Parent owns integrated full Node/lint/build/Worker and final SOURCE; this preflight is not a release."
+  ],
+  "releaseEligible": false
+}

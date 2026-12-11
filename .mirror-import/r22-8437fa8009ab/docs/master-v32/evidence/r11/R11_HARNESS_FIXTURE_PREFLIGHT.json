@@ -1,0 +1,54 @@
+{
+  "kind": "R11_HARNESS_FIXTURE_PREFLIGHT",
+  "harnessSHA256": "9048f21ac1e6a2bdcc7e9e4ac1cf2281b5992a595f02340f6d9e1cfddd011674",
+  "checks": [
+    {
+      "name": "Quest pin fixture and canonical completion remain strict reader-valid",
+      "status": "PASS",
+      "detail": {
+        "threePins": true,
+        "goal": 1,
+        "canonicalReward": 10,
+        "completedUnpin": true
+      }
+    },
+    {
+      "name": "Skill fixture has six owners and real controller learn/equip match a separately persisted manual control",
+      "status": "PASS",
+      "detail": {
+        "owners": [
+          "character",
+          "pet",
+          "puppet",
+          "artifact",
+          "formation",
+          "spirit"
+        ],
+        "ops": [
+          {
+            "op": "learn",
+            "fee": 18
+          },
+          {
+            "op": "equip",
+            "fee": 0
+          }
+        ]
+      }
+    },
+    {
+      "name": "Three lazy forge fixtures preserve exact canonical writer output after reader synchronization",
+      "status": "PASS",
+      "detail": {
+        "operations": [
+          "enh1",
+          "socket",
+          "fuse"
+        ]
+      }
+    }
+  ],
+  "passed": 3,
+  "failed": 0,
+  "scope": "Node fixture/controller preflight with strict reader and actual collection hooks in a surrogate writer. Not browser, IndexedDB, localStorage, CSS, network or offline-cache evidence."
+}

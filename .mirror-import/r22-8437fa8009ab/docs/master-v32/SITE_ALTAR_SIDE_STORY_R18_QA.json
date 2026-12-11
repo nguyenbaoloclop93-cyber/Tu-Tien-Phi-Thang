@@ -1,0 +1,180 @@
+{
+  "taskId": "SITE-R18-ALTAR-SIDE-01",
+  "status": "VERIFIED_COMPONENT_LOCAL_NOT_RELEASED",
+  "baseSHA": "b9619a908037b8582b1ad622008315c7bd970851",
+  "branch": "development/site-altar-side-r18",
+  "scope": {
+    "realm": 10,
+    "areaId": "altar",
+    "regionName": "Phi Thăng Đài",
+    "existingSideRows": 30,
+    "changedFields": [
+      "nameVi",
+      "desc"
+    ],
+    "priorAuthoredSideRowsPreserved": 150,
+    "allQuestMechanicsPreserved": 550,
+    "allMainTextRowsPreserved": 220,
+    "otherSideRowsPreserved": 300,
+    "npcsPreserved": 200,
+    "trialsPreserved": 110,
+    "areasPreserved": 55,
+    "enemiesPreserved": 300
+  },
+  "runtimeOwners": [
+    "dist/game/site-master/altar-side-story-copy.js",
+    "dist/game/site-master/campaign-catalog.js"
+  ],
+  "files": [
+    {
+      "path": "dist/game/site-master/altar-side-story-copy.js",
+      "sha256": "e1eb21288cc33a81d998b4446b4dfaeb89583e96eae7ab2ec392b862ed404e01",
+      "bytes": 8762
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "sha256": "cef78dd296444072dbaed92dcefdf18214125bd31e625a4aba3ff275dbaeae97",
+      "bytes": 5973
+    },
+    {
+      "path": "tests/helpers/altar-side-story-fixture.js",
+      "sha256": "ad20b4d8a3e46d19e3272796297514d8c4d4ffc1006822bf9cbba088f4e03001",
+      "bytes": 4360
+    },
+    {
+      "path": "tests/helpers/altar-side-story-contract.js",
+      "sha256": "c65d1dcf003100bb59f0cad9b8b2597583c47595761a559c9d1a1ff34a720531",
+      "bytes": 2921
+    },
+    {
+      "path": "tests/site-altar-side-story-copy.test.js",
+      "sha256": "a13224c2d62ce3cd619bd34c57ec598756051a83f1def16bb4ce806ecea62a1d",
+      "bytes": 14580
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-baseline.json",
+      "sha256": "697fdc26f9a2b23074824e4b3605fc094a68a40522741c10b6c72443cf2a0559",
+      "bytes": 19351
+    },
+    {
+      "path": "tests/fixtures/site-altar-side-canonical-before.json",
+      "sha256": "b1d9e7aa19f8eaf3800943b6ecd5f53bd20a71104a5e8bf9aacc019b4282cd1f",
+      "bytes": 101915
+    }
+  ],
+  "executed": {
+    "beforeIntegrationAcceptance": {
+      "passed": 9,
+      "failed": 4,
+      "interpretation": "Expected unwired-catalog failure with the new test/module present; exact base catalog restored temporarily, then candidate bytes restored."
+    },
+    "initialFocused": {
+      "passed": 13,
+      "failed": 0
+    },
+    "finalAffected": {
+      "passed": 38,
+      "failed": 0,
+      "skipped": 0,
+      "durationMs": 2978.853829,
+      "files": [
+        "tests/site-altar-side-story-copy.test.js",
+        "tests/master-campaign.test.js",
+        "tests/site-campaign-receipts.test.js",
+        "tests/site-story-endpoints.test.js"
+      ]
+    },
+    "lint": {
+      "modules": 404,
+      "relativeImports": 1266,
+      "status": "PASS"
+    },
+    "syntax": "PASS",
+    "wholeStateDelta": {
+      "status": "PASS_EXACT_WHOLE_STATE_DELTA",
+      "changedPaths": 30,
+      "only": "c.logs[*].text",
+      "combatJournalProjection": false,
+      "beforeFileSHA256": "b1d9e7aa19f8eaf3800943b6ecd5f53bd20a71104a5e8bf9aacc019b4282cd1f",
+      "afterStateSHA256": "c939881982f732d1d8dde338689f718fe6e488aad1fe04527f42d55d98c8577a"
+    }
+  },
+  "canonical": {
+    "questClaims": 30,
+    "questStones": 1075,
+    "materialId": "mat20",
+    "materialName": "Huyền Tinh",
+    "deliveredUnits": 15,
+    "enemyKills": 20,
+    "trialBattleReceipts": 9,
+    "trialRewardClaims": 0,
+    "priorMainEndingsPreserved": 10,
+    "currentMainEndingGranted": false,
+    "claimReplays": 30,
+    "unknownFieldsPreserved": true,
+    "strictSave8Reader": true,
+    "purePreviewImport": true,
+    "controllerClaims": 30,
+    "deliveryGuards": [
+      "insufficient",
+      "locked",
+      "bag star",
+      "Master reserve",
+      "OPT reserve",
+      "both reserves exact boundary"
+    ]
+  },
+  "ui": {
+    "node": "Actual renderer active/history, exact non-text HTML parity, escaped hostile strings and pure save state PASS",
+    "browser": "NOT_EXECUTED"
+  },
+  "editorialReview": {
+    "status": "PASS_SCOPED_ROOT_REVIEW",
+    "sample": [
+      1,
+      4,
+      9,
+      18,
+      23,
+      29
+    ],
+    "sampleSize": 6,
+    "total": 30,
+    "receipt": "evidence/altar-side-r18/ROOT_EDITORIAL_REVIEW.json",
+    "sha256": "d9418ad4ebeb5859b61854b503683418625906e9d423aa5949335c9f0b026838"
+  },
+  "rawLogs": {
+    "first-focused.log": {
+      "bytes": 1733,
+      "sha256": "7e8056b47964d9609512123584b0a2b44a65fc646a045b3a7bbf431cf9e4da0e"
+    },
+    "baseline-fixture-probe.log": {
+      "bytes": 2574,
+      "sha256": "5c19b75f98a79f4f4d337f33879a5d8ef70e5663fe5a85830142c1d0833ca134"
+    },
+    "affected-final.log": {
+      "bytes": 4625,
+      "sha256": "43a48ad0dc59ec341611f2c96b620319a0086ad296712b1ffb5f960d517d601a"
+    },
+    "lint.log": {
+      "bytes": 286,
+      "sha256": "e048c7d137552ada4c6717973be719c000293acbbcf5c4eae2ca7232e8fe8279"
+    },
+    "unwired-baseline.log": {
+      "bytes": 9534,
+      "sha256": "2b3893460134bd4f1da8a7cda3d72b941d7d06ddcd9f473816db01c5d37792a8"
+    }
+  },
+  "fullSuite": "NOT_EXECUTED_ON_ISOLATED_COMPONENT; root owns strict combined projections and full release gates",
+  "integrationNotes": [
+    "The b961 baselines already include all 150 earlier authored side rows and combat journals; they are not the older 116 baselines.",
+    "No journal projection is used. The full before/after difference is exactly 30 claim-title strings.",
+    "Any future sibling-region projection must independently prove its delta and preserve the prior 150 authored rows in this contract.",
+    "No old golden, existing test/helper, QA harness, app, actor, schema, cache/release or asset was edited.",
+    "Root must compose the catalog wrappers safely, regenerate the release manifest/cache and run the full combined suite."
+  ],
+  "limitations": [
+    "Synthetic stage 40, 100 mat20 and 10000 stones are provisioned. Prior objective progress is provided for setup then canonically claimed. All 30 current side objectives use actual visits/talks/battles/trials, with no forged objective or combat event.",
+    "Pure Node checks and a strict draft model are not browser IndexedDB evidence. No Preview, publish or protected target/data mutation."
+  ]
+}

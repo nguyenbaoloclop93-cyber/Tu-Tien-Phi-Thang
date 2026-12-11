@@ -1,0 +1,65 @@
+{
+  "scope": "Local raw logs retained outside Git; no historical failure rewritten.",
+  "runs": [
+    {
+      "file": "baseline.tap",
+      "sha256": "7ceea695103b4f55944a166305c7d3a662d3bc1f089bf1b35b816dda611efd44",
+      "bytes": 5806,
+      "reporter": "spec",
+      "tests": 8,
+      "pass": 3,
+      "fail": 5,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failures": [
+        "R22 PG current-rate expectation uses actual owner base and active pill frame: channels (6.385383ms)",
+        "R22 PG current-rate expectation uses actual owner base and active pill frame: rate (4.693249ms)",
+        "R22 PG current-rate expectation uses actual owner base and active pill frame: crit (2.801823ms)",
+        "R22 PG current-rate expectation uses actual owner base and active pill frame: both (2.600718ms)",
+        "R22 Tinh Toa and Thien Co display the same canonical noncritical rate including root affinity (17.343628ms)"
+      ]
+    },
+    {
+      "file": "first-candidate.tap",
+      "sha256": "4c5f2ce3c6688baaadadc8f2a6112b9883fa5b2b8a9fb51a7dde793a03a1394e",
+      "bytes": 2072,
+      "reporter": "tap",
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failures": []
+    },
+    {
+      "file": "focused-first.tap",
+      "sha256": "ba5af634b0f3693fa39096a8a7ff397e3dd99eeaa9307b35f353ad98b9a59bf4",
+      "bytes": 4704,
+      "reporter": "tap",
+      "tests": 18,
+      "pass": 18,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failures": []
+    },
+    {
+      "file": "affected-first.tap",
+      "sha256": "a6cced13078917c4cece8f9c029ebbd9b9d318d3a451fb0365ae3fb65ac39172",
+      "bytes": 44175,
+      "reporter": "tap",
+      "tests": 195,
+      "pass": 195,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0,
+      "failures": []
+    }
+  ],
+  "first_focused_note": "The initial 18 cases passed; the final affected run also includes an explicit fractional round-up assertion (10564 versus10565) added before freeze, with unchanged runtime.",
+  "first_candidate_note": "Eight baseline regressions passed after the runtime correction. Final source binding is the 195-case affected run after removing unused imports and adding focused guards."
+}

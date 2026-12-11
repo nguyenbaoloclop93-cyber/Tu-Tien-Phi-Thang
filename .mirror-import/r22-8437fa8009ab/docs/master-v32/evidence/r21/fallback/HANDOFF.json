@@ -1,0 +1,119 @@
+{
+  "taskId": "R21-FALLBACK-CURRENT-PROGRESS-READER",
+  "status": "VERIFIED_SCOPED_PURE_READER",
+  "source": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+  "sourceTree": "b699bfa8c6b204df507c66e8f38558c60be8ebfc",
+  "fallbackSource": "d205a904471e769a2a55257e0d0896e0f57f5861",
+  "fallbackTree": "51910205612bab03494d857e4164617980fdd37f",
+  "sourceStartEndExact": true,
+  "counts": {
+    "tradeSnapshots": 8,
+    "freshPortraitNPCTraces": 4,
+    "ordinaryEnvelopeCases": 32,
+    "distinctEnvelopeSHA256s": 32,
+    "distinctCurrentStateSHA256s": 24,
+    "successfulReaderOperations": 544,
+    "importCopyOperations": 48,
+    "futurePolicyEnvelopeCases": 2,
+    "negativeReaderOperations": 16,
+    "canonicalEconomicParityPairs": 30,
+    "pureInventoryRenderComparisons": 45,
+    "assertionChecks": 4116,
+    "assertionChecksByGroup": {
+      "sourceBinding": 2655,
+      "ownerIdentity": 61,
+      "tradeCompatibility": 185,
+      "presentationPurity": 264,
+      "portraitProducers": 38,
+      "ordinaryReaders": 673,
+      "importCopies": 217,
+      "futurePolicyFences": 23
+    },
+    "nodeTestsExecuted": 0
+  },
+  "files": [
+    {
+      "file": "R21_FALLBACK_PURE_READER_QA.json",
+      "bytes": 8634,
+      "sha256": "60cbe61e054a716902e3fe5c334a62c26792254bdb3e7c32cc6f7e53b149899b",
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-fallback/run-3c4e1b3-01/R21_FALLBACK_PURE_READER_QA.json"
+    },
+    {
+      "file": "R21_CURRENT_READER_FIXTURES.json.gz",
+      "bytes": 16104,
+      "sha256": "c79e7d9716dc333698de30067a368a9a08d8b0c89b3cf7a943fae12c2b17a878",
+      "uncompressedBytes": 748799,
+      "uncompressedSHA256": "77d056d565b4c454ddf724fb31d52918a50ce952a5c021f84c539a7e0309eef5",
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-fallback/run-3c4e1b3-01/R21_CURRENT_READER_FIXTURES.json.gz"
+    },
+    {
+      "file": "R21_READER_SOURCE_BINDINGS.json.gz",
+      "bytes": 194374,
+      "sha256": "e78317a151d13511ed82dab632d05e5bfb1bdb6f0f7f87968bd9a3006e935892",
+      "uncompressedBytes": 495259,
+      "uncompressedSHA256": "40d02c434e5f640647501250d86ae2cf1c21bed94c37c009725fd2e60d64af65",
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-fallback/run-3c4e1b3-01/R21_READER_SOURCE_BINDINGS.json.gz"
+    },
+    {
+      "file": "R21_READER_CASES.json",
+      "bytes": 116746,
+      "sha256": "2a7ccf75ce96ede1551369ad279ad9426ac9e7a75659f23e9c6e49628a6f6a76",
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-fallback/run-3c4e1b3-01/R21_READER_CASES.json"
+    },
+    {
+      "file": "ARTIFACTS.json",
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-fallback/run-3c4e1b3-01/ARTIFACTS.json",
+      "bytes": 1108,
+      "sha256": "19da585df6007b4ec3db2d1fea1710e617c875e3ef709449c575d8aefc80f2fd"
+    },
+    {
+      "file": "RUN_STARTED.json",
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-fallback/run-3c4e1b3-01/RUN_STARTED.json",
+      "bytes": 549,
+      "sha256": "c6eeb452ab97d66e8184399f45a16f81d8a82c1a08e3705b246519c41b0a6e94"
+    },
+    {
+      "file": "read-current-progress.mjs",
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-fallback/read-current-progress.mjs",
+      "bytes": 27263,
+      "sha256": "919a9bb856e5c9bdb689d95632fbb08e158298e0c04b57bb2f19b17c741578aa"
+    }
+  ],
+  "commandExecuted": "node /workspace/scratch/1f6a0ee39d00/release-audit/r21-fallback/read-current-progress.mjs /workspace/scratch/1f6a0ee39d00/site-compatible-r21 3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70 /workspace/scratch/1f6a0ee39d00/release-audit/r21-fallback/run-3c4e1b3-01 /workspace/scratch/1f6a0ee39d00/site-r19-compatible-fallback",
+  "rawLog": {
+    "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r21-fallback/run-3c4e1b3-01.stdout.log",
+    "sha256": "2e6f56f3bf46c13893ce3b0a31024a72b851689b388f010c2e0c30b8cdf221b0",
+    "copyToGitOrDrive": false
+  },
+  "reproduction": [
+    "Use a clean detached checkout at exactly 3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70; do not reset an active integration worktree.",
+    "Keep fallback checkout exactly d205a904471e769a2a55257e0d0896e0f57f5861.",
+    "Invoke the bound script with that candidate path, exact source, a NEW unique output directory and explicit fallback path.",
+    "Source/runtime/imported-fixture and untracked-dist checks run at both boundaries. No previous directory may be overwritten."
+  ],
+  "copyDestinationSuggested": "docs/master-v32/evidence/r21/fallback/",
+  "interpretation": {
+    "fresh": "8 trade snapshots + 4 fresh canonical NPC controller traces = 32 envelope cases, containing 24 distinct current character states. Repeated dialogue/claim intentionally leaves gameplay state unchanged; envelope revisions are still compared, not described as zero writes.",
+    "economic": "30 cloned full canonical transaction parity pairs; exact inverse market helper extraction; old book-value UI and missing new portrait mapping are presentation differences, not missing save fields.",
+    "historical": "R20 44 NPC traces/242 envelopes and prior AUTO11/full Node/Worker evidence retained historically with zero fresh counts.",
+    "identity": "ImportCopy changes only intended top-level character id; original current/backup/envelope/revision/extensions and unknown/MAX_SAFE stock are untouched."
+  },
+  "limitations": [
+    "This is a bounded pure-reader audit, not a rerun of R20 or the full project test suite.",
+    "Synthetic current/backup envelopes and Node canonical handlers only; four NPC traces use existing settleSlot with an in-memory strict writer and provisioned prerequisites.",
+    "ImportCopy intentionally changes only top-level character identity. Original raw envelopes, backups, revisions and extension data remain unchanged; no projection or truncation of character state is allowed.",
+    "Portrait mapping and pure HTML are checked; no actual image decode, browser, IndexedDB/importSlot write, cache/SW rollout, audio/preferences or production rollback is exercised.",
+    "Displayed estimates use the current quote snapshot and are not guaranteed sequential liquidation proceeds. Fallback intentionally retains its prior UI valuation and presentation.",
+    "Historical R20 44 traces/242 envelopes, historical AUTO11 and old fallback full Node/Worker results are not included as fresh executions."
+  ],
+  "notPerformed": [
+    "runtime/source edits",
+    "native push",
+    "GitHub mutation",
+    "Preview",
+    "browser",
+    "publication",
+    "real player data access",
+    "actual rollback"
+  ]
+}

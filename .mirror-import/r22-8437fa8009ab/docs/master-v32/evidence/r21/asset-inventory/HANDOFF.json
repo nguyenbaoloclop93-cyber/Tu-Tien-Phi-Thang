@@ -1,0 +1,87 @@
+{
+  "taskId": "R21-FRESH-ASSET-ACCEPTANCE-HANDOFF",
+  "status": "VERIFIED_LOCAL_BINDINGS_AND_BYTE_IDENTITY",
+  "sourceSHA": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
+  "sourceTree": "b699bfa8c6b204df507c66e8f38558c60be8ebfc",
+  "checkout": "/workspace/scratch/1f6a0ee39d00/site-compatible-r21",
+  "headStable": true,
+  "sourceCleanAfter": true,
+  "runtimeDirect": {
+    "sha256": "31009288c0925c61a791e61e4633c705dc601dc9e8d0257e1a61db1954133603",
+    "files": 673
+  },
+  "releaseRuntimeManifestDigest": "25bcd6cc737ae64b7dd9ab132d9724d8808016d2afd374e424a3718bcfc94d68",
+  "runtimeManifestFile": {
+    "path": "docs/SITES_RUNTIME_MANIFEST.json",
+    "sha256": "57477cbbc14fe1669a95631f93ddc347ea02dc286d92a7bc5d7a18ccf2dcd15e",
+    "sourceBlobExact": true,
+    "declaredFiles": 672
+  },
+  "logicalBindings": 3591,
+  "sourceOwners": 225,
+  "physicalImages": 435,
+  "retainedOldImageFiles": 431,
+  "originalSVG": 377,
+  "newRuntimePixelDecodes": 4,
+  "newMasterPixelDecodes": 4,
+  "approvedRoutingDelta": [
+    "npc:master.npc.village.guide",
+    "npc:master.npc.village.herbalist",
+    "npc:master.npc.village.keeper",
+    "npc:master.npc.village.smith"
+  ],
+  "otherRoutingChanges": 0,
+  "catalogChanges": 0,
+  "runtimeImageGeneration": false,
+  "actualBrowser": false,
+  "sourceMutation": false,
+  "files": [
+    {
+      "path": "ATTEMPT01_HARNESS_BUFFER_OBSERVATION.json",
+      "bytes": 1069,
+      "sha256": "dff34150436e4ad487acf22fcac62167a44b3c453490ce90b968ef79c2437edc"
+    },
+    {
+      "path": "DURABLE_ARTIFACT_MAP.json",
+      "bytes": 1891,
+      "sha256": "ff4bc8ded9f30d0062fdee49457dd17ca69424627414e3f1bd0f7d73befc8346"
+    },
+    {
+      "path": "R21_ASSET_IDENTITY_SUMMARY.json",
+      "bytes": 13077,
+      "sha256": "5c3c7bf279586ea7e851118b01feb4432bd550c6b1992c68ab86e21f0551942c"
+    },
+    {
+      "path": "R21_RUNTIME_ASSET_INVENTORY.json.gz",
+      "bytes": 261054,
+      "sha256": "2716bae8400a983cc771b6338c880c044fda6f2d48b009e2dc0c306bc617762f"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3021,
+      "sha256": "53962ef8459568916020d6c9324a8d36e94db19fdb4e6e1bd5c94c1326eff916"
+    },
+    {
+      "path": "audit-runtime.mjs",
+      "bytes": 17323,
+      "sha256": "597ea22e5a968f5a57dc320755e32764ad6d8204323f423642630b9a80dd5dd0"
+    },
+    {
+      "path": "decode-added.py",
+      "bytes": 3691,
+      "sha256": "67d04504aaad110f1142314e6a8ed92febfe8922c034fe931a139428805892a7"
+    },
+    {
+      "path": "finalize-inventory.mjs",
+      "bytes": 16789,
+      "sha256": "aeb97c876998f43ce32076de854c40ab1dd6597c7c60f3e0f46a763c3e5615d5"
+    }
+  ],
+  "uncompressedScratchOnly": {
+    "path": "R21_RUNTIME_ASSET_INVENTORY.json",
+    "bytes": 4811136,
+    "sha256": "90b1f079e576df8807444a901bfebd118e6ce6ef860649da3d787a837e14a97a"
+  },
+  "fullAssetPackAcceptanceCertified": false,
+  "createdAtUTC": "2026-12-11T08:46:36.613921+00:00"
+}

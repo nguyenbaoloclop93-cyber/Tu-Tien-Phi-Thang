@@ -1,0 +1,20 @@
+{
+  "sourceSHA": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "bindingFileCount": 625,
+  "bindingScope": "All regular files recursively under dist, including generated Worker/deployment artifacts. This is a full-tree integrity binding, not the number of packaged game assets.",
+  "manifestFileCount": 622,
+  "manifestHashScope": "Sorted runtime path/bytes/SHA-256 records, excluding release.json and generated Worker",
+  "manifestSHA256": "dc371d7bfd8d3ad3a370aac1f87bcb3588acdf3ddbd1ce4d150488e37f3a49c9",
+  "presentInFullTreeButExcludedFromRuntimeManifest": [
+    ".openai/hosting.json",
+    "release.json",
+    "server/index.js"
+  ],
+  "packagedGameAssetCount": 623,
+  "packagedScope": "Manifest622 plus release.json; index.html and sw.js are already included.",
+  "extraComparedWithPackagedGameAssets": [
+    ".openai/hosting.json",
+    "server/index.js"
+  ],
+  "priorExplanationCorrected": "The625 versus623 difference is generated server/index.js plus copied deployment hosting manifest, not release/SW. Full-tree binding remains intentionally unchanged; no frozen helper/runtime/HEAD write."
+}

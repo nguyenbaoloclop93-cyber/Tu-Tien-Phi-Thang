@@ -1,0 +1,70 @@
+{
+  "task_id": "R19-EXACT-LOCAL-GATES",
+  "status": "PASS_LOCAL_ONLY",
+  "created_at": "2026-12-11T07:41:56.914102+00:00",
+  "implementation_source": "69d599902b53a31a1e351a19dc4fc08939d50a5c",
+  "release_id": "0.4.27-site-r4-r19",
+  "node": {
+    "runner": "npm test",
+    "total": 1608,
+    "passed": 1608,
+    "failed": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "log_sha256": "7c1c7097dc3f5867ebacc7b397f7e404d3ab67744e665c1768d5684af0759304",
+    "duration_ms": 57539.604278,
+    "platform_runtime": "v24.24.0"
+  },
+  "lint": {
+    "status": "PASS",
+    "modules": 447,
+    "relative_imports": 1283,
+    "log_sha256": "536c07e787f2545b120826aeeca84b77aab524268456f20ffaa46234d2f66dfa"
+  },
+  "build": {
+    "status": "PASS",
+    "local_references": 1392,
+    "packaged_files": 657,
+    "log_sha256": "18cc28468a4214745b7438bf4ea8b46aa465ea1b4c1c80ed7ada847d4708cdc1"
+  },
+  "worker": {
+    "status": "PASS",
+    "checks": 8679,
+    "generated_bytes": 9093406,
+    "generated_sha256": "047f159969a9394e99b0b00e8c4ad84a97f4efd4622f54126d6b9599aabbeee3",
+    "proof_sha256": "da2e210f623d1390f3cdacb3db7ba1a9e4022ff0b09b650f0eeae07725816829"
+  },
+  "runtime": {
+    "manifest_sha256": "882f4cec86c835a515cf75d548b4c5ff47a3890878f76e6ea89639387c093eb7",
+    "direct_sha256": "bc375cae17d25b20f01cea42e216c2c430e7b1aded4b848c57828b06d4570129",
+    "direct_files": 657,
+    "precache": 226,
+    "lazy_images": 429,
+    "lazy_master_rasters": 32
+  },
+  "prepared_browser": {
+    "main_groups": 160,
+    "retained_ui_audio_groups": 14,
+    "combat_audio_groups": 10,
+    "actual_groups_executed": 0,
+    "harness_sha256": {
+      "qa/site-r4-browser.mjs": "ca3c40e157bd6d235cbacce5d9af00d618128810898372f8ddbdc5737fb2e5d4",
+      "qa/site-audio-browser.mjs": "2141abcc80d8c0da38d2c88bf2d63105f0c4cb095a2f79961b3ec44609af187e",
+      "qa/r16-source-binding.js": "cc5bd0b7764495a92eee007f04215c27a538f94cc6dee1ec35f702315fe6a132",
+      "qa/combat-audio-browser.mjs": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47",
+      "qa/combat-audio-dashboard.mjs": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62"
+    }
+  },
+  "mandatory_contracts": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "main_beta_stable_mutated": false
+  },
+  "limitations": [
+    "Full Node and compiled Worker validation are local, not actual browser/CI/deployment/device-audio evidence.",
+    "All component tests are included in1608 and not counted twice.",
+    "Current Worker was verified only after the build returned exit0.",
+    "Exact GitHubCI and managedPreview remain blocked; no execution workaround."
+  ]
+}

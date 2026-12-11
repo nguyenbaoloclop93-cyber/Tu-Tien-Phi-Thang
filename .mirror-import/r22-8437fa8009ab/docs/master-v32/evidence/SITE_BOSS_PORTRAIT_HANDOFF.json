@@ -1,0 +1,115 @@
+{
+  "schemaVersion": 1,
+  "taskId": "ASSET-SITE-BOSS-001",
+  "status": "COMMITTED_LOCAL_FOCUSED_VERIFIED",
+  "sourceSHA": "e60247c0fd8966e905a69d2161f50f1e63c44ceb",
+  "baseSHA": "d39b4fe3214cf5962120cf17e36e474b017498a4",
+  "branch": "development/site-boss-portrait-r4",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-boss-portrait",
+  "cleanWorktree": true,
+  "createdAtUtc": "2026-12-11T02:53:07.680237+00:00",
+  "target": {
+    "kind": "enemy",
+    "id": "ascensionkeeper",
+    "name": "Thiên Kiếp Hóa Thân",
+    "quest": "v31.quest.10.03"
+  },
+  "files": [
+    {
+      "path": "art-source/master-r4/ascensionkeeper-v1.png",
+      "bytes": 2698068,
+      "sha256": "256edba931296b04b2f5317a2f0997a5c8c693b0b1d06f56b9a6609afdd4738c"
+    },
+    {
+      "path": "art-source/master-r4/ascensionkeeper-v1.prompt.txt",
+      "bytes": 2506,
+      "sha256": "29c46dfbb717d88cce564611a96cf79ec45e7c89880d93928b0376bd370e8dd5"
+    },
+    {
+      "path": "dist/assets/enemies/ascensionkeeper-v1.webp",
+      "bytes": 18058,
+      "sha256": "c9d2138a2bf8535e8c1df4dd54e234606b337929cc93f7b46f1f8ab6f515eb66"
+    },
+    {
+      "path": "dist/ui/enemy-portrait-map.js",
+      "bytes": 340,
+      "sha256": "357523126bc6c534269d0c107e10d6f046a4bb75686389476309c1ee77d19f0d"
+    },
+    {
+      "path": "dist/ui/master-art.js",
+      "bytes": 4435,
+      "sha256": "acd4a9441da250de3056e23d58b8f6d9747e58ed96984721e7fa94e0c4542769"
+    },
+    {
+      "path": "docs/master-v32/SITE_BOSS_PORTRAIT.md",
+      "bytes": 4020,
+      "sha256": "dd02f2c253fa0a4089fa7d8b78cbc5fcc2edbb07bfb598827feb30f84ce4c009"
+    },
+    {
+      "path": "docs/master-v32/SITE_BOSS_PORTRAIT_MANIFEST.json",
+      "bytes": 17097,
+      "sha256": "9c0d02d19e3b2e9c534431f171ef111f4bb39d104c82739be8f622b230246898"
+    },
+    {
+      "path": "docs/master-v32/SITE_BOSS_PORTRAIT_QA.json",
+      "bytes": 2741,
+      "sha256": "70b6f4a367279e18e8873bb56485ff44575b317dd614fe0b057406fbf914d3af"
+    },
+    {
+      "path": "docs/master-v32/ascensionkeeper-v1-review.png",
+      "bytes": 175200,
+      "sha256": "307df23bd76f5a6de705145bbeb8de4940a9fe1ea448954bd0063f0873919645"
+    },
+    {
+      "path": "tests/site-boss-portrait.test.js",
+      "bytes": 6925,
+      "sha256": "0ddc543ba957525c0c43202030ab6162257d78d0134d3981b82122305e33cfd2"
+    },
+    {
+      "path": "tests/site-npc-storyteller.test.js",
+      "bytes": 6127,
+      "sha256": "3b469cbaf8a17257ad670b1228ccc12fea212864b0b38d2eea23abd04bb9f3e5"
+    }
+  ],
+  "tests": {
+    "focused": {
+      "pass": 38,
+      "fail": 0
+    },
+    "lint": {
+      "modules": 274,
+      "relativeImports": 1163,
+      "status": "PASS"
+    },
+    "build": {
+      "localReferences": 1257,
+      "packagedFiles": 614,
+      "status": "PASS"
+    }
+  },
+  "visualReview": {
+    "sizes": [
+      64,
+      128,
+      256
+    ],
+    "rootIndependentReview": "PASS_NO_BLOCKER",
+    "path": "docs/master-v32/ascensionkeeper-v1-review.png"
+  },
+  "preserved": {
+    "priorWebP": 46,
+    "priorSVG": 377,
+    "npcRendererGoldenRecords": 200,
+    "historicalNpcManifest": "UNCHANGED",
+    "gameplayCatalogAndSource": "UNCHANGED",
+    "mainBetaStable": "UNTOUCHED"
+  },
+  "pending": [
+    "R5 integration review/cherry-pick",
+    "R5 release/cache metadata regeneration and cache expected WebP total47",
+    "Immutable browser decode/fallback/lazy-cache QA",
+    "Native development push only when coordinator authorizes exact SHA"
+  ],
+  "pushed": false,
+  "published": false
+}

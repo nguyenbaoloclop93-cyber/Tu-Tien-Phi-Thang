@@ -1,0 +1,137 @@
+{
+  "task_id": "SITE-R15-COMPATIBLE-FALLBACK-PACKAGE",
+  "status": "PREPARED_LOCALLY_NOT_BROWSER_VERIFIED",
+  "created_at": "2026-12-11T06:08:28.258943+00:00",
+  "branch": "development/site-r15-compatible-fallback",
+  "base_sha": "f94e479a9a43ec9c3e8d5512f06c3bd6bce007b0",
+  "functional_source_sha": "1f69a47e850e0d7784c8b10de50449831033a6fd",
+  "current_primary_source_sha": "79fd8d2fac41928ad40dfb16e0d96020e7af1234",
+  "release_id": "0.4.27-site-r4-r15-fallback",
+  "scope": "Ready build inputs for a rollback retaining canonical breakthrough owner/readers and prior trusted UI audio/Qi reserve. Reverts only later narrative/portrait/particles presentation. No player backup restored/reset and nothing deployed.",
+  "invariants": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "main": 220,
+    "side": 330,
+    "npc": 200,
+    "old_ids_unchanged": true,
+    "receipt_owner_preserved": true,
+    "auto_selector6_reader_fixed": true,
+    "prepared_grade_quote_fixed": true,
+    "current_r15_required_owner_bytes": [
+      {
+        "path": "dist/game/breakthrough-receipts.js",
+        "sha256": "53fb799bb4d1be203bb6f52a1e7e46b69699f243c4cd5dfda5eee73ec232f1f5",
+        "equals_r15_source": true
+      },
+      {
+        "path": "dist/game/engine.js",
+        "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+        "equals_r15_source": true
+      },
+      {
+        "path": "dist/game/storage.js",
+        "sha256": "49f8f3bcf96dce6f8bbfdda63ffabab221467d62dc9559ff3ec94ff224ef2135",
+        "equals_r15_source": true
+      },
+      {
+        "path": "dist/game/validate-dao.js",
+        "sha256": "91ecb39917ddbf47332746a9d1b43cca4a5deb8ec143173f85b2dd6cdbb7a346",
+        "equals_r15_source": true
+      },
+      {
+        "path": "dist/game/optimization/automation.js",
+        "sha256": "4407e8d52571f77e49dc8cfdb58f7744bbc600ec2251d4cc0c153b9fc51ccf93",
+        "equals_r15_source": true
+      },
+      {
+        "path": "dist/ui/adventure-views.js",
+        "sha256": "9b88cf2dc485997a1d0fa65650eff974897f169de3f20d7a0f3e2f9230f6eab0",
+        "equals_r15_source": true
+      },
+      {
+        "path": "dist/ui/breakthrough-steps.js",
+        "sha256": "7df7d8145a26c9b8ac38251797c1aebdf47b9a804bb6209ea56e88c19a4f2ac1",
+        "equals_r15_source": true
+      },
+      {
+        "path": "dist/ui/cultivate-view.js",
+        "sha256": "9d060e372562f2667397d4e80d2cf92f993eba229ffba7d143e733b00ba9b4ac",
+        "equals_r15_source": true
+      },
+      {
+        "path": "dist/ui/cultivation-actions.js",
+        "sha256": "7cd8c7c3581e764ffb6365f5056c0581e196091c531dc26f7de42f5ceaf7825b",
+        "equals_r15_source": true
+      },
+      {
+        "path": "dist/ui/ui-audio.js",
+        "sha256": "b41e739657b1b897a052f1897563b3ea13cf02e3274f7605467131d097830aaa",
+        "equals_r15_source": true
+      }
+    ]
+  },
+  "qa": {
+    "full_core_node": {
+      "status": "PASS",
+      "tests": 1226,
+      "pass": 1226,
+      "fail": 0,
+      "skipped": 0,
+      "source_sha": "1f69a47e850e0d7784c8b10de50449831033a6fd",
+      "log_sha256": "c0ce0f83e10795debafa02cf4960d2b511bee54bd1d5471ae40ad2a5cc91469a",
+      "claim": "Earlier exact functional source full run; not misreported as rerun after metadata preparation."
+    },
+    "changed_package_cache": {
+      "tests": 8,
+      "pass": 8,
+      "fail": 0,
+      "skipped": 0,
+      "log": {
+        "file": "cache.tap",
+        "bytes": 1921,
+        "sha256": "e50be701fd903381954b01804fb4d169086a7ac94bea21f1cbe62da616c90deb"
+      }
+    },
+    "build": {
+      "status": "PASS",
+      "log": {
+        "file": "build.log",
+        "bytes": 302,
+        "sha256": "52e36a642bfe7e995c4ff46972a6dfdc25bc676f096ff2c9700c832aebc39f7b"
+      }
+    },
+    "worker": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T06:07:23.602Z",
+      "releaseId": "0.4.27-site-r4-r15-fallback",
+      "applicationVersion": "0.4.27",
+      "runtimeSha256": "fb5e4c75e8f4419c54188b64418cdcdd04ea566c8ad84b9620c4ced93bf1ec15",
+      "generatedWorkerSha256": "ba478433c01b051d58c5aa4c7ef2a87de881e16aaacf7b19be8e9827df85ec63",
+      "generatedWorkerBytes": 8841842,
+      "runtimeAssetsCompared": 630,
+      "staticHeadRequests": 631,
+      "precacheAssets": 200,
+      "lazyAssets": 428,
+      "lazyMasterRasters": 32,
+      "excludedRoutesChecked": 21,
+      "syntheticUsers": 2,
+      "distinctAccountScopes": true,
+      "networkRequests": 0,
+      "checkCount": 8328,
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "actual_browser": "NOT_EXECUTED; shared Preview ownership blocked"
+  },
+  "runtime_sha256": "fb5e4c75e8f4419c54188b64418cdcdd04ea566c8ad84b9620c4ced93bf1ec15",
+  "source_direct_runtime_sha256": "a73f65d5d7b68484f041907b15d3bc241042584290261e9794f99f9182a7aac2",
+  "packaged_files": 630,
+  "required_before_use": [
+    "Verify correct existing Site target and release authorization.",
+    "Verify this fallback browser startup/save/recovery on an isolated synthetic account and current source-bound Preview.",
+    "Keep corrected canonical owners/readers; do not substitute an unpatched3d6 or pre-receipt build.",
+    "Retain previous production release and player backups; rollback presentation must not restore/reset player data."
+  ],
+  "remote_status": "NOT_PUSHED_OR_DEPLOYED"
+}

@@ -1,0 +1,144 @@
+{
+  "taskId": "SITE-R4-UI-AUDIO-01",
+  "specId": "R4-19-17",
+  "status": "VERIFIED_COMPONENT_NODE_BROWSER_PENDING",
+  "branch": "development/site-ui-audio-r14",
+  "baseSHA": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "observedBaseHEAD": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "time": "2026-12-11T12:22:58.038233+07:00",
+  "ownedFileHashes": {
+    "dist/ui/ui-audio.js": "b41e739657b1b897a052f1897563b3ea13cf02e3274f7605467131d097830aaa",
+    "dist/app.js": "e6dc03ecba53d6d549c9332b728caeb631edfb10336f795b7e80ca17508df68c",
+    "dist/ui/views.js": "b9ed80617cf864dfca9dc69c85a27303c4d210fa414beaa38a4b8030f3675f4a",
+    "tests/site-ui-audio.test.js": "5b0c058629ec32424df050209d8ed43467b50055d610786a1e86b9d2ba2b2861",
+    "tests/helpers/ui-audio-fixture.js": "b59212b035f7c77febb0f554aa9fcb1b597650271e6add11d52985951d01591e",
+    "tests/helpers/ui-audio-mock.js": "c328a30433ada2eb5d4da664ac471ce55fc2d925e2794d2fd975d7b8c93634e6",
+    "tests/helpers/ui-audio-panel-dom.js": "bbd61564bc99dd1c90045377295023a672d1f9a50199c77b0952a11f1bba8b16",
+    "tests/fixtures/ui-audio-settings-baseline.json": "befd24eb8132228c06d57c84f6cda27e1d0c39cc1c16844018c2589a4e1f1099",
+    "docs/master-v32/SITE_UI_AUDIO_R14.md": "188d6fd6db00ca659dd2c2d1f71bd66dd656d89666bcd39f77254a90512ca44d",
+    "docs/master-v32/SITE_UI_AUDIO_ORIGINAL_TOKENS.json": "d978d2aef82ae276394ba640ef98f8c19c4ee3e17899d46901cae548de70d6e4"
+  },
+  "runtimeOwners": [
+    "dist/ui/ui-audio.js",
+    "dist/app.js",
+    "dist/ui/views.js"
+  ],
+  "acceptanceEvidence": {
+    "initialFocused": {
+      "passed": 16,
+      "failed": 0,
+      "skipped": 0,
+      "binding": "Initial controller/render draft, before fixing the app settings refresh hook. These16 do not certify the final app callback.",
+      "log": {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/ui-audio-r14-focused-initial.log",
+        "sha256": "12462e801b49543d6b30d8ded5f55cafad8a067d77ff2a2fec43f7149aae3cd4"
+      }
+    },
+    "finalFocused": {
+      "passed": 17,
+      "failed": 0,
+      "skipped": 0,
+      "command": "node --test tests/site-ui-audio.test.js",
+      "log": {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/ui-audio-r14-focused-final.log",
+        "sha256": "5f075365fb6b67582f071df65e571bab40b589759c7ba4a2aa58a14f9aea27ed"
+      }
+    },
+    "affected": {
+      "passed": 83,
+      "failed": 0,
+      "skipped": 0,
+      "includesFinalFocused17": true,
+      "command": "node --test tests/site-ui-audio.test.js tests/pham-gioi-package-e.test.js tests/sites-beta-ui.test.js tests/sites-cultivation-ui.test.js tests/site-lazy-forge.test.js",
+      "log": {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/ui-audio-r14-affected.log",
+        "sha256": "6f68cdd8c544fa2f2c22e58389faa18d4d558c43ff48991bfe42ace8ecebb498"
+      }
+    },
+    "lint": {
+      "status": "PASS",
+      "modules": 320,
+      "relativeImports": 1205,
+      "log": {
+        "path": "/workspace/scratch/1f6a0ee39d00/release-audit/ui-audio-r14-lint.log",
+        "sha256": "40637d94ee9a8a97b9bc493f65aed6e062df10b14d9d221680d42a77d9f9de9d"
+      }
+    },
+    "diffCheck": "PASS",
+    "fullSuite": "NOT_RUN_COMPONENT_PARENT_INTEGRATION",
+    "build": "NOT_RUN_COMPONENT_PARENT_INTEGRATION",
+    "actualBrowser": "PENDING",
+    "physicalDeviceAudition": "NOT_PERFORMED"
+  },
+  "fixedReviewFinding": {
+    "id": "AUDIO-APP-PANEL-01",
+    "source": "Parent independent source review of initial hook",
+    "problem": "refreshNow intentionally returns on settings unless forced, so refresh() cannot update audio status. Forcing a whole settings refresh would risk the unfinished form.",
+    "fix": "onChange uses updateUiAudioPanel plus existing patch() on only data-ui-audio-panel. The actual callback and patch source execute in the added DOM-model regression.",
+    "coverageLimit": "Node model verifies update target, element identity, focus reference, form values and selection references. Actual browser focus/layout and trusted user activation remain pending."
+  },
+  "verifiedNodeScope": [
+    "Default and stored-enable initialization/render are silent with zero contexts/writes.",
+    "Only visible allowed trusted primary click can create/resume after successful preference read-back. Synthetic/programmatic event shapes are rejected by the controller.",
+    "Actual Event object is deduplicated; fifth concurrent voice drops and is never queued.",
+    "Original fixed frequency/envelope token definitions, low gain and disconnect/stop/close lifecycle.",
+    "Mute/hidden/dispose invalidate pending resume; no stale sound after promise resolution.",
+    "Constructor/graph/schedule/resume/close failures stay contained.",
+    "Future, unknown, corrupt, oversized and unreadable preferences preserve raw data and remain silent.",
+    "Quota/no-op writes cannot enable; failed mute remains locally muted even if old stored enabled state remains.",
+    "Existing accountPref/setPref ownership, synthetic foreign key and other user/character preference preservation.",
+    "Five exact baseline settings HTMLs preserved after removing only new panel; valid current/legacy/battle/readonly saves and guest.",
+    "Full reader-valid battle/offline state, RNG and receipts equal canonical engine advancement with UI earcons and rendering.",
+    "Actual app binding and existing patch update only panel, keeping node/focus references and unfinished difficulty fields in the DOM model."
+  ],
+  "preserved": {
+    "saveVersion": 8,
+    "indexedDBVersion": 3,
+    "gameplayFilesChanged": 0,
+    "playerSaveFieldsAdded": 0,
+    "gameplayRNGOrClockChanged": false,
+    "catalogIDsChanged": false,
+    "physicalImagesChanged": 0,
+    "rasterOrSvgGenerated": 0,
+    "runtimeAudioFilesAdded": 0,
+    "originalProceduralTokens": 3,
+    "releaseMetadataChanged": false,
+    "serviceWorkerChanged": false,
+    "publicationPerformed": false,
+    "nativePushPerformedByComponent": false
+  },
+  "browserHandoff": {
+    "route": "settings",
+    "selectors": {
+      "panel": "[data-ui-audio-panel]",
+      "toggle": "[data-ui-audio=\"toggle\"]",
+      "preview": "[data-ui-audio=\"preview\"]",
+      "state": "[data-ui-audio-state]"
+    },
+    "preferenceKey": "accountPref(\"audio-v1\")",
+    "expectedCanvasOrImage": "NOT_APPLICABLE",
+    "requirements": [
+      "Default and persisted-enable reload do not create context; programmatic .click is negative.",
+      "Use a real trusted browser click for enable/preview/navigation. Observe AudioContext running and oscillator start; do not infer physical-device hearing.",
+      "Keep a draft difficulty/custom field and selection; toggle/ready/storage changes update only audio panel and preserve focused nodes outside/inside it as appropriate.",
+      "320/375px readable controls and no overflow.",
+      "Mute/hidden/pagehide closes/stops; returning does not replay pending actions.",
+      "Preference read/write fences and account isolation; raw IndexedDB current/backup/revision unchanged by audio-only controls/render.",
+      "Offline/autonomous/replay/render paths remain silent."
+    ],
+    "scope": "UI intent only. No combat effect sounds or inferred action-success sounds."
+  },
+  "remaining": {
+    "R4-19-17": [
+      "Parent merge/full QA/release preparation and actual trusted-gesture browser validation."
+    ],
+    "R4-19-18": [
+      "Stable typed live-event adapter with root dedup and offline/load/replay suppression; not implemented by this component."
+    ]
+  },
+  "sourceEligibility": {
+    "path": "/workspace/scratch/1f6a0ee39d00/release-audit/R4_UI_COMBAT_AUDIO_ELIGIBILITY_R12.json",
+    "sha256": "8bc9cee03fc2e90efb9ceb8403294f602b78155897976cef51b875b613875c12"
+  },
+  "releaseEligibleFromComponentAlone": false
+}

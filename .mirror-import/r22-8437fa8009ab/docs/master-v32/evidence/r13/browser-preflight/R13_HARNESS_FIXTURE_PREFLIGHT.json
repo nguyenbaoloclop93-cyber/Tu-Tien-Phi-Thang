@@ -1,0 +1,368 @@
+{
+  "kind": "R13_HARNESS_FIXTURE_PREFLIGHT",
+  "sourceStart": {
+    "head": "6b23dbc26e83826df6bca694cc191daf2bf2f931",
+    "files": [
+      {
+        "path": "dist/game/engine.js",
+        "sha256": "6d3faae3d7d9b18a6a5042fc538d1e1255369c63aff1907064d8dfa64beafafc"
+      },
+      {
+        "path": "dist/game/storage.js",
+        "sha256": "d82625dc17551c9fa5a8ac0b6db3125950650b3530c86f5f968fc6d5448b571a"
+      },
+      {
+        "path": "dist/game/stats.js",
+        "sha256": "eb6925d4a701f5bddc96170d22c75358c4ae3b93f92518b67b694c2c809f67bd"
+      },
+      {
+        "path": "dist/game/realm-level.js",
+        "sha256": "3e9949b8226c520719b4ffaf221a0cfa9e86a363f476a6ace34187530e776d4d"
+      },
+      {
+        "path": "dist/game/combat.js",
+        "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e"
+      },
+      {
+        "path": "dist/game/world.js",
+        "sha256": "197fff4f0881eaf82a4d8a4513a9e80f9cadc1fabc43e8a5b24f896b4f361039"
+      },
+      {
+        "path": "dist/ui/master-skill-views.js",
+        "sha256": "d607edc8a85ce8faf923b956ce66516c1a2dbd6e09dac5600012f087fc73b3cf"
+      },
+      {
+        "path": "dist/ui/master-art.js",
+        "sha256": "f965c10a73031cc9a6caaee97d315c25113a26dc85a313b6f9dbc08129ed5d42"
+      },
+      {
+        "path": "dist/ui/adventure-views.js",
+        "sha256": "8ccea9987998d8bd48c2811e1c3305d12279615c1ab039729d817a9c15fefb92"
+      },
+      {
+        "path": "dist/game/codex.js",
+        "sha256": "05fb277f3d425588a4dd18f86fac9b8348f75875890ebd141aa4c7e6ed7a3cce"
+      },
+      {
+        "path": "dist/ui/codex-views.js",
+        "sha256": "e5cb1bd5b8e2b27499de22e2a55b83b2b78c8a0da4b8f3cbd3281f17b57dabd4"
+      },
+      {
+        "path": "dist/game/expansion/codex.js",
+        "sha256": "c37a2e94c33d3eb43cdbf7941353bf92fb0d3ae142be97ca281cd94dd3366bde"
+      },
+      {
+        "path": "dist/game/settle.js",
+        "sha256": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c"
+      },
+      {
+        "path": "dist/game/site-master/story.js",
+        "sha256": "16ebefdfedf52010acfe4c5ceeee988fcc420e2470cdd85fa25b14555207b096"
+      },
+      {
+        "path": "dist/game/site-master/campaign.js",
+        "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37"
+      },
+      {
+        "path": "dist/game/site-master/campaign-catalog.js",
+        "sha256": "0ee0e8081ce01d2b5252149cef2364d968d1f96955836272839bae89b685ac45"
+      },
+      {
+        "path": "dist/ui/campaign-views.js",
+        "sha256": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083"
+      },
+      {
+        "path": "dist/ui/map-pins.js",
+        "sha256": "060ca46949408561909c3394bf61b783677deb1ed33d8b207b685253b690e184"
+      },
+      {
+        "path": "dist/ui/site-master-views.js",
+        "sha256": "084cf00d868a4027552e418fd4864147ff8fc6a391be2940d5a09e3a8edb4eff"
+      },
+      {
+        "path": "dist/ui/adventure-actions.js",
+        "sha256": "02843d402b0c25126b052a6128d10cf38e9f8fa9f696fc2d72b4a508b77917e1"
+      },
+      {
+        "path": "dist/game/trades/state.js",
+        "sha256": "7692efa1a13f8848ec8c54efdca2022aa483e62aee4605c13915aa4c4974729b"
+      },
+      {
+        "path": "dist/game/trades/production.js",
+        "sha256": "c1dcc5103dbb39e40a2f1c54baa369b6248794eeec1842d8b02a988dac3a6571"
+      },
+      {
+        "path": "dist/game/trades/commands.js",
+        "sha256": "596eb4db27a3db64ad177431ffa5b9a19ba6273fc435cdd5dd278ba59b903995"
+      },
+      {
+        "path": "dist/ui/trade-views.js",
+        "sha256": "8260d56ea456611df52e94f243f0b0eda7799ead7cf5d328ce1f952044081051"
+      },
+      {
+        "path": "dist/ui/trade-actions.js",
+        "sha256": "fd623ecb9965a0ba43e6250eb59822d2afecee361fb627cd89456a26c42bfc46"
+      },
+      {
+        "path": "dist/game/trades/effects.js",
+        "sha256": "bcb8c9014833ee4b8e09b5c231fa2f88128c1e3f00ddd6efe4b0c016c6185e0b"
+      },
+      {
+        "path": "dist/game/optimization/state.js",
+        "sha256": "d5714bb96b0bfab402498ac46ebd66b7baa4567a7541dc19f1c455762f76490b"
+      },
+      {
+        "path": "dist/game/data.js",
+        "sha256": "4f8fd611395997819114df1f089d38f634c1e6bcc8f5a6898aa2a2ea82758fa9"
+      }
+    ],
+    "harnessSHA256": "7103fad6b0531f019cb8bfadee5045711293a3de57855e06ab65062d6c4ed05d"
+  },
+  "sourceEnd": {
+    "head": "6b23dbc26e83826df6bca694cc191daf2bf2f931",
+    "files": [
+      {
+        "path": "dist/game/engine.js",
+        "sha256": "6d3faae3d7d9b18a6a5042fc538d1e1255369c63aff1907064d8dfa64beafafc"
+      },
+      {
+        "path": "dist/game/storage.js",
+        "sha256": "d82625dc17551c9fa5a8ac0b6db3125950650b3530c86f5f968fc6d5448b571a"
+      },
+      {
+        "path": "dist/game/stats.js",
+        "sha256": "eb6925d4a701f5bddc96170d22c75358c4ae3b93f92518b67b694c2c809f67bd"
+      },
+      {
+        "path": "dist/game/realm-level.js",
+        "sha256": "3e9949b8226c520719b4ffaf221a0cfa9e86a363f476a6ace34187530e776d4d"
+      },
+      {
+        "path": "dist/game/combat.js",
+        "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e"
+      },
+      {
+        "path": "dist/game/world.js",
+        "sha256": "197fff4f0881eaf82a4d8a4513a9e80f9cadc1fabc43e8a5b24f896b4f361039"
+      },
+      {
+        "path": "dist/ui/master-skill-views.js",
+        "sha256": "d607edc8a85ce8faf923b956ce66516c1a2dbd6e09dac5600012f087fc73b3cf"
+      },
+      {
+        "path": "dist/ui/master-art.js",
+        "sha256": "f965c10a73031cc9a6caaee97d315c25113a26dc85a313b6f9dbc08129ed5d42"
+      },
+      {
+        "path": "dist/ui/adventure-views.js",
+        "sha256": "8ccea9987998d8bd48c2811e1c3305d12279615c1ab039729d817a9c15fefb92"
+      },
+      {
+        "path": "dist/game/codex.js",
+        "sha256": "05fb277f3d425588a4dd18f86fac9b8348f75875890ebd141aa4c7e6ed7a3cce"
+      },
+      {
+        "path": "dist/ui/codex-views.js",
+        "sha256": "e5cb1bd5b8e2b27499de22e2a55b83b2b78c8a0da4b8f3cbd3281f17b57dabd4"
+      },
+      {
+        "path": "dist/game/expansion/codex.js",
+        "sha256": "c37a2e94c33d3eb43cdbf7941353bf92fb0d3ae142be97ca281cd94dd3366bde"
+      },
+      {
+        "path": "dist/game/settle.js",
+        "sha256": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c"
+      },
+      {
+        "path": "dist/game/site-master/story.js",
+        "sha256": "16ebefdfedf52010acfe4c5ceeee988fcc420e2470cdd85fa25b14555207b096"
+      },
+      {
+        "path": "dist/game/site-master/campaign.js",
+        "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37"
+      },
+      {
+        "path": "dist/game/site-master/campaign-catalog.js",
+        "sha256": "0ee0e8081ce01d2b5252149cef2364d968d1f96955836272839bae89b685ac45"
+      },
+      {
+        "path": "dist/ui/campaign-views.js",
+        "sha256": "99ff0c66916a065d375cc87dc35f654046c103b7b0cd6d68cd9a59cae9e05083"
+      },
+      {
+        "path": "dist/ui/map-pins.js",
+        "sha256": "060ca46949408561909c3394bf61b783677deb1ed33d8b207b685253b690e184"
+      },
+      {
+        "path": "dist/ui/site-master-views.js",
+        "sha256": "084cf00d868a4027552e418fd4864147ff8fc6a391be2940d5a09e3a8edb4eff"
+      },
+      {
+        "path": "dist/ui/adventure-actions.js",
+        "sha256": "02843d402b0c25126b052a6128d10cf38e9f8fa9f696fc2d72b4a508b77917e1"
+      },
+      {
+        "path": "dist/game/trades/state.js",
+        "sha256": "7692efa1a13f8848ec8c54efdca2022aa483e62aee4605c13915aa4c4974729b"
+      },
+      {
+        "path": "dist/game/trades/production.js",
+        "sha256": "c1dcc5103dbb39e40a2f1c54baa369b6248794eeec1842d8b02a988dac3a6571"
+      },
+      {
+        "path": "dist/game/trades/commands.js",
+        "sha256": "596eb4db27a3db64ad177431ffa5b9a19ba6273fc435cdd5dd278ba59b903995"
+      },
+      {
+        "path": "dist/ui/trade-views.js",
+        "sha256": "8260d56ea456611df52e94f243f0b0eda7799ead7cf5d328ce1f952044081051"
+      },
+      {
+        "path": "dist/ui/trade-actions.js",
+        "sha256": "fd623ecb9965a0ba43e6250eb59822d2afecee361fb627cd89456a26c42bfc46"
+      },
+      {
+        "path": "dist/game/trades/effects.js",
+        "sha256": "bcb8c9014833ee4b8e09b5c231fa2f88128c1e3f00ddd6efe4b0c016c6185e0b"
+      },
+      {
+        "path": "dist/game/optimization/state.js",
+        "sha256": "d5714bb96b0bfab402498ac46ebd66b7baa4567a7541dc19f1c455762f76490b"
+      },
+      {
+        "path": "dist/game/data.js",
+        "sha256": "4f8fd611395997819114df1f089d38f634c1e6bcc8f5a6898aa2a2ea82758fa9"
+      }
+    ],
+    "harnessSHA256": "7103fad6b0531f019cb8bfadee5045711293a3de57855e06ab65062d6c4ed05d"
+  },
+  "sourceFilesUnchanged": true,
+  "preflightScriptSHA256": "464c31a2ab33cb9b7098aba6adb582bc93f79cd4334ca56287890e8b4a831f44",
+  "checks": [
+    {
+      "name": "Hydra selected and active20 fixtures, exact actor identity and canonical focus remain reader-valid",
+      "status": "PASS",
+      "detail": {
+        "selected": true,
+        "activeOpponents": 20,
+        "detail": true,
+        "ordinaryFocus": "valley_normal_6",
+        "canonicalWriterParity": true
+      }
+    },
+    {
+      "name": "Hydra six codex render fixtures and reward10 canonical control pass strict writer hooks",
+      "status": "PASS",
+      "detail": {
+        "states": 6,
+        "reward": 10,
+        "canonicalWriterParity": true,
+        "replayRollback": true
+      }
+    },
+    {
+      "name": "Map fixtures expose1,5 and55 canonical areas while pin controls stay outside the save writer",
+      "status": "PASS",
+      "detail": {
+        "rows": [
+          {
+            "kind": "fresh",
+            "visible": 1,
+            "pins": 1,
+            "strictReader": true
+          },
+          {
+            "kind": "opened",
+            "visible": 5,
+            "pins": 2,
+            "strictReader": true
+          },
+          {
+            "kind": "all",
+            "visible": 55,
+            "pins": 55,
+            "strictReader": true
+          },
+          {
+            "kind": "battle",
+            "visible": 1,
+            "pins": 1,
+            "strictReader": true
+          },
+          {
+            "kind": "farm",
+            "visible": 1,
+            "pins": 1,
+            "strictReader": true
+          }
+        ],
+        "canonicalCatalog": 55,
+        "policyCap": 100,
+        "gameplayWritesByPin": 0,
+        "scope": "Injected in-memory preference store; actual localStorage/DB/DOM only in browser suite."
+      }
+    },
+    {
+      "name": "Valley fixture canonical prior60 and new20 claims preserve endpoint and total612 stones",
+      "status": "PASS",
+      "detail": {
+        "priorClaims": 60,
+        "chapterClaims": 20,
+        "reward": 612,
+        "firstNpc": "master.npc.valley.guide",
+        "firstArea": "master.area.valley.road",
+        "proof": {
+          "0": "master.quest.00.main.20",
+          "1": "master.quest.01.main.20",
+          "2": "master.quest.02.main.20",
+          "3": "master.quest.03.main.20"
+        }
+      }
+    },
+    {
+      "name": "All queued-lots fixtures and actual two-step controller callbacks preserve strict writer state",
+      "status": "PASS",
+      "detail": {
+        "fixtureModes": [
+          {
+            "mode": "mixed",
+            "strictReader": true,
+            "jobs": 1,
+            "status": "CANCELLED"
+          },
+          {
+            "mode": "unknownFirst",
+            "strictReader": true,
+            "jobs": 1,
+            "status": "QUEUED"
+          },
+          {
+            "mode": "started",
+            "strictReader": true,
+            "jobs": 1,
+            "status": "CANCELLED"
+          },
+          {
+            "mode": "claimed",
+            "strictReader": true,
+            "jobs": 1,
+            "status": "CLAIMED"
+          },
+          {
+            "mode": "eight",
+            "strictReader": true,
+            "jobs": 8,
+            "status": "QUEUED"
+          }
+        ],
+        "twoStepControllerOperations": 17,
+        "canonicalWriterParity": true,
+        "scope": "Controller event objects and transactional writers are in-memory surrogates; no actual DOM or IndexedDB claim."
+      }
+    }
+  ],
+  "passed": 5,
+  "failed": 0,
+  "scope": "Node fixture preflight only: real strict readers, canonical controllers and save synchronization hooks in surrogate transactional writers. Actual IndexedDB, DOM/CSS, image delivery and service workers await browser QA.",
+  "status": "PASS"
+}

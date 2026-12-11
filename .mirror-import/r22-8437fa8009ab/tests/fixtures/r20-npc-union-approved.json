@@ -1,0 +1,1097 @@
+{
+  "sourceBase": "3e2439111e1a1b553eff0924642a6793af61d1c9",
+  "components": [
+    {
+      "key": "village-community",
+      "source": "50a5526e48ec8bef558827e18e1416fa8dc652a6",
+      "modules": [
+        {
+          "path": "dist/game/site-master/village-community-npc-dialogue.js",
+          "exportName": "VILLAGE_COMMUNITY_NPC_DIALOGUE",
+          "bytes": 7245,
+          "sha256": "53a59c41db5dd2011699efc88c349b7ba2b353fc93bdfd8d75ec229d24690b99"
+        }
+      ],
+      "ids": [
+        "master.npc.village.scout",
+        "master.npc.village.courier",
+        "master.npc.village.guard",
+        "master.npc.village.gardener",
+        "master.npc.village.physician",
+        "master.npc.village.alchemist",
+        "master.npc.village.miner",
+        "master.npc.village.artisan",
+        "master.npc.village.merchant",
+        "master.npc.village.scribe",
+        "master.npc.village.historian",
+        "master.npc.village.ritualist",
+        "master.npc.village.wanderer",
+        "master.npc.village.elder"
+      ],
+      "dialogue": {
+        "master.npc.village.scout": [
+          "Ở Bến Trúc, ta nhìn dấu chân bên đường tiếp tế trước khi nhìn bóng thú trong lùm cây. Một lối người còn phải đi mỗi ngày thì chưa thể bỏ mặc chỉ vì vừa yên được một lúc.",
+          "Thiết Giáp Trùng Thanh Diệp dùng pháp công; vẻ nặng nề của lớp giáp dễ làm người ta đoán sai cách đối phó. Đọc rõ mục tiêu trong nhật ký rồi mới bước vào lượt tuần tiếp theo."
+        ],
+        "master.npc.village.courier": [
+          "Thư tín qua Bến Trúc đi cùng những chuyến vật tư. Một chặng bị nghẽn thì người chờ thuốc và người chờ tin đều phải chờ; bởi vậy ta cứ hỏi mãi chuyện đường có thông hay chưa.",
+          "Khi lối khai thông, ta lại nối chuyến từ bến với Ruộng Ngọc Sương. Đạo hữu có thể chỉ thấy một con đường nhỏ, nhưng việc trong thôn đều phải qua đó."
+        ],
+        "master.npc.village.guard": [
+          "Người hái thuốc phải có đường về, người tiếp tế phải có lối qua bến. Đó là việc ta giữ ở Thanh Vân Thôn, dù trước mặt là một Thanh Lang hay cả lượt tuần dài.",
+          "Chiến bia tại Miếu Cổ đi cùng khảo nghiệm trước Thiết Giáp Trùng Thanh Diệp. Hãy đọc điều kiện của thử thách; một lời kể về chiến thắng không thay được phần việc cần hoàn tất."
+        ],
+        "master.npc.village.gardener": [
+          "Ta chăm phần nước dưới luống, còn rễ làm phần việc không ai nhìn thấy. Ruộng Ngọc Sương nuôi người trong thôn bằng cả những công nhỏ như vậy.",
+          "Người tới đây thường hỏi linh thảo đã tốt chưa. Ta còn hỏi đường hái thuốc có yên không; cây được chăm mà người không mang về được thì lòng vẫn chưa yên."
+        ],
+        "master.npc.village.physician": [
+          "Giữa Ruộng Ngọc Sương, điều ta muốn nghe nhất là người đi săn vẫn trở về. Giữ được sinh mệnh rồi mới tính chuyện đem thêm bao nhiêu vật tư về thôn.",
+          "Độc và hồi phục là hai việc cần cân nhắc riêng. Trước Cự Mãng Thanh Diệp, đừng vì nóng lòng khép một lượt tuần mà tiêu hết phần đan dược đã dành cho chặng sau."
+        ],
+        "master.npc.village.alchemist": [
+          "Ruộng thuốc cho nguyên liệu, nhưng vào lò thì vẫn phải theo đúng đan phương. Ta xem từng món ghi trong đơn; hương thơm của một nắm linh thảo không thay được phần còn thiếu.",
+          "Ba dòng đan tu luyện có tác dụng khác nhau. Đạo hữu cứ đọc công dụng trước khi dùng, để công người chăm Ruộng Ngọc Sương không thành một lượt thử vội."
+        ],
+        "master.npc.village.miner": [
+          "Vết đục ở Gò Thiết Sa còn nằm trên lối mạch khoáng. Đạo hữu tìm dấu ngọc giản, còn ta nhìn những vân quặng ấy để nhớ cửa hầm và đường vận chuyển.",
+          "Điền Thử Răng Sắt quấy lối hầm thì việc thợ mỏ lẫn lò của Lâm Khôi đều vướng. Giữ yên tuyến vật tư cũng là giữ cho bàn tay làm việc trong thôn khỏi phải dừng."
+        ],
+        "master.npc.village.artisan": [
+          "Ở Gò Thiết Sa, một cơ quan muốn chạy phải có vật liệu, năng lượng và lúc sửa chữa. Ta không coi sự im lặng của nó là dấu hiệu rằng nó chẳng cần gì.",
+          "Từ lối hầm tới ruộng thuốc, việc giữ đường cuối cùng vẫn cần người thực hiện. Cơ quan giúp được phần nào thì dùng đúng phần ấy; đừng gửi cả chuyến đi vào một thứ chưa chuẩn bị đủ."
+        ],
+        "master.npc.village.merchant": [
+          "Vật tư qua Gò Thiết Sa còn phải nối được với chuyến ở Bến Trúc. Ta đọc số lượng trên đơn rồi nhìn lại đường đi; thiếu một trong hai thì việc giao hàng vẫn còn dang dở.",
+          "Phần giao nào, số lượng ấy và phần thưởng ấy đều có ghi trong nhiệm vụ. Món đã nhận thưởng một lần thì sổ không mở thêm chỉ vì ta kể lại chuyện giao hàng."
+        ],
+        "master.npc.village.scribe": [
+          "Trên bia Miếu Cổ, có nét dễ đọc và nét phải nhìn lâu mới nhận ra. Ta chép lại lời giải để người sau còn có chỗ đối chiếu, không phải đoán từ một câu truyền miệng.",
+          "Ngọc giản mở đầu chuyến đi, nhưng dấu khắc chưa kể hết chuyện của thôn. Đạo hữu cứ đọc lại những lời đã lưu; mỗi lần trở về từ đường thuốc hay cửa hầm, chúng lại gần gũi hơn."
+        ],
+        "master.npc.village.historian": [
+          "Một dấu tích quanh Miếu Cổ có thể được kể theo nhiều cách. Ta nối lời người ở bến với việc trong ruộng thuốc và cửa hầm, để câu chuyện không chỉ còn tiếng của riêng một người.",
+          "Lâm Hạc nhắc giữ căn cơ và lời hứa; ta ghi cả những việc nhỏ làm nên lời ấy. Một lượt giữ đường cho xe lương cũng có chỗ trong ký sự Thanh Vân."
+        ],
+        "master.npc.village.ritualist": [
+          "Trước Miếu Cổ, ta thường nhắc chuyện linh lực duy trì trước chuyện trận pháp hỗ trợ được bao nhiêu. Đội hình còn đứng vững mà tài nguyên đã cạn thì chặng kế vẫn khó đi.",
+          "Giữ đường cần sức bền qua từng lượt khảo nghiệm. Đạo hữu hãy nhìn cả sinh mệnh lẫn linh lực của mình, rồi mới chọn nhịp trận phù hợp với phần việc đang mở."
+        ],
+        "master.npc.village.wanderer": [
+          "Ta ghé Bến Trúc rồi lại lần theo lối quanh thôn. Người mới tới thường vội nhìn chân trời; đường nối ruộng thuốc với Miếu Cổ đã đủ chuyện để nghe chậm một lần.",
+          "Những khu vực ta đi qua vẫn thuộc Phàm Giới. Mỗi lối mới là một chặng trên vùng đất này, chưa phải lời hứa có cánh cửa sang một giới khác."
+        ],
+        "master.npc.village.elder": [
+          "Lời hứa giữ đường không ở trên miệng người nhập đạo mãi được. Nó nằm trong việc đã làm cho đường thuốc, cửa hầm và những người đang chờ đạo hữu trở về.",
+          "Khi nhìn lại ngọc giản dưới mái Miếu Cổ, hãy nhìn cả phần việc còn ghi trong nhật ký. Giữ căn cơ, giữ lời hứa, rồi hãy khép ký sự Thanh Vân và luận chặng tiếp theo."
+        ]
+      },
+      "payloadSHA256": "e7820dafd6e8a8c5c20c26988f64292dd94f89c000b23d6f5ec733804eb988ed"
+    },
+    {
+      "key": "central",
+      "source": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+      "modules": [
+        {
+          "path": "dist/game/site-master/forest-npc-dialogue.js",
+          "exportName": "FOREST_NPC_DIALOGUE",
+          "bytes": 8573,
+          "sha256": "9f34d0edbc5ff3b51773ffbadce5ce761be66dd9341e6c3b2ca7f040c51a74ee"
+        },
+        {
+          "path": "dist/game/site-master/mountain-npc-dialogue.js",
+          "exportName": "MOUNTAIN_NPC_DIALOGUE",
+          "bytes": 8787,
+          "sha256": "8543f5cd51bed0402944df1cd4d0e35f7c4722afcc1b5b4d082991ff0d7afb6c"
+        },
+        {
+          "path": "dist/game/site-master/valley-npc-dialogue.js",
+          "exportName": "VALLEY_NPC_DIALOGUE",
+          "bytes": 8864,
+          "sha256": "65ab5de349497754b32967ce4277d77634f117db68f0feb7dfd7e5e5d4f01ca4"
+        },
+        {
+          "path": "dist/game/site-master/ember-npc-dialogue.js",
+          "exportName": "EMBER_NPC_DIALOGUE",
+          "bytes": 8789,
+          "sha256": "d4410a74237843b865d47f73fed88a6b4b1700d8457a230390a17c50669bb098"
+        }
+      ],
+      "ids": [
+        "master.npc.forest.guide",
+        "master.npc.forest.scout",
+        "master.npc.forest.courier",
+        "master.npc.forest.guard",
+        "master.npc.forest.herbalist",
+        "master.npc.forest.gardener",
+        "master.npc.forest.physician",
+        "master.npc.forest.alchemist",
+        "master.npc.forest.miner",
+        "master.npc.forest.smith",
+        "master.npc.forest.artisan",
+        "master.npc.forest.merchant",
+        "master.npc.forest.scribe",
+        "master.npc.forest.keeper",
+        "master.npc.forest.historian",
+        "master.npc.forest.ritualist",
+        "master.npc.forest.wanderer",
+        "master.npc.forest.elder",
+        "master.npc.mountain.guide",
+        "master.npc.mountain.scout",
+        "master.npc.mountain.courier",
+        "master.npc.mountain.guard",
+        "master.npc.mountain.herbalist",
+        "master.npc.mountain.gardener",
+        "master.npc.mountain.physician",
+        "master.npc.mountain.alchemist",
+        "master.npc.mountain.miner",
+        "master.npc.mountain.smith",
+        "master.npc.mountain.artisan",
+        "master.npc.mountain.merchant",
+        "master.npc.mountain.scribe",
+        "master.npc.mountain.keeper",
+        "master.npc.mountain.historian",
+        "master.npc.mountain.ritualist",
+        "master.npc.mountain.wanderer",
+        "master.npc.mountain.elder",
+        "master.npc.valley.guide",
+        "master.npc.valley.scout",
+        "master.npc.valley.courier",
+        "master.npc.valley.guard",
+        "master.npc.valley.herbalist",
+        "master.npc.valley.gardener",
+        "master.npc.valley.physician",
+        "master.npc.valley.alchemist",
+        "master.npc.valley.miner",
+        "master.npc.valley.smith",
+        "master.npc.valley.artisan",
+        "master.npc.valley.merchant",
+        "master.npc.valley.scribe",
+        "master.npc.valley.keeper",
+        "master.npc.valley.historian",
+        "master.npc.valley.ritualist",
+        "master.npc.valley.wanderer",
+        "master.npc.valley.elder",
+        "master.npc.ember.guide",
+        "master.npc.ember.scout",
+        "master.npc.ember.courier",
+        "master.npc.ember.guard",
+        "master.npc.ember.herbalist",
+        "master.npc.ember.gardener",
+        "master.npc.ember.physician",
+        "master.npc.ember.alchemist",
+        "master.npc.ember.miner",
+        "master.npc.ember.smith",
+        "master.npc.ember.artisan",
+        "master.npc.ember.merchant",
+        "master.npc.ember.scribe",
+        "master.npc.ember.keeper",
+        "master.npc.ember.historian",
+        "master.npc.ember.ritualist",
+        "master.npc.ember.wanderer",
+        "master.npc.ember.elder"
+      ],
+      "dialogue": {
+        "master.npc.forest.guide": [
+          "Vết vuốt trên thân tùng dẫn về hang thú, còn lối người đi phải nối được tới chỗ có người chờ. Ở Đèo Phong Ngữ, ta nhìn cả hai trước khi chỉ đường cho khách.",
+          "Qua Vườn Dạ Lan hay xuống Hầm Thiết Mộc, hãy nhớ ngả trở lại đèo. Gió có thể lấp tiếng gọi, nhưng những lối đã ghi vẫn giúp người đến sau tìm được đường."
+        ],
+        "master.npc.forest.scout": [
+          "Tiếng gió dưới tán tùng làm một bước chân nghe như ở rất xa. Ta cúi nhìn dấu mới bên Đèo Phong Ngữ; đất thường kể rõ hơn tai người.",
+          "Chu Nhện Gai giăng những sợi tơ nhỏ độc ngang lối tiếp tế. Thấy đường vắng chưa có nghĩa là đường đã yên; chuyến thư vẫn phải qua đúng chỗ ấy."
+        ],
+        "master.npc.forest.courier": [
+          "Một lá thư nằm lại vì tơ độc thì ở đầu kia vẫn có người đợi. Ta muốn nhớ Hắc Phong Lâm bằng những chuyến đã tới nơi, chứ chẳng phải số lần nghe gió rít.",
+          "Sau Khai lộ, đường qua Đèo Phong Ngữ còn cần người tiếp bước. Khi đạo hữu quay về, kể cho ta chặng vừa đi; thư tín và vật tư sẽ còn theo lối ấy."
+        ],
+        "master.npc.forest.guard": [
+          "Cọc chỉ lối nứt giữa gió rừng là việc nhỏ, cho tới khi người gánh nặng đi lạc. Một Mộc Tâm trong đơn tuần vệ cũng có phần giữ đường của nó.",
+          "Khảo nghiệm Tuần bốn lối đặt Hùng Thiết Bì ở Đèo Phong Ngữ trong hạn bảy mươi lăm giây. Da nó cứng vì nhựa tùng; đừng đánh giá sức giữ tuyến chỉ qua dáng đi chậm."
+        ],
+        "master.npc.forest.herbalist": [
+          "Tán tùng che tối Vườn Dạ Lan, nhưng mỗi cây vẫn có mùa và phẩm riêng. Ta xem cây thuốc trước khi ngửi hương; mùi thơm không nói hết lúc nên hái.",
+          "Miêu Rừng Vân Mộc nép sát thân cây quanh đường thuốc. Người hái thuốc cần nhìn được cả luống mình chăm lẫn lối mình sẽ mang thuốc trở về."
+        ],
+        "master.npc.forest.gardener": [
+          "Khách thường nhớ mùi hoa đêm ở Vườn Dạ Lan. Ta lại nhớ nước đã tới những rễ nào dưới luống, nơi bóng tùng còn giữ lại hơi ẩm.",
+          "Những chuyến đi giữa vườn và đèo nối công chăm cây với người cần thuốc. Đừng chỉ nhìn bông đã nở mà quên con đường khiến nó tới được tay người."
+        ],
+        "master.npc.forest.physician": [
+          "Tơ Chu Nhện Gai mang độc, còn phấn của Kẻ Săn Sương Đen bám cả mắt lẫn kẽ giáp. Người trở về Vườn Dạ Lan nên kể rõ mình đã gặp gì, đừng gom mọi khó chịu thành một vết xước.",
+          "Thắng thú chưa phải đã giữ được thân. Cân nhắc độc và hồi phục riêng, rồi hãy mở bình đan quý; rừng còn nhiều chặng sau cuộc giao chiến vừa rồi."
+        ],
+        "master.npc.forest.alchemist": [
+          "Hương nhựa và hương Dạ Lan dễ lẫn trên áo người hái thuốc. Đến trước lò, ta lại tách từng nguyên liệu theo đan phương; quen mùi không thay được việc nhận đúng món.",
+          "Ba dòng đan tu luyện không làm cùng một việc. Trước khi dùng, đọc công dụng của bình đang cầm; đừng để một chuyến hái thuốc nhọc nhằn kết thúc bằng lựa chọn vội."
+        ],
+        "master.npc.forest.miner": [
+          "Rễ tùng ôm lấy vân quặng ở Hầm Thiết Mộc, khiến mắt người mới cứ đi theo đường gỗ. Ta nhìn chậm nơi hai thứ gặp nhau rồi mới nhớ lối vào lòng núi.",
+          "Tơ độc trước cửa hầm chẳng khác một cánh cửa đóng với người mang quặng. Dọn được lối vào rồi vẫn phải giữ đường về; dụng cụ còn cần trở lại đây ngày sau."
+        ],
+        "master.npc.forest.smith": [
+          "Hai Mộc Tâm trong đơn vật tư được để riêng bên đồ nghề. Lõi gỗ còn nhựa đáng được nhận đúng tên, cũng như trang bị phải được đặt đúng chủ thể và vị trí.",
+          "Khách qua Hầm Thiết Mộc hay hỏi món nào mạnh nhất. Ta hỏi món ấy có hợp người dùng không, rồi nhắc họ giữ lại phần vật liệu quý trước khi cường hóa."
+        ],
+        "master.npc.forest.artisan": [
+          "Rễ tùng có thể đứng yên qua nhiều mùa gió; cơ quan ở Hầm Thiết Mộc thì vẫn cần năng lượng và sửa chữa. Đừng lấy sự bền của rừng mà đo sức chịu của một bộ máy.",
+          "Ta xem lại vật liệu trước lúc cho cơ quan vận hành, như người đi rừng xem lại lối về. Chuẩn bị thiếu một phần thì tiếng máy chạy cũng chưa đủ để yên tâm."
+        ],
+        "master.npc.forest.merchant": [
+          "Có đơn cần ba Mộc Tâm cho chặng mạch khoáng, có đơn cuối còn năm lõi gỗ. Ta đếm theo từng đơn, không gộp những lời hẹn khác nhau chỉ vì cùng mùi nhựa tùng.",
+          "Phần giữ dự trữ vẫn phải tách khỏi phần giao nộp. Khi một đơn đã nhận thưởng, kể lại chuyến qua rừng chỉ là chuyện cũ trong sổ, chẳng thành một lần giao mới."
+        ],
+        "master.npc.forest.scribe": [
+          "Bóng tùng qua Đài Lang Ấn khiến một nét khắc lúc rõ lúc mờ. Ta chép lời giải lại để khi bóng đổi, người đọc không phải đoán thêm điều đá chưa từng nói.",
+          "Bản dập có vân gỗ còn nhắc những chặng đến mạch khoáng. Đạo hữu có thể nghe lại; một lối đi đáng được nhớ rõ hơn một lần kể vội."
+        ],
+        "master.npc.forest.keeper": [
+          "Dấu lang trên đài không nhận lời khoe thay cho sức tự thân. Khảo nghiệm đã ghi điều cần làm; ta chỉ giữ ấn, không làm phần thử sức ấy hộ người đến.",
+          "Giữ pháp ấn ở Đài Lang Ấn là cuộc đối đầu với Chu Nhện Gai trong bốn mươi lăm giây. Nhìn kỹ tơ độc trước mặt, đừng chỉ mải nhìn dấu cổ phía sau nó."
+        ],
+        "master.npc.forest.historian": [
+          "Có người nhớ rừng bằng vết vuốt, người khác nhớ những chuyến thư mắc tơ. Ta đặt các lời kể cạnh bản dập ở Đài Lang Ấn, để Hắc Phong Lâm không chỉ còn tiếng của thú dữ.",
+          "Một chặng từ vườn thuốc đến cửa hầm cũng có lịch sử của nó. Dấu chân rồi sẽ nhòa, nhưng việc người đã làm cho con đường vẫn đáng được ghi lại."
+        ],
+        "master.npc.forest.ritualist": [
+          "Gió ngoài Đài Lang Ấn không ngừng chỉ vì một người đã mệt. Trận pháp muốn hỗ trợ đội hình cũng phải còn linh lực duy trì; ta luôn nhìn phần còn lại sau nhịp đầu.",
+          "Một phút trước Viêm Sư ở Đèo Phong Ngữ là hạn của Tiên phong. Giữ sinh mệnh và nhịp vận lực qua cả cuộc đối đầu, đừng dồn hết sức vào một tiếng kiếm mở màn."
+        ],
+        "master.npc.forest.wanderer": [
+          "Từ ngoài nhìn vào, Hắc Phong Lâm chỉ như một mảng tối. Đi qua Đèo Phong Ngữ mới biết trong đó có người chăm Dạ Lan, người mang quặng và người đợi thư.",
+          "Ta thích trở lại một ngả đường sau khi đã nghe chuyện của người ở đó. Vẫn những thân tùng ấy, nhưng bước chân thôi chỉ tìm chỗ tránh gió."
+        ],
+        "master.npc.forest.elder": [
+          "Qua tơ độc rồi qua Hắc Hùng Bá Chủ, người cầu đạo dễ chỉ nhớ sức mình đã tăng đến đâu. Ta còn muốn nghe đạo hữu đã hiểu gì về việc giữ thân giữa gió đen.",
+          "Lời hứa giữ lối phải đủ bền cho người còn đi sau dưới tán tùng. Khi khép chặng Phàm Thể Thoát Thai, hãy nhớ cả con đường thuốc đã đưa mình tới Đài Lang Ấn."
+        ],
+        "master.npc.mountain.guide": [
+          "Mây xuống Bậc Vân Kiều thì đỉnh núi khuất trước, bậc đá dưới chân vẫn còn. Ta chỉ cho khách lối xuống trước khi nghe họ hỏi đường lên xin truyền thừa.",
+          "Vườn Tùng Lộ, Động Đồng Vân và Kiếm Bia đều nối vào những ngả này. Ghi nhớ người ở mỗi nơi, đạo hữu sẽ khó quên đường hơn chỉ nhớ một đỉnh cao."
+        ],
+        "master.npc.mountain.scout": [
+          "Giác Dương Vân Lĩnh để lại vệt sừng giữa đá vừa xô trên dốc. Ta theo dấu ấy ở Bậc Vân Kiều; nhìn tầng mây đẹp quá lâu dễ bỏ sót chuyện ngay dưới chân.",
+          "Đồng Vũ Ưng bổ qua khe núi rất nhanh, ánh lông đồng chỉ còn lại sau đường lao. Khi tuần tuyến, ta nhìn chỗ nó sắp tới thay vì đuổi mắt theo tia sáng vừa qua."
+        ],
+        "master.npc.mountain.courier": [
+          "Thư qua Bậc Vân Kiều phải vượt cùng những bậc đá của người gánh quặng. Người cầu đạo có thể dừng ngắm mây; người chờ tin dưới núi thì vẫn đếm ngày.",
+          "Khi đường tiếp tế còn rõ, lời từ Vườn Tùng Lộ mới nối được với người ở ngoài lớp mây. Ta giữ chuyến đi ấy đều đặn hơn mọi câu chuyện về một lần lên đỉnh."
+        ],
+        "master.npc.mountain.guard": [
+          "Ta đứng trên Bậc Vân Kiều để giữ lối cho người mang nặng, không chỉ cho kẻ đi tìm kiếm pháp. Một bậc đá yên có ích cả lúc chẳng ai gọi đó là khảo nghiệm.",
+          "Trong Tuần bốn lối, Giác Dương Vân Lĩnh phải được vượt qua trong bảy mươi lăm giây. Sừng nó có thể xô đá, nhưng số vật tư ghi trong đơn vẫn là Răng Nanh Thú; nhớ riêng từng việc."
+        ],
+        "master.npc.mountain.herbalist": [
+          "Cùng đón hơi núi ở Vườn Tùng Lộ, mỗi cây vẫn có lúc nên hái riêng. Ta nhìn mùa và phẩm của linh thảo, không chỉ nhìn giọt sương đẹp trên đầu lá.",
+          "Linh thú Vân Hạc sà sát luống thuốc thì cánh trắng cũng thành điều phải dè chừng. Dược điền cần bàn tay chăm cây được trở về bình yên sau buổi hái."
+        ],
+        "master.npc.mountain.gardener": [
+          "Nước len dưới rễ tùng trước khi người trên lối thấy màu xanh của luống thuốc. Ta chăm phần chậm ấy ở Vườn Tùng Lộ, giữa những bước chân luôn muốn lên cao.",
+          "Đứng trong vườn nhìn ra, con đường xuống núi cũng đáng quý như đường tới Kiếm Bia. Thuốc đã hái cần có người mang đi; rễ cây không tự làm nốt phần việc đó."
+        ],
+        "master.npc.mountain.physician": [
+          "Sau lần thử kiếm với Kiếm Khách Áo Lục, có người chỉ kể mình thắng mấy hiệp. Ở Vườn Tùng Lộ, ta muốn họ nhớ cả vết thương đã bỏ qua lúc mải nhìn đường kiếm.",
+          "Độc và hồi phục cần được cân nhắc riêng. Một lượt săn quen cũng không phải lý do mở hết đan quý; đường núi còn dài khi tiếng giao kiếm đã im."
+        ],
+        "master.npc.mountain.alchemist": [
+          "Phù văn linh căn trên núi khiến nhiều khách mang đầy câu hỏi tới Vườn Tùng Lộ. Ta nghe chuyện ấy rồi vẫn đọc lại đan phương; nét khắc chưa hiểu không thể thay tên một nguyên liệu.",
+          "Ba dòng đan tu luyện có công dụng khác nhau, như câu hỏi về căn cơ cũng không chỉ có một mặt. Chọn theo công dụng đã ghi, đừng để lòng cầu đạo khiến tay mở nhầm bình."
+        ],
+        "master.npc.mountain.miner": [
+          "Ở Động Đồng Vân, vệt quặng chạy vào đá lạnh như một dòng chữ chưa hết câu. Ta theo nó bằng mắt và nhớ cửa hầm, không đoán lòng núi từ mấy nét ở ngoài.",
+          "Tùng Viên quấy cửa động bằng những quả tùng nặng. Người mang quặng cần lối qua thật sự yên; tiếng kiếm vang trên dốc phải giúp được cả công việc dưới này."
+        ],
+        "master.npc.mountain.smith": [
+          "Một thanh kiếm tốt đặt sai tay vẫn khó dùng. Tại Động Đồng Vân, ta hỏi chủ thể và vị trí trang bị trước khi hỏi người khách muốn ánh thép sáng đến đâu.",
+          "Đơn vật tư có hai Răng Nanh Thú, không phải lông đồng từ khe núi. Đồ quý nên được tách rõ trước lúc cường hóa, để việc rèn không lẫn với một lời hẹn giao hàng khác."
+        ],
+        "master.npc.mountain.artisan": [
+          "Tiếng cơ quan ở Động Đồng Vân nghe khác tiếng đá vọng từ cửa động. Ta kiểm vật liệu và nguồn năng lượng của nó trước khi tin vào nhịp chuyển động đều.",
+          "Hơi núi nuôi linh thú không có nghĩa là máy tự được nuôi mãi. Chỗ cần sửa vẫn phải sửa; để nó đứng yên chuẩn bị còn hơn bắt nó chạy khi phần cần thiết đã cạn."
+        ],
+        "master.npc.mountain.merchant": [
+          "Người xuống Động Đồng Vân mang theo nhiều chuyện về sừng, cánh và vân quặng. Sổ giao vật tư của ta ghi Răng Nanh Thú; chuyện vừa gặp không làm món cần giao đổi tên.",
+          "Có mục cần bốn chiếc nanh, mục cuối cần năm; ta đếm từng lời hẹn cho rõ. Phần thưởng đã nhận thuộc về lần giao ấy, không nhân thêm khi khách kể lại chuyến qua mây."
+        ],
+        "master.npc.mountain.scribe": [
+          "Giữa hai nét phù văn còn có một khoảng trống cần được nhìn kỹ. Ta chép ở Kiếm Bia chậm như thế, để người đọc sau không nhận cả lời đoán của mình làm chữ trên đá.",
+          "Cánh hạc rắc sương rồi bay qua, bản chép vẫn ở lại cho người muốn nghe tiếp. Sau một lần thử sức, đạo hữu có thể quay về với câu chuyện chưa đọc hết."
+        ],
+        "master.npc.mountain.keeper": [
+          "Kiếm Bia đã nghe nhiều lời xin truyền thừa. Ta không cân lời nói ấy thay sức tự thân; phần khảo nghiệm trong nhật ký vẫn cần người đến tự bước qua.",
+          "Giữ pháp ấn ở đây đặt Tùng Viên trước mặt trong hạn bốn mươi lăm giây. Nét bia có thể đọc chậm, còn khi nhận khảo nghiệm thì phải biết rõ điều mình đang nhận."
+        ],
+        "master.npc.mountain.historian": [
+          "Thân tùng của Thanh Vân Yêu Hoàng dẫn nhựa xanh từ linh mạch về vết kiếm. Chuyện về núi vì thế không chỉ là chuyện ai đã vung kiếm mạnh hơn.",
+          "Ta đặt lời người gánh quặng cạnh lời người xin truyền thừa ở Kiếm Bia. Cùng bước lên một con dốc, mỗi người giữ lại một phần khác của Thanh Vân Sơn."
+        ],
+        "master.npc.mountain.ritualist": [
+          "Linh mạch lộ thiên khiến người mới tưởng linh lực quanh mình lúc nào cũng đủ. Trận pháp vẫn cần phần duy trì của người dùng; ta nhìn nhịp vận lực trước khi nhìn thế trận đẹp.",
+          "Viêm Sư trong khảo nghiệm Tiên phong chỉ cho một phút. Khoảng nghỉ giữa hai lần xuất kiếm cũng là lúc phải biết mình còn sức và linh lực đến đâu."
+        ],
+        "master.npc.mountain.wanderer": [
+          "Ta đã lên Bậc Vân Kiều lúc chỉ nhìn thấy lưng người trước qua mây. Nghe chuyện một gánh thuốc, ngọn núi bỗng gần hơn mọi lời kể về đỉnh cao.",
+          "Đi hết lối quanh Tùng Lộ rồi trở lại, ta mới hiểu vì sao Vân An cứ nhắc đường xuống. Người vân du còn cần gặp lại những nơi đã khiến mình chịu dừng chân."
+        ],
+        "master.npc.mountain.elder": [
+          "Trước Kiếm Bia, ta hỏi lời cầu đạo đã giúp người gánh quặng dưới núi thế nào. Căn cơ không nên chỉ nằm trong điều đạo hữu kể về một trận thắng.",
+          "Khi lần đọc được phù văn, đừng quên người vẫn trông vào đường thuốc và cửa động. Khép chặng Thanh Vân Nhập Đạo mà giữ được lời hứa với họ, lời xin ban đầu mới có trọng lượng."
+        ],
+        "master.npc.valley.guide": [
+          "Mùa Huyền Xà thay vảy làm dấu thú chồng lên lối người ở Bờ Trạch Lộ. Ta tìm những ngả còn nối về cốc trước khi vết bùn mới xóa mất điều vừa nhìn thấy.",
+          "Muốn tới Trụ Tam Xà, hãy nhớ cả lối từ Đầm Huyết Liên trở ra bờ. Một dấu cổ đáng tìm cũng không thay được con đường đưa người tìm nó trở về."
+        ],
+        "master.npc.valley.scout": [
+          "Huyết Liêm Đường Lang mở hai càng sát nền đầm, chỗ mắt người thường bỏ qua khi nhìn sương. Ta theo dõi khoảng đất trước nó, không chờ tới lúc màu đỏ đã ở bên mình.",
+          "Bầy thú tụ về rồi dấu chân lại đổi. Lượt tuần ở Bờ Trạch Lộ phải đọc chuyện đang xảy ra hôm nay, dù hôm qua chính ta vừa đi qua chỗ ấy."
+        ],
+        "master.npc.valley.courier": [
+          "Thú về theo mùa, còn thư tín thì có người chờ mỗi ngày. Tại Bờ Trạch Lộ, ta quý một đoạn đất liền rõ lối hơn lời kể rằng cả cốc đã yên.",
+          "Từ bờ tới nơi hái Huyết Liên, vật tư phải qua làn hơi độc như người đưa nó. Chuyến đi tới nơi khiến lời hẹn có nghĩa, chứ chiếc thư còn nguyên trong tay ta chưa đủ."
+        ],
+        "master.npc.valley.guard": [
+          "Đất dưới chân rung theo tiếng Thiềm Thạch Thanh, khiến người đứng giữ bờ phải chú ý cả thế đứng. Vẻ yên trên mặt nước không nói hết sức ép ở Bờ Trạch Lộ.",
+          "Tuần bốn lối yêu cầu thắng chính Thiềm Thạch Thanh trong bảy mươi lăm giây. Đó là hạn của cuộc khảo nghiệm; giữ lối cho người qua cốc còn là việc phải nhớ sau khi nó kết thúc."
+        ],
+        "master.npc.valley.herbalist": [
+          "Hoa ở Đầm Huyết Liên nổi rõ trên nước sẫm, nhưng màu đẹp không nói hết phẩm cây thuốc. Ta vẫn xem mùa và từng phần linh thảo trước khi để người hái mang đi.",
+          "Xà Rêu Lục giấu thân trong màu rêu gần luống thuốc. Nhìn dấu trườn dưới bùn giúp người xuống bờ nhớ rằng dược điền và bãi độc nằm sát nhau."
+        ],
+        "master.npc.valley.gardener": [
+          "Ở Đầm Huyết Liên, khách nhìn nước khắp nơi rồi tưởng rễ cây chẳng cần ai chăm. Ta lại nhìn mạch nước tới luống nào, bởi cây sống nhờ chỗ nó thực sự bám rễ.",
+          "Bầy thú qua mùa thay vảy, người chăm dược điền vẫn trở lại công việc của mình. Ta muốn lối hái thuốc còn rõ cả khi những dấu chân lớn đã đi xa."
+        ],
+        "master.npc.valley.physician": [
+          "Linh Lộc Vạn Thú mang độc dù dáng nó dễ làm khách bớt đề phòng. Ở Đầm Huyết Liên, ta nghe kỹ đối thủ người ấy đã gặp rồi mới bàn riêng chuyện độc và hồi phục.",
+          "Đừng gán ngay một công dụng chữa lành cho di vật mới tìm. Điều còn phải nghiên cứu thì cứ giữ là câu hỏi; bình đan đang dùng cần được hiểu rõ trước đã."
+        ],
+        "master.npc.valley.alchemist": [
+          "Di vật mang từ cốc về để nghiên cứu luyện đan đáng được ghi cả nơi tìm thấy. Dấu ngự thú, làn hơi độc và vùng đầm đã giữ nó đều là phần của câu hỏi ấy.",
+          "Khi bắt tay luyện, ta vẫn nhận đúng nguyên liệu trong đan phương. Một vật cổ khiến người ta tò mò không có nghĩa là nó thay được bất cứ món còn thiếu nào bên lò."
+        ],
+        "master.npc.valley.miner": [
+          "Vân màu ở Hang Hổ Phách giữ mắt người lâu hơn vết chân ngoài bùn. Ta nhớ cửa hầm và lối quặng trước, rồi mới có thể đứng yên nhìn dấu nằm trong đá.",
+          "Nanh cong của Trư Răng Móc có thể xé giáp người chở quặng. Giữ đường vào hang thông là phần việc thật trước khi chuyện dấu cổ được mang về kể."
+        ],
+        "master.npc.valley.smith": [
+          "Đồ vật lạ lấy được giữa cốc thường khiến người ta muốn đeo ngay. Tại Hang Hổ Phách, ta xét nó hợp chủ thể nào, nằm ở vị trí nào, rồi mới nhìn vẻ ngoài.",
+          "Một món giáp cũng không khiến nanh Trư Răng Móc thành chuyện có thể xem nhẹ. Chuẩn bị đồ dùng cho đúng và bảo vệ vật liệu quý trước lúc cường hóa; chuyến đi còn cần cả hai."
+        ],
+        "master.npc.valley.artisan": [
+          "Hơi đầm lơ lửng ngoài Hang Hổ Phách không nuôi được cơ quan thay người. Ta kiểm phần năng lượng và vật liệu đã chuẩn bị, thay vì nghe tiếng nó chạy rồi quên việc sửa chữa.",
+          "Máy giúp được một phần công việc trong vùng, nhưng người nhận lời vẫn phải biết nó còn làm được đến đâu. Bờ trạch đã khó đoán; đồ mình mang theo càng nên được xem kỹ."
+        ],
+        "master.npc.valley.merchant": [
+          "Vảy Hỏa Tích trong đơn còn giữ hơi ấm giữa khí ẩm của cốc. Ta xếp phần cần giao riêng, để những món đạo hữu muốn dự trữ không lẫn vào một lời hẹn khác.",
+          "Ba chiếc vảy của chặng mạch khoáng và năm chiếc trước lượt khảo cuối là hai mục riêng. Sổ nhận thưởng khép từng mục một; kể lại trận thắng không làm số vật tư đã giao tăng thêm."
+        ],
+        "master.npc.valley.scribe": [
+          "Vết chân trên bùn chồng rồi mất, còn chữ ở Trụ Tam Xà chờ người chịu đọc. Ta ghi lời giải để chuyện cốc không phải bắt đầu lại sau mỗi mùa thú tụ.",
+          "Xà Rêu Lục trong khảo nghiệm Đọc chiến bia nhắc mắt người nhìn xuống nền đất. Qua cuộc đối đầu ấy, vẫn còn lời trên đá để trở lại lắng nghe."
+        ],
+        "master.npc.valley.keeper": [
+          "Ba trụ đứng giữa sương không phải lời hứa rằng ai mang di vật tới cũng đã đủ sức. Ta giữ pháp ấn, còn khảo nghiệm ghi trong nhật ký cần người tới tự hoàn thành.",
+          "Giữ pháp ấn tại Trụ Tam Xà yêu cầu vượt Trư Răng Móc trong bốn mươi lăm giây. Đừng để mắt chỉ nhìn dấu cổ mà quên cặp nanh đang chắn phần việc trước mặt."
+        ],
+        "master.npc.valley.historian": [
+          "Bầy thú về mùa thay vảy của Huyền Xà, còn dấu ngự thú dẫn người tìm tới cốc. Ta đặt hai điều ấy cạnh chuyện di vật, chưa vội cho rằng một dấu đã giải hết mọi điều.",
+          "Người hái Huyết Liên và thợ ở Hang Hổ Phách cũng giữ ký ức về vùng đầm. Muốn hiểu vật xưa, hãy nghe cả những người sống trên đường dẫn tới nó."
+        ],
+        "master.npc.valley.ritualist": [
+          "Vạn Thú Chi Vương dùng ba dòng linh khí, thay nhau phun nọc và đóng băng bờ đầm. Ta nhắc người tới Trụ Tam Xà nhìn cách nguồn lực được dùng, chứ không chỉ đếm đầu thú.",
+          "Trận pháp của mình vẫn cần linh lực duy trì. Giữa đất mềm và hơi độc, một nhịp giữ được cả sinh mệnh lẫn sức vận trận quý hơn dáng thế vừa dựng lên đã cạn."
+        ],
+        "master.npc.valley.wanderer": [
+          "Ta tới Bờ Trạch Lộ với thói quen nhìn xa của người đi núi, rồi phải học cúi nhìn bùn. Dấu người và dấu thú ở Vạn Thú Cốc thường ở gần nhau hơn mình tưởng.",
+          "Giữa những chặng Phàm Giới, có nơi khiến người nhớ bằng độ cao, nơi khác bằng lối đất nhỏ giữa nước. Ta mang câu chuyện của bờ trạch đi tiếp, không chỉ tên một di vật."
+        ],
+        "master.npc.valley.elder": [
+          "Di vật có thể được mang khỏi Vạn Thú Cốc, nhưng lời hứa với người ở lại không nên nhẹ theo. Ta hỏi đạo hữu đã giữ gì cho đường thuốc và bờ trạch, ngoài vật đang cầm trong tay.",
+          "Trước Trụ Tam Xà, hãy giữ căn cơ vững nếu phải đương đầu với độc và băng của thú vương. Khi khép ký sự Thái Cổ Bí Cảnh, giữ cả chuyện con người trong cốc bên những dấu tích xưa."
+        ],
+        "master.npc.ember.guide": [
+          "Đá đen trôi trên dòng nham làm một lối quen trông khác chỉ trong ánh nhìn. Ở Lối Hắc Nham, ta chỉ đường bằng những ngả còn nối được về chân núi, không theo vệt đỏ đẹp nhất.",
+          "Vườn Xích Chi và Mạch Lưu Hỏa vẫn cần đường cho người mang thuốc, mang quặng. Đi giữa sơn mạch, hãy nhìn cả chỗ mình có thể trở lại khi lửa che mất hướng trước mặt."
+        ],
+        "master.npc.ember.scout": [
+          "Nham Lộc Liệt Giác đâm sừng qua vỏ đá rồi nhiệt trào lên dưới chân. Ta quan sát nền quanh Lối Hắc Nham; chỉ nhìn con thú sẽ dễ bỏ qua điều nó vừa khơi dậy.",
+          "Một vệt than của Thằn Lằn Tàn Lửa cho biết nó vừa bò qua khe nào. Dấu nhỏ ấy giúp ta đọc đường gần vườn thuốc giữa cả sơn mạch đang sáng đỏ."
+        ],
+        "master.npc.ember.courier": [
+          "Khách nhìn lò bừng đỏ, ta nhìn cạnh những lá thư còn phải đưa qua Lối Hắc Nham. Núi có chuyện lớn đến đâu, người ở đầu chuyến vẫn cần tin bình thường của họ.",
+          "Thư và vật tư đi được thì lời nối lại giao kèo mới có một con đường để theo. Ta nhớ những chuyến qua lại giữa vùng thuốc và nơi người ở lại giữ lò."
+        ],
+        "master.npc.ember.guard": [
+          "Người gánh thuốc đi trên đá vừa nguội cần một lối rõ, không cần ai giục bước vì ánh nham đẹp. Ta giữ mắt ở nền Hắc Nham và những chỗ người mang nặng phải qua.",
+          "Lôi Điểu Xích Viêm biết hộ thể và cố thủ; gặp nó không thể chỉ chờ một cú đánh đầu. Giữ tuyến qua từng cuộc chạm trán cũng cần sự kiên nhẫn ấy."
+        ],
+        "master.npc.ember.herbalist": [
+          "Mầm ở Vườn Xích Chi vẫn có mùa và phẩm giữa hơi nóng. Ta xem sức cây trước khi ngắt, bởi màu lửa quanh núi dễ khiến người quên nhìn kỹ một khoảng sống nhỏ.",
+          "Thằn Lằn Tàn Lửa bò sát luống để lại than hồng. Người hái chi cần đường vào vườn đã yên, chứ không chỉ một mầm thuốc còn nguyên sau lượt thú đi qua."
+        ],
+        "master.npc.ember.gardener": [
+          "Giữa những lò bỏ hoang, nước tưới ở Vườn Xích Chi là công việc ta vẫn làm cho rễ cây. Người nhìn sơn mạch từ xa ít khi thấy được phần nhỏ ấy.",
+          "Sức sống không chỉ ở ngọn lửa lớn trên núi. Một luống thuốc còn được chăm và một lối người hái thuốc còn đi được cũng đáng để giữ mỗi ngày."
+        ],
+        "master.npc.ember.physician": [
+          "Ưng Xích Viêm dùng độc giữa vùng lửa. Người tới Vườn Xích Chi đừng kể mọi vết thương chỉ như một lần bỏng; độc và hồi phục vẫn cần được cân nhắc riêng.",
+          "Lớp giáp nóng có thể khiến người ta chỉ muốn làm gì đó ngay. Hãy hiểu bình đan mình sắp mở, giữ phần quý cho khi cần, rồi mới nghĩ tới lượt tuần tiếp theo."
+        ],
+        "master.npc.ember.alchemist": [
+          "Ánh lửa ở Vườn Xích Chi làm nguyên liệu nào cũng nhuốm một màu. Ta đọc từng món trong đan phương trước khi đưa tới lò; mắt quen màu nóng chưa đủ để nhận đúng vật.",
+          "Hàn Ngọc Thô có tên trong đơn vật tư của vùng, còn việc luyện đan có phần nguyên liệu riêng. Đừng trộn hai lời hẹn chỉ vì muốn một thứ mát lành đứng cạnh lửa."
+        ],
+        "master.npc.ember.miner": [
+          "Ánh nham quét đỏ cả vân quặng ở Mạch Lưu Hỏa. Ta phải nhìn nét chạy trong đá, không nhìn màu sáng nhất, mới nhớ được đường vào cửa hầm.",
+          "Khôi Lỗi Huyền Nham bồi đá lên vết nứt ở vai rồi chắn lối thợ qua. Muốn nói chuyện dựng lại lò, trước hết người mang quặng phải tới được nơi làm việc."
+        ],
+        "master.npc.ember.smith": [
+          "Thứ chịu được lửa chưa chắc hợp mọi bàn tay. Ở Mạch Lưu Hỏa, ta xem đúng chủ thể và vị trí trang bị rồi mới bàn tới việc rèn tiếp.",
+          "Hắc Hỏa Tượng Sư nện búa nung đỏ vào chỗ mềm trên giáp. Cách dùng của kẻ ấy nhắc ta rằng biết nghề không đủ; món đồ còn mang theo lựa chọn của người cầm nó."
+        ],
+        "master.npc.ember.artisan": [
+          "Khôi Lỗi Huyền Nham vá vai bằng đá núi lửa, nhưng một vết vá không khiến cơ quan thôi cần chăm giữ. Ta vẫn xem vật liệu, năng lượng và phần phải sửa trước lúc cho đồ nghề chạy.",
+          "Tiếng đá va trong lò bỏ hoang đã đủ nhiều. Ta muốn cơ quan của mình giúp việc cho người ở Mạch Lưu Hỏa, thay vì chỉ thêm một thứ vận động khi chẳng ai còn hiểu nó thiếu gì."
+        ],
+        "master.npc.ember.merchant": [
+          "Giữa nham đen và lửa đỏ, Hàn Ngọc Thô trong đơn hiện rõ màu trắng đục. Ta tách từng phần cần giao, không để cảnh nóng quanh núi làm người ta đếm nhầm vật tư.",
+          "Từ một viên ở lượt đầu tới năm viên trước lượt khảo cuối, mỗi mục có số lượng và phần thưởng đã ghi. Mục đã nhận thưởng khép lại; đường còn đi tiếp không làm nó thành một đơn mới."
+        ],
+        "master.npc.ember.scribe": [
+          "Tro phủ nét bia ở Lò Cổ, nhưng chỗ bị che không phải chỗ để người chép tự thêm lời. Ta lần theo dấu còn đọc được rồi lưu lời giải cho người muốn trở lại.",
+          "Thằn Lằn Tàn Lửa để vệt than qua cuộc khảo Đọc chiến bia. Khi ánh giao chiến lắng xuống, vẫn còn chuyện bàn tay xưa từng làm ra công cụ ở nơi này."
+        ],
+        "master.npc.ember.keeper": [
+          "Lời giao kèo với linh thú không làm phần khảo nghiệm ở Lò Cổ tự hoàn tất. Ta giữ ấn và đợi sức tự thân của người nhận thử, như dấu lò còn đợi người chịu đọc.",
+          "Giữ pháp ấn đặt Khôi Lỗi Huyền Nham trong hạn bốn mươi lăm giây. Biết rõ điều ấy trước khi bước tới; một lời hứa mạnh mẽ không thay được nhịp hành động."
+        ],
+        "master.npc.ember.historian": [
+          "Lò Cổ từng làm ra công cụ trước khi thành nơi người ta chỉ kể về lửa. Ta tìm trong dấu khắc chuyện những bàn tay làm việc, để quá khứ không bị ánh nham nuốt hết.",
+          "Khi hỏa long tỉnh, những lò bỏ hoang lại đỏ lên. Người ở lại vẫn phải giữ đường thuốc và chuyến thư; lịch sử sơn mạch còn có những việc lặp mỗi ngày ấy."
+        ],
+        "master.npc.ember.ritualist": [
+          "Lửa lò còn cháy dễ khiến khách tưởng thứ gì quanh đây cũng có nguồn không cạn. Trận pháp ở Lò Cổ vẫn cần linh lực duy trì, và người vận trận vẫn phải giữ sinh mệnh mình.",
+          "Trước một phút Tiên phong ở Lối Hắc Nham, ta nhắc người nhận khảo xem phần lực còn lại sau mỗi nhịp. Đừng để ánh lửa che cả điều đang cạn trong tay mình."
+        ],
+        "master.npc.ember.wanderer": [
+          "Ta từng chỉ kể Xích Viêm Sơn Mạch bằng dung nham. Đi qua Vườn Xích Chi rồi nghe chuyến thư của Viêm Thanh, mới thấy màu đỏ ấy bao quanh cả những đời sống bình thường.",
+          "Vân du qua Lối Hắc Nham không chỉ là tìm cách qua vùng nóng. Ta muốn nhớ người ở lại giữ vườn và giữ lò, để khi kể về chặng Phàm Giới này còn có tiếng của họ."
+        ],
+        "master.npc.ember.elder": [
+          "Nếu lập lại giao kèo sau trận lửa, đạo hữu còn phải giữ nó qua những việc về sau. Căn cơ và lời hứa đều cần bền, với linh thú bên mình lẫn người ở lại dưới núi.",
+          "Khép chặng Vạn Yêu Tranh Phong ở Lò Cổ, hãy nhớ đường thuốc, cửa hầm và những chuyến thư. Lửa sẽ còn chảy; lời đã nhận không nên tan theo một lần ánh kiếm tắt."
+        ]
+      },
+      "payloadSHA256": "cb29a7e00943a26a16e9211de56a19279c1d708260a217b19a9b0dfc1e9acb37"
+    },
+    {
+      "key": "north-sea",
+      "source": "b4ac82136ed4a233cc90d82fa897b01e8729b37f",
+      "modules": [
+        {
+          "path": "dist/game/site-master/glacier-npc-dialogue.js",
+          "exportName": "GLACIER_NPC_DIALOGUE",
+          "bytes": 7331,
+          "sha256": "02b2658472621e34cba0442609bda4cd6cc18c7bc7f23e5976b0b152be288436"
+        },
+        {
+          "path": "dist/game/site-master/shadow-npc-dialogue.js",
+          "exportName": "SHADOW_NPC_DIALOGUE",
+          "bytes": 7487,
+          "sha256": "60191a89a53bcfd77ac94c77fe72adae71da9cc46e8bdee874e2a058552b563f"
+        },
+        {
+          "path": "dist/game/site-master/sea-npc-dialogue.js",
+          "exportName": "SEA_NPC_DIALOGUE",
+          "bytes": 7553,
+          "sha256": "261715124e0a7d8eaff2105ad94936b7484bacfe0627eb539a65090775b0a223"
+        }
+      ],
+      "ids": [
+        "master.npc.glacier.guide",
+        "master.npc.glacier.scout",
+        "master.npc.glacier.courier",
+        "master.npc.glacier.guard",
+        "master.npc.glacier.herbalist",
+        "master.npc.glacier.gardener",
+        "master.npc.glacier.physician",
+        "master.npc.glacier.alchemist",
+        "master.npc.glacier.miner",
+        "master.npc.glacier.smith",
+        "master.npc.glacier.artisan",
+        "master.npc.glacier.merchant",
+        "master.npc.glacier.scribe",
+        "master.npc.glacier.keeper",
+        "master.npc.glacier.historian",
+        "master.npc.glacier.ritualist",
+        "master.npc.glacier.wanderer",
+        "master.npc.glacier.elder",
+        "master.npc.shadow.guide",
+        "master.npc.shadow.scout",
+        "master.npc.shadow.courier",
+        "master.npc.shadow.guard",
+        "master.npc.shadow.herbalist",
+        "master.npc.shadow.gardener",
+        "master.npc.shadow.physician",
+        "master.npc.shadow.alchemist",
+        "master.npc.shadow.miner",
+        "master.npc.shadow.smith",
+        "master.npc.shadow.artisan",
+        "master.npc.shadow.merchant",
+        "master.npc.shadow.scribe",
+        "master.npc.shadow.keeper",
+        "master.npc.shadow.historian",
+        "master.npc.shadow.ritualist",
+        "master.npc.shadow.wanderer",
+        "master.npc.shadow.elder",
+        "master.npc.sea.guide",
+        "master.npc.sea.scout",
+        "master.npc.sea.courier",
+        "master.npc.sea.guard",
+        "master.npc.sea.herbalist",
+        "master.npc.sea.gardener",
+        "master.npc.sea.physician",
+        "master.npc.sea.alchemist",
+        "master.npc.sea.miner",
+        "master.npc.sea.smith",
+        "master.npc.sea.artisan",
+        "master.npc.sea.merchant",
+        "master.npc.sea.scribe",
+        "master.npc.sea.keeper",
+        "master.npc.sea.historian",
+        "master.npc.sea.ritualist",
+        "master.npc.sea.wanderer",
+        "master.npc.sea.elder"
+      ],
+      "dialogue": {
+        "master.npc.glacier.guide": [
+          "Dấu chân cổ thú vẫn nằm dưới băng, nhưng ta chỉ đường cho người đang bước qua Cầu Tuyết Tức hôm nay.",
+          "Nếu từ Vườn Băng Liên trở ra mà tiếng nứt dưới hồ khiến ngươi lạc hướng, hãy nhận lại lối trên cầu trước khi đi về Kính Hồ."
+        ],
+        "master.npc.glacier.scout": [
+          "Vệt móng lạnh giữa các nhũ băng là dấu Bạch Tuyết Điêu luồn qua; đôi chồn ấy đang chắn lối người hái thuốc.",
+          "Ta còn nhìn cả rìa tuyết lở, nơi Tuyết Thứu bổ chiếc mỏ như thép xuống đường tuần, chứ không chỉ những dấu thú dưới chân."
+        ],
+        "master.npc.glacier.courier": [
+          "Ở ngoài những chuyện bị giữ trong băng vẫn có người đợi thư, nên ta phải nhớ đường thông chứ không chỉ nhớ chuyện xưa.",
+          "Cầu Tuyết Tức nối chặng tiếp tế với người trong cốc; bóng một con đường dưới mặt băng không đưa được vật tư đến nơi."
+        ],
+        "master.npc.glacier.guard": [
+          "Trong Khai lộ, ngươi phải thắng Thiết Vệ Huyền Băng Cốc đang đứng trước mặt, không phải chiếc bóng giáp soi dưới cầu.",
+          "Lượt Tuần bốn lối đối mặt Tuyết Thứu chỉ có bảy mươi lăm giây; khoảng tuyết trắng quanh cầu chẳng làm hạn ấy dài thêm."
+        ],
+        "master.npc.glacier.herbalist": [
+          "Băng giữ dấu chân rất lâu, còn linh thảo ở Vườn Băng Liên vẫn phải xét đúng mùa và phẩm, không thể nhìn vẻ ngoài mà đoán.",
+          "Đơn hai phần Quỷ Vụ Sa cần cát u minh, không phải cây vừa hái trong vườn; nguyên liệu đã khóa hoặc yêu thích vẫn được giữ khi giao."
+        ],
+        "master.npc.glacier.gardener": [
+          "Nhìn những luống Băng Liên này, ta nhớ tới mạch nước và bộ rễ cần chăm hơn là hình bóng đẹp trên mặt hồ.",
+          "Vườn có yên gió cũng chưa hết việc: khảo nghiệm Hộ dược vẫn đặt Ảnh Thích Huyền Băng Cốc giữa lối qua các luống cây."
+        ],
+        "master.npc.glacier.physician": [
+          "Ngươi từng chịu rét được không có nghĩa vết thương hiện giờ đã ổn; hãy phân biệt độc với điều cần hồi phục trước khi dùng đan.",
+          "Sơn Viên Hàn Sương còn dùng độc và phá giáp, nên đừng mở đan quý chỉ để thử một lượt săn trên tuyết."
+        ],
+        "master.npc.glacier.alchemist": [
+          "Ba dòng đan tu luyện không chung một tác dụng; cái rét của cốc chẳng khiến ngươi có thể chọn chúng thay cho nhau.",
+          "Nếu vừa từ Hốc Hàn Tinh về, hãy đọc lại đơn ba phần Quỷ Vụ Sa trước khi lấy hàng, kẻo bàn tay quen chọn quặng lại chọn nhầm."
+        ],
+        "master.npc.glacier.miner": [
+          "Ánh băng dội vào Hốc Hàn Tinh làm vân đá như đổi hướng; ta phải nhìn chính mặt quặng mới biết lối hầm nào còn dùng được.",
+          "Hai Băng Giáp Quy chặn đường vào hầm, lớp mai trong của chúng hắt sáng như đá; đừng vì nhìn thấy ánh quặng mà coi lối đã thông."
+        ],
+        "master.npc.glacier.smith": [
+          "Ta rèn đồ cho người còn sống cầm lấy, nên khí cụ ở Hốc Hàn Tinh phải hợp chủ thể và vị trí, dù bóng nó trên băng đẹp đến đâu.",
+          "Trước lúc cường hóa, giữ riêng vật liệu quý mà ngươi cần bảo vệ; ánh phản chiếu không nói hộ giá trị thứ sắp đem dùng."
+        ],
+        "master.npc.glacier.artisan": [
+          "Kỵ Sĩ Hàn Tinh tuần những vết nứt trên lưng băng mã là khôi lỗi, chứ không phải dấu chân cổ thú bỗng sống lại.",
+          "Cơ quan ngươi mang theo vẫn cần vật liệu, năng lượng và sửa chữa; chuyện cũ nằm nguyên trong băng không khiến nó vận hành miễn phí."
+        ],
+        "master.npc.glacier.merchant": [
+          "Ở chặng cuối đơn hàng cần năm phần Quỷ Vụ Sa, không phải một túi quặng chỉ vì ngươi vừa ghé Hốc Hàn Tinh.",
+          "Ngươi có thể đọc lại nhật ký giữa mùa tuyết bao nhiêu lần cũng được, còn một đơn đã nhận thưởng thì không được thanh toán thêm."
+        ],
+        "master.npc.glacier.scribe": [
+          "Chữ soi dưới Kính Hồ chỉ là bóng của văn bia; ta chép từ dấu tích trên bờ, không lấy một hình phản chiếu làm lời giải.",
+          "Khi kể lại lần đối mặt Bạch Tuyết Điêu bên chiến bia, hãy tách vệt móng mình vừa thấy khỏi ký ức mặt hồ gợi lên để nhật ký giữ đúng hôm nay."
+        ],
+        "master.npc.glacier.keeper": [
+          "Kính Hồ có thể trả về bóng dáng người xưa, nhưng không ai trong bóng ấy đứng vào khảo nghiệm đang ghi tên trong nhật ký thay ngươi.",
+          "Hãy đem sức mình tới thử thách hiện tại; nhớ một trận thắng cũ giữa cốc băng chưa phải đã vượt qua trận trước mắt."
+        ],
+        "master.npc.glacier.historian": [
+          "Dấu chân cổ thú dưới băng và bước người trở về Cầu Tuyết Tức đều thuộc chuyện của cốc, nhưng chúng không cùng một thời điểm.",
+          "Muốn nối lời kể bên Kính Hồ với Hốc Hàn Tinh, ngươi nên xem vân đá thật ở mạch quặng, đừng để một bóng chữ kể thay mọi địa điểm."
+        ],
+        "master.npc.glacier.ritualist": [
+          "Giữa những tiếng vọng cũ ở Kính Hồ, ta vẫn phải nhìn lượng linh lực đang nuôi trận, vì một nét vẽ nguyên vẹn không tự giữ được đội hình.",
+          "Theo dõi cả tài nguyên lẫn sinh mệnh của mình trước khi mải nghe tiếng nứt dưới hồ; ma giao trở mình không chờ người dùng trận định thần."
+        ],
+        "master.npc.glacier.wanderer": [
+          "Đi giữa cầu tuyết, vườn thuốc và mạch quặng, ta thấy người trong cốc còn lo những việc hôm nay dù dấu xưa nằm khắp dưới băng.",
+          "Đừng nhận một ký ức xa lạ trong Kính Hồ làm cửa sang giới khác; đường ta đang đi vẫn nối những khu vực Phàm Giới."
+        ],
+        "master.npc.glacier.elder": [
+          "Giữ căn cơ cũng là nhớ những người còn sống đang đợi lời mình đã hứa, thay vì chỉ ngoái nhìn chuyện bị băng lưu lại.",
+          "Khi các việc ở cốc đã xong, hãy khép ký sự bằng ý chí của chính ngươi rồi bước tiếp, để quá khứ được nhớ mà không giữ chân người đi."
+        ],
+        "master.npc.shadow.guide": [
+          "Đèn dẫn hồn đã tắt, nhưng Đường Dẫn Đăng vẫn có các ngả người sống cần qua; ta nhớ chúng bằng chặng đường, không bằng ánh đèn.",
+          "Muốn tới Bia Vô Danh thì cứ gọi rõ tên nơi ấy khi hỏi lối, đừng để những khoảng tên mòn trên bia khiến cả người đi đường cũng thôi hỏi nhau."
+        ],
+        "master.npc.shadow.scout": [
+          "Phệ Âm Bức cuốn mất dư âm pháp quyết bằng những cánh rỗng; khoảng tối im đi chưa có nghĩa lối qua vườn đã hết thú.",
+          "Thấy hơi tro dọc đường đèn, hãy nhớ Minh Khuyển Tro Tàn vẫn thiêu được linh phù, dù màu thở của nó trông như thứ đã nguội."
+        ],
+        "master.npc.shadow.courier": [
+          "Lá thư cần tên người nhận; càng nhìn những tấm bia mất tên, ta càng không muốn người đang đợi thư bị quên giữa chặng đường.",
+          "Dưới bụi mộ còn đường đá nối nơi có người trông đợi, nên thư tín và vật tư ở đây vẫn cần một lối thông như bất cứ vùng nào."
+        ],
+        "master.npc.shadow.guard": [
+          "Thiết Vệ U Minh Cấm Địa trong Khai lộ sẽ không nhường đường chỉ vì quanh chân đèn quá yên; trận thắng vẫn phải do ngươi giành lấy.",
+          "Tiên phong yêu cầu thắng Viêm Sư trong một phút, nên đừng để cảm giác mọi thứ đứng yên ở miền mộ làm mình chậm tay."
+        ],
+        "master.npc.shadow.herbalist": [
+          "Hoa ở Vườn U Lan vẫn theo mùa và có phẩm riêng, dù người ngoài chỉ nhớ nơi này bằng đèn tắt với cửa mộ.",
+          "Khi giao vật liệu, phần đã khóa hoặc đánh dấu yêu thích vẫn được giữ lại; đừng vì vội rời cấm địa mà quên xem mình đang bảo vệ thứ gì."
+        ],
+        "master.npc.shadow.gardener": [
+          "Rễ U Lan vẫn cần nước và người chăm, không thể sống bằng sự im lặng phủ quanh những ngôi mộ.",
+          "Ảnh Thích trong Hộ dược lướt ngang các luống thuốc với đòn phá giáp, khiến ta càng phải nhớ rằng lối qua vườn còn cần được bảo vệ."
+        ],
+        "master.npc.shadow.physician": [
+          "Ta hỏi nhịp thở của người đang chịu thương, chứ những tiếng gọi từ mộ không nói hộ được ngươi đang cần giải độc hay hồi phục.",
+          "Thiết Giáp Trùng U Minh vừa dùng độc vừa làm choáng; hãy nhìn đúng thương tích sau lượt săn, đừng mở bình đan quý chỉ vì sợ bóng tối."
+        ],
+        "master.npc.shadow.alchemist": [
+          "Giữa minh khí, ta càng phải phân biệt rõ tác dụng của ba dòng đan tu luyện, bởi một lời đồn trong mộ không thay được công dụng của đan.",
+          "Đơn ghi hai khối Mẫu Thiết Biển Sâu thì cần đúng hai khối sắt ấy, dù người mang hàng vừa bước qua những luống thuốc mảnh trong Vườn U Lan."
+        ],
+        "master.npc.shadow.miner": [
+          "Minh khí bò sát nền Mạch Minh Thạch làm cửa hầm khó nhìn, nên ta lần theo vân quặng còn hiện trên đá trước khi nhận đường dùng được.",
+          "Hai Thi Nô Mộ Đá vẫn giữ cửa mộ sụp theo ấn trên trán; một cửa đã đổ không có nghĩa kẻ canh nó cũng thôi ngăn lối."
+        ],
+        "master.npc.shadow.smith": [
+          "Khí cụ nằm nguyên trăm năm chưa chắc hợp bàn tay cầm hôm nay; ta xét chủ thể và vị trí dùng đồ trước khi nhìn tuổi của nó.",
+          "Mẫu Thiết Biển Sâu nặng trong tay thật, nhưng sức nặng không chọn hộ món đồ cần cường hóa; cứ bảo vệ vật liệu quý trước đã."
+        ],
+        "master.npc.shadow.artisan": [
+          "Ấn cũ trên trán Thi Nô Mộ Đá còn giữ lệnh khi người ra lệnh đã khuất, một chuyện đáng nghĩ trước khi phó việc cho cơ quan.",
+          "Còn cơ quan ngươi sử dụng cần năng lượng, vật liệu và sửa chữa rõ ràng; đừng lấy mệnh lệnh của một kẻ gác mộ làm lời hứa vận hành vô tận."
+        ],
+        "master.npc.shadow.merchant": [
+          "Ba khối Mẫu Thiết Biển Sâu chạm nhau nghe rõ giữa miền mộ, nhưng sổ giao hàng vẫn phải đếm đủ ba chứ không đếm tiếng vang.",
+          "Kể lại một chuyến qua cấm địa không biến đơn đã lĩnh thưởng thành đơn mới; số lượng và khoản nhận vẫn theo nhiệm vụ đã ghi."
+        ],
+        "master.npc.shadow.scribe": [
+          "Tên đã mòn thì ta để đúng khoảng trống trên bản chép, còn nét nào đọc được ở Bia Vô Danh vẫn đáng để lưu lại.",
+          "Phệ Âm Bức có thể cuốn tiếng khỏi chiến bia, nhưng ngươi còn kể được điều vừa trải qua thì ta còn ghi được lời người trở về."
+        ],
+        "master.npc.shadow.keeper": [
+          "Trước Bia Vô Danh, không có tên người xưa nào nhận khảo nghiệm thay ngươi; sức mình phải đủ cho thử thách đang ghi trong nhật ký.",
+          "Ta giữ ấn chứ không cho mượn một trận thắng, nên hãy nhận rõ việc đang phải hoàn thành trước khi hỏi bước tiếp theo."
+        ],
+        "master.npc.shadow.historian": [
+          "Một người có thể mất tên trên bia mà dấu tích chưa mất hết, nên ta nghe nhiều lời kể trước khi nối chúng thành lịch sử nơi này.",
+          "Hãy đem điều thấy ở đường đá, vườn thuốc và mạch quặng về đối chiếu với nét khắc, để chuyện cấm địa còn có đời sống ngoài những cửa mộ."
+        ],
+        "master.npc.shadow.ritualist": [
+          "Nét phong thiên trên bản vẽ có khép kín thì trận pháp vẫn cần linh lực, người dùng không được quên phần tài nguyên đang duy trì nó.",
+          "Nhìn U Minh Quỷ Vương rút minh khí từ phù văn để nối bóng hình, ngươi càng nên nhớ theo dõi sinh mệnh của mình khi giữ trận."
+        ],
+        "master.npc.shadow.wanderer": [
+          "Ta đi qua nhiều khu vực Phàm Giới, và con đường đá cạnh hàng đèn tắt này vẫn nối người sống với những nơi họ cần tới.",
+          "Rời vườn thuốc để trở lại Đường Dẫn Đăng, ta nghe thêm chuyện người vừa đi qua; cấm địa đâu chỉ có tiếng vọng của kẻ đã khuất."
+        ],
+        "master.npc.shadow.elder": [
+          "Những người còn chăm nom miền mộ giữ được lời hứa với nhau, đó là chuyện ta muốn ngươi nhớ cùng với căn cơ của mình.",
+          "Lúc việc trong vùng đã trọn và ngươi khép ký sự, hãy nhớ cả tên người vừa gặp, đừng chỉ mang theo bản vẽ phong thiên cùng chuyện bia mất tên."
+        ],
+        "master.npc.sea.guide": [
+          "Đường giữa quần đảo không hằn vết trên nước; ở Bến Triều Âm, ta nhận lối nối các bờ để người qua biển biết mình đang đứng đâu.",
+          "Sau một vòng tuần, ngươi cứ trở lại nói về chặng vừa qua; tiếng hát cự kình gần hay xa không thay được việc nhớ đường về bến."
+        ],
+        "master.npc.sea.scout": [
+          "Vệt vây trắng của Sa Ngư San Hô cắt giữa rạn sắc gần lối tới vườn, nên ta dõi mặt nước cả khi sóng vừa che khuất chúng.",
+          "Xúc tu lam của Thủy Mẫu Độc Lam bám theo bọt khí rất khó nhìn; một lối nước trong chưa đủ để báo đường tiếp tế đã yên."
+        ],
+        "master.npc.sea.courier": [
+          "Mỗi lời nhắn vượt quần đảo đều nối một người gửi với một người chờ, nên ta không chỉ nhìn biển như quãng đường để vượt cho nhanh.",
+          "Dấu nước cũ còn ở Bến Triều Âm giúp người khảo sát nhận chặng tiếp tế; đường thông rồi thư tín và vật tư mới đi tiếp được."
+        ],
+        "master.npc.sea.guard": [
+          "Khai lộ ở bến là trận với Thiết Vệ Vô Tận Hải; tiếng sóng có thúc giục đến đâu, thắng thua vẫn nằm ở những đòn ngươi thực hiện.",
+          "Trong Tuần bốn lối, Thủy Mẫu Độc Lam phải bị hạ trong bảy mươi lăm giây, đừng mải nhìn xúc tu trong nước mà quên hạn khảo nghiệm."
+        ],
+        "master.npc.sea.herbalist": [
+          "Hương thuốc lẫn hơi muối ở Vườn Hải Chi, nhưng mùa và phẩm của linh thảo vẫn phải xem riêng, không thể đoán chỉ bằng mùi gió biển.",
+          "Những phần nguyên liệu đã khóa hoặc yêu thích được giữ khi giao hàng, để một lần vội theo con nước không cuốn cả thứ ngươi định dành lại."
+        ],
+        "master.npc.sea.gardener": [
+          "Ngoài kia luồng linh khí tụ dưới san hô, còn ở luống Hải Chi ta vẫn phải lo mạch nước tưới tới từng bộ rễ.",
+          "Gió mặn đi ngang vườn không làm mất việc chăm cây; nhìn rễ bên luống thuốc, ta nhớ nước tưới còn cần hơn một lời khen cảnh biển."
+        ],
+        "master.npc.sea.physician": [
+          "Độc từ Thủy Mẫu Độc Lam và phần sức cần hồi phục phải được xét riêng, vì một chuyến biển dài không kết thúc ngay sau một trận giao tranh.",
+          "Giữ đan quý cho lúc thật cần trên hải trình, đừng chỉ vì muốn thử thêm một lượt săn mà quên sức mình còn phải dùng ở chặng sau."
+        ],
+        "master.npc.sea.alchemist": [
+          "Trước ba dòng đan tu luyện, ngươi phải biết mình cần tác dụng nào; tiếng triều giục ngoài bến không chọn đan đúng thay ngươi.",
+          "Tinh Thiết Chiến Hồn trong đơn là vật liệu được gọi đúng tên, không thể đổi thành dược thảo chỉ vì đang đứng ở Vườn Hải Chi."
+        ],
+        "master.npc.sea.miner": [
+          "Ánh triều lay trên Rạn Ngọc San dễ trông như vân quặng, nên ta nhìn kỹ mặt đá và lối hầm trước khi nhận chỗ còn dùng được.",
+          "Càng Đồng Giáp Giải đóng cặn đồng sau những mùa đào quặng, nhưng thấy chúng ở đó chỉ cho biết mạch còn bị chắn, chưa phải đường đã mở."
+        ],
+        "master.npc.sea.smith": [
+          "Hơi muối bám đầy vùng quặng biển, còn việc của ta là xem khí cụ hợp chủ thể và vị trí nào, không chọn đồ chỉ vì lớp kim loại sáng.",
+          "Trước cường hóa, giữ riêng vật liệu quý ngươi còn cần; tiếng Tinh Thiết Chiến Hồn ngân trong túi không phải lời đồng ý đem nó dùng hết."
+        ],
+        "master.npc.sea.artisan": [
+          "Luồng linh khí dưới quần đảo có chảy mãi trước mắt cũng không biến cơ quan thành thứ tự vận hành miễn phí.",
+          "Đến Rạn Ngọc San, ngươi vẫn phải tính vật liệu, năng lượng và sửa chữa cho cơ quan, thay vì chỉ nhìn đường tiếp tế chạy tới tổ luyện khí."
+        ],
+        "master.npc.sea.merchant": [
+          "Đơn cuối chặng ghi năm phần Tinh Thiết Chiến Hồn thì ta đếm đủ năm phần, dù con triều vừa đổi làm người mang hàng muốn vội đi.",
+          "Khoản thưởng theo đơn chỉ nhận một lần; sóng có quay lại bến bao nhiêu lượt cũng không làm số đã lĩnh trong nhiệm vụ trở thành chưa lĩnh."
+        ],
+        "master.npc.sea.scribe": [
+          "Nước không giữ dấu chân trên đường giữa đảo, nên ta đọc nét bia ở Điện Thủy Ấn để lưu lại cách người xưa tìm phương hướng.",
+          "Sau lần đối mặt Sa Ngư San Hô bên chiến bia, cứ kể điều ngươi đã thấy; nhật ký còn giữ được lời ấy khi vệt nước khép lại."
+        ],
+        "master.npc.sea.keeper": [
+          "Dấu dẫn đường ở Điện Thủy Ấn chỉ được bờ xa, còn sức để vượt khảo nghiệm phải là của người thực sự bước tới đó.",
+          "Hãy xem khảo nghiệm nào đang có tên trong nhật ký trước khi tìm ta; đi đúng hướng trên biển chưa thay được việc hoàn thành thử thách ấy."
+        ],
+        "master.npc.sea.historian": [
+          "Một nét bia giữa tiếng nước chỉ kể một phần chuyện định hướng của người xưa, nên ta không lấy riêng nó để nói hết về quần đảo.",
+          "Dấu triều ở bến, rễ thuốc trong vườn và vân quặng dưới rạn là những chốn có thể tự xem để nối lời kể tại Điện Thủy Ấn."
+        ],
+        "master.npc.sea.ritualist": [
+          "Trận dẫn đường giữa các luồng chảy vẫn cần người theo dõi nguồn lực; việc khôi phục nó không khiến linh lực tự đầy theo thủy triều.",
+          "Tiếng hát Thâm Hải Cự Kình làm xoáy nước và thủy áp đổi nhịp, nên khi giữ đội hình hãy nhìn cả sinh mệnh lẫn phần linh lực còn lại."
+        ],
+        "master.npc.sea.wanderer": [
+          "Ta qua các bờ của Vô Tận Hải vẫn là đi trong Phàm Giới, không phải cứ khuất một hòn đảo là đã sang thế giới khác.",
+          "Sau mỗi đợt triều, tiếng cự kình gần thêm khiến biển rộng bỗng có khoảng cách rất rõ; ta càng quý lời chỉ đường về Bến Triều Âm."
+        ],
+        "master.npc.sea.elder": [
+          "Biết đường trở về cũng thuộc về hải trình, như giữ lời hứa với người trên bờ vẫn đi cùng việc chăm căn cơ của mình.",
+          "Khi khép ký sự sau những việc trên đảo, ngươi hãy nhớ người còn sống giữa các luồng triều, đừng chỉ nhớ tiếng cự kình đã ở phía sau."
+        ]
+      },
+      "payloadSHA256": "2bdf3daa4118c7cbc89987fe26c19240de3fd3ddb129c73044196ae1c7895411"
+    },
+    {
+      "key": "late-realms",
+      "source": "b195ea9878d19fb614acbab91d749aa9a0fefb2b",
+      "modules": [
+        {
+          "path": "dist/game/site-master/battlefield-npc-dialogue.js",
+          "exportName": "BATTLEFIELD_NPC_DIALOGUE",
+          "bytes": 7544,
+          "sha256": "e67e3bdb2676aea396987389e45c0ed0e316b2de58d2d931e122b818ae03cb4f"
+        },
+        {
+          "path": "dist/game/site-master/abyss-npc-dialogue.js",
+          "exportName": "ABYSS_NPC_DIALOGUE",
+          "bytes": 7463,
+          "sha256": "7296a9724ea3bfdc72031e965cbae25f2cf2bfdf68f04d0eec144a50794c5d71"
+        },
+        {
+          "path": "dist/game/site-master/altar-npc-dialogue.js",
+          "exportName": "ALTAR_NPC_DIALOGUE",
+          "bytes": 7597,
+          "sha256": "45542193c5f66709cbec366568fd625346558e753d761f4703f1a9e579752878"
+        }
+      ],
+      "ids": [
+        "master.npc.battlefield.guide",
+        "master.npc.battlefield.scout",
+        "master.npc.battlefield.courier",
+        "master.npc.battlefield.guard",
+        "master.npc.battlefield.herbalist",
+        "master.npc.battlefield.gardener",
+        "master.npc.battlefield.physician",
+        "master.npc.battlefield.alchemist",
+        "master.npc.battlefield.miner",
+        "master.npc.battlefield.smith",
+        "master.npc.battlefield.artisan",
+        "master.npc.battlefield.merchant",
+        "master.npc.battlefield.scribe",
+        "master.npc.battlefield.keeper",
+        "master.npc.battlefield.historian",
+        "master.npc.battlefield.ritualist",
+        "master.npc.battlefield.wanderer",
+        "master.npc.battlefield.elder",
+        "master.npc.abyss.guide",
+        "master.npc.abyss.scout",
+        "master.npc.abyss.courier",
+        "master.npc.abyss.guard",
+        "master.npc.abyss.herbalist",
+        "master.npc.abyss.gardener",
+        "master.npc.abyss.physician",
+        "master.npc.abyss.alchemist",
+        "master.npc.abyss.miner",
+        "master.npc.abyss.smith",
+        "master.npc.abyss.artisan",
+        "master.npc.abyss.merchant",
+        "master.npc.abyss.scribe",
+        "master.npc.abyss.keeper",
+        "master.npc.abyss.historian",
+        "master.npc.abyss.ritualist",
+        "master.npc.abyss.wanderer",
+        "master.npc.abyss.elder",
+        "master.npc.altar.guide",
+        "master.npc.altar.scout",
+        "master.npc.altar.courier",
+        "master.npc.altar.guard",
+        "master.npc.altar.herbalist",
+        "master.npc.altar.gardener",
+        "master.npc.altar.physician",
+        "master.npc.altar.alchemist",
+        "master.npc.altar.miner",
+        "master.npc.altar.smith",
+        "master.npc.altar.artisan",
+        "master.npc.altar.merchant",
+        "master.npc.altar.scribe",
+        "master.npc.altar.keeper",
+        "master.npc.altar.historian",
+        "master.npc.altar.ritualist",
+        "master.npc.altar.wanderer",
+        "master.npc.altar.elder"
+      ],
+      "dialogue": {
+        "master.npc.battlefield.guide": [
+          "Cờ mục có thể nghiêng về mọi phía, còn lối tiếp tế phải được nhớ cho rõ; ta ghi những chặng người vẫn đi qua giữa bãi binh khí này.",
+          "Muốn tới Trống Chiến Cổ, hãy hỏi về đường đi cụ thể, bởi âm trống vọng xa dễ khiến người ta quên mất chỗ mình đang đứng."
+        ],
+        "master.npc.battlefield.scout": [
+          "Ta nhìn dấu chân còn qua Lối Cờ Gãy để nhận ra đường tiếp tế, chứ một cán cờ nằm xuống chưa nói được chặng ấy có người đi hay không.",
+          "Khi tới Trống Chiến Cổ, hãy nhìn cả văn bia trên mặt đất; dưới chân còn tiếng thúc quân, nhưng những nét khắc kể một chuyện khác."
+        ],
+        "master.npc.battlefield.courier": [
+          "Người chờ thư cần một lời bình an, còn chiến địa chỉ vọng tiếng quân lệnh cũ; ta giữ cho hai thứ tiếng ấy khỏi lẫn vào nhau.",
+          "Hai Thạch Khôi Chiến Hồn chắn lối đã được ghi trong việc tuần đường, vì thư tín và vật tư cũng phải tìm lối qua những thân đá ấy."
+        ],
+        "master.npc.battlefield.guard": [
+          "Mâu Binh Gỉ Đỏ vẫn tìm khe giáp như còn nghe lệnh xung phong; lúc giữ đường cho người hái thuốc, ta phải nhớ ngọn mâu ấy chưa chịu nằm yên.",
+          "Trên Ma Văn Cốt còn những nét khắc nguyên vẹn, nên ta luôn đếm đúng số mảnh trong đơn giữa đống binh khí đã mất tên chủ."
+        ],
+        "master.npc.battlefield.herbalist": [
+          "Vườn Huyết Sa vẫn có mùa của linh thảo và phẩm của từng cây; giữa đất đỏ, người hái thuốc càng phải giữ sự chăm chút ấy.",
+          "Nếu điều khiến đạo hữu bận tâm là độc hay thương tích, Lục Tâm ở ngay vườn này vẫn lắng nghe khi tiếng trống tạm lắng xuống."
+        ],
+        "master.npc.battlefield.gardener": [
+          "Tiếng thúc quân chẳng tưới được luống cây nào, nên phần việc của ta ở Vườn Huyết Sa vẫn bắt đầu từ nước và rễ.",
+          "Qua Trống Chiến Cổ, đạo hữu có thể kể với Lục Văn về những luống còn xanh; ký sự của vùng cũng cần chuyện ngoài tiếng hô quân."
+        ],
+        "master.npc.battlefield.physician": [
+          "Hồi trống có lúc ngừng, thương tích của người trở về thì còn đó; ta hỏi về độc và hồi phục trước khi nghe họ kể trận vừa qua.",
+          "Đan quý hãy giữ cho lúc thật cần, bởi một lượt săn theo tiếng thúc quân không đáng để người trở về cạn cả thuốc lẫn sức."
+        ],
+        "master.npc.battlefield.alchemist": [
+          "Giữa vườn thuốc trên cát đỏ, ta vẫn phân rõ ba dòng đan tu luyện; sự vội vã của chiến trận không làm chúng có cùng công dụng.",
+          "Huyết Sa Chiến Mã còn chặn lối Hầm Binh Thiết, còn người ở Vườn Huyết Sa vẫn phải chăm từng phần việc của mình sau những vó ngựa ấy."
+        ],
+        "master.npc.battlefield.miner": [
+          "Trên mặt đất đã đầy kiếm gãy, nhưng dưới Hầm Binh Thiết ta còn phải đọc vân quặng để biết cửa hầm nào cần được giữ gìn.",
+          "Lượt tuần ghi sáu Tinh Anh Sơn Viên Chiến Hồn; đừng để biển binh khí cũ khiến đạo hữu coi nhẹ những đối thủ còn đang đứng trước mặt."
+        ],
+        "master.npc.battlefield.smith": [
+          "Mảnh truyền thừa có thể kể chuyện của người xưa, còn trang bị hôm nay phải hợp với người cầm và chỗ dùng của họ.",
+          "Ma Văn Cốt trong các đơn hai mảnh rồi năm mảnh đều phải đếm rõ; ta quý bàn tay biết giữ vật liệu trước khi nghĩ tới một lần cường hóa."
+        ],
+        "master.npc.battlefield.artisan": [
+          "Cơ quan đặt giữa chiến địa vẫn cần vật liệu, năng lượng và sửa chữa; tiếng trống dưới đất chẳng thể làm hộ phần việc của người vận hành.",
+          "Trước Đao Dực Trùng trong Tuần bốn lối, hãy nhớ giới hạn bảy mươi lăm giây và giữ sự chú ý như khi kiểm một cơ quan đang chạy."
+        ],
+        "master.npc.battlefield.merchant": [
+          "Ta xem số lượng và giá trị đã ghi trên từng đơn, vì một phần thưởng nhận rồi không thể tính thành món hàng mới chỉ bằng cách hỏi lại.",
+          "Tin của Lục Thanh đi qua chiến địa cùng vật tư, còn lời Lục An nhắc người buôn nhớ đường trở về ngoài tiếng thúc quân."
+        ],
+        "master.npc.battlefield.scribe": [
+          "Bia bên Trống Chiến Cổ còn tên người, trong khi tiếng vọng dưới đất chỉ gọi thành hàng quân; ta muốn giữ được từng nét trước mắt.",
+          "Chuyện đạo hữu vừa trải qua hôm nay có thể kể bằng lời của mình, rồi đối chiếu với những lời giải đã lưu trong ký sự."
+        ],
+        "master.npc.battlefield.keeper": [
+          "Điều ta hỏi bên Trống Chiến Cổ là sức hiện tại của đạo hữu; những chiến công trên bia thuộc về người đã đi qua trước đó.",
+          "Tiên phong ghi rõ Viêm Sư và một phút ở Lối Cờ Gãy, nên hãy đọc đúng khảo nghiệm ấy khi cân nhắc bước tiếp theo."
+        ],
+        "master.npc.battlefield.historian": [
+          "Tàn niệm còn dựng được một đạo quân theo hồi trống, còn ta lần theo dấu tích để nhớ những người từng đứng dưới chiến kỳ ấy.",
+          "Lục Hạc nhắc lời hứa sau những chuyện liên minh; với người chép sử, điều người sống còn giữ được cũng đáng ghi như dấu trận xưa."
+        ],
+        "master.npc.battlefield.ritualist": [
+          "Một đội hình cần linh lực để duy trì, dù quanh Trống Chiến Cổ có bao nhiêu quân lệnh còn vang; ta luôn cân cả tài nguyên lẫn sinh mệnh.",
+          "Ba mảnh Ma Văn Cốt của đơn sau đường mỏ là phần vật tư có số lượng rõ, nhỏ hơn một đạo quân nhưng cũng phải được giữ sổ cho đúng."
+        ],
+        "master.npc.battlefield.wanderer": [
+          "Qua bao lối Phàm Giới, ta vẫn thấy người cần một con đường trở lại; ở Lối Cờ Gãy, câu hỏi ấy dễ bị tiếng trống át đi nhất.",
+          "Khảo nghiệm Trấn mạch dẫn tới Hầm Binh Thiết, nơi chuyện của người rèn và người đi đường gặp nhau bên mạch khoáng."
+        ],
+        "master.npc.battlefield.elder": [
+          "Chiến kỳ có thể mục, lời hứa còn giữ được hay không nằm ở người sống; căn cơ của đạo hữu cũng được thử trong những việc như thế.",
+          "Sau chặng đường mỏ, hãy nghe Lục Tâm nói về thương tích, bởi người giữ được lời hứa cũng cần giữ sức để trở về."
+        ],
+        "master.npc.abyss.guide": [
+          "Cầu Hư Vân là chặng phải nhớ giữa những đảo đá trôi dạt; ta ghi các lối đã mở để người qua tầng mây tối còn biết hướng trở lại.",
+          "Đường tới Điện Đoạn Giới có tên trong ký sự, nên cứ hỏi rõ chặng đi trước khi để bóng ma điện kéo mắt mình khỏi cây cầu."
+        ],
+        "master.npc.abyss.scout": [
+          "Ta theo dõi chặng nối qua Cầu Hư Vân, vì giữa khoảng tối, nhìn thấy một đảo đá chưa đủ để biết người mang vật tư đã qua được hay chưa.",
+          "Đến Điện Đoạn Giới thì hãy dừng nhìn dấu bia; những gì còn trên mặt đá cụ thể hơn bóng điện thấp thoáng sau mây."
+        ],
+        "master.npc.abyss.courier": [
+          "Ánh ngày mất dưới tầng mây, nhưng người ở hai bờ vực vẫn chờ tin; công việc trạm dịch của ta nằm trong những lời chờ đợi ấy.",
+          "Lượt tuần có hai Lôi Điểu Thiên Uyên chặn đường, nên tin về chặng cầu này cần rõ ràng như tên người đang đợi nhận thư."
+        ],
+        "master.npc.abyss.guard": [
+          "Liệt Không Điêu lóe qua hai mặt vực, khiến người giữ lối phải nhớ cả chỗ mình vừa nhìn lẫn hướng nó đã rời đi.",
+          "Tàn Phù Thiên Môn còn trong những đơn vật tư của vùng; hãy giữ đúng số mảnh đã ghi, kể cả khi bóng điện khiến mọi vật trong tay trông thật nhỏ."
+        ],
+        "master.npc.abyss.herbalist": [
+          "Vườn Mặc Liên vắng nắng nhưng chuyện mùa và phẩm linh thảo vẫn cần người hỏi kỹ, chứ màu tối quanh vườn không trả lời thay được.",
+          "Nếu muốn giữ sức trước đại kiếp, hãy nghe Mặc Tâm nói về độc và hồi phục, những điều người đi xa dễ bỏ qua khi nhìn lên ma điện."
+        ],
+        "master.npc.abyss.gardener": [
+          "Những đảo đá ngoài kia có thể trôi dạt, còn cây ở Vườn Mặc Liên vẫn cần nước đến rễ; đó là phần việc ta chăm nhìn mỗi ngày.",
+          "Mặc Văn giữ lời bia ở Điện Đoạn Giới, và ta muốn trong lời kể của người qua vườn vẫn còn một chỗ cho những rễ cây đang được chăm."
+        ],
+        "master.npc.abyss.physician": [
+          "Người rời Mạch Liệt Không thường còn nghĩ tới vết nứt trên đá, còn ta hỏi xem họ đã để lại thương tích nào trên chính mình.",
+          "Độc và hồi phục cần được xét riêng, nên đan quý hãy giữ cho lúc cần thay vì dùng thử giữa một lượt tuần dưới mây đen."
+        ],
+        "master.npc.abyss.alchemist": [
+          "Ta phân rõ công dụng ba dòng đan tu luyện ở Vườn Mặc Liên, dù bên ngoài mây đen làm nhiều thứ dễ lẫn vào nhau.",
+          "Mặc Vân Man còn che lối hầm bằng mực tối; việc giữ đường tới mạch khoáng và việc chuẩn bị nguyên liệu đều cần người nhìn cho rõ."
+        ],
+        "master.npc.abyss.miner": [
+          "Mạch Liệt Không có những vết nứt để mắt người thợ mỏ phải lần theo, trước khi nhìn xa về các đảo đá quanh ma điện.",
+          "Sáu Tinh Anh Thạch Khôi Thiên Uyên còn được ghi trong lượt tuần; cửa hầm cần người nhớ rõ đối thủ, như ta nhớ từng đường vân quặng."
+        ],
+        "master.npc.abyss.smith": [
+          "Khí cụ theo sức người dùng, nên đứng giữa Mạch Liệt Không ta vẫn hỏi nó hợp chủ thể nào và được đặt ở đâu trước khi nghĩ tới vẻ ngoài.",
+          "Tàn Phù Thiên Môn cần cho những đơn hai mảnh rồi năm mảnh; vật tư đã có việc riêng thì phải được giữ rõ trước một lần cường hóa."
+        ],
+        "master.npc.abyss.artisan": [
+          "Cơ quan ở mép vực cũng phải trả phần vật liệu, năng lượng và sửa chữa của nó; những đảo đá trôi quanh ma điện chẳng cho ta vận hành miễn phí.",
+          "Tuần bốn lối đặt Tượng Thần Sứt Mặt trước người thử sức trong bảy mươi lăm giây, một giới hạn cần nhớ trước khi bước khỏi Cầu Hư Vân."
+        ],
+        "master.npc.abyss.merchant": [
+          "Mảnh phù có thể tàn, nhưng số lượng và giá trị ghi trong đơn phải còn rõ; ta không muốn một món đã lĩnh thưởng lại bị tính thêm lần nữa.",
+          "Nếu hỏi lối về từ Mạch Liệt Không, cứ tìm Mặc An ở Cầu Hư Vân, còn tin tức giữa hai bờ vực có người trạm dịch Mặc Thanh."
+        ],
+        "master.npc.abyss.scribe": [
+          "Ánh ngày đã khuất sau tầng mây, còn nét bia ở Điện Đoạn Giới vẫn có thể đọc từng phần; ta bắt đầu từ chỗ còn nhìn được ấy.",
+          "Đạo hữu có thể nghe lại lời giải trong ký sự, vì một lượt đi qua điện chưa nối hết những nét khắc với chặng đường vừa trải."
+        ],
+        "master.npc.abyss.keeper": [
+          "Bên Điện Đoạn Giới, ta hỏi điều đạo hữu đã đủ sức làm trong khảo nghiệm đang ghi, chẳng lấy vẻ đồ sộ của ma điện làm câu trả lời.",
+          "Tiên phong ở Cầu Hư Vân ghi Viêm Sư và một phút; tên đối thủ cùng hạn thời gian ấy cần được nhớ rõ trước bước tiến."
+        ],
+        "master.npc.abyss.historian": [
+          "Những đảo đá kéo thành trận đồ quanh ma điện, còn ta ghép lời kể của từng địa điểm để thấy người đi qua đã giữ được điều gì.",
+          "Câu chuyện tới Mặc Hạc còn nhắc lời hứa trước khe trời, một điều nhỏ trong lời nói mà người viết sử không muốn bỏ sót."
+        ],
+        "master.npc.abyss.ritualist": [
+          "Nhìn trận đồ quanh ma điện dễ khiến người ta quên linh lực của đội hình mình; ta vẫn cân tài nguyên và sinh mệnh ở từng lượt.",
+          "Ba mảnh Tàn Phù Thiên Môn trong đơn sau đường mỏ có số lượng cụ thể, cũng như nguồn lực duy trì trận cần được tính cho rõ."
+        ],
+        "master.npc.abyss.wanderer": [
+          "Ta vẫn đang đi những nẻo Phàm Giới, kể cả lúc ánh ngày mất sau mây dưới vực; một khoảng tối không tự biến thành lối sang thế giới khác.",
+          "Ở Mạch Liệt Không có khảo nghiệm Trấn mạch bên dấu phong ấn, một địa điểm thật để ghi vào đường đi sau chặng cầu này."
+        ],
+        "master.npc.abyss.elder": [
+          "Khe trời khiến người đứng trước nó nghĩ tới chuyện lớn, còn ta vẫn hỏi về căn cơ và lời hứa mà đạo hữu mang tới Điện Đoạn Giới.",
+          "Sau đường khoáng, Mặc Tâm ở Vườn Mặc Liên còn lời về giữ sức; muốn giữ mình qua miền đổ vỡ, cũng phải nghe những việc gần như thế."
+        ],
+        "master.npc.altar.guide": [
+          "Tới Thềm Vấn Đạo rồi, người đi vẫn cần nhớ lối trở lại; ta ghi những đường đã mở giữa biển mây như đã làm ở các chặng trước cổng cổ.",
+          "Cửu Trụ Đài là địa điểm có thể ghé nhìn tận mắt, còn phần việc nào đã hoàn tất thì hãy xem trong nhật ký Phi Thăng Đài."
+        ],
+        "master.npc.altar.scout": [
+          "Đường tới cổng cổ vẫn có người mang vật tư qua, nên ta nhìn dấu chân trên Thềm Vấn Đạo trước khi ngước theo chín tầng thềm ngọc.",
+          "Năm lượt trước Tinh Anh Linh Lộc Kiếp Lôi đã ghi trong việc tuần vùng; ở gần đích đến, trinh sát càng cần gọi đúng tên điều còn cản lối."
+        ],
+        "master.npc.altar.courier": [
+          "Khách tới Thềm Vấn Đạo mang theo chuyện của nhiều trạm dịch, và trong những chuyện ấy vẫn có người ở miền đã qua chờ một lời bình an.",
+          "Đơn bốn Huyền Tinh sau chặng tranh phong cũng là việc vật tư cần giữ cho rõ, ngay cả khi trước mắt mọi người đã là cổng cổ."
+        ],
+        "master.npc.altar.guard": [
+          "Hai Vệ Binh Vân Ngọc còn giữ lối vườn trong chính tuyến; người tuần vệ phải nhớ con đường ấy trước khi nói tới những bậc thềm cao hơn.",
+          "Đọc chiến bia đưa người thử sức tới Nhật Dực Chuẩn ở Cửu Trụ Đài, nơi tên khảo nghiệm vẫn cần được đọc rõ giữa ánh kiếm và ráng sớm."
+        ],
+        "master.npc.altar.herbalist": [
+          "Ở Vườn Thiên Lộ, mùa và phẩm của linh thảo vẫn đáng để hỏi kỹ, dù khách vừa tới thường chỉ nhìn về thiên môn.",
+          "Sau khảo nghiệm bên chiến bia, Thiên Văn ở Cửu Trụ Đài vẫn giữ lời giải cho người muốn đọc lại chặng mình đã qua."
+        ],
+        "master.npc.altar.gardener": [
+          "Chín tầng thềm ngọc ở trên kia không thay được phần nước tới rễ ở đây; nói chuyện Vườn Thiên Lộ, ta vẫn bắt đầu từ việc chăm cây.",
+          "Đường sang Mạch Vân Ngọc còn công việc của thợ mỏ và tổ luyện khí, còn một lời ghé hỏi vườn thuốc giúp người đi nhớ những việc nhỏ dưới chân đài."
+        ],
+        "master.npc.altar.physician": [
+          "Người đã đi xa tới Phi Thăng Đài vẫn có vết thương để y sư hỏi tới; ta nhìn điều ấy trước khi nghe họ nói về kiếm khí.",
+          "Rời khảo nghiệm bên mạch ngọc, hãy cân nhắc độc và hồi phục riêng, vì đứng gần cổng cổ không làm hai việc ấy thành một."
+        ],
+        "master.npc.altar.alchemist": [
+          "Ba dòng đan tu luyện vẫn có công dụng riêng bên Vườn Thiên Lộ; ta giữ rõ điều đó khi khách nóng lòng muốn bước tiếp lên thềm.",
+          "Lượt tuần sáu Vệ Binh Vân Ngọc còn ở trong ký sự, nên vật tư và thuốc cần được cân nhắc trước khi người đi lại giữa vườn và đài."
+        ],
+        "master.npc.altar.miner": [
+          "Mạch Vân Ngọc nằm dưới chân đài nhưng vân quặng và cửa hầm vẫn đòi mắt người thợ, không thể chỉ nhìn những trụ cao mà biết hết.",
+          "Năm Huyền Tinh trong phần vật tư cuối đã có số lượng ghi rõ; tới chặng này, một viên còn thiếu vẫn là điều phải nhìn nhận cho đúng."
+        ],
+        "master.npc.altar.smith": [
+          "Trang bị đã cùng người đi xa vẫn phải hợp chủ thể và vị trí dùng; ta nhìn cách đạo hữu mang khí cụ trước khi nhìn cổng cổ phía sau.",
+          "Kiếm Tu Vấn Đỉnh giấu nhát kiếm sau lớp kiếm quang trong Tuần bốn lối, nên hãy nhớ cả đối thủ lẫn hạn bảy mươi lăm giây khi chuẩn bị."
+        ],
+        "master.npc.altar.artisan": [
+          "Một cơ quan đứng gần thiên môn vẫn cần vật liệu, năng lượng và sửa chữa, bởi đến được đây không làm công việc người vận hành biến mất.",
+          "Thiết Vệ Phi Thăng Đài là đối thủ của Khai lộ trên Thềm Vấn Đạo, một bước cần giữ chắc trước khi nhìn về những việc xa hơn."
+        ],
+        "master.npc.altar.merchant": [
+          "Đơn giao hàng ở Mạch Vân Ngọc vẫn có số lượng và phần thưởng một lần; ở chặng cuối, sổ vật tư càng không nên lẫn với lời háo hức trước cổng.",
+          "Thiên Thanh có chuyện thư tín từ những miền đã qua, còn Thiên An nhớ lối về qua Thềm Vấn Đạo để người mang hàng còn biết đường trở lại."
+        ],
+        "master.npc.altar.scribe": [
+          "Ta đọc từng nét trên Cửu Trụ Đài, bởi lời kể về một hành trình dài cũng phải bắt đầu từ một dấu khắc còn nhận ra được.",
+          "Lời giải đã lưu trong ký sự có thể đọc lại sau khảo nghiệm, để điều đạo hữu vừa trải không lẫn mất giữa những nét bia của đài."
+        ],
+        "master.npc.altar.keeper": [
+          "Ta chờ lời đáp từ những điều đạo hữu đã học và sức mình đang có; những trụ cổ không trả lời hộ người đang bước tới.",
+          "Tiên phong ghi một phút trước Viêm Sư ở Thềm Vấn Đạo, nên trước lời kết chính tuyến hãy nhìn đúng khảo nghiệm còn mang tên trong nhật ký."
+        ],
+        "master.npc.altar.historian": [
+          "Giữa Cửu Trụ Đài, ta nhớ những người đã chỉ đường, chữa thương và giữ lối cho khách đi tới đây, vì hành trình đâu chỉ còn tên một người ở cuối.",
+          "Lời Thiên Hạc về căn cơ và lời hứa thuộc về chuyện ấy, chuyện của những điều đạo hữu vẫn mang theo sau bao miền Phàm Giới."
+        ],
+        "master.npc.altar.ritualist": [
+          "Chín trụ khiến mắt người muốn nhìn mãi lên cao, còn ta vẫn xét linh lực duy trì trận cùng sinh mệnh của đội hình trước mặt.",
+          "Ba Huyền Tinh trong đơn sau đường mỏ nhắc người giữ trận rằng tài nguyên có số lượng rõ, kể cả ở nơi sắp khép chính tuyến Phàm Giới."
+        ],
+        "master.npc.altar.wanderer": [
+          "Ta đã nói về các nẻo Phàm Giới suốt đường đi, và những việc quanh Thềm Vấn Đạo vẫn thuộc hành trình ấy trước cổng cổ này.",
+          "Khảo nghiệm Trấn mạch gọi tên Phong Ấn Sứ tại Mạch Vân Ngọc, một chặng cụ thể để người vân du nhớ bên cạnh những tầng mây."
+        ],
+        "master.npc.altar.elder": [
+          "Căn cơ và lời hứa đã theo đạo hữu tới Cửu Trụ Đài; giờ đứng gần thiên môn, hãy nhớ những người từng giúp giữ hai điều ấy trên đường.",
+          "Thiên Tâm ở Vườn Thiên Lộ còn lời về độc và hồi phục, bởi muốn khép hành trình Phàm Giới cũng cần chăm lo người đã đi hết chặng đường."
+        ]
+      },
+      "payloadSHA256": "833af13421ca47e58d81821f782d337dae5276d43ef0b59f96bacddd4ef2880f"
+    }
+  ],
+  "reviewedNPCs": 194,
+  "reviewedStrings": 388,
+  "retainedIds": [
+    "master.npc.village.guide",
+    "master.npc.village.herbalist",
+    "master.npc.village.smith",
+    "master.npc.village.keeper",
+    "master.npc.village.storyteller",
+    "master.npc.altar.witness"
+  ],
+  "allDialogueSHA256": "599c2599b1b2f751faa9377fd945ebf7d5898ffdf86d86ff41c008b2683d0e58",
+  "originalR19DialogueSHA256": "450354c990c60fc32640e2ec2fb9fc8057d52487c853693d113fd7025eabc318"
+}

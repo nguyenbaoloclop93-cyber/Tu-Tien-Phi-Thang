@@ -1,0 +1,549 @@
+{
+  "task_id": "R20-ROOT-STRATIFIED-EDITORIAL-REVIEW",
+  "status": "SCOPED_NO_BLOCKER_FOUND_ON_SAMPLED_TEXT",
+  "created_at": "2026-12-11T14:48:29.804813+07:00",
+  "source": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "baseline_gzip_sha256": "07a488db8d84e82e9c3d602567c64d41aaf705ff6efba9e7d7e8bd322ff26f4b",
+  "batches": [
+    {
+      "dossier": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-north-sea/EDITORIAL_DOSSIER_DRAFT.json",
+      "dossier_sha256": "9ccb1bcb11bdb5abba1a228d2690b299af695651221b3575f3657f518fa5ec1f",
+      "NPCs_in_component": 54,
+      "metadata_and_before_dialogue_records_compared": 54,
+      "sample_NPCs": 12,
+      "sample_strings": 24,
+      "selected": [
+        {
+          "id": "master.npc.glacier.guide",
+          "name": "Hàn An",
+          "areaId": "master.area.glacier.road",
+          "dialogue": [
+            "Dấu chân cổ thú vẫn nằm dưới băng, nhưng ta chỉ đường cho người đang bước qua Cầu Tuyết Tức hôm nay.",
+            "Nếu từ Vườn Băng Liên trở ra mà tiếng nứt dưới hồ khiến ngươi lạc hướng, hãy nhận lại lối trên cầu trước khi đi về Kính Hồ."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.glacier.herbalist",
+          "name": "Hàn Lan",
+          "areaId": "master.area.glacier.herbal",
+          "dialogue": [
+            "Băng giữ dấu chân rất lâu, còn linh thảo ở Vườn Băng Liên vẫn phải xét đúng mùa và phẩm, không thể nhìn vẻ ngoài mà đoán.",
+            "Đơn hai phần Quỷ Vụ Sa cần cát u minh, không phải cây vừa hái trong vườn; nguyên liệu đã khóa hoặc yêu thích vẫn được giữ khi giao."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.glacier.keeper",
+          "name": "Hàn Ấn",
+          "areaId": "master.area.glacier.ruins",
+          "dialogue": [
+            "Kính Hồ có thể trả về bóng dáng người xưa, nhưng không ai trong bóng ấy đứng vào khảo nghiệm đang ghi tên trong nhật ký thay ngươi.",
+            "Hãy đem sức mình tới thử thách hiện tại; nhớ một trận thắng cũ giữa cốc băng chưa phải đã vượt qua trận trước mắt."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.glacier.elder",
+          "name": "Hàn Hạc",
+          "areaId": "master.area.glacier.ruins",
+          "dialogue": [
+            "Giữ căn cơ cũng là nhớ những người còn sống đang đợi lời mình đã hứa, thay vì chỉ ngoái nhìn chuyện bị băng lưu lại.",
+            "Khi các việc ở cốc đã xong, hãy khép ký sự bằng ý chí của chính ngươi rồi bước tiếp, để quá khứ được nhớ mà không giữ chân người đi."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.shadow.scout",
+          "name": "Uông Dực",
+          "areaId": "master.area.shadow.road",
+          "dialogue": [
+            "Phệ Âm Bức cuốn mất dư âm pháp quyết bằng những cánh rỗng; khoảng tối im đi chưa có nghĩa lối qua vườn đã hết thú.",
+            "Thấy hơi tro dọc đường đèn, hãy nhớ Minh Khuyển Tro Tàn vẫn thiêu được linh phù, dù màu thở của nó trông như thứ đã nguội."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.shadow.alchemist",
+          "name": "Uông Đan",
+          "areaId": "master.area.shadow.herbal",
+          "dialogue": [
+            "Giữa minh khí, ta càng phải phân biệt rõ tác dụng của ba dòng đan tu luyện, bởi một lời đồn trong mộ không thay được công dụng của đan.",
+            "Đơn ghi hai khối Mẫu Thiết Biển Sâu thì cần đúng hai khối sắt ấy, dù người mang hàng vừa bước qua những luống thuốc mảnh trong Vườn U Lan."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.shadow.historian",
+          "name": "Uông Sử",
+          "areaId": "master.area.shadow.ruins",
+          "dialogue": [
+            "Một người có thể mất tên trên bia mà dấu tích chưa mất hết, nên ta nghe nhiều lời kể trước khi nối chúng thành lịch sử nơi này.",
+            "Hãy đem điều thấy ở đường đá, vườn thuốc và mạch quặng về đối chiếu với nét khắc, để chuyện cấm địa còn có đời sống ngoài những cửa mộ."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.shadow.ritualist",
+          "name": "Uông Trận",
+          "areaId": "master.area.shadow.ruins",
+          "dialogue": [
+            "Nét phong thiên trên bản vẽ có khép kín thì trận pháp vẫn cần linh lực, người dùng không được quên phần tài nguyên đang duy trì nó.",
+            "Nhìn U Minh Quỷ Vương rút minh khí từ phù văn để nối bóng hình, ngươi càng nên nhớ theo dõi sinh mệnh của mình khi giữ trận."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.sea.courier",
+          "name": "Hải Thanh",
+          "areaId": "master.area.sea.road",
+          "dialogue": [
+            "Mỗi lời nhắn vượt quần đảo đều nối một người gửi với một người chờ, nên ta không chỉ nhìn biển như quãng đường để vượt cho nhanh.",
+            "Dấu nước cũ còn ở Bến Triều Âm giúp người khảo sát nhận chặng tiếp tế; đường thông rồi thư tín và vật tư mới đi tiếp được."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.sea.miner",
+          "name": "Hải Sơn",
+          "areaId": "master.area.sea.mine",
+          "dialogue": [
+            "Ánh triều lay trên Rạn Ngọc San dễ trông như vân quặng, nên ta nhìn kỹ mặt đá và lối hầm trước khi nhận chỗ còn dùng được.",
+            "Càng Đồng Giáp Giải đóng cặn đồng sau những mùa đào quặng, nhưng thấy chúng ở đó chỉ cho biết mạch còn bị chắn, chưa phải đường đã mở."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.sea.artisan",
+          "name": "Hải Cơ",
+          "areaId": "master.area.sea.mine",
+          "dialogue": [
+            "Luồng linh khí dưới quần đảo có chảy mãi trước mắt cũng không biến cơ quan thành thứ tự vận hành miễn phí.",
+            "Đến Rạn Ngọc San, ngươi vẫn phải tính vật liệu, năng lượng và sửa chữa cho cơ quan, thay vì chỉ nhìn đường tiếp tế chạy tới tổ luyện khí."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.sea.wanderer",
+          "name": "Hải Du",
+          "areaId": "master.area.sea.road",
+          "dialogue": [
+            "Ta qua các bờ của Vô Tận Hải vẫn là đi trong Phàm Giới, không phải cứ khuất một hòn đảo là đã sang thế giới khác.",
+            "Sau mỗi đợt triều, tiếng cự kình gần thêm khiến biển rộng bỗng có khoảng cách rất rõ; ta càng quý lời chỉ đường về Bến Triều Âm."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        }
+      ],
+      "fields_automatically_compared": [
+        "id",
+        "nameVi",
+        "role",
+        "areaId",
+        "entire prior dialogue array"
+      ],
+      "final_dossier": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-north-sea/EDITORIAL_DOSSIER_DRAFT.json",
+      "final_dossier_sha256": "9ccb1bcb11bdb5abba1a228d2690b299af695651221b3575f3657f518fa5ec1f",
+      "final_component_sha": "b4ac82136ed4a233cc90d82fa897b01e8729b37f",
+      "all_sampled_strings_identical_to_final": true
+    },
+    {
+      "dossier": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-late-realms/EDITORIAL_DOSSIER_DRAFT.json",
+      "dossier_sha256": "9e065d8361dffc527279feda0263b2396dbcef09ec91e62ad0d3c32124484947",
+      "NPCs_in_component": 54,
+      "metadata_and_before_dialogue_records_compared": 54,
+      "sample_NPCs": 12,
+      "sample_strings": 24,
+      "selected": [
+        {
+          "id": "master.npc.battlefield.guide",
+          "name": "Lục An",
+          "areaId": "master.area.battlefield.road",
+          "dialogue": [
+            "Cờ mục có thể nghiêng về mọi phía, còn lối tiếp tế phải được nhớ cho rõ; ta ghi những chặng người vẫn đi qua giữa bãi binh khí này.",
+            "Muốn tới Trống Chiến Cổ, hãy hỏi về đường đi cụ thể, bởi âm trống vọng xa dễ khiến người ta quên mất chỗ mình đang đứng."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.battlefield.guard",
+          "name": "Lục Khang",
+          "areaId": "master.area.battlefield.road",
+          "dialogue": [
+            "Mâu Binh Gỉ Đỏ vẫn tìm khe giáp như còn nghe lệnh xung phong; lúc giữ đường cho người hái thuốc, ta phải nhớ ngọn mâu ấy chưa chịu nằm yên.",
+            "Trên Ma Văn Cốt còn những nét khắc nguyên vẹn, nên ta luôn đếm đúng số mảnh trong đơn giữa đống binh khí đã mất tên chủ."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.battlefield.scribe",
+          "name": "Lục Văn",
+          "areaId": "master.area.battlefield.ruins",
+          "dialogue": [
+            "Bia bên Trống Chiến Cổ còn tên người, trong khi tiếng vọng dưới đất chỉ gọi thành hàng quân; ta muốn giữ được từng nét trước mắt.",
+            "Chuyện đạo hữu vừa trải qua hôm nay có thể kể bằng lời của mình, rồi đối chiếu với những lời giải đã lưu trong ký sự."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.battlefield.elder",
+          "name": "Lục Hạc",
+          "areaId": "master.area.battlefield.ruins",
+          "dialogue": [
+            "Chiến kỳ có thể mục, lời hứa còn giữ được hay không nằm ở người sống; căn cơ của đạo hữu cũng được thử trong những việc như thế.",
+            "Sau chặng đường mỏ, hãy nghe Lục Tâm nói về thương tích, bởi người giữ được lời hứa cũng cần giữ sức để trở về."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.abyss.courier",
+          "name": "Mặc Thanh",
+          "areaId": "master.area.abyss.road",
+          "dialogue": [
+            "Ánh ngày mất dưới tầng mây, nhưng người ở hai bờ vực vẫn chờ tin; công việc trạm dịch của ta nằm trong những lời chờ đợi ấy.",
+            "Lượt tuần có hai Lôi Điểu Thiên Uyên chặn đường, nên tin về chặng cầu này cần rõ ràng như tên người đang đợi nhận thư."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.abyss.artisan",
+          "name": "Mặc Cơ",
+          "areaId": "master.area.abyss.mine",
+          "dialogue": [
+            "Cơ quan ở mép vực cũng phải trả phần vật liệu, năng lượng và sửa chữa của nó; những đảo đá trôi quanh ma điện chẳng cho ta vận hành miễn phí.",
+            "Tuần bốn lối đặt Tượng Thần Sứt Mặt trước người thử sức trong bảy mươi lăm giây, một giới hạn cần nhớ trước khi bước khỏi Cầu Hư Vân."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.abyss.keeper",
+          "name": "Mặc Ấn",
+          "areaId": "master.area.abyss.ruins",
+          "dialogue": [
+            "Bên Điện Đoạn Giới, ta hỏi điều đạo hữu đã đủ sức làm trong khảo nghiệm đang ghi, chẳng lấy vẻ đồ sộ của ma điện làm câu trả lời.",
+            "Tiên phong ở Cầu Hư Vân ghi Viêm Sư và một phút; tên đối thủ cùng hạn thời gian ấy cần được nhớ rõ trước bước tiến."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.abyss.ritualist",
+          "name": "Mặc Trận",
+          "areaId": "master.area.abyss.ruins",
+          "dialogue": [
+            "Nhìn trận đồ quanh ma điện dễ khiến người ta quên linh lực của đội hình mình; ta vẫn cân tài nguyên và sinh mệnh ở từng lượt.",
+            "Ba mảnh Tàn Phù Thiên Môn trong đơn sau đường mỏ có số lượng cụ thể, cũng như nguồn lực duy trì trận cần được tính cho rõ."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.altar.gardener",
+          "name": "Thiên Nhu",
+          "areaId": "master.area.altar.herbal",
+          "dialogue": [
+            "Chín tầng thềm ngọc ở trên kia không thay được phần nước tới rễ ở đây; nói chuyện Vườn Thiên Lộ, ta vẫn bắt đầu từ việc chăm cây.",
+            "Đường sang Mạch Vân Ngọc còn công việc của thợ mỏ và tổ luyện khí, còn một lời ghé hỏi vườn thuốc giúp người đi nhớ những việc nhỏ dưới chân đài."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.altar.smith",
+          "name": "Thiên Khôi",
+          "areaId": "master.area.altar.mine",
+          "dialogue": [
+            "Trang bị đã cùng người đi xa vẫn phải hợp chủ thể và vị trí dùng; ta nhìn cách đạo hữu mang khí cụ trước khi nhìn cổng cổ phía sau.",
+            "Kiếm Tu Vấn Đỉnh giấu nhát kiếm sau lớp kiếm quang trong Tuần bốn lối, nên hãy nhớ cả đối thủ lẫn hạn bảy mươi lăm giây khi chuẩn bị."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.altar.wanderer",
+          "name": "Thiên Du",
+          "areaId": "master.area.altar.road",
+          "dialogue": [
+            "Ta đã nói về các nẻo Phàm Giới suốt đường đi, và những việc quanh Thềm Vấn Đạo vẫn thuộc hành trình ấy trước cổng cổ này.",
+            "Khảo nghiệm Trấn mạch gọi tên Phong Ấn Sứ tại Mạch Vân Ngọc, một chặng cụ thể để người vân du nhớ bên cạnh những tầng mây."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.altar.elder",
+          "name": "Thiên Hạc",
+          "areaId": "master.area.altar.ruins",
+          "dialogue": [
+            "Căn cơ và lời hứa đã theo đạo hữu tới Cửu Trụ Đài; giờ đứng gần thiên môn, hãy nhớ những người từng giúp giữ hai điều ấy trên đường.",
+            "Thiên Tâm ở Vườn Thiên Lộ còn lời về độc và hồi phục, bởi muốn khép hành trình Phàm Giới cũng cần chăm lo người đã đi hết chặng đường."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        }
+      ],
+      "fields_automatically_compared": [
+        "id",
+        "nameVi",
+        "role",
+        "areaId",
+        "entire prior dialogue array"
+      ],
+      "final_dossier": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-late-realms/docs/master-v32/evidence/r20-late-realms/EDITORIAL_DOSSIER.json",
+      "final_dossier_sha256": "a2116f30c4f94c321cfb7fc614b4cf87f23f26bc08709a0c23c1db9028e10017",
+      "final_component_sha": "b195ea9878d19fb614acbab91d749aa9a0fefb2b",
+      "all_sampled_strings_identical_to_final": true,
+      "later_changes_outside_sample": [
+        {
+          "id": "master.npc.altar.keeper",
+          "line_index": 0
+        }
+      ],
+      "final_delta_review": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-late-realms/docs/master-v32/evidence/r20-late-realms/ASSET_LANE_EDITORIAL_DELTA_REVIEW.json"
+    },
+    {
+      "dossier": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-central/EDITORIAL_REVIEWED_1346c426f7d2.json",
+      "dossier_sha256": "1346c426f7d2f5d3f54707940e5e5ebb1c13e5de044983c6d7b9ea836c648016",
+      "NPCs_in_component": 72,
+      "metadata_and_before_dialogue_records_compared": 72,
+      "sample_NPCs": 16,
+      "sample_strings": 32,
+      "selected": [
+        {
+          "id": "master.npc.forest.guide",
+          "name": "Tống An",
+          "areaId": "master.area.forest.road",
+          "dialogue": [
+            "Vết vuốt trên thân tùng dẫn về hang thú, còn lối người đi phải nối được tới chỗ có người chờ. Ở Đèo Phong Ngữ, ta nhìn cả hai trước khi chỉ đường cho khách.",
+            "Qua Vườn Dạ Lan hay xuống Hầm Thiết Mộc, hãy nhớ ngả trở lại đèo. Gió có thể lấp tiếng gọi, nhưng những lối đã ghi vẫn giúp người đến sau tìm được đường."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.forest.herbalist",
+          "name": "Tống Lan",
+          "areaId": "master.area.forest.herbal",
+          "dialogue": [
+            "Tán tùng che tối Vườn Dạ Lan, nhưng mỗi cây vẫn có mùa và phẩm riêng. Ta xem cây thuốc trước khi ngửi hương; mùi thơm không nói hết lúc nên hái.",
+            "Miêu Rừng Vân Mộc nép sát thân cây quanh đường thuốc. Người hái thuốc cần nhìn được cả luống mình chăm lẫn lối mình sẽ mang thuốc trở về."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.forest.scribe",
+          "name": "Tống Văn",
+          "areaId": "master.area.forest.ruins",
+          "dialogue": [
+            "Bóng tùng qua Đài Lang Ấn khiến một nét khắc lúc rõ lúc mờ. Ta chép lời giải lại để khi bóng đổi, người đọc không phải đoán thêm điều đá chưa từng nói.",
+            "Bản dập có vân gỗ còn nhắc những chặng đến mạch khoáng. Đạo hữu có thể nghe lại; một lối đi đáng được nhớ rõ hơn một lần kể vội."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.forest.elder",
+          "name": "Tống Hạc",
+          "areaId": "master.area.forest.ruins",
+          "dialogue": [
+            "Qua tơ độc rồi qua Hắc Hùng Bá Chủ, người cầu đạo dễ chỉ nhớ sức mình đã tăng đến đâu. Ta còn muốn nghe đạo hữu đã hiểu gì về việc giữ thân giữa gió đen.",
+            "Lời hứa giữ lối phải đủ bền cho người còn đi sau dưới tán tùng. Khi khép chặng Phàm Thể Thoát Thai, hãy nhớ cả con đường thuốc đã đưa mình tới Đài Lang Ấn."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.mountain.guard",
+          "name": "Vân Khang",
+          "areaId": "master.area.mountain.road",
+          "dialogue": [
+            "Ta đứng trên Bậc Vân Kiều để giữ lối cho người mang nặng, không chỉ cho kẻ đi tìm kiếm pháp. Một bậc đá yên có ích cả lúc chẳng ai gọi đó là khảo nghiệm.",
+            "Trong Tuần bốn lối, Giác Dương Vân Lĩnh phải được vượt qua trong bảy mươi lăm giây. Sừng nó có thể xô đá, nhưng số vật tư ghi trong đơn vẫn là Răng Nanh Thú; nhớ riêng từng việc."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.mountain.smith",
+          "name": "Vân Khôi",
+          "areaId": "master.area.mountain.mine",
+          "dialogue": [
+            "Một thanh kiếm tốt đặt sai tay vẫn khó dùng. Tại Động Đồng Vân, ta hỏi chủ thể và vị trí trang bị trước khi hỏi người khách muốn ánh thép sáng đến đâu.",
+            "Đơn vật tư có hai Răng Nanh Thú, không phải lông đồng từ khe núi. Đồ quý nên được tách rõ trước lúc cường hóa, để việc rèn không lẫn với một lời hẹn giao hàng khác."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.mountain.keeper",
+          "name": "Vân Ấn",
+          "areaId": "master.area.mountain.ruins",
+          "dialogue": [
+            "Kiếm Bia đã nghe nhiều lời xin truyền thừa. Ta không cân lời nói ấy thay sức tự thân; phần khảo nghiệm trong nhật ký vẫn cần người đến tự bước qua.",
+            "Giữ pháp ấn ở đây đặt Tùng Viên trước mặt trong hạn bốn mươi lăm giây. Nét bia có thể đọc chậm, còn khi nhận khảo nghiệm thì phải biết rõ điều mình đang nhận."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.mountain.wanderer",
+          "name": "Vân Du",
+          "areaId": "master.area.mountain.road",
+          "dialogue": [
+            "Ta đã lên Bậc Vân Kiều lúc chỉ nhìn thấy lưng người trước qua mây. Nghe chuyện một gánh thuốc, ngọn núi bỗng gần hơn mọi lời kể về đỉnh cao.",
+            "Đi hết lối quanh Tùng Lộ rồi trở lại, ta mới hiểu vì sao Vân An cứ nhắc đường xuống. Người vân du còn cần gặp lại những nơi đã khiến mình chịu dừng chân."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.valley.scout",
+          "name": "Mạc Dực",
+          "areaId": "master.area.valley.road",
+          "dialogue": [
+            "Huyết Liêm Đường Lang mở hai càng sát nền đầm, chỗ mắt người thường bỏ qua khi nhìn sương. Ta theo dõi khoảng đất trước nó, không chờ tới lúc màu đỏ đã ở bên mình.",
+            "Bầy thú tụ về rồi dấu chân lại đổi. Lượt tuần ở Bờ Trạch Lộ phải đọc chuyện đang xảy ra hôm nay, dù hôm qua chính ta vừa đi qua chỗ ấy."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.valley.gardener",
+          "name": "Mạc Nhu",
+          "areaId": "master.area.valley.herbal",
+          "dialogue": [
+            "Ở Đầm Huyết Liên, khách nhìn nước khắp nơi rồi tưởng rễ cây chẳng cần ai chăm. Ta lại nhìn mạch nước tới luống nào, bởi cây sống nhờ chỗ nó thực sự bám rễ.",
+            "Bầy thú qua mùa thay vảy, người chăm dược điền vẫn trở lại công việc của mình. Ta muốn lối hái thuốc còn rõ cả khi những dấu chân lớn đã đi xa."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.valley.physician",
+          "name": "Mạc Tâm",
+          "areaId": "master.area.valley.herbal",
+          "dialogue": [
+            "Linh Lộc Vạn Thú mang độc dù dáng nó dễ làm khách bớt đề phòng. Ở Đầm Huyết Liên, ta nghe kỹ đối thủ người ấy đã gặp rồi mới bàn riêng chuyện độc và hồi phục.",
+            "Đừng gán ngay một công dụng chữa lành cho di vật mới tìm. Điều còn phải nghiên cứu thì cứ giữ là câu hỏi; bình đan đang dùng cần được hiểu rõ trước đã."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.valley.ritualist",
+          "name": "Mạc Trận",
+          "areaId": "master.area.valley.ruins",
+          "dialogue": [
+            "Vạn Thú Chi Vương dùng ba dòng linh khí, thay nhau phun nọc và đóng băng bờ đầm. Ta nhắc người tới Trụ Tam Xà nhìn cách nguồn lực được dùng, chứ không chỉ đếm đầu thú.",
+            "Trận pháp của mình vẫn cần linh lực duy trì. Giữa đất mềm và hơi độc, một nhịp giữ được cả sinh mệnh lẫn sức vận trận quý hơn dáng thế vừa dựng lên đã cạn."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.ember.courier",
+          "name": "Viêm Thanh",
+          "areaId": "master.area.ember.road",
+          "dialogue": [
+            "Khách nhìn lò bừng đỏ, ta nhìn cạnh những lá thư còn phải đưa qua Lối Hắc Nham. Núi có chuyện lớn đến đâu, người ở đầu chuyến vẫn cần tin bình thường của họ.",
+            "Thư và vật tư đi được thì lời nối lại giao kèo mới có một con đường để theo. Ta nhớ những chuyến qua lại giữa vùng thuốc và nơi người ở lại giữ lò."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.ember.alchemist",
+          "name": "Viêm Đan",
+          "areaId": "master.area.ember.herbal",
+          "dialogue": [
+            "Ánh lửa ở Vườn Xích Chi làm nguyên liệu nào cũng nhuốm một màu. Ta đọc từng món trong đan phương trước khi đưa tới lò; mắt quen màu nóng chưa đủ để nhận đúng vật.",
+            "Hàn Ngọc Thô có tên trong đơn vật tư của vùng, còn việc luyện đan có phần nguyên liệu riêng. Đừng trộn hai lời hẹn chỉ vì muốn một thứ mát lành đứng cạnh lửa."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.ember.miner",
+          "name": "Viêm Sơn",
+          "areaId": "master.area.ember.mine",
+          "dialogue": [
+            "Ánh nham quét đỏ cả vân quặng ở Mạch Lưu Hỏa. Ta phải nhìn nét chạy trong đá, không nhìn màu sáng nhất, mới nhớ được đường vào cửa hầm.",
+            "Khôi Lỗi Huyền Nham bồi đá lên vết nứt ở vai rồi chắn lối thợ qua. Muốn nói chuyện dựng lại lò, trước hết người mang quặng phải tới được nơi làm việc."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        },
+        {
+          "id": "master.npc.ember.historian",
+          "name": "Viêm Sử",
+          "areaId": "master.area.ember.ruins",
+          "dialogue": [
+            "Lò Cổ từng làm ra công cụ trước khi thành nơi người ta chỉ kể về lửa. Ta tìm trong dấu khắc chuyện những bàn tay làm việc, để quá khứ không bị ánh nham nuốt hết.",
+            "Khi hỏa long tỉnh, những lò bỏ hoang lại đỏ lên. Người ở lại vẫn phải giữ đường thuốc và chuyến thư; lịch sử sơn mạch còn có những việc lặp mỗi ngày ấy."
+          ],
+          "review": "Read both lines for role/location/world consistency, conditional wording, distinct prose and absence of new payout/unlock/gameplay promises."
+        }
+      ],
+      "fields_automatically_compared": [
+        "id",
+        "nameVi",
+        "role",
+        "areaId",
+        "entire prior dialogue array"
+      ],
+      "final_dossier": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-central/docs/master-v32/evidence/r20-central/EDITORIAL_DOSSIER.json",
+      "final_dossier_sha256": "7e2cbdf4cc9a0a4c2fc0bbc5aac3e284e3163ec7b4be89ae2687e0d527b5a231",
+      "final_component_sha": "7c24b7c47318b5da7948999d70fb75cbb907e557",
+      "all_sampled_strings_identical_to_final": true,
+      "later_changes_outside_sample": [
+        {
+          "id": "master.npc.mountain.elder",
+          "line_index": 1
+        },
+        {
+          "id": "master.npc.valley.elder",
+          "line_index": 1
+        },
+        {
+          "id": "master.npc.ember.elder",
+          "line_index": 0
+        }
+      ],
+      "final_delta_review": "/workspace/scratch/1f6a0ee39d00/site-r20-npc-central/docs/master-v32/evidence/r20-central/RELEASE_AUDIT_FINAL_DELTA_COMPARISON.json"
+    }
+  ],
+  "total_sample_NPCs": 40,
+  "total_sample_strings": 80,
+  "independent_primary_spot_checks": {
+    "master.trial.mountain.route": [
+      "cloudram",
+      75000
+    ],
+    "master.trial.mountain.seal": [
+      "pineape",
+      45000
+    ],
+    "master.trial.abyss.route": [
+      "fallenidol",
+      75000
+    ],
+    "master.trial.abyss.swift": [
+      "master.enemy.abyss.ember",
+      60000
+    ],
+    "master.trial.altar.route": [
+      "gatechallenger",
+      75000
+    ],
+    "master.trial.altar.ore": [
+      "master.enemy.altar.seal",
+      "win_at_Mach_Van_Ngoc"
+    ],
+    "enemy_descriptions_checked": [
+      "village_normal_4:magic",
+      "village_normal_6:poison",
+      "valley_normal_5:poison",
+      "hydra:poison_and_ice",
+      "ghostbat:spell_echo_lore",
+      "ashjackal:ash_breath_lore"
+    ],
+    "items_checked": [
+      "mat11:Quy_Vu_Sa",
+      "mat13:Mau_Thiet_Bien_Sau",
+      "mat15:Tinh_Thiet_Chien_Hon"
+    ]
+  },
+  "review_judgment": "Sampled prose varies by speaker and existing regional details. Numerical trial statements match canonical time/target records; no extra realm, action, payout or unlock is promised. Existing enemy description imagery is narrative, not a new mechanics claim.",
+  "limitations": [
+    "Root qualitative review sampled40of180 NPCs in the three regional components; does not replace their independent complete cross-reviews.",
+    "Village community14NPC/28lines have a separate full independent scope-agent review.",
+    "Late54 dossier is the frozen initial draft; a later one-line keeper phrasing change requires its own recorded review and source binding.",
+    "This is editorial/source review, not gameplay, browser, natural progression or release acceptance."
+  ],
+  "automatic_comparison_scope": "These selected metadata fields and old dialogue arrays are checked for all180 records; complete before/after runtime records are covered by each component contract, not certified by this editorial script.",
+  "final_binding_checked_at": "2026-12-11T15:09:29.908397+07:00",
+  "prior_root_review": {
+    "path": "/workspace/scratch/1f6a0ee39d00/release-audit/r20-editorial/ROOT_STRATIFIED_REVIEW_97c17b9a55c2.json",
+    "sha256": "97c17b9a55c2e305bcc6b5b39089fd78925af72d044db7182f9a6a3c78863b9a"
+  },
+  "final_binding_qualification": "All80original sampled strings match final committed component dossiers byte-for-byte. Central3elder timing revisions and late1altarKeeper voice revision were outside this root sample; independently reviewed deltas carry separate receipts. This is source/editorial binding, not a new gameplay/browser test."
+}

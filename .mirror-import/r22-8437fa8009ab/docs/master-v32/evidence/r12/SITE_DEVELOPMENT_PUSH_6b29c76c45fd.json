@@ -1,0 +1,28 @@
+{
+  "task": "native-site-development-push",
+  "status": "VERIFIED",
+  "project_id": "appgprj_6b16d2f442848191a03bbc824679735d",
+  "repository_id": "appgrepo_c570e23e6b848191ba98342b12b4c3df",
+  "auth_mode": "http_extra_header",
+  "observedAtUtc": "2026-12-11T05:13:26.326Z",
+  "checkout": "/workspace/scratch/1f6a0ee39d00/site-compatible-r12",
+  "local_branch": "development/site-compatible-r12",
+  "source_sha": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+  "expected_development_sha": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+  "target_ref": "refs/heads/development/site-compatible-r4",
+  "remoteBefore": {
+    "refs/heads/development/site-compatible-r4": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+    "refs/heads/main": "89f45f209d249941141a7fed73ecb0fa2028c831"
+  },
+  "remoteAfter": {
+    "refs/heads/development/site-compatible-r4": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+    "refs/heads/main": "89f45f209d249941141a7fed73ecb0fa2028c831"
+  },
+  "fastForward": true,
+  "forcePush": false,
+  "mainChanged": false,
+  "publicationPerformed": false,
+  "sourceConfigurationChanged": false,
+  "cleanBefore": true,
+  "cleanAfter": true
+}

@@ -1,0 +1,247 @@
+{
+  "task_id": "TTPT-SITE-R13",
+  "status": "BLOCKED",
+  "implementation_status": "FOUR_COMPONENTS_INTEGRATED_NODE_LINT_BUILD_WORKER_PASSED",
+  "base_sha": "bd7b0cded408c92f1cfe9956dbd312f220d623d2",
+  "initial_base_sha": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+  "runtime_implementation_sha": "6b23dbc26e83826df6bca694cc191daf2bf2f931",
+  "source_sha": "b6100cf2c5bf95fffecf2caa92ecc6b344f27126",
+  "release_id": "0.4.27-site-r4-r13",
+  "runtime_sha256": "ad70592822d8c60e4ccb28c0e6a53a777d81832dc1ae3d793deda5f620a12672",
+  "qa": {
+    "node": {
+      "tests": 1156,
+      "pass": 1156,
+      "fail": 0,
+      "skipped": 0,
+      "command": "npm test",
+      "sha256": "89d1d4371158ac9ce4a992b3835a4f13621fe231812cb1c34e2aee259d0ba51d",
+      "bytes": 120164
+    },
+    "lint": {
+      "status": "PASS",
+      "javascript_modules": 326,
+      "relative_imports": 1214,
+      "sha256": "8a0a6299ba6b6b696096b89ec4e1307d72444f4efb70cd87a3bd1c482eefffb6"
+    },
+    "build": {
+      "status": "PASS",
+      "references": 1302,
+      "runtime_files": 627,
+      "sha256": "53b85c0e3f6a1b79aaa5067f820434db7b9594ce6d24027e5901ad3e24566aa2"
+    },
+    "worker": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T05:22:40.031Z",
+      "releaseId": "0.4.27-site-r4-r13",
+      "applicationVersion": "0.4.27",
+      "runtimeSha256": "ad70592822d8c60e4ccb28c0e6a53a777d81832dc1ae3d793deda5f620a12672",
+      "generatedWorkerSha256": "2e04c97dd89523e18c38d41dfe252a0c0eb9064a057db3e397ce4d2f67890ed5",
+      "generatedWorkerBytes": 8808033,
+      "runtimeAssetsCompared": 627,
+      "staticHeadRequests": 628,
+      "precacheAssets": 197,
+      "lazyAssets": 428,
+      "lazyMasterRasters": 32,
+      "excludedRoutesChecked": 21,
+      "syntheticUsers": 2,
+      "distinctAccountScopes": true,
+      "networkRequests": 0,
+      "checkCount": 8289,
+      "checks": {
+        "manifest": 1261,
+        "assetBytesAndMime": 5016,
+        "staticHead": 1883,
+        "serviceWorker": 12,
+        "release": 8,
+        "identity": 32,
+        "routing": 34,
+        "excludedRoutes": 43
+      },
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "browser": {
+      "status": "BLOCKED",
+      "expected_groups": 134,
+      "harness": "qa/site-r4-browser.mjs",
+      "harness_status": "FROZEN",
+      "harness_sha256": "7103fad6b0531f019cb8bfadee5045711293a3de57855e06ab65062d6c4ed05d",
+      "fixture_preflight": {
+        "passed": 5,
+        "failed": 0,
+        "scope": "Node surrogate preflight; not browser or actual IndexedDB",
+        "path": "docs/master-v32/evidence/r13/browser-preflight/R13_HARNESS_FIXTURE_PREFLIGHT.json",
+        "sha256": "9cf5e94e3bd304bcfcdc356b48725c25285363f924c8d572e1647b4e619f203c"
+      },
+      "acceptance": "NOT_VERIFIED",
+      "actual_r13_groups_completed": 0,
+      "binding_evidence": "docs/master-v32/evidence/r13/R13_PREVIEW_BINDING_SANITIZED.json",
+      "binding_evidence_sha256": "3f429a5208ec75cedbc468cc7ef6eb40aa586a82c5719b65a180d74c9269222a",
+      "reason": "Managed Preview returned a different source/harness/runtime. Foreign results are not assigned to this candidate. No DB/cache reset or alternate server used."
+    }
+  },
+  "components": [
+    {
+      "task_id": "R4-11-18",
+      "ids": [
+        "R4-11-18"
+      ],
+      "component_sha": "1e6c635ea13cc9defa924e1cb37ca88a9fe90b55",
+      "integration_sha": "ed23aea339c6b38e510c9ab37cd4af5d9d8e1fa5",
+      "scope": "Account+character visible-area pin preferences with future/oversize write fences; no gameplay writes",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1156/1156 PASS",
+      "browser_integration": "NOT_VERIFIED; MANAGED_PREVIEW_SOURCE_BINDING_MISMATCH",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "component_evidence": "SITE_MAP_PINS_R13_QA.json",
+      "evidence": "SITE_R13_SOURCE_QA.json",
+      "source_sha": "b6100cf2c5bf95fffecf2caa92ecc6b344f27126"
+    },
+    {
+      "task_id": "SITE-R13-VALLEY-STORY-01",
+      "ids": [
+        "R4-12-01"
+      ],
+      "component_sha": "fd75d313b8f5da1814b31c38f1a9d34996611c3e",
+      "integration_sha": "30d1fb9dda68b36a85d7043b1ffbb832af397f71",
+      "scope": "Twenty existing Van Thu Coc main quest texts; all550 mechanics and200 NPC records unchanged",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1156/1156 PASS",
+      "browser_integration": "NOT_VERIFIED; MANAGED_PREVIEW_SOURCE_BINDING_MISMATCH",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "component_evidence": "SITE_VALLEY_STORY_QA.json",
+      "evidence": "SITE_R13_SOURCE_QA.json",
+      "source_sha": "b6100cf2c5bf95fffecf2caa92ecc6b344f27126"
+    },
+    {
+      "task_id": "ASSET-SITE-HYDRA-001",
+      "ids": [
+        "R4-19-12",
+        "R4-19-13"
+      ],
+      "component_sha": "40a74a3a69e1d51505c930912f8283b00ae8e341",
+      "integration_sha": "2fc90851677544f750f7849abffad35a8de2bf14",
+      "scope": "One original exact Hydra portrait; previous429 physical images and299other enemy bindings preserved",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1156/1156 PASS",
+      "browser_integration": "NOT_VERIFIED; MANAGED_PREVIEW_SOURCE_BINDING_MISMATCH",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "component_evidence": "SITE_HYDRA_PORTRAIT_QA.json",
+      "evidence": "SITE_R13_SOURCE_QA.json",
+      "source_sha": "b6100cf2c5bf95fffecf2caa92ecc6b344f27126"
+    },
+    {
+      "task_id": "SITE-R13-TRADE-MATERIAL-LOTS-01",
+      "ids": [
+        "R4-08-02"
+      ],
+      "component_sha": "d3d38cd353420d4a947f73d2a6017f18804ce65d",
+      "integration_sha": "6b23dbc26e83826df6bca694cc191daf2bf2f931",
+      "scope": "Read-only historical queue escrow lots; grade0 distinct from null; no quality scalar or output effect",
+      "status": "BLOCKED",
+      "integration_status": "COMPLETED",
+      "node_integration": "1156/1156 PASS",
+      "browser_integration": "NOT_VERIFIED; MANAGED_PREVIEW_SOURCE_BINDING_MISMATCH",
+      "scope_complete": false,
+      "full_feature_complete": false,
+      "component_evidence": "SITE_TRADE_MATERIAL_LOTS_QA.json",
+      "evidence": "SITE_R13_SOURCE_QA.json",
+      "source_sha": "b6100cf2c5bf95fffecf2caa92ecc6b344f27126"
+    }
+  ],
+  "protected": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "legacy_ids_changed": 0,
+    "player_data_reset": false,
+    "asset_bytes_changed": true,
+    "catalog_main": 220,
+    "catalog_side": 330,
+    "catalog_npc": 200,
+    "catalog_skills": 600,
+    "all550_quest_mechanical_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d",
+    "previous429_image_bytes_changed": false,
+    "all550_quest_mechanics_changed": false,
+    "all200_NPC_records_changed": false,
+    "gameplay_cost_reward_rng_changed": false
+  },
+  "assets": {
+    "svg": 377,
+    "webp": 51,
+    "pwa_png": 2,
+    "physical_images": 430,
+    "created_this_lot": 1,
+    "integrated_this_lot": 1,
+    "new_asset": "assets/enemies/hydra-v1.webp",
+    "new_asset_sha256": "9d09f585cc06e23db7087f85326f01705553b9a2ab1d354fba76612cd6c47e76",
+    "original_377_pack_sha256": "7c426dd4f48d5acd1850bccff06a199ccf9ad6feef64d256e9d48873dce195e0",
+    "prior429_images_preserved": true,
+    "new_enemy_image_count": 5,
+    "codex_entity_image_count": 7,
+    "claim": "One dedicated original image added; shared glyphs/portraits are not counted as new artwork."
+  },
+  "story": {
+    "main": 220,
+    "side": 330,
+    "npc": 200,
+    "authored_existing_main_texts": 80,
+    "new_authored_this_lot": 20,
+    "new_canonical_claim_total_stones": 612,
+    "remaining_editorial_acceptance_uncertified": 470,
+    "mechanical_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d"
+  },
+  "ci": {
+    "native_site_development": "NOT_CONFIGURED",
+    "separate_github_ci_not_assigned": true
+  },
+  "release_status": "NOT_RELEASED",
+  "fallback": {
+    "source_sha": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+    "functional_source_sha": "db0c07c5b408b8e5ef7af0ae5f424b360879821c",
+    "evidence_head": "bd7b0cded408c92f1cfe9956dbd312f220d623d2",
+    "release_id": "0.4.27-site-r4-r12",
+    "save_version": 8,
+    "database_version": 3,
+    "story_version": 2,
+    "data_reset": false
+  },
+  "historical_stress": {
+    "source_sha": "6b29c76c45fd0a9fb4760f4abde6d8e579cdaeb2",
+    "status": "SIX_VISIBLE_CASES_TWO_BLANK_CONTROLS_MEASURED_SCOPED",
+    "report": "docs/master-v32/evidence/r12/R12_VISIBLE_COMBAT_STRESS_OBSERVATION.json",
+    "reassigned_to_current_r13_source": false,
+    "qualification": "Historical R12 measurements only; no processCPU/GPUFPS, physical-device or matched V050 improvement claim."
+  },
+  "gates": {
+    "A": "VERIFIED_SCOPED; global historical crosswalk incomplete",
+    "B": "VERIFIED_SCOPED_NODE",
+    "C": "BLOCKED_ACTUAL_BROWSER_SOURCE_BINDING",
+    "D": "VERIFIED_SCOPED_NODE; actual DB acceptance on R13 source NOT_VERIFIED",
+    "E": "IN_PROGRESS_NATURAL_BALANCE_NOT_CERTIFIED",
+    "F": "BLOCKED_ACTUAL_BROWSER_SOURCE_BINDING",
+    "G": "LOCAL_NODE_LINT_BUILD_WORKER_PASS; native CI NOT_CONFIGURED; actual browser BLOCKED",
+    "H": "BLOCKED_EXACT_SITE_MAIN_STABLE_TARGET_CLARIFICATION",
+    "I": "PENDING_NO_PRODUCTION_RELEASE"
+  },
+  "source_direct_runtime_sha256": "e003963b2133f193fc991b31412a21b5776ac05c9890cd6efb3e00ffea767a60",
+  "blockers": [
+    {
+      "id": "R13-PREVIEW-SOURCE-BINDING",
+      "status": "BLOCKED",
+      "scope": "Actual browser acceptance for frozen R13 source",
+      "next_step": "Require supported infrastructure recovery and verify live metadata source/harness/runtime plus fresh synthetic prefix before Run."
+    },
+    {
+      "id": "SITE-TARGET-PROTECTION",
+      "status": "BLOCKED",
+      "scope": "Official target is configured on protected native main/STABLE; exact publication exception awaits user response."
+    }
+  ]
+}

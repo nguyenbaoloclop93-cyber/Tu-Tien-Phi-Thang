@@ -1,0 +1,31 @@
+{
+  "task_id": "R18-COMBAT-AUDIO-QA-ROOT-REVIEW",
+  "status": "VERIFIED_SCOPED_SOURCE_AND_PREFLIGHT",
+  "created_at": "2026-12-11T07:16:25.596929+00:00",
+  "file_sha256": {
+    "qa/combat-audio-browser.mjs": "1cb2797f7e9bdf581cd0a2972a25ce135ab9ef9d8112127b4c0b44e8ae3dbd47",
+    "qa/combat-audio-dashboard.mjs": "166e474ee1fc32cdfa077ff7db93dbc8471325f7ef5910209b514d0bd0eefa62"
+  },
+  "component_sha": "6ddcf4ca0e084419adad7816d3b0bd44d9aeba05",
+  "resolved_findings": [
+    "Native/telemetry errors accumulate across prior iframe documents, check boundaries and cleanup.",
+    "Source gate requires exact source/runtime/helper/dashboard, clean tracked QA owners and a fresh isolated namespace."
+  ],
+  "parent_integration": [
+    "Mounted as a handler on the existing supported QA server; no separate socket or Preview launched.",
+    "Parent metadata callback runs the unchanged mandatory main source-binding guard before the combat gate.",
+    "Separate trusted native controls required for positive audio enable/preview/takeover/mixer; no synthetic positive isTrusted override.",
+    "Ten-group PASS reports require exact group order, all PASS, no preserved document errors and final source/namespace binding. Failed attempts are kept via exclusive report creation."
+  ],
+  "parent_node_preflight": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "log_sha256": "2b78e67ac2824e8b610299bd7c7185af9498c16b1792f96d0a777021108d8c11",
+    "note": "Separate preparatory run; not added to the later full-suite count."
+  },
+  "blocking_findings": [],
+  "native_browser_groups_prepared": 10,
+  "actual_browser_executed": 0,
+  "physical_audition": "NOT_PERFORMED"
+}

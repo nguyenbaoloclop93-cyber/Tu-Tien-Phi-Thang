@@ -1,0 +1,429 @@
+{
+  "taskId": "SITE-R19-NPC-INTEGRATION",
+  "status": "VERIFIED_LOCAL_COMPONENT",
+  "baseSha": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+  "originalComponentSha": "9fdffbe1644a4b6a112bcbecd196fe8bac992a23",
+  "cherryPickedComponentSha": "8240e2edf9d06e6a60556b18c87ff44048a906bd",
+  "testSourceBinding": "Exact file hashes below; integration commit contains these bytes plus structured evidence and documentation.",
+  "scope": {
+    "runtimeFiles": 2,
+    "authoredNPCs": 4,
+    "authoredStrings": 8,
+    "untouchedNPCs": 196,
+    "unchangedNPCMetadata": 200,
+    "unchangedFullQuestRecords": 550,
+    "historicalHashConsumers": 22,
+    "parameterizedConsumerNegativeControls": 13,
+    "oldFixtureFilesUnchanged": 59,
+    "stateProjectionChanges": 0
+  },
+  "baseline": {
+    "source": "8240e2edf9d06e6a60556b18c87ff44048a906bd",
+    "base": "f1fc8031bb65d58fd5480cfa0f99ed8b55a018e1",
+    "stage": "COMPONENT_BEFORE_HISTORICAL_PROJECTION",
+    "exitCode": 1,
+    "durationSeconds": 11.122011251000004,
+    "testFiles": [
+      "tests/site-abyss-side-story-copy.test.js",
+      "tests/site-altar-side-story-copy.test.js",
+      "tests/site-battlefield-side-story-copy.test.js",
+      "tests/site-blackwolfking-portrait.test.js",
+      "tests/site-boss-portrait.test.js",
+      "tests/site-codex-entity-art.test.js",
+      "tests/site-ember-side-story-copy.test.js",
+      "tests/site-enemy-art-identity.test.js",
+      "tests/site-forest-side-story-copy.test.js",
+      "tests/site-forest-story-copy.test.js",
+      "tests/site-glacier-side-story-copy.test.js",
+      "tests/site-hydra-portrait.test.js",
+      "tests/site-mountain-side-story-copy.test.js",
+      "tests/site-mountain-story-copy.test.js",
+      "tests/site-npc-portrait.test.js",
+      "tests/site-npc-storyteller.test.js",
+      "tests/site-npc-tong-an.test.js",
+      "tests/site-quest-pins.test.js",
+      "tests/site-r15-browser-fixtures.test.js",
+      "tests/site-r16-side-integration.test.js",
+      "tests/site-r17-regional-side-integration.test.js",
+      "tests/site-r18-regional-side-integration.test.js",
+      "tests/site-sea-side-story-copy.test.js",
+      "tests/site-seven-chapter-copy.test.js",
+      "tests/site-shadow-side-story-copy.test.js",
+      "tests/site-valley-side-story-copy.test.js",
+      "tests/site-valley-story-copy.test.js",
+      "tests/site-village-side-story-copy.test.js",
+      "tests/site-village-story-copy.test.js",
+      "tests/site-village-npc-dialogue.test.js"
+    ],
+    "counts": {
+      "tests": 282,
+      "suites": 0,
+      "pass": 238,
+      "fail": 44,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "failedTitles": [
+      "abyss side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert",
+      "altar side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert",
+      "battlefield side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert",
+      "new exact blackwolfking portrait preserves300 enemies,55areas,550 quest mechanics,200NPCs and299 other art bindings",
+      "one immutable portrait is bound to the existing final-region story boss without changing its contract",
+      "all1637 codex records keep category identity, existing item art and exact glyph fallback for unillustrated entities",
+      "ember side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert",
+      "all 300 real enemy details add exact art while preserving every prior title, stat, skill and action byte",
+      "forest side copy changes only30 approved rows and retains550 mechanics,220 main texts,300 other sides and200 NPCs",
+      "forest writing preserves all550 gameplay records, outside530 full records including village, and200 NPCs",
+      "glacier side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert",
+      "historical hydra contract holds after the separately verified exact bear portrait layer",
+      "mountain side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert",
+      "mountain text preserves550 mechanical records,530 full outside records,40 earlier authored main quests and200 NPCs",
+      "the original dedicated portrait references an actual Site NPC and its once-only dialogue quest",
+      "the two original portraits remain immutable while additional bindings require real NPCs",
+      "Tong An is the existing forest guide and retains his real once-only quest and full NPC contracts",
+      "actual story/campaign controls expose capped pins and preserve the original550 entries apart from verified mountain prose",
+      "R15 main and helper programs parse without executing a server or a browser",
+      "the complete60 side-text integration equals its independently captured R15 baseline except the exact reviewed names and descriptions",
+      "combined side projection refuses unknown text, reward, objective, non-side, NPC or trial drift before any historical golden normalization",
+      "R17 adds exactly90 reviewed regional side texts while preserving the complete frozen R16 catalog and prior60 authored side rows",
+      "R17 historical projection rejects scoped text/mechanics, prior prose, NPC, trial, area and enemy drift before normalizing anything",
+      "R18 integrates exactly180 reviewed side texts, retains prior150 and all220 main rows, and proves the entire frozen R17 catalog",
+      "R18 exact historical projection retains the requested region and preserves all earlier regional proof boundaries",
+      "R18 rejects scoped prose, goal, reward, prior text, missing IDs and NPC/trial/area/enemy drift before projection",
+      "sea side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert",
+      "reused140 text records retain550 mechanics,410 full outside rows,our80 earlier mains and200 NPCs",
+      "historical projection refuses unverified gameplay,priorValley or scopedtext changes before normalization",
+      "shadow side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert",
+      "valley side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert",
+      "valley text preserves550 mechanical records,530 full outside records,60 earlier authored main quests and200 NPCs",
+      "village side text changes exactly 30 rows and preserves 550 mechanics, 220 main, 300 other side, all actors and trials",
+      "all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert",
+      "the historical village contract survives the separately verified forest text delta with all550 gameplay records and200 NPCs preserved"
+    ],
+    "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r19-npc-integration/historical-consumers-before.tap",
+    "rawLogSha256": "ed9567ed317f8e4c3ab17ba1df98d8bbc2a0b157624354de4c7be0f1e17add0c",
+    "reporter": "spec",
+    "failureHashes": [
+      "504bd5730f09b858f2f367189f84417e1de0433e95bdc4579c2848c86576051c",
+      "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+      "d4f0686786636c84224c09e657459b4f013c1c31ff1867c337323f39ccb7694a",
+      "dec6908e2270b5eff7d956775ec6fe8b0e14417ce1f2174ed70e58d92101283e"
+    ]
+  },
+  "baselineFailureSignatures": [
+    {
+      "actual": "504bd5730f09b858f2f367189f84417e1de0433e95bdc4579c2848c86576051c",
+      "expected": "dec6908e2270b5eff7d956775ec6fe8b0e14417ce1f2174ed70e58d92101283e",
+      "count": 43,
+      "meaning": "Whole NPC catalog hash before the strict approved-dialogue projection"
+    },
+    {
+      "actual": "d4f0686786636c84224c09e657459b4f013c1c31ff1867c337323f39ccb7694a",
+      "expected": "630de20025236b701fba79f555793e11dc6de6fb45d804432bfd3cbbf270b33f",
+      "count": 1,
+      "meaning": "Whole NPC catalog hash before the strict approved-dialogue projection"
+    }
+  ],
+  "baselineFailureQualifier": "40 direct hash assertion failures;4 negative-guard tests receive the NPC hash failure before reaching their expected row guard. All44 failure blocks contain exactly one of these known NPC hash pairs.",
+  "focused": {
+    "taskId": "SITE-R19-NPC-INTEGRATION",
+    "stage": "CANDIDATE_FOCUSED",
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/site-r19-npc-integration.test.js",
+      "tests/site-village-npc-dialogue.test.js"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 10.834809840998787,
+    "counts": {
+      "tests": 29,
+      "suites": 0,
+      "pass": 29,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "failedTitles": [],
+    "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r19-npc-integration/npc-integration-focused.tap",
+    "rawLogSha256": "198a0d5134f2a5a0895727bcd1c62028fd6d7343f9e2d3b52987da36f0b62099"
+  },
+  "affectedHistoricalConsumers": {
+    "taskId": "SITE-R19-NPC-INTEGRATION",
+    "stage": "CANDIDATE_HISTORICAL_CONSUMERS",
+    "command": [
+      "node",
+      "--test",
+      "--test-reporter=tap",
+      "tests/site-abyss-side-story-copy.test.js",
+      "tests/site-altar-side-story-copy.test.js",
+      "tests/site-battlefield-side-story-copy.test.js",
+      "tests/site-blackwolfking-portrait.test.js",
+      "tests/site-boss-portrait.test.js",
+      "tests/site-codex-entity-art.test.js",
+      "tests/site-ember-side-story-copy.test.js",
+      "tests/site-enemy-art-identity.test.js",
+      "tests/site-forest-side-story-copy.test.js",
+      "tests/site-forest-story-copy.test.js",
+      "tests/site-glacier-side-story-copy.test.js",
+      "tests/site-hydra-portrait.test.js",
+      "tests/site-mountain-side-story-copy.test.js",
+      "tests/site-mountain-story-copy.test.js",
+      "tests/site-npc-portrait.test.js",
+      "tests/site-npc-storyteller.test.js",
+      "tests/site-npc-tong-an.test.js",
+      "tests/site-quest-pins.test.js",
+      "tests/site-r15-browser-fixtures.test.js",
+      "tests/site-r16-side-integration.test.js",
+      "tests/site-r17-regional-side-integration.test.js",
+      "tests/site-r18-regional-side-integration.test.js",
+      "tests/site-sea-side-story-copy.test.js",
+      "tests/site-seven-chapter-copy.test.js",
+      "tests/site-shadow-side-story-copy.test.js",
+      "tests/site-valley-side-story-copy.test.js",
+      "tests/site-valley-story-copy.test.js",
+      "tests/site-village-side-story-copy.test.js",
+      "tests/site-village-story-copy.test.js"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 39.11105524300001,
+    "counts": {
+      "tests": 271,
+      "suites": 0,
+      "pass": 271,
+      "fail": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "todo": 0
+    },
+    "failedTitles": [],
+    "rawLog": "/workspace/scratch/1f6a0ee39d00/scope-audit/r19-npc-integration/historical-consumers-after.tap",
+    "rawLogSha256": "1d9ecb4e8ad59fe10e510858f4dbb94547daaf81d208deda520e9f63cd627699"
+  },
+  "candidateDisjointTestTotal": 300,
+  "lint": {
+    "command": [
+      "npm",
+      "run",
+      "lint"
+    ],
+    "exitCode": 0,
+    "durationSeconds": 76.04028416000074,
+    "output": "npm warn Unknown env config \"http-proxy\". This will stop working in the next major version of npm. See `npm help npmrc` for supported config options.\n\n> tu-tien-phi-thang@0.4.27 lint\n> node scripts/check-source.mjs\n\nSyntax checked 445 JavaScript modules; 1283 relative imports resolve.",
+    "rawLogSha256": "9b769ede119334609a9895182986628259ec6471512b2f178e88a9bc327ba12a"
+  },
+  "sourceFiles": [
+    {
+      "path": "tests/helpers/abyss-side-story-contract.js",
+      "bytes": 3130,
+      "sha256": "77b1385d5cd4a8efe5b7f18ead0eef21b6d81398ad67b5e0d66dc9cb84658e38",
+      "gitBlob": "4a996b18381fb905fa61054102e613e038b61402"
+    },
+    {
+      "path": "tests/helpers/altar-side-story-contract.js",
+      "bytes": 3131,
+      "sha256": "e818f0a5970b0dde6d5e80e7d7b0ea21ff55ce428e0a0445626fdc50fa57bc35",
+      "gitBlob": "302084fc0eb4941b7a242c4cd05bf9e26e8646b4"
+    },
+    {
+      "path": "tests/helpers/battlefield-side-story-contract.js",
+      "bytes": 3132,
+      "sha256": "d9b2b8233964944b08d4b54ea941be7b79161f3952f27a1e6cbc191c00f29ab1",
+      "gitBlob": "265f958f04da68d3d0d46adc970719ca2c0f1ebf"
+    },
+    {
+      "path": "tests/helpers/blackwolfking-art-contract.js",
+      "bytes": 3298,
+      "sha256": "94b937a15ece38df24b800113929906db42158b12de70f4e627ba5559313069c",
+      "gitBlob": "1add5b1b0832fac2d174d504255a7113ef2d2d00"
+    },
+    {
+      "path": "tests/helpers/combined-side-story-contract.js",
+      "bytes": 3780,
+      "sha256": "3270a2bff3caa9db36526ccdfc48b527d8d0c7d5bb6fe58d2b87b8201debbf3f",
+      "gitBlob": "4f9ed73ec03c75d0c7d77be6d991cb9df034d9db"
+    },
+    {
+      "path": "tests/helpers/ember-side-story-contract.js",
+      "bytes": 2988,
+      "sha256": "5720475f20f2d4b59b32d56b1613b42b0c503e486b44164a60b3d6724b6d0f37",
+      "gitBlob": "a4fc0ab76aa442380326ff74179e7579d0924d41"
+    },
+    {
+      "path": "tests/helpers/forest-side-story-contract.js",
+      "bytes": 2959,
+      "sha256": "a61a8cc60d44a4f7b402daa3524fcb4407768924dc9d6ad63510e893239d135a",
+      "gitBlob": "7850126a18f6cc84b13f4638539d35f63c2ca044"
+    },
+    {
+      "path": "tests/helpers/forest-story-contract.js",
+      "bytes": 2449,
+      "sha256": "2a4afcaa6a65d0a04cc0a1c743e5d9f2f352ed9cd9d60fb78456df9d8c78b34a",
+      "gitBlob": "9ef51077b3cf5884c96dbb037e43f018cb3041c2"
+    },
+    {
+      "path": "tests/helpers/glacier-side-story-contract.js",
+      "bytes": 3036,
+      "sha256": "196c8f6d91997b5db0d9b12ce230532e7503fc26ea21ff9e7d07ef1bad93c1a8",
+      "gitBlob": "d4b7ce55c33dea232926f21484dcdff36b1a149a"
+    },
+    {
+      "path": "tests/helpers/hydra-art-contract.js",
+      "bytes": 1931,
+      "sha256": "2491b827308b08c05e6564a786788ed41f45b1d04ad47b314db75449561c9a58",
+      "gitBlob": "e25b14ebdc6f57fa1d86d8f60f86a695516727f5"
+    },
+    {
+      "path": "tests/helpers/mountain-side-story-contract.js",
+      "bytes": 3060,
+      "sha256": "41128cda208f55cc206216c0759c00860421c70dfaffa2ef6297d0092989ff0f",
+      "gitBlob": "fc67b949d91c0a945c41ead4f09e54e79ea17de1"
+    },
+    {
+      "path": "tests/helpers/mountain-story-contract.js",
+      "bytes": 2474,
+      "sha256": "8113cce34f8661f74bf5500b144e90fb47a9fc5b074f955f269c51eacad5b24d",
+      "gitBlob": "637cae835560e780e335ca921fd9102dcf5197b3"
+    },
+    {
+      "path": "tests/helpers/r17-regional-side-contract.js",
+      "bytes": 3884,
+      "sha256": "7b820a8f533b7bd33b1ee53bdb899b33d82db1c566dc369ff9ce15eaf5ed6058",
+      "gitBlob": "0e03ee637d606441c661d40b1649ee005bd73ffd"
+    },
+    {
+      "path": "tests/helpers/r18-regional-side-contract.js",
+      "bytes": 4112,
+      "sha256": "8daca4e432809f9c2353fbe0af026100033c50d5b08031401d637bed5cc4b144",
+      "gitBlob": "f762bec44c708031c9af745e886145df2c660b10"
+    },
+    {
+      "path": "tests/helpers/sea-side-story-contract.js",
+      "bytes": 2940,
+      "sha256": "32647052a8aed41d78f6c131e3462d866f391bdc172320c25db9565a3656084d",
+      "gitBlob": "29d9e85decd00ba907416f6b197eb81f3ed92f68"
+    },
+    {
+      "path": "tests/helpers/seven-chapter-contract.js",
+      "bytes": 4290,
+      "sha256": "34b21117e25d3be52fea4e329423d1df0d2bebc2028186694501a9b01137e3ab",
+      "gitBlob": "d5ca280bc5a704752b531b8f5e254b683ca8dabd"
+    },
+    {
+      "path": "tests/helpers/shadow-side-story-contract.js",
+      "bytes": 3012,
+      "sha256": "4ee095a2b1def1a9d4d4bbba6923e58e0638c02f3c86f047591b27f80299319a",
+      "gitBlob": "58b5821b0a8b667cf7f1599b57fa674853440d67"
+    },
+    {
+      "path": "tests/helpers/valley-side-story-contract.js",
+      "bytes": 3012,
+      "sha256": "2cf3ca3c1057a4d6d99b5b8b85e57e0902b7aa0e837c9d6e78ed597e2a464923",
+      "gitBlob": "44a50f1f903e01fc52d91db74d56267fc021e350"
+    },
+    {
+      "path": "tests/helpers/valley-story-contract.js",
+      "bytes": 2498,
+      "sha256": "9c6fefec00a57c5cf2fda09db8c00c57a97dbfd6b7088286e196185a9cbab394",
+      "gitBlob": "10389d82a7717ef36bdf89176fd556a77ddd606f"
+    },
+    {
+      "path": "tests/helpers/village-side-story-contract.js",
+      "bytes": 2876,
+      "sha256": "ff7489ca63f75e48c63609172ffff23acf51c1c020d501be153716eb3846729b",
+      "gitBlob": "65fd01769c17a4237b76099de124dae8565bc71b"
+    },
+    {
+      "path": "tests/helpers/village-story-contract.js",
+      "bytes": 2689,
+      "sha256": "ff0bc2dd5c51fbbdbb8d1f4e4816765064a322f5f38c791d854d49f5d621079a",
+      "gitBlob": "fdcca23c1d39186e36156bc1bb3450d4335535bd"
+    },
+    {
+      "path": "tests/site-npc-tong-an.test.js",
+      "bytes": 8415,
+      "sha256": "3ebfa1498a831883904271fd1c0429e6d2044d0281629380640002155f06137c",
+      "gitBlob": "6d3fb753bd5c4130753c49abe53434224c453055"
+    },
+    {
+      "path": "tests/helpers/village-npc-dialogue-contract.js",
+      "bytes": 2911,
+      "sha256": "c261ea9d1bb6155d0e8ae002bc5dd8352ecabf9b4db89d3079dc89c837323de8",
+      "gitBlob": "96b0010e3ca4f64f4197ba61ae9295aab8eec733"
+    },
+    {
+      "path": "tests/site-r19-npc-integration.test.js",
+      "bytes": 6141,
+      "sha256": "5eab9421bcbfa43ccbb42b3207802737ae1980c1decaa3bd055b49ac458e0a6f",
+      "gitBlob": "ddb1880cd22e66ea8d2d4c0f224f6a8f5eaac8cc"
+    },
+    {
+      "path": "tests/site-village-npc-dialogue.test.js",
+      "bytes": 9340,
+      "sha256": "0e4d6d9447665fd227c67204dec581e29fae57bb16e4884ba57f5e6e3a7d13c8",
+      "gitBlob": "dca4b8f9c0067bb32d9013fc2d699f7597bae51a"
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 6582,
+      "sha256": "b390d5620ac18778f7b770ec7c5425d5e45ed8b511e41c5ae9a1dd06c7961465",
+      "gitBlob": "b2ad7e0deb0561e224c3d667a9be25bfd4bd50db"
+    },
+    {
+      "path": "dist/game/site-master/village-npc-dialogue.js",
+      "bytes": 2055,
+      "sha256": "450354c990c60fc32640e2ec2fb9fc8057d52487c853693d113fd7025eabc318",
+      "gitBlob": "d215ebbc41414b1567369723b229c677c4be8d34"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/master-v32/evidence/r19-npc-integration/CONSUMER_INVENTORY.json",
+      "bytes": 2690,
+      "sha256": "8d76835f0d5f9e775373626beda166e18fb0d6da4481f47e62460be7b489b9c9",
+      "gitBlob": "c659618786f1db90d15c46b31bbda2947c6dd7fa"
+    },
+    {
+      "path": "docs/master-v32/evidence/r19-npc-integration/HISTORICAL_CONSUMER_BASELINE.json",
+      "bytes": 7764,
+      "sha256": "70c007813caec4d05dd66f9c7a2e6ae9110482fda9d67d8508f6fcb1e052ad4b",
+      "gitBlob": "215629a4170cba8ec2c3fcb247de0f4945385d7d"
+    },
+    {
+      "path": "docs/master-v32/evidence/r19-npc-integration/INDEPENDENT_CATALOG_DELTA.json",
+      "bytes": 5535,
+      "sha256": "7f140b95228acad92d316a0bef0bccdf77d8ecbbe3fe63dcc294e5403057cad7",
+      "gitBlob": "47731eb95f48dab74c275ab6b7692cba3742cc2c"
+    },
+    {
+      "path": "docs/master-v32/evidence/r19-npc-integration/PRESERVATION_BINDING.json",
+      "bytes": 15431,
+      "sha256": "d29ac587120b2e00e76cb52b81ca0b298c1ab83a410924ed78f96f319726ac07",
+      "gitBlob": "9a9774ca0b7c377e14f90da92c8273858bb8ad25"
+    }
+  ],
+  "limits": {
+    "fullIntegrationSuite": "NOT_RUN_BY_THIS_COMPONENT; root owns combined R19 suite",
+    "actualBrowserIndexedDB": "PENDING root R19 validation; canonical component traces are strict memory-writer Node fixtures",
+    "ci": "NOT_RUN",
+    "released": false,
+    "other196NpcAuthorship": "NOT_CERTIFIED",
+    "historicalExpectedHashesChanged": false,
+    "historicalSnapshotBytesChanged": false,
+    "runtimeOutsideOriginalTwoFilesChanged": false,
+    "remoteMutationByThisTask": false,
+    "rawLogsTracked": false
+  }
+}
