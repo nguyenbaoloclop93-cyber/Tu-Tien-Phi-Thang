@@ -6,6 +6,7 @@ import {GOODS,GEAR,SLOTS,RARITIES} from '../game/items.js';
 import {AREAS,ENEMIES} from '../game/world.js';
 import {BALANCE,STRATEGIES,skillList,claim,log} from '../game/adventure.js';
 import {visit,startFarm,stopFarm,consume,setBattlePaused} from '../game/combat.js';
+import {setCombatDifficulty} from '../game/monster-profiles.js';
 import {findGear,cleanGear,salvageYield,saleValue,shopPrice,buy,dispose,sellStack,quickEquip,equip,unequipSlot,unequipAll,enhance} from '../game/equipment.js';
 import {trackMission} from '../game/missions.js';
 import {normalizeVitals} from '../game/stats.js';
@@ -98,6 +99,11 @@ export function adventureControls(api){
  });close();render();notify(message)}
  function remember(){setPref('bag041',JSON.stringify(Object.fromEntries(Object.entries(bagDefaults).map(([k,v])=>[k,ctx[k]??v]))))}
  return {handle,formIds,submit:(form)=>{const id=form.id,p=pending,d=new FormData(form);return ()=>submit(id,d,p)},change(input){
+  if(input.dataset.choice==='combatDifficulty'){
+   const id=input.value;
+   api.enqueue(async()=>{try{await mutate(c=>setCombatDifficulty(c,id));}finally{refresh();}});
+   return true;
+  }
   if(['packSize','targetPriority'].includes(input.dataset.choice)){const k=input.dataset.choice,value=input.value;api.enqueue(async()=>{await mutate(c=>{if(c.battle)throw Error('Hãy đợi trận kết thúc.');if(k==='packSize')c.journey[k]=Math.min(battlePackCap(c),Math.max(1,Math.trunc(Number(value))||1));else if(Object.hasOwn(priorities,value))c.journey[k]=value});refresh()});return true}
   if(input.dataset.bag||input.dataset.flag){if(input.dataset.bag)ctx[input.dataset.bag]=input.value;else{const flags=new Set((ctx.flags||'').split(',').filter(Boolean));if(input.checked)flags.add(input.dataset.flag);else flags.delete(input.dataset.flag);ctx.flags=[...flags].join(',')}ctx.bagPage=1;remember();refresh();return true}
   if(input.id==='replayrate'){ctx.speed=playbackRate(get(),input.value);setPref('speed',ctx.speed);runReplay(false);return true}

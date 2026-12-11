@@ -1,7 +1,7 @@
 {
   "application_version": "0.4.27",
   "save_version": 8,
-  "release_id": "0.4.27-dev-combat-expansion-001-breakthrough-ui",
+  "release_id": "0.4.27-dev-combat-expansion-001-encounter-profiles",
   "upstream_commit": "783f1c89a9573d199acda247ab352e025121b693",
   "recovered_commit": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
   "site_base_commit": "89f45f209d249941141a7fed73ecb0fa2028c831",
@@ -11,10 +11,10 @@
   "optimization_version": 6,
   "cultivation_ruleset": "beta-a69dd2d",
   "scope": "TTPT-COMBAT-EXPANSION-001 development checkpoint. Onboarding, cultivation, live battle UI and an opt-in, separately scoped DB3 with R22 snapshot and restore. Save8 and OPT6 are preserved.",
-  "runtime_sha256": "c350fb66095ae07a0e852a21353fb20c8477272321646405bc5885d8941a2b0b",
-  "prepared_at": "2026-12-11T21:13:59.916Z",
+  "runtime_sha256": "cbe773c0f2531d35b068d6acb4969c1f2358ac133492eabc2a8c9c1396c5c9e2",
+  "prepared_at": "2026-12-11T21:16:35.073Z",
   "pham_gioi_version": 1,
-  "previous_runtime_commit": "1c2822598d81ac926036b9316fdd3c3470a5b28a",
+  "previous_runtime_commit": "66375a7ba061923cb48da5a658ea839e72105cef",
   "supported_extensions": {
     "cultivationPills": 1,
     "story": 2,
@@ -30,7 +30,8 @@
     "ownerRuntime": 1,
     "battleMasterRules": 2,
     "breakthroughs": 1,
-    "combatEvents": 1
+    "combatEvents": 1,
+    "encounterProfile": 1
   },
   "beta_frozen": true,
   "status": "development_candidate",

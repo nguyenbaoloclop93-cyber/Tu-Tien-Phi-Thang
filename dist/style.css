@@ -1628,3 +1628,13 @@ html:not([data-gate=signin]) #enter-account,html:not([data-gate=unavailable]) #r
 
 /* Master shared action and owner presentation, including narrow screens. */
 .master-quick{display:flex;gap:16px;align-items:center;justify-content:space-between;flex-wrap:wrap}.master-quick strong{display:block;font-size:1.5rem;color:var(--gold)}.master-quick details{max-width:32rem}.master-filter{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}.master-owner-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}.master-owner-grid .panel{min-width:0}.master-quick .rowbuttons{min-width:0}.master-filter .btn,.master-quick .btn,.master-owner-grid .btn{min-height:44px}.detail-grid{overflow-wrap:anywhere}details>summary{min-height:44px;cursor:pointer;align-content:center}@media(max-width:420px){.master-quick>div{width:100%}.master-quick .rowbuttons{flex-wrap:wrap}.master-quick .btn{flex:1;white-space:normal}.mobile-nav span{font-size:10px}.master-owner-grid{grid-template-columns:1fr}}
+.encounter-quality{display:inline-block;font-weight:700;margin-inline:.35rem;padding:.14rem .45rem;border:1px solid currentColor;border-radius:1rem;color:#f5f4ee}
+.encounter-quality[data-quality=jade]{color:#87dfad}
+.encounter-quality[data-quality=blue]{color:#8fcbff}
+.encounter-quality[data-quality=purple]{color:#c8a9f2}
+.encounter-quality[data-quality=orange]{color:#ffb575}
+.encounter-quality[data-quality=red]{color:#ff9792}
+.encounter-quality[data-quality=gold]{color:#efd38b}
+.encounter-quality[data-quality=pink]{color:#f8a8e4}
+.encounter-quality[data-quality=rainbow]{color:#f5f4ee;border-color:#eaa9df;box-shadow:0 0 0 1px #7edbbe inset}
+.encounter-tools>p{margin:.25rem 0}

@@ -76,3 +76,16 @@ Giai đoạn 1 hoàn thành việc đối chiếu. Cột tại cdedc63 là mốc
 | Bảng trận, chiến lợi phẩm và điều khiển | PARTIAL | Thêm sát thương gây/nhận, bạo kích, né, nút đan cơ bản và đường vào túi cho kho mở rộng. Biên nhận, hiệu suất và điều khiển kỹ năng thủ công còn thiếu. |
 
 - 41 bài kiểm thử đột phá, hiển thị tu luyện và chiến đấu mục tiêu đạt.
+- Hồi quy cục bộ 1.863/1.863, build và 8.978 kiểm tra Worker đạt. Runtime SHA-256 `c350fb66095ae07a0e852a21353fb20c8477272321646405bc5885d8941a2b0b`. [CI cho checkpoint giai đoạn 3](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48877091237).
+
+## Giai đoạn 4 — Phẩm chất và độ khó
+
+| Yêu cầu cập nhật | Trạng thái | Bằng chứng |
+| --- | --- | --- |
+| Chín phẩm chất và tám độ khó | COMPLETED | Bảng dữ liệu theo Master Prompt. Độ khó và phẩm chất được chốt một lần bằng RNG trận, lưu trong biên nhận model 2. Phẩm chất độc lập với vai trò sẵn có. |
+| Trọng số và bảo vệ tân thủ | COMPLETED | Lọc theo cảnh giới, khu vực và độ khó; vai trò và chỉ số khám phá tác động trọng số. Thanh Vân Thôn giới hạn ở Phàm cấp. Giao diện hiển thị xác suất sau chuẩn hóa. |
+| Giới hạn hệ số | COMPLETED | Dùng phần tăng cộng dồn, trần HP 32×, công kích 9×, phòng ngự 3,5×, thưởng 32×. Giữ trường hệ số legacy để bộ đọc Save8 hiện tại nhận biết đúng hợp đồng. |
+| Cơ chế và chủng loại | PARTIAL | Quái từ Địa cấp có chuyển pha. Khiên, suy yếu và cường công đi qua engine hiện hành. Danh mục 300 quái cũ được giữ. Chưa đủ 12 chủng loại phân biệt, nhóm vật liệu riêng và phân loại Boss đầy đủ. |
+| Phần thưởng, độc quyền và cân bằng dài hạn | PARTIAL | Công thức xác suất và linh thạch dùng hệ số đã chốt. Chưa đủ đồ độc quyền, nhiều lượt rơi và đối chiếu kinh tế tại các mốc dài hạn. |
+
+- Kiểm thử phân biệt hồ sơ quái với cấp và vai trò, kiểm tra giới hạn tân thủ, đủ chín phẩm, replay theo RNG, giữ hồ sơ khi tải lại/rút lui, từ chối đổi giữa trận và dữ liệu ngoài phạm vi.

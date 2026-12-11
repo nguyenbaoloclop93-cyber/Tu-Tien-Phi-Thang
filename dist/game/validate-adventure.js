@@ -12,6 +12,7 @@ import {GEAR,GOODS,EQUIP_SLOTS} from './items.js';
 import {AREAS,ENEMIES} from './world.js';
 import {BALANCE,SKILLS,EFFECTS,STRATEGIES,achievements,skillList} from './adventure.js';
 import {validProgressBattleEvidence} from './pham-gioi/progress.js';
+import {validCombatDifficulty,validEncounterProfile} from './monster-profiles.js';
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
 const num=(v,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isFinite(v)&&v>=lo&&v<=hi;
 const int=(v,lo=0,hi=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&num(v,lo,hi);
@@ -40,6 +41,8 @@ function strategy(s,c){const skills=skillList(c);return obj(s)&&['hp','mp','retr
 export function validAdventure(c){
  const j=c.journey;if(!validBattleProgress(c)||!obj(j)||!key(AREAS,j.area)||!Array.isArray(j.gear)||j.gear.length>BALANCE.gearLimit+30||!int(j.serial)||!int(j.mp)||!int(j.mpCarry,0,1249)||!int(j.fights)||!dec(j.earned)||!dec(j.rewardQi)||!int(j.bestRarity,-1,9)||!int(j.bestPlus,0,50)||!text(j.latestRare)||!Array.isArray(j.claimed)||!j.claimed.every(k=>achievements.some(a=>a.id===k))||new Set(j.claimed).size!==j.claimed.length)return false;
  const gemIds=new Set(['ruby','sapphire','jadeGem','amber','amethyst','obsidian']);
+ if(j.combatDifficulty!==undefined&&!validCombatDifficulty(j.combatDifficulty))return false;
+ if(j.lastFight?.encounterProfile!==undefined&&!validEncounterProfile(j.lastFight.encounterProfile))return false;
  const affixKeys=new Set(['crit','pierce','accuracy','statusResist','leech','dodge','elemental','critDamage','resist']);
  const ids=new Set();for(const g of j.gear){
   if(!obj(g)||typeof g.uid!=='string'||!/^g[1-9]\d{0,14}$/.test(g.uid)||Number(g.uid.slice(1))>j.serial||ids.has(g.uid)||!key(GEAR,g.base)||!int(g.rarity,0,9)||!int(g.level,1,41)||!int(g.plus,0,50)||!bool(g.locked)||!bool(g.protected)||!int(g.at)||!text(g.source)||!entries(g.affix,(k,v)=>affixKeys.has(k)&&num(v,0,.35))||Object.keys(g.affix).length>4)return false;
@@ -66,6 +69,7 @@ function validSquad(b,c){
  return b.squad.every((u,i)=>obj(u)&&u.slot===i&&key(ENEMIES,u.id)&&ENEMIES[u.id].area===ENEMIES[b.id].area&&key(roles,u.role)&&actor(u.actor)&&int(u.ready,0,BALANCE.timeout+20000)&&bool(u.dormant)&&bool(u.boss)&&int(u.phase,1,2)&&(!u.actor.hp||u.dormant||u.ready>b.elapsed))&&b.squad[0].id===b.id&&b.squad.some(u=>!u.dormant&&u.actor.hp>0)&&b.nextE===Math.min(...b.squad.filter(u=>!u.dormant&&u.actor.hp).map(u=>u.ready))&&b.squad[b.focus].actor.hp===b.e?.hp;
 }
 export function validBattle(b,c){
+ if(b?.encounterProfile!==undefined&&(!validEncounterProfile(b.encounterProfile)||!b.receipt||b.encounterProfile.difficulty!==c.journey.combatDifficulty))return false;
  if(b?.paused!==undefined&&(b.model!==2||b.paused!==true||!b.receipt))return false;
  if(!obj(b)||!validMasterSkillBattle(b,c,actor)||!validBattleProgress(c)||(b.masterRules!==undefined&&![1,2].includes(b.masterRules))||!validDamageSources(b)||!validCombatObservations(b)||!validCombatEvents(b.combatEvents,b)||!validProgressBattleEvidence(b.progressEvidence))return false;
  if(b.manualFocus!==undefined&&(!b.squad||!int(b.manualFocus,0,b.squad.length-1)))return false;
