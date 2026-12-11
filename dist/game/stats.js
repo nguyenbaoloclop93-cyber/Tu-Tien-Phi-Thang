@@ -47,7 +47,17 @@ export function stats(c,at=c.lastAt){
  const mul=(k)=>(sys[k]||0)+(comp[k]||0)+(syn[k]||0)+(cod[k]||0);
  v.hp*=1+mul('hpMul');v.atk*=1+mul('atkMul');v.def*=1+mul('defMul');v.mana*=1+mul('manaMul');v.speed*=1+mul('speedMul');v.rate*=1+mul('rateMul');
  v.crit+=mul('crit');v.critDamage+=mul('critDamage');v.pierce+=mul('pierce');v.resist+=mul('resist');v.statusResist+=mul('statusResist');v.dodge+=mul('dodge');v.accuracy+=mul('accuracy');v.regen+=mul('regen');v.elemental+=mul('elemental');v.leech+=mul('leech');
+ // R4 foundation attributes: only explicit master sources, no duplicated legacy contributions.
+ Object.assign(v,{physique:0,constitution:0,perception:0,agility:0});
  Object.assign(v,applyCharacterModifiers(c,v,{now:at}));
+ for(const [source,target] of [['physique','hp'],['constitution','def'],['perception','accuracy'],['agility','speed']]){
+  v[source]=clip(v[source],0,.5);
+  if(v[source]){
+   const next=v[target]*(1+v[source]);
+   if(!Number.isFinite(next)||Math.abs(next)>Number.MAX_SAFE_INTEGER)throw Error('Thuộc tính nền vượt miền số an toàn.');
+   v[target]=next;
+  }
+ }
  const totalRateBonus=mul('rateMul');
  if(c.stage>0){const reference=referenceRate(Math.max(c.legacyStatFloor || 0,statPosition(c.stage,c.realmLevel)));v.rate=clip(v.rate,reference*.4,reference*(2.25+Math.min(6,totalRateBonus)))}
  for(const k of ['hp','mana','atk','def','speed'])v[k]=Math.max(1,Math.round(v[k]));

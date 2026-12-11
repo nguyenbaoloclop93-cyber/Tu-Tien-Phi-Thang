@@ -1,0 +1,2 @@
+# R4 A01 — foundation consumers
+Base: ddff7f84af34116ff7c749f98e87421b597e8220. Four bounded fractional inputs (0–50% each) consume the existing explicit Master ledger. HP, DEF, accuracy and speed retain their existing caps. Save V8/DB3 unchanged. No new player acquisition or automatic grant. 281 other definitions remain deferred. Evidence pending CI on this candidate. Browser, full balance and Site integration remain open.

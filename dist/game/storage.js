@@ -58,7 +58,7 @@ function validMasterRuntime(c){
  if(x!==undefined&&(!obj(x)||x.version!==1||x.carryScale!==100000))return false;
  if(c.master!==undefined){
   if(!obj(c.master)||c.master.version!==1)return false;
-  try{aggregateModifiers({rate:1,stamina:1,spirit:1,hp:1,mana:1,atk:1,def:1,speed:1,accuracy:0,dodge:0,crit:0,critDamage:1,pierce:0,resist:0,leech:0,regen:0,statusResist:0,elemental:0},c.master.modifiers||[],{now:c.lastAt});}catch{return false;}
+  try{aggregateModifiers({rate:1,stamina:1,spirit:1,hp:1,mana:1,atk:1,def:1,speed:1,accuracy:0,dodge:0,crit:0,critDamage:1,pierce:0,resist:0,leech:0,regen:0,statusResist:0,elemental:0,physique:0,constitution:0,perception:0,agility:0},c.master.modifiers||[],{now:c.lastAt});}catch{return false;}
  }
  return true;
 }

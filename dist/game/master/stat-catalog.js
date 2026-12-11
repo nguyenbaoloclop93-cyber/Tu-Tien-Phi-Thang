@@ -56,9 +56,9 @@ export const STAT_CATALOG = Object.freeze([
     "unit": "%",
     "proposedLimit": "0..50%",
     "target": "hp",
-    "consumer": null,
-    "status": "deferred_consumer",
-    "ownerType": null
+    "consumer": "physique",
+    "status": "derived_consumer",
+    "ownerType": "character"
   },
   {
     "ordinal": 6,
@@ -68,9 +68,9 @@ export const STAT_CATALOG = Object.freeze([
     "unit": "%",
     "proposedLimit": "0..50%",
     "target": "def",
-    "consumer": null,
-    "status": "deferred_consumer",
-    "ownerType": null
+    "consumer": "constitution",
+    "status": "derived_consumer",
+    "ownerType": "character"
   },
   {
     "ordinal": 7,
@@ -80,9 +80,9 @@ export const STAT_CATALOG = Object.freeze([
     "unit": "%",
     "proposedLimit": "0..50%",
     "target": "accuracy",
-    "consumer": null,
-    "status": "deferred_consumer",
-    "ownerType": null
+    "consumer": "perception",
+    "status": "derived_consumer",
+    "ownerType": "character"
   },
   {
     "ordinal": 8,
@@ -104,9 +104,9 @@ export const STAT_CATALOG = Object.freeze([
     "unit": "%",
     "proposedLimit": "0..50%",
     "target": "speed",
-    "consumer": null,
-    "status": "deferred_consumer",
-    "ownerType": null
+    "consumer": "agility",
+    "status": "derived_consumer",
+    "ownerType": "character"
   },
   {
     "ordinal": 10,

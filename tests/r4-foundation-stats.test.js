@@ -1,0 +1,30 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {createCharacter} from '../dist/game/engine.js';
+import {stats} from '../dist/game/stats.js';
+import {statDetails,nextModifierBoundary} from '../dist/game/master/modifiers.js';
+import {readSave,DATABASE_VERSION} from '../dist/game/storage.js';
+import {SAVE_VERSION} from '../dist/game/data.js';
+import {startBattle} from '../dist/game/combat.js';
+const T=1760000000000;
+const make=()=>createCharacter({name:'Kiểm tra căn cơ',avatar:'kiem',gender:'Nam',root:'kim',body:'pham',origin:'pham',talent:'kiem',difficulty:'normal',seed:'r4-foundation-qa'},T);
+const row=(id,value,source=id,extra={})=>({origin:'master',sourceId:'r4-qa:'+source,targetId:'character',statId:id,operation:'add',value,scope:'permanent',...extra});
+test('four foundation consumers affect real HP, DEF, accuracy and speed with independent caps',()=>{
+ const c=make(),s=stats(c);
+ c.master={version:1,modifiers:[row('physique',.25),row('constitution',.3),row('perception',.2),row('agility',.5)]};
+ const v=stats(c);
+ assert.equal(v.hp,Math.round(s.hp*1.25));assert.equal(v.def,Math.round(s.def*1.3));assert.equal(v.speed,Math.round(s.speed*1.5));
+ assert.ok(Math.abs(v.accuracy-Math.min(1.35,s.accuracy*1.2))<1e-12);
+ assert.equal(v.atk,s.atk);assert.equal(v.rate,s.rate);assert.equal(statDetails(v).find(x=>x.id==='physique').value,.25);
+ c.master.modifiers.push(row('physique',1,'other'));assert.equal(stats(c).physique,.5);assert.equal(stats(c).hp,Math.round(s.hp*1.5));
+ c.master.modifiers=[row('physique',-.4)];assert.equal(stats(c).hp,s.hp);
+});
+test('foundation modifiers deduplicate, expire, preserve legacy save fields and reach battle snapshots',()=>{
+ const c=make(),s=stats(c),r=row('physique',.3,'timed',{scope:'combat',expiry:T+5000});
+ c.master={version:1,modifiers:[r,r,row('agility',.3,'wrong-owner',{targetId:'beast:a'})]};
+ assert.equal(stats(c,T).hp,Math.round(s.hp*1.3));assert.equal(stats(c,T+5000).hp,s.hp);assert.equal(stats(c,T).speed,s.speed);
+ assert.equal(nextModifierBoundary(c,T),5000);
+ c.extensions={vendor:{keep:true}};const original=JSON.stringify(c),copy=readSave(JSON.parse(original));
+ assert.equal(copy.saveVersion,8);assert.equal(SAVE_VERSION,8);assert.equal(DATABASE_VERSION,3);assert.deepEqual(copy.extensions,c.extensions);assert.equal(JSON.stringify(c),original);
+ startBattle(copy,'wolf',T);assert.equal(copy.battle.p.s.hp,stats(copy,T).hp);
+});

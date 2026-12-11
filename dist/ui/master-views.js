@@ -123,7 +123,7 @@ export function masterControls({get,mutate,refresh,show,close,notify,enqueue}){
    const r=await mutate(v=>useCultivationPill(v,pillId,grade,{transactionId,expectedRevision:revision}));if(!r.ok)throw Error(r.message);notify('Đã dùng linh đan.');
   }else if(name==='masterStats'){
    const rows=statDetails(stats(c)).filter(x=>x.value!==null);
-   show('<div class="dialoghead"><h2>Thuộc tính đang hoạt động</h2>'+button('close','Đóng')+'</div><dl class="details">'+rows.map(x=>'<div><dt>'+esc(x.nameVi)+'</dt><dd>'+fmt(x.value)+' '+esc(x.unit)+'</dd></div>').join('')+'</dl>','masterStats');
+   show('<div class="dialoghead"><h2>Thuộc tính đang hoạt động</h2>'+button('close','Đóng')+'</div><dl class="details">'+rows.map(x=>'<div><dt>'+esc(x.nameVi)+'</dt><dd>'+fmt(x.status==='derived_consumer'&&x.unit==='%'?x.value*100:x.value)+' '+esc(x.unit)+'</dd></div>').join('')+'</dl>','masterStats');
   }else if(name==='masterPower'){
    notify('Đang chạy diễn võ…');await new Promise(resolve=>setTimeout(resolve,0));
    const r=shadowPower(c),temp=shadowPower(c,{includeTemporary:true});
