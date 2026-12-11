@@ -4,6 +4,8 @@ import {log} from './adventure.js';
 import {ensureMissions} from './missions.js';
 import {economicFrame,recordEconomicTransition} from './pham-gioi/economy-observations.js';
 import {observeWorkflowProgress,quarantineWorkflowSamples,rebaseWorkflowObservation} from './pham-gioi/workflow-policy.js';
+import {rewardFrame,settleRewardOverflow} from './reward-settlement.js';
+import {syncGrades} from './trades/effects.js';
 const sliceMs=5*60000;
 function merge(a,b){
  if(!b)return a;if(!a)return structuredClone(b);
@@ -46,7 +48,9 @@ export async function settleSlot(edit,id,now,forceOffline,action){
     skipped=elapsed-credit;
     c.lastAt=now-credit;if(skipped)rebaseWorkflowObservation(c,c.lastAt,'Khoảng vượt trần ngoại tuyến không được quan sát');end=Math.min(now,c.lastAt+sliceMs);
    }
+   const beforeRewards=rewardFrame(c);
    const harvest=advance(c,end,offline,offline);
+   if(beforeRewards){syncGrades(c);settleRewardOverflow(c,beforeRewards);}
    if(harvest){
     const aggregate=merge(prior?.report||null,harvest);
     aggregate.elapsed+=skipped;

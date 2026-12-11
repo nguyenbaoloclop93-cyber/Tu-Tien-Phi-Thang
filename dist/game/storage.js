@@ -14,6 +14,7 @@ import {validDao,validDaoFight} from './validate-dao.js';
 import {newDao} from './dao-state.js';
 import {newJourney} from './adventure.js';
 import {validAdventure,validBattle} from './validate-adventure.js';
+import {settleRewardOverflow} from './reward-settlement.js';
 import {validSystems} from './systems.js';
 import {validCompanions} from './companions.js';
 import {validCodex} from './codex.js';
@@ -378,6 +379,7 @@ export async function editSlot(id, change, options = {}) {
             if (c.id !== id) throw Error('Sai mã ô lưu.');
             if (c.saveVersion !== SAVE_VERSION) throw Error('Thao tác chơi không thể thay đổi phiên bản dữ liệu.');
             c.gameVersion = VERSION; syncGrades(c);
+            settleRewardOverflow(c,before);
             // Commit the supported policy marker atomically with the action.
             // Older Site readers refuse a policy marker newer than they support.
             ensureOptimization(c,c.lastAt);

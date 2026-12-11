@@ -18,6 +18,7 @@ import {cultivationTarget} from './realm-level.js';
 import {reconcileStory} from './site-master/story.js';
 import {masterBonuses,masterBonus,statBucket,setMasterClock,clearMasterClock} from './site-master/stat-runtime.js';
 import {nextOwnerBoundary} from './site-master/companion-development.js';
+import {rewardsHeld} from './bag-space.js';
 import {nextModifierBoundary} from './site-master/modifiers.js';
 import {nextMasterAuto,tickMasterAuto} from './site-master/actions.js';
 import {CULTIVATION_PILL_BY_ID} from './cultivation-pill-catalog.js';
@@ -543,15 +544,19 @@ function advanceInternal(c, now = Date.now(), offline = false, reportSlice = fal
   // Legacy paid automation yields to the shared budget while the manager runs.
   // The player's stored switches are preserved for when they turn it off again.
   function managedTick(fn){
-    if(!c.masterOps?.auto.enabled&&!c.optimization.automation.enabled&&!c.phamGioi?.resources?.production?.enabled&&!c.phamGioi?.resources?.daoPlanner?.enabled)return fn();
+    if(!rewardsHeld(c)&&!c.masterOps?.auto.enabled&&!c.optimization.automation.enabled&&!c.phamGioi?.resources?.production?.enabled&&!c.phamGioi?.resources?.daoPlanner?.enabled)return fn();
     const auto=c.dao.auto,keys=['pages','meridian','foundation','calm','insight'],saved=Object.fromEntries(keys.map(k=>[k,auto[k]])),tradeEnabled=c.trades.auto.enabled;
     for(const k of keys)auto[k]=false;c.trades.auto.enabled=false;
     try{return fn();}finally{Object.assign(auto,saved);c.trades.auto.enabled=tradeEnabled;}
   }
   while(rest>0){
-    const t=now-rest,f=j.farm,autoAt=nextAutomationAt(c,t,offline),productionAt=nextProductionGoalAt(c,t,offline),daoAt=nextDaoPlanAt(c,t,offline),sweepAt=nextTowerSweepEvent(c,t,offline)??Infinity;
+    const held=rewardsHeld(c);
+    const t=now-rest,f=j.farm,autoAt=held?Infinity:nextAutomationAt(c,t,offline),
+      productionAt=held?Infinity:nextProductionGoalAt(c,t,offline),
+      daoAt=held?Infinity:nextDaoPlanAt(c,t,offline),
+      sweepAt=held?Infinity:nextTowerSweepEvent(c,t,offline)??Infinity;
     setMasterClock(c,t);
-    const masterAt=nextMasterAuto(c,t);
+    const masterAt=held?Infinity:nextMasterAuto(c,t);
     if(masterAt<=0){masterAuto(t);continue;}
     if(autoAt<=t){automate(t);continue;}
     if(productionAt<=t){production(t);continue;}
@@ -621,13 +626,15 @@ function advanceInternal(c, now = Date.now(), offline = false, reportSlice = fal
   ensureMissions(c,now);
   c.worldMs += ms;
   setMasterClock(c,now);
-  masterAuto(now);
-  automate(now);
-  production(now);
-  daoPlan(now);
+  if(!rewardsHeld(c)){
+    masterAuto(now);
+    automate(now);
+    production(now);
+    daoPlan(now);
+  }
   settleTower(c,now);
   settleChallenges(c,now);
-  sweep(now);
+  if(!rewardsHeld(c))sweep(now);
   settleProgress(c,now);
   if(c.missions?.story)reconcileStory(c,now);
   observeWorkflowProgress(c,now,{offline});

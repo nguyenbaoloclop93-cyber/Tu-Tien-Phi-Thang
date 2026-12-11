@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-dev-combat-expansion-001-economic-tuning';
+const RELEASE = '0.4.27-dev-ttpt-final-rewards';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",
@@ -89,6 +89,7 @@ const ASSETS = [
   "./game/pham-gioi/workflows.js",
   "./game/qi-ledger.js",
   "./game/realm-level.js",
+  "./game/reward-settlement.js",
   "./game/rollback-storage.js",
   "./game/save-session.js",
   "./game/scrolls.js",

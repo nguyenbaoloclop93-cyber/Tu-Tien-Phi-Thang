@@ -13,7 +13,7 @@ import {AREAS,ENEMIES} from './world.js';
 import {BALANCE,SKILLS,EFFECTS,STRATEGIES,achievements,skillList} from './adventure.js';
 import {validProgressBattleEvidence} from './pham-gioi/progress.js';
 import {validCombatDifficulty,validEncounterProfile} from './monster-profiles.js';
-import {MAX_BAG_SPACE,validBagSpace} from './bag-space.js';
+import {allHeldLoot,MAX_BAG_SPACE,validBagSpace} from './bag-space.js';
 import {MAX_EXTRA_DRAWS,PITY_LIMIT} from './encounter-rewards.js';
 import {validHuntJournal} from './hunt-journal.js';
 const obj=v=>v&&typeof v==='object'&&!Array.isArray(v);
@@ -51,8 +51,9 @@ export function validAdventure(c){
  if(j.lastFight?.loot?.pity!==undefined&&!['guaranteed','rare','progress'].includes(j.lastFight.loot.pity))return false;
  if(j.lastFight?.encounterProfile!==undefined&&!validEncounterProfile(j.lastFight.encounterProfile))return false;
  const affixKeys=new Set(['crit','pierce','accuracy','statusResist','leech','dodge','elemental','critDamage','resist']);
- const parkedGearIds=new Set((j.pendingLoot||[]).filter(row=>row.kind==='gear').map(row=>row.gear.uid));
- const ids=new Set();for(const g of [...j.gear,...(j.pendingLoot||[]).filter(row=>row.kind==='gear').map(row=>row.gear)]){
+ const heldGear=allHeldLoot(j).filter(row=>row.kind==='gear').map(row=>row.gear);
+ const parkedGearIds=new Set(heldGear.map(gear=>gear.uid));
+ const ids=new Set();for(const g of [...j.gear,...heldGear]){
   if(!obj(g)||typeof g.uid!=='string'||!/^g[1-9]\d{0,14}$/.test(g.uid)||Number(g.uid.slice(1))>j.serial||ids.has(g.uid)||!key(GEAR,g.base)||!int(g.rarity,0,9)||!int(g.level,1,41)||!int(g.plus,0,50)||!bool(g.locked)||!bool(g.protected)||!int(g.at)||!text(g.source)||!entries(g.affix,(k,v)=>affixKeys.has(k)&&num(v,0,.35))||Object.keys(g.affix).length>4)return false;
   if(g.refine!==undefined&&!int(g.refine,0,25))return false;
   if(g.gems!==undefined&&(!Array.isArray(g.gems)||g.gems.length>3||!g.gems.every(gm=>obj(gm)&&gemIds.has(gm.id)&&int(gm.tier,1,5))))return false;

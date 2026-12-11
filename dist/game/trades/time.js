@@ -8,6 +8,7 @@ import {nurture} from './artisan.js';
 import {masterBonus} from '../site-master/stat-runtime.js';
 import {favorite} from '../bag.js';
 import {resourceCostReason} from '../pham-gioi/resources.js';
+import {rewardsHeld} from '../bag-space.js';
 export const AUTOMATIONS={claim:'Nhận sản phẩm',harvest:'Thu hoạch',plant:'Gieo hạt',gather:'Khai thác',fuel:'Nạp trận',buy:'Mua nguyên liệu',order:'Giao đơn',craft:'Xếp mẻ'};
 export function configureAuto(c,{actions,budget,reserve,target,recipe,enabled}){
  need(Array.isArray(actions)&&actions.length===new Set(actions).size&&actions.every(k=>Object.hasOwn(AUTOMATIONS,k))&&integer(budget,0,1000000)&&integer(reserve,0,1000000)&&integer(target,1,20)&&(!recipe||c.trades.learned[recipe])&&typeof enabled==='boolean','Thiết lập tự động không hợp lệ.');
@@ -47,9 +48,9 @@ function automation(c){
 }
 const weight=offline=>offline?4:5;
 export function boundary(c,offline){
- const p=c.trades,z=currentJob(c),left=[];
- if(z&&!(z.mode==='active'&&(c.dao.study||p.mine)))left.push(z.left);
- if(p.mine?.left)left.push(p.mine.left);
+ const p=c.trades,z=currentJob(c),left=[],held=rewardsHeld(c);
+ if(!held&&z&&!(z.mode==='active'&&(c.dao.study||p.mine)))left.push(z.left);
+ if(!held&&p.mine?.left)left.push(p.mine.left);
  if(p.array?.active)left.push(p.array.fuel);
  if(p.poison>0||p.auto.enabled||p.relic||tradeBonus(c,'calm')||tradeBonus(c,'soul')||tradeBonus(c,'mana'))left.push(60000-p.clock%60000);
  for(const b of Object.values(p.boosts))if(b.until>p.clock)left.push(b.until-p.clock);
@@ -58,8 +59,11 @@ export function boundary(c,offline){
 export function tickTrades(c,elapsed,offline){
  if(!elapsed)return;const p=c.trades,weighted=elapsed*weight(offline)+(p.carry||0),ms=Math.floor(weighted/5);
  p.carry=weighted%5;if(!ms)return;
- const old=p.clock;p.clock+=ms;stepJob(c,ms);
- if(p.mine){p.mine.left=Math.max(0,p.mine.left-ms);if(!p.mine.left)finishGather(c)}
+ const old=p.clock,held=rewardsHeld(c);p.clock+=ms;
+ if(!held){
+  stepJob(c,ms);
+  if(p.mine){p.mine.left=Math.max(0,p.mine.left-ms);if(!p.mine.left)finishGather(c)}
+ }
  for(const f of p.field)if(f)f.age=Math.min(f.ms*128,f.age+ms*(f.water?2:1));
  if(p.egg?.incubating)p.egg.left=Math.max(0,p.egg.left-ms);
  const minutes=Math.floor(p.clock/60000)-Math.floor(old/60000);
@@ -72,5 +76,5 @@ export function tickTrades(c,elapsed,offline){
  }
  if(p.array?.active){p.array.fuel=Math.max(0,p.array.fuel-ms);if(!p.array.fuel){p.array.active=false;count(c,'formation');awardXP(c,'formation',4)}}
  settleAuctions(c);
- if(minutes&&p.auto.enabled)automation(c);
+ if(minutes&&p.auto.enabled&&!held)automation(c);
 }

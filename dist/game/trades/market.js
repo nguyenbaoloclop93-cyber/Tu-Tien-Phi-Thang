@@ -1,5 +1,6 @@
 import {difficulty} from '../data.js';
 import {professionBonus} from '../site-master/economy.js';
+import {bagEnabled,ensurePurchaseRoom,receivePurchaseStack} from '../bag-space.js';
 import {catalog,groups,GUILDS,ORDERS,TROPHIES,TREASURES,one,HERBS,ORES} from './catalog.js';
 import {spend,credit,record,take,give,unit,nextMark,count,awardXP,sample,integer,requireGame as need} from './state.js';
 export const PERIOD=600000;
@@ -38,7 +39,16 @@ export function trade(c,guild,id,n,selling=false,expected=null){
   take(c,id,n);credit(c,total);record(c,'sale',catalog[id].name,total);
   if(crafted){if(m.favor?.day!==q.day)m.favor={day:q.day,ids:[]};if(m.favor.ids.length<5&&!m.favor.ids.includes(id)){m.favor.ids.push(id);m.rep=Math.min(9999,m.rep+1)}}
  }
- else{need(offerList(c,guild).some(x=>x.id===id)&&q.stock>=n,'Thương hội đã hết hàng.');spend(c,q.cost*n);give(c,id,n,catalog[id].marketGrade??null);const old=m.stock[q.key];m.stock[q.key]={day:q.day,used:(old?.day===q.day?old.used:0)+n};record(c,'purchase',catalog[id].name,-q.cost*n)}
+ else{
+  need(offerList(c,guild).some(x=>x.id===id)&&q.stock>=n,'Thương hội đã hết hàng.');
+  const grade=catalog[id].marketGrade??null;
+  ensurePurchaseRoom(c,'stack',id,n,grade);
+  spend(c,q.cost*n);
+  if(bagEnabled(c))receivePurchaseStack(c,id,n,c.lastAt,'Thương hội',grade);
+  else give(c,id,n,grade);
+  const old=m.stock[q.key];m.stock[q.key]={day:q.day,used:(old?.day===q.day?old.used:0)+n};
+  record(c,'purchase',catalog[id].name,-q.cost*n);
+ }
  count(c,'trade');
 }
 export function openOrders(c,guild){return ORDERS.filter(o=>o.guild===guild&&groups[o.category][o.index]?.stage<=c.stage&&c.stage>=one(GUILDS,guild).stage)}
@@ -62,6 +72,7 @@ export function bid(c,n,expected){const m=c.trades.market,q=auctionQuote(c);
  need(expected===q.id&&integer(n,q.minimum,10000000),'Giá đặt hoặc phiên đấu không hợp lệ.');
  const a=m.auctions.find(x=>x.id===q.id);
  need(!a||a.status==='OPEN'&&n>a.escrow,'Đã đặt mức giá này hoặc phiên đã kết thúc.');
+ ensurePurchaseRoom(c,'stack',q.item,1);
  const diff=n-(a?.escrow||0);spend(c,diff);
  if(a)a.escrow=n;else{trim(c);m.auctions.push({...q,type:'buy',status:'OPEN',escrow:n,quantity:1})}
  record(c,'escrow',catalog[q.item].name,-diff);

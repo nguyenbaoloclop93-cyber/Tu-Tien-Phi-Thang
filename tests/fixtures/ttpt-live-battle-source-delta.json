@@ -1,6 +1,22 @@
 {
   "dist/game/engine.js": [
     {
+      "current": "import {nextOwnerBoundary} from './site-master/companion-development.js';\nimport {rewardsHeld} from './bag-space.js';\nimport {nextModifierBoundary} from './site-master/modifiers.js';\n",
+      "previous": "import {nextOwnerBoundary} from './site-master/companion-development.js';\nimport {nextModifierBoundary} from './site-master/modifiers.js';\n"
+    },
+    {
+      "current": "  function managedTick(fn){\n    if(!rewardsHeld(c)&&!c.masterOps?.auto.enabled&&!c.optimization.automation.enabled&&!c.phamGioi?.resources?.production?.enabled&&!c.phamGioi?.resources?.daoPlanner?.enabled)return fn();\n    const auto=c.dao.auto,keys=['pages','meridian','foundation','calm','insight'],saved=Object.fromEntries(keys.map(k=>[k,auto[k]])),tradeEnabled=c.trades.auto.enabled;\n",
+      "previous": "  function managedTick(fn){\n    if(!c.masterOps?.auto.enabled&&!c.optimization.automation.enabled&&!c.phamGioi?.resources?.production?.enabled&&!c.phamGioi?.resources?.daoPlanner?.enabled)return fn();\n    const auto=c.dao.auto,keys=['pages','meridian','foundation','calm','insight'],saved=Object.fromEntries(keys.map(k=>[k,auto[k]])),tradeEnabled=c.trades.auto.enabled;\n"
+    },
+    {
+      "current": "  while(rest>0){\n    const held=rewardsHeld(c);\n    const t=now-rest,f=j.farm,autoAt=held?Infinity:nextAutomationAt(c,t,offline),\n      productionAt=held?Infinity:nextProductionGoalAt(c,t,offline),\n      daoAt=held?Infinity:nextDaoPlanAt(c,t,offline),\n      sweepAt=held?Infinity:nextTowerSweepEvent(c,t,offline)??Infinity;\n    setMasterClock(c,t);\n    const masterAt=held?Infinity:nextMasterAuto(c,t);\n    if(masterAt<=0){masterAuto(t);continue;}\n",
+      "previous": "  while(rest>0){\n    const t=now-rest,f=j.farm,autoAt=nextAutomationAt(c,t,offline),productionAt=nextProductionGoalAt(c,t,offline),daoAt=nextDaoPlanAt(c,t,offline),sweepAt=nextTowerSweepEvent(c,t,offline)??Infinity;\n    setMasterClock(c,t);\n    const masterAt=nextMasterAuto(c,t);\n    if(masterAt<=0){masterAuto(t);continue;}\n"
+    },
+    {
+      "current": "  setMasterClock(c,now);\n  if(!rewardsHeld(c)){\n    masterAuto(now);\n    automate(now);\n    production(now);\n    daoPlan(now);\n  }\n  settleTower(c,now);\n  settleChallenges(c,now);\n  if(!rewardsHeld(c))sweep(now);\n  settleProgress(c,now);\n",
+      "previous": "  setMasterClock(c,now);\n  masterAuto(now);\n  automate(now);\n  production(now);\n  daoPlan(now);\n  settleTower(c,now);\n  settleChallenges(c,now);\n  sweep(now);\n  settleProgress(c,now);\n"
+    },
+    {
       "current": "      if(battle.farming&&!battle.paused)j.farm.session.elapsed+=part;",
       "previous": "      if(battle.farming)j.farm.session.elapsed+=part;"
     },
@@ -33,6 +49,16 @@
     {
       "current": "}\nexport function normalizeVitals(c,now=masterNow(c)){const s=stats(c,now);c.hp=Math.min(c.hp,s.hp);c.journey.mp=Math.min(c.journey.mp,s.mana)}\nexport function hasLiveBattle(c){return c.battle?.model===2&&!c.battle.simulation}\nexport function refreshBattlePlayer(c,now=masterNow(c)){\n if(!hasLiveBattle(c))return;\n const player=c.battle.p,next=stats(c,now,{includeTemporary:true});\n // An increased maximum does not heal. A smaller maximum caps the current\n // value, and putting the previous item back cannot return the lost amount.\n player.s={...player.s,...next};\n if(!Object.hasOwn(next,'masterStats'))delete player.s.masterStats;\n c.hp=player.hp=Math.min(player.hp,next.hp);\n c.journey.mp=player.mp=Math.min(player.mp,next.mana);\n}\nexport function power(s){return Math.round(s.atk*5+s.def*2+s.hp*.28+s.speed*2+s.mana*.1+(s.crit+s.pierce+s.resist)*55)}",
       "previous": "}\nexport function normalizeVitals(c,now=masterNow(c)){const s=stats(c,now);c.hp=Math.min(c.hp,s.hp);c.journey.mp=Math.min(c.journey.mp,s.mana)}\nexport function power(s){return Math.round(s.atk*5+s.def*2+s.hp*.28+s.speed*2+s.mana*.1+(s.crit+s.pierce+s.resist)*55)}"
+    }
+  ],
+  "dist/game/storage.js": [
+    {
+      "current": "import {validAdventure,validBattle} from './validate-adventure.js';\nimport {settleRewardOverflow} from './reward-settlement.js';\nimport {validSystems} from './systems.js';\n",
+      "previous": "import {validAdventure,validBattle} from './validate-adventure.js';\nimport {validSystems} from './systems.js';\n"
+    },
+    {
+      "current": "            c.gameVersion = VERSION; syncGrades(c);\n            settleRewardOverflow(c,before);\n            // Commit the supported policy marker atomically with the action.\n",
+      "previous": "            c.gameVersion = VERSION; syncGrades(c);\n            // Commit the supported policy marker atomically with the action.\n"
     }
   ]
 }

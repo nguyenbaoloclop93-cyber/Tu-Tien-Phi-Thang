@@ -29,3 +29,10 @@ Ghi riêng Site ID, commit bản phát hành và deployment theo đúng origin. 
 Trước khi chuẩn bị archive native, chạy `node scripts/verify-official-site-target.mjs <project_id từ get_site> <current_live_url từ get_site>`. Chỉ lấy thông tin từ Site Production vừa xác minh. Kiểm tra manifest của checkout native và so byte runtime với ứng viên đã nghiệm thu. Lưu lại ID của phiên bản đang chạy và bằng chứng phục hồi. Site cũ thuộc trạng thái đóng băng vĩnh viễn theo chỉ thị V2.
 
 Rollback mã vận hành là triển khai lại phiên bản trước trên đúng Site ID Production. SaveVersion 8, DB3 và OPT6 được giữ. Bảo toàn dữ liệu mới trong kho mở rộng độc lập. Phục hồi R22 tạo ô độc lập từ checkpoint cùng origin. Khi chuyển từ Site cũ, người chơi chủ động xuất, kiểm tra bản xem trước tại Site mới và nhập vào ô độc lập. Hai origin có IndexedDB, localStorage và service worker riêng.
+
+## Giai đoạn 1 · Nhận thưởng và bảo toàn tài sản
+
+- PARTIAL. Kiểm tra phần tăng ròng theo lô ở cả mốc quyết toán thời gian và giao dịch lưu. Khi đầy túi, chuyển phần mới sang kho chờ. Khi kho chờ không đủ chỗ, lưu một biên nhận có thể nhận từng phần, giữ phẩm, đan văn, xuất xứ và UID trang bị.
+- Mua tại Thương nhân, Thương hội hoặc đặt lệnh đấu giá kiểm tra chỗ nhận trước khi chi. Khi đang có biên nhận giữ, các bộ tự động và thu thập trả thưởng tạm dừng từ lát thời gian tiếp theo. Tu luyện và hoàn tất trận đang chạy tiếp tục dùng engine hiện có.
+- Kho mở rộng cũ đã vượt giới hạn có thể dùng hoặc bán tài sản để giảm dần. Lần ghi mới không thêm ô vượt mức đã có. Trang bị liên kết với chủ thể được giữ nguyên. Giao dịch mới không thể bảo toàn được liên kết sẽ hủy trọn vẹn trước khi ghi.
+- 19 bài kiểm thử đích qua, gồm giữ phẩm và đan văn, thu hoạch ngoại tuyến, mã cũ khi nhận một phần, bất biến linh thạch và oracle nguồn R22. Nghiệm thu nâng cấp trên cùng origin của Production vẫn phải chạy trước RC.

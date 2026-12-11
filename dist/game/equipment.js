@@ -20,7 +20,7 @@ export const GEMS = Object.freeze({
  obsidian: {id:'obsidian',name:'U Minh Ngọc',     color:'purple', perTier:{speed:2, leech:.006}, desc:'Tăng Tốc độ và Hút máu.'}
 });
 
-import {bagEnabled,bagSpaceRemaining,parkLoot} from './bag-space.js';
+import {bagEnabled,bagSpaceRemaining,ensurePurchaseRoom,parkLoot,receivePurchaseStack} from './bag-space.js';
 const TEMPER_POOL=['crit','pierce','accuracy','statusResist','leech','dodge','elemental','critDamage','resist'];
 const PERCENT_FLAT_CHECK=new Set(['hp','mana','atk','def','speed','regen']);
 
@@ -117,8 +117,16 @@ export const shopPrice=id=>Object.hasOwn(GOODS,id)?GOODS[id].buy:Math.max(12,GEA
 export function addStack(c,id,qty,source,t){const sum=(c.inventory[id]||0)+qty;if(!Number.isSafeInteger(sum)||sum<0)throw Error('Số lượng vật phẩm không hợp lệ.');c.inventory[id]=sum;if(qty>0)c.journey.received[id]={at:t,source}}
 export function buy(c,id,count,t){if(!Number.isInteger(count)||count<1||count>99||(!Object.hasOwn(GOODS,id)&&!Object.hasOwn(GEAR,id)))throw Error('Số lượng mua không hợp lệ.');
  if(GOODS[id]&&GOODS[id].buy===null)throw Error('Vật phẩm này chỉ nhận được từ chiến đấu.');
- if(GEAR[id]&&(GEAR[id].stage>c.stage||count>availableGear(c)))throw Error('Chưa đủ cảnh giới hoặc chỗ trống trong túi.');const price=BigInt(shopPrice(id))*BigInt(count);if(BigInt(c.stones)<price)throw Error('Không đủ linh thạch.');c.stones=String(BigInt(c.stones)-price);
- if(GOODS[id])addStack(c,id,count,'Thương nhân',t);else for(let i=0;i<count;i++)makeGear(c,id,0,'Thương nhân',t);
+ const expanded=bagEnabled(c),gear=Object.hasOwn(GEAR,id);
+ if(gear&&(GEAR[id].stage>c.stage||!expanded&&count>availableGear(c)))throw Error('Chưa đủ cảnh giới hoặc chỗ trống trong túi.');
+ const price=BigInt(shopPrice(id))*BigInt(count);
+ if(BigInt(c.stones)<price)throw Error('Không đủ linh thạch.');
+ ensurePurchaseRoom(c,gear?'gear':'stack',id,count);
+ c.stones=String(BigInt(c.stones)-price);
+ if(gear){
+  for(let i=0;i<count;i++)makeGear(c,id,0,'Thương nhân',t,c,{park:expanded&&availableGear(c)<=0});
+ }else if(expanded)receivePurchaseStack(c,id,count,t,'Thương nhân');
+ else addStack(c,id,count,'Thương nhân',t);
  log(c,'trade','Mua '+count+' '+(GOODS[id]||GEAR[id]).name+' · −'+price+' linh thạch.',t)}
 export function sellStack(c,id,count,t){if(!Object.hasOwn(GOODS,id)||!Number.isSafeInteger(count)||count<1||count>(c.inventory[id]||0)||protectedStack(c,id))throw Error('Vật phẩm đã khóa hoặc số lượng bán không hợp lệ.');const amount=BigInt(GOODS[id].price)*BigInt(count);take(c,id,count);c.stones=String(BigInt(c.stones)+amount);log(c,'trade','Bán '+count+' '+GOODS[id].name+' · +'+amount+' linh thạch.',t)}
 export function dispose(c,ids,mode,t){if(!['sell','salvage'].includes(mode)||!ids.length||new Set(ids).size!==ids.length)throw Error('Hãy chọn trang bị hợp lệ.');const gears=ids.map(id=>findGear(c,id));if(gears.some(g=>!cleanGear(c,g)))throw Error('Danh sách đã thay đổi, có trang bị được bảo vệ hoặc đang mặc.');const reward=gears.reduce((n,g)=>n+(mode==='sell'?saleValue(g):salvageYield(g,c)),0);

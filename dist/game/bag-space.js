@@ -1,5 +1,6 @@
 import {expandedStorage} from '../scope.js';
 import {GOODS} from './items.js';
+import {catalog} from './trades/catalog.js';
 
 export const BAG_TIERS=Object.freeze([
  ['Phàm Nhân Túi',100],['Tụ Linh Túi',150],['Trữ Vật Túi',200],['Huyền Không Túi',300],
@@ -8,6 +9,7 @@ export const BAG_TIERS=Object.freeze([
 ].map(([name,slots])=>Object.freeze({name,slots})));
 export const MAX_BAG_SPACE=2000;
 export const PENDING_LOOT_LIMIT=200;
+const DEFERRED_LOOT_LIMIT=4096;
 export const BATTLE_LOOT_RESERVE=64;
 export const BAG_PACKS=Object.freeze([10,25,50,100]);
 
@@ -16,6 +18,9 @@ const stackSlots=(n,limit)=>Math.ceil(Math.max(0,n)/limit);
 const sum=values=>Object.values(values||{}).reduce((total,n)=>total+n,0);
 export const bagEnabled=c=>expandedStorage()&&c.journey.bagSpace!==undefined;
 export const pendingLoot=c=>c.journey.pendingLoot??[];
+export const deferredLoot=c=>c.journey.deferredLoot??[];
+export const rewardsHeld=c=>bagEnabled(c)&&deferredLoot(c).length>0;
+export const allHeldLoot=j=>[...(j.pendingLoot??[]),...(j.deferredLoot??[])];
 
 export function stackLimit(id){
  const item=GOODS[id];
@@ -87,55 +92,128 @@ export function expandBag(c,request,key){
  return quote.to;
 }
 
-export function plainStackRoom(c,id){
- const limit=stackLimit(id),held=c.inventory[id]||0,plain=Math.max(0,held-sum(c.trades?.qualities[id]));
+export function stackLotCount(c,id,grade=null,mark=null){
+ const grades=c.trades?.qualities[id],marks=c.trades?.marks?.[id]?.[grade];
+ if(grade===null)return Math.max(0,(c.inventory[id]||0)-sum(grades));
+ if(mark===null)return Math.max(0,(grades?.[grade]||0)-sum(marks));
+ return marks?.[mark]||0;
+}
+
+export function stackRoom(c,id,grade=null,mark=null){
+ const limit=stackLimit(id),held=c.inventory[id]||0,lot=stackLotCount(c,id,grade,mark);
+ const gradeRoom=grade===null?Number.MAX_SAFE_INTEGER:999999999-(c.trades.qualities[id]?.[grade]||0);
  const available=bagCapacity(c)-bagOccupancy(c);
  if(available<0)return 0;
- return Math.min(Number.MAX_SAFE_INTEGER-held,available*limit+(plain%limit===0?0:limit-plain%limit));
+ return Math.max(0,Math.min(gradeRoom,Number.MAX_SAFE_INTEGER-held,available*limit+(lot%limit===0?0:limit-lot%limit)));
 }
+export const plainStackRoom=(c,id)=>stackRoom(c,id);
 
 export function reserveLootSpace(c,slots){
- return !bagEnabled(c)||pendingLoot(c).length+slots<=PENDING_LOOT_LIMIT;
+ return !bagEnabled(c)||!rewardsHeld(c)&&pendingLoot(c).length+slots<=PENDING_LOOT_LIMIT;
 }
 
-export function parkLoot(c,row){
- const entries=pendingLoot(c);
- if(!bagEnabled(c)||entries.length>=PENDING_LOOT_LIMIT)throw Error('Kho chiến lợi phẩm chờ nhận đã đầy.');
+function saveHeldLoot(c,list,row){
  const serial=(c.journey.pendingLootSerial??0)+1;
  if(!Number.isSafeInteger(serial))throw Error('Kho chiến lợi phẩm đã đạt giới hạn mã nhận.');
  c.journey.pendingLootSerial=serial;
- entries.push({...row,serial});
+ list.push({...row,serial});
 }
 
-export function claimPendingLoot(c,serial){
+export function parkLoot(c,row,{reserve=0,defer=false}={}){
+ if(!bagEnabled(c))throw Error('Kho chiến lợi phẩm chờ nhận chưa mở.');
+ const entries=pendingLoot(c),free=Math.max(0,PENDING_LOOT_LIMIT-entries.length-reserve);
+ const limit=row.kind==='gear'?1:stackLimit(row.id);
+ const count=row.kind==='gear'?1:row.count;
+ if(Math.ceil(count/limit)>free&&!defer)throw Error('Kho chiến lợi phẩm chờ nhận đã đầy.');
+ if(Math.ceil(count/limit)>free&&deferredLoot(c).length>=DEFERRED_LOOT_LIMIT)throw Error('Cần nhận chiến lợi phẩm đã giữ trước khi tiếp tục.');
+ if(row.kind==='gear'){
+  saveHeldLoot(c,free?entries:(c.journey.deferredLoot??=[]),row);
+  return;
+ }
+ let remaining=count;
+ for(let i=0;remaining&&i<free;i++){
+  const part=Math.min(limit,remaining);
+  saveHeldLoot(c,entries,{...row,count:part});
+  remaining-=part;
+ }
+ if(remaining)saveHeldLoot(c,c.journey.deferredLoot??=[],{...row,count:remaining});
+}
+
+export function claimPendingLoot(c,serial,fromDeferred=false){
  if(!bagEnabled(c))throw Error('Hãy mở kho Chiến đấu mở rộng.');
- const entries=pendingLoot(c),index=entries.findIndex(entry=>entry.serial===serial);
+ const entries=fromDeferred?deferredLoot(c):pendingLoot(c),index=entries.findIndex(entry=>entry.serial===serial);
  if(index<0)throw Error('Chiến lợi phẩm đã được nhận.');
  const row=entries[index];
+ let claimed=row;
  if(row.kind==='gear'){
   if(bagSpaceRemaining(c)<1)throw Error('Hãy giải phóng một ô túi để nhận trang bị.');
   c.journey.gear.push(row.gear);
  }else{
-  if(plainStackRoom(c,row.id)<row.count)throw Error('Túi chưa đủ chỗ cho lô chiến lợi phẩm này.');
-  c.inventory[row.id]=(c.inventory[row.id]||0)+row.count;
-  c.journey.received[row.id]={at:row.at,source:row.source};
+  const {id,grade=null,mark=null,at,source}=row,room=stackRoom(c,id,grade,mark);
+  const count=fromDeferred?Math.min(row.count,stackLimit(id),room):row.count;
+  if(count===0||room<count)throw Error('Túi chưa đủ chỗ cho lô chiến lợi phẩm này.');
+  claimed={...row,count};
+  adjustStackLot(c,id,grade,mark,count);
+  if(!c.journey.received[id]||c.journey.received[id].at<=at)c.journey.received[id]={at,source};
+  if(count<row.count){
+   entries.splice(index,1);
+   saveHeldLoot(c,entries,{...row,count:row.count-count});
+   return claimed;
+  }
  }
  entries.splice(index,1);
- return row;
+ if(fromDeferred&&!entries.length)delete c.journey.deferredLoot;
+ return claimed;
+}
+
+export function adjustStackLot(c,id,grade,mark,change){
+ c.inventory[id]=(c.inventory[id]||0)+change;
+ if(grade===null)return;
+ const grades=c.trades.qualities[id]??={};
+ grades[grade]=(grades[grade]||0)+change;
+ if(!grades[grade])delete grades[grade];
+ if(mark===null)return;
+ const marked=c.trades.marks[id]??={},marks=marked[grade]??={};
+ marks[mark]=(marks[mark]||0)+change;
+ if(!marks[mark])delete marks[mark];
+}
+
+export function ensurePurchaseRoom(c,kind,id,count,grade=null,mark=null){
+ if(!bagEnabled(c))return;
+ const room=kind==='gear'?bagSpaceRemaining(c):stackRoom(c,id,grade,mark);
+ if(count<=room)return;
+ const spill=Math.ceil((count-room)/(kind==='gear'?1:stackLimit(id)));
+ if(!reserveLootSpace(c,spill+(c.battle?BATTLE_LOOT_RESERVE:0)))throw Error('Cần chỗ trong túi hoặc kho chờ trước khi mua. Linh thạch chưa bị trừ.');
+}
+
+export function receivePurchaseStack(c,id,count,at,source,grade=null){
+ const available=Math.min(count,stackRoom(c,id,grade));
+ if(available){
+  adjustStackLot(c,id,grade,null,available);
+  c.journey.received[id]={at,source};
+ }
+ if(available<count)parkLoot(c,{kind:'stack',id,grade,count:count-available,at,source},{
+  reserve:c.battle?BATTLE_LOOT_RESERVE:0
+ });
 }
 
 export function validBagSpace(j){
- if(j.bagSpace===undefined)return j.pendingLoot===undefined&&j.pendingLootSerial===undefined;
- const state=j.bagSpace,rows=j.pendingLoot,serial=j.pendingLootSerial??0;
+ if(j.bagSpace===undefined)return j.pendingLoot===undefined&&j.pendingLootSerial===undefined&&j.deferredLoot===undefined;
+ const state=j.bagSpace,rows=j.pendingLoot,serial=j.pendingLootSerial??0,deferred=j.deferredLoot??[];
  if(!expandedStorage()||!state||state.version!==1||!bounded(state.floor,0,MAX_BAG_SPACE)||!bounded(state.tier,1,BAG_TIERS.length)||
-   !bounded(state.extra,0,MAX_BAG_SPACE)||!bounded(serial,0,Number.MAX_SAFE_INTEGER)||!Array.isArray(rows)||rows.length>PENDING_LOOT_LIMIT)return false;
+   !bounded(state.extra,0,MAX_BAG_SPACE)||!bounded(serial,0,Number.MAX_SAFE_INTEGER)||!Array.isArray(rows)||rows.length>PENDING_LOOT_LIMIT||
+   !Array.isArray(deferred)||deferred.length>DEFERRED_LOOT_LIMIT)return false;
  const unique=new Set();
- for(const row of rows){
+ function validRow(row,deferredRow){
   if(!row||!bounded(row.serial,1,serial)||unique.has(row.serial))return false;
   unique.add(row.serial);
-  if(row.kind==='gear'){if(!row.gear)return false;}
-  else if(row.kind!=='stack'||typeof row.id!=='string'||!Object.hasOwn(GOODS,row.id)||!bounded(row.count,1,stackLimit(row.id))||
+  if(row.kind==='gear')return !!row.gear;
+  const max=deferredRow?Number.MAX_SAFE_INTEGER:stackLimit(row.id);
+  if(row.kind!=='stack'||typeof row.id!=='string'||!Object.hasOwn(GOODS,row.id)||!bounded(row.count,1,max)||
     !bounded(row.at,0,Number.MAX_SAFE_INTEGER)||typeof row.source!=='string'||row.source.length>500)return false;
+  const {grade=null,mark=null}=row;
+  return (grade===null||Object.hasOwn(catalog,row.id)&&bounded(grade,0,5))&&
+   (mark===null||grade!==null&&catalog[row.id]?.category==='pill'&&bounded(mark,0,9));
  }
- return true;
+ return rows.every(row=>validRow(row,false))&&deferred.every(row=>validRow(row,true));
 }

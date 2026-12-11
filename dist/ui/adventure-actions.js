@@ -67,7 +67,9 @@ export function adventureControls(api){
   ])+'<form id="bagexpandform"><button type="submit" class="btn primary" '+(remaining<0n?'disabled':'')+'>Xác nhận mua</button></form>',{request:id,key:q.key});
   return true;
  }
- if(a==='bagClaim'){await mutate(c=>claimPendingLoot(c,Number(id)));refresh();notify('Đã chuyển chiến lợi phẩm vào túi.');return true}
+ if(a==='bagClaim'||a==='bagClaimDeferred'){
+  await mutate(c=>claimPendingLoot(c,Number(id),a==='bagClaimDeferred'));refresh();notify('Đã chuyển chiến lợi phẩm vào túi.');return true;
+ }
  if(a==='bagPrev'||a==='bagNext'){ctx.bagPage=Math.max(1,(ctx.bagPage||1)+(a==='bagNext'?1:-1));refresh();return true}
  if(a==='bagReset'){Object.assign(ctx,bagDefaults,{bagPage:1});ctx.selected.clear();remember();render();return true}
  if(a==='bagLock'||a==='bagFavorite'){const ids=[...new Set([...ctx.selected].map(k=>k.split('@')[0]))];await mutate(v=>{for(const key of ids)markItem(v,key,a==='bagLock'?'locked':'favorite',true)});refresh();return true}

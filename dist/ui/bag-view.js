@@ -6,7 +6,7 @@ import {QLABEL} from '../game/trades/state.js';
 import {esc,action} from './views.js';
 import {renderItemGlyph,bagItemId} from './art.js';
 import {expandedStorage} from '../scope.js';
-import {BAG_PACKS,BAG_TIERS,MAX_BAG_SPACE,PENDING_LOOT_LIMIT,bagAlertPercent,bagCapacity,bagEnabled,bagOccupancy,bagQuote,pendingLoot} from '../game/bag-space.js';
+import {BAG_PACKS,BAG_TIERS,MAX_BAG_SPACE,PENDING_LOOT_LIMIT,bagAlertPercent,bagCapacity,bagEnabled,bagOccupancy,bagQuote,deferredLoot,pendingLoot} from '../game/bag-space.js';
 export const bagRecords=(c,ctx)=>queryBag(bagRows(c),ctx);
 const byIndex=arr=>Object.fromEntries(arr.map((x,i)=>[i,x]));
 const field=(label,control)=>'<label>'+label+control+'</label>';
@@ -18,18 +18,26 @@ function bagSpacePanel(c,ctx){
  const used=bagOccupancy(c),max=bagCapacity(c),percent=bagAlertPercent(c);
  const warning=percent>=100?'full':percent>=95?'orange':percent>=90?'yellow':percent>=80?'notice':'normal';
  const rows=pendingLoot(c);
- const waiting=rows.map(row=>{
-  const name=row.kind==='gear'?RARITIES[row.gear.rarity]+' · '+GEAR[row.gear.base].name:GOODS[row.id].name+' ×'+formatN(row.count);
-  return '<li><span>'+esc(name)+'</span>'+button('bagClaim:'+row.serial,'Nhận vào túi')+'</li>';
- }).join('');
+ const deferred=deferredLoot(c);
+ function label(row){
+  if(row.kind==='gear')return RARITIES[row.gear.rarity]+' · '+GEAR[row.gear.base].name;
+  return GOODS[row.id].name+' ×'+formatN(row.count)+(row.grade!=null?' · '+QLABEL[row.grade]:'')+
+   (row.mark!=null?' · Đan văn '+row.mark:'');
+ }
+ const list=(entries,command)=>entries.map(row=>'<li><span>'+esc(label(row))+'</span>'+
+  button(command+':'+row.serial,'Nhận vào túi')+'</li>').join('');
  return '<section class="bag-space below"><div class="panelhead"><h3>'+BAG_TIERS[c.journey.bagSpace.tier-1].name+'</h3><b data-capacity-warning="'+warning+'">'+formatN(used)+' / '+formatN(max)+' ô</b></div>'+
   '<progress aria-label="Dung lượng túi" value="'+Math.min(used,max)+'" max="'+max+'"></progress>'+
   '<p>'+formatN(c.journey.gear.length)+' trang bị · Còn mở được '+formatN(MAX_BAG_SPACE-max)+' ô.</p>'+
-  (percent>=80?'<p role="status">'+(percent>=100?'Túi đã đầy. Phần thưởng chiến đấu cần thêm chỗ sẽ được giữ trong kho chờ.':'Hành trang đã sử dụng '+percent+'% dung lượng.')+'</p>':'')+
+  (percent>=80?'<p role="status">'+(percent>=100?'Túi đã đầy. Phần thưởng cần thêm chỗ sẽ được giữ để nhận sau.':'Hành trang đã sử dụng '+percent+'% dung lượng.')+'</p>':'')+
   '<div class="rowbuttons">'+button('bagExpand:tier','Nâng cấp túi',!bagQuote(c,'tier'))+
   BAG_PACKS.map(n=>button('bagExpand:'+n,'Mua +'+n+' ô',!bagQuote(c,n))).join('')+'</div>'+
   '<details class="fold"><summary>Chiến lợi phẩm chờ nhận · '+rows.length+' / '+PENDING_LOOT_LIMIT+'</summary>'+
-  (rows.length?'<ul class="pending-loot-list">'+waiting+'</ul>':'<p>Kho chờ đang trống.</p>')+'</details></section>';
+  (rows.length?'<ul class="pending-loot-list">'+list(rows,'bagClaim')+'</ul>':'<p>Kho chờ đang trống.</p>')+'</details>'+
+  (deferred.length?'<details class="fold"><summary>Thưởng giữ theo biên nhận · '+formatN(deferred.length)+'</summary>'+
+   '<p>Giải phóng chỗ trong hành trang để nhận thưởng đã giữ. Hoạt động tạo thêm vật phẩm có thể tạm dừng trong thời gian này.</p>'+
+   '<ul class="pending-loot-list">'+list(deferred.slice(0,48),'bagClaimDeferred')+'</ul>'+
+   (deferred.length>48?'<p>Hiện 48 biên nhận đầu.</p>':'')+'</details>':'')+'</section>';
 }
 export function bagView(c,ctx){
  const p={...bagDefaults,...ctx},all=bagRows(c),rows=queryBag(all,p),page=Math.min(Math.max(1,ctx.bagPage||1),Math.max(1,Math.ceil(rows.length/48)));

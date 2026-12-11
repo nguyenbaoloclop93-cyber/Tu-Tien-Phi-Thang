@@ -35,7 +35,9 @@ test('reversing the reviewed live battle code and R22 export reproduces the pinn
  assert.equal(hash(engine.replace('export function masterCultivationRate(c,offline){','function masterCultivationRate(c,offline){')),captured.sourceHashes['dist/game/engine.js']);
  const statsPath='dist/game/stats.js';
  assert.equal(hash(reverseReviewedBattleChange(statsPath,fs.readFileSync(new URL('../'+statsPath,import.meta.url),'utf8'))),captured.sourceHashes[statsPath]);
- for(const path of ['dist/game/cultivation-pills.js','dist/game/site-master/trait-sources.js','dist/game/site-master/stat-runtime.js','dist/game/storage.js','dist/game/qi-ledger.js'])assert.equal(hash(fs.readFileSync(new URL('../'+path,import.meta.url))),captured.sourceHashes[path],path);
+ const storagePath='dist/game/storage.js';
+ assert.equal(hash(reverseReviewedBattleChange(storagePath,fs.readFileSync(new URL('../'+storagePath,import.meta.url),'utf8'))),captured.sourceHashes[storagePath]);
+ for(const path of ['dist/game/cultivation-pills.js','dist/game/site-master/trait-sources.js','dist/game/site-master/stat-runtime.js','dist/game/qi-ledger.js'])assert.equal(hash(fs.readFileSync(new URL('../'+path,import.meta.url))),captured.sourceHashes[path],path);
 });
 
 test('R22 quote reuses the actual pre-pill rounded producer base, including capped Master effects',()=>{

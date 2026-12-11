@@ -1,0 +1,103 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {bindAccount} from '../dist/scope.js';
+import {createCharacter} from '../dist/game/engine.js';
+import {readSave} from '../dist/game/storage.js';
+import {settleSlot} from '../dist/game/settle.js';
+import {BALANCE} from '../dist/game/adventure.js';
+import {availableGear,buy,makeGear} from '../dist/game/equipment.js';
+import {give} from '../dist/game/trades/state.js';
+import {deposits,startGather} from '../dist/game/trades/land.js';
+import {rewardFrame,settleRewardOverflow} from '../dist/game/reward-settlement.js';
+import {bagCapacity,bagOccupancy,claimPendingLoot,deferredLoot,enrollBag,parkLoot,pendingLoot,PENDING_LOOT_LIMIT,stackLimit,stackLotCount} from '../dist/game/bag-space.js';
+
+Object.defineProperty(globalThis,'location',{configurable:true,value:{search:'?save=expansion'}});
+bindAccount({site:'tu-tien-phi-thang',scope:'d'.repeat(64),legacy:true});
+const T=Date.UTC(2026,11,11);
+function fixture(seed){
+ const c=createCharacter({name:'Nhận thưởng V2',avatar:'son',gender:'Nam',root:'kim',body:'pham',origin:'pham',talent:'kiem',difficulty:'normal',seed},T);
+ c.stones='100000';
+ enrollBag(c,BALANCE.gearLimit);
+ return c;
+}
+function fillBag(c){
+ while(availableGear(c)>0)makeGear(c,'kiemTruc',0,'Mẫu QA',T);
+ assert.equal(bagOccupancy(c),bagCapacity(c));
+}
+function fillWaiting(c){
+ while(pendingLoot(c).length<PENDING_LOOT_LIMIT)parkLoot(c,{kind:'stack',id:'hpPill',at:T,source:'Mẫu QA',count:1});
+}
+
+test('settlement parks only new items, with exact grades, marks, and gear identity',()=>{
+ const c=fixture('graded');
+ give(c,'hpPill',999,2,3);fillBag(c);
+ const before=rewardFrame(c),old=structuredClone(c.journey.gear);
+ give(c,'hpPill',1000,2,3);
+ const gear=makeGear(c,'kiemTruc',1,'Rương thử',T);
+ settleRewardOverflow(c,before);
+ assert.deepEqual(c.journey.gear,old);
+ assert.deepEqual(pendingLoot(c).find(row=>row.kind==='gear').gear,gear);
+ assert.equal(stackLotCount(c,'hpPill',2,3),999);
+ const lots=pendingLoot(c).filter(row=>row.kind==='stack');
+ assert.deepEqual(lots.map(row=>[row.grade,row.mark,row.count]),[[2,3,999],[2,3,1]]);
+ const loaded=readSave(JSON.parse(JSON.stringify(c)));
+ loaded.journey.gear.pop();
+ claimPendingLoot(loaded,lots[0].serial);
+ assert.equal(stackLotCount(loaded,'hpPill',2,3),1998);
+ assert.throws(()=>claimPendingLoot(loaded,lots[0].serial),/đã được nhận/);
+ assert.ok(readSave(loaded));
+});
+
+test('a full queue keeps earned excess as a receipt, but a purchase cannot debit into it',()=>{
+ const c=fixture('deferred');
+ give(c,'hpPill',999,2,3);fillBag(c);fillWaiting(c);
+ const before=rewardFrame(c);
+ give(c,'hpPill',1500,2,3);
+ settleRewardOverflow(c,before);
+ assert.equal(pendingLoot(c).length,PENDING_LOOT_LIMIT);
+ assert.equal(deferredLoot(c)[0].count,1500);
+ const loaded=readSave(JSON.parse(JSON.stringify(c))),serial=deferredLoot(c)[0].serial;
+ const saved=structuredClone(loaded);
+ assert.throws(()=>buy(loaded,'mpPill',1,T),/chưa bị trừ/);
+ assert.throws(()=>buy(loaded,'kiemTruc',1,T),/chưa bị trừ/);
+ assert.deepEqual(loaded,saved);
+ loaded.journey.gear.pop();
+ assert.equal(claimPendingLoot(loaded,serial,true).count,999);
+ assert.equal(stackLotCount(loaded,'hpPill',2,3),1998);
+ assert.equal(deferredLoot(loaded)[0].count,501);
+ assert.throws(()=>claimPendingLoot(loaded,serial,true),/đã được nhận/);
+ loaded.journey.gear.pop();
+ claimPendingLoot(loaded,deferredLoot(loaded)[0].serial,true);
+ assert.equal(stackLotCount(loaded,'hpPill',2,3),2499);
+ assert.equal(deferredLoot(loaded).length,0);
+ assert.ok(readSave(loaded));
+});
+
+test('the same offline settlement finishes an earned harvest once and pauses new gathering while held',async()=>{
+ let c=fixture('gather-escrow');
+ const id=deposits(c)[0].id;
+ give(c,id,stackLimit(id));
+ startGather(c,id);
+ const quantity=c.trades.mine.quantity;
+ fillBag(c);fillWaiting(c);
+ const edit=async(slot,fn)=>{
+  assert.equal(slot,c.id);
+  const before=c,draft=readSave(c),value=fn(draft);
+  settleRewardOverflow(draft,before);
+  c=readSave(draft);
+  return {c,value};
+ };
+ await settleSlot(edit,c.id,T+12000,true);
+ assert.equal(c.trades.mine,null);
+ assert.equal(deferredLoot(c).find(row=>row.id===id).count,quantity);
+ assert.equal(c.inventory[id],stackLimit(id));
+ const journal=structuredClone(deferredLoot(c));
+ await settleSlot(edit,c.id,T+12000,true);
+ assert.deepEqual(deferredLoot(c),journal);
+ startGather(c,id);
+ const left=c.trades.mine.left;
+ await settleSlot(edit,c.id,T+30000,true);
+ assert.equal(c.trades.mine.left,left);
+ assert.deepEqual(deferredLoot(c),journal);
+ assert.equal(c.lastAt,T+30000);
+});
