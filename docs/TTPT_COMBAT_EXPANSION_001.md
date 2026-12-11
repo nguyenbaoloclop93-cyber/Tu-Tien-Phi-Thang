@@ -1,0 +1,29 @@
+# Chiến Đấu Vô Hạn – Vạn Vật Khai Linh
+
+## Giai đoạn 0 — Nguồn và phạm vi
+
+- Nhánh phát triển `development/ttpt-combat-expansion-001`, tách từ `main` tại `876feed5a7ab2fcd8e00513ff536dab3f79fc4d0`, tree `9c2f01b93deca5e4c7c5a2cd501434811c78c46c`.
+- Site chính thức `tutienphithang.coralwatermelon256.chatgpt.site`, project `appgprj_6b1b872c93f8819185837b626d06c0b8`, version 8, release `0.4.27-site-action-dots`. Commit Sites `9c51d32a83624b9be7de03e402e410d377c9bde8`; cùng tree với nguồn GitHub. Runtime SHA-256 `0932435fbcbe069afdf3952ab209bacee95c317d482ec53f07a83a3144e5b18f`. [CI nguồn](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48823795789).
+- `docs/SITES_CHECKPOINT.json` và checkpoint Beta mô tả các lần phát hành trước. Beta V0.4.5 tại `a69dd2d` vẫn là nguồn đối chứng quy tắc tu luyện. Nhánh R2 V0.5.0 tại `752fbf90` là công việc riêng. Cả hai đều đứng ngoài cây nguồn đang vận hành.
+- `AGENTS.md`, `package.json`, lockfile và CI đã được đối chiếu. Nguồn là ES modules trong `dist/`. Worker do `npm run build` sinh ra. CI chạy lint, Node, build và kiểm hợp đồng Worker khi push nhánh `development/**`. Bản phát hành hiện có giữ Save 8, IndexedDB 3, OPT 6, ruleset `beta-a69dd2d`.
+
+| Giai đoạn | Hiện trạng ở nền và phạm vi chủ trì | Kiểm thử đích |
+| --- | --- | --- |
+| 1 | Có bảng gợi ý đường tu và đồ giám. Nhóm UI bổ sung hướng dẫn tùy chọn và cẩm nang trên các route hiện hữu. | CT-17, tạo mới, nhập cũ, tải lại, di động |
+| 2 | Đã có ETA, điều kiện, biên nhận và hiệu ứng đột phá. Nhóm UI đối chiếu thiếu sót trong `cultivate-view`, các view chuẩn bị và kết quả. | CT-18 |
+| 3 | Trận lưu theo nhân vật, mô phỏng qua `settleSlot`. Nhóm gameplay sở hữu `engine`, `combat`, `turns`, `stats` và ranh giới ghi nhận. CT-01 xung đột với hợp đồng đột phá Beta. | CT-01–07, CT-16 |
+| 4 | Có trang chiến, nhật ký lượt và chi tiết quái. Nhóm UI phụ trách thanh thu nhỏ và view trên màn hình hẹp sau khi khóa giao diện engine. | CT-04–05, CT-19 |
+| 5 | Có hồ sơ quái, khu vực, kỹ năng và độ khó ở các catalog. Nhóm dữ liệu đấu đối chiếu phân cấp, vai trò và hệ số trước khi bổ sung. | CT-08–09 |
+| 6 | Có bảng rơi theo quái, giao dịch thưởng và một số biên nhận chờ. Nhóm chiến lợi phẩm xác minh tỷ lệ seed và xử lý đầy túi trong từng nguồn. | CT-10–11, CT-13, CT-24 |
+| 7 | Vật phẩm có nhiều catalog thực thi và dữ liệu mở rộng cũ. Nhóm nội dung đếm ID theo nhóm có công dụng và nguồn nhận trước khi bù số lượng. | Liên kết catalog, vật phẩm cũ và nguồn nhận |
+| 8 | Túi hiện có lọc, hạng và các dòng vật liệu. Nhóm túi và kinh tế đối chiếu cách tính dung lượng, mua ô, hoàn trả, khóa vật phẩm và giao dịch nhiều tab. | CT-11–12, CT-20–22 |
+| 9 | Đã có sự kiện chiến đấu và Tu Hành Ký. Nhóm giao diện thừa hưởng sự kiện từ nhóm engine để bổ sung thống kê. | Kết quả chiến, tải lại, di động |
+| 10 | Có script cân bằng cũ. Nhóm kinh tế chạy 8 hồ sơ ở 6 mốc thời gian sau khi các bảng giao dịch ổn định. | Nguồn/đích tiền, tiến độ, hiệu năng |
+| 11 | Có hồi quy Beta, fixture nhập nhiều phiên bản và kiểm quyền ghi. Nhóm QA bổ sung ma trận CT trên cùng SHA ứng viên với các lỗi lưu trữ. | CT-01–25, đặc biệt CT-14–15, CT-23, CT-25 |
+| 12 | Chờ kết quả các giai đoạn và Gate A–I; chỉ lập ứng viên khi đủ bằng chứng và không còn P0/P1. | CI, giao diện thực tế, tương thích và cân bằng |
+
+### CT-01
+
+`AGENTS.md`, `SITES_CULTIVATION_TRANSFER.md` và `assertBreakthroughReady` xác nhận quy tắc Beta chặn đột phá khi còn trận. Luồng này có biên nhận và kiểm thử hồi quy riêng. Hạng mục đổi luật được giữ tại checkpoint này để quyết định phạm vi áp dụng, nhất là với trận đã lưu. Khi được làm tiếp cần giữ HP, danh tính trận, lượt, kết quả đã chốt và biên nhận trên cùng giao dịch. Các hạng mục hướng dẫn và hiển thị tu luyện có thể tiếp tục trên cùng nền.
+
+Kiểm kê và thiết lập nhánh hoàn tất. Các kết quả lịch sử ở trên là bằng chứng của nền, chưa được tính là nghiệm thu các kịch bản CT của đợt này. Master Prompt đợt này giới hạn ở nhánh phát triển; chưa mở ứng viên hoặc phát hành.
