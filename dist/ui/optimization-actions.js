@@ -86,7 +86,7 @@ export function optimizationControls({ctx,get,mutate,refresh,notify,show,close,e
       await apply(c.id,(v,t)=>claimCompanionExpedition(v,t));notify('Đã nhận kết quả thám hiểm.');return true;
     }
     if(kind==='harvest'){
-      await apply(c.id,(v,t)=>harvestDomicile(v,t));notify('Đã thu hoạch linh điền.');return true;
+      await apply(c.id,(v,t)=>harvestDomicile(v,t,{manual:true}));notify('Đã thu hoạch linh điền.');return true;
     }
     if(kind==='encounter'){
       const choice=parts.at(-1),offer=parts.slice(2,-1).join(':');

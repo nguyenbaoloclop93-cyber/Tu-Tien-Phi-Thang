@@ -1,10 +1,15 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
-import {advance,attemptBreakthrough,breakthrough,prepareBreakthrough,stats} from '../dist/game/engine.js';
-import {enhance,equip,unequipSlot,upgradeInfo,wornSlot} from '../dist/game/equipment.js';
+import {advance,attemptBreakthrough,breakthrough,createCharacter,prepareBreakthrough,stats} from '../dist/game/engine.js';
+import {enhance,equip,refineGear,refineInfo,refineQuick,unequipSlot,upgradeInfo,wornSlot} from '../dist/game/equipment.js';
 import {readSave} from '../dist/game/storage.js';
-import {consume} from '../dist/game/combat.js';
+import {consume,setBattlePaused,startBattle} from '../dist/game/combat.js';
+import {grantBook,perform} from '../dist/game/dao-play.js';
+import {performCompanion,petTrainCost} from '../dist/game/companions.js';
+import {harvestDomicile,upgradeDomicile} from '../dist/game/optimization/domicile.js';
+import {migratedLevel} from '../dist/game/realm-level.js';
+import {bindAccount} from '../dist/scope.js';
 import {GOODS} from '../dist/game/items.js';
 import {battleStatusStrip,combatView} from '../dist/ui/adventure-views.js';
 
@@ -108,4 +113,95 @@ test('compact battle display uses the saved actor, is observational and continue
  assert.doesNotMatch(battleStatusStrip(c,'cultivate',{paused:true}),/battle-strip-log/);
  assert.match(combatView(c,{speed:1}),/fighter-stats/);
  assert.deepEqual(c,before);
+});
+
+test('single and quick refinement are paid once and retain all in-flight vitals and events',()=>{
+ const c=readSave(fixture.slot),g=c.journey.gear.find(row=>row.uid===fixture.gear.armor);
+ const before=timeline(c.battle),hpmp=vitals(c),cost=refineInfo(c,g),stones=BigInt(c.stones),mats=c.inventory.mat01;
+ assert.equal(refineGear(c,g.uid,c.lastAt),true);
+ assert.equal(c.stones,String(stones-BigInt(cost.stones)));
+ assert.equal(c.inventory.mat01,mats-cost.cost.mat01);
+ assert.equal(refineQuick(c,g.uid,2,c.lastAt).gained,2);
+ assert.equal(g.refine,3);
+ assert.deepEqual(c.battle.p.s,stats(c));
+ assert.deepEqual(timeline(c.battle),before);
+ assert.deepEqual(vitals(c),hpmp);
+ c.inventory.mat01=0;
+ const rejected=structuredClone(c);
+ assert.throws(()=>refineGear(c,g.uid,c.lastAt),/nguyên liệu/);
+ assert.deepEqual(c,rejected);
+ assert.deepEqual(readSave(JSON.parse(JSON.stringify(c))),c);
+});
+
+function preparedFighter(){
+ const c=createCharacter({name:'Kiểm thử hoạt động',avatar:'son',gender:'Nam',root:'kim',body:'pham',origin:'pham',talent:'kiem',difficulty:'normal',seed:'live-work'},fixture.slot.lastAt);
+ c.stage=13;c.realmLevel=migratedLevel(13);c.stones='80000';
+ c.inventory.scrollPage=10;c.inventory.mat01=30;
+ grantBook(c,'sword2');perform(c,'learn','sword2');perform(c,'slot','sword2','art1');perform(c,'art','swordArt1');
+ performCompanion(c,'petUnlock','bt_01',c.lastAt);
+ c.hp=Math.floor(stats(c).hp/2);c.journey.mp=Math.floor(stats(c).mana/2);
+ startBattle(c,'wolf',c.lastAt);
+ return c;
+}
+
+test('an in-flight book upgrade refreshes trained strength without resetting selection, cooldown, costs or replay',()=>{
+ const c=preparedFighter(),b=c.battle;
+ b.p.cd.swordArt1=4400;
+ const prior=structuredClone(b),hpmp=vitals(c),pages=c.inventory.scrollPage;
+ assert.equal(perform(c,'upgrade','sword2'),true);
+ assert.equal(c.inventory.scrollPage,pages-1);
+ assert.ok(b.daoCombat.skills[0].mul>prior.daoCombat.skills[0].mul);
+ const actual=timeline(b),expected=timeline(prior);
+ actual.daoCombat.skills=expected.daoCombat.skills;
+ assert.deepEqual(actual,expected);
+ assert.deepEqual(vitals(c),hpmp);
+ assert.deepEqual(readSave(c),c);
+});
+
+test('training the deployed pet and upgrading a domicile retain the current opponent and spent HP/MP',()=>{
+ const c=preparedFighter(),b=c.battle,hpmp=vitals(c),receipt=b.receipt;
+ const pet=b.pet,oldAtk=pet.atk,oldHP=pet.hp,cost=petTrainCost(c,pet.id),stones=BigInt(c.stones);
+ performCompanion(c,'petTrain',pet.id,c.lastAt);
+ assert.equal(c.stones,String(stones-BigInt(cost)));
+ assert.ok(pet.atk>oldAtk);
+ assert.equal(pet.hp,oldHP);
+ assert.deepEqual(vitals(c),hpmp);
+ assert.equal(upgradeDomicile(c,'field',0,c.lastAt),1);
+ const herbs=c.inventory.herb||0;
+ assert.throws(()=>harvestDomicile(c,c.lastAt),/chiến đấu/);
+ harvestDomicile(c,c.lastAt,{manual:true});
+ assert.equal(c.inventory.herb,herbs+1);
+ assert.throws(()=>harvestDomicile(c,c.lastAt,{manual:true}),/Đã thu hoạch/);
+ assert.deepEqual(b.p.s,stats(c));
+ assert.equal(b.receipt,receipt);
+ assert.deepEqual(vitals(c),hpmp);
+ assert.deepEqual(readSave(c),c);
+});
+
+test('the isolated workspace preserves paused combat across reload while training and clock advance',()=>{
+ const c=readSave(fixture.slot);
+ assert.throws(()=>setBattlePaused(c,c.battle.receipt,true),/không hỗ trợ/);
+ const previousLocation=globalThis.location;
+ try{
+  globalThis.location=new URL('https://example.invalid/?save=expansion');
+  assert.equal(bindAccount({site:'tu-tien-phi-thang',scope:'c'.repeat(64),legacy:false}),true);
+ }finally{
+  if(previousLocation===undefined)delete globalThis.location;
+  else globalThis.location=previousLocation;
+ }
+ const receipt=c.battle.receipt,at=c.lastAt,qi=c.qi;
+ c.training=true;
+ assert.throws(()=>setBattlePaused(c,'stale',true),/đã thay đổi/);
+ assert.equal(setBattlePaused(c,receipt,true),true);
+ const expected=structuredClone(c.battle);
+ const loaded=readSave(JSON.parse(JSON.stringify(c)));
+ advance(loaded,at+12000);
+ assert.ok(BigInt(loaded.qi)>BigInt(qi));
+ assert.equal(loaded.lastAt,at+12000);
+ assert.deepEqual(loaded.battle,expected);
+ assert.match(battleStatusStrip(loaded,'bag',{}),/resumeBattle/);
+ assert.equal(setBattlePaused(loaded,receipt,false),false);
+ advance(loaded,loaded.lastAt+1000);
+ assert.equal(loaded.battle.receipt,receipt);
+ assert.ok(loaded.battle.actionCount>expected.actionCount);
 });

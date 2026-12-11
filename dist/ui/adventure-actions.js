@@ -5,7 +5,7 @@ import {bagDefaults,bagRows,sellLots,markItem,favorite,protectedStack} from '../
 import {GOODS,GEAR,SLOTS,RARITIES} from '../game/items.js';
 import {AREAS,ENEMIES} from '../game/world.js';
 import {BALANCE,STRATEGIES,skillList,claim,log} from '../game/adventure.js';
-import {visit,startFarm,stopFarm,consume} from '../game/combat.js';
+import {visit,startFarm,stopFarm,consume,setBattlePaused} from '../game/combat.js';
 import {findGear,cleanGear,salvageYield,saleValue,shopPrice,buy,dispose,sellStack,quickEquip,equip,unequipSlot,unequipAll,enhance} from '../game/equipment.js';
 import {trackMission} from '../game/missions.js';
 import {normalizeVitals} from '../game/stats.js';
@@ -37,6 +37,11 @@ export function adventureControls(api){
  if(a==='visit'){await mutate((v,t)=>visit(v,id,t));ctx.enemy=null;go('combat');return true}
  if(a==='replay'){replay=structuredClone(c.journey.lastFight);if(!replay)throw Error('Chưa có trận đã kết thúc.');show(dialogHead('Xem lại trận đấu',ENEMIES[replay.id].name)+'<div id="replayframe" class="replayframe"></div><p class="btrack" id="replaytime"></p><div class="replaytools"><label>Tốc độ hiển thị <select id="replayrate">'+playbackOptions(c,ctx.speed)+'</select></label>'+action('playReplay','Phát lại','play')+'</div>','replay');runReplay();return true}
  if(a==='pauseFeed'){ctx.paused=!ctx.paused;refresh();return true}
+ if(a==='pauseBattle'||a==='resumeBattle'){
+  const receipt=c.battle?.receipt;
+  await mutate(v=>setBattlePaused(v,receipt,a==='pauseBattle'));
+  refresh();return true;
+ }
  if(a==='playReplay'){runReplay();return true}
  if(a==='tactics'){prepare('tactics',tacticDialog(c));return true}if(a==='farmConfig'){prepare('farmConfig',farmDialog(c));return true}
  if(a==='farmStart'){await mutate(startFarm);refresh();return true}if(a==='farmStop'){await mutate((v,t)=>stopFarm(v,'Người chơi dừng phiên săn',t));refresh();return true}

@@ -5,7 +5,7 @@ import {cultivationQuote,expectedCultivationQi} from '../game/cultivation-quote.
 import {innate} from '../game/stats.js';
 import {allBonuses} from '../game/equipment.js';
 import {combined} from '../game/dao-rules.js';
-import {domicileBonuses} from '../game/optimization/domicile.js';
+import {canManageDomicile,domicileBonuses} from '../game/optimization/domicile.js';
 import {synergyBonuses} from '../game/synergy.js';
 import {systemsBonuses} from '../game/systems.js';
 import {codexBonuses} from '../game/codex.js';
@@ -90,7 +90,7 @@ function domicilePage(c,ctx,snapshot) {
   const total=d.buildings.reduce((sum,b)=>sum+n(b.level),0),maximum=d.buildings.reduce((sum,b)=>sum+n(b.maxLevel),0);
   return hero('ĐỘNG PHỦ · CHỐN AN CƯ','Một mái nhà giữa tiên sơn','Dựng tĩnh thất, vun linh điền, rèn khí lô và bồi trận nhãn. Mỗi nâng cấp đều hiện rõ điều kiện cùng chi phí trước khi thực hiện.','pagoda')+
     `<div class="opt-summary">${metric('Cấp công trình',total+' / '+maximum,'gold')}${metric('Tu luyện từ động phủ','+'+pct(d.bonuses?.rate),'jade')}${metric('Sinh mệnh từ động phủ','+'+pct(d.bonuses?.hp))}${metric('Phòng ngự / linh lực','+'+pct(d.bonuses?.def)+' / +'+pct(d.bonuses?.mana))}</div>`+
-    `<div class="opt-building-grid">${d.buildings.map(b=>`<article class="panel opt-building"><header><span class="badgeicon">${ico(icons[b.id]||'pagoda',24)}</span><div><h3>${escape(b.name)}</h3><small>Cấp ${b.level} / ${b.maxLevel} · hiện mở đến ${b.realmCap}</small></div></header><p>${escape(b.description)}</p>${meter(b.level,b.maxLevel,'Cấp '+b.name)}${costView(b.cost,c)}${b.reason?`<p class="opt-inline-note">${escape(b.reason)}</p>`:''}${button('o:upgrade:'+b.id+':'+b.level,b.level>=b.maxLevel?'Đã hoàn thiện':'Nâng lên cấp '+(b.next??b.level+1),'plus','primary',locked||!b.available||busy(c)||!afford(b.cost,c))}</article>`).join('')}</div>`+
+    `<div class="opt-building-grid">${d.buildings.map(b=>`<article class="panel opt-building"><header><span class="badgeicon">${ico(icons[b.id]||'pagoda',24)}</span><div><h3>${escape(b.name)}</h3><small>Cấp ${b.level} / ${b.maxLevel} · hiện mở đến ${b.realmCap}</small></div></header><p>${escape(b.description)}</p>${meter(b.level,b.maxLevel,'Cấp '+b.name)}${costView(b.cost,c)}${b.reason?`<p class="opt-inline-note">${escape(b.reason)}</p>`:''}${button('o:upgrade:'+b.id+':'+b.level,b.level>=b.maxLevel?'Đã hoàn thiện':'Nâng lên cấp '+(b.next??b.level+1),'plus','primary',locked||!b.available||!canManageDomicile(c)||!afford(b.cost,c))}</article>`).join('')}</div>`+
     `<section class="panel opt-section opt-page">${head('Linh điền',d.harvestReady?'Linh dược đã chín.':d.harvest?.reason||'Linh điền cho một lượt thu hoạch mỗi ngày, theo giờ Việt Nam.',badge(d.harvestReady?'Đã chín':'Đang chăm sóc',d.harvestReady?'jade':'gold','leaf'))}<div class="rowbuttons">${button('o:harvest','Thu hoạch linh điền','leaf','primary',locked||!canHarvestDomicile(c,d.harvest))}${link('professions','Bách Nghệ')}${link('bag','Xem hành trang')}</div></section>`;
 }
 
@@ -124,7 +124,7 @@ export function optimizationPage(page,c,ctx={}) {
   if(!c)return '<div class="opt-page"><section class="panel opt-empty"><h2>Hành trình đang chờ đạo hữu</h2><p>Chọn hoặc tạo nhân vật để mở Thiên Cơ, động phủ, kỳ ngộ và thí luyện.</p><div class="rowbuttons">'+button('create','Khởi tạo nhân vật','plus','primary')+button('slots','Chọn nhân vật','user')+'</div></section></div>';
   const snapshot=optimizationView(c,c.lastAt);
   const pages={automation:automationPage,domicile:domicilePage,journal:journalView,encounters:encountersPage,tower:towerPage};
-  return '<div class="opt-page">'+readOnlyBanner(ctx)+(['domicile','encounters','tower'].includes(page)&&busy(c)?'<p class="opt-inline-note">Kết thúc chiến đấu, săn quái hoặc hoạt động chủ động để thực hiện thao tác mới tại đây.</p>':'')+pages[page](c,ctx,snapshot)+'</div>';
+  return '<div class="opt-page">'+readOnlyBanner(ctx)+((page==='domicile'?!canManageDomicile(c):['encounters','tower'].includes(page)&&busy(c))?'<p class="opt-inline-note">Kết thúc chiến đấu, săn quái hoặc hoạt động chủ động để thực hiện thao tác mới tại đây.</p>':'')+pages[page](c,ctx,snapshot)+'</div>';
 }
 
 export {optimizationOverview} from './optimization-overview.js';

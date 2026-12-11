@@ -101,8 +101,8 @@ function renderForgeTab(c, g, ctx, tab) {
       '<div class="sys-row"><div><b>Sau khi tăng ' + (cur < 25 ? (cur + 1) + '★' : '25★') + '</b><small>' + esc(nextVal) + '</small></div>' + pill('Tỷ lệ ' + pct(rInfo.chance), 'refine', 'gold') + '</div>' +
       '<div class="sys-row"><div><b>Chi phí 1 lần</b><small>' + rInfo.stones + ' LT · ' + esc(costTxt) + '</small></div></div>' +
       '</div><div class="rowbuttons spaced">' +
-      action('forge:ref1:' + g.uid, 'Tinh luyện +1★', 'refine', 'btn primary', dis(c.battle || cur >= 25)) +
-      action('forge:ref5:' + g.uid, 'Tinh luyện nhanh ×5', 'sparkle', 'btn amber', dis(c.battle || cur >= 25)) +
+      action('forge:ref1:' + g.uid, 'Tinh luyện +1★', 'refine', 'btn primary', dis(c.battle && !hasLiveBattle(c) || cur >= 25)) +
+      action('forge:ref5:' + g.uid, 'Tinh luyện nhanh ×5', 'sparkle', 'btn amber', dis(c.battle && !hasLiveBattle(c) || cur >= 25)) +
       '</div></section>';
   }
 

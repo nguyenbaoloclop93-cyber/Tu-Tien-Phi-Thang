@@ -6,7 +6,7 @@ import {
   DAILY_CHESTS, DAILY_MISSIONS, EXTRA_ACHIEVEMENTS, MAIN_QUESTS, WEEKLY_CHESTS,
   WEEKLY_MISSIONS, ensureMissions, missionCycleSchedule
 } from '../game/missions.js';
-import {domicileHarvestInfo} from '../game/optimization/domicile.js';
+import {canManageDomicile,domicileHarvestInfo} from '../game/optimization/domicile.js';
 import {peaceful} from '../game/optimization/resources.js';
 import {fieldHarvestInfo} from '../game/trades/land.js';
 import {currentJob, queueClaimReason} from '../game/trades/production.js';
@@ -15,7 +15,7 @@ import {TROPHIES} from '../game/trades/catalog.js';
 export const READY_ACTION_PREF = 'ready-action-dots';
 
 export function canHarvestDomicile(c, harvest = domicileHarvestInfo(c)) {
-  return harvest.ready && peaceful(c) && (c.inventory[harvest.item] || 0) + harvest.quantity <= 999999999;
+  return harvest.ready && canManageDomicile(c) && (c.inventory[harvest.item] || 0) + harvest.quantity <= 999999999;
 }
 
 export function canClaimExpedition(c, expedition = c.optimization?.companionExpedition) {

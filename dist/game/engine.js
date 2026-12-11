@@ -572,7 +572,7 @@ function advanceInternal(c, now = Date.now(), offline = false, reportSlice = fal
       battleSlice(c,part,t);
       c.dao.inspiration=Math.max(0,c.dao.inspiration-part);
       if(battle.turnRules)managedTick(()=>tickIdleDao(c,part,t+part));
-      if(battle.farming)j.farm.session.elapsed+=part;
+      if(battle.farming&&!battle.paused)j.farm.session.elapsed+=part;
       if(offline) {
         pills+=battle.pills-oldPills;
         if(!c.battle) {

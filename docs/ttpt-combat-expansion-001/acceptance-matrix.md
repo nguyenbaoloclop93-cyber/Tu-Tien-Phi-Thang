@@ -49,3 +49,18 @@
 | 10 · XX | RC, SHA/tree/runtime, CI, báo cáo kiểm thử/cân bằng/bảo toàn, changelog và checkpoint | NOT_IMPLEMENTED | RC chỉ hình thành khi toàn bộ gate bắt buộc có bằng chứng. |
 
 Giai đoạn 1 hoàn thành việc đối chiếu. Cột tại cdedc63 là mốc lịch sử, các phần dưới đây ghi riêng thay đổi và bằng chứng tiếp nối.
+
+## Giai đoạn 2 — Tiến trình chiến đấu độc lập
+
+| Yêu cầu cập nhật | Trạng thái | Bằng chứng |
+| --- | --- | --- |
+| Tinh luyện thường và hàng loạt trong trận model 2 | COMPLETED | Luồng Lò Rèn gọi owner cũ để tính chi phí. Chỉ số đổi sau khi trừ tài nguyên; lượt, RNG chiến đấu, HP và MP hiện có được kiểm bằng fixture R22. |
+| Học, nâng công pháp/thần thông trong trận | COMPLETED | Trận giữ lựa chọn thần thông, lượt và hồi chiêu đã chốt. Bản nâng công pháp áp dụng lên hiệu lực của thần thông đang dùng. |
+| Phát triển linh thú đang tham chiến | PARTIAL | Huấn luyện, đột phá, phẩm chất, kỹ năng và đồ riêng cập nhật chỉ số cùng chủ thể. Đổi và thu hồi đồng hành vẫn giữ cổng cũ để bảo toàn chứng cứ chủ thể và thí luyện. |
+| Nâng công trình và thu hoạch thủ công trong trận | COMPLETED | Chi phí và nguồn lợi từ owner Động Phủ. Thu hoạch lặp cùng ngày bị từ chối; scheduler giữ luật cũ. |
+| Tạm dừng và tiếp tục mô phỏng | COMPLETED | Kho mở rộng cho phép tạm dừng trận thường/săn model 2, giữ thời gian lượt khi tải lại. Tu luyện tiếp tục. Trận tháp và thí luyện giữ đồng hồ riêng. |
+| Đòn đánh/kỹ năng điều khiển thủ công và các giao dịch khác trong trận | PARTIAL | Xuất chiến, săn và rút lui dùng engine chung. Điều khiển từng đòn, mua ô và tổ hợp đồng thời cần checkpoint tiếp theo. |
+
+- Kiểm thử dùng bản lưu QA tổng hợp. Chromium 390 px xác minh thao tác tạm dừng từ UI, tải lại, tăng tu vi khi trận đứng ở đúng mốc, rồi tiếp tục cùng biên nhận. [Ảnh](pause-mobile.jpg).
+- Giữ nguyên oracle R22 về chuyển đổi bố trí công pháp, đồng hành và thuật toán tu luyện. Hàm chiếu ngược source delta chỉ thêm một dòng duyệt trước cho đồng hồ săn trong trạng thái tạm dừng.
+- Hồi quy cục bộ 1.862/1.862, lint, build và 8.978 kiểm tra Worker đạt. Runtime SHA-256 `28e28397cf2edfc400606726911bd6c15f9a4d9eecadff472e7ceaf3e868173d`.

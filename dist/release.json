@@ -1,7 +1,7 @@
 {
   "application_version": "0.4.27",
   "save_version": 8,
-  "release_id": "0.4.27-dev-combat-expansion-001-storage",
+  "release_id": "0.4.27-dev-combat-expansion-001-live-management",
   "upstream_commit": "783f1c89a9573d199acda247ab352e025121b693",
   "recovered_commit": "4db4f86f3261aa415ee85cc86cc56747de86bb94",
   "site_base_commit": "89f45f209d249941141a7fed73ecb0fa2028c831",
@@ -11,8 +11,8 @@
   "optimization_version": 6,
   "cultivation_ruleset": "beta-a69dd2d",
   "scope": "TTPT-COMBAT-EXPANSION-001 development checkpoint. Onboarding, cultivation, live battle UI and an opt-in, separately scoped DB3 with R22 snapshot and restore. Save8 and OPT6 are preserved.",
-  "runtime_sha256": "845cbf8a18f229f32377c7d9b5a6966393258c8f3b55422678461a1ad580f337",
-  "prepared_at": "2026-12-11T20:55:08.510Z",
+  "runtime_sha256": "28e28397cf2edfc400606726911bd6c15f9a4d9eecadff472e7ceaf3e868173d",
+  "prepared_at": "2026-12-11T21:09:26.429Z",
   "pham_gioi_version": 1,
   "previous_runtime_commit": "3c4e1b3e9fc7fceacb1513df14fc3ba81e638a70",
   "supported_extensions": {
@@ -62,10 +62,10 @@
   },
   "qa": {
     "runner": "npm test",
-    "total": 1858,
-    "passed": 1858,
+    "total": 1862,
+    "passed": 1862,
     "failed": 0,
     "skipped": 0,
-    "log_sha256": "e2270b062a36653a795de1c7c17e89de567e29b863438af13c702f03a9717fe2"
+    "log_sha256": "d4e68c42064b6960206747a484d1c0c1d84fa8995771c8e1c547a24ae1b01b62"
   }
 }

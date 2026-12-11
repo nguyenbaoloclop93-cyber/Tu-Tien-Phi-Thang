@@ -33,6 +33,7 @@ import {GEAR,GOODS} from './items.js';
 import {stats} from './stats.js';
 import {newJourney,SKILLS,skillList,BALANCE,EFFECTS,rng,log,clip,session,addQi} from './adventure.js';
 import {addStack,makeGear,availableGear,dispose,relicEffect,relicEffects,sellStack} from './equipment.js';
+import {expandedStorage} from '../scope.js';
 const battleCharacters=new WeakMap();
 const masterHooks={strike,applyFx,record};
 const LEGACY_SLOTS=new Set(['weapon','relic','head','armor','boots','neck','ring','jade','charm']);
@@ -275,9 +276,21 @@ function squadSlice(c,b,t){
  if(!b.p.hp||!live.length||b.elapsed>=BALANCE.timeout||b.actionCount>=300){finish(c,!b.p.hp?'loss':!live.length?'win':'retreat',t);return}
  const preferred=group[b.manualFocus],next=preferred?.actor.hp>0&&!preferred.dormant?preferred:chooseTarget(group,b.priority,b.p.element);b.focus=next.slot;b.e=next.actor;b.nextE=Math.min(...live.map(u=>u.ready));
 }
-export function nextBattleEvent(b){return Math.min(b.nextP,b.nextE,b.nextPulse,BALANCE.timeout)}
+export function canPauseBattle(c){
+ const b=c.battle;
+ if(!expandedStorage()||b?.model!==2||!b.receipt||b.simulation)return false;
+ const challenges=c.phamGioi?.challenges;
+ return ![c.optimization?.tower.active,challenges?.active,challenges?.sweep,challenges?.pendingEncounter].some(run=>run?.receipt===b.receipt);
+}
+export function setBattlePaused(c,receipt,paused){
+ if(!canPauseBattle(c)||c.battle.receipt!==receipt||typeof paused!=='boolean')throw Error('Trận này không hỗ trợ tạm dừng hoặc đã thay đổi.');
+ if(paused)c.battle.paused=true;
+ else delete c.battle.paused;
+ return paused;
+}
+export function nextBattleEvent(b){return b.paused?Infinity:Math.min(b.nextP,b.nextE,b.nextPulse,BALANCE.timeout)}
 export function refreshMasterBattleStats(c,at){const b=c.battle;if(!b||b.masterRules!==2||!c.master?.modifiers?.some(row=>row.expiry!==undefined))return;const s=stats(c,at,{includeTemporary:true});b.p.s=s;b.p.hp=c.hp=Math.min(b.p.hp,s.hp);b.p.mp=c.journey.mp=Math.min(b.p.mp,s.mana);}
-export function battleSlice(c,ms,t){return withMasterClock(c,t+Math.min(ms,Math.max(0,nextBattleEvent(c.battle)-c.battle.elapsed)),()=>battleSliceInternal(c,ms,t));}
+export function battleSlice(c,ms,t){return c.battle.paused?ms:withMasterClock(c,t+Math.min(ms,Math.max(0,nextBattleEvent(c.battle)-c.battle.elapsed)),()=>battleSliceInternal(c,ms,t));}
 function battleSliceInternal(c,ms,t){const b=c.battle;battleCharacters.set(b,c);refreshMasterBattleStats(c,t);const next=nextBattleEvent(b);const part=Math.min(ms,Math.max(0,next-b.elapsed));b.elapsed+=part;refreshMasterBattleStats(c,t+part);
  if(b.elapsed<next)return part;if(b.squad){squadSlice(c,b,t+part);return part}expire(b.p,b.elapsed);expire(b.e,b.elapsed);if(b.elapsed===b.nextPulse)withCombatRoot(c,b,{kind:'pulse',ordinal:b.nextPulse,actor:'field'},()=>{pulse(b.p,b);pulse(b.e,b);b.nextPulse+=BALANCE.pulse;if(b.masterRuntime){beginEffectRoot(b);masterSkillPulse(c,b,masterHooks)}});
  c.hp=b.p.hp;c.journey.mp=b.p.mp;

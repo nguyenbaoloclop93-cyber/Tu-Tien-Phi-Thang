@@ -66,6 +66,7 @@ function validSquad(b,c){
  return b.squad.every((u,i)=>obj(u)&&u.slot===i&&key(ENEMIES,u.id)&&ENEMIES[u.id].area===ENEMIES[b.id].area&&key(roles,u.role)&&actor(u.actor)&&int(u.ready,0,BALANCE.timeout+20000)&&bool(u.dormant)&&bool(u.boss)&&int(u.phase,1,2)&&(!u.actor.hp||u.dormant||u.ready>b.elapsed))&&b.squad[0].id===b.id&&b.squad.some(u=>!u.dormant&&u.actor.hp>0)&&b.nextE===Math.min(...b.squad.filter(u=>!u.dormant&&u.actor.hp).map(u=>u.ready))&&b.squad[b.focus].actor.hp===b.e?.hp;
 }
 export function validBattle(b,c){
+ if(b?.paused!==undefined&&(b.model!==2||b.paused!==true||!b.receipt))return false;
  if(!obj(b)||!validMasterSkillBattle(b,c,actor)||!validBattleProgress(c)||(b.masterRules!==undefined&&![1,2].includes(b.masterRules))||!validDamageSources(b)||!validCombatObservations(b)||!validCombatEvents(b.combatEvents,b)||!validProgressBattleEvidence(b.progressEvidence))return false;
  if(b.manualFocus!==undefined&&(!b.squad||!int(b.manualFocus,0,b.squad.length-1)))return false;
  if(b.areaId!==undefined&&(!key(AREAS,b.areaId)||AREAS[b.areaId].parentId!==ENEMIES[b.id]?.area))return false;

@@ -187,14 +187,14 @@ export function refineInfo(c,g){
 
 export function refineGear(c,uid,t=Date.now()){
  const g=findGear(c,uid);
- if(c.battle||!g||(g.refine||0)>=BALANCE.maxRefine)throw Error('Không thể tinh luyện (tối đa 25★ hoặc đang chiến đấu).');
+ if(!g||(g.refine||0)>=BALANCE.maxRefine||c.battle&&!hasLiveBattle(c))throw Error('Không thể tinh luyện (tối đa 25★ hoặc trận này chưa hỗ trợ).');
  const a=refineInfo(c,g);
  if(BigInt(c.stones)<BigInt(a.stones)||Object.entries(a.cost).some(([k,n])=>(c.inventory[k]||0)<n||c.journey.locked[k]))throw Error('Chưa đủ linh thạch hoặc nguyên liệu tinh luyện.');
  const observation=snapshotGearOperation(c,uid);
  c.stones=String(BigInt(c.stones)-BigInt(a.stones));
  for(const [k,n] of Object.entries(a.cost))c.inventory[k]-=n;
  const ok=rng(c)<a.chance;
- if(ok)g.refine=(g.refine||0)+1;
+ if(ok){g.refine=(g.refine||0)+1;refreshBattlePlayer(c,t)}
  log(c,'enhance',GEAR[g.base].name+' · '+(ok?'Tinh luyện đạt '+(g.refine||0)+'★':'Tinh luyện thất bại, giữ nguyên '+(g.refine||0)+'★')+'.',t);
  recordGearOperation(c,observation,'refine',t,{successes:Number(ok)});
  return ok;
@@ -202,7 +202,7 @@ export function refineGear(c,uid,t=Date.now()){
 
 export function refineQuick(c,uid,steps=5,t=Date.now()){
  const g=findGear(c,uid);
- if(c.battle||!g)throw Error('Không thể tinh luyện nhanh lúc này.');
+ if(!g||c.battle&&!hasLiveBattle(c))throw Error('Không thể tinh luyện nhanh lúc này.');
  const from=g.refine||0;
  const observation=snapshotGearOperation(c,uid);
  if(from>=BALANCE.maxRefine)throw Error('Trang bị đã đạt tinh luyện tối đa (25★).');
@@ -217,6 +217,7 @@ export function refineQuick(c,uid,steps=5,t=Date.now()){
   if(rng(c)<a.chance){g.refine=(g.refine||0)+1;gained++}
  }
  if(!attempts)throw Error('Không đủ tài nguyên để tinh luyện.');
+ if(gained)refreshBattlePlayer(c,t);
  log(c,'enhance',GEAR[g.base].name+' · Tinh luyện nhanh '+attempts+' lần ('+from+'★ → '+(g.refine||0)+'★).',t);
  recordGearOperation(c,observation,'refine',t,{attempts,successes:gained});
  return {attempts,gained,from,to:g.refine||0};

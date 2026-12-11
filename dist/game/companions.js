@@ -4,6 +4,7 @@ import {companionLedger,observeCompanionInvestment,rechargePuppetEnergy} from '.
 import {petGrowth,puppetEnergyCap,ownerSupportProfile,ownerSupportActive,tickOwnerSupports,validCompanionDevelopment} from './site-master/companion-development.js';
 import {masterBonus} from './site-master/stat-runtime.js';
 import {debit} from './optimization/resources.js';
+import {hasLiveBattle,refreshBattlePlayer} from './stats.js';
 
 const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
 const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -572,8 +573,25 @@ function performCompanionRaw(c,op,arg='',now=Date.now()){
 export function performCompanion(c,op,arg='',now=Date.now()){
  const id=String(arg).split(':')[0],kind=String(op).startsWith('pet')?'pet':String(op).startsWith('puppet')?'puppet':String(op).startsWith('art')?'artifact':null;
  const before=companionLedger(c)&&kind?{stones:c.stones,inventory:{...c.inventory},energy:c.companions?.puppets?.[id]?.energy}:null;
+ const livePet=hasLiveBattle(c)&&id===c.battle.pet?.id&&id===c.companions?.activePet&&
+  ['petTrain','petBreak','petRarity','petSkill','petGear'].includes(op);
+ const prior=livePet?petStats(c,id):null;
  const result=performCompanionRaw(c,op,arg,now);
  if(before)observeCompanionInvestment(c,kind,id,before,now);
+ if(livePet){
+  const next=petStats(c,id),pet=c.battle.pet;
+  pet.atk=Math.round(pet.atk*next.atk/prior.atk);
+  pet.def=Math.round(pet.def*next.def/prior.def);
+  pet.maxHp=next.hp;
+  pet.hp=Math.min(pet.hp,pet.maxHp);
+  pet.skillLvs=[...c.companions.pets[id].skills];
+  const owner=c.battle.masterRuntime?.owners?.pet;
+  if(owner?.id===id){
+   owner.actor.s={...owner.actor.s,...next};
+   owner.actor.hp=Math.min(owner.actor.hp,next.hp);
+  }
+  refreshBattlePlayer(c,now);
+ }
  return result;
 }
 

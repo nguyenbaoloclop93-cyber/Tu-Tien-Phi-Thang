@@ -1,6 +1,10 @@
 {
   "dist/game/engine.js": [
     {
+      "current": "      if(battle.farming&&!battle.paused)j.farm.session.elapsed+=part;",
+      "previous": "      if(battle.farming)j.farm.session.elapsed+=part;"
+    },
+    {
       "current": "export {startBattle,foeStats};\nimport {nextLevel,levelTitle} from './realm-level.js';\nimport {stats,hasLiveBattle,refreshBattlePlayer} from './stats.js';\nimport {rng as random,log,newJourney} from './adventure.js';\nexport {log,stats};",
       "previous": "export {startBattle,foeStats};\nimport {nextLevel,levelTitle} from './realm-level.js';\nimport {stats} from './stats.js';\nimport {rng as random,log,newJourney} from './adventure.js';\nexport {log,stats};"
     },

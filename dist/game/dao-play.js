@@ -10,7 +10,8 @@ import {SCROLLS} from './scrolls.js';
 import {ARTS} from './arts.js';
 import {GIFTS,NODES,MERIDIANS,PHYSIQUES,INHERITANCES} from './traits.js';
 import {manualRank,realmOf} from './dao-state.js';
-import {chargeCost,scrollDifficulty,hasArt,slotFits,maxArts,milestoneValue,studyFactors,clamp} from './dao-rules.js';
+import {chargeCost,scrollDifficulty,hasArt,slotFits,maxArts,milestoneValue,studyFactors,clamp,trainedSkill,bookForArt} from './dao-rules.js';
+import {hasLiveBattle,refreshBattlePlayer} from './stats.js';
 import {rng,log,STRATEGIES} from './adventure.js';
 import {SLOTS,EQUIP_SLOTS} from './items.js';
 
@@ -146,6 +147,16 @@ export function perform(c,op,id='',arg='',t=c.lastAt){
  case 'favorite':s.favorite=!s.favorite;break;
  case 'lock':s.locked=!s.locked;break;
  case 'auto':d.auto[id]=!d.auto[id];break;
+ }
+ if(hasLiveBattle(c)&&['learn','upgrade','temper'].includes(op)){
+  refreshBattlePlayer(c,t);
+  // Preserve the selected arts, effects and absolute cooldowns of this fight.
+  for(const skill of c.battle.daoCombat?.skills||[]){
+   if(op==='temper'?skill.id===id:bookForArt[skill.id]===id){
+    const {mp,cd,mul,duration}=trainedSkill(c,skill.id);
+    Object.assign(skill,{mp,cd,mul,duration});
+   }
+  }
  }
  if(!['favorite','lock','rule','first','auto'].includes(op))log(c,'system',o.outcome||'Đã cập nhật đạo pháp.',t);
  return true;
