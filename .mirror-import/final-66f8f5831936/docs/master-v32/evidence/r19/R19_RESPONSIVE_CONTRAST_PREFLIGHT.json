@@ -1,0 +1,141 @@
+{
+  "kind": "R19_RESPONSIVE_CONTRAST_PREFLIGHT",
+  "status": "NODE_AND_HTTP_PREFLIGHT_PASS_BROWSER_PENDING",
+  "sourceBase": "7cf3d74bb19fd64a1eb3c40a288c41c9f9d89a7c",
+  "fixtureCorrectionParent": "54c8e054d81528a69f02f6cf3aa583530ff3b70a",
+  "runtimeSHA256": "d73b87b607939b813f47a3f6de9654ca954c81bc5213a6c02d9fc32f031216a5",
+  "runtimeFiles": 658,
+  "runtimeChanged": false,
+  "expectedBrowserGroups": 177,
+  "groupAccounting": {
+    "retainedR18": 153,
+    "initialR19": 7,
+    "added390Routes": 16,
+    "addedContrast": 1
+  },
+  "responsive": {
+    "cssWidths": [
+      320,
+      375,
+      390,
+      768,
+      1366
+    ],
+    "routes": [
+      "overview",
+      "cultivate",
+      "combat",
+      "world",
+      "professions",
+      "companions",
+      "systems",
+      "bag",
+      "equipment",
+      "forge",
+      "codex",
+      "shop",
+      "dao",
+      "automation",
+      "phamgioi",
+      "settings"
+    ],
+    "twentyOpponentHUD": "Existing group extended to all five widths; no extra group counted."
+  },
+  "contrast": {
+    "route": "settings",
+    "themes": [
+      "dark",
+      "light"
+    ],
+    "cssWidth": 390,
+    "normalRatio": 4.5,
+    "largeRatio": 3,
+    "largeCssPx": 24,
+    "boldLargeCssPx": 18.666666666666668,
+    "boldWeight": 700,
+    "actualRuntimeRenderer": true,
+    "computedStylesRequired": true,
+    "alphaBackgrounds": "Composited through actual ancestors until opaque; no guessed canvas color.",
+    "explicitSkips": [
+      "images or gradients in the required background chain",
+      "opacity/filter/blend groups",
+      "painted pseudo backgrounds",
+      "unsupported color spaces",
+      "inactive controls",
+      "unrendered text",
+      "unresolved transparent canvas"
+    ],
+    "fullWcagCertification": false
+  },
+  "preflight": [
+    {
+      "command": "node --test tests/r19-contrast-math.test.js",
+      "status": "PASS",
+      "tests": 4,
+      "failed": 0,
+      "coverage": [
+        "sRGB luminance and exact threshold boundaries",
+        "alpha compositing and paint order",
+        "computed RGB and sRGB parsing without guessing unsupported colors",
+        "large-text CSS pixel and weight boundaries"
+      ]
+    },
+    {
+      "command": "node --check qa/r19-contrast-browser.js; node --check qa/site-r4-browser.mjs",
+      "status": "PASS"
+    },
+    {
+      "kind": "actual_settings_runtime_render",
+      "status": "PASS",
+      "themes": 2,
+      "buttonsPerTheme": 12,
+      "characterByteStable": true,
+      "bytes": {
+        "dark": 7792,
+        "light": 7799
+      },
+      "browserLayoutMeasured": false
+    },
+    {
+      "kind": "temporary_HTTP_QA_server",
+      "status": "PASS",
+      "runnerBytesExact": true,
+      "runnerSHA256BoundInMetadata": true,
+      "dashboardExpectedGroups": 177,
+      "qaVersion": "R19",
+      "browserRunUnclaimed": true,
+      "browserExecuted": false
+    },
+    {
+      "command": "git diff --check",
+      "status": "PASS"
+    }
+  ],
+  "files": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "sha256": "835383846d502c5c314c63998a35bfb16c0db251e630f3c813f9d589a2e1a983"
+    },
+    {
+      "path": "qa/r19-contrast-browser.js",
+      "sha256": "9f2ae7d8951b7a3d357abc4f97d8f7e6f61253959ad617d3c6f088c353aba053"
+    },
+    {
+      "path": "tests/r19-contrast-math.test.js",
+      "sha256": "d56b5c4749b8a5b0a6d2801fcc47ed28fa4e5aaf05bdcc39e964348acaecd756"
+    }
+  ],
+  "preserved": [
+    "all 160 prior groups",
+    "375px cases",
+    "historical browser reports",
+    "Save V8 and DB3 runtime",
+    "player data",
+    "main/Beta/STABLE"
+  ],
+  "limits": [
+    "The integrated browser must execute the final frozen source before any acceptance claim.",
+    "CSS iframe widths do not prove Android or iOS device behavior.",
+    "The contrast scope is actual settings static text and active button labels; native select menus, placeholders, hover/focus and all other game routes are not covered."
+  ]
+}

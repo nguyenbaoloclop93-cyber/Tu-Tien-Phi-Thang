@@ -1,0 +1,54 @@
+{
+  "taskId": "SITE-R4-DAO-38-SLOTS-01",
+  "baseSha": "8d376b1f4469d6c0f70e56008c9c4104fc43f0be",
+  "sourceSha": "c03d301a6e57cc43985a21bc5d68850dfce6df84",
+  "status": "COMPONENT_FROZEN_TESTED_COMMITTED",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-dao-build-slots",
+  "files": {
+    "dist/game/validate-dao.js": "2c28f4f654864662eb32b3c5fe1c75b961d4acceafa74b376b0e746069ca6607",
+    "tests/site-dao-build-slots.test.js": "f7c058f3aa80eed67cbd75548c44289f7e9b93bc226cad0685911e5d63339caa",
+    "docs/SITES_R4_DAO_BUILD_SLOTS.md": "da40a2dd29c455a815cbf3c4955335cb956e5c3c1ee977203f7da53b538dabc2"
+  },
+  "change": "Replace hardcoded preset gear bound30 with actual existing SLOTS catalog count38; all key/type/UID and gameplay validation unchanged.",
+  "baseline": {
+    "tests": 10,
+    "pass": 4,
+    "fail": 6,
+    "failure": "Existing reader rejects actual save/create output with31/38gear refs; input character passed readSave."
+  },
+  "candidate": {
+    "affectedTests": 81,
+    "pass": 81,
+    "fail": 0,
+    "syntax": "PASS",
+    "diffCheck": "PASS",
+    "fullSuite": "PENDING_INTEGRATION",
+    "realIndexedDBBrowser": "PENDING_INTEGRATION"
+  },
+  "evidence": {
+    "dao-build-slots-baseline.tap": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/dao-build-slots-baseline.tap",
+      "sha256": "d10b94729126e9d4ccd54f0f3c7f3e96b9f3b09ad03fbbe995a9c42e853ab4fe"
+    },
+    "dao-build-slots-affected.tap": {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/dao-build-slots-affected.tap",
+      "sha256": "cbcca715eb0d822f9e6ddacad0f7ead8ab3612eae79b699f25dc45754251c466"
+    }
+  },
+  "invariants": [
+    "Save8",
+    "DB3",
+    "OPT6",
+    "all existing IDs",
+    "no new slots",
+    "no RNG/cost/reward change",
+    "pure import",
+    "12preset cap",
+    "unknown slot/UID fail closed",
+    "atomic missingref refusal"
+  ],
+  "rollback": "After31–38ref presets persist, retain compatible reader or restore explicit earlier snapshot; oldcap30 validator is not a safe code-only rollback. Never drop refs to fit old reader.",
+  "deployment": "NOT_PERFORMED",
+  "fullR4AcceptanceCertified": false,
+  "worktreeClean": true
+}

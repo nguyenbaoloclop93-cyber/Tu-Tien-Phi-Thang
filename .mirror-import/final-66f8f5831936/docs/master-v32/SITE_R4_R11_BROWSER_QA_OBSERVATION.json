@@ -1,0 +1,741 @@
+{
+  "kind": "SITE_R4_R11_REAL_BROWSER_OBSERVATION",
+  "runtime_source_sha": "639bf1bb33b389aabd010ee3496f1664efd57bc2",
+  "qa_execution_head": "e399e88cdeec2cfe4f318c959138558f678a0632",
+  "release": "0.4.27-site-r4-r11",
+  "execution": {
+    "status": "PASS",
+    "attempt_on_new_frozen_source": 1,
+    "full_attempt_for_r11_scope": 2,
+    "separate_diagnostic_attempts": 1,
+    "passed": 127,
+    "failed": 0,
+    "retained_r10_top_level": 123,
+    "new_grouped_checks": 4,
+    "started_at": "2026-12-11T04:40:14.839Z",
+    "finished_at": "2026-12-11T04:40:49.142Z",
+    "browser": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "origin": "http://127.0.0.1:4173",
+    "runtime_prefix": "/site-r4-qa-9e18f2edbf5277ca/",
+    "synthetic_only": true,
+    "separate_top_level_writer_tab": true,
+    "dashboard_tab_id": "1079055515",
+    "writer_tab_id": "1079055516",
+    "caught_runner_errors": [],
+    "browser_activity_closed": true
+  },
+  "source_start": {
+    "source": {
+      "sha256": "916b08bcb1e6adbc09a6f5a026dcfefca29faedbe997b6711d948c1a20312304",
+      "files": 622
+    },
+    "gitHead": "e399e88cdeec2cfe4f318c959138558f678a0632",
+    "harnessSHA256": "318369e6c78e706220d80cc7dff7652ee1a4cf1157295cf6a0111406d1a1678c",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T04:40:14.836Z"
+  },
+  "source_end": {
+    "source": {
+      "sha256": "916b08bcb1e6adbc09a6f5a026dcfefca29faedbe997b6711d948c1a20312304",
+      "files": 622
+    },
+    "gitHead": "e399e88cdeec2cfe4f318c959138558f678a0632",
+    "harnessSHA256": "318369e6c78e706220d80cc7dff7652ee1a4cf1157295cf6a0111406d1a1678c",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T04:40:49.280Z"
+  },
+  "runtime_binding": {
+    "direct_files": 622,
+    "direct_sha256": "916b08bcb1e6adbc09a6f5a026dcfefca29faedbe997b6711d948c1a20312304",
+    "http_hashed_manifest_files": 621,
+    "manifest_runtime_sha256": "65d0c7092b8f138376a6f4a9c959bf76711810740ebf9a0758ac27f9a690e7c0",
+    "executed_harness_sha256": "318369e6c78e706220d80cc7dff7652ee1a4cf1157295cf6a0111406d1a1678c",
+    "storage_harness_sha256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "head_runtime_harness_unchanged_during_run": true,
+    "runtime_diff_639_to_e399": "EMPTY",
+    "raw_report_sha256": "a156eb88ae025effef2014822692105e62d3e7017f0a79f895668637688dad93"
+  },
+  "delta_evidence": [
+    {
+      "name": "Quest pins persist three active objectives per synthetic character without gameplay writes",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "actualLocalStorage": true,
+        "maxPins": 3,
+        "sharedStoryCampaignStore": true,
+        "characterAndSyntheticForeignAccountIsolation": true,
+        "canonicalPinButtonsClicked": true,
+        "preferenceSurvivesFrameReload": true,
+        "fourthUnknownFutureCompletedRefused": true,
+        "completedExistingPinRemovable": true,
+        "onlyExplicitCanonicalClaimChangesGameplay": true,
+        "blockedPreferenceWriteReported": true,
+        "corruptPreferenceReadPure": true,
+        "repairOnlyOnExplicitToggle": true,
+        "widths": [
+          {
+            "width": 320,
+            "threeRows": true,
+            "unpinEnabled": true,
+            "noOverflow": true
+          },
+          {
+            "width": 375,
+            "threeRows": true,
+            "unpinEnabled": true,
+            "noOverflow": true
+          }
+        ],
+        "scope": "Actual story/campaign controls and scoped preferences on a synthetic DOM frame; claim progress is provisioned. No production account or full login-switch journey is exercised."
+      }
+    },
+    {
+      "name": "Six hundred skill glyph bindings retain player filters,120 gated details and actual DB skill actions",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "bindings": 600,
+        "glyphFamilies": 14,
+        "newPhysicalAssets": 0,
+        "actualFreshCards": 18,
+        "actualPlayerPages": 30,
+        "playerSelectable": 470,
+        "nonPlayerRecordsRetainGate": 130,
+        "detailSamples": 120,
+        "availableDetailSamples": 114,
+        "gatedDetailSamples": 6,
+        "detailGlyphFamilies": 14,
+        "catalogFamilies": 9,
+        "categories": 8,
+        "detailFrame": 44,
+        "detailGlyph": 24,
+        "widths": [
+          {
+            "width": 320,
+            "listFrame": 36,
+            "listGlyph": 20,
+            "noOverflow": true
+          },
+          {
+            "width": 375,
+            "listFrame": 36,
+            "listGlyph": 20,
+            "noOverflow": true
+          }
+        ],
+        "readOnlyUntilExplicitSkillActions": true,
+        "canonicalActions": [
+          {
+            "op": "learn",
+            "fee": 18,
+            "manualParity": true,
+            "exactBackup": true
+          },
+          {
+            "op": "equip",
+            "fee": 0,
+            "manualParity": true,
+            "exactBackup": true
+          }
+        ],
+        "actualImageRequests": 0,
+        "cssFontRequests": [
+          {
+            "name": "http://127.0.0.1:4173/site-r4-qa-9e18f2edbf5277ca/assets/ui.woff",
+            "initiatorType": "css",
+            "startTime": 170,
+            "duration": 12.299999999813735
+          },
+          {
+            "name": "http://127.0.0.1:4173/site-r4-qa-9e18f2edbf5277ca/assets/ui-bold.woff",
+            "initiatorType": "css",
+            "startTime": 171.1999999997206,
+            "duration": 12.100000000093132
+          }
+        ],
+        "assetResourceEntries": [
+          {
+            "name": "http://127.0.0.1:4173/site-r4-qa-9e18f2edbf5277ca/assets/ui.woff",
+            "initiatorType": "css",
+            "startTime": 170,
+            "duration": 12.299999999813735
+          },
+          {
+            "name": "http://127.0.0.1:4173/site-r4-qa-9e18f2edbf5277ca/assets/ui-bold.woff",
+            "initiatorType": "css",
+            "startTime": 171.1999999997206,
+            "duration": 12.100000000093132
+          }
+        ],
+        "fallback": "existing sparkle glyph; unknown detail refused",
+        "scope": "All600bindings parsed as SVG;470 real owner-filter/page records and120 stratified detail DOMs inspected. Six AI/summon detail samples stay disabled; no new player owner is introduced."
+      }
+    },
+    {
+      "name": "Lazy forge controller shares loads, handles failure and refuses stale real DB actions",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "concurrentRequests": 20,
+        "sharedImportCalls": 1,
+        "errorRequiresExplicitRetry": true,
+        "errorAndLoadingMarkupObserved": true,
+        "passiveRetryCalls": 0,
+        "explicitAttempts": 2,
+        "pureSixLoadedPanels": 6,
+        "readOnlyFallback": true,
+        "errorMobileWidths": [
+          320,
+          375
+        ],
+        "loadedMobileWidths": [
+          320,
+          375
+        ],
+        "stale": [
+          {
+            "change": "route",
+            "noDispatch": true,
+            "wholeEnvelopeUnchanged": true,
+            "secondActualSlotUnchanged": false
+          },
+          {
+            "change": "character",
+            "noDispatch": true,
+            "wholeEnvelopeUnchanged": true,
+            "secondActualSlotUnchanged": true
+          },
+          {
+            "change": "route-away-and-back",
+            "noDispatch": true,
+            "wholeEnvelopeUnchanged": true,
+            "secondActualSlotUnchanged": false
+          }
+        ],
+        "writerCallbackRefused": true,
+        "transactions": [
+          {
+            "op": "enh1",
+            "manualGameplayParity": true,
+            "exactBackup": true,
+            "validReader": true
+          },
+          {
+            "op": "socket",
+            "manualGameplayParity": true,
+            "exactBackup": true,
+            "validReader": true
+          },
+          {
+            "op": "fuse",
+            "manualGameplayParity": true,
+            "exactBackup": true,
+            "validReader": true
+          }
+        ],
+        "lockedActionNoWrite": true,
+        "scope": "Deferred/rejected importer is injected for deterministic lifecycle timing; loaded module and all positive/negative transactions are canonical runtime with actual IndexedDB. Real default module-map retry/cache is checked separately."
+      }
+    },
+    {
+      "name": "Default lazy forge retries a failed module-map entry from the real offline shell cache",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "defaultRuntimeLoader": true,
+        "controlledFrame": true,
+        "initialModuleState": "idle",
+        "actualFirstImportFailed": true,
+        "explicitRetrySucceeded": true,
+        "retryFragment": "forge-retry-1",
+        "serverOutageDuringRetry": true,
+        "canonicalModuleBytesRestored": true,
+        "sixForgeTabsVisible": true,
+        "wholeSaveEnvelopeUnchanged": true,
+        "cacheMutationScope": "Only this fresh QA prefix /ui/forge-views.js was temporarily removed then restored; no identity entry or unrelated cache key changed.",
+        "expectedHTTPFailure": {
+          "url": "http://127.0.0.1:4173/site-r4-qa-9e18f2edbf5277ca/ui/forge-views.js",
+          "status": 503,
+          "reason": "Intentional QA-only initial dynamic import refusal"
+        },
+        "scope": "Actual default import module-map failure and explicit retry via current worker cache. Outage is scoped server failure, not physical airplane mode; navigation authentication behavior remains in the retained separate check."
+      }
+    }
+  ],
+  "retained_evidence": {
+    "storage_migrations": {
+      "name": "Site real IndexedDB migration suite includes v1 exact archive, failed commit and replay",
+      "status": "PASS",
+      "detail": {
+        "scenarios": 17,
+        "passed": 17,
+        "failed": 0,
+        "checks": [
+          {
+            "name": "PASS: schema 2 upgrades to 3 without changing any save field or envelope",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: operation receipt commits once and keeps all v049 subsystems and unknown envelope fields",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: validation and asynchronous callback failures abort save, backup, revision and receipts atomically",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: takeover fences stale sessions without BroadcastChannel and release fences queued callbacks",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: first new-policy write preserves its exact pre-upgrade envelope once",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: existing OPT1 upgrades atomically to the explicit Beta ruleset and archives the exact original only once",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: OPT2 first R3 write archives the exact Site 0.4.11 envelope once and preserves unknown fields",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: OPT3 five-package first write preserves the exact V0.4.12 envelope once and fences old clients",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: OPT4 pill write upgrades once, keeps its exact envelope and rejects duplicate debit",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: OPT5 Master upgrade archives the exact V0.4.25 envelope and all new namespace receipts survive reload",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: story v1 endpoint upgrade preserves its exact envelope once; failed commit and replay are atomic",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: future Pham Gioi primary blocks old-backup fallback and remains exportable unchanged",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: raw text import creates a new slot and exports the exact original plus 500-digit values",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: exact Beta basic import is preserved and incompatible Beta loadout cannot create or overwrite a slot",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: future optimization primary cannot be downgraded but remains exportable unchanged",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: unsupported cultivation ruleset refuses write and recovery instead of selecting an older backup",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: corrupt offline report is detected and explicit revision-checked recovery preserves the replaced original",
+            "status": "PASS"
+          }
+        ],
+        "namespace": "independent fresh random nonlegacy scope; database cleanup limited to its own scope"
+      }
+    },
+    "boot": {
+      "name": "Boot and character creation operate through the game DOM",
+      "status": "PASS",
+      "detail": {
+        "name": "QA UI 9e18",
+        "saveVersion": 8,
+        "initialDocumentForgeModuleRequests": 0,
+        "resourceTimingSampleCount": 188,
+        "resourceTimingMayBeTruncated": false,
+        "scope": "Document resource timing before first forge navigation; service-worker precache requests are separate."
+      }
+    },
+    "pwa": {
+      "name": "Site PWA precaches shell and caches item SVG only after demand",
+      "status": "PASS",
+      "detail": {
+        "release": "0.4.27-site-r4-r11",
+        "cache": "tu-tien-shell-0.4.27-site-r4-r11",
+        "precacheCount": 193,
+        "lazySVG": 377,
+        "lazyWebP": 50,
+        "firstDemand": "./assets/items/anThanHuongNang.svg",
+        "identityExcluded": true
+      }
+    },
+    "twenty_opponents": {
+      "name": "Browser combat presentation renders all twenty enemy controls at four widths",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "enemyControls": 20,
+          "document": 305
+        },
+        {
+          "width": 375,
+          "enemyControls": 20,
+          "document": 360
+        },
+        {
+          "width": 768,
+          "enemyControls": 20,
+          "document": 753
+        },
+        {
+          "width": 1366,
+          "enemyControls": 20,
+          "document": 1351
+        }
+      ]
+    },
+    "svg": {
+      "name": "All377 Site item SVGs decode with overlay badges and broken-source fallback",
+      "status": "PASS",
+      "detail": {
+        "mappedIds": 377,
+        "decoded": 377,
+        "badgePreserved": true,
+        "missingImageFallback": true,
+        "expectedHTTPFailure": "/_qa/intentional-missing-site-item.svg"
+      }
+    },
+    "http_hashes": {
+      "name": "Final Site runtime manifest and all declared bytes match browser HTTP hashes",
+      "status": "PASS",
+      "detail": {
+        "release": "0.4.27-site-r4-r11",
+        "checked": 621,
+        "runtimeSha256": "65d0c7092b8f138376a6f4a9c959bf76711810740ebf9a0758ac27f9a690e7c0"
+      }
+    }
+  },
+  "historical_failure_and_diagnosis": {
+    "first_full_run": {
+      "source_sha": "639bf1bb33b389aabd010ee3496f1664efd57bc2",
+      "passed": 125,
+      "failed": 2,
+      "status": "FAIL_RETAINED"
+    },
+    "diagnostic": "Fresh same-runtime two-group reproduction exposes only two CSS WOFF loads in the skill frame and the28-character fixture name rejected before addSlot. Negative name proof retained.",
+    "correction": "QA only; no runtime mutation or reader relaxation.",
+    "evidence": [
+      {
+        "path": "docs/master-v32/evidence/r11/first-browser-attempt/SITE_R4_R11_BROWSER_FIRST_ATTEMPT_125_PASS_2_FAIL.json",
+        "sha256": "3c369914ec0288b3adda135795f22bea2019c7bdb89b59223fe389e91f35f1cb",
+        "bytes": 107774
+      },
+      {
+        "path": "docs/master-v32/evidence/r11/first-browser-attempt/SITE_R4_R11_BROWSER_FIRST_ATTEMPT_OBSERVATION.json",
+        "sha256": "ded89d0147b98fa7d8e9a8b9c7439fc5ad78087916f80c200afb49a8d2f56c71",
+        "bytes": 12425
+      },
+      {
+        "path": "docs/master-v32/evidence/r11/first-browser-attempt/R11_FAILED_GROUPS_DIAGNOSTIC.json",
+        "sha256": "bb4d3678502187c9fe52af4ffbe82d2577291e05c85b640c00d39f5060283e7b",
+        "bytes": 17100
+      },
+      {
+        "path": "docs/master-v32/evidence/r11/first-browser-attempt/R11_LAZY_FIXTURE_NAME_DIAGNOSTIC_NODE.json",
+        "sha256": "8609e9d72dac4bf989d1a65b8360e49d97de994c8376174e6e07b7082807e606",
+        "bytes": 2744
+      },
+      {
+        "path": "docs/master-v32/evidence/r11/first-browser-attempt/R11_FIRST_ATTEMPT_DIAGNOSIS.json",
+        "sha256": "86e5f7fb172d819bdf3d0aefb9614c5ce7d97dd1ed302da8585a34ab8ada746a",
+        "bytes": 4552
+      },
+      {
+        "path": "docs/master-v32/evidence/r11/first-browser-attempt/R11_QA_ONLY_CORRECTION_BINDING.json",
+        "sha256": "fed3bcd3c110d96fbf894ca2013e737560d109daa828999f875025ca30beebbb",
+        "bytes": 1329
+      }
+    ],
+    "older_r9_failure": {
+      "source": "475a853679033a19cd08273302e6623c176a8b37",
+      "passed": 118,
+      "failed": 2,
+      "original_raw_unavailable": true,
+      "status": "HISTORICAL_FAILURE_UNCHANGED"
+    }
+  },
+  "console_observation": {
+    "method": "Tab dev.logs error/warn,limit500,filtered to recorded execution timestamps",
+    "returned_all": 20,
+    "returned_within_run": 17,
+    "extension_metadata_errors_within_run": 17,
+    "non_extension_entries_within_run": 0,
+    "non_extension_entries": [],
+    "expected_network_refusals": [
+      {
+        "url": "http://127.0.0.1:4173/site-r4-qa-9e18f2edbf5277ca/ui/forge-views.js",
+        "status": 503,
+        "reason": "Intentional QA-only initial dynamic import refusal"
+      },
+      "/_qa/intentional-missing-site-item.svg"
+    ],
+    "scope": "Returned console entries only. Expected network refusal is evidenced by checks; empty runner errors does not imply a global page-error listener."
+  },
+  "visual_observations": [
+    {
+      "artifact": "SITE_R4_R11_QUEST_PINS_MOBILE_375.jpg",
+      "fixture_width_css": 375,
+      "observed": "After the cap/isolation/claim checks and explicit cleanup, one pinned Bản dập văn bia objective remains visible with 1/3 count, progress and Bỏ theo dõi control. This screenshot does not depict the earlier three-pin maximum.",
+      "capture_action": "Read-only click on the nonaction heading to scroll the existing frame into view."
+    },
+    {
+      "artifact": "SITE_R4_R11_SKILL_GLYPHS_MOBILE_375.jpg",
+      "fixture_width_css": 375,
+      "observed": "Skill filter and first cards show the existing inline glyphs beside readable names. All18 fresh cards are asserted in DOM; the screenshot shows only the visible viewport.",
+      "list_frame_css": [
+        36,
+        36
+      ],
+      "list_glyph_css": [
+        20,
+        20
+      ]
+    },
+    {
+      "artifact": "SITE_R4_R11_LAZY_FORGE_RETRY_MOBILE_375.jpg",
+      "fixture_width_css": 375,
+      "observed": "Default lazy forge probe shows ready status, title and all six tabs after the actual failed import and explicit retry through the worker cache. The fixture has an empty bag and remains read-only.",
+      "scope": "Image shows the post-retry ready state; the initial503 and offline cache response are recorded by the raw automated check, not inferred from this picture."
+    }
+  ],
+  "artifacts": {
+    "SITE_R4_R11_BROWSER_QA.json": {
+      "path": "docs/master-v32/SITE_R4_R11_BROWSER_QA.json",
+      "sha256": "a156eb88ae025effef2014822692105e62d3e7017f0a79f895668637688dad93",
+      "bytes": 110464
+    },
+    "SITE_R4_R11_QUEST_PINS_MOBILE_375.jpg": {
+      "path": "docs/master-v32/assets/SITE_R4_R11_QUEST_PINS_MOBILE_375.jpg",
+      "sha256": "b60c8c925dd140bff471a979bb3e6d56334cc3be90ac0734ff5f8af505b07863",
+      "bytes": 57934,
+      "mime": "image/jpeg",
+      "capture": "Unedited screenshot API bytes copied from the cloud shared workspace; desktop Chromium containing a375px same-origin iframe.",
+      "source_sha": "e399e88cdeec2cfe4f318c959138558f678a0632",
+      "harness_sha256": "318369e6c78e706220d80cc7dff7652ee1a4cf1157295cf6a0111406d1a1678c"
+    },
+    "SITE_R4_R11_SKILL_GLYPHS_MOBILE_375.jpg": {
+      "path": "docs/master-v32/assets/SITE_R4_R11_SKILL_GLYPHS_MOBILE_375.jpg",
+      "sha256": "90c72775fa619ea345a6bc6f0fa17fe098ac0214c8a2b547f675a16912bc934a",
+      "bytes": 47619,
+      "mime": "image/jpeg",
+      "capture": "Unedited screenshot API bytes copied from the cloud shared workspace; desktop Chromium containing a375px same-origin iframe.",
+      "source_sha": "e399e88cdeec2cfe4f318c959138558f678a0632",
+      "harness_sha256": "318369e6c78e706220d80cc7dff7652ee1a4cf1157295cf6a0111406d1a1678c"
+    },
+    "SITE_R4_R11_LAZY_FORGE_RETRY_MOBILE_375.jpg": {
+      "path": "docs/master-v32/assets/SITE_R4_R11_LAZY_FORGE_RETRY_MOBILE_375.jpg",
+      "sha256": "7e39cda580ba61f3987f84d6e49f877b650be61e24dc4718f8623dd1434ff47b",
+      "bytes": 69218,
+      "mime": "image/jpeg",
+      "capture": "Unedited screenshot API bytes copied from the cloud shared workspace; desktop Chromium containing a375px same-origin iframe.",
+      "source_sha": "e399e88cdeec2cfe4f318c959138558f678a0632",
+      "harness_sha256": "318369e6c78e706220d80cc7dff7652ee1a4cf1157295cf6a0111406d1a1678c"
+    }
+  },
+  "prior_reports_preserved": [
+    {
+      "path": "docs/master-v32/SITE_R4_BROWSER_QA.json",
+      "sha256": "7fe46051a02ac064274736242f461d07fc81da9858cea62c63752fdc35bc8401",
+      "bytes": 25146,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_BROWSER_QA_OBSERVATION.json",
+      "sha256": "1759698780ef0c82d352509c6250ef9fbf93549309209dd2850a9bad8deda0d5",
+      "bytes": 6520,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_BROWSER_QA.md",
+      "sha256": "fdf9709cf360e157c78bfc04e604c215d01ca46c495d251cdf49a23741b94e04",
+      "bytes": 5659,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R2_BROWSER_QA.json",
+      "sha256": "8fdd5afd2cd40bf45bc16fd14c3f8f14bddcd891b3101547ba29ecb32fe894ba",
+      "bytes": 28780,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R2_BROWSER_QA_OBSERVATION.json",
+      "sha256": "bd6e4409ad17ee13ab3d806e80f0b195f398c6cb657fccad4f5af941f81879b2",
+      "bytes": 8088,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R2_BROWSER_QA.md",
+      "sha256": "13334aa76e4537c6f4403ab54fc4d5cf30b270e969c737cbd7b71f9ba93a7714",
+      "bytes": 5863,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R3_BROWSER_QA.json",
+      "sha256": "1d7a365a89562d03773aad681eee65e882be75bdba23b9f8314d270cbf006496",
+      "bytes": 38841,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R3_BROWSER_QA_OBSERVATION.json",
+      "sha256": "b088d25ff43812af6c60dc431ac33b701a0b0e48f30baa6826670c95af71c559",
+      "bytes": 16782,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R3_BROWSER_QA.md",
+      "sha256": "f18e78b44bc52df4b64ba4de6b15f8e070e488d4c08eb654b96dbd8bb27b2f64",
+      "bytes": 7605,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R4_BROWSER_QA.json",
+      "sha256": "1ddce0fe562800d0fe073ac8335737509f6b7ab199d3eecc9359b08d9696acb1",
+      "bytes": 47450,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R4_BROWSER_QA_OBSERVATION.json",
+      "sha256": "f58cc19d7dba9f1b2ba8fb3572ce622213b26538f2553ac8a6cafb0bbaf0d215",
+      "bytes": 16339,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R4_BROWSER_QA.md",
+      "sha256": "f44fd60a9f7ddb451596277894ac53646fc33d2543894e30c1b1b04ccac83b26",
+      "bytes": 10295,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R5_BROWSER_QA.json",
+      "sha256": "a87ab045961a56de0cc04f2284a73e5b28b089f9c05ee902501d9e86503e19b5",
+      "bytes": 54853,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R5_BROWSER_QA_OBSERVATION.json",
+      "sha256": "7d927c733a0b298088b96c5aee94d2e67fd9a9832d70bdb78995f51e348b3aaf",
+      "bytes": 15211,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R5_BROWSER_QA.md",
+      "sha256": "118e6fe5a541085f110c2153661c77d8c52b1a180afc24607f82d05a5c5b5747",
+      "bytes": 9330,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R6_BROWSER_QA.json",
+      "sha256": "a542131c57232cfa7cc4f917b55eca5d788fc26fc691b339636e3d012167ccd7",
+      "bytes": 58214,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R6_BROWSER_QA_OBSERVATION.json",
+      "sha256": "f467cd9a7c5e95f5e22d1d17a7242394d112a98f49d8f1de38a34c3bbc4d908a",
+      "bytes": 12481,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R6_BROWSER_QA.md",
+      "sha256": "4974048a0d3f325fb0e02592b7c33fe3160465660c860bd70decbc5c55978a47",
+      "bytes": 8884,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R7_BROWSER_QA.json",
+      "sha256": "93b3a410cfe48b7863bfdcefc7fc6232997f76c775fd51fc6c956ad5a17c5b25",
+      "bytes": 61895,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R7_BROWSER_QA_OBSERVATION.json",
+      "sha256": "0e0ab955140035f0dcc99ea4d015f70cbb316a466f1f5adcd512a9b85c58a021",
+      "bytes": 13034,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R7_BROWSER_QA.md",
+      "sha256": "6ac6018f3049eebcb3d2500fdaf4ce4ae84c8ef84b5f25b09257741af56f14d9",
+      "bytes": 9168,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R8_BROWSER_QA.json",
+      "sha256": "3b007b28fc911c72ff30bfc46afb22ba3749aea9bb0c043669cf4c6a71879bee",
+      "bytes": 71057,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R8_BROWSER_QA_OBSERVATION.json",
+      "sha256": "30ee48fcf6b801dd5ef9c83c541ca201d7c2cf71362159dd8f87a690470823ae",
+      "bytes": 17147,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R8_BROWSER_QA.md",
+      "sha256": "45d31221ecb94b416a5471ddc7d3cf2ba38baad9bd55c51977c47889a6363760",
+      "bytes": 9222,
+      "identical_to_durable_base": "c9015d03bc3fc14dd35ce61784fc988395070a06"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R10_BROWSER_QA.json",
+      "sha256": "b6e80c4b293c2c38e7b30044114e97abc9f0977ffda017f9b34e3b2787b5fe73",
+      "bytes": 102824,
+      "identical_to_durable_base": "7f542da90ed414c4346bbacb5cc7e3252bf7bf7b"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R10_BROWSER_QA_OBSERVATION.json",
+      "sha256": "2e6f0e76da5068fb7a683d3b074a8b3e495e00f902d4c607589a66f39592998c",
+      "bytes": 50104,
+      "identical_to_durable_base": "7f542da90ed414c4346bbacb5cc7e3252bf7bf7b"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R10_BROWSER_QA.md",
+      "sha256": "cc8e02fd516924b6e574ae869b7c4021369b522e66d9b93f646329508f931a5c",
+      "bytes": 15465,
+      "identical_to_durable_base": "7f542da90ed414c4346bbacb5cc7e3252bf7bf7b"
+    }
+  ],
+  "limitations": [
+    "Chromium cloud browser; responsive widths use same-origin iframe CSS viewport, not Android/iOS devices.",
+    "Writer peer is a separate top-level browser tab when opened as instructed; the report records the actual route.",
+    "Provisioned fixtures validate contracts, not natural progression or long-term economy balance.",
+    "PWA outage is server-side connection failure limited to the QA prefix; physical airplane-mode, service-worker upgrade across releases and Safari/Firefox are not verified.",
+    "Quota exception is deliberately injected into this dashboard realm; the IndexedDB transaction and rollback are real.",
+    "127 is the top-level total:123 retained R10 groups and4 new R11 groups. Nested17 storage,120 skill details,600 bindings, three forge transactions and20 concurrent loader requests are not added again to that total.",
+    "The first full R11 attempt remains125PASS/2FAIL on639bf1bb with harness9048f21a. A fresh two-group diagnostic reproduced both failures before changing any assertion or fixture. It is not a reconstruction of old performance entries.",
+    "The R11 correction only classifies CSS fonts separately from image/unknown asset requests and shortens one synthetic name28 to20. Strict reader maximum26, gameplay code, all622 runtime files and every top-level check name are unchanged.",
+    "The historical R9 first run118PASS/2FAIL on475a853 and its original raw loss remain unchanged. This report does not supersede that failure with a fabricated old result; R10 recovery123PASS and R11 results are new source-bound observations.",
+    "Quest pins use actual account/character preferences and actual controller buttons in a synthetic frame. Cross-account isolation uses a separate synthetic preference key; it is not a full production login-switch flow. A preference quota error is injected at the scoped setItem call, not created by exhausting device storage.",
+    "All600 skill bindings are parsed SVG markup;470 player-selectable records are inspected across30 actual filter/page DOMs and120 stratified details cover20percent of catalog records. Six nonplayer samples keep their operation gate. This is not a20percent completion assertion for the whole project.",
+    "Glyph resource timing records two CSS font requests and zero image or unknown asset requests. This check does not claim zero font/network traffic for the skill UI.",
+    "Lazy lifecycle concurrency/error/stale cases use injected importer promises with the actual runtime controller. Positive enh1/socket/fuse transactions and negative writer cases use real IndexedDB. The separate default-loader case supplies the real dynamic-import module-map error/retry/cache evidence.",
+    "The default retry test temporarily removes and restores only its fresh QA-prefixed forge module cache entry. It simulates a503 response and then scoped server connection failure; physical airplane mode and every browser engine remain unverified.",
+    "Initial forge absence is measured in the app document resource timing before forge navigation. Service-worker precache is separate. Source graph reduction does not establish FCP,CPU,heap or FPS improvement.",
+    "All377 mapped SVGs decode; all621 manifest-declared responses are hashed. This does not assert an individual browser decode test for every one of50WebPs. Local asset pixel decoding is separate owner evidence.",
+    "Portrait/banner fixtures explicitly set eager loading before bounded decode. Cache absence/presence around requested loading is observed; automatic viewport-triggered lazy scheduling is not certified.",
+    "Actual UI/controller/FormData fixtures use provisioned valid states and real persistence, but they do not constitute natural progression or every main-app click journey. OperationId replay checks whole-envelope equality; same endpoint/receipt checks retain their narrower current-state scope.",
+    "Caught runner errors and returned console messages are scoped observations, not a global page-error listener. Intentional503/missing-image refusals are recorded in their respective check details even though no nonextension console entry was returned.",
+    "Known R12-only portrait-focus/codex presentation work is outside this source. Passing R11 does not claim those independently identified gaps are resolved.",
+    "Screenshots are unedited desktop-browser viewport captures of375px frames after the completed run. They do not depict every assertion, every card, the initial loading failure, or a real mobile device.",
+    "The exact-byte local candidate result does not establish official Site publication, protected Vercel gameplay, whole-project acceptance, sustained combat stress performance, or acceptance of a later batch."
+  ],
+  "release_state": {
+    "status": "NOT_RELEASED",
+    "official_site_updated": false,
+    "protected_vercel_browser": "NOT_VERIFIED",
+    "main_beta_stable_mutated_by_qa": false,
+    "scope": "Development candidate local browser evidence. Root owns source checkpoint and release gating."
+  }
+}

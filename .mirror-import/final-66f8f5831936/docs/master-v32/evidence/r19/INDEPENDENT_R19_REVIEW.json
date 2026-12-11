@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "kind": "INDEPENDENT_R19_SCOPED_REVIEW",
+  "reviewed_at_utc": "2026-12-11T07:16:17.801457+00:00",
+  "reviewer": "remote_verification",
+  "source_sha": "ca2173de139373ba7a026e5b7def2340cffde7ce",
+  "baseline_sha": "78e2680a668dc85ac94c0aae20f688ccbb6ed53d",
+  "source_changed_by_review": false,
+  "status": "SCOPED_RUNTIME_REVIEW_PASS_WITH_QA_METADATA_FINDINGS",
+  "runtime_findings": [],
+  "scoped_tests": {
+    "art_trade": 49,
+    "story_endpoints": 76,
+    "combat_automation_receipts": 39,
+    "total": 164,
+    "failed": 0,
+    "skipped": 0,
+    "node": "v24.24.0"
+  },
+  "independent_catalog_comparison": {
+    "records_compared": 506,
+    "side_text_rows_changed": 330,
+    "all_gameplay_fields_equal": true,
+    "unique_titles": 330,
+    "unique_descriptions": 330,
+    "target_names_included": 330,
+    "trial_enemy_and_area_names_match": 55
+  },
+  "trade_lot_review": {
+    "reader_escrow_contract": "Array of 3-tuples, catalog recipe inputs, quantity integer1..1000, grade null or integer0..5",
+    "state_write_paths_added": false,
+    "display_source": "Historical job.escrow, grouped in a new Map; preserves null as unrecorded separately from grade0"
+  },
+  "visual_review": {
+    "viewed_runtime_256": [
+      "dist/assets/enemies/blackwolfking-v1.webp",
+      "dist/assets/enemies/hydra-v1.webp"
+    ],
+    "result": "Readable and catalog-aligned; bear follows canonical current name Hac Hung Ba Chu; hydra has3heads and marsh+frost+poison context. Legacy wolf description discrepancy already documented in art manifest.",
+    "ui32_64_visual": "NOT_RUN_BY_THIS_REVIEWER"
+  },
+  "nonblocking_findings": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "issue": "config.qaVersion remains R18 while report/output is R19",
+      "recommended": "Correct R19 label before new evidence; retain prior reports."
+    },
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "issue": "PWA return object says lazyWebP50 although its assertion verifies52",
+      "recommended": "Record52 or computed count in next evidence; retain prior reports."
+    },
+    {
+      "path": "qa/check-v050-browser-performance.mjs",
+      "issue": "Historical boot threshold0.30 and heap0.20; current approved20pct wording may need source reconciliation.",
+      "recommended": "Distinguish historical recovered target from current accepted gate; do not edit immutable fixtures."
+    }
+  ],
+  "verification_limits": [
+    "No new full Node suite executed by this reviewer",
+    "No live browser gameplay verification",
+    "No all400/UltimateAF/global completion claim"
+  ],
+  "evidence": [
+    {
+      "path": "docs/master-v32/evidence/r19/r19-independent-art-trade.log",
+      "bytes": 5635,
+      "sha256": "23c7b98db61277110345a247de41ad4e6aa2b9455fcaf792169e09cac947ad67"
+    },
+    {
+      "path": "docs/master-v32/evidence/r19/r19-independent-story.log",
+      "bytes": 9030,
+      "sha256": "62dc0acc861e82ea84970c1edeaf2f07b214ec0781ee90f67fa12289a7487de6"
+    },
+    {
+      "path": "docs/master-v32/evidence/r19/r19-independent-combat-automation.log",
+      "bytes": 4080,
+      "sha256": "92191a60dead4deff5f0fa986d11be842d147eb07f11f279263de51e5d9f3c42"
+    }
+  ],
+  "qa_metadata_followup": {
+    "status": "IMPLEMENTED_BROWSER_EXECUTION_PENDING",
+    "runtime_unchanged": true,
+    "groups_added": 7,
+    "expected_full_browser_groups": 160,
+    "changes": [
+      "R19 config and audio output labels",
+      "PWA count records52WebP",
+      "Previous enemy sample uses exact portrait descriptor size",
+      "Mixed craft escrow through rendered canonical controls and realIndexedDB",
+      "Gathering/guild art identity,decode,fallback and mobile width",
+      "Bear/hydra32px grid and64px details,decode,fallback and read-only envelope",
+      "Grouped notice history10 and one visible toast via real scoped localStorage; critical bypasses quiet preferences",
+      "Exact app dialog functions in native DOM: committed HP updates, focus restoration, prepared command receipt and real writer rejection",
+      "Recorded ingredient mean1.75/5 from4of6 known lots, separately preserving2unknown inputs"
+    ],
+    "raw_reports_preserved": true,
+    "group_breakdown": {
+      "retained_r18": 153,
+      "trade_art": 3,
+      "notices": 1,
+      "enemy_detail": 3
+    },
+    "runtime_dependencies": {
+      "notice": "1f0e8eb4a7de57cd2843ce38e91f56e85637c23f",
+      "enemy_detail": "500c09f879fb4616e97a23a8a669e8aaff602c95",
+      "recorded_material_grade": "2c2a62f7ce740ee978f7b50d71113decd6645072"
+    }
+  }
+}

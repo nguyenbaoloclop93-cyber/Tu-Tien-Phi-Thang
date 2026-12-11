@@ -1,0 +1,52 @@
+{
+  "deployment": {
+    "id": "appgdep_6b1ab3190b388191a0b0bfa2ba2a5a50",
+    "project_id": "appgprj_6b16d2f442848191a03bbc824679735d",
+    "title": "Tu Tiên Phi Thăng",
+    "version_id": "appgprj_6b16d2f442848191a03bbc824679735d~appgver_8bcae21495388191957eae8cd53360fd",
+    "type": "publish",
+    "status": "succeeded",
+    "url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site",
+    "has_mcp": false,
+    "screenshot_asset_pointer": null,
+    "provider_deployment_id": "release---6b16d63949e08191afde652859de8c26",
+    "failure_message": null,
+    "env_set_revision": 0,
+    "updated_at": "2026-12-10T14:11:56.523140+00:00"
+  },
+  "saved_version": {
+    "id": "appgprj_6b16d2f442848191a03bbc824679735d~appgver_8bcae21495388191957eae8cd53360fd",
+    "version_number": 10,
+    "source": {
+      "commit_sha": "e8ab50f2f1ced5fa9f7959565de64f6bf82adb94"
+    },
+    "archive_storage": {
+      "archive_format": "tar",
+      "sediment_file_id": "file_00000000e43082119416f5b149722aff",
+      "content_hash": "sha256:4cbcd09c8040d9fc2c1cd157c8adc0ba0034c8fb57b650ed63f4525689965204",
+      "size_bytes": 5468160,
+      "file_count": 141
+    }
+  },
+  "packaged": {
+    "project_id": "appgprj_6b16d2f442848191a03bbc824679735d",
+    "checkout_path": "/workspace/scratch/04cb35890cb7/site-update/.sites-checkout",
+    "commit_sha": "e8ab50f2f1ced5fa9f7959565de64f6bf82adb94",
+    "archive": "/workspace/scratch/04cb35890cb7/TTPT_V0412_PhamGioi_R3_Deploy.tar.gz"
+  },
+  "live_verification": {
+    "url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/",
+    "release_url": "https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/release.json",
+    "application_version": "0.4.12",
+    "release_id": "0.4.12-pham-gioi-r3-b1",
+    "runtime_sha256": "bf939a78e411c04f4f111e155d1f6db0e611fa6bf661a37240cd107e50bfd914",
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 3,
+    "node_passed": 425,
+    "signin_gate_preserved": true,
+    "authenticated_gameplay_on_production": false,
+    "observed_old_shell_before_reload": true,
+    "new_shell_after_reload": true
+  }
+}

@@ -1,0 +1,249 @@
+{
+  "kind": "R18_SIDE_CONTINUATION_BROWSER_HELPER_PREFLIGHT",
+  "batch": "SITE-SIDE-QUEST-LIVENESS-01",
+  "specIds": [
+    "R4-12-04",
+    "R4-12-20"
+  ],
+  "base": "ca0d4def8a25d46ddcd910dcc30097722324a86b",
+  "gameTreeSha": "cd338606a5cf6850285ffe618e7f352b1182565e",
+  "runtimeChanges": false,
+  "retainedInputs": [
+    {
+      "path": "docs/master-v32/evidence/natural-main/COMMAND_PATH_220_REPORT.json",
+      "reportSha256": "61f4f5ce775a2c60f852967333d26fa97c9927b951fe42b669a63b0ec9786d6b",
+      "characterSha256": "0b5692f4200f64e8de54861c1683ca509e66ae7ff1df7afdd89c48b7ce61a9e2",
+      "priorEvidence": "headless; not relabeled browser progression"
+    },
+    {
+      "path": "docs/master-v32/evidence/world-content/WORLD_CONTENT_REPORT.json",
+      "reportSha256": "1a071220d17fdbe7dc9d507f0d5189a4346c4a4537865bc08fd2c5131353271e",
+      "characterSha256": "f23ce44603ff3f5e2d8e0eaa08b98fcbc04a7d78f1c3f457f2ffc0afd8786257",
+      "priorEvidence": "headless; not relabeled browser progression"
+    }
+  ],
+  "node": {
+    "status": "PASS",
+    "tests": 11,
+    "newTests": 4,
+    "command": "node --test --test-reporter=tap tests/side-continuation-browser-preflight.test.js tests/site-campaign-receipts.test.js",
+    "realIndexedDB": false,
+    "realDOM": false,
+    "rawOutput": "docs/master-v32/evidence/r18/SIDE_CONTINUATION_PREFLIGHT.tap"
+  },
+  "boundedPreflight": {
+    "newSideClaims": 6,
+    "priorMainClaims": 220,
+    "battles": 2,
+    "virtualElapsedMs": 180000,
+    "stonesBefore": "5904",
+    "stonesAfter": "5961",
+    "delivery": {
+      "id": "mat01",
+      "count": 1,
+      "before": 3,
+      "after": 2
+    },
+    "resourceGrants": 0,
+    "levelOverrides": 0,
+    "enemyOverrides": 0,
+    "progressOverrides": 0,
+    "rngOverrides": 0
+  },
+  "browser": {
+    "status": "NOT_RUN",
+    "groupCount": 3,
+    "export": "runR18SideContinuationBrowserGroups",
+    "helper": "qa/r18-side-continuation-browser.js",
+    "reportMetaFields": [
+      "naturalMainReportSHA256",
+      "worldContentReportSHA256",
+      "sideContinuationHarnessSHA256"
+    ],
+    "quotaFailure": "Injected only at target operation receipt add; actual IndexedDB rollback/retry remains NOT_RUN",
+    "worldScope": "Import/export/read preservation of exact headless-earned550claims110trials200NPC55areas, not browser progression",
+    "viewportContract": "border0 iframe; innerWidth equals requested320/375; clientWidth is available content bound; document and node clipping checked against clientWidth+1"
+  },
+  "releaseEligibleFromThisArtifact": false,
+  "sources": [
+    {
+      "path": "dist/game/storage.js",
+      "bytes": 42437,
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/settle.js",
+      "bytes": 3925,
+      "sha256": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/engine.js",
+      "bytes": 39704,
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/combat.js",
+      "bytes": 45320,
+      "sha256": "aa4acecb6f9112bb8d694bc0bee81745c34a67d7da44cd976b02c903edadb4cf",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/site-master/campaign.js",
+      "bytes": 9449,
+      "sha256": "af664fe45e82ae93b9deaa3517a5e82706a7adb8dc97895a489ece7b10bdaf37",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/site-master/campaign-catalog.js",
+      "bytes": 5390,
+      "sha256": "9060c068e746fcb27dbc1989e2059990cf8b606743ce71c9e0ea0f20fd035f6f",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "bytes": 20938,
+      "sha256": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/stats.js",
+      "bytes": 5034,
+      "sha256": "eb6925d4a701f5bddc96170d22c75358c4ae3b93f92518b67b694c2c809f67bd",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/world.js",
+      "bytes": 22529,
+      "sha256": "197fff4f0881eaf82a4d8a4513a9e80f9cadc1fabc43e8a5b24f896b4f361039",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/ui/campaign-views.js",
+      "bytes": 7520,
+      "sha256": "e5200942af66da276a921bf5c59e4e2fb87643466691b4b1a55365f159aafbac",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "qa/natural-journey-writer.mjs",
+      "bytes": 2271,
+      "sha256": "6ef302ad2519c567fafdc697c1736a064490b20573ec7984afe56ef812a48c33",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "qa/natural-side-continuation.mjs",
+      "bytes": 13560,
+      "sha256": "0a39cdfab4093202e65fa1c7fe810e630d125185f2d89c13f51f90f7335b327f",
+      "role": "protected-owner-or-guide",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "qa/r18-side-continuation-browser.js",
+      "bytes": 23375,
+      "sha256": "30f9dd26331919d55c604a447d0acec14e183875172df37bba1b4de3c4959e96",
+      "role": "qa"
+    },
+    {
+      "path": "tests/side-continuation-browser-preflight.test.js",
+      "bytes": 7571,
+      "sha256": "b687e8907f7fbdef59ac05ad3ea46ecd642e98b88e3cf1df5c956fa00e2bcea3",
+      "role": "qa"
+    },
+    {
+      "path": "tests/site-campaign-receipts.test.js",
+      "bytes": 7041,
+      "sha256": "4cfa87e5d487b8f4936c92e770f3403b725b7c6cd759b907e0922df4a16ab95a",
+      "role": "qa"
+    },
+    {
+      "path": "docs/master-v32/evidence/r18/SIDE_CONTINUATION_PREFLIGHT.tap",
+      "bytes": 3103,
+      "sha256": "44551453649ab7f2ada56914506a77037bb35d0cd460929b894c8597c287d948",
+      "role": "qa"
+    },
+    {
+      "path": "docs/master-v32/evidence/natural-main/COMMAND_PATH_220_REPORT.json",
+      "bytes": 3352419,
+      "sha256": "61f4f5ce775a2c60f852967333d26fa97c9927b951fe42b669a63b0ec9786d6b",
+      "role": "retained-earned-report",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "docs/master-v32/evidence/world-content/WORLD_CONTENT_REPORT.json",
+      "bytes": 468325,
+      "sha256": "1a071220d17fdbe7dc9d507f0d5189a4346c4a4537865bc08fd2c5131353271e",
+      "role": "retained-earned-report",
+      "unchangedFromBase": true
+    }
+  ],
+  "areaCounterDefinition": "Own valid catalog ID with journey.visits[id]>0; a zero-count key is excluded.",
+  "inputAreaCounters": {
+    "main": {
+      "presentKeys": 55,
+      "positiveCounters": 22
+    },
+    "world": {
+      "presentKeys": 55,
+      "positiveCounters": 55
+    }
+  },
+  "independentReview": {
+    "source": "aef0170e59c32a50db5543482cfd1d9747839f42",
+    "reviewer": "backlog_recovery",
+    "status": "NO_P1_IN_FOCUSED_SOURCE_REVIEW",
+    "browserRun": false,
+    "scope": [
+      "late receipt-add failure after owner draft",
+      "live adoption only after awaited commit",
+      "same-operation retry",
+      "direct editSlot duplicate avoids settle loop",
+      "DOM first-pass commands and explicitly direct owner replay"
+    ],
+    "wordingClarification": "Duplicate compares character envelope and operation receipt; lease records are not compared."
+  },
+  "viewportFollowup": {
+    "base": "b37e1c3e3dfbd8ebc0cb626a4db70b2620f194ae",
+    "status": "RERUN_PENDING",
+    "firstRun": {
+      "source": "b37e1c3e3dfbd8ebc0cb626a4db70b2620f194ae",
+      "runId": "3dbd6824e2bd3797",
+      "report": "docs/master-v32/evidence/r18/R18_FIRST_BROWSER_QA.json",
+      "reportSha256": "ce4ef54fda07472a36085a231f4b133848eabf0ec4d3d39557e182b852de442f",
+      "status": "FAIL",
+      "passed": 146,
+      "total": 153,
+      "preserved": true
+    },
+    "metrics": [
+      "width",
+      "innerWidth",
+      "documentClientWidth",
+      "documentWidth",
+      "scrollbarWidth"
+    ],
+    "diagnostics": "Assertion failures include requested and actual viewport geometry; clipping failures include node bounds.",
+    "runtimeChanges": false,
+    "cssChanges": false,
+    "scrollbarHidden": false,
+    "groupCount": 3,
+    "verification": [
+      "node --check helper",
+      "git diff --check"
+    ],
+    "browserRerun": false,
+    "causalConfirmation": "Root observed a15px inner/client difference in a retained frame. The corrected helper records its own actual geometry; confirm the cause on the next source-bound browser run."
+  }
+}

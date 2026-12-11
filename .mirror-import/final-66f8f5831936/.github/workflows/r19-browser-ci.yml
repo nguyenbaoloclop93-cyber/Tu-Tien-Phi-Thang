@@ -1,0 +1,35 @@
+name: R19 isolated 177-group browser QA
+on:
+  push:
+    branches: [development/site-compatible-resume]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: r19-browser-177-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  r19-browser-177:
+    if: github.repository == 'nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang' && github.ref == 'refs/heads/development/site-compatible-resume'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: true
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate the CI acceptance contract
+        run: node --test tests/r19-browser-ci-validation.test.js
+      - name: Run unchanged R19 suite in fresh hosted Chrome
+        run: bash qa/run-r19-browser-ci.sh
+      - name: Keep raw PASS or FAIL, screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: r19-browser-177-${{ github.sha }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/r19-browser-results/
+          if-no-files-found: warn
+          retention-days: 14

@@ -1,0 +1,47 @@
+✔ external AUTO-06-scheduler-online commits one root with exact pre-change state (64.92745ms)
+✔ external AUTO-06-scheduler-offline commits one root with exact pre-change state (20.703209ms)
+✔ external AUTO-07-scheduler-online commits one root with exact pre-change state (28.89992ms)
+✔ external AUTO-07-scheduler-offline commits one root with exact pre-change state (33.63009ms)
+✔ actual AUTO-06-engine-online observes the external item before scheduled action roots (34.852166ms)
+✔ actual AUTO-06-engine-offline observes the external item before scheduled action roots (19.489557ms)
+✔ actual AUTO-07-engine-online observes the external item before scheduled action roots (11.690341ms)
+✔ actual AUTO-07-engine-offline observes the external item before scheduled action roots (11.898941ms)
+✔ an automatic pill inside decide remains in one action root and preserves the complete previous journal (11.316519ms)
+✔ manual in-battle use keeps its exact existing root and state (8.649056ms)
+✔ automatic use outside a battle has no combat journal and keeps the complete previous state (7.5182ms)
+✔ a rejected real budget draft leaks no external item root and a correctly quoted retry commits one (5.758302ms)
+✔ settleSlot rollback/retry and repeated timestamp preserve one committed external item event (20.696603ms)
+✔ existing lock, cooldown, pill-limit and full-vital rejections append no root or gameplay change (13.849092ms)
+✔ external automatic item receipts survive legacy Master1 completion without adding legacy pill fields (6.978265ms)
+✔ AUTO-02 preview honours the existing milli-Qi reserve and is pure (30.860009ms)
+✔ canonical AUTO-02 refuses below-reserve spending with the full idle state intact: online (7.215604ms)
+✔ canonical AUTO-02 refuses below-reserve spending with the full idle state intact: offline (5.181069ms)
+✔ AUTO-02 preserves gate costs and accepts exact boundary (11.060223ms)
+✔ AUTO-02 preserves gate costs and accepts explicit zero (6.647211ms)
+✔ AUTO-02 preserves gate costs and accepts absent legacy field (6.228737ms)
+✔ large valid reserve is compared as BigInt without rounding the boundary (18.451076ms)
+✔ material-only novice gate keeps its existing no-Qi exemption: 0/0 (15.454433ms)
+✔ material-only novice gate keeps its existing no-Qi exemption: 1/1 (14.024677ms)
+✔ a major gate cannot roll or debit its selected pill while the full-gate Qi reserve is short (11.030459ms)
+✔ manual breakthrough still spends the canonical quote regardless of the AUTO reserve (6.009413ms)
+✔ AUTO-02 keeps its own chance/grade options and the existing offline opt-in (9.203104ms)
+✔ blocked AUTO resumes after surplus arrives, survives pure import/reload, and the same scheduler instant is a no-op (20.882261ms)
+✔ actual multi-slice settlement keeps the reserve across interrupted resume, reload and replay (40.805583ms)
+✔ reader-valid AUTO minimum selector 6 still runs a pill-free minor gate: online (55.960208ms)
+✔ reader-valid AUTO minimum selector 6 still runs a pill-free minor gate: offline (16.711989ms)
+✔ selector 6 preserves material-only novice gates without creating a quality-six item (16.914419ms)
+✔ selector 6 leaves optional pills untouched and still refuses a required pill gate (30.73478ms)
+✔ the entire prepared quote shows the same chance and input grade as the actual attempt: 3 (26.43477ms)
+✔ the entire prepared quote shows the same chance and input grade as the actual attempt: 5 (7.63714ms)
+✔ minimum selector 6 round-trips while actual input grade 6 and future namespaces remain refused (14.536501ms)
+✔ a real canonical receipt in a rejected budget draft cannot leak into the parent state (14.515672ms)
+✔ multiple accepted AUTO drafts in one advance have distinct identities and identical uneven-partition state (42.712196ms)
+✔ offline slice interruption retains committed owner receipts and resume/replay never creates duplicates (150.77408ms)
+ℹ tests 39
+ℹ suites 0
+ℹ pass 39
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 784.237474

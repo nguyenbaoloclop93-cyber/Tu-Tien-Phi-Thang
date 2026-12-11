@@ -1,0 +1,109 @@
+{
+  "kind": "R19_QUOTA_DIAGNOSTIC_PREFLIGHT",
+  "status": "DIAGNOSTIC_READY_ORIGIN_MEASUREMENT_PENDING",
+  "qaParent": "9a0260e4bd1632192c46f230e6bfa4b76fb9cf85",
+  "runtimeChanged": false,
+  "expectedGroups": 177,
+  "historicalAttempts": [
+    {
+      "path": "docs/master-v32/evidence/r19/R19_BROWSER_FIRST_ATTEMPT_7cf3d74.json",
+      "sha256": "60c434f7575537ca435af0b8103325f0c4acf62f872870ddc9686c7aee460949",
+      "source": "7cf3d74bb19fd64a1eb3c40a288c41c9f9d89a7c",
+      "passed": 157,
+      "failed": 3
+    },
+    {
+      "path": "docs/master-v32/evidence/r19/R19_BROWSER_SECOND_ATTEMPT_826032d.json",
+      "sha256": "01f34089d54994d86aed90bdade967b77dfaa9d3addc5f13f8bff96ccf11a99f",
+      "source": "826032d501ce52cdf54d47b6ecbd732d14f2c757",
+      "passed": 148,
+      "failed": 29
+    }
+  ],
+  "observed": {
+    "secondAttemptFirstFailureIndex": 147,
+    "secondAttemptFirstFailure": "R14 three-step rendered controls persist exact payments and reject stale or replayed attempts",
+    "secondAttemptQuotaFailures": 29,
+    "firstAttemptAllFiveR14Groups": "PASS",
+    "runtimeGameAndR14R15HarnessDeltaBetweenAttempts": [],
+    "first146ChecksAndIndex146EffectGroup": "PASS",
+    "390RouteCases": "All16 passed before the storage failure",
+    "finalManifestGroup": "PASS"
+  },
+  "audit": {
+    "prototypeHooksReviewed": [
+      "IDBObjectStore.prototype.put",
+      "IDBObjectStore.prototype.add",
+      "Storage.prototype.setItem",
+      "Date.now"
+    ],
+    "restoration": "Every reviewed injected failure hook restores its saved function in finally. No leaked hook is established by source review.",
+    "firstFailureBeforeR14Injection": true,
+    "conclusion": "Pattern is consistent with an environmental storage limit but the old message-only report cannot establish the failing API or exhausted resource. Do not claim the cause until the origin diagnostic and/or error call-site evidence is collected."
+  },
+  "newDiagnostics": {
+    "manualButton": "Read storage diagnostics (no changes)",
+    "opensDatabase": false,
+    "opensCache": false,
+    "deletesOrClearsStorage": false,
+    "retainsLocalStorageKeysOrValues": false,
+    "reads": [
+      "navigator.storage.estimate usage/quota/usageDetails",
+      "localStorage aggregate UTF16 string length and count only",
+      "current prototype identity/native-code marker",
+      "synthetic QA API rejection name/message/code/stack/call-site only"
+    ],
+    "samples": [
+      "suite start",
+      "first unexpected failed check",
+      "first unexpected quota failure",
+      "suite end",
+      "manual button without running suite"
+    ],
+    "syntheticStorageFacade": "Observes only the already verified synthetic storage namespace. Original arguments, promises, errors and values are preserved; no global prototype or runtime module is patched.",
+    "bounded": {
+      "estimateTimeoutMs": 2000,
+      "maximumLocalStorageKeys": 10000,
+      "maximumRecentFailuresPerCheck": 8,
+      "stackCharacters": 6000
+    }
+  },
+  "verification": {
+    "meaningfulNodeTests": 4,
+    "passed": 4,
+    "failed": 0,
+    "cases": [
+      "aggregate-only read with no key/value disclosure or mutation API",
+      "live prototype replacement detected and restoration observed",
+      "original promise/error/argument/result identity preserved",
+      "timeout and unavailable storage produce bounded diagnostics"
+    ],
+    "syntax": "PASS",
+    "generatedDashboardModuleSyntax": "PASS",
+    "HTTPRunnerBytesAndMetadataHash": "PASS",
+    "HTTPDashboardDiagnosticButton": "PASS",
+    "expectedGroupsUnchanged": 177,
+    "browserExecuted": false
+  },
+  "files": [
+    {
+      "path": "qa/site-r4-browser.mjs",
+      "sha256": "b9d61272a46d7d2de8fa50a1bb947bfee9041c2745844923e2ca10743ff19567"
+    },
+    {
+      "path": "qa/r19-storage-diagnostics.js",
+      "sha256": "aa167e2fbfbedcb0875a3d3015c56e33a3f58f857066782205e3dc42d4e68dc7"
+    },
+    {
+      "path": "tests/r19-storage-diagnostics.test.js",
+      "sha256": "8d5c0a29d790954ae4dd3e29b3f39334f893b369046b59eebf7bb6e30d5b8549"
+    }
+  ],
+  "nextReadOnlyStep": "Start the updated QA server and use only the diagnostic button on the same origin as the failed attempt. Capture the displayed JSON before deciding whether an independently supported fresh origin is justified. Preserve all old scopes and reports.",
+  "limits": [
+    "Origin storage estimates can be rounded/padded and do not identify a failed request by themselves.",
+    "The manual button does not open player or synthetic databases and cannot enumerate their contents.",
+    "No quotas are increased, no test is skipped and no failure is converted to PASS.",
+    "The diagnostic alone is not a replacement for a complete source-stable177-group acceptance run."
+  ]
+}

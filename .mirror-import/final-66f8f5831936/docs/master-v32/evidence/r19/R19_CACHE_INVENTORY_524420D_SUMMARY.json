@@ -1,0 +1,133 @@
+{
+  "kind": "R19_EXACT_QA_HTTP_CACHE_INVENTORY_SUMMARY",
+  "observation": "Live authored QA UI, source-bound complete read-only inventory; exact per-target array remains in the dashboard DOM",
+  "source": {
+    "gitHead": "524420daaf158f92f7b884a94740264d4e2173c9",
+    "runtimeSHA256": "d73b87b607939b813f47a3f6de9654ca954c81bc5213a6c02d9fc32f031216a5",
+    "runtimeFiles": 658,
+    "harnessSHA256": "c7e314efba061600af4dc1840ae701a4e9a1e10ad24b3b19fe474c7ce80e13ac",
+    "serviceWorkerSHA256": "62003d61e5a095a833f24877c2b58e96bcac78d4fd53da2ac8f5668759b61d7f",
+    "inventoryHarnessSHA256": "2b3f07cddfa131962c68b25e8a2468ead65ee48cf085a965520895a655e19636",
+    "releaseId": "0.4.27-site-r4-r19"
+  },
+  "observedAtStorageSnapshot": "2026-12-11T08:07:25.015Z",
+  "origin": "http://127.0.0.1:4173",
+  "browserTab": "1079055540",
+  "freshUnclaimedRunScope": "8bf21e6e52d1db57",
+  "status": "COMPLETE_READ_ONLY_INVENTORY",
+  "summaryText": "COMPLETE_READ_ONLY_INVENTORY — 633 exact QA assets, 5306764 decoded body bytes; no cleanup performed.",
+  "cacheFamily": "tu-tien-shell-",
+  "allowedPrefixes": [
+    "/site-r4-qa-324eac7e3f860d17/",
+    "/site-r4-qa-633866069f85c5cb/",
+    "/site-r4-qa-2264fb771fd7cd2e/"
+  ],
+  "assetPathCount": 656,
+  "cacheNamesStart": [
+    "tu-tien-shell-0.4.27-site-r4-r19"
+  ],
+  "cacheNamesEnd": [
+    "tu-tien-shell-0.4.27-site-r4-r19"
+  ],
+  "unrelatedCacheNamesCount": 0,
+  "cacheNamesStable": true,
+  "inspectedRequests": 1968,
+  "eligibleEntries": 633,
+  "measuredBodyBytes": 5306764,
+  "rows": [
+    {
+      "cache": "tu-tien-shell-0.4.27-site-r4-r19",
+      "exactURLLookups": 1968,
+      "absentExactURLs": 1335,
+      "eligibleEntries": 633,
+      "measuredBodyBytes": 5306764,
+      "prefixes": [
+        {
+          "prefix": "/site-r4-qa-324eac7e3f860d17/",
+          "entries": 0,
+          "bodyBytes": 0
+        },
+        {
+          "prefix": "/site-r4-qa-633866069f85c5cb/",
+          "entries": 0,
+          "bodyBytes": 0
+        },
+        {
+          "prefix": "/site-r4-qa-2264fb771fd7cd2e/",
+          "entries": 633,
+          "bodyBytes": 5306764
+        }
+      ],
+      "targetCount": 633
+    }
+  ],
+  "targetContentTypes": {
+    "text/css": 13,
+    "text/javascript": 206,
+    "text/plain": 1,
+    "image/png": 2,
+    "font/woff": 2,
+    "application/manifest+json": 1,
+    "text/html": 1,
+    "application/json": 1,
+    "image/webp": 29,
+    "image/svg+xml": 377
+  },
+  "errors": [],
+  "limited": false,
+  "elapsedMs": 1965.300000000745,
+  "limits": {
+    "maxRequests": 4096,
+    "maxBytes": 67108864,
+    "maxMs": 20000
+  },
+  "existingCacheHandlesOpened": 0,
+  "deletedEntries": 0,
+  "databasesOpened": 0,
+  "localStorageRead": false,
+  "cleanupPerformed": false,
+  "rawDOMCharacters": 189070,
+  "rawDOMSelector": "#cache-inventory",
+  "savedProjection": "all aggregate values, source policy and content-type histogram; 633 target rows not copied to this summary",
+  "limitations": [
+    "Decoded cached response bytes are not disk allocation or guaranteed reclaimed space.",
+    "Cache-name stability is a bounded observation, not an atomic snapshot or proof that responses cannot change.",
+    "No cache cleanup or full177 rerun was performed.",
+    "Dashboard reload before inventory released the previous completed dashboard realms; this is not a pre-reload storage measurement."
+  ],
+  "completedQaLifecycle": {
+    "beforeReload": {
+      "dashboardTab": "1079055540",
+      "status": "FAIL — 161 passed, 16 failed",
+      "retainedIframes": 18,
+      "pureRenderFramesBySource": 15,
+      "gameFrames": 1,
+      "lazyForgeFrames": 1,
+      "migrationFrames": 1,
+      "rawReportAlreadyPreserved": "R19_INDEPENDENT_BROWSER_A980A16_2264fb771fd7cd2e.json"
+    },
+    "afterReload": {
+      "dashboardStatus": "Ready",
+      "iframeCount": 2,
+      "iframeState": "both initially about:blank",
+      "runScope": "8bf21e6e52d1db57"
+    },
+    "closedTabs": [
+      "1079055547"
+    ],
+    "closedPeerURL": "http://127.0.0.1:4173/site-r4-qa-2264fb771fd7cd2e/qa-peer.html",
+    "remainingAgentSurfaceTabs": [
+      "1079055540"
+    ],
+    "otherTabOperations": 0,
+    "cacheOrDatabaseCleanupPerformed": false,
+    "sourceInspection": {
+      "canonicalStorageCloseAPI": "none exported; one dbPromise connection per module instance, onversionchange closes/reset",
+      "mainDbScopeCount": 1,
+      "migrationAdditionalDbScopeCount": 1,
+      "manualDbHelpers": "main rawPut and operationReceipt helpers close in finally",
+      "possibleMigrationAssertionFailurePath": "tests/sites-beta-storage-browser.js opens before schema/store assertions and closes afterward; a thrown assertion could retain that one handle until iframe close; not observed as the quota cause"
+    },
+    "causalConclusion": "No established native connection leak, real quota cap, or root cause. Cache footprint and released QA realms are observations only."
+  }
+}

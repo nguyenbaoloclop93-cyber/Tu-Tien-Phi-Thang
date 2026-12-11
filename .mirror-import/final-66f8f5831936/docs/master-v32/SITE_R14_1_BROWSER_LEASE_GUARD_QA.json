@@ -1,0 +1,19 @@
+{
+  "status": "PASS",
+  "source_sha": "feb234b815ebc6ccc87feefbad5eddb4019b1ed1",
+  "run_id": "e77703dcd06bf34f",
+  "browser_observed": true,
+  "primary_report": {
+    "status": "PASS",
+    "passed": 137,
+    "failed": 0,
+    "after_duplicate_claim_status": "PASS \u2014 137 passed, 0 failed"
+  },
+  "second_dashboard": {
+    "action": "Real click on Run isolated browser QA after first claimed run completed",
+    "observed_status": "RUNNER ERROR: QA run claim refused (409): This QA scope was already claimed. Start a new server; do not reuse or clear its database.",
+    "game_iframes": "Both remained about:blank",
+    "test_groups_started": 0
+  },
+  "scope": "Actual UI verifies duplicate-run refusal and retained successful primary display. Exact server report-byte preservation is separately exercised by the seven Node/HTTP lease tests."
+}

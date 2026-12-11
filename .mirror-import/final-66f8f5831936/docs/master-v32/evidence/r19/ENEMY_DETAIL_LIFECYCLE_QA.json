@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-11T07:20:40.915576+00:00",
+  "spec_id": "R4-18-06",
+  "status": "RUNTIME_FIXED_NODE_VERIFIED_BROWSER_ACCEPTANCE_PENDING",
+  "base_source_sha": "faf58c1d9cd53a254967e78d47589ebe01b54954",
+  "contract_source": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json",
+  "contract": "sheet selected instance by ID, closes when target absent; no duplicate target action",
+  "implemented": [
+    "Transient selection bound to character, battle receipt/start/catalog ID, hostile instance and slot",
+    "Selected sheet reads current committed HP/status and closes on removed target or changed character/battle",
+    "Click preparation binds commands before enqueue; existing focus handler checks identity before writer and after transactional reread",
+    "Existing native dialog patched in place, preserving focused controls and scroll; close returns to surviving current opener or main",
+    "Other modal content discards the enemy selection; stale native close event does not clear a newly opened dialog"
+  ],
+  "verification": {
+    "node_runtime": "v24.24.0",
+    "command": "node --test tests/site-enemy-detail-lifecycle.test.js tests/site-enemy-art-identity.test.js tests/master-skills-runtime.test.js tests/site-skill-art.test.js",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0,
+    "new_behavior_tests": 7,
+    "existing_golden_art_and_skill_tests": 23,
+    "lint": "PASS",
+    "syntax_checks": [
+      "dist/app.js",
+      "dist/ui/master-skill-views.js",
+      "dist/ui/enemy-detail-sheet.js"
+    ],
+    "lint_modules": 642,
+    "lint_relative_imports": 2358,
+    "lint_exit_code": 0,
+    "lint_completed_at": "2026-12-11T07:21:29.379001+00:00"
+  },
+  "original_bug_reproduction": {
+    "evidence": "ENEMY_DETAIL_STALE_COMMAND_REPRO.json",
+    "before_writes": 1,
+    "after_writes": 0,
+    "after_closes": 1,
+    "after_rejected": true,
+    "after_state_unchanged": true
+  },
+  "preserved": {
+    "save_version": 8,
+    "database_version": 3,
+    "gameplay_module_edits": 0,
+    "frozen_300_enemy_detail_markup": true,
+    "no_player_data": true,
+    "single_existing_masterFocus_handler": true
+  },
+  "browser_acceptance_pending": [
+    "Observe actual native dialog HP update after committed combat damage",
+    "Observe focus retained inside modal after passive refresh; Tab and Shift+Tab remain in native dialog",
+    "Close/Escape restores current opener after main rerender; removed target uses main fallback",
+    "Queued stale focus must not change new battle; confirm zero new write from rejected UI action"
+  ],
+  "limitations": [
+    "Node focus tests use document adapters, not a real browser. Native focus trap and app hook behavior require integrated browser verification.",
+    "No full400 acceptance certification or publication performed by this batch.",
+    "Root release preparation must include new UI module in the generated asset/cache manifest."
+  ],
+  "source_files": [
+    {
+      "path": "dist/app.js",
+      "sha256": "aa8d021e2550afe0d1932913064b368362ae4260be64f6fa41dc997b175e0ba6"
+    },
+    {
+      "path": "dist/ui/master-skill-views.js",
+      "sha256": "961aada505c74efe696774286fa5afcd5e939f6dee40f6d11c14b9de99e53147"
+    },
+    {
+      "path": "dist/ui/enemy-detail-sheet.js",
+      "sha256": "6aece30decfba2c3dc3eb73fd2b16585e96f26f0bfc369a41fed85b8f1276379"
+    },
+    {
+      "path": "tests/site-enemy-detail-lifecycle.test.js",
+      "sha256": "46e299c54eb1931976ecd04bef3bc379d5809c31bbd115dd264a2e0d8797509e"
+    }
+  ],
+  "evidence": [
+    {
+      "path": "docs/master-v32/evidence/r19/ENEMY_DETAIL_LINT_QA.log",
+      "bytes": 286,
+      "sha256": "1545625d8f38b948a0f8ff8135452a76352f34a5afb675a7862c34a5660836f8"
+    },
+    {
+      "path": "docs/master-v32/evidence/r19/ENEMY_DETAIL_STALE_COMMAND_REPRO.json",
+      "bytes": 971,
+      "sha256": "5cb85ab19bdcf91277808acd879aeed04fb4d20db05b556ef3d11a48465bb68e"
+    },
+    {
+      "path": "docs/master-v32/evidence/r19/ENEMY_DETAIL_TARGETED_QA.log",
+      "bytes": 3677,
+      "sha256": "14036f349fa88de8e0e4e66f4047b30ffa32b97397a3b61aa38df25ba64ef5de"
+    }
+  ]
+}

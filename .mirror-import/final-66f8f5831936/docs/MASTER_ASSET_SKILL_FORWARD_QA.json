@@ -1,0 +1,328 @@
+{
+  "schema": "ttpt-asset-skill-forward-review-v1",
+  "reviewedAt": "2026-12-11T01:05:58.316613+07:00",
+  "target": "SITE",
+  "beta": "FROZEN",
+  "scope": "Read-only forward execution of the installed asset skill against existing assets, independent source review of R18/R20; no image generation or catalog/runtime mutations in this review. The separately authorized service-worker patch is recorded below.",
+  "reviewStatus": "PASS_WITH_DOCUMENTED_LIMITS",
+  "skill": {
+    "name": "tu-tien-asset-pack",
+    "installedPath": "/home/agent/.codex/skills/remote-skills/skill-6b1ae062e24881918ce518c5beb38bc8",
+    "sourceCommit": "7d089ab3f18758c693f75a1b340373806678a3c0",
+    "reconciledCommit": "92ad2b12dc740bb861f51982550bf2bb02349c56",
+    "frontmatterVerified": true,
+    "scriptSha256": "2938d80cf7227149f16c723368a7ffd4d3112bcfc4b8e06f56922d06ae5cfc38"
+  },
+  "executed": [
+    {
+      "command": "python3 -B <installed-skill>/scripts/asset_manifest.py --repo <site> --verify docs/MASTER_ASSET_PACK_MANIFEST.json",
+      "exitCode": 0,
+      "result": {
+        "verified": 32
+      }
+    },
+    {
+      "method": "Installed CLI implementation make_manifest called in memory with freshly imported runtime catalogs and ready-assets.json",
+      "result": {
+        "runtimeImages": 32,
+        "masterImages": 17,
+        "runtimeBytes": 1412468,
+        "catalogRefsValidated": 273
+      }
+    },
+    {
+      "method": "Fresh current catalog keys versus pure UI mapping, file existence and hasIcon checks; no generated catalog file rewritten",
+      "result": {
+        "logicalBindings": 3591,
+        "imageBindings": 290,
+        "glyphBindings": 3301,
+        "unresolved": [],
+        "stale": [],
+        "missingFiles": [],
+        "badGlyphs": [],
+        "manifestReferenceErrors": [],
+        "catalogCounts": {
+          "item": 1257,
+          "skill": 600,
+          "enemy": 300,
+          "area": 55,
+          "npc": 200,
+          "quest": 550,
+          "trial": 110,
+          "beast": 44,
+          "puppet": 16,
+          "formation": 12,
+          "artifact": 8,
+          "spirit": 5,
+          "meridian": 20,
+          "stat": 300,
+          "scroll": 100,
+          "effect": 10,
+          "avatar": 4
+        }
+      }
+    }
+  ],
+  "samples": [
+    {
+      "assetId": "area-valley-r2",
+      "status": "PASS",
+      "runtime": {
+        "path": "dist/assets/master/area-valley-r2.webp",
+        "width": 1280,
+        "height": 720,
+        "mime": "image/webp",
+        "bytes": 170834,
+        "sha256": "88ada6a3b7b714478746148a353803d2e4b17baf7d33a8bb861f071d84ac6397"
+      },
+      "source": {
+        "path": "art-source/master-r2/area-valley-r2.png",
+        "width": 1672,
+        "height": 941,
+        "mime": "image/png",
+        "bytes": 2841895,
+        "sha256": "b3e15f39fadcdc4b5af5117785be22ecdb4aaf05b9d8e53e4f0611c8fe160ac3"
+      },
+      "catalogRefs": [
+        "area:valley",
+        "area:master.area.valley.road",
+        "area:master.area.valley.herbal",
+        "area:master.area.valley.mine",
+        "area:master.area.valley.ruins"
+      ],
+      "promptRef": "art-source/master-r2/jobs.json#area-valley-r2",
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 80,
+        "effort": 6
+      },
+      "checks": {
+        "runtimeHash": true,
+        "sourceHash": true,
+        "dimensions": true,
+        "byteBudget": true,
+        "currentCatalogIdsAndMapping": true,
+        "visualReview": true
+      },
+      "visualNotes": "Valley landscape, readable route and terrain, no unintended lettering; optimized runtime inspected."
+    },
+    {
+      "assetId": "pill-time-rate-r2",
+      "status": "PASS",
+      "runtime": {
+        "path": "dist/assets/master/pill-time-rate-r2.webp",
+        "width": 128,
+        "height": 128,
+        "mime": "image/webp",
+        "bytes": 8108,
+        "sha256": "48e4c57279287a79f8fe05ce5685098464ff4cdc54b996fce47e4d211017df8e"
+      },
+      "source": {
+        "path": "art-source/master-r2/pill-time-rate-r2.png",
+        "width": 1254,
+        "height": 1254,
+        "mime": "image/png",
+        "bytes": 1170749,
+        "sha256": "208c2409b2d74de13c32624fc10b1596e6fdde8c0b0789efb491aa0f01d8c096"
+      },
+      "catalogRefs": [
+        "item:pill_time_rate_luyen_the",
+        "item:pill_time_rate_luyen_khi",
+        "item:pill_time_rate_truc_co",
+        "item:pill_time_rate_kim_dan",
+        "item:pill_time_rate_nguyen_anh",
+        "item:pill_time_rate_hoa_than",
+        "item:pill_time_rate_luyen_hu",
+        "item:pill_time_rate_hop_the",
+        "item:pill_time_rate_dai_thua",
+        "item:pill_time_rate_do_kiep"
+      ],
+      "promptRef": "art-source/master-r2/jobs.json#pill-time-rate-r2",
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 88,
+        "effort": 6
+      },
+      "checks": {
+        "runtimeHash": true,
+        "sourceHash": true,
+        "dimensions": true,
+        "byteBudget": true,
+        "currentCatalogIdsAndMapping": true,
+        "visualReview": true
+      },
+      "visualNotes": "Blue time-rate bottle/hourglass remains legible at 128px with transparent margins; optimized runtime inspected."
+    },
+    {
+      "assetId": "npc-guide-r2",
+      "status": "PASS",
+      "runtime": {
+        "path": "dist/assets/master/npc-guide-r2.webp",
+        "width": 256,
+        "height": 256,
+        "mime": "image/webp",
+        "bytes": 10520,
+        "sha256": "781ab3cdaf9683a892266866bb29ffae27cec96fd5f0d6415600f4dec74203e4"
+      },
+      "source": {
+        "path": "art-source/master-r2/npc-roles-travel-r2.png",
+        "width": 1536,
+        "height": 1024,
+        "mime": "image/png",
+        "bytes": 2739869,
+        "sha256": "dbbacc15dfad6e17db8fbe4557e16de5eafd5f57d0a349dbe8109da1ddfca198"
+      },
+      "catalogRefs": [
+        "npc:master.npc.village.guide",
+        "npc:master.npc.forest.guide",
+        "npc:master.npc.mountain.guide",
+        "npc:master.npc.valley.guide",
+        "npc:master.npc.ember.guide",
+        "npc:master.npc.glacier.guide",
+        "npc:master.npc.shadow.guide",
+        "npc:master.npc.sea.guide",
+        "npc:master.npc.battlefield.guide",
+        "npc:master.npc.abyss.guide",
+        "npc:master.npc.altar.guide"
+      ],
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-travel-r2",
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "checks": {
+        "runtimeHash": true,
+        "sourceHash": true,
+        "dimensions": true,
+        "byteBudget": true,
+        "currentCatalogIdsAndMapping": true,
+        "visualReview": true
+      },
+      "visualNotes": "Guide portrait with compass and travel pack; face/crop/props clean at 256px; role reuse is declared, not unique NPC identity."
+    }
+  ],
+  "r18": {
+    "spec": "MASTER_SPEC.md / MASTER-R18; UI_ASSET_RULES.md",
+    "counts": {
+      "logicalVisualBindings": 3591,
+      "imageBindings": 290,
+      "glyphBindings": 3301,
+      "newMasters": 17,
+      "newRuntimeFiles": 32,
+      "newRuntimeBytes": 1412468
+    },
+    "countMeaning": "3591 bindings are a declared presentation registry, including 300 stat definitions, shared role portraits, shared region backgrounds and SVG glyphs. This is not 3200 unique illustrations or proof that each catalog definition has a gameplay consumer.",
+    "criteria": [
+      {
+        "criterion": "ID/path/hash/dimensions/fallback",
+        "status": "PASS_DECLARED_REGISTRY",
+        "evidence": "Fresh 3591-key comparison; 32 source/runtime files verified by installed skill; all declared glyphs exist; no missing file, stale binding or bad manifest reference."
+      },
+      {
+        "criterion": "Lazy loading and cache update",
+        "status": "PATCH_VERIFIED",
+        "evidence": "184 shell assets and 44 WebP lazy assets, including 32 new master derivatives; install does not precache raster catalog. Root confirms prepared build verifier passed."
+      },
+      {
+        "criterion": "License/provenance",
+        "status": "PARTIAL_INHERITED_LIMIT",
+        "evidence": "All 32 new derivatives have source hashes, prompts, generator and rights notes. Original origin/license of inherited thanh-van-thon.webp and thanh-van-son.webp was not independently re-audited; retain this limitation."
+      },
+      {
+        "criterion": "Visual QA and correct screen",
+        "status": "SAMPLES_VISUAL_PASS_BROWSER_SCOPE_LIMIT",
+        "evidence": "Three optimized samples re-inspected now; prior batch contact sheets inspected. Pure mapping verified against catalog. Default R20 fixture does not exercise every new image, role crop or browser image-decode state."
+      }
+    ]
+  },
+  "serviceWorkerPatch": {
+    "files": [
+      "scripts/prepare-site-release.mjs",
+      "dist/sw.js",
+      "scripts/verify-site-worker.mjs"
+    ],
+    "behavioralTest": "tests/master-asset-cache.test.js",
+    "checks": "Literal disjoint partitions with complete union; all 32 new rasters excluded from ASSETS; only same-origin listed successful non-redirect image responses cached; auth/HTML/unknown/navigation excluded; quota failure still returns fetched image; login/offline gate preserved.",
+    "testResult": {
+      "assetCache": 7,
+      "engineRegression": 23,
+      "totalPassed": 30,
+      "failed": 0
+    },
+    "preparedBuild": "Parent confirmed native 184 shell / 44 lazy / 32 new image verification. Live deployment remains parent release task."
+  },
+  "r20ReadOnlyReview": {
+    "files": [
+      "tests/master-browser.js",
+      "tests/sites-beta-storage-browser.js",
+      "tests/sites-beta-storage.test.js",
+      "tests/sites-beta-storage-offline.test.js",
+      "tests/pham-gioi-save-boundaries.test.js",
+      "docs/SITES_V0426_BROWSER_QA.json"
+    ],
+    "browserExecutedByThisReviewer": false,
+    "observedParentEvidence": {
+      "storageScenariosPassed": 16,
+      "layoutAndContentChecksPassed": 40,
+      "stableReferenceP95FrameMs": 16.8,
+      "battleCpuP95Ms": 0.6,
+      "fullRenderMaxMs": 16.2,
+      "reference": "Cloud Chromium desktop with iframe CSS viewports; not physical mobile",
+      "earlierFailedPerfRetained": true,
+      "realUiSmoke": "Budget, map travel/NPC dialogue, reload and Escape observed by parent; see browser QA report."
+    },
+    "resolvedFindings": [
+      "Iframe now sets data-gate=open and requires a visible app before overflow PASS, preventing a hidden-page false positive.",
+      "Frame performance evidence now includes stable warmup, idle reference, CPU/render timings and retained failed attempts.",
+      "master-assets.css is linked with the current release query; new image markup uses loading=lazy and decoding=async."
+    ],
+    "remainingGaps": [
+      {
+        "id": "R20-20-INTERACTION",
+        "severity": "material_acceptance_gap",
+        "finding": "Harness verifies 20 unique state IDs and five grid columns, but its iframe renders HTML/CSS without app handlers. It does not assert all 20 rendered target cards, per-card hitboxes, target-selection/detail click or uninterrupted combat action while 20 are alive. Generic Site UI smoke does not cover this specific acceptance.",
+        "nextEvidence": "On a real app fixture, assert 20 rendered targets, select the last target, open detail and execute a combat action; record the resulting state and at least 44px usable targets."
+      },
+      {
+        "id": "R20-VIEWPORT-A11Y",
+        "severity": "coverage_limit",
+        "finding": "Visible 360/390/tablet/desktop/landscape overflow and nav targets are covered. Explicit 320px UI_ASSET_RULES check, reduced-motion behavior, keyboard focus travel and installed/PWA/offline interaction are not established by this harness. Escape closure is separately observed.",
+        "nextEvidence": "Run these only if claiming those acceptance items complete; otherwise keep them as unverified scope."
+      },
+      {
+        "id": "R19-REAL-TABS-CRASH-QUOTA",
+        "severity": "coverage_limit",
+        "finding": "Real IndexedDB suite uses two module instances in one document with BroadcastChannel disabled, exercising writer/epoch/atomicity guards. It does not itself test two independent browser tabs, browser-process crash, real storage quota exhaustion or device clock jump. Node tests add modeled boundaries, not those browser failure modes.",
+        "nextEvidence": "Describe 16 scenarios as real IndexedDB synthetic-client coverage; do not claim complete crash/quota/two-tab acceptance without dedicated evidence."
+      },
+      {
+        "id": "R18-IMAGE-DECODE",
+        "severity": "coverage_limit",
+        "finding": "Default R20 village/cloudwarden fixture does not ensure the newly generated valley banner, NPC role portraits or three new boss images load. No image.complete/naturalWidth assertion is present.",
+        "nextEvidence": "Visit a district/new region, pill card and matching boss in actual app and verify expected src plus nonzero naturalWidth, or leave image runtime delivery to release smoke."
+      },
+      {
+        "id": "R20-RERUN-REPORT",
+        "severity": "minor_evidence_hygiene",
+        "finding": "Run button resets checks but not viewports/errors/performance, so repeated runs in one page can mix old and new observations. Parent used separate documented runs.",
+        "nextEvidence": "Reset all report collections at the start if this harness will support repeat runs."
+      }
+    ],
+    "performanceLimit": "Final p95 passes the named reference browser. Max frame 200ms and prior failures remain in evidence; do not claim a physical-phone FPS guarantee or full interaction responsiveness from this synthetic measurement alone."
+  },
+  "evidenceHashes": {
+    "docs/MASTER_ASSET_PACK_MANIFEST.json": "7e6ba3f87a9a24c47b68d5c02a889b325ae4272d0d1fcf3a887136801279dd2f",
+    "docs/MASTER_ASSET_COVERAGE.json": "97946bcfb9b820d00f5eeee5592afcca034876cd4d190431a0f585660a5d3027",
+    "tests/master-browser.js": "cf5d8c391691ec235b305d0b2afeb3cf38e1e78f97ee6f8c145f58198b8c24f7",
+    "tests/sites-beta-storage-browser.js": "d2cd0ccef274f9d1dd75c5f5c08c495d5fc9893c1067a18fba52a4af1fdbcfb8",
+    "docs/SITES_V0426_BROWSER_QA.json": "eb83a81d4980b1db39f5475d6171266947a138b1f7539e13fb56dc3f5709f2f7"
+  },
+  "handoff": "No commit/push/deploy performed by this reviewer. Parent owns remaining live release verification and Drive checkpoint."
+}

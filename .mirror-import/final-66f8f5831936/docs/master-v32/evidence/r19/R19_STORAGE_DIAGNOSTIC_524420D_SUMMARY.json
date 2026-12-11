@@ -1,0 +1,75 @@
+{
+  "kind": "R19_READ_ONLY_ORIGIN_STORAGE_DIAGNOSTIC_SUMMARY",
+  "source": {
+    "gitHead": "524420daaf158f92f7b884a94740264d4e2173c9",
+    "runtimeSHA256": "d73b87b607939b813f47a3f6de9654ca954c81bc5213a6c02d9fc32f031216a5",
+    "runtimeFiles": 658,
+    "harnessSHA256": "c7e314efba061600af4dc1840ae701a4e9a1e10ad24b3b19fe474c7ce80e13ac",
+    "serviceWorkerSHA256": "62003d61e5a095a833f24877c2b58e96bcac78d4fd53da2ac8f5668759b61d7f",
+    "inventoryHarnessSHA256": "2b3f07cddfa131962c68b25e8a2468ead65ee48cf085a965520895a655e19636",
+    "releaseId": "0.4.27-site-r4-r19"
+  },
+  "label": "manual-read-only",
+  "at": "2026-12-11T08:07:25.015Z",
+  "sourceMetadataAt": "2026-12-11T08:07:26.473Z",
+  "origin": "http://127.0.0.1:4173",
+  "estimate": {
+    "status": "ESTIMATED",
+    "usageBytes": 53977192,
+    "quotaBytes": 10791395432,
+    "availableBytes": 10737418240,
+    "usageFraction": 0.0050018732368883505,
+    "usageDetails": {
+      "caches": 9183744,
+      "indexedDB": 44402499,
+      "serviceWorkerRegistrations": 390949
+    },
+    "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+  },
+  "localStorage": {
+    "status": "READ_ONLY_AGGREGATE",
+    "entryCount": 102,
+    "measuredEntries": 102,
+    "complete": true,
+    "approximateUTF16Bytes": 92330,
+    "retainedKeys": 0,
+    "retainedValues": 0,
+    "limit": 10000,
+    "note": "String-length estimate, not the browser storage quota accounting."
+  },
+  "prototypeRestoration": [
+    {
+      "name": "IDBObjectStore.add",
+      "available": true,
+      "sameAsBaseline": true,
+      "baselineNative": true,
+      "currentNative": true
+    },
+    {
+      "name": "IDBObjectStore.put",
+      "available": true,
+      "sameAsBaseline": true,
+      "baselineNative": true,
+      "currentNative": true
+    },
+    {
+      "name": "Storage.setItem",
+      "available": true,
+      "sameAsBaseline": true,
+      "baselineNative": true,
+      "currentNative": true
+    },
+    {
+      "name": "Date.now",
+      "available": true,
+      "sameAsBaseline": true,
+      "baselineNative": true,
+      "currentNative": true
+    }
+  ],
+  "readOnly": true,
+  "databasesOpened": 0,
+  "cachesOpened": 0,
+  "storageWrites": 0,
+  "savedProjection": "All diagnostic aggregate values retained; source metadata projected to identifiers relevant to inventory/runtime binding."
+}

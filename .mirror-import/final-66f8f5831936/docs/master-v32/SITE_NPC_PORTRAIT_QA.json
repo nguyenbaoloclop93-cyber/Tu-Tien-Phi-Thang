@@ -1,0 +1,120 @@
+{
+  "project": "Tu Tiên Phi Thăng",
+  "task_id": "ASSET-SITE-NPC-001",
+  "status": "INTEGRATED_DEVELOPMENT_RELEASE_GATES_PENDING",
+  "base_sha": "c51fe5c211334f3ef6fe8a102e3bbd89ad88ff7b",
+  "branch": "development/site-npc-portrait-r4",
+  "observed_at_utc": "2026-12-11T02:03:30.588Z",
+  "scope": {
+    "new_original_portraits": 1,
+    "integrated_npc_ids": [
+      "master.npc.altar.witness"
+    ],
+    "all_200_dedicated_portraits_complete": false,
+    "legacy_webp_preserved": 44,
+    "total_webp": 45,
+    "save_version_changed": false,
+    "db_version_changed": false,
+    "catalog_or_rewards_changed": false
+  },
+  "runtime_files": [
+    {
+      "path": "dist/ui/master-art.js",
+      "bytes": 4297,
+      "sha256": "367d2570542d9d076f165a8e7fecfe652610a457e1eb866204458e33cb445885"
+    },
+    {
+      "path": "dist/ui/npc-portrait-map.js",
+      "bytes": 352,
+      "sha256": "2190e5191276567893dd6084cd8388d2ec51069f7e3fd20d5f250228769b7689"
+    },
+    {
+      "path": "dist/assets/npc/te-chung-dao-v1.webp",
+      "bytes": 13318,
+      "sha256": "bd29fe43cd932054d1536d010143d807ab30b9d6da0e9f98bc949121078d193f"
+    }
+  ],
+  "runtime_files_digest": "f117346760f48429a57af717bca169c0c422bbdebb8cf669db4b418825e5af76",
+  "checks": [
+    {
+      "name": "Targeted unit/integration tests",
+      "status": "PASS",
+      "command": "node --test tests/site-npc-portrait.test.js tests/master-assets.test.js tests/site-item-assets.test.js",
+      "tests": 20,
+      "passed": 20,
+      "failed": 0,
+      "skipped": 0,
+      "log_sha256": "e7eb4e8be70b457b783d240d51dfb75bf0985316f7a29870077e5a89c0cf8ca2"
+    },
+    {
+      "name": "Source lint",
+      "status": "PASS",
+      "command": "npm run lint",
+      "modules": 265,
+      "relative_imports": 1161
+    },
+    {
+      "name": "Build preflight",
+      "status": "PASS",
+      "command": "npm run build",
+      "local_references": 1254,
+      "packaged_files": 611,
+      "note": "This validates source imports and builds the ignored Worker. Release metadata and SW lists are intentionally unchanged pending root integration."
+    },
+    {
+      "name": "Actual pixel decode",
+      "status": "PASS",
+      "decoder": "Pillow/libwebp",
+      "width": 256,
+      "height": 256,
+      "format": "WEBP",
+      "unique_rgb_colors": 16115,
+      "sha256": "bd29fe43cd932054d1536d010143d807ab30b9d6da0e9f98bc949121078d193f",
+      "note": "A real pixel decode of the runtime file; browser naturalWidth/error lifecycle remains a separate check."
+    },
+    {
+      "name": "Visual inspection",
+      "status": "PASS",
+      "sizes": [
+        64,
+        128,
+        256
+      ],
+      "artifact": "docs/master-v32/assets/te-chung-dao-v1.scale-review.png"
+    },
+    {
+      "name": "Local Chromium naturalWidth/error/cached redraw",
+      "status": "BLOCKED",
+      "reason": "The installed /usr/bin/chromium wrapper points to missing /opt/codex/browsers/chromium/chromium. No browser fixture checks ran.",
+      "runner": "tests/site-npc-portrait-browser.mjs",
+      "planned_checks": 11
+    },
+    {
+      "name": "Live or cloud browser on combined source",
+      "status": "PENDING",
+      "owner": "release_audit/root"
+    },
+    {
+      "name": "Regenerated SW/release metadata and full integrated regression",
+      "status": "PENDING",
+      "owner": "root",
+      "required": [
+        "Add ./ui/npc-portrait-map.js to eager shell.",
+        "Add ./assets/npc/te-chung-dao-v1.webp to lazy images.",
+        "Update cache test expected WebP count from 44 to 45; keep master-folder count32 and SVG count377.",
+        "Prepare release metadata from final combined source; run full suite and browser QA."
+      ]
+    }
+  ],
+  "retained_contracts": [
+    "All 200 NPC catalog IDs, roles, dialogue, gates, quest IDs, once-only rewards and the campaign source bytes are unchanged.",
+    "All 44 existing WebP assets and legacy shared descriptor/mapping bytes are unchanged.",
+    "The existing generic image lifecycle handles this image; error shows the glyph without silently retrying a different portrait.",
+    "Actual campaign card rendering is pure and retains its existing talk action."
+  ],
+  "publication": {
+    "pushed": false,
+    "released": false,
+    "official_site_changed": false
+  }
+}

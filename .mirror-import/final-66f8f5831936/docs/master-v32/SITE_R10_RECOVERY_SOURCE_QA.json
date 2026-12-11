@@ -1,0 +1,106 @@
+{
+  "task_id": "SITE-R10-RECOVERY-INTEGRATION",
+  "status": "VERIFIED_SCOPED",
+  "base_sha": "c9015d03bc3fc14dd35ce61784fc988395070a06",
+  "implementation_head_sha": "06cdef9582d7650e477c7908c2931069df3d1a51",
+  "runtime_sha256": "82fcded463b3d6b70924b93b56283bfec3c11783c20a320df87ecda39e9e87d4",
+  "release_id": "0.4.27-site-r4-r10-recovery",
+  "qa": {
+    "node": {
+      "tests": 1042,
+      "pass": 1042,
+      "fail": 0,
+      "skipped": 0,
+      "command": "npm test -- --test-reporter=tap",
+      "log_sha256": "b3c36527cb73f285ca40f2c5f41cf02060ca0ca9181c5a963754d2912543afef"
+    },
+    "lint": {
+      "status": "PASS",
+      "javascript_modules": 298,
+      "relative_imports": 1175,
+      "log_sha256": "09e993124c11f50fd7b83806a80f5f762e05c4ddb91ce67c07bf3368c7da17e8"
+    },
+    "build": {
+      "status": "PASS",
+      "local_references": 1273,
+      "packaged_files": 620,
+      "log_sha256": "764814931bcbf3f99bfb129a6640e294a509a0fe48d1a98a595bd11657c46745"
+    },
+    "worker": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T04:12:55.479Z",
+      "releaseId": "0.4.27-site-r4-r10-recovery",
+      "applicationVersion": "0.4.27",
+      "runtimeSha256": "82fcded463b3d6b70924b93b56283bfec3c11783c20a320df87ecda39e9e87d4",
+      "generatedWorkerSha256": "9f6ab86dd75a76d5d8b7c4eb69a509a6713186d71a43ede602ff5726c5b4b549",
+      "generatedWorkerBytes": 8735733,
+      "runtimeAssetsCompared": 620,
+      "staticHeadRequests": 621,
+      "precacheAssets": 191,
+      "lazyAssets": 427,
+      "lazyMasterRasters": 32,
+      "excludedRoutesChecked": 21,
+      "syntheticUsers": 2,
+      "distinctAccountScopes": true,
+      "networkRequests": 0,
+      "checkCount": 8198,
+      "checks": {
+        "manifest": 1247,
+        "assetBytesAndMime": 4960,
+        "staticHead": 1862,
+        "serviceWorker": 12,
+        "release": 8,
+        "identity": 32,
+        "routing": 34,
+        "excludedRoutes": 43
+      },
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "browser": {
+      "status": "VERIFIED",
+      "passed": 123,
+      "failed": 0,
+      "source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f",
+      "started_at": "2026-12-11T04:14:41.184Z",
+      "finished_at": "2026-12-11T04:15:24.101Z",
+      "harness_sha256": "eda45aaec7d51fa3cd64c406196043f1a7dbbd178b7f0da32726acc662139b51",
+      "runtime_file_digest": "a5e1059778d8947858b846953437e33b6ef807a165aa7bcb06d06166b1e3f490",
+      "same_source_start_end": true,
+      "raw_report": "SITE_R4_R10_BROWSER_QA.json",
+      "raw_sha256": "b6e80c4b293c2c38e7b30044114e97abc9f0977ffda017f9b34e3b2787b5fe73",
+      "observation": "SITE_R4_R10_BROWSER_QA_OBSERVATION.json",
+      "limitations": [
+        "Chromium cloud browser; responsive widths use same-origin iframe CSS viewport, not Android/iOS devices.",
+        "Writer peer is a separate top-level browser tab when opened as instructed; the report records the actual route.",
+        "Provisioned fixtures validate contracts, not natural progression or long-term economy balance.",
+        "PWA outage is server-side connection failure limited to the QA prefix; physical airplane-mode, service-worker upgrade across releases and Safari/Firefox are not verified.",
+        "Quota exception is deliberately injected into this dashboard realm; the IndexedDB transaction and rollback are real."
+      ],
+      "historical_r9_result": "118 PASS / 2 FAIL remains historical; original raw unavailable. This source has its own new verdict."
+    }
+  },
+  "assets": {
+    "original_svg": 377,
+    "svg_regenerated": 0,
+    "webp": 50,
+    "eager_shell_assets": 191,
+    "lazy_images": 427
+  },
+  "preserved": [
+    "GitHub main",
+    "Beta",
+    "STABLE",
+    "Save8",
+    "DB3",
+    "OPT6",
+    "Existing IDs/schema",
+    "Native Site main/live89f45 version13"
+  ],
+  "publication": "NOT_RELEASED_TARGET_EXCEPTION_UNANSWERED",
+  "notes": [
+    "Source metadata, cache list and test assertion prepared after component integration; final source commit will bind the frozen harness for browser.",
+    "Raw test logs remain local. Structured JSON, deterministic fixtures and hashes are tracked.",
+    "Full project and all400feature acceptance are not implied by this scoped integration."
+  ],
+  "browser_source_sha": "511e9520a653612828849149c8ac1d75f9b44c3f"
+}

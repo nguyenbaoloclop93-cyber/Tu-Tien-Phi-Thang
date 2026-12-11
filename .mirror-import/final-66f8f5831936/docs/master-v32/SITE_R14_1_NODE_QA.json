@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "tests": 1212,
+  "passed": 1212,
+  "failed": 0,
+  "skipped": 0,
+  "release_id": "0.4.27-site-r4-r14.1",
+  "runtime_sha256": "29538bb286f49f561951a9780dcfc052bb3928d2d89115946c85d29d6fd4cc21",
+  "source_parent": "58f3d8f",
+  "log": {
+    "file": "r14-1-leased-final-node.tap",
+    "bytes": 126899,
+    "sha256": "620f4344c859220f3f5a14efff92811441ba2e8c25d94b55635c1d5c332f0496"
+  },
+  "change": "Prepared grade3/5 after reload now drives both displayed chance/contribution and actual attempt quote; grade1 stays untouched. No debit/RNG/save change.",
+  "regression": "Assertion failed before view fix and passes after;35focusedtests passed,137actualbrowser pending.",
+  "build": {
+    "localReferences": 1338,
+    "packagedFiles": 638
+  },
+  "syntax": "Three changed files checked by feature reviewer; module/import count unchanged from verified R14.",
+  "previous_runtime_test_run": {
+    "file": "r14-1-final-node.tap",
+    "bytes": 126139,
+    "sha256": "3ca1a33d16fef98703969b3c96f4e74ef0c4c3cb3517ac7b0dce01bd9ffc8b8b"
+  },
+  "qa_isolation": {
+    "new_guard_tests": 7,
+    "all_passed": true,
+    "runtime_changed_by_guard": false,
+    "runtime_sha256_unchanged": "29538bb286f49f561951a9780dcfc052bb3928d2d89115946c85d29d6fd4cc21",
+    "scope": "One claimed dashboard before storage, one final owned report; replacement/reuse refused. Actual browser pending."
+  }
+}

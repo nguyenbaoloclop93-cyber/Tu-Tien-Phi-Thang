@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-11T07:24:47.860202+00:00",
+  "spec_id": "R4-08-02",
+  "status": "DERIVED_UI_SUBSET_VERIFIED_OUTPUT_QUALITY_CONSUMER_NOT_IMPLEMENTED",
+  "base_source_sha": "0bb6ef7e543bb18dc13dd61f020695b84b5692fe",
+  "contract_source": "docs/master-v32/evidence/R4_SEMANTIC_01_10_R3.json",
+  "exact_formula": "materialQualityBps=weighted mean theo số lượng lot; cap grade, integer rounding",
+  "exact_acceptance": "2 grade1 + 2 grade3=>mean2",
+  "implemented_scope": "Descriptive weighted mean of already recorded grades in the actual historical production escrow, with known/total coverage and explicit unknown count. This value does not feed production preview, output rolls, materials, save, RNG or rewards.",
+  "rounding": "Floor the weighted mean at 1/10000 grade for the derived integer value; display at most two fraction digits in Vietnamese locale. Supported recorded grades are the existing0..5. Null is excluded from numerator and denominator and retained in coverage.",
+  "verification": {
+    "command": "node --test tests/site-trade-material-lots.test.js tests/master-owner-economy.test.js tests/r4-trade-auto-protection.test.js",
+    "node": "v24.24.0",
+    "passed": 49,
+    "failed": 0,
+    "skipped": 0,
+    "syntax": "PASS",
+    "diff_check": "PASS",
+    "log_sha256": "91ab83b6662352895c547c5414e42d00181e2b76c1e9260e02b1940cac3e4347"
+  },
+  "preserved": [
+    "Unknown/null remains separate from recorded grade0",
+    "Canonical recipe and seeded outcome objects unchanged",
+    "No persisted new field and no game-owner module change",
+    "Historical value remains after inventory grade changes, refund, cancellation, claim and reader reload",
+    "Existing rare-lot automation guard remains active"
+  ],
+  "source_files": [
+    {
+      "path": "dist/ui/trade-materials.js",
+      "sha256": "c1e1ab9560a661e4db2dae87bf42b1106f83e7acad3d5ba14276c4e6ddc20ccf"
+    },
+    {
+      "path": "tests/site-trade-material-lots.test.js",
+      "sha256": "0b8e6262a469606fd55c7d29fc389b99c78e7ae885d52702f869b267eeebdead"
+    }
+  ],
+  "limitations": [
+    "Only the read-only derived/UI subset is implemented; no material-grade gameplay bonus or output-quality consumer is claimed.",
+    "FullR4-08-02 acceptance remains uncertified where a new quality consumer or recipe weighting policy is required.",
+    "Browser integration is the root combined candidate run."
+  ]
+}

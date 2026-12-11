@@ -1,0 +1,286 @@
+{
+  "kind": "SITE_R4_R6_BROWSER_EXECUTION_OBSERVATION",
+  "runtime_source_sha": "89947cbe604e1f0aab9352726c6d02a99842d4a2",
+  "qa_execution_head": "89947cbe604e1f0aab9352726c6d02a99842d4a2",
+  "release": "0.4.27-site-r4-r6",
+  "execution": {
+    "status": "PASS",
+    "started_at": "2026-12-11T03:24:30.128Z",
+    "finished_at": "2026-12-11T03:25:08.349Z",
+    "top_level_checks": 111,
+    "passed": 111,
+    "failed": 0,
+    "first_r6_execution": true,
+    "nested_migration_scenarios": {
+      "passed": 17,
+      "failed": 0
+    },
+    "nested_npc_portrait_checks": {
+      "altar": 11,
+      "storyteller": 11,
+      "failed": 0
+    },
+    "runner_errors": [],
+    "user_agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+    "origin": "http://127.0.0.1:4173",
+    "runtime_prefix": "/site-r4-qa-e5b3480f086b35c2/",
+    "synthetic_only": true,
+    "browser_control": "Supported cloud CUA and Sites preview host, fresh account scope and separate top-level writer peer"
+  },
+  "source_start": {
+    "source": {
+      "sha256": "cce3cf3fe682c80ba6d22fa0f1d4f193bd8aa0d6d218796a40b0390eedf701d3",
+      "files": 617
+    },
+    "gitHead": "89947cbe604e1f0aab9352726c6d02a99842d4a2",
+    "harnessSHA256": "ba7a8db4de2de0f34482b1ac663124dc3d0d6123363c1cf721e35d0cec082719",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T03:24:30.125Z"
+  },
+  "source_end": {
+    "source": {
+      "sha256": "cce3cf3fe682c80ba6d22fa0f1d4f193bd8aa0d6d218796a40b0390eedf701d3",
+      "files": 617
+    },
+    "gitHead": "89947cbe604e1f0aab9352726c6d02a99842d4a2",
+    "harnessSHA256": "ba7a8db4de2de0f34482b1ac663124dc3d0d6123363c1cf721e35d0cec082719",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T03:25:08.534Z"
+  },
+  "runtime_binding": {
+    "runtime_stable_during_run": true,
+    "direct_runtime_files": 617,
+    "direct_runtime_sha256": "cce3cf3fe682c80ba6d22fa0f1d4f193bd8aa0d6d218796a40b0390eedf701d3",
+    "algorithm": "Sorted relative dist path, NUL, exact file bytes, NUL; excludes generated server/QA host files",
+    "runtime_source_commit": "89947cbe604e1f0aab9352726c6d02a99842d4a2",
+    "observed_qa_head": "89947cbe604e1f0aab9352726c6d02a99842d4a2",
+    "manifest_files_verified_via_browser_http": 616,
+    "manifest_runtime_sha256": "f46881d67eb991675c165f90118051dbe05b9af31d160d61ed897067250d3bca",
+    "count_difference": "Direct digest includes release.json; the manifest declares the other616 files.",
+    "executed_harness_sha256": "ba7a8db4de2de0f34482b1ac663124dc3d0d6123363c1cf721e35d0cec082719",
+    "storage_helper_sha256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986"
+  },
+  "delta_evidence": [
+    {
+      "name": "Twenty village quest descriptions render once and canonical UI claims persist the same chapter endpoint",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "existingMainIds": 20,
+        "legacyObjectivesPreserved": 4,
+        "newCampaignTitles": 16,
+        "descriptionsOnceEach": 20,
+        "firstTitle": "Lâm An và lối cũ",
+        "firstTarget": "master.npc.village.guide",
+        "firstNPCVisitedAndTalkedThroughUI": true,
+        "firstReward": 10,
+        "canonicalClaimsPersisted": 20,
+        "totalReward": 330,
+        "chapterEndpoint": "master.quest.00.main.20",
+        "chapterProofPersisted": true,
+        "replayedEndingCurrentUnchanged": true,
+        "unknownFieldsPreserved": true,
+        "pureRender": true,
+        "mobileWidths": [
+          320,
+          375
+        ],
+        "fixture": "Legacy objectives and remaining campaign progress are provisioned; all claims use canonical mutations with real IndexedDB. main05 visit/talk/claim uses actual campaign UI controls. Natural full progression is not claimed."
+      }
+    },
+    {
+      "name": "Mieu Co unlock and visit render its exact area image with readable mobile prose and persistent fallback",
+      "status": "PASS",
+      "detail": {
+        "id": "master.area.village.ruins",
+        "path": "./assets/areas/mieu-co-v1.webp",
+        "natural": [
+          1440,
+          480
+        ],
+        "realIndexedDB": true,
+        "lockedVisitNoWrite": true,
+        "canonicalFirstClaimReward": 10,
+        "canonicalVisitPersisted": true,
+        "widths": [
+          {
+            "viewport": 320,
+            "frame": [
+              281,
+              185
+            ],
+            "image": [
+              279,
+              183
+            ],
+            "titleAndDescriptionWithinFrame": true
+          },
+          {
+            "viewport": 375,
+            "frame": [
+              336,
+              185
+            ],
+            "image": [
+              334,
+              183
+            ],
+            "titleAndDescriptionWithinFrame": true
+          },
+          {
+            "viewport": 768,
+            "frame": [
+              729,
+              210
+            ],
+            "image": [
+              727,
+              208
+            ],
+            "titleAndDescriptionWithinFrame": true
+          },
+          {
+            "viewport": 1366,
+            "frame": [
+              1327,
+              210
+            ],
+            "image": [
+              1325,
+              208
+            ],
+            "titleAndDescriptionWithinFrame": true
+          }
+        ],
+        "lazyOnly": true,
+        "notCachedBeforeFirstDemand": true,
+        "cachedAfterNaturalLoad": true,
+        "failureKeepsGlyphTitleAndDescription": true,
+        "noAlternateImageOnFailure": true,
+        "cachedRedraw": true,
+        "characterAndEnvelopeUnchangedByRendering": true,
+        "unlockClaimReplayCurrentUnchanged": true,
+        "expectedHTTPFailure": "/_qa/intentional-missing-mieu-co.webp",
+        "readability": "DOM geometry, visible text, font-size floor and retained gradient verified; visual mobile review is reported separately."
+      }
+    },
+    {
+      "name": "Forced decode of current UI images completes within a bounded time",
+      "status": "PASS",
+      "detail": {
+        "images": 2,
+        "loading": "eager forced by QA for this DOM snapshot",
+        "timeoutMs": 15000,
+        "naturalLazyLoadingClaimed": false
+      }
+    },
+    {
+      "name": "Site PWA precaches shell and caches item SVG only after demand",
+      "status": "PASS",
+      "detail": {
+        "release": "0.4.27-site-r4-r6",
+        "cache": "tu-tien-shell-0.4.27-site-r4-r6",
+        "precacheCount": 190,
+        "lazySVG": 377,
+        "lazyWebP": 48,
+        "firstDemand": "./assets/items/anThanHuongNang.svg",
+        "identityExcluded": true
+      }
+    },
+    {
+      "name": "Final Site runtime manifest and all declared bytes match browser HTTP hashes",
+      "status": "PASS",
+      "detail": {
+        "release": "0.4.27-site-r4-r6",
+        "checked": 616,
+        "runtimeSha256": "f46881d67eb991675c165f90118051dbe05b9af31d160d61ed897067250d3bca"
+      }
+    }
+  ],
+  "visual_observation": {
+    "status": "VERIFIED",
+    "method": "Cloud browser screenshot from completed synthetic worldView fixture, inspected after the suite",
+    "viewport_type": "Same-origin iframe375 CSS pixels wide in a desktop QA dashboard",
+    "area_id": "master.area.village.ruins",
+    "image_path": "./assets/areas/mieu-co-v1.webp",
+    "observed": "Miếu Cổ title and three-line description remain readable on the darkened temple image. No text clipping or overlap in the banner; surrounding world controls retain the narrow layout.",
+    "screenshot": {
+      "path": "docs/master-v32/assets/SITE_R4_R6_MIEU_CO_MOBILE_375.jpg",
+      "sha256": "7126e037e83d8afffaea386c0d30869542404602cd52e6f7e0d096837a090c9b",
+      "bytes": 56468
+    },
+    "screenshot_dimensions": [
+      1348,
+      926
+    ],
+    "source_sha": "89947cbe604e1f0aab9352726c6d02a99842d4a2",
+    "harness_sha256": "ba7a8db4de2de0f34482b1ac663124dc3d0d6123363c1cf721e35d0cec082719",
+    "capture_note": "Captured after the completed run on its retained fixture. The same JPEG bytes were saved and copied into repository evidence; no second capture or image edit.",
+    "loading_scope": "The banner fixture forces eager before browser decode; first-demand cache state is verified, not automatic lazy activation from viewport position."
+  },
+  "console_observation": {
+    "method": "Tab dev.logs error/warn, limit500, filtered to recorded execution timestamps",
+    "returned_all": 127,
+    "returned_within_run": 18,
+    "extension_metadata_errors_within_run": 18,
+    "non_extension_entries_within_run": 0,
+    "scope": "Only returned entries in this execution interval. Harness errors records caught runner errors, not a global page-error listener."
+  },
+  "artifacts": {
+    "SITE_R4_R6_BROWSER_QA.json": {
+      "path": "docs/master-v32/SITE_R4_R6_BROWSER_QA.json",
+      "sha256": "a542131c57232cfa7cc4f917b55eca5d788fc26fc691b339636e3d012167ccd7",
+      "bytes": 58214
+    },
+    "SITE_R4_R6_MIEU_CO_MOBILE_375.jpg": {
+      "path": "docs/master-v32/assets/SITE_R4_R6_MIEU_CO_MOBILE_375.jpg",
+      "sha256": "7126e037e83d8afffaea386c0d30869542404602cd52e6f7e0d096837a090c9b",
+      "bytes": 56468
+    }
+  },
+  "prior_reports_preserved": [
+    {
+      "path": "docs/master-v32/SITE_R4_BROWSER_QA.json",
+      "sha256": "7fe46051a02ac064274736242f461d07fc81da9858cea62c63752fdc35bc8401",
+      "bytes": 25146
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R2_BROWSER_QA.json",
+      "sha256": "8fdd5afd2cd40bf45bc16fd14c3f8f14bddcd891b3101547ba29ecb32fe894ba",
+      "bytes": 28780
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R3_BROWSER_QA.json",
+      "sha256": "1d7a365a89562d03773aad681eee65e882be75bdba23b9f8314d270cbf006496",
+      "bytes": 38841
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R4_BROWSER_QA.json",
+      "sha256": "1ddce0fe562800d0fe073ac8335737509f6b7ab199d3eecc9359b08d9696acb1",
+      "bytes": 47450
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R5_BROWSER_QA.json",
+      "sha256": "a87ab045961a56de0cc04f2284a73e5b28b089f9c05ee902501d9e86503e19b5",
+      "bytes": 54853
+    }
+  ],
+  "limitations": [
+    "Chromium cloud browser; responsive widths use same-origin iframe CSS viewport, not Android/iOS devices.",
+    "Writer peer is a separate top-level browser tab when opened as instructed; the report records the actual route.",
+    "Provisioned fixtures validate contracts, not natural progression or long-term economy balance.",
+    "PWA outage is server-side connection failure limited to the QA prefix; physical airplane-mode, service-worker upgrade across releases and Safari/Firefox are not verified.",
+    "Quota exception is deliberately injected into this dashboard realm; the IndexedDB transaction and rollback are real.",
+    "All20 village quest claims use real IndexedDB and canonical mutations; remaining prerequisites/progress are provisioned. This is not a natural full-chapter playthrough.",
+    "The main05 visit, talk and claim use actual campaign controls. Other contract cases may call actual UI handlers or canonical functions without claiming complete main-app click journeys.",
+    "A rejected or repeated claim is reported as current-state unchanged where tested; that does not imply no outer envelope revision write.",
+    "Miếu Cổ natural dimensions1440x480 are asset dimensions. Rendered images fill each frame inner box and use object-fit:cover; no fixed1440x480 CSS layout is claimed.",
+    "The screenshot reviews a375px iframe in the local QA dashboard, not a physical phone. Text geometry was also checked at320,375,768,1366px.",
+    "The generic current-UI image snapshot forces eager decoding with a15000ms bound. Natural lazy loading is not claimed by that check; separate first-demand cache and natural area image checks remain.",
+    "Caught runner errors and returned console logs are scoped evidence, not a global page-error listener.",
+    "This is exact-byte local candidate QA, not official Site publication or protected Vercel Preview gameplay.",
+    "R7 work remains separate and needs its own integrated QA.",
+    "The area banner fixture also explicitly sets image.loading=eager before decode. Empty cache before request and populated cache after load are observed, but native viewport-triggered lazy scheduling is not established."
+  ],
+  "release_state": "NOT_RELEASED; scoped R6 candidate QA only"
+}

@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "batch": "R16",
+  "specId": "R4-19-18",
+  "status": "IMPLEMENTED_NODE_VERIFIED_BROWSER_ACCEPTANCE_PENDING_NOT_DONE",
+  "baseSHA": "218e2ca47b0aeb776d444f60cd1f8a38b3ab9317",
+  "dateAsiaSaigon": "2026-12-11",
+  "syntheticOnly": true,
+  "playerDataAccessed": false,
+  "prerequisite": {
+    "rootReportedR15FrozenSHA": "4dbaa685191e9fa0aad9d9a439d90fb469590cf2",
+    "rootReportedBrowserGroups": 141,
+    "rootReportedBrowserStatus": "PASS"
+  },
+  "runtimeScope": [
+    "Existing audio-ui.js owner: one context and total voice pool4, separate default-off UI-local combat preference",
+    "Read-only committed current/lastFight root observer and independent settings checkbox",
+    "Application post-commit render hooks and explicit load/recovery/offline baseline hooks"
+  ],
+  "unchanged": [
+    "Save8",
+    "DB3",
+    "OPT6",
+    "all game owners",
+    "RNG and formulas",
+    "release metadata",
+    "main browser harness",
+    "existing original UI synth definitions"
+  ],
+  "budgets": {
+    "totalUiAndCombatVoices": 4,
+    "newestRootsOfferedPerSync": 4,
+    "maximumCueDurationMs": 120,
+    "maximumCombatGain": 0.03
+  },
+  "targetedNode": {
+    "command": "node --test --test-concurrency=1 tests/site-combat-audio.test.js tests/site-ui-audio.test.js tests/combat-events.test.js tests/site-combat-audio-browser-fixture.test.js",
+    "tests": 41,
+    "passed": 41,
+    "failed": 0,
+    "newCombatCases": 12,
+    "audioAdapter": "controlled Node doubles; engine fixtures are actual source",
+    "newBrowserFixturePreflights": 2
+  },
+  "notClaimed": [
+    "R4-19-18 DONE",
+    "trusted browser gesture",
+    "real WebAudio voice concurrency",
+    "browser IndexedDB/audio integration",
+    "acoustic output",
+    "full suite/build/CI/publish"
+  ],
+  "sourceFiles": [
+    {
+      "path": "dist/ui/audio-ui.js",
+      "sha256": "6a9c9acb54c0bce77fe9bd9ada79cf0f2a0a0181d94b786ba5be2703c5c78000",
+      "bytes": 8189
+    },
+    {
+      "path": "dist/ui/combat-audio.js",
+      "sha256": "31ec0cc8905ea6e0ce5e52bab15fb3d47748b8509cf2b38d46df2ec7b31724a2",
+      "bytes": 3933
+    },
+    {
+      "path": "dist/app.js",
+      "sha256": "ae8de54237aab9d87d9d1288c5750ade0182dc35a16c310f91b7414298b882cd",
+      "bytes": 38991
+    },
+    {
+      "path": "tests/site-combat-audio.test.js",
+      "sha256": "92165d389212345676263482771cb92748411143c90a3e3d674878299681cdd0",
+      "bytes": 11204
+    },
+    {
+      "path": "tests/helpers/combat-audio-rig.js",
+      "sha256": "c1b10e47d4989e41eec6150381df6707223093b9dc89febb87a16eaf300cfe63",
+      "bytes": 1845
+    },
+    {
+      "path": "tests/site-ui-audio.test.js",
+      "sha256": "8a1be998130eb0c3202006f59998f4c9dddf10ead7791e02e5fdcf0c6bd828e9",
+      "bytes": 5580
+    },
+    {
+      "path": "docs/master-v32/evidence/r16/COMBAT_AUDIO_TARGETED_TESTS.log",
+      "sha256": "6bf02fb8798a4febba5940a7b433055a22561bc8cda55672a0c523aea2e7720d",
+      "bytes": 4422
+    },
+    {
+      "path": "qa/r16-combat-audio-browser.js",
+      "sha256": "bacbdf2115c8895843723bb756238b54bdf8f52f7e508bde43ffe4fb774d3b02",
+      "bytes": 23738
+    },
+    {
+      "path": "qa/r16-native-audio-probe.js",
+      "sha256": "469f36146ff082fd4907a7d9453b0bc90402150e61b51424c1c2716793adcd03",
+      "bytes": 4155
+    },
+    {
+      "path": "tests/site-combat-audio-browser-fixture.test.js",
+      "sha256": "e5d5eadfa7af557ebc1be367af7410bebb7bec8f6d94f08e81029e10824dfeb5",
+      "bytes": 3956
+    },
+    {
+      "path": "docs/master-v32/SITE_COMBAT_AUDIO_R16_BROWSER_HANDOFF.md",
+      "sha256": "718404588b4631be9779c51c7c04ea15bfd413df1dda4d856d9195efa682b8b3",
+      "bytes": 11896
+    },
+    {
+      "path": "docs/master-v32/SITE_COMBAT_AUDIO_R16.md",
+      "sha256": "c06648fb0860e9262df942926311a35762eea30a589355a1ecd5de53fa49aee8",
+      "bytes": 6462
+    }
+  ],
+  "runtimeCommit": "b57fa3a0f9a8d6da9dd709a38efc9ec32bd3c688",
+  "browserHandoff": {
+    "status": "SOURCE_READY_ACTUAL_BROWSER_PENDING",
+    "helper": "qa/r16-combat-audio-browser.js",
+    "expectedStandaloneChecks": 5,
+    "nativeInteractions": 7,
+    "fixtureProvisioning": "Separate post-PASS native button; new UUID in verified synthetic account only",
+    "nativeProbe": "qa/r16-native-audio-probe.js",
+    "nativeAppRecipe": "docs/master-v32/SITE_COMBAT_AUDIO_R16_BROWSER_HANDOFF.md",
+    "mainHarnessChanged": false,
+    "productionRuntimeChangedByFollowup": false
+  }
+}

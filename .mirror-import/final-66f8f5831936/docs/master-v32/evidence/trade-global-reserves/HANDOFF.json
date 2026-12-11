@@ -1,0 +1,196 @@
+{
+  "taskId": "SITE-TRADE-GLOBAL-RESERVES",
+  "project": "Tu Tiên Phi Thăng",
+  "createdAt": "2026-12-11T03:25:46.143Z",
+  "baseSha": "b10a720726d865840d0f303a166541974ada727f",
+  "sourceSha": "a2f6da00dc45e15837c9b0fa1cfb452bfb9ffeec",
+  "worktree": "/workspace/scratch/1f6a0ee39d00/site-auto-budget-probe",
+  "status": "COMPLETED",
+  "verification": "VERIFIED_COMPONENT",
+  "releaseStatus": "PENDING_PARENT_INTEGRATION",
+  "clean": true,
+  "files": [
+    {
+      "path": "dist/game/trades/time.js",
+      "sha256": "54ced7ee45328b378f4ba93a5f19214c341ffd3a8bf25e5ad811d26860fabe0a"
+    },
+    {
+      "path": "docs/SITES_TRADE_GLOBAL_RESERVES.md",
+      "sha256": "b61bf57c9bcc03402b70e76584a95b0ac5f07de0d3f4c7ee38491b27079f9f99"
+    },
+    {
+      "path": "tests/site-trade-global-reserves.test.js",
+      "sha256": "ebd70f7251c1dabe0a9b87b10e301573b0c1b1e0ffaa82419a52112420063bd5"
+    }
+  ],
+  "unchanged": [
+    {
+      "path": "dist/game/pham-gioi/resources.js",
+      "baseSha256": "bb378b30361f0d976a5ed0435175817ae084ad96e4944d6851a399b3beaf8ccf",
+      "currentSha256": "bb378b30361f0d976a5ed0435175817ae084ad96e4944d6851a399b3beaf8ccf",
+      "unchanged": true
+    },
+    {
+      "path": "dist/game/optimization/state.js",
+      "baseSha256": "d5714bb96b0bfab402498ac46ebd66b7baa4567a7541dc19f1c455762f76490b",
+      "currentSha256": "d5714bb96b0bfab402498ac46ebd66b7baa4567a7541dc19f1c455762f76490b",
+      "unchanged": true
+    },
+    {
+      "path": "dist/game/trades/production.js",
+      "baseSha256": "c1dcc5103dbb39e40a2f1c54baa369b6248794eeec1842d8b02a988dac3a6571",
+      "currentSha256": "c1dcc5103dbb39e40a2f1c54baa369b6248794eeec1842d8b02a988dac3a6571",
+      "unchanged": true
+    },
+    {
+      "path": "dist/game/trades/commands.js",
+      "baseSha256": "596eb4db27a3db64ad177431ffa5b9a19ba6273fc435cdd5dd278ba59b903995",
+      "currentSha256": "596eb4db27a3db64ad177431ffa5b9a19ba6273fc435cdd5dd278ba59b903995",
+      "unchanged": true
+    },
+    {
+      "path": "dist/game/trades/land.js",
+      "baseSha256": "caa8776680b75577697256579efb214f6bc114ae4f14f36b4ca73ee64effa3ef",
+      "currentSha256": "caa8776680b75577697256579efb214f6bc114ae4f14f36b4ca73ee64effa3ef",
+      "unchanged": true
+    },
+    {
+      "path": "dist/game/trades/market.js",
+      "baseSha256": "23e484a1500b0b2fd9ca919882aef39694bc48fb7865dcb248636de697b2fc5e",
+      "currentSha256": "23e484a1500b0b2fd9ca919882aef39694bc48fb7865dcb248636de697b2fc5e",
+      "unchanged": true
+    }
+  ],
+  "evidence": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/trade-global-reserves/BASELINE.json",
+      "sha256": "9d462340d7afee2f3a7b1492e90dbc4144bca7a96a4079600813657c9e798c26",
+      "bytes": 8407
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/trade-global-reserves/DELTA.json",
+      "sha256": "e3a7ef26b69b257f81b489b7af16566b4fea4c45e20c448c340895f1844c03a4",
+      "bytes": 1725
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/trade-global-reserves/before-final.tap",
+      "sha256": "41935beb2361e257c158b9afe39b372f1dc70bb4097666bff5629569620a689a",
+      "bytes": 490706
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/trade-global-reserves/affected-final.tap",
+      "sha256": "d4616090fdd4d01cf41b651f359851828767044165957c354271e683a6bb5f7d",
+      "bytes": 12536
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/trade-global-reserves/valid-before.json",
+      "sha256": "85fe481b4f6908aec0e50e23f1824d2d164d82b53ea04ba7566911cb2a9a8fe2",
+      "bytes": 18689
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/trade-global-reserves/valid-after-baseline.json",
+      "sha256": "ff0d0ec6c4deff8c9bd86f96fff0c8a1c437d042466f413aa3ab39dbb55330cc",
+      "bytes": 19476
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/trade-global-reserves/valid-after-candidate.json",
+      "sha256": "04ea2fcdd38cf1d96005bf4d80a26c8d5a4e7121acd935e2d0d753e7a4be5e2b",
+      "bytes": 18709
+    }
+  ],
+  "sourceContracts": [
+    {
+      "id": "R4-15-14",
+      "contract": "reserve per currency/item/grade; protect high quality and locked, max available after commitments",
+      "acceptance": "balance5,reserve5=>available0",
+      "scope": "Existing shared resourceCostReason policy now consumed by the legacy trade AUTO draft commit path"
+    },
+    {
+      "id": "R4-17-14",
+      "scope": "Retain prior favorite,locked,bagStars,treasure and q4/q5 guards"
+    },
+    {
+      "id": "R4-17-17",
+      "scope": "Actual online/offline advancement and settled repeated interval"
+    },
+    {
+      "id": "R4-20-18",
+      "scope": "Affected integration and full-state/save preservation; not full feature certification"
+    }
+  ],
+  "reproduction": {
+    "validSource": true,
+    "validBaselineResult": true,
+    "input": "herb04_tu_linh",
+    "inventoryBefore": 8,
+    "explicitReserve": 8,
+    "baselineAfter": {
+      "inventory": 6,
+      "stones": 9998,
+      "queued": 1,
+      "mpDebit": 1
+    },
+    "candidateAfter": {
+      "inventory": 8,
+      "stones": 10000,
+      "queued": 0,
+      "mpDebit": 0
+    },
+    "atomicCandidateEqualsNormalIdleAdvance": true
+  },
+  "validation": {
+    "sameFinalFocusedTests": {
+      "baseline": {
+        "sourceSha": "b10a720726d865840d0f303a166541974ada727f",
+        "checkout": "/workspace/scratch/1f6a0ee39d00/site-auto-budget-baseline",
+        "pass": 4,
+        "fail": 14
+      },
+      "candidate": {
+        "pass": 18,
+        "fail": 0
+      }
+    },
+    "affectedSuites": {
+      "pass": 49,
+      "fail": 0,
+      "command": "node --test --test-reporter=tap tests/site-trade-global-reserves.test.js tests/r4-trade-auto-protection.test.js tests/production.test.js tests/pham-gioi-resources.test.js"
+    },
+    "syntax": "PASS runtime/test",
+    "directImportGraph": "PASS dist/game/trades/time.js as entry point",
+    "diffCheck": "PASS",
+    "fullSuite": "NOT_RUN_PARENT_OWNS_GATE",
+    "browser": "NOT_RUN",
+    "indexedDB": "NOT_RUN; strict in-memory writer only",
+    "manualBaseline": "Explicit queue command remains allowed with same fee/inputs and once-only receipt; command source unchanged",
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "optimizationVersion": 6,
+    "newStateFields": 0,
+    "newSchema": false,
+    "fullR4AcceptanceCertified": false
+  },
+  "gates": {
+    "A": "VERIFIED exactbase and existing policy",
+    "B": "VERIFIED bounded reserve guard",
+    "C": "VERIFIED affected49 tests; combined integration pending",
+    "D": "VERIFIED full-state idle/replay and readSave",
+    "E": "VERIFIED existing reserve boundary/fee; no new balance",
+    "F": "PENDING_PARENT",
+    "G": "VERIFIED affected; fullCI pending",
+    "H": "PENDING",
+    "I": "PENDING"
+  },
+  "dependencies": [
+    "Parent independent review/cherry-pick",
+    "Parent release inventory/cache regeneration",
+    "Parent combined suite and browser/CI gates"
+  ],
+  "rollback": "One runtime-file guard revert needs no save migration; reverting restores the demonstrated bypass and is not an equivalent protection state.",
+  "scopeLimits": [
+    "No new reserve formula, unlock, rate, cost or policy",
+    "No changes to explicit manual handlers",
+    "No shared R6 or main/Beta/STABLE/Site writes",
+    "Other automation/economy backlog remains open"
+  ]
+}

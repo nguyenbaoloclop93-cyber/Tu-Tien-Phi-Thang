@@ -1,0 +1,30 @@
+{
+  "scope": "R4-20-19 historical Node core benchmark",
+  "baseline": "e8d55847901d47d1b8a22caa79dd65c05a338165",
+  "candidate": "752fbf90a3311b277dba637ae391ad3c1696ada7",
+  "siteCandidateMeasurement": false,
+  "node": "v24.24.0",
+  "coreHarnessSHA256": "ccf656e7e2dc8e7e08ae1fe53d4bc646d165c5ea98cffb9837062c27b1372d3b",
+  "configSHA256": "7a428103e36387315ebb252a58ab20a3aeb9ef28abceebf348176521f9ed468e",
+  "samplesPerRole": 10,
+  "warmup": 3,
+  "identicalGameplayOracle": true,
+  "results": {
+    "offline-settlement": {
+      "baselineMedianMs": 1.6256520000000023,
+      "candidateMedianMs": 0.7674120000000357,
+      "requiredReduction": 0.4,
+      "reduction": 0.5279358681931714,
+      "meetsTargetInThisRun": true
+    },
+    "heavy-screen-processing": {
+      "baselineMedianMs": 28.957715229999994,
+      "candidateMedianMs": 0.1651542799999993,
+      "requiredReduction": 0.4,
+      "reduction": 0.994296708884377,
+      "meetsTargetInThisRun": true
+    }
+  },
+  "browserMeasurement": "PENDING; local Chromium launcher has no executable target. Hosted runner workflow stages the exact recovered browser harness and loopback adapter in a temporary workspace.",
+  "physicalDeviceMeasurement": false
+}

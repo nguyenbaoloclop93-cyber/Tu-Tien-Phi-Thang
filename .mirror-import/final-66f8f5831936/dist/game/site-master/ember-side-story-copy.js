@@ -1,0 +1,36 @@
+// Authored text for the 30 existing Xich Viem Son Mach side quests.
+// Only presentation changes; the catalog keeps every target, gate and reward.
+const text={
+ 'master.quest.04.side.01':{nameVi:'Đường còn giữa đá trôi',desc:'Khi đá đen dịch trên dòng nham, một lối quen cũng dễ lẫn trong ánh đỏ. Trò chuyện với Viêm An tại Lối Hắc Nham về những ngả đường còn được giữ trong nhật ký.'},
+ 'master.quest.04.side.02':{nameVi:'Theo dải Hắc Nham',desc:'Đến Lối Hắc Nham, nhìn đường tiếp tế chạy giữa nền đá và hơi nóng. Người mang thuốc qua đây cần những bước chắc, dù mắt thường bị dòng nham kéo đi.'},
+ 'master.quest.04.side.03':{nameVi:'Đôi sừng khơi mạch nhiệt',desc:'Nham Lộc Liệt Giác đâm sừng qua vỏ đá, khơi nhiệt dưới chân đối thủ. Đánh bại hai Nham Lộc Liệt Giác trong lượt tuần trước khi chuyển sang phần vật tư.'},
+ 'master.quest.04.side.04':{nameVi:'Viên ngọc trắng trong đơn giao',desc:'Giao một Hàn Ngọc Thô theo mục vật tư đã ghi. Giữa màu đen của nham và sắc đỏ của lửa, ngươi nhận rõ viên ngọc trắng đục cần góp cho chuyến đi này.'},
+ 'master.quest.04.side.05':{nameVi:'Sức giữ tuyến Hắc Nham',desc:'Hoàn thành Khai lộ: thắng Thiết Vệ Xích Viêm Sơn Mạch tại Lối Hắc Nham. Khảo nghiệm đặt sức tự thân giữa con đường mà người trong núi vẫn phải đi qua.'},
+ 'master.quest.04.side.06':{nameVi:'Chữ còn sau lửa lò',desc:'Gặp Viêm Văn tại Lò Cổ sau phần khảo nghiệm. Người chép bia lưu lời giải của những dấu khắc, để chuyện vùng núi vẫn có chỗ được đọc khi ánh lò đã đổi khác.'},
+ 'master.quest.04.side.07':{nameVi:'Lắng nghe dưới hơi lửa',desc:'Viêm Tâm làm việc ở Vườn Xích Chi giữa sơn mạch nóng đỏ. Trò chuyện với y sư về độc và hồi phục, nghe kỹ trước khi quyết dùng một bình đan quý.'},
+ 'master.quest.04.side.08':{nameVi:'Một khoảng sống bên nham',desc:'Ghé Vườn Xích Chi, nơi dược điền vẫn cần nước tưới và người hái thuốc. Giữa những lò bỏ hoang, khoảng cây cỏ ấy cho ngươi thấy việc phải chăm giữ mỗi ngày.'},
+ 'master.quest.04.side.09':{nameVi:'Ba lượt phá thế cố thủ',desc:'Đánh bại ba Lôi Điểu Xích Viêm. Đối thủ biết hộ thể và cố thủ, khiến lượt tuần qua vùng thuốc đòi hỏi ngươi kiên nhẫn hơn trước vẻ rực rỡ của sơn mạch.'},
+ 'master.quest.04.side.10':{nameVi:'Hai viên ngọc qua vùng nóng',desc:'Giao hai Hàn Ngọc Thô cho phần vật tư của chặng này. Từng viên ngọc trắng đục được tính rõ, như mỗi phần việc nhỏ giữa núi lửa cần được làm đến nơi.'},
+ 'master.quest.04.side.11':{nameVi:'Khảo nghiệm bên luống chi',desc:'Dự Hộ dược tại Vườn Xích Chi, thắng Ảnh Thích Xích Viêm Sơn Mạch. Đường kiếm được thử ngay nơi dược điền đang sống, khiến ngươi nhớ đến người hái thuốc phía sau.'},
+ 'master.quest.04.side.12':{nameVi:'Lối dược điền vào nhật ký',desc:'Trò chuyện với Viêm An tại Lối Hắc Nham sau chặng vườn thuốc. Lời người dẫn đường nối phần núi vừa đi qua với những lối về trung tâm đã được ông ghi lại.'},
+ 'master.quest.04.side.13':{nameVi:'Nghe chuyện ở lò bỏ hoang',desc:'Tại Lò Cổ, tìm Viêm Văn nghe chuyện văn bia của vùng. Những lời giải ông lưu giữ khiến ngươi nghĩ đến bàn tay từng làm việc giữa nơi nay chỉ còn dấu lò.'},
+ 'master.quest.04.side.14':{nameVi:'Ánh nham trên vân quặng',desc:'Đến Mạch Lưu Hỏa khảo sát khu mạch khoáng. Ánh dung nham quét đỏ vân đá; ngươi nhìn kỹ cửa hầm, nơi vật tư của người luyện khí vẫn phải đi qua.'},
+ 'master.quest.04.side.15':{nameVi:'Bốn trận gặp lang hỏa pháp',desc:'Đánh bại bốn Lang Xích Viêm trong chặng tuần quanh vùng quặng. Chúng dùng hỏa pháp, nhắc ngươi rằng nguy hiểm ở sơn mạch còn nằm trong cách đối thủ vận lực.'},
+ 'master.quest.04.side.16':{nameVi:'Ba viên ngọc sau lượt tuần',desc:'Ba Hàn Ngọc Thô là phần vật tư cần giao trước khảo nghiệm mạch khoáng. Hoàn tất số ngọc đã ghi rồi tiếp tục phần việc giữa tiếng lò và nền đá nóng.'},
+ 'master.quest.04.side.17':{nameVi:'Qua khảo Trấn mạch Lưu Hỏa',desc:'Thắng Phong Ấn Sứ Xích Viêm Sơn Mạch tại Mạch Lưu Hỏa để hoàn thành Trấn mạch. Cửa hầm là dấu mốc của chuyến đi, còn chiến thắng phải do chính ngươi giành lấy.'},
+ 'master.quest.04.side.18':{nameVi:'Lời y sư sau vùng quặng',desc:'Đến Vườn Xích Chi trò chuyện với Viêm Tâm sau khảo nghiệm. Lắng nghe cách y sư phân biệt độc và hồi phục, ngươi xét lại những lúc mình chỉ mải nhìn ngọn lửa.'},
+ 'master.quest.04.side.19':{nameVi:'Ngả về dấu lò xưa',desc:'Gặp Viêm An tại Lối Hắc Nham trước lượt đi tới di tích. Nghe về những lối đã mở, ngươi thử nối đường tiếp tế hôm nay với nơi từng vang tiếng rèn trong núi.'},
+ 'master.quest.04.side.20':{nameVi:'Chỗ lửa từng làm ra đồ vật',desc:'Ghé Lò Cổ, nơi dấu khắc và người giữ ấn còn lưu chuyện của sơn mạch. Một lò rèn bỏ hoang vẫn có quá khứ để đọc, dù ánh đỏ quanh núi chưa từng dứt.'},
+ 'master.quest.04.side.21':{nameVi:'Năm lượt đối phó độc ưng',desc:'Đánh bại năm Ưng Xích Viêm trong phần tuần tra này. Chúng dùng độc giữa vùng lửa, khiến lời y sư về những mối nguy khác nhau trở nên gần gũi hơn.'},
+ 'master.quest.04.side.22':{nameVi:'Bốn viên ngọc bên chặng lò',desc:'Giao bốn Hàn Ngọc Thô theo mục vật tư của chặng di tích. Ngươi hoàn tất phần góp đã ghi trước khi trở lại chuyện chiến bia và những vết than ở lò xưa.'},
+ 'master.quest.04.side.23':{nameVi:'Tàn than trước chiến bia',desc:'Vượt Đọc chiến bia tại Lò Cổ bằng chiến thắng trước Thằn Lằn Tàn Lửa. Những tàn than theo bước bò của nó làm dấu khắc trên đá hiện lên trong một ánh sáng khác.'},
+ 'master.quest.04.side.24':{nameVi:'Đọc tiếp sau vệt than',desc:'Tại Lò Cổ, trò chuyện với Viêm Văn sau khảo nghiệm chiến bia. Người chép bia vẫn giữ lời giải để đọc lại; ngươi lắng nghe phần câu chuyện còn sau một trận thắng.'},
+ 'master.quest.04.side.25':{nameVi:'Giữ bình đan qua vùng lửa',desc:'Gặp Viêm Tâm ở Vườn Xích Chi trước lượt tuần dài. Lời y sư về việc cân nhắc đan quý nhắc ngươi nhìn cả những chặng sẽ đi, giữa sức nóng dễ khiến người ta nôn nóng.'},
+ 'master.quest.04.side.26':{nameVi:'Đường tiếp tế dưới nham quang',desc:'Đến Lối Hắc Nham xem lại con đường xuyên sơn mạch. Dù lò bỏ hoang bừng đỏ theo hỏa long, người mang thư và thuốc vẫn cần những chuyến qua lại bình thường.'},
+ 'master.quest.04.side.27':{nameVi:'Sáu trận với giáp trùng hồi sức',desc:'Đánh bại sáu Thiết Giáp Trùng Xích Viêm. Chúng biết hồi phục và cố thủ; chặng tuần này cần ngươi kết thúc từng trận, không chỉ vượt qua vẻ cứng cáp của lớp giáp.'},
+ 'master.quest.04.side.28':{nameVi:'Năm viên ngọc trước lượt khảo',desc:'Giao năm Hàn Ngọc Thô để hoàn tất mục vật tư trước thử thách kế tiếp. Trong ánh lửa liên miên, ngươi kiểm từng viên trắng đục cho đủ phần đã nhận lời góp.'},
+ 'master.quest.04.side.29':{nameVi:'Kim vàng giữa hạn khảo',desc:'Vượt Tuần bốn lối: thắng Phong Châm Lưu Hoàng tại Lối Hắc Nham trong 75 giây. Kim chích vàng từ vùng khí độc buộc ngươi giữ sự chú ý đến tận nhịp cuối.'},
+ 'master.quest.04.side.30':{nameVi:'Đường người giữa lửa núi',desc:'Cuối lượt tuần, trò chuyện với Viêm An tại Lối Hắc Nham. Qua những ngả ông ghi trong nhật ký, ngươi đã thấy cả dược điền, mạch quặng và chuyện người ở lại bên lò.'}
+};
+export const EMBER_SIDE_QUEST_TEXT=Object.freeze(Object.fromEntries(Object.entries(text).map(([id,row])=>[id,Object.freeze(row)])));
+export function withEmberSideQuestText(quest){return Object.hasOwn(EMBER_SIDE_QUEST_TEXT,quest.id)?{...quest,...EMBER_SIDE_QUEST_TEXT[quest.id]}:quest;}

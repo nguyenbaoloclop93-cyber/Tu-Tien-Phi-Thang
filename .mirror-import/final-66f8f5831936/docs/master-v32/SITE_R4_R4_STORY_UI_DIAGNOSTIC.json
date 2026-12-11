@@ -1,0 +1,222 @@
+{
+  "kind": "SITE_R4_R4_STORY_UI_WAIT_DIAGNOSIS",
+  "sourceSHA": "82b8fcff64d3471c345629e52e1b2ed14b33722a",
+  "runtimeChanged": false,
+  "baseline": {
+    "path": "docs/master-v32/SITE_R4_R4_BROWSER_BASELINE_01.json",
+    "sha256": "f1c108b0935e620618cb95e404dae27924391acf4d9757d5ab985e23711c1cf4",
+    "passed": 105,
+    "failed": 1,
+    "failedCheck": "Site story init and first reward operate through the game UI once",
+    "assertionLabelsInBaseline": false
+  },
+  "diagnostics": [
+    {
+      "kind": "SITE_R4_R4_STORY_UI_DIAGNOSTIC",
+      "syntheticOnly": true,
+      "startedAt": "2026-12-11T03:00:24.422Z",
+      "sourceStart": {
+        "source": {
+          "sha256": "73393161c2cce054fa3371653b937872accf3a1428eddaece85220c8b9f6919e",
+          "files": 612
+        },
+        "gitHead": "82b8fcff64d3471c345629e52e1b2ed14b33722a",
+        "harnessSHA256": "a5e7d186f61c4c51f07fca02d89949679d1c8c8bee239dc67b135b272ced945b",
+        "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+        "time": "2026-12-11T03:00:24.418Z"
+      },
+      "sourceSHA": "82b8fcff64d3471c345629e52e1b2ed14b33722a",
+      "steps": [
+        {
+          "label": "Baseline original synthetic row read only",
+          "time": 9450.200000000186,
+          "name": "QA UI afda",
+          "stones": "22",
+          "claimed": true,
+          "storyLogs": [
+            {
+              "at": 1796957772364,
+              "type": "system",
+              "text": "Chương truyện · Nhặt ngọc giản bên miếu cổ (+10 linh thạch)."
+            }
+          ]
+        },
+        {
+          "label": "Before original UI click",
+          "time": 10328.700000000186,
+          "stones": "12",
+          "dom": {
+            "inMain": false,
+            "inModal": true,
+            "nextInModal": false
+          }
+        },
+        {
+          "label": "Original raw-claim wait returned",
+          "time": 10371.400000000373,
+          "stones": "22",
+          "rewardDelta": "10",
+          "dom": {
+            "inMain": false,
+            "inModal": false,
+            "nextInModal": true
+          },
+          "oldImmediateDOMAssertion": true
+        },
+        {
+          "label": "DOM redraw observed",
+          "time": 10372.300000000745,
+          "stones": "22",
+          "dom": {
+            "inMain": false,
+            "inModal": false,
+            "nextInModal": true
+          },
+          "mutations": [
+            {
+              "time": 10342.5,
+              "inMain": false,
+              "inModal": false,
+              "nextInModal": true
+            }
+          ]
+        }
+      ],
+      "status": "PASS",
+      "finishedAt": "2026-12-11T03:00:26.166Z",
+      "sourceEnd": {
+        "source": {
+          "sha256": "73393161c2cce054fa3371653b937872accf3a1428eddaece85220c8b9f6919e",
+          "files": 612
+        },
+        "gitHead": "82b8fcff64d3471c345629e52e1b2ed14b33722a",
+        "harnessSHA256": "a5e7d186f61c4c51f07fca02d89949679d1c8c8bee239dc67b135b272ced945b",
+        "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+        "time": "2026-12-11T03:00:26.278Z"
+      }
+    },
+    {
+      "kind": "SITE_R4_R4_STORY_UI_DIAGNOSTIC",
+      "syntheticOnly": true,
+      "startedAt": "2026-12-11T03:01:03.590Z",
+      "sourceStart": {
+        "source": {
+          "sha256": "73393161c2cce054fa3371653b937872accf3a1428eddaece85220c8b9f6919e",
+          "files": 612
+        },
+        "gitHead": "82b8fcff64d3471c345629e52e1b2ed14b33722a",
+        "harnessSHA256": "8524b02ec394a071e8aadb6a09f27b5cf4cb66e17df729f2803f2df238b14e74",
+        "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+        "time": "2026-12-11T03:01:03.582Z"
+      },
+      "sourceSHA": "82b8fcff64d3471c345629e52e1b2ed14b33722a",
+      "steps": [
+        {
+          "label": "Baseline original synthetic row read only",
+          "time": 1668.6000000005588,
+          "name": "QA UI afda",
+          "stones": "22",
+          "claimed": true,
+          "storyLogs": [
+            {
+              "at": 1796957772364,
+              "type": "system",
+              "text": "Chương truyện · Nhặt ngọc giản bên miếu cổ (+10 linh thạch)."
+            }
+          ]
+        },
+        {
+          "label": "Before original UI click",
+          "time": 2663.2000000001863,
+          "stones": "12",
+          "dom": {
+            "inMain": false,
+            "inModal": true,
+            "nextInModal": false
+          }
+        },
+        {
+          "label": "Earliest observed committed DB read",
+          "time": 2693.2000000001863,
+          "stones": "22",
+          "dom": {
+            "inMain": false,
+            "inModal": false,
+            "nextInModal": true
+          }
+        },
+        {
+          "label": "Original raw-claim wait returned",
+          "time": 2695.7000000001863,
+          "stones": "22",
+          "rewardDelta": "10",
+          "dom": {
+            "inMain": false,
+            "inModal": false,
+            "nextInModal": true
+          },
+          "oldImmediateDOMAssertion": true
+        },
+        {
+          "label": "DOM redraw observed",
+          "time": 2697.7999999998137,
+          "stones": "22",
+          "dom": {
+            "inMain": false,
+            "inModal": false,
+            "nextInModal": true
+          },
+          "mutations": [
+            {
+              "time": 2691.7000000001863,
+              "inMain": false,
+              "inModal": false,
+              "nextInModal": true
+            }
+          ]
+        }
+      ],
+      "status": "PASS",
+      "finishedAt": "2026-12-11T03:01:05.602Z",
+      "sourceEnd": {
+        "source": {
+          "sha256": "73393161c2cce054fa3371653b937872accf3a1428eddaece85220c8b9f6919e",
+          "files": 612
+        },
+        "gitHead": "82b8fcff64d3471c345629e52e1b2ed14b33722a",
+        "harnessSHA256": "8524b02ec394a071e8aadb6a09f27b5cf4cb66e17df729f2803f2df238b14e74",
+        "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+        "time": "2026-12-11T03:01:05.831Z"
+      }
+    }
+  ],
+  "finding": {
+    "originalSyntheticCharacter": "QA UI afda",
+    "originalStones": "22",
+    "originalClaimed": true,
+    "originalRewardLogs": 1,
+    "newSameDefaultCharacterBeforeStones": "12",
+    "newSameDefaultCharacterAfterStones": "22",
+    "rewardDelta": "10",
+    "originalRowUnchangedByDiagnostic": true,
+    "orderingObservedInNarrowProbes": "Both narrow probes finished the UI redraw before their persisted-state assertion; the transient baseline ordering was not reproduced.",
+    "sourceContract": "siteMasterControls awaits mutate, calls refresh, then show; app.refresh schedules main repaint with requestAnimationFrame. A read of the committed character is not a documented wait for DOM repaint.",
+    "inference": "The baseline generic assertion and already-completed modal plus exact reward ledger support classifying the failure as a missing UI-readiness wait. The corrected harness retains the exact reward delta and requires all matching controls to disappear within the existing10second timeout.",
+    "runtimeFixRequired": false
+  },
+  "harnessChange": {
+    "path": "qa/site-r4-browser.mjs",
+    "oldSHA256": "7c15085d3727ca1d858ea30a3d54d6e0a5f21d74d9cbffadb6146fe195a65250",
+    "newSHA256": "e6cefe61e331a4a2364a24a4b15e185b55b808f8c1b5f183631f3900920d27c7",
+    "sameTopLevelChecks": 106,
+    "keptExactReward": 10,
+    "addedWait": "claimed story controls redrawn",
+    "timeoutMs": 10000,
+    "descriptiveAssertionMessages": true
+  },
+  "limits": [
+    "No claim that a narrow probe reproduced the transient DOM race.",
+    "The original failure remains in the immutable baseline report.",
+    "No original player data or non-QA account was opened or modified."
+  ]
+}

@@ -1,0 +1,525 @@
+{
+  "kind": "R19_EXACT_CACHE_CLEANUP_AND_SINGLE_BROWSER_RETRY",
+  "status": "CLEANUP_SUCCEEDED_BROWSER_RETRY_FAILED",
+  "sourceHead": "0e1536b750a285a87280ec203ab8c3b1a4b4e880",
+  "runtime": {
+    "sha256": "d73b87b607939b813f47a3f6de9654ca954c81bc5213a6c02d9fc32f031216a5",
+    "files": 658
+  },
+  "rawArtifacts": {
+    "inventory": {
+      "file": "docs/master-v32/evidence/r19/R19_CACHE_INVENTORY_0e1536b750a2_122ee1bfeb15.json",
+      "sha256": "a4e14feb8642c934301b64c8d1f374aadc2ef1449cfcfe2392b722d39c01146d",
+      "bytes": 247404
+    },
+    "plan": {
+      "file": "docs/master-v32/evidence/r19/R19_CACHE_PLAN_0e1536b750a2_42dbd8cc0205.json",
+      "sha256": "276bff28f89adb926adcb8ebf7042bd076a1734e9bc4d61cbd7fea90f66455c2",
+      "bytes": 225662
+    },
+    "cleanup": {
+      "file": "docs/master-v32/evidence/r19/R19_CACHE_CLEANUP_0e1536b750a2_dc3d9d4b8aeb.json",
+      "sha256": "7d434d75e6eeffaf76fb551ddeea70760585a53489103dbd999ebe9904b03d74",
+      "bytes": 56508
+    }
+  },
+  "cleanup": {
+    "status": "CLEANED_EXACT_APPROVED_HTTP_ASSETS",
+    "activePrefix": "/site-r4-qa-758365870634ce6f/",
+    "scope": {
+      "origin": "http://127.0.0.1:4173",
+      "cacheName": "tu-tien-shell-0.4.27-site-r4-r19",
+      "prefix": "/site-r4-qa-2264fb771fd7cd2e/",
+      "entries": 633,
+      "decodedBodyBytes": 5306764,
+      "releaseId": "0.4.27-site-r4-r19",
+      "serviceWorkerSHA256": "62003d61e5a095a833f24877c2b58e96bcac78d4fd53da2ac8f5668759b61d7f"
+    },
+    "planProofSHA256": "843a0cc37667eb483d4602203ab69a5f310c466bf536a1532ffbcee46a89d7cf",
+    "revalidatedBeforeDeletion": true,
+    "deletedEntries": 633,
+    "deletedBodyBytes": 5306764,
+    "cacheStorageDeletes": 0,
+    "databasesOpened": 0,
+    "localStorageCalls": 0,
+    "quotaOrSecurityChanges": 0,
+    "after": {
+      "targetEntriesRemaining": 0,
+      "otherEntriesBefore": 0,
+      "otherEntriesAfter": 0,
+      "missingOtherKeyCount": 0,
+      "cacheNameStillPresent": true
+    },
+    "elapsedMs": 2588
+  },
+  "postCleanupManualStorageObservation": {
+    "at": "2026-12-11T08:18:07.197Z",
+    "usageBytes": 44793448,
+    "indexedDBBytes": 44402499,
+    "serviceWorkerRegistrationsBytes": 390949,
+    "cacheUsageFieldPresent": false,
+    "localStorageEntryCount": 102,
+    "localStorageApproximateUTF16Bytes": 92330,
+    "nativePrototypesMatching": 4,
+    "readOnly": true
+  },
+  "browserRetry": {
+    "attempts": 1,
+    "runId": "758365870634ce6f",
+    "status": "FAIL",
+    "checks": 177,
+    "passed": 147,
+    "failed": 30,
+    "startedAt": "2026-12-11T08:18:37.924Z",
+    "finishedAt": "2026-12-11T08:19:43.292Z",
+    "unchangedSourceAndHarnesses": true,
+    "runnerErrors": [],
+    "rawFile": "docs/master-v32/evidence/r19/R19_POST_CACHE_CLEANUP_BROWSER_0E1536B_758365870634CE6F.json",
+    "rawSHA256": "11a9823806ceee436f98abcd6e590287309a8d742826beed2243c66e6ce0c9fd",
+    "rawBytes": 316765,
+    "firstFailure": {
+      "index": 145,
+      "name": "Remaining authored main chapters retain actual DB rewards with mobile first-NPC card samples",
+      "errorDetail": {
+        "name": "QuotaExceededError",
+        "message": "",
+        "code": 22,
+        "stack": null
+      },
+      "storageCalls": [
+        {
+          "api": "editSlot",
+          "error": {
+            "name": "QuotaExceededError",
+            "message": "",
+            "code": 22,
+            "stack": null
+          },
+          "callSite": "Error: QA storage call: editSlot\n    at facade.<computed> [as editSlot] (http://127.0.0.1:4173/_qa/r19-storage-diagnostics-runner.js:50:19)\n    at http://127.0.0.1:4173/_qa/:624:42\n    at async check (http://127.0.0.1:4173/_qa/:12:165)\n    at async browserSuite (http://127.0.0.1:4173/_qa/:611:2)\n    at async document.querySelector.onclick (http://127.0.0.1:4173/_qa/:677:138)"
+        }
+      ],
+      "prototypeRestoration": [
+        {
+          "name": "IDBObjectStore.add",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "IDBObjectStore.put",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "Storage.setItem",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        },
+        {
+          "name": "Date.now",
+          "available": true,
+          "sameAsBaseline": true,
+          "baselineNative": true,
+          "currentNative": true
+        }
+      ]
+    },
+    "allFailuresQuotaExceededError": true,
+    "failedCheckNames": [
+      {
+        "index": 145,
+        "name": "Remaining authored main chapters retain actual DB rewards with mobile first-NPC card samples"
+      },
+      {
+        "index": 147,
+        "name": "R14 three-step rendered controls persist exact payments and reject stale or replayed attempts"
+      },
+      {
+        "index": 148,
+        "name": "R14 failed commits and writer takeover roll back preparation, payment and both receipt layers"
+      },
+      {
+        "index": 149,
+        "name": "R14 automatic attempts at one timestamp keep distinct receipts and exact partitioned save state"
+      },
+      {
+        "index": 150,
+        "name": "R14 import preserves receipt metadata and unknown fields while a future primary never falls back"
+      },
+      {
+        "index": 151,
+        "name": "R14 committed breakthrough glow is bounded, replay-safe and silent under motion or budget suppression"
+      },
+      {
+        "index": 152,
+        "name": "R15 canonical combat roots and cast owners survive whole or partitioned IndexedDB settlement"
+      },
+      {
+        "index": 153,
+        "name": "R15 a late IndexedDB abort rolls back combat roots and retry commits each storage operation once"
+      },
+      {
+        "index": 154,
+        "name": "R15 completed fights retain final roots including legacy manual items across IndexedDB reload"
+      },
+      {
+        "index": 155,
+        "name": "R15 import keeps historical root ownership and future active or completed journals never fall back"
+      },
+      {
+        "index": 156,
+        "name": "R18 actual map controls pin current visible areas outside IndexedDB at320 and375 pixels"
+      },
+      {
+        "index": 157,
+        "name": "R18 reload import account scope and stale rendered marker commands preserve each character owner"
+      },
+      {
+        "index": 158,
+        "name": "R18 invalid hidden or over-limit markers and storage quota failures never become gameplay writes"
+      },
+      {
+        "index": 159,
+        "name": "R18 notebook uses actual talk, remains empty before interaction and survives IndexedDB reload"
+      },
+      {
+        "index": 160,
+        "name": "R18 all 17 notebook pages remain read-only with sampled 320px and 375px layout"
+      },
+      {
+        "index": 161,
+        "name": "R18 stale notebook buttons cannot cross characters or reveal unknown NPCs"
+      },
+      {
+        "index": 162,
+        "name": "R18 actual first quest claim removes its lock hint while read-only mobile hints preserve IndexedDB"
+      },
+      {
+        "index": 163,
+        "name": "R18 canonical twentieth claim clears the exact next-chapter deficit without an extra replay reward"
+      },
+      {
+        "index": 164,
+        "name": "R18 legacy chapter rights keep their existing unlock policy during strict read-only mobile rendering"
+      },
+      {
+        "index": 165,
+        "name": "R18 earned main220 character completes the first six side quests through rendered controls and IndexedDB"
+      },
+      {
+        "index": 166,
+        "name": "R18 earned delivery rolls back after queued IndexedDB writes then retries and deduplicates once"
+      },
+      {
+        "index": 167,
+        "name": "R18 exact headless-earned world save retains550 claims110 trials200 NPCs55 areas through browser import and export"
+      },
+      {
+        "index": 168,
+        "name": "R19 mixed production input lots remain exact through rendered controls and real IndexedDB reload"
+      },
+      {
+        "index": 169,
+        "name": "R19 gathering and guild rows decode their exact resource art with read-only mobile fallback"
+      },
+      {
+        "index": 170,
+        "name": "R19 bear and three-headed boss portraits decode at real grid and detail sizes without writing saves"
+      },
+      {
+        "index": 171,
+        "name": "R19 repeated notices persist one history row and one visible toast while critical errors bypass quiet preferences"
+      },
+      {
+        "index": 172,
+        "name": "R19 native enemy sheet updates committed HP without reopening or losing focused controls"
+      },
+      {
+        "index": 173,
+        "name": "R19 native dialog cancel restores the current opener and ended combat returns focus to main"
+      },
+      {
+        "index": 174,
+        "name": "R19 queued enemy focus rejects replaced battle receipts before mutation and inside the real writer transaction"
+      },
+      {
+        "index": 175,
+        "name": "R19 rendered settings text contrast records composited backgrounds in both existing themes"
+      }
+    ],
+    "storageDiagnostics": {
+      "start": {
+        "label": "suite-start",
+        "at": "2026-12-11T08:18:37.924Z",
+        "origin": "http://127.0.0.1:4173",
+        "estimate": {
+          "status": "ESTIMATED",
+          "usageBytes": 44793448,
+          "quotaBytes": 10782211688,
+          "availableBytes": 10737418240,
+          "usageFraction": 0.004154384025853676,
+          "usageDetails": {
+            "indexedDB": 44402499,
+            "serviceWorkerRegistrations": 390949
+          },
+          "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+        },
+        "localStorage": {
+          "status": "READ_ONLY_AGGREGATE",
+          "entryCount": 102,
+          "measuredEntries": 102,
+          "complete": true,
+          "approximateUTF16Bytes": 92330,
+          "retainedKeys": 0,
+          "retainedValues": 0,
+          "limit": 10000,
+          "note": "String-length estimate, not the browser storage quota accounting."
+        },
+        "prototypeRestoration": [
+          {
+            "name": "IDBObjectStore.add",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "IDBObjectStore.put",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Storage.setItem",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Date.now",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          }
+        ],
+        "readOnly": true,
+        "databasesOpened": 0,
+        "cachesOpened": 0,
+        "storageWrites": 0
+      },
+      "firstFailure": {
+        "name": "Remaining authored main chapters retain actual DB rewards with mobile first-NPC card samples",
+        "index": 145,
+        "sample": {
+          "label": "first-check-failure",
+          "at": "2026-12-11T08:19:38.005Z",
+          "origin": "http://127.0.0.1:4173",
+          "estimate": {
+            "status": "ESTIMATED",
+            "usageBytes": 64063521,
+            "quotaBytes": 10801481761,
+            "availableBytes": 10737418240,
+            "usageFraction": 0.005930993767105987,
+            "usageDetails": {
+              "caches": 9027328,
+              "indexedDB": 54618367,
+              "serviceWorkerRegistrations": 417826
+            },
+            "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+          },
+          "localStorage": {
+            "status": "READ_ONLY_AGGREGATE",
+            "entryCount": 107,
+            "measuredEntries": 107,
+            "complete": true,
+            "approximateUTF16Bytes": 95438,
+            "retainedKeys": 0,
+            "retainedValues": 0,
+            "limit": 10000,
+            "note": "String-length estimate, not the browser storage quota accounting."
+          },
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ],
+          "readOnly": true,
+          "databasesOpened": 0,
+          "cachesOpened": 0,
+          "storageWrites": 0
+        }
+      },
+      "firstQuotaFailure": {
+        "name": "Remaining authored main chapters retain actual DB rewards with mobile first-NPC card samples",
+        "index": 145,
+        "sample": {
+          "label": "first-unexpected-quota-failure",
+          "at": "2026-12-11T08:19:38.006Z",
+          "origin": "http://127.0.0.1:4173",
+          "estimate": {
+            "status": "ESTIMATED",
+            "usageBytes": 64063521,
+            "quotaBytes": 10801481761,
+            "availableBytes": 10737418240,
+            "usageFraction": 0.005930993767105987,
+            "usageDetails": {
+              "caches": 9027328,
+              "indexedDB": 54618367,
+              "serviceWorkerRegistrations": 417826
+            },
+            "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+          },
+          "localStorage": {
+            "status": "READ_ONLY_AGGREGATE",
+            "entryCount": 107,
+            "measuredEntries": 107,
+            "complete": true,
+            "approximateUTF16Bytes": 95438,
+            "retainedKeys": 0,
+            "retainedValues": 0,
+            "limit": 10000,
+            "note": "String-length estimate, not the browser storage quota accounting."
+          },
+          "prototypeRestoration": [
+            {
+              "name": "IDBObjectStore.add",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "IDBObjectStore.put",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Storage.setItem",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            },
+            {
+              "name": "Date.now",
+              "available": true,
+              "sameAsBaseline": true,
+              "baselineNative": true,
+              "currentNative": true
+            }
+          ],
+          "readOnly": true,
+          "databasesOpened": 0,
+          "cachesOpened": 0,
+          "storageWrites": 0
+        }
+      },
+      "end": {
+        "label": "suite-end",
+        "at": "2026-12-11T08:19:43.292Z",
+        "origin": "http://127.0.0.1:4173",
+        "estimate": {
+          "status": "ESTIMATED",
+          "usageBytes": 64063521,
+          "quotaBytes": 10801481761,
+          "availableBytes": 10737418240,
+          "usageFraction": 0.005930993767105987,
+          "usageDetails": {
+            "caches": 9027328,
+            "indexedDB": 54618367,
+            "serviceWorkerRegistrations": 417826
+          },
+          "note": "Origin estimate may be padded or rounded; it does not prove which request exhausted a quota."
+        },
+        "localStorage": {
+          "status": "READ_ONLY_AGGREGATE",
+          "entryCount": 107,
+          "measuredEntries": 107,
+          "complete": true,
+          "approximateUTF16Bytes": 95894,
+          "retainedKeys": 0,
+          "retainedValues": 0,
+          "limit": 10000,
+          "note": "String-length estimate, not the browser storage quota accounting."
+        },
+        "prototypeRestoration": [
+          {
+            "name": "IDBObjectStore.add",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "IDBObjectStore.put",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Storage.setItem",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          },
+          {
+            "name": "Date.now",
+            "available": true,
+            "sameAsBaseline": true,
+            "baselineNative": true,
+            "currentNative": true
+          }
+        ],
+        "readOnly": true,
+        "databasesOpened": 0,
+        "cachesOpened": 0,
+        "storageWrites": 0
+      }
+    }
+  },
+  "conclusions": [
+    "The one approved HTTP cache cleanup completed exactly and preserved IndexedDB, localStorage and unrelated cache entries.",
+    "The single fresh177-group retry still failed at real IndexedDB writes; cache-only cleanup was insufficient.",
+    "Earlier default lazy forge readiness failure did not recur; its complete check passed.",
+    "Source runtime and all bound harness hashes were unchanged; no browser retry, further cleanup, DB deletion, origin change or protection change followed this failed run.",
+    "The observed usage estimate and native-prototype checks do not establish a storage quota limit or root cause.",
+    "This failed browser receipt does not authorize official publication."
+  ]
+}

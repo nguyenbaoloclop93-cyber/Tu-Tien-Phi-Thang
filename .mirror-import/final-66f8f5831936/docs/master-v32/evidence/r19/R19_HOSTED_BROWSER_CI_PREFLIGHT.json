@@ -1,0 +1,66 @@
+{
+  "kind": "R19_HOSTED_BROWSER_CI_LOCAL_PREFLIGHT",
+  "status": "PASS_PURE_VALIDATION_ONLY",
+  "at": "2026-12-11T08:32:59.926Z",
+  "basisCommit": "0e1536b750a285a87280ec203ab8c3b1a4b4e880",
+  "repository": "nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+  "branchRef": "refs/heads/development/site-compatible-resume",
+  "runtime": {
+    "sha256": "d73b87b607939b813f47a3f6de9654ca954c81bc5213a6c02d9fc32f031216a5",
+    "files": 658
+  },
+  "runtimeTreeSha": "92a30520df3b3930c78b25cfd2b2d9d02966fc47",
+  "retainedOriginalGroups": 177,
+  "retainedRegisteredSourceHashes": 21,
+  "existingRuntimeOrHarnessFilesChanged": 0,
+  "verification": {
+    "nodeSyntax": "PASS",
+    "bashSyntax": "PASS",
+    "workflowYAML": "PASS",
+    "developmentBranchOnly": "PASS",
+    "contentsPermission": "read",
+    "artifactsAlways": "PASS",
+    "pureValidationTests": {
+      "passed": 10,
+      "failed": 0
+    },
+    "allPinnedSourceFilesByteMatched": true,
+    "completeRuntimeByteHashMatched": true,
+    "logRecoveryRoundTrip": {
+      "sourceRawBytes": 316765,
+      "compactLogBytes": 219685,
+      "recoveredByteExact": true
+    },
+    "gitDiffCheck": "PASS",
+    "localBrowserLaunched": false,
+    "localQaServerStarted": false,
+    "hostedCIExecution": "NOT_RUN"
+  },
+  "review": {
+    "root": "Reviewed driver/workflow/validator; requested compact raw/acceptance log recovery, which is included.",
+    "parity_fix": "Independent read-only review of driver/validator/workflow/wrapper/pins and harness finalization; no concrete blocker found. No browser execution claimed."
+  },
+  "artifacts": {
+    ".github/workflows/r19-browser-ci.yml": "edddf0752a8163b088c7cf679270cf725a5e41363f48ba6d1246a3cb734fe1f7",
+    "qa/run-r19-browser-ci.sh": "2488baab90258b7d9efd4edf838750b6ae520d68b459cdb10f785839d1de078b",
+    "qa/run-r19-browser-ci.mjs": "9093bc15a34c283b47712d8d057c52abc00985237ebe15e9006028dd78a39618",
+    "qa/r19-browser-ci-validation.mjs": "1aae3a41f8b79d88ec70eaeeb063be79d452b25a68755e4d4f79170b1d5307c9",
+    "qa/r19-browser-ci-pins.json": "d02553632e659703033499f0313c9369ebe18c1e8fae39a432e3330f3423157f",
+    "qa/R19_CI_BROWSER.md": "45c3dcc3a9d3eca8d134cb3b9b6d03bf61adfb2da9430f1969f5e0ab9cdd63a4",
+    "tests/r19-browser-ci-validation.test.js": "05ef28e8a1877ae2980237885b0cccab039f1f4b0c7678526c5e80c9ac3fe0f3"
+  },
+  "preservation": {
+    "sourceAssertions": "unchanged",
+    "sourcePins": "unchanged harness source; explicit CI pins added from frozen source receipt",
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "cloudBrowserStorageChanges": 0,
+    "mainBetaStableWrites": 0,
+    "officialPublication": false
+  },
+  "limitations": [
+    "Local evidence is syntax and pure validation only; the hosted Chrome run must still occur and pass.",
+    "The prior cloud-interactive FAIL receipts remain failures. A hosted CI PASS is a separate environment-specific receipt.",
+    "Pinned R19 acceptance must be superseded explicitly for a later runtime batch; source hashes are not relaxed."
+  ]
+}

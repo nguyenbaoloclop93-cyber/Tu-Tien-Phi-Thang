@@ -1,0 +1,67 @@
+{
+  "release_id": "0.4.10-site-beta-a69dd2d-r2",
+  "runtime_sha256": "f1d7497242f2974e411e27a99d27b73c477ff938b4a29c3334bc86454f41cc34",
+  "recorded_at": "2026-12-10T12:21:07.092858+00:00",
+  "environment": "Managed Sites preview http://127.0.0.1:4173/; Chromium; synthetic account and QA Site 049 character only",
+  "status": "PASS",
+  "indexeddb": {
+    "passed": 9,
+    "failed": 0,
+    "cases": [
+      "schema 2 to 3 preserves the original raw envelope",
+      "receipt commits once and preserves v0.4.9 unknown fields",
+      "invalid and asynchronous callbacks roll back atomically",
+      "takeover fencing without BroadcastChannel and rejection of released tokens",
+      "first OPT write archives the exact original once",
+      "raw-text import creates a separate slot with exact 500-digit integers",
+      "actual Beta basic fixture imports; incompatible rich fixture is rejected without writing a slot or replacing data",
+      "future OPT data cannot downgrade and remains exportable",
+      "malformed offline receipt recovers from valid backup with revision checks and exact replaced-row preservation"
+    ]
+  },
+  "interface": [
+    {
+      "name": "existing Site character upgrade",
+      "result": "PASS: QA Site 049 opens on database version 3 with existing progress and offline settlement"
+    },
+    {
+      "name": "new routes and identity",
+      "result": "PASS: five new navigation destinations and V0.4.10 Thiên Cơ Đồng Hành appear"
+    },
+    {
+      "name": "automation",
+      "result": "PASS: daily limit and reserve save; enabling automation performs actual free codex and mission claims"
+    },
+    {
+      "name": "budget form refresh",
+      "result": "PASS: daily limit changed from 50 to 49; saved field and header both show 49 without navigation"
+    },
+    {
+      "name": "encounter reload",
+      "result": "PASS: receiving Linh dược decreases available choices from 3 to 2; reload retains 2/3 and claimed state"
+    },
+    {
+      "name": "service worker upgrade",
+      "result": "PASS: r1 to r2 boot URL and new app label observed with existing character intact"
+    },
+    {
+      "name": "two-tab ownership",
+      "result": "PASS: second tab opens read-only and save is refused; Chơi ở thẻ này transfers ownership, first tab immediately becomes read-only and disables mutations"
+    },
+    {
+      "name": "storage health",
+      "result": "PASS: current and backup valid, revision and preserved-original count displayed after takeover"
+    },
+    {
+      "name": "tower combat",
+      "result": "PASS: floor 1 starts the existing real combat engine; after victory the tower shows 1/100 cleared, Vượt tầng and next floor 2"
+    }
+  ],
+  "console_observation": "Last eight error entries sampled were from a Chrome extension content script, not the game origin; this is not a claim of a full clean console trace.",
+  "limits": [
+    "No physical Android/iOS or Safari device testing",
+    "No real player data inspected or changed",
+    "No two-real-ChatGPT-account browser exercise; account separation checked with synthetic Worker identities",
+    "Rich alternate Beta saves remain explicitly incompatible until a lossless converter is implemented"
+  ]
+}

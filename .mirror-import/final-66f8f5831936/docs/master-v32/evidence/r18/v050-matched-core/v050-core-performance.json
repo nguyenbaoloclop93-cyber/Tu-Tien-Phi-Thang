@@ -1,0 +1,62 @@
+{
+  "version": "0.5.0-alpha.1",
+  "kind": "synthetic-no-player-data",
+  "root": "/tmp/tmp.WNVSuWQthC/source-752",
+  "node": "v24.24.0",
+  "sourceCommit": "752fbf90a3311b277dba637ae391ad3c1696ada7",
+  "runtimeHashScope": "dist-all-files-path-size-content-v1",
+  "runtimeSha256Before": "b7461ddfb7ac63c3ca44a0dba7a505bfa5e8abcdb3fcc9e45e4eb88adae8ef43",
+  "runtimeSha256After": "b7461ddfb7ac63c3ca44a0dba7a505bfa5e8abcdb3fcc9e45e4eb88adae8ef43",
+  "configuration": {
+    "benchmark": "opt-core-performance-v1",
+    "fixtureSeed": "opt-perf-fixed",
+    "fixtureAt": 1740000000123,
+    "iterations": 13,
+    "warmupIterations": 3,
+    "measuredSamples": 10,
+    "offlineAdvanceMs": 86400000,
+    "offline": true,
+    "storedLogs": 180,
+    "renderPage": "log",
+    "rendersPerSample": 100
+  },
+  "harnessSha256": "ccf656e7e2dc8e7e08ae1fe53d4bc646d165c5ea98cffb9837062c27b1372d3b",
+  "configSha256": "7a428103e36387315ebb252a58ab20a3aeb9ef28abceebf348176521f9ed468e",
+  "offlineMs": {
+    "median": 0.7674120000000357,
+    "samples": [
+      0.8362939999999526,
+      0.7595649999999523,
+      0.6506950000000415,
+      1.1513380000000097,
+      0.5255739999998923,
+      0.7674120000000357,
+      2.4381100000000515,
+      0.48618999999996504,
+      0.37867099999994025,
+      0.8517859999999473
+    ]
+  },
+  "logRenderMs": {
+    "median": 0.1651542799999993,
+    "samples": [
+      0.17292345999999953,
+      0.17387793999999984,
+      0.3087718399999994,
+      0.1611053400000003,
+      0.1435969,
+      0.1591633200000001,
+      0.18643678999999908,
+      0.1651542799999993,
+      0.14804900999999973,
+      0.14689782000000037
+    ]
+  },
+  "htmlCharacters": 8882,
+  "oracle": {
+    "qi": "67232892",
+    "carry": 0,
+    "worldMs": 28800000,
+    "rng": 2751654144
+  }
+}

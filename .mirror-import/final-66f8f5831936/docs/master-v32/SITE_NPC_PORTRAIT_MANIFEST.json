@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "project": "Tu Tiên Phi Thăng",
+  "task_id": "ASSET-SITE-NPC-001",
+  "base_sha": "c51fe5c211334f3ef6fe8a102e3bbd89ad88ff7b",
+  "verified_live_source_sha": "89f45f209d249941141a7fed73ecb0fa2028c831",
+  "created_at_utc": "2026-12-11T02:00:44.174Z",
+  "new_master_images": 1,
+  "new_runtime_images": 1,
+  "integrated_npc_ids": [
+    "master.npc.altar.witness"
+  ],
+  "all_npcs_have_dedicated_portraits": false,
+  "target": {
+    "npc_id": "master.npc.altar.witness",
+    "name": "Tề Chứng Đạo",
+    "role": "keeper",
+    "area_id": "altar",
+    "realm_gate": 37,
+    "dialogue": [
+      "Cửu trụ ghi lại hành trình qua mười một vùng Phàm Giới. Chưa có cánh cổng sang một thế giới mới trong khảo nghiệm này.",
+      "Hãy kiểm tra những mục tiêu còn lại trước khi kết chương Phi Thăng Đài."
+    ],
+    "quest_id": "master.quest.10.side.19",
+    "quest": {
+      "id": "master.quest.10.side.19",
+      "kind": "side",
+      "chapter": 10,
+      "realm": 10,
+      "realmGate": 37,
+      "areaId": "altar",
+      "nameVi": "Vật tư tuần vệ · Phi Thăng Đài",
+      "event": "npcTalked",
+      "targetId": "master.npc.altar.witness",
+      "goal": 1,
+      "npcId": "master.npc.altar.witness",
+      "prerequisite": "v31.quest.10.01",
+      "rewardStones": 41,
+      "repeatPolicy": "once",
+      "version": 1,
+      "status": "active",
+      "balanceVersion": 1,
+      "assetId": "quest:master.quest.10.side.19"
+    }
+  },
+  "asset": {
+    "id": "npc:master.npc.altar.witness",
+    "kind": "npc",
+    "path": "dist/assets/npc/te-chung-dao-v1.webp",
+    "bytes": 13318,
+    "sha256": "bd29fe43cd932054d1536d010143d807ab30b9d6da0e9f98bc949121078d193f",
+    "width": 256,
+    "height": 256,
+    "format": "WebP",
+    "shared": false,
+    "sharing": "exact_npc",
+    "fallback_icon": "book",
+    "fallback_behavior": "The existing generic image lifecycle shows the book glyph while loading or after failure. The original role descriptor is retained as provenance; it is not automatically retried on failure."
+  },
+  "source": {
+    "path": "art-source/master-r4/te-chung-dao-v1.png",
+    "bytes": 2630378,
+    "sha256": "705f5522d52c73781f28b16de028db628cea1ba1f39047f845c2c44e438367a8",
+    "width": 1254,
+    "height": 1254,
+    "format": "PNG",
+    "tool": "image_gen.imagegen",
+    "mode": "built-in original image",
+    "input_images": [],
+    "rights": "Original generated artwork for Tu Tiên Phi Thăng; account/service terms apply; no third-party stock inputs"
+  },
+  "prompt": {
+    "path": "art-source/master-r4/te-chung-dao-v1.prompt.txt",
+    "bytes": 1969,
+    "sha256": "d2e6af4599ec4ce93ddd25b5eaac44ec60e9b7a3f1ee170ffd61bcffa5da0dbd"
+  },
+  "optimization": {
+    "encoder": "Pillow/WebP",
+    "resize": "Lanczos 256x256",
+    "quality": 86,
+    "method": 6,
+    "semantic_edits": false
+  },
+  "visual_review": {
+    "sizes": [
+      64,
+      128,
+      256
+    ],
+    "result": "PASS",
+    "contact_sheet": {
+      "path": "docs/master-v32/assets/te-chung-dao-v1.scale-review.png",
+      "bytes": 153591,
+      "sha256": "2340f05de83bcebf1824bc56b0019500fe1f7a72d506252257647a88b6a0c37d"
+    },
+    "appearance_is_art_direction": "Mature male-presenting face and charcoal/jade/bronze clothing are visual interpretations, not additions to gameplay or story."
+  },
+  "preserved": {
+    "npc_count": 200,
+    "prior_webp_count": 44,
+    "prior_role_asset_id": "npc-keeper-r2",
+    "prior_role_path": "./assets/master/npc-keeper-r2.webp",
+    "files": [
+      {
+        "path": "dist/game/site-master/campaign-catalog.js",
+        "bytes": 4465,
+        "sha256": "a5b7ac28173ad5941160377bf88efaab15a33152ec7204411ce66f015eac5ce7"
+      },
+      {
+        "path": "dist/ui/master-art-data.js",
+        "bytes": 113158,
+        "sha256": "352f66a31df254381675d06d73d5db82621f69fe7e3161c551115ba4cbe45140"
+      }
+    ],
+    "prior_webp_evidence": "docs/master-v32/SITE_ITEM_ASSETS_MANIFEST.json#preservedFiles"
+  },
+  "deployment": {
+    "status": "NOT_RELEASED",
+    "requires_release_regeneration": true,
+    "lazy_asset": "./assets/npc/te-chung-dao-v1.webp",
+    "eager_module": "./ui/npc-portrait-map.js",
+    "expected_total_webp_after_integration": 45
+  }
+}

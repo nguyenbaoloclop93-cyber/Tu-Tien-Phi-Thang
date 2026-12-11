@@ -1,0 +1,537 @@
+{
+  "schemaVersion": 1,
+  "taskId": "R4-NEXT-BOUNDED-GAMEPLAY-PROBES",
+  "sourceSHA": "3b7cbd9d938dc3944c07fb5541334f5bc68a5fa5",
+  "source": "/workspace/scratch/1f6a0ee39d00/site-puppet-recharge",
+  "synthetic": true,
+  "sourceFilesUnmodified": true,
+  "executedAt": "2026-12-11T02:17:20.859Z",
+  "probes": {
+    "gradedFoodDebit": {
+      "rows": [
+        {
+          "grade": null,
+          "quoteAvailable": true,
+          "before": {
+            "stones": "99955",
+            "inventory": 2,
+            "qualities": {},
+            "qi": 0
+          },
+          "afterRaw": {
+            "stones": "99953",
+            "inventory": 0,
+            "qualities": {},
+            "qi": 50
+          },
+          "rawSaveValidation": {
+            "ok": true
+          },
+          "transaction": {
+            "committed": true,
+            "commits": 1
+          },
+          "automation": {
+            "result": {
+              "ran": true,
+              "executed": 1,
+              "nextAt": 1796954405000
+            },
+            "reason": "Đã thực hiện",
+            "foodBefore": 2,
+            "foodAfter": 0,
+            "saveValid": {
+              "ok": true
+            }
+          },
+          "canonicalTakeControl": {
+            "remaining": 0,
+            "qualities": {},
+            "saveValid": {
+              "ok": true
+            }
+          }
+        },
+        {
+          "grade": 1,
+          "quoteAvailable": true,
+          "before": {
+            "stones": "99955",
+            "inventory": 2,
+            "qualities": {
+              "1": 2
+            },
+            "qi": 0
+          },
+          "afterRaw": {
+            "stones": "99953",
+            "inventory": 0,
+            "qualities": {
+              "1": 2
+            },
+            "qi": 50
+          },
+          "rawSaveValidation": {
+            "ok": false,
+            "error": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn."
+          },
+          "transaction": {
+            "committed": false,
+            "commits": 0,
+            "error": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+            "preserved": true
+          },
+          "automation": {
+            "result": {
+              "ran": true,
+              "executed": 0,
+              "nextAt": 1796954405000
+            },
+            "reason": "Giữ nguyên dữ liệu: Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+            "foodBefore": 2,
+            "foodAfter": 2,
+            "saveValid": {
+              "ok": true
+            }
+          },
+          "canonicalTakeControl": {
+            "remaining": 0,
+            "qualities": {},
+            "saveValid": {
+              "ok": true
+            }
+          }
+        },
+        {
+          "grade": 2,
+          "quoteAvailable": true,
+          "before": {
+            "stones": "99955",
+            "inventory": 2,
+            "qualities": {
+              "2": 2
+            },
+            "qi": 0
+          },
+          "afterRaw": {
+            "stones": "99953",
+            "inventory": 0,
+            "qualities": {
+              "2": 2
+            },
+            "qi": 50
+          },
+          "rawSaveValidation": {
+            "ok": false,
+            "error": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn."
+          },
+          "transaction": {
+            "committed": false,
+            "commits": 0,
+            "error": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+            "preserved": true
+          },
+          "automation": {
+            "result": {
+              "ran": true,
+              "executed": 0,
+              "nextAt": 1796954405000
+            },
+            "reason": "Giữ nguyên dữ liệu: Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+            "foodBefore": 2,
+            "foodAfter": 2,
+            "saveValid": {
+              "ok": true
+            }
+          },
+          "canonicalTakeControl": {
+            "remaining": 0,
+            "qualities": {},
+            "saveValid": {
+              "ok": true
+            }
+          }
+        },
+        {
+          "grade": 3,
+          "quoteAvailable": true,
+          "before": {
+            "stones": "99955",
+            "inventory": 2,
+            "qualities": {
+              "3": 2
+            },
+            "qi": 0
+          },
+          "afterRaw": {
+            "stones": "99953",
+            "inventory": 0,
+            "qualities": {
+              "3": 2
+            },
+            "qi": 50
+          },
+          "rawSaveValidation": {
+            "ok": false,
+            "error": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn."
+          },
+          "transaction": {
+            "committed": false,
+            "commits": 0,
+            "error": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+            "preserved": true
+          },
+          "automation": {
+            "result": {
+              "ran": true,
+              "executed": 0,
+              "nextAt": 1796954405000
+            },
+            "reason": "Giữ nguyên dữ liệu: Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+            "foodBefore": 2,
+            "foodAfter": 2,
+            "saveValid": {
+              "ok": true
+            }
+          },
+          "canonicalTakeControl": {
+            "remaining": 0,
+            "qualities": {},
+            "saveValid": {
+              "ok": true
+            }
+          }
+        },
+        {
+          "grade": 4,
+          "quoteAvailable": true,
+          "before": {
+            "stones": "99955",
+            "inventory": 2,
+            "qualities": {
+              "4": 2
+            },
+            "qi": 0
+          },
+          "afterRaw": {
+            "stones": "99953",
+            "inventory": 0,
+            "qualities": {
+              "4": 2
+            },
+            "qi": 50
+          },
+          "rawSaveValidation": {
+            "ok": false,
+            "error": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn."
+          },
+          "transaction": {
+            "committed": false,
+            "commits": 0,
+            "error": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+            "preserved": true
+          },
+          "automation": {
+            "result": {
+              "ran": true,
+              "executed": 0,
+              "nextAt": 1796954405000
+            },
+            "reason": "Giữ nguyên dữ liệu: Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+            "foodBefore": 2,
+            "foodAfter": 2,
+            "saveValid": {
+              "ok": true
+            }
+          },
+          "canonicalTakeControl": {
+            "remaining": 0,
+            "qualities": {},
+            "saveValid": {
+              "ok": true
+            }
+          }
+        },
+        {
+          "grade": 5,
+          "quoteAvailable": true,
+          "before": {
+            "stones": "99955",
+            "inventory": 2,
+            "qualities": {
+              "5": 2
+            },
+            "qi": 0
+          },
+          "afterRaw": {
+            "stones": "99953",
+            "inventory": 0,
+            "qualities": {
+              "5": 2
+            },
+            "qi": 50
+          },
+          "rawSaveValidation": {
+            "ok": false,
+            "error": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn."
+          },
+          "transaction": {
+            "committed": false,
+            "commits": 0,
+            "error": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+            "preserved": true
+          },
+          "automation": {
+            "result": {
+              "ran": true,
+              "executed": 0,
+              "nextAt": 1796954405000
+            },
+            "reason": "Giữ nguyên dữ liệu: Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+            "foodBefore": 2,
+            "foodAfter": 2,
+            "saveValid": {
+              "ok": true
+            }
+          },
+          "canonicalTakeControl": {
+            "remaining": 0,
+            "qualities": {},
+            "saveValid": {
+              "ok": true
+            }
+          }
+        }
+      ]
+    },
+    "legacyPetQiPartition": {
+      "rows": [
+        {
+          "stage": 1,
+          "offline": false,
+          "initial": {
+            "qi": 0,
+            "carry": null,
+            "level": 1
+          },
+          "whole": {
+            "qi": 5,
+            "carry": null,
+            "level": 1
+          },
+          "tenFrames": {
+            "qi": 0,
+            "carry": null,
+            "level": 1
+          },
+          "unevenReload": {
+            "qi": 3,
+            "carry": null,
+            "level": 1
+          },
+          "rateFormula": 5.5,
+          "saveValid": [
+            {
+              "ok": true
+            },
+            {
+              "ok": true
+            },
+            {
+              "ok": true
+            }
+          ],
+          "coinsEqual": true,
+          "inventoryEqual": true
+        },
+        {
+          "stage": 1,
+          "offline": true,
+          "initial": {
+            "qi": 0,
+            "carry": null,
+            "level": 1
+          },
+          "whole": {
+            "qi": 5,
+            "carry": null,
+            "level": 1
+          },
+          "tenFrames": {
+            "qi": 0,
+            "carry": null,
+            "level": 1
+          },
+          "unevenReload": {
+            "qi": 3,
+            "carry": null,
+            "level": 1
+          },
+          "rateFormula": 5.5,
+          "saveValid": [
+            {
+              "ok": true
+            },
+            {
+              "ok": true
+            },
+            {
+              "ok": true
+            }
+          ],
+          "coinsEqual": true,
+          "inventoryEqual": true
+        },
+        {
+          "stage": 37,
+          "offline": false,
+          "initial": {
+            "qi": 0,
+            "carry": null,
+            "level": 1
+          },
+          "whole": {
+            "qi": 59,
+            "carry": null,
+            "level": 1
+          },
+          "tenFrames": {
+            "qi": 50,
+            "carry": null,
+            "level": 1
+          },
+          "unevenReload": {
+            "qi": 57,
+            "carry": null,
+            "level": 1
+          },
+          "rateFormula": 59.5,
+          "saveValid": [
+            {
+              "ok": true
+            },
+            {
+              "ok": true
+            },
+            {
+              "ok": true
+            }
+          ],
+          "coinsEqual": true,
+          "inventoryEqual": true
+        },
+        {
+          "stage": 37,
+          "offline": true,
+          "initial": {
+            "qi": 0,
+            "carry": null,
+            "level": 1
+          },
+          "whole": {
+            "qi": 59,
+            "carry": null,
+            "level": 1
+          },
+          "tenFrames": {
+            "qi": 50,
+            "carry": null,
+            "level": 1
+          },
+          "unevenReload": {
+            "qi": 57,
+            "carry": null,
+            "level": 1
+          },
+          "rateFormula": 59.5,
+          "saveValid": [
+            {
+              "ok": true
+            },
+            {
+              "ok": true
+            },
+            {
+              "ok": true
+            }
+          ],
+          "coinsEqual": true,
+          "inventoryEqual": true
+        }
+      ]
+    },
+    "legacyBattleLoadoutRoute": {
+      "rows": [
+        {
+          "op": "petDeploy",
+          "id": "bt_02",
+          "before": {
+            "active": "bt_01",
+            "battleActor": "bt_01",
+            "receipt": "f49d8f91-d762-4e7b-b11e-c82eaf35cd7f/1/1796954400000"
+          },
+          "after": {
+            "active": "bt_02",
+            "battleActor": "bt_01",
+            "receipt": "f49d8f91-d762-4e7b-b11e-c82eaf35cd7f/1/1796954400000"
+          },
+          "handled": true,
+          "error": null,
+          "commits": 1,
+          "messages": [
+            "Xuất chiến Linh Thú Hoàng Nham Khuyển (tối đa 1 linh thú)."
+          ],
+          "saveValid": {
+            "ok": true
+          },
+          "currentAdapterPositiveGuard": {
+            "rejected": true,
+            "error": "Hãy kết thúc chiến đấu, săn hoặc hoạt động chủ động trước.",
+            "unchanged": true
+          }
+        },
+        {
+          "op": "puppetDeploy",
+          "id": "pp_02",
+          "before": {
+            "active": "pp_01",
+            "battleActor": "pp_01",
+            "receipt": "51e3ea18-6f1a-47e0-ab62-33c3e56b8716/1/1796954400000"
+          },
+          "after": {
+            "active": "pp_02",
+            "battleActor": "pp_01",
+            "receipt": "51e3ea18-6f1a-47e0-ab62-33c3e56b8716/1/1796954400000"
+          },
+          "handled": true,
+          "error": null,
+          "commits": 1,
+          "messages": [
+            "Xuất chiến Khôi Lỗi Đồng Nhân Chiến Sĩ (tối đa 1 khôi lỗi)."
+          ],
+          "saveValid": {
+            "ok": true
+          },
+          "currentAdapterPositiveGuard": {
+            "rejected": true,
+            "error": "Hãy kết thúc chiến đấu, săn hoặc hoạt động chủ động trước.",
+            "unchanged": true
+          }
+        }
+      ]
+    }
+  },
+  "sourceHashes": {
+    "dist/game/optimization/resources.js": "244b8a75179f021a1a1cd315a616c975643c23b5d6c13dfec08d823689f3ff29",
+    "dist/game/optimization/adapter.js": "1712d6d27367d1f9eaa4df4ceac5866946bcce0b0e5662cb4ce476fb95ba965e",
+    "dist/game/optimization/budget.js": "2a851e8fcc8933d5c5e2efda212431a1270400965cdc16e62ea2df57ce34fbcb",
+    "dist/game/pham-gioi/companions.js": "921b5b4a8df8c03b06e810f9ae6894723135519fc3817f9993001565a23ef4f6",
+    "dist/game/companions.js": "808ec3a232d2f4a99f301d333e5742f440cf89577caca8e04b00804cc57ef734",
+    "dist/game/trades/state.js": "7692efa1a13f8848ec8c54efdca2022aa483e62aee4605c13915aa4c4974729b",
+    "dist/game/engine.js": "78e3d5ceb6379f55e98d4cb6ab3be9109b07b993817513a46a8f76216aedf885",
+    "dist/game/storage.js": "89baaa84360731b507bf55f106fb374bc3402e929f2ea3c92515adfbfde1e32e",
+    "dist/game/combat.js": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e",
+    "dist/game/settle.js": "42f470a366e532fc53541f87099567b5f1ddf7cf6b8f54cea3198fbf741b394d",
+    "dist/ui/companions-views.js": "9dfeac80f11fb628af8d371f604c064fa24c634c4994274c407caf87290e424c"
+  }
+}

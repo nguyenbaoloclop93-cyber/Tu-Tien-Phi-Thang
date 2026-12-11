@@ -1,0 +1,84 @@
+{
+  "kind": "SITE_R14_TRUSTED_BROWSER_AUDIO_QA",
+  "status": "PASS",
+  "syntheticOnly": true,
+  "sourceStart": {
+    "source": {
+      "sha256": "e82e4a3f70f99645df2936261a3a38301a5569fca93a31065c8b6ae7aea6feaa",
+      "files": 638
+    },
+    "gitHead": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+    "harnessSHA256": "eb54cbdb4ca82d0d53c60fd82cb32518d5ee756c076d284e9223c5146f2c75fc",
+    "audioHarnessSHA256": "ca6edc253d9addfc1e4ce98a30e97bb2affed8bf3b4746230c2fb452dd7eba09",
+    "breakthroughHarnessSHA256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T05:22:38.122Z"
+  },
+  "sourceEnd": {
+    "source": {
+      "sha256": "e82e4a3f70f99645df2936261a3a38301a5569fca93a31065c8b6ae7aea6feaa",
+      "files": 638
+    },
+    "gitHead": "31bbdcd9f9bb58edbd061fbae5a21cac47c2fcc8",
+    "harnessSHA256": "eb54cbdb4ca82d0d53c60fd82cb32518d5ee756c076d284e9223c5146f2c75fc",
+    "audioHarnessSHA256": "ca6edc253d9addfc1e4ce98a30e97bb2affed8bf3b4746230c2fb452dd7eba09",
+    "breakthroughHarnessSHA256": "3863e81e26f8aa375d2a71da4d2aeff74a1545cd57d3655f1423054e47997f78",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T05:22:47.611Z"
+  },
+  "events": [
+    {
+      "step": "default-off-and-synthetic-refusal",
+      "contexts": 0,
+      "passed": true
+    },
+    {
+      "step": "trusted-enable",
+      "isTrusted": true,
+      "eventType": "click",
+      "result": true,
+      "state": {
+        "enabled": true,
+        "activeVoices": 1,
+        "unlocked": true,
+        "unavailable": false,
+        "persistenceFailed": false
+      },
+      "contexts": 1,
+      "oscillators": 1,
+      "started": 1
+    },
+    {
+      "step": "trusted-navigation",
+      "isTrusted": true,
+      "played": true,
+      "duplicate": false,
+      "started": 2
+    },
+    {
+      "step": "trusted-mute",
+      "isTrusted": true,
+      "eventType": "click",
+      "result": true,
+      "state": {
+        "enabled": false,
+        "activeVoices": 0,
+        "unlocked": true,
+        "unavailable": false,
+        "persistenceFailed": false
+      },
+      "contexts": 1,
+      "oscillators": 2,
+      "started": 2
+    }
+  ],
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "realWebAudioAPI": true,
+  "actualTrustedClicks": true,
+  "preferenceStorage": "isolated synthetic localStorage key",
+  "playerSaveAccess": false,
+  "limitations": [
+    "API start calls and context state verified; acoustic output was not heard or measured.",
+    "The rendered audio settings and exact runtime module were tested in an isolated page; this does not certify combat event audio."
+  ]
+}
