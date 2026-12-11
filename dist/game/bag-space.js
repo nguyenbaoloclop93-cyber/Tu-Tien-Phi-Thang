@@ -53,6 +53,14 @@ export function enrollmentCapacity(c,legacyGearLimit){
  return bagOccupancy(c)+Math.max(0,legacyGearLimit-c.journey.gear.length);
 }
 
+export function initializeNewExpandedBag(c){
+ if(expandedStorage()&&!c.journey.bagSpace){
+  c.journey.bagSpace={version:1,tier:1,extra:0,floor:0};
+  c.journey.pendingLoot=[];
+ }
+ return c;
+}
+
 export function enrollBag(c,legacyGearLimit){
  if(!expandedStorage())throw Error('Hãy mở kho Chiến đấu mở rộng.');
  if(c.journey.bagSpace)throw Error('Túi mở rộng đã hoạt động.');

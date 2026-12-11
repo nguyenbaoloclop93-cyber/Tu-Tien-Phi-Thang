@@ -38,6 +38,7 @@ import {companionsControls} from './ui/companions-views.js';
 import {lazyForgeControls} from './ui/lazy-forge.js';
 import {codexControls} from './ui/codex-views.js';
 import {adventureControls} from './ui/adventure-actions.js';
+import {initializeNewExpandedBag} from './game/bag-space.js';
 import {retreat} from './game/combat.js';
 import {VERSION, STAGES, AVATARS, ORIGINS, DIFFICULTIES, CUSTOM, MONSTERS, qiN, formatN} from './game/data.js';
 import {createCharacter, advance, startBattle, setTraining, useItem, log} from './game/engine.js';
@@ -665,7 +666,7 @@ document.addEventListener('submit', e => {
     const data = structuredClone(draft);
     enqueue(async() => {
       try {
-        const c = await addSlot(createCharacter(data));
+        const c = await addSlot(initializeNewExpandedBag(createCharacter(data)));
         immortalGuide.created(c.id);
         await selectSlot(c.id);
         ctx.dao=newDaoScreen();lastPassiveSave=Date.now();

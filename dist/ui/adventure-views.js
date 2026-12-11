@@ -120,10 +120,11 @@ function battleControls(c,locked){
  if(!manual)return '<div class="rowbuttons below">'+mode+'</div>';
  const options=manualBattleOptions(c),queued=options.find(option=>option.key===b.manualCommand);
  return '<section class="live-battle-tools" aria-label="Điều khiển thủ công"><div class="panelhead"><h3>Điều khiển thủ công</h3>'+mode+'</div>'+
-  '<p>'+esc(queued?'Lượt kế tiếp dùng '+queued.name+'.':'Chọn hành động cho lượt kế tiếp. Đối thủ tiếp tục theo nhịp trận.')+'</p>'+
-  '<div class="rowbuttons">'+options.map(option=>{
+  '<p role="status" class="manual-battle-state">'+esc(queued?'Lượt kế tiếp dùng '+queued.name+'.':'Chọn hành động cho lượt kế tiếp. Đối thủ tiếp tục theo nhịp trận.')+'</p>'+
+  '<div class="rowbuttons manual-action-grid">'+options.map(option=>{
    const cost=option.cooldown?' · '+Math.ceil(option.cooldown/1000)+' giây':option.mana?' · '+formatN(option.mana)+' MP':'';
-   return action('battleAction:'+option.key,esc(option.name+cost),'sword','btn secondary',disabled(locked||!option.ready));
+   return action('battleAction:'+option.key,esc(option.name+cost),'sword','btn secondary',
+    disabled(locked||!option.ready)+' aria-pressed="'+(b.manualCommand===option.key)+'"');
   }).join('')+'</div></section>';
 }
 const disabled=(flag)=>flag?'disabled':'';

@@ -1646,3 +1646,11 @@ html:not([data-gate=signin]) #enter-account,html:not([data-gate=unavailable]) #r
 .bag-space [data-capacity-warning=full]{color:#ffa4a4}
 .pending-loot-list{list-style:none;padding:0;margin:0;display:grid;gap:.35rem;max-height:26rem;overflow:auto}
 .pending-loot-list li{display:flex;align-items:center;justify-content:space-between;gap:.65rem;padding:.3rem;border-bottom:1px solid var(--edge,#414947)}
+
+.manual-action-grid .btn{white-space:normal;max-inline-size:100%;overflow-wrap:anywhere}
+.manual-action-grid .btn[aria-pressed=true]{border-color:var(--gold,#deb761);color:var(--gold,#deb761);box-shadow:inset 0 0 0 1px currentColor}
+.manual-battle-state{margin-block:.25rem .55rem}
+@media (max-width:600px){
+ .manual-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+ .manual-action-grid .btn{inline-size:100%;justify-content:center}
+}

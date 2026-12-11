@@ -9,7 +9,7 @@ import {availableGear,buy,makeGear} from '../dist/game/equipment.js';
 import {give} from '../dist/game/trades/state.js';
 import {deposits,startGather} from '../dist/game/trades/land.js';
 import {rewardFrame,settleRewardOverflow} from '../dist/game/reward-settlement.js';
-import {bagCapacity,bagOccupancy,claimPendingLoot,deferredLoot,enrollBag,parkLoot,pendingLoot,PENDING_LOOT_LIMIT,stackLimit,stackLotCount} from '../dist/game/bag-space.js';
+import {bagCapacity,bagOccupancy,bagQuote,claimPendingLoot,deferredLoot,enrollBag,expandBag,initializeNewExpandedBag,parkLoot,pendingLoot,PENDING_LOOT_LIMIT,stackLimit,stackLotCount} from '../dist/game/bag-space.js';
 
 Object.defineProperty(globalThis,'location',{configurable:true,value:{search:'?save=expansion'}});
 bindAccount({site:'tu-tien-phi-thang',scope:'d'.repeat(64),legacy:true});
@@ -27,6 +27,26 @@ function fillBag(c){
 function fillWaiting(c){
  while(pendingLoot(c).length<PENDING_LOOT_LIMIT)parkLoot(c,{kind:'stack',id:'hpPill',at:T,source:'Mẫu QA',count:1});
 }
+
+test('new expanded characters can reach all eleven tiers and the existing expanded entitlement is untouched',()=>{
+ const c=initializeNewExpandedBag(createCharacter({name:'Túi Phàm Nhân',avatar:'son',gender:'Nam',root:'kim',body:'pham',origin:'pham',talent:'kiem',difficulty:'normal',seed:'starter-bag'},T));
+ c.stones='100000000';
+ assert.equal(c.journey.bagSpace.tier,1);
+ assert.equal(bagCapacity(c),100);
+ const extra=bagQuote(c,25);
+ expandBag(c,25,extra.key);
+ assert.equal(bagCapacity(c),125);
+ for(let tier=2;tier<=11;tier++){
+  const quote=bagQuote(c,'tier');
+  expandBag(c,'tier',quote.key);
+  assert.equal(c.journey.bagSpace.tier,tier);
+  assert.equal(c.journey.bagSpace.extra,25);
+ }
+ assert.equal(bagCapacity(c),2000);
+ assert.equal(bagQuote(c,10),null);
+ const prior=fixture('existing-bag'),baseline=structuredClone(prior);
+ assert.deepEqual(initializeNewExpandedBag(prior),baseline);
+});
 
 test('settlement parks only new items, with exact grades, marks, and gear identity',()=>{
  const c=fixture('graded');

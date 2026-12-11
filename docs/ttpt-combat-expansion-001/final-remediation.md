@@ -57,3 +57,8 @@ Rollback mã vận hành là triển khai lại phiên bản trước trên đú
 - COMPLETED đối với ngưỡng 610+. Kiểm kê 992 mẫu trang bị, 265 vật phẩm cộng dồn và bốn ấn Boss. Chứng minh 710 mẫu chế tạo khác nhau bằng ô/chủ thể sử dụng, hiệu ứng và kết quả tính chỉ số thật. Tên, hình ảnh và điều kiện mở khóa không được dùng để tăng số đếm. Danh mục hiện có vượt ngưỡng nên giữ các ID cũ.
 - Lệnh `node scripts/audit-item-registry.mjs /đường/dẫn/item-audit.json` xuất từng ID, phẩm, nguồn, điều kiện, chỉ số, vị trí sử dụng, icon, giá, giới hạn cộng dồn và trạng thái kiểm kê. Các vật phẩm cộng dồn chưa có công dụng chứng minh trong script được đánh dấu riêng.
 - PARTIAL đối với kiểm thử dùng từng ID. Giao diện kho mở rộng lấy pool trang bị trực tiếp từ engine, ghi xác suất của lượt rơi cơ bản từ cùng cấu hình, và hiển thị nguồn riêng cho ấn Boss.
+
+## Giai đoạn 5 · Túi và giao diện
+
+- Nhân vật tạo mới trong kho mở rộng bắt đầu từ Phàm Nhân Túi 100 ô và có đường nâng qua đủ 11 cấp. Nhân vật nhập hoặc sao từ R22 tiếp tục dùng mức chọn giữ nguyên phần trống của túi cũ. Ô đã mua được cộng với cấp túi và giữ trong dữ liệu ngay cả khi chạm trần 2.000.
+- Điều khiển thủ công có tín hiệu cho thao tác đã chọn, bảng chi phí MP và hồi chiêu, vùng hiển thị phản hồi và bố cục nút trên màn hình hẹp. Kho giữ thưởng hiển thị phẩm, đan văn và biên nhận có thể nhận lại. Kiểm bố cục cụ thể thuộc giai đoạn 7.
