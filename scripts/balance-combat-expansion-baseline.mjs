@@ -107,7 +107,8 @@ for(const [index,[profile,stage,level,fights,training,alchemy,auto,stones]] of p
      c.journey.gear.filter(x=>x.rarity>=3).length,c.trades.counts.craft||0,c.stones,
      (BigInt(c.journey.earned)-first.combatStones).toString(),(BigInt(c.stones)-first.stones).toString(),
      ...(expanded?[modes[index],power(current),bagOccupancy(c),bagCapacity(c),pendingLoot(c).length,deferredLoot(c).length,
-       String(bagSpend),String(bagQuote(c,10)?.cost??0n),c.journey.journal?.total.rarities.slice(4).reduce((sum,n)=>sum+n,0)??0]:[])]);
+       String(bagSpend),String(bagQuote(c,10)?.cost??0n),c.journey.journal?.total.rarities.slice(4).reduce((sum,n)=>sum+n,0)??0,
+       c.journey.gear.filter(g=>g.rarity>=4).length]:[])]);
   }
  }
 }
@@ -120,9 +121,9 @@ const lines=[
  expanded?'Giữ cùng seed, cách chơi và mọi mốc ngày của đường cơ sở. Mỗi hồ sơ dùng độ khó ghi trong bảng. Khi túi đạt 90% và đủ giá theo ngân sách nửa số dư, mua thêm 10 ô. Cột phẩm từ 4 lấy từ nhật ký lượt rơi đã ghi.':'Số trang bị là số món hiện có, chưa có túi dùng chung. Cột trang bị hiếm tính các món phẩm chất từ 3 đang giữ, gồm mẫu khởi điểm nếu có. Chi phí gói mở túi và phân phối chiến lợi phẩm mới nằm ngoài đường cơ sở này.',
  '',
  '| Hồ sơ | Ngày | Bậc toàn cục | Công | HP tối đa | Thắng | Trang bị | Trang bị hiếm | Lượt chế tạo | Linh thạch | Thu từ trận | Linh thạch ròng |'+
-  (expanded?' Luật | Lực chiến | Ô dùng | Sức chứa | Lô chờ | Biên nhận giữ | Đã chi mở túi | Giá +10 ô | Thu phẩm từ 4 |':''),
+  (expanded?' Luật | Lực chiến | Ô dùng | Sức chứa | Lô chờ | Biên nhận giữ | Đã chi mở túi | Giá +10 ô | Thu phẩm từ 4 | Trang bị phẩm từ 4 đang giữ |':''),
  '| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |'+
-  (expanded?' --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |':''),
+  (expanded?' --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |':''),
  ...rows.map(row=>'| '+row.join(' | ')+' |')
 ];
 const report=lines.join('\n')+'\n';

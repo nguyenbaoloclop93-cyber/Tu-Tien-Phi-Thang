@@ -13,12 +13,13 @@ export const encounterPercent=value=>percent.format(value);
 export function newRewardPolicy(c,b,enemy){
  if(!b.encounterProfile)return undefined;
  const mode=COMBAT_DIFFICULTIES[b.encounterProfile.difficulty];
- return {version:3,pityEligible:mode.index>=2&&enemy.stage>=Math.max(5,c.stage-4)};
+ return {version:4,pityEligible:mode.index>=2&&enemy.stage>=Math.max(5,c.stage-4)};
 }
 
 export function stoneRewardFactor(b){
  const factor=encounterReward(b);
  if((b.rewardPolicy?.version??0)<3||factor<=1)return factor;
+ if(b.rewardPolicy.version>=4)return Math.min(3,1+.27*(factor-1)**.57);
  return Math.min(8,1+.55*(factor-1)**.65);
 }
 
@@ -35,7 +36,9 @@ export function rewardDrawPlan(c,b,enemy,area){
  const table=enemy.loot.filter(row=>row.id!=='bossJade'&&(GOODS[row.id]||row.id==='gear'||row.id==='relic')&&
   (!row.condition||row.condition==='win'||row.condition===enemy.rank)).map(row=>{
    const weight=battleDropChance(c,b,row);
-   const kindScale=b.rewardPolicy.version===1?1:({gear:.16,relic:.09}[row.id]??1);
+   const late=b.rewardPolicy.version>=4&&area.realm>=5;
+   const scale=late?{gear:.11,relic:.055}:{gear:.16,relic:.09};
+   const kindScale=b.rewardPolicy.version===1?1:(scale[row.id]??1);
    return {...row,weight:weight*kindScale};
   });
  const total=table.reduce((sum,row)=>sum+row.weight,0);

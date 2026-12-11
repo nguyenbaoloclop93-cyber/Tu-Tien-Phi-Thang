@@ -135,7 +135,9 @@ test('fixed-seed draws match the displayed rarity and row weights and keep curre
  const b=c.battle,area=AREAS.abyss,e=ENEMIES[id],old=structuredClone(b);
  old.rewardPolicy.version=1;
  assert.ok(stoneRewardFactor(b)<stoneRewardFactor(old));
- assert.equal(readSave(structuredClone(c)).battle.rewardPolicy.version,3);
+ assert.equal(readSave(structuredClone(c)).battle.rewardPolicy.version,4);
+ const previous=structuredClone(b);previous.rewardPolicy.version=3;
+ assert.ok(stoneRewardFactor(b)<stoneRewardFactor(previous));
  const plan=rewardDrawPlan(c,b,e,area),weights=itemRarityWeights(b,area,plan),total=weights.reduce((a,b)=>a+b,0);
  const state={rng:1983264341},repetitions=20000;
  const rarities=Array(weights.length).fill(0),items=new Map();

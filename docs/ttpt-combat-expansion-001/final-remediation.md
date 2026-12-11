@@ -64,3 +64,9 @@ Rollback mã vận hành là triển khai lại phiên bản trước trên đú
 - Nhân vật tạo mới trong kho mở rộng bắt đầu từ Phàm Nhân Túi 100 ô và có đường nâng qua đủ 11 cấp. Nhân vật nhập hoặc sao từ R22 tiếp tục dùng mức chọn giữ nguyên phần trống của túi cũ. Ô đã mua được cộng với cấp túi và giữ trong dữ liệu ngay cả khi chạm trần 2.000.
 - Điều khiển thủ công có tín hiệu cho thao tác đã chọn, bảng chi phí MP và hồi chiêu, vùng hiển thị phản hồi và bố cục nút trên màn hình hẹp. Kho giữ thưởng hiển thị phẩm, đan văn và biên nhận có thể nhận lại. Kiểm bố cục cụ thể thuộc giai đoạn 7.
 - CI sau khi trích hàm chọn trang bị phát hiện một sai khác trên trận đã lưu từ V0.2. Khôi phục bộ lọc ô trang bị cũ cho trận không mang `turnRules`. Kiểm thử nguyên bản V0.2 xác nhận chiến lợi phẩm và RNG lại khớp.
+
+## Giai đoạn 6 · Điều chỉnh kinh tế dài hạn
+
+- Mở rộng tám hồ sơ lên ngày 730 và 1.095, giữ seed và số lượt bắt đầu trận mỗi ngày. Dữ liệu đo qua hợp đồng giữ thưởng mới để tránh tính vật phẩm vượt túi như thể đã nhận.
+- Lần chạy trước hiệu chỉnh tại ngày 1.095 cho thấy hồ sơ Lực chiến cao thu 132.400 linh thạch trong 2.362 trận thắng. R22 thu 23.936 trong 748 trận, có ảnh hưởng từ giới hạn 150 trang bị của R22. Vì số trận khác nhau, cần xét cả tổng thu và thu mỗi trận.
+- Chính sách thưởng 4 giảm hệ số linh thạch cận biên và giảm tỷ trọng rơi trang bị tại khu vực bậc cao. Trận có chính sách 1–3 giữ nguyên công thức đã chốt. Kiểm thử seed và oracle trận cũ qua sau điều chỉnh.

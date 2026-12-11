@@ -96,7 +96,7 @@ export function validBattle(b,c){
   const [type,id]=b.manualCommand.split('.');
   if(b.manualCommand!=='basic'&&(!id||b.manualCommand!==type+'.'+id||!key({art:ARTS,skill:SKILLS,master:MASTER_SKILL_BY_ID}[type]??{},id)))return false;
  }
- if(b?.rewardPolicy!==undefined&&(!b.encounterProfile||!obj(b.rewardPolicy)||![1,2,3].includes(b.rewardPolicy.version)||!bool(b.rewardPolicy.pityEligible)))return false;
+ if(b?.rewardPolicy!==undefined&&(!b.encounterProfile||!obj(b.rewardPolicy)||![1,2,3,4].includes(b.rewardPolicy.version)||!bool(b.rewardPolicy.pityEligible)))return false;
  if(b?.peakHit!==undefined&&!int(b.peakHit,0,b.damageDealt))return false;
  if(b?.encounterProfile!==undefined&&(!validEncounterProfile(b.encounterProfile)||!b.receipt||b.encounterProfile.difficulty!==c.journey.combatDifficulty))return false;
  if(b?.paused!==undefined&&(b.model!==2||b.paused!==true||!b.receipt))return false;
