@@ -144,7 +144,7 @@ test('quick equip preserves locked or preset equipment and chooses deterministic
 test('story catalog references real areas and enemies and UI reads do not mutate state',()=>{
  const c=make(),snapshot=structuredClone(c);storyProgress(c);assert.deepEqual(c,snapshot);
  const ids=new Set(STORY_QUESTS.map(q=>q.id));
- assert.equal(ids.size,60);assert.equal(STORY_QUESTS.reduce((n,q)=>n+q.rewardStones,0),STORY_REWARD_BUDGET);
+ assert.equal(ids.size,220);assert.equal(STORY_QUESTS.reduce((n,q)=>n+q.rewardStones,0),STORY_REWARD_BUDGET);
  for(const q of STORY_QUESTS){assert(AREAS[q.areaId]);assert(!q.prerequisite||ids.has(q.prerequisite));if(q.event.includes('Defeated'))assert(ENEMIES[q.targetId]);}
 });
 

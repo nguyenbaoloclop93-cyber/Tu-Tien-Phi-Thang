@@ -27,7 +27,8 @@ function storyPanel(c){
  const area=AREAS[c.journey.area]?.name||'vùng hiện tại',localNpcs=npcs.filter(n=>n.areaId===c.journey.area&&n.legacyMinStage<=c.stage);
  const questCard=q=>{
   const local=q.areaId===c.journey.area&&!c.battle&&!c.journey.farm.active;
-  let action=button('masterStory:'+q.id,q.chapterEnding?'Kết chương và nhận thưởng':'Nhận thưởng',!q.ready),hint='';
+  let action=button('masterStory:'+q.id,q.chapterEnding?'Kết chương và nhận thưởng':q.rewardStones?'Nhận thưởng':'Ghi nhận',!q.ready),hint='';
+  if(!q.ready&&['enemyDefeated','bossDefeated'].includes(q.event))hint='<p>Đối thủ: '+esc(ENEMIES[q.targetId]?.name||q.targetId)+'</p>';
   if(!q.ready&&q.event==='npcTalked'){
    const npc=npcs.find(n=>n.id===q.targetId);
    action=button('masterNpc:'+q.targetId,'Trò chuyện với '+esc(npc?.name||'người dẫn đường'),!npc?.available);
@@ -37,15 +38,20 @@ function storyPanel(c){
    action=button('masterDeliver:'+q.id,'Giao '+q.goal+' '+esc(name),!local||owned<q.goal);
   }
   return '<article class="master-story"><small>'+esc(q.chapter)+' · '+esc(AREAS[q.areaId]?.name||q.areaId)+'</small><h3>'+esc(q.objective)+'</h3>'+
-   (q.description?'<p>'+esc(q.description)+'</p>':'')+'<p>'+q.progress+' / '+q.goal+' · Thưởng '+q.rewardStones+' linh thạch</p>'+hint+action+'</article>';
+   (q.description?'<p>'+esc(q.description)+'</p>':'')+'<p>'+q.progress+' / '+q.goal+(q.rewardStones?' · Thưởng '+q.rewardStones+' linh thạch':' · Ghi nhận lời thoại')+'</p>'+hint+action+'</article>';
  };
+ const sideSorted=[...sideOpen].sort((a,b)=>Number(b.ready)-Number(a.ready)||Number(b.progress>0)-Number(a.progress>0));
+ const fold=(items,render,label,limit)=>items.slice(0,limit).map(render).join('')+(items.length>limit?'<details><summary>'+label+' ('+(items.length-limit)+')</summary>'+items.slice(limit).map(render).join('')+'</details>':'');
+ const npcCard=n=>'<article class="master-story"><small>'+esc(n.role)+'</small><h3>'+esc(n.name)+'</h3><p>'+esc(n.description||'')+'</p>'+button('masterNpc:'+n.id,n.met?'Trò chuyện lại':'Trò chuyện',!n.available)+'</article>';
+ const history=rows.filter(q=>q.claimed);
+ const historyGroups=Array.from({length:11},(_,realm)=>history.filter(q=>q.realm===realm)).filter(group=>group.length);
  return '<section class="panel spaced"><div class="panelhead"><h2>Hành trình Phàm Giới</h2><span>'+main.filter(q=>q.claimed).length+' / '+main.length+' chính · '+side.filter(q=>q.claimed).length+' / '+side.length+' phụ</span></div>'+
  '<p>11 chương nối tiếp các vùng đã mở. Hoàn thành mục tiêu rồi nhận thưởng để sang mốc tiếp theo.</p><h3>Tuyến chính</h3>'+
  (mainOpen.length?mainOpen.map(questCard).join(''):'<p class="muted">Đạt cảnh giới kế tiếp để tiếp tục hành trình.</p>')+
- '<h3>Nhiệm vụ phụ · '+esc(area)+'</h3>'+(sideOpen.length?sideOpen.map(questCard).join(''):'<p class="muted">Tiếp tục tuyến chính để gặp những lời nhờ cậy mới tại đây.</p>')+
- '<details><summary>Nhật ký đã hoàn thành</summary>'+rows.filter(q=>q.claimed).map(q=>'<p>'+ico('check',15)+esc(q.objective)+'</p>').join('')+'</details></section>'+
+ '<h3>Nhiệm vụ phụ · '+esc(area)+'</h3>'+(sideSorted.length?fold(sideSorted,questCard,'Xem thêm nhiệm vụ phụ',4):'<p class="muted">Tiếp tục tuyến chính để gặp những lời nhờ cậy mới tại đây.</p>')+
+ '<details><summary>Nhật ký đã hoàn thành</summary>'+historyGroups.map(group=>'<details><summary>'+esc(group[0].chapter)+' ('+group.length+')</summary>'+group.map(q=>'<p>'+ico('check',15)+esc(q.objective)+'</p>').join('')+'</details>').join('')+'</details></section>'+
  '<section class="panel spaced"><div class="panelhead"><h2>Nhân vật · '+esc(area)+'</h2><span>Đã gặp '+npcs.filter(n=>n.met).length+' / '+npcs.length+'</span></div>'+
- localNpcs.map(n=>'<article class="master-story"><small>'+esc(n.role)+'</small><h3>'+esc(n.name)+'</h3><p>'+esc(n.description||'')+'</p>'+button('masterNpc:'+n.id,n.met?'Trò chuyện lại':'Trò chuyện',!n.available)+'</article>').join('')+
+ fold(localNpcs,npcCard,'Xem thêm nhân vật',4)+
  '<details><summary>Đồ giám nhân vật đã gặp</summary>'+npcs.filter(n=>n.met).map(n=>'<p><b>'+esc(n.name)+'</b> · '+esc(AREAS[n.areaId]?.name||n.areaId)+' '+button('masterNpc:'+n.id,'Xem lời thoại')+'</p>').join('')+'</details></section>';
 }
 function battlePanel(c){

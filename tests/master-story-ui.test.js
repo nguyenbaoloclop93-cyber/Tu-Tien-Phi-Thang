@@ -18,8 +18,8 @@ test('story and NPC presentation reads do not create or migrate any save state',
  const c=make(),before=structuredClone(c);
  for(const page of ['world','codex']){
   const html=masterPanel(c,page);
-  assert.match(html,/0 \/ 60 chính · 0 \/ 22 phụ/);
-  assert.match(html,/Đã gặp 0 \/ 11/);
+  assert.match(html,/0 \/ 220 chính · 0 \/ 330 phụ/);
+  assert.match(html,/Đã gặp 0 \/ 200/);
   assert(!/\b(?:undefined|NaN)\b/.test(html));
  }
  assert.deepEqual(c,before);

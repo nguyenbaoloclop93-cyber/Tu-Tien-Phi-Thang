@@ -66,10 +66,10 @@ test('R17 preserves all 44 historical records and adds real catalog records with
   assert(current,old.id);
   for(const key of Object.keys(old))assert.deepEqual(current[key],old[key],old.id+'.'+key);
  }
- assert.equal(STORY_QUESTS.length,60);assert.equal(SIDE_QUESTS.length,22);assert.equal(STORY_NPCS.length,11);
- assert.equal(ALL_STORY_QUESTS.length,82);assert.equal(new Set(ALL_STORY_QUESTS.map(q=>q.id)).size,82);
+ assert.equal(STORY_QUESTS.length,220);assert.equal(SIDE_QUESTS.length,330);assert.equal(STORY_NPCS.length,200);
+ assert.equal(ALL_STORY_QUESTS.length,550);assert.equal(new Set(ALL_STORY_QUESTS.map(q=>q.id)).size,550);
  const quests=new Map(ALL_STORY_QUESTS.map(q=>[q.id,q])),npcs=new Map(STORY_NPCS.map(n=>[n.id,n]));
- assert.equal(npcs.size,11);
+ assert.equal(npcs.size,200);
  for(const npc of STORY_NPCS){assert(AREAS[npc.areaId]);assert(npc.name&&npc.role);assert(npc.dialogue.length>0);assert(npc.dialogue.every(x=>typeof x==='string'&&x.trim()));}
  for(const q of ALL_STORY_QUESTS){
   assert(AREAS[q.areaId],q.id);assert(Number.isSafeInteger(q.goal)&&q.goal>0);assert(Number.isSafeInteger(q.rewardStones)&&q.rewardStones>=0);
@@ -84,7 +84,8 @@ test('R17 preserves all 44 historical records and adds real catalog records with
  for(let realm=0;realm<=10;realm++)for(const n of [1,2])assert(quests.has('v32.side.'+String(realm).padStart(2,'0')+'.'+n));
  assert.equal(STORY_CHAPTERS.length,11);
  assert.equal(STORY_CHAPTERS.find(x=>x.realm===0).endingQuestId,'v31.quest.00.20');
- for(const chapter of STORY_CHAPTERS)assert(quests.has(chapter.endingQuestId));
+ for(const chapter of STORY_CHAPTERS){assert(quests.has(chapter.endingQuestId));assert(chapter.endingQuestId.endsWith('.20'));assert.equal(STORY_QUESTS.filter(q=>q.realm===chapter.realm).length,20);assert.equal(SIDE_QUESTS.filter(q=>q.realm===chapter.realm).length,30);}
+ assert.equal(STORY_REWARD_BUDGET,5850);assert.equal(SIDE_REWARD_BUDGET,2508);
 });
 
 test('story, NPC, chapter and battle presentation reads leave absent and legacy story state untouched',()=>{
@@ -93,14 +94,14 @@ test('story, NPC, chapter and battle presentation reads leave absent and legacy 
   storyProgress(c);storyProgress(c,{kind:'main'});storyNpcProgress(c);storyChapterComplete(c,0);battleUnlockStatus(c);
   assert.deepEqual(c,before);
  }
- assert.equal(storyProgress(make()).length,82);
- assert.equal(storyProgress(make(),{kind:'main'}).length,60);
- assert.equal(storyProgress(make(),{kind:'side'}).length,22);
+ assert.equal(storyProgress(make()).length,550);
+ assert.equal(storyProgress(make(),{kind:'main'}).length,220);
+ assert.equal(storyProgress(make(),{kind:'side'}).length,330);
 });
 
 test('new characters finish chapter zero at its authored endpoint, and battle/next-chapter gates agree',()=>{
  const c=make();mainThrough(c,'v31.quest.00.04');
- assert.equal(c.missions.story.version,2);assert.equal(storyChapterComplete(c,0),false);
+ assert.equal(c.missions.story.version,3);assert.equal(storyChapterComplete(c,0),false);
  assert.equal(row(c,'v31.quest.00.04').chapterEnding,false);
  assert.equal(battleUnlockStatus(c)[1].requirements.chapter,false);
  c.stage=1;c.realmLevel=migratedLevel(1);
@@ -118,7 +119,7 @@ test('legacy .04 completion remains an entitlement without granting expansion pr
  assert.equal(storyChapterComplete(c,0),true);assert.equal(row(c,'v31.quest.01.01').unlocked,true);
  const before=structuredClone(c);assert.deepEqual(readSave(c),c);assert.deepEqual(c,before);
  reconcileStory(c,T);
- assert.equal(c.missions.story.version,2);assert.equal(c.missions.story.completedChapters[0],'v31.quest.00.04');
+ assert.equal(c.missions.story.version,3);assert.equal(c.missions.story.completedChapters[0],'v31.quest.00.04');
  assert.equal(storyChapterComplete(c,0),true);assert.equal(row(c,'v31.quest.01.01').unlocked,true);
  assert.equal(row(c,'v31.quest.00.05').claimed,false);assert.equal(c.stones,coins);
  assert.deepEqual(c.missions.story.extension,before.missions.story.extension);
@@ -129,7 +130,7 @@ test('an unfinished v1 chapter snapshots old entitlements before the first new .
  assert.equal(storyChapterComplete(c,0),false);
  const result=claimStoryQuest(c,'v31.quest.00.04',T);
  assert(result.claimed);assert.equal(BigInt(c.stones),coins+20n);
- assert.equal(c.missions.story.version,2);assert.equal(storyChapterComplete(c,0),false);
+ assert.equal(c.missions.story.version,3);assert.equal(storyChapterComplete(c,0),false);
  assert.equal(Object.hasOwn(c.missions.story.completedChapters,'0'),false);
  assert.equal(row(c,'v31.quest.01.01').unlocked,false);
 });
@@ -148,16 +149,19 @@ test('complete legacy saves retain every claim, unknown extension and independen
  assert.deepEqual(c.missions.story.extension,before.missions.story.extension);assert.deepEqual(readSave(c),c);
 });
 
-test('all 82 objectives are reachable and lifetime rewards, claims and save round-trips remain bounded',()=>{
+test('all 550 objectives are reachable and lifetime rewards, claims and save round-trips remain bounded',()=>{
  const c=make(),start=BigInt(c.stones);
  mainThrough(c);
  for(const q of SIDE_QUESTS)complete(c,q);
- assert.equal(Object.keys(c.missions.story.claimed).length,82);
- assert.equal(Object.keys(c.missions.story.progress).length,82);
+ assert.equal(Object.keys(c.missions.story.claimed).length,550);
+ assert.equal(Object.keys(c.missions.story.progress).length,550);
  assert.equal(validStory(c.missions.story),true);
  assert.equal(BigInt(c.stones)-start,BigInt(STORY_REWARD_BUDGET+SIDE_REWARD_BUDGET));
  assert.equal(STORY_QUESTS.reduce((sum,q)=>sum+q.rewardStones,0),STORY_REWARD_BUDGET);
  assert.equal(SIDE_QUESTS.reduce((sum,q)=>sum+q.rewardStones,0),SIDE_REWARD_BUDGET);
+ const coins=c.stones;
+ for(const npc of STORY_NPCS){place(c,npc);talkStoryNpc(c,npc.id,T);}
+ assert.equal(Object.keys(c.missions.story.npcs).length,200);assert.equal(c.stones,coins);
  const saved=readSave(JSON.parse(JSON.stringify(c)));assert.deepEqual(saved,c);
  const before=structuredClone(saved);
  for(const q of ALL_STORY_QUESTS){const retry=claimStoryQuest(saved,q.id,T);assert.equal(retry.claimed,false);assert.equal(retry.rewardStones,0);}
@@ -179,18 +183,18 @@ test('compatible optional v1 maps survive migration and current endings require 
  const c=oldCharacter(4),npc=STORY_NPCS.find(n=>n.realm===0);
  c.missions.story.completedChapters={0:'v31.quest.00.04'};c.missions.story.npcs={[npc.id]:true};
  const oldState=c.missions.story,oldSnapshot=structuredClone(oldState);
- reconcileStory(c,T);assert.equal(c.missions.story.version,2);assert.notEqual(c.missions.story,oldState);
+ reconcileStory(c,T);assert.equal(c.missions.story.version,3);assert.notEqual(c.missions.story,oldState);
  assert.deepEqual(oldState,oldSnapshot);assert.deepEqual(c.missions.story.npcs,oldSnapshot.npcs);
  assert.deepEqual(c.missions.story.completedChapters,oldSnapshot.completedChapters);assert.deepEqual(readSave(c),c);
  const fresh=make();mainThrough(fresh,'v31.quest.00.20');delete fresh.missions.story.completedChapters[0];
  assert.equal(validStory(fresh.missions.story),false);assert.throws(()=>readSave(fresh));
 });
 
-test('story schema v2 keeps save8/DB3 and future-story data blocks fallback without changing originals',()=>{
- assert.equal(SAVE_VERSION,8);assert.equal(DATABASE_VERSION,3);assert.equal(STORY_STATE_VERSION,2);
+test('story schema v3 keeps save8/DB3 and future-story data blocks fallback without changing originals',()=>{
+ assert.equal(SAVE_VERSION,8);assert.equal(DATABASE_VERSION,3);assert.equal(STORY_STATE_VERSION,3);
  const c=make();reconcileStory(c,T);c.missions.story.extension={nested:['keep',{v:91}]};
  assert.deepEqual(readSave(c),c);
- const current=structuredClone(c);current.missions.story.version=3;
+ const current=structuredClone(c);current.missions.story.version=4;
  const copies={current,backup:c},before=structuredClone(copies);
  assert.throws(()=>readSave(current),NewerSave);assert.throws(()=>selectCopy(copies),NewerSave);assert.deepEqual(copies,before);
 });
@@ -335,4 +339,13 @@ test('previously earned battle sizes stay available after story expansion',()=>{
  assert.equal(battlePackCap(c),20);reconcileStory(c,T);assert.equal(battlePackCap(c),20);
  const before=structuredClone(c.journey.masterBattle);mainThrough(c,'v31.quest.00.20');
  assert.equal(battlePackCap(c),20);assert.deepEqual(c.journey.masterBattle,before);
+});
+
+test('all new chapters use .20 for new players and never grant .04 entitlement',()=>{
+ const c=make();
+ for(const q of STORY_QUESTS){
+  complete(c,q);
+  if(q.id.endsWith('.04'))assert.equal(storyChapterComplete(c,q.realm),false,q.id);
+  if(q.id.endsWith('.20'))assert.equal(storyChapterComplete(c,q.realm),true,q.id);
+ }
 });

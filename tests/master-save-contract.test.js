@@ -39,7 +39,7 @@ test('future current versions block fallback to an older backup, including known
   {...backup,cultivationPills:{version:2}},
   {...backup,masterOps:{version:2}},
   {...backup,offlineRun:{version:2,report:{future:true}}},
-  {...backup,missions:{...backup.missions,story:{version:3}}},
+  {...backup,missions:{...backup.missions,story:{version:4}}},
   {...backup,journey:{...backup.journey,masterBattle:{version:2}}},
   {...backup,battle:{masterRules:2}},
  ];
