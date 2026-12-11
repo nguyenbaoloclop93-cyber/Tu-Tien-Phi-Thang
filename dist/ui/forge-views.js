@@ -10,7 +10,7 @@ import {
 } from '../game/equipment.js';
 import {resonanceInfo} from '../game/systems.js';
 import {trackMission} from '../game/missions.js';
-import {normalizeVitals} from '../game/stats.js';
+import {hasLiveBattle,normalizeVitals} from '../game/stats.js';
 import {formatN, fmt, pct} from '../game/data.js';
 import {ico} from './icons.js';
 import {renderItemArt, bannerCard, starBadges} from './art.js';
@@ -84,9 +84,9 @@ function renderForgeTab(c, g, ctx, tab) {
       '<div class="sys-row"><div><b>Mục tiêu (+' + Math.min(50, a.next) + ')</b><small>' + esc(nextVal) + '</small></div>' + pill('Tỷ lệ ' + pct(a.chance), 'sparkle', 'gold') + '</div>' +
       '<div class="sys-row"><div><b>Tiêu hao 1 lần</b><small>' + a.stones + ' LT · ' + esc(costTxt) + '</small></div></div>' +
       '</div><div class="rowbuttons spaced">' +
-      action('forge:enh1:' + g.uid, 'Cường hóa +1', 'hammer', 'btn primary', dis(c.battle || g.plus >= 50 || BigInt(c.stones) < BigInt(a.stones))) +
-      action('forge:enh5:' + g.uid, 'Cường hóa nhanh ×5', 'hammer', 'btn amber', dis(c.battle || g.plus >= 50)) +
-      action('forge:enh10:' + g.uid, 'Cường hóa nhanh ×10', 'flame', 'btn secondary', dis(c.battle || g.plus >= 50)) +
+      action('forge:enh1:' + g.uid, 'Cường hóa +1', 'hammer', 'btn primary', dis(c.battle && !hasLiveBattle(c) || g.plus >= 50 || BigInt(c.stones) < BigInt(a.stones))) +
+      action('forge:enh5:' + g.uid, 'Cường hóa nhanh ×5', 'hammer', 'btn amber', dis(c.battle && !hasLiveBattle(c) || g.plus >= 50)) +
+      action('forge:enh10:' + g.uid, 'Cường hóa nhanh ×10', 'flame', 'btn secondary', dis(c.battle && !hasLiveBattle(c) || g.plus >= 50)) +
       '</div></section>';
   }
 

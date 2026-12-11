@@ -75,4 +75,15 @@ function calculateStats(c,now,options){
  return v;
 }
 export function normalizeVitals(c,now=masterNow(c)){const s=stats(c,now);c.hp=Math.min(c.hp,s.hp);c.journey.mp=Math.min(c.journey.mp,s.mana)}
+export function hasLiveBattle(c){return c.battle?.model===2&&!c.battle.simulation}
+export function refreshBattlePlayer(c,now=masterNow(c)){
+ if(!hasLiveBattle(c))return;
+ const player=c.battle.p,next=stats(c,now,{includeTemporary:true});
+ // An increased maximum does not heal. A smaller maximum caps the current
+ // value, and putting the previous item back cannot return the lost amount.
+ player.s={...player.s,...next};
+ if(!Object.hasOwn(next,'masterStats'))delete player.s.masterStats;
+ c.hp=player.hp=Math.min(player.hp,next.hp);
+ c.journey.mp=player.mp=Math.min(player.mp,next.mana);
+}
 export function power(s){return Math.round(s.atk*5+s.def*2+s.hp*.28+s.speed*2+s.mana*.1+(s.crit+s.pierce+s.resist)*55)}

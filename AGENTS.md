@@ -24,6 +24,8 @@ Mốc trước tích hợp Beta là Site version 7, mã phát hành `cfdb7b8867e
 
 ## Kiểm tra và phát hành
 
+Trên nhánh `development/ttpt-combat-expansion-001`, chủ dự án duyệt đột phá thủ công có biên nhận trong trận model 2, kể cả trận đã lưu từ R22. Giữ nguyên oracle Beta cho đột phá tự động và cổng khảo nghiệm. Bản sửa chỉ áp dụng trên nhánh phát triển theo Master Prompt hiện tại. Xem `docs/TTPT_COMBAT_EXPANSION_001.md`.
+
 Chạy kiểm thử trọng điểm trước, `npm test` và `npm run build` cho bản tích hợp. Kiểm chứng giao diện bằng preview Sites và nhân vật QA. Bộ thử IndexedDB nằm ngoài `dist` và chỉ được phục vụ ở preview. Không đóng gói dữ liệu QA.
 
 Giữ adapter đăng nhập Sites trong `server/access.js`, cấu hình Worker và project ID. Đổi release ID đồng bộ trong boot, service worker, HTML và release metadata; cập nhật danh sách cache khi có tài nguyên mới. Đóng gói từ commit thực sự được đẩy lên kho Site rồi save/deploy bằng Sites. Ghi SHA, version, deployment và kết quả thật vào checkpoint.

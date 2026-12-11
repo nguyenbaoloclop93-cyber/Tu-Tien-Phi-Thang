@@ -7,6 +7,7 @@ import {rng,log,clip,BALANCE} from './adventure.js';
 import {snapshotGearOperation,recordGearOperation,observeGearAcquisition} from './pham-gioi/equipment-observations.js';
 import {ownerAssignment,applyGearUpgrades,ownerSetBonuses,ownerExtraStats} from './site-master/owner-equipment.js';
 import {professionBonus,upgradeDiscount} from './site-master/economy.js';
+import {hasLiveBattle,refreshBattlePlayer} from './stats.js';
 export {ownerEquipmentValues,ownerAssignment,ownerGearCommand,ownerUpgradeQuote,ownerLoadout,ownerSlotDefinitions,validOwnerEquipment} from './site-master/owner-equipment.js';
 export const equipmentExtraStats=(c,ownerId='character')=>ownerExtraStats(c,ownerId);
 
@@ -56,11 +57,11 @@ export function makeGear(c,base,rarity,source,t,randomState=c){const spec=GEAR[b
  return g
 }
 export function equip(c,uid,remove=false,slotKey=null){
- if(c.battle)throw Error('Chỉ đổi trang bị ngoài trận.');
+ if(c.battle&&!hasLiveBattle(c))throw Error('Trận này chưa hỗ trợ thay trang bị.');
  const g=findGear(c,uid);if(!g||c.stage<GEAR[g.base].stage)throw Error('Chưa đạt cảnh giới sử dụng.');
  if(GEAR[g.base].ownerType&&GEAR[g.base].ownerType!=='character'||ownerAssignment(c,uid)?.owner&&ownerAssignment(c,uid).owner!=='character')throw Error('Trang bị thuộc một chủ thể khác.');
  const baseSlot=GEAR[g.base].slot,current=wornSlot(c,uid);
- if(remove){if(current){delete c.journey.equipped[current];log(c,'gear','Tháo '+GEAR[g.base].name+'.',c.lastAt)}return}
+ if(remove){if(current){delete c.journey.equipped[current];refreshBattlePlayer(c);log(c,'gear','Tháo '+GEAR[g.base].name+'.',c.lastAt)}return}
  if(slotKey!==null&&EQUIP_SLOTS[slotKey]?.slot!==baseSlot)throw Error('Ô trang bị không phù hợp.');
  if(current&&slotKey===null)return;
  const pool=slotsOf(baseSlot);
@@ -71,12 +72,14 @@ export function equip(c,uid,remove=false,slotKey=null){
  if(current===target)return;
  if(current){const displaced=c.journey.equipped[target];if(displaced)c.journey.equipped[current]=displaced;else delete c.journey.equipped[current]}
  c.journey.equipped[target]=uid;
+ refreshBattlePlayer(c);
  log(c,'gear','Trang bị '+GEAR[g.base].name+' ('+EQUIP_SLOTS[target].name+').',c.lastAt);
 }
 export function unequipSlot(c,slotKey){
- if(c.battle)throw Error('Chỉ đổi trang bị ngoài trận.');
+ if(c.battle&&!hasLiveBattle(c))throw Error('Trận này chưa hỗ trợ thay trang bị.');
  const uid=c.journey.equipped[slotKey];if(!uid)return;
  const g=findGear(c,uid);delete c.journey.equipped[slotKey];
+ refreshBattlePlayer(c);
  log(c,'gear','Tháo '+(g?GEAR[g.base].name:EQUIP_SLOTS[slotKey]?.name||slotKey)+'.',c.lastAt);
 }
 export function unequipAll(c){
@@ -134,14 +137,14 @@ export function upgradeInfo(c,g){
 
 export function enhance(c,uid,expected,t=Date.now()){
  const g=findGear(c,uid);
- if(c.battle||!g||g.plus!==expected||g.plus>=BALANCE.maxPlus)throw Error('Trang bị đã thay đổi, đạt tối đa (+50) hoặc đang chiến đấu.');
+ if(!g||g.plus!==expected||g.plus>=BALANCE.maxPlus||c.battle&&!hasLiveBattle(c))throw Error('Trang bị đã thay đổi, đạt tối đa (+50) hoặc trận này chưa hỗ trợ cường hóa.');
  const a=upgradeInfo(c,g);
  if(BigInt(c.stones)<BigInt(a.stones)||Object.entries(a.cost).some(([k,n])=>(c.inventory[k]||0)<n||c.journey.locked[k]))throw Error('Chưa đủ linh thạch hoặc nguyên liệu khả dụng.');
  const observation=snapshotGearOperation(c,uid);
  c.stones=String(BigInt(c.stones)-BigInt(a.stones));
  for(const [k,n] of Object.entries(a.cost))c.inventory[k]-=n;
  const ok=rng(c)<a.chance;
- if(ok){g.plus++;c.journey.bestPlus=Math.max(c.journey.bestPlus,g.plus)}
+ if(ok){g.plus++;c.journey.bestPlus=Math.max(c.journey.bestPlus,g.plus);refreshBattlePlayer(c,t)}
  log(c,'enhance',GEAR[g.base].name+' · '+(ok?'Cường hóa thành công lên +'+g.plus:'Cường hóa thất bại, giữ nguyên +'+g.plus)+'.',t);
  recordGearOperation(c,observation,'enhance',t,{successes:Number(ok)});
  return ok;
@@ -149,7 +152,7 @@ export function enhance(c,uid,expected,t=Date.now()){
 
 export function enhanceQuick(c,uid,steps=10,t=Date.now()){
  const g=findGear(c,uid);
- if(c.battle||!g)throw Error('Không thể cường hóa nhanh lúc này.');
+ if(!g||c.battle&&!hasLiveBattle(c))throw Error('Không thể cường hóa nhanh lúc này.');
  const from=g.plus;
  const observation=snapshotGearOperation(c,uid);
  if(from>=BALANCE.maxPlus)throw Error('Trang bị đã đạt cường hóa tối đa (+50).');
@@ -165,6 +168,7 @@ export function enhanceQuick(c,uid,steps=10,t=Date.now()){
   if(rng(c)<a.chance){g.plus++;gained++;c.journey.bestPlus=Math.max(c.journey.bestPlus,g.plus)}
  }
  if(!attempts)throw Error('Không đủ linh thạch hoặc nguyên liệu cho lần cường hóa đầu tiên.');
+ if(gained)refreshBattlePlayer(c,t);
  log(c,'enhance',GEAR[g.base].name+' · Cường hóa nhanh '+attempts+' lần (+'+from+' → +'+g.plus+').',t);
  recordGearOperation(c,observation,'enhance',t,{attempts,successes:gained});
  return {attempts,gained,from,to:g.plus};

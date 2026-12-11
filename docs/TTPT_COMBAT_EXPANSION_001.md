@@ -44,3 +44,12 @@ Kiểm kê và thiết lập nhánh hoàn tất. Các kết quả lịch sử �
 - Tùy chọn hiệu ứng gồm theo hệ thống, đầy đủ, rút gọn và tắt. Nút đóng hiệu ứng chỉ đóng lớp trang trí. Chưa bổ sung bộ hiệu ứng riêng cho từng cảnh giới hay dự báo mức tăng trong khung trước đột phá.
 - Tệp chính: `dist/ui/cultivate-view.js`, `dist/ui/cultivation-actions.js`, `dist/ui/optimization-views.js`, `dist/ui/breakthrough-steps.js`, `dist/ui/breakthrough-effects.js`, `dist/breakthrough-effects.css`, `dist/app.js`.
 - Chromium local: CT-18 giữ nguyên cảnh giới, sinh lực, linh lực, tài sản và toàn bộ biên nhận sau khi đóng hiệu ứng và tải lại. Đã xác minh bảng sáu chỉ số và chế độ tắt được ghi nhớ. [Ảnh kết quả thực tế](ttpt-combat-expansion-001/breakthrough-result.jpg).
+- Commit `49fa2b85b226595da978d7a2a7e50e3b7cc645a8`. [CI](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48870425876) phát hiện oracle HTML chưa nhận vùng cài đặt mới. Checkpoint kế tiếp giữ nguyên HTML cũ ở ngoài đúng một bộ chọn hiệu ứng và xác minh phần bổ sung riêng.
+
+## Giai đoạn 3 — Chỉ số trong trận đang chơi
+
+- Nhánh phát triển áp dụng xác nhận thủ công có biên nhận cho cả trận model 2 tạo từ R22 và trận mới. Tự động đột phá, khảo nghiệm và các khóa nghề chủ động giữ quy tắc cũ.
+- Giao dịch đột phá, mặc/tháo từng món và cường hóa cập nhật chỉ số nhân vật đang giao chiến. Tăng HP/MP tối đa không cộng thêm HP/MP hiện tại. Nếu giảm mức tối đa, giá trị hiện có giảm đến ngưỡng mới. Lắp lại vật phẩm không hoàn trả phần đã giảm.
+- Không đổi mã trận, đối thủ, RNG chiến đấu, lịch hiệu ứng, thời gian lượt, nhật ký hay sát thương đã ghi khi thao tác tại cùng một mốc. Hệ thống dùng chỉ số mới ở lượt xử lý tiếp theo. Các bộ thiết lập hàng loạt, tinh luyện/khảm và thiết lập đồng hành giữ phạm vi hỗ trợ hiện hành.
+- Tệp gameplay: `dist/game/engine.js`, `dist/game/equipment.js`, `dist/game/stats.js`. UI: `dist/ui/adventure-views.js`, `cultivate-view.js`, `forge-views.js`, `immortal-guide.js`, `ready-actions.js`. Bằng chứng: `tests/ttpt-live-battle.test.js` và fixture tổng hợp tạo bằng chính commit R22 `876feed5a7ab2fcd8e00513ff536dab3f79fc4d0`.
+- Node xác minh CT-01, CT-02, CT-03, CT-07 và giữ nguyên oracle Beta cố định. Chromium 390 px xác minh CT-01, CT-04, CT-05, CT-19 trên IndexedDB cục bộ. Fixture không phải bản lưu của người chơi. [Ảnh trận trên điện thoại](ttpt-combat-expansion-001/r22-combat-mobile.jpg).

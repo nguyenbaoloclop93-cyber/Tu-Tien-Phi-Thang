@@ -96,7 +96,7 @@ test('source links use the selected gate and delayed preparation cannot target a
   assert.equal(writes,1);assert.equal(another.dao.study,null);
 });
 
-test('combat screen follows the same Beta breakthrough and preparation restrictions',()=>{
+test('combat screen offers validated manual breakthrough during a live fight and retains study and writer gates',()=>{
   const c=make(),ctx={speed:1};c.inventory.herb=3;
   let html=combatView(c,ctx);
   assert.doesNotMatch(html,/Đột phá trong trận/);
@@ -106,8 +106,8 @@ test('combat screen follows the same Beta breakthrough and preparation restricti
   for(const command of ['break','fight:wolf','farmStart'])assert.match(tag(html,command),/disabled/);
   assert.match(html,/Hãy kết thúc bế quan trước/);
   c.dao.study=null;startBattle(c,'wolf',T);html=combatView(c,ctx);
-  assert.match(tag(html,'break'),/disabled/);
-  assert.match(html,/Chờ kết thúc hoạt động/);
+  assert.doesNotMatch(tag(html,'break'),/disabled/);
+  assert.match(html,/Đột phá trong trận/);
   c.battle=null;html=combatView(c,{...ctx,readonly:true});
   for(const command of ['break','train','fight:wolf','farmStart'])assert.match(tag(html,command),/disabled/);
 });

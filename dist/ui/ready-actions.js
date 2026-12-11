@@ -1,7 +1,7 @@
 import {achievedValue, achievements} from '../game/adventure.js';
 import {breakthroughPhase} from '../game/breakthrough-receipts.js';
 import {codexSummary} from '../game/codex.js';
-import {advanceInfo} from '../game/engine.js';
+import {advanceInfo,breakthroughBusy} from '../game/engine.js';
 import {
   DAILY_CHESTS, DAILY_MISSIONS, EXTRA_ACHIEVEMENTS, MAIN_QUESTS, WEEKLY_CHESTS,
   WEEKLY_MISSIONS, ensureMissions, missionCycleSchedule
@@ -42,7 +42,7 @@ export function readyActions(c, {readyActionDots = true, readonly, writerStatus}
     !c.trades.mine && currentJob(c)?.mode !== 'active';
   if (phase.phase === 'stabilize') {
     add('cultivate', 'Có kết quả đột phá cần ổn định', 'breakStabilize');
-  } else if (idle && quote.ready) {
+  } else if (!breakthroughBusy(c) && quote.ready) {
     add('cultivate', 'Đủ điều kiện đột phá', phase.phase === 'attempt' ? 'breakAttempt' : 'break');
   } else if (idle && quote.ascent.available && !quote.ascent.done &&
     (quote.ascent.ready || c.dao.ascension?.active?.realm === quote.ascent.realm)) {

@@ -39,7 +39,7 @@ import {GOODS} from './items.js';
 import {AREAS} from './world.js';
 export {startBattle,foeStats};
 import {nextLevel,levelTitle} from './realm-level.js';
-import {stats} from './stats.js';
+import {stats,hasLiveBattle,refreshBattlePlayer} from './stats.js';
 import {rng as random,log,newJourney} from './adventure.js';
 export {log,stats};
 import {VERSION, SAVE_VERSION, RULES, STAGES, ROOTS, ORIGINS, TALENTS, BODIES, QUALITIES, DIFFICULTIES, ITEMS, MONSTERS, difficulty, qiN} from './data.js';
@@ -165,19 +165,24 @@ export function advanceInfo(c, minGrade = 1) {
   info.blockers=checklist.filter(x=>!x.met);
   return info;
 }
-function assertBreakthroughReady(c,a) {
-  if (c.trades?.mine||currentJob(c)?.mode==='active'||c.battle||c.journey.farm.active||c.dao.study)throw Error('Hãy kết thúc chiến đấu, săn quái hoặc bế quan trước khi đột phá.');
+export function breakthroughBusy(c) {
+  return !!(c.trades?.mine||currentJob(c)?.mode==='active'||c.dao.study||(!hasLiveBattle(c)&&(c.battle||c.journey.farm.active)));
+}
+function assertBreakthroughReady(c,a,{manual=false}={}) {
+  if (breakthroughBusy(c)||(!manual&&c.battle))throw Error('Hãy kết thúc chiến đấu, săn quái hoặc bế quan trước khi đột phá.');
   if (!a.novice && !a.prepared)throw Error('Tĩnh tâm miễn phí 30 giây hoặc hoàn tất một phiên ngộ đạo để chuẩn bị đột phá hoàn mỹ.');
   if (!a.ready)throw Error(a.final?'Đã đạt giới hạn Phàm Giới.':'Chưa đủ điều kiện: '+a.blockers.map(x=>x.label+' ('+x.current+'/'+x.target+') — '+x.source.label).join('; '));
 }
 export function prepareBreakthrough(c,{expectedRevision,minGrade=1},now=Date.now()) {
-  const a=advanceInfo(c,minGrade);assertBreakthroughReady(c,a);
+  const a=advanceInfo(c,minGrade);assertBreakthroughReady(c,a,{manual:true});
   return prepareBreakthroughReceipt(c,a,{expectedRevision,minGrade},now);
 }
 function recordedBreakthrough(c,now,minGrade,request=null) {
-  const a=advanceInfo(c,minGrade);assertBreakthroughReady(c,a);
+  const a=advanceInfo(c,minGrade);assertBreakthroughReady(c,a,{manual:!!request});
   const attempt=beginBreakthroughReceipt(c,a,{now,minGrade,request});
-  return finishBreakthroughReceipt(c,attempt,applyBreakthrough(c,now,a));
+  const success=applyBreakthrough(c,now,a);
+  refreshBattlePlayer(c,now);
+  return finishBreakthroughReceipt(c,attempt,success);
 }
 export function attemptBreakthrough(c,request,now=Date.now()) {
   const replay=replayBreakthroughReceipt(c,request);if(replay)return replay;
@@ -191,14 +196,17 @@ export function breakthrough(c, now = Date.now(), minGrade = 1) {
 function applyBreakthrough(c,now,a) {
   const observedBefore=c.phamGioi?snapshotBreakthrough(c):null;
   const observedResult=success=>{if(observedBefore)recordBreakthroughResult(c,observedBefore,{success,now});return success;};
+  const live=hasLiveBattle(c);
   if (a.novice) {
     const entering=c.stage===0;
     spendNoviceMaterials(c);
     const before=stats(c);
     Object.assign(c,a.next);
     const after=stats(c);
-    c.hp=Math.min(after.hp,c.hp+after.hp-before.hp);
-    c.journey.mp=Math.min(after.mana,c.journey.mp+after.mana-before.mana);
+    if(!live){
+      c.hp=Math.min(after.hp,c.hp+after.hp-before.hp);
+      c.journey.mp=Math.min(after.mana,c.journey.mp+after.mana-before.mana);
+    }
     c.failures=0;
     if(entering)trackMission(c,'breakthrough',1,now);
     log(c,'breakthrough','Đột phá thành công · '+levelTitle(c)+' · đã dùng nguyên liệu khởi đầu.',now);
@@ -209,8 +217,10 @@ function applyBreakthrough(c,now,a) {
     const before = stats(c);
     Object.assign(c, a.next);
     const after = stats(c);
-    c.hp = Math.min(after.hp, c.hp + after.hp - before.hp);
-    c.journey.mp = Math.min(after.mana, c.journey.mp + after.mana - before.mana);
+    if(!live){
+      c.hp = Math.min(after.hp, c.hp + after.hp - before.hp);
+      c.journey.mp = Math.min(after.mana, c.journey.mp + after.mana - before.mana);
+    }
     spendQi(c,a.need);
     c.failures = 0;
     log(c, 'cultivation', levelTitle(c), now);
@@ -227,10 +237,10 @@ function applyBreakthrough(c,now,a) {
     if(c.dao.foundationMode==='steady')c.dao.resolve=Math.min(100,c.dao.resolve+2);
     const area=Object.values(AREAS).find(a=>a.stage===c.stage);
     if(area && previousStage !== c.stage)log(c,'system','Đã mở khu vực '+area.name+'.',now);
-    c.journey.mp=stats(c).mana;
+    if(!live)c.journey.mp=stats(c).mana;
     spendQi(c,a.need);
     c.failures = 0;
-    c.hp = stats(c).hp;
+    if(!live)c.hp=stats(c).hp;
     trackMission(c, 'breakthrough', 1, now);
     log(c, 'breakthrough', 'Đột phá thành công · ' + levelTitle(c), now);
     return observedResult(true)

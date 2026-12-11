@@ -2,7 +2,7 @@ const WELCOME = 'Thiên địa vô tận, tiên đạo vô biên. Từ hôm nay,
 const STEPS = [
   ['Sơ nhập tiên đồ', 'character', '.pagehead', 'Xem cảnh giới, linh căn và các chỉ số chiến đấu của nhân vật. Tổng quan tập hợp lối tắt đến các hoạt động chính.'],
   ['Dẫn khí nhập thể', 'cultivate', '.focuspanel', 'Theo dõi tu vi hiện có và tốc độ hấp thu linh khí tại Thanh Vân Sơn. Khi dừng tu luyện, có thể bật lại ngay ở đây.'],
-  ['Nghịch thiên đột phá', 'cultivate', '.twogrid > section:nth-child(2)', 'Kiểm tra tu vi, vật liệu và các bước chuẩn bị. Kết thúc trận chiến hoặc hoạt động đang khóa đột phá trước khi xác nhận.'],
+  ['Nghịch thiên đột phá', 'cultivate', '.twogrid > section:nth-child(2)', 'Kiểm tra tu vi, vật liệu và các bước chuẩn bị. Khi đủ điều kiện, có thể đột phá trong trận đang hỗ trợ mà giữ nguyên tiến trình giao chiến.'],
   ['Pháp bảo hộ thân', 'equipment', '.equip-tabs', 'Mở một ô trang bị để chọn món phù hợp. Xem yêu cầu cảnh giới và chỉ số trước khi mặc.'],
   ['Trảm yêu trừ ma', 'combat', '.panel', 'Chọn đối thủ vừa sức. Trong trận, theo dõi sinh lực, linh lực và nhật ký lượt.'],
   ['Tầm bảo thiên hạ', 'bag', '.panel', 'Lọc hành trang theo nhóm, mở chi tiết vật phẩm để kiểm tra công dụng và các thao tác có thể thực hiện.'],
