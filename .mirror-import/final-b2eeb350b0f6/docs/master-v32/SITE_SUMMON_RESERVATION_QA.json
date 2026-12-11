@@ -1,0 +1,23 @@
+{
+  "task_id": "SITE-R4-SUMMON-RESERVATION-01",
+  "spec_ids": ["R4-04-17"],
+  "base_sha": "78370c40b8357c69716cdc3082459953cfe67a97",
+  "source_binding": "Containing component commit and exact file hashes",
+  "status": "VERIFIED",
+  "verification_scope": "Bounded component; full integrated release gates pending",
+  "runtime": {"path": "dist/game/site-master/skill-combat.js", "sha256": "856bf06225c175a8101272f14317521127862dcd78bb504d80fb209330c9e48a"},
+  "tests": {
+    "path": "tests/site-summon-reservation.test.js",
+    "sha256": "6c27d125b5804d7c6588ea3b19a4da56ae33f89968b42771969f72d68e495871",
+    "exact_base": {"tests": 8, "pass": 1, "fail": 7},
+    "affected_candidate": {"tests": 49, "pass": 49, "fail": 0, "skipped": 0},
+    "baseline_log_sha256": "fb69be8fb0e99851a2d0d857c079051bad81a08c1afea357d47c76d46637629f",
+    "candidate_log_sha256": "9c819ceb75bfc4a095c1fb5a52a7f2536705a90deab5135d15d5913d07e7799b"
+  },
+  "syntax": "PASS",
+  "diff_check": "PASS",
+  "limits": {"global_summon_entries": 8, "friendly_living": 20, "hostile_living": "frozen capSnapshot, at most20"},
+  "compatibility": {"saveVersion": 8, "DB": "DB3", "serialized_fields_added": false, "reader_changed": false, "historical_over_lower_cap_preserved": true},
+  "full_integration_gate": "PENDING",
+  "browser_gate": "PENDING"
+}

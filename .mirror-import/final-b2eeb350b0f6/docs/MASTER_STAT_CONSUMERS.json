@@ -1,0 +1,4122 @@
+{
+  "version": 1,
+  "specSha256": "e96ecbca2bb163e13518a47d82218a4badefacf3296c432dd7e62277dfe4424f",
+  "count": 300,
+  "directCombatOutputProbeIds": 171,
+  "rows": [
+    {
+      "ordinal": 1,
+      "id": "hp",
+      "name": "Sinh mệnh",
+      "unit": "điểm",
+      "proposedTarget": "hp",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 2,
+      "id": "mana",
+      "name": "Linh lực",
+      "unit": "điểm",
+      "proposedTarget": "mana",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 3,
+      "id": "atk",
+      "name": "Công kích",
+      "unit": "điểm",
+      "proposedTarget": "atk",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 4,
+      "id": "def",
+      "name": "Phòng ngự",
+      "unit": "điểm",
+      "proposedTarget": "def",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 5,
+      "id": "physique",
+      "name": "Thể phách",
+      "unit": "%",
+      "proposedTarget": "hp",
+      "consumerFiles": [
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "STAT_DERIVATIONS / resolveCharacterStats",
+      "semantics": "derived base-stat DAG; same target summed before cap"
+    },
+    {
+      "ordinal": 6,
+      "id": "constitution",
+      "name": "Căn cốt",
+      "unit": "%",
+      "proposedTarget": "def",
+      "consumerFiles": [
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "STAT_DERIVATIONS / resolveCharacterStats",
+      "semantics": "derived base-stat DAG; same target summed before cap"
+    },
+    {
+      "ordinal": 7,
+      "id": "perception",
+      "name": "Thần thức",
+      "unit": "%",
+      "proposedTarget": "accuracy",
+      "consumerFiles": [
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "STAT_DERIVATIONS / resolveCharacterStats",
+      "semantics": "derived base-stat DAG; same target summed before cap"
+    },
+    {
+      "ordinal": 8,
+      "id": "soul_power",
+      "name": "Hồn lực",
+      "unit": "%",
+      "proposedTarget": "soul_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 9,
+      "id": "agility",
+      "name": "Thân pháp",
+      "unit": "%",
+      "proposedTarget": "speed",
+      "consumerFiles": [
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "STAT_DERIVATIONS / resolveCharacterStats",
+      "semantics": "derived base-stat DAG; same target summed before cap"
+    },
+    {
+      "ordinal": 10,
+      "id": "insight",
+      "name": "Ngộ tính",
+      "unit": "%",
+      "proposedTarget": "mastery_xp",
+      "consumerFiles": [
+        "dist/game/dao-time.js",
+        "dist/game/dao-play.js",
+        "dist/game/site-master/skill-state.js"
+      ],
+      "entrypoints": "tickIdleDao / addXp / grantMasterSkillXp",
+      "semantics": "mastery or study XP, no direct LC"
+    },
+    {
+      "ordinal": 11,
+      "id": "root_affinity",
+      "name": "Linh căn",
+      "unit": "%",
+      "proposedTarget": "qi_gain",
+      "consumerFiles": [
+        "dist/game/engine.js"
+      ],
+      "entrypoints": "cultivation rate and advance scheduler",
+      "semantics": "fixed Qi seed, temporal modifier boundary"
+    },
+    {
+      "ordinal": 12,
+      "id": "luck",
+      "name": "Khí vận",
+      "unit": "điểm %",
+      "proposedTarget": "eligible_event",
+      "consumerFiles": [
+        "dist/game/combat.js",
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "grant / chooseQuality / finish",
+      "semantics": "existing reward or discovery draw; no extra reward multiplier when zero"
+    },
+    {
+      "ordinal": 13,
+      "id": "physical_atk",
+      "name": "Vật lý công kích",
+      "unit": "%",
+      "proposedTarget": "physical_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 14,
+      "id": "magic_atk",
+      "name": "Pháp thuật công kích",
+      "unit": "%",
+      "proposedTarget": "magic_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 15,
+      "id": "soul_atk",
+      "name": "Linh hồn công kích",
+      "unit": "%",
+      "proposedTarget": "soul_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 16,
+      "id": "crit",
+      "name": "Tỷ lệ bạo kích",
+      "unit": "%",
+      "proposedTarget": "crit",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 17,
+      "id": "crit_damage",
+      "name": "Sát thương bạo kích",
+      "unit": "lần",
+      "proposedTarget": "crit_damage",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 18,
+      "id": "accuracy",
+      "name": "Chính xác",
+      "unit": "%",
+      "proposedTarget": "hit",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 19,
+      "id": "pierce",
+      "name": "Xuyên giáp",
+      "unit": "%",
+      "proposedTarget": "physical_def",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 20,
+      "id": "magic_pierce",
+      "name": "Xuyên pháp phòng",
+      "unit": "%",
+      "proposedTarget": "magic_def",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 21,
+      "id": "soul_pierce",
+      "name": "Xuyên hồn phòng",
+      "unit": "%",
+      "proposedTarget": "soul_def",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 22,
+      "id": "final_damage",
+      "name": "Sát thương cuối",
+      "unit": "%",
+      "proposedTarget": "damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 23,
+      "id": "combo_damage",
+      "name": "Sát thương liên kích",
+      "unit": "%",
+      "proposedTarget": "combo_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 24,
+      "id": "counter_damage",
+      "name": "Sát thương phản kích",
+      "unit": "%",
+      "proposedTarget": "counter_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 25,
+      "id": "followup_damage",
+      "name": "Sát thương truy kích",
+      "unit": "%",
+      "proposedTarget": "followup_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 26,
+      "id": "aoe_damage",
+      "name": "Sát thương diện rộng",
+      "unit": "%",
+      "proposedTarget": "aoe_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 27,
+      "id": "single_damage",
+      "name": "Sát thương đơn mục tiêu",
+      "unit": "%",
+      "proposedTarget": "single_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 28,
+      "id": "boss_damage",
+      "name": "Sát thương Boss",
+      "unit": "%",
+      "proposedTarget": "boss_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 29,
+      "id": "dot_damage",
+      "name": "Sát thương duy trì",
+      "unit": "%",
+      "proposedTarget": "dot_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 30,
+      "id": "execute_damage",
+      "name": "Sát thương kết liễu",
+      "unit": "%",
+      "proposedTarget": "execute_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 31,
+      "id": "physical_def",
+      "name": "Vật lý phòng ngự",
+      "unit": "%",
+      "proposedTarget": "physical_def",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 32,
+      "id": "magic_def",
+      "name": "Pháp thuật phòng ngự",
+      "unit": "%",
+      "proposedTarget": "magic_def",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 33,
+      "id": "soul_def",
+      "name": "Linh hồn phòng ngự",
+      "unit": "%",
+      "proposedTarget": "soul_def",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 34,
+      "id": "dodge",
+      "name": "Né tránh",
+      "unit": "%",
+      "proposedTarget": "hit",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 35,
+      "id": "block",
+      "name": "Đỡ đòn",
+      "unit": "điểm %",
+      "proposedTarget": "block",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 36,
+      "id": "block_strength",
+      "name": "Hiệu quả đỡ đòn",
+      "unit": "%",
+      "proposedTarget": "block_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 37,
+      "id": "crit_resist",
+      "name": "Kháng bạo kích",
+      "unit": "%",
+      "proposedTarget": "crit",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 38,
+      "id": "crit_reduction",
+      "name": "Giảm sát thương bạo kích",
+      "unit": "%",
+      "proposedTarget": "crit_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 39,
+      "id": "resist",
+      "name": "Giảm sát thương cuối",
+      "unit": "%",
+      "proposedTarget": "damage",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 40,
+      "id": "physical_reduction",
+      "name": "Giảm sát thương vật lý",
+      "unit": "%",
+      "proposedTarget": "physical_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 41,
+      "id": "magic_reduction",
+      "name": "Giảm sát thương pháp thuật",
+      "unit": "%",
+      "proposedTarget": "magic_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 42,
+      "id": "soul_reduction",
+      "name": "Giảm sát thương linh hồn",
+      "unit": "%",
+      "proposedTarget": "soul_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 43,
+      "id": "pierce_resist",
+      "name": "Kháng xuyên giáp",
+      "unit": "%",
+      "proposedTarget": "pierce",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 44,
+      "id": "magic_pierce_resist",
+      "name": "Kháng xuyên pháp phòng",
+      "unit": "%",
+      "proposedTarget": "magic_pierce",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 45,
+      "id": "soul_pierce_resist",
+      "name": "Kháng xuyên hồn phòng",
+      "unit": "%",
+      "proposedTarget": "soul_pierce",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 46,
+      "id": "boss_reduction",
+      "name": "Giảm sát thương Boss",
+      "unit": "%",
+      "proposedTarget": "boss_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 47,
+      "id": "dot_reduction",
+      "name": "Giảm sát thương duy trì",
+      "unit": "%",
+      "proposedTarget": "dot_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 48,
+      "id": "execute_resist",
+      "name": "Kháng kết liễu",
+      "unit": "%",
+      "proposedTarget": "execute_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 49,
+      "id": "regen",
+      "name": "Hồi phục sinh mệnh",
+      "unit": "legacy (chưa xác minh)",
+      "proposedTarget": "hp",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 50,
+      "id": "mana_regen",
+      "name": "Hồi phục linh lực",
+      "unit": "% tối đa",
+      "proposedTarget": "mana",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 51,
+      "id": "physical_leech",
+      "name": "Hút máu vật lý",
+      "unit": "% sát thương",
+      "proposedTarget": "physical_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 52,
+      "id": "magic_leech",
+      "name": "Hút máu pháp thuật",
+      "unit": "% sát thương",
+      "proposedTarget": "magic_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 53,
+      "id": "kill_heal",
+      "name": "Hồi máu khi tiêu diệt",
+      "unit": "% tối đa",
+      "proposedTarget": "kill_hp",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 54,
+      "id": "kill_mana",
+      "name": "Hồi linh lực khi tiêu diệt",
+      "unit": "% tối đa",
+      "proposedTarget": "kill_mana",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 55,
+      "id": "heal_power",
+      "name": "Hiệu quả trị liệu",
+      "unit": "%",
+      "proposedTarget": "heal",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 56,
+      "id": "heal_received",
+      "name": "Hiệu quả nhận trị liệu",
+      "unit": "%",
+      "proposedTarget": "heal_received",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 57,
+      "id": "shield_power",
+      "name": "Hiệu quả hộ thuẫn",
+      "unit": "%",
+      "proposedTarget": "shield",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 58,
+      "id": "shield_duration",
+      "name": "Thời gian hộ thuẫn",
+      "unit": "%",
+      "proposedTarget": "shield_duration",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 59,
+      "id": "hit_heal",
+      "name": "Hồi phục khi bị đánh",
+      "unit": "% tối đa",
+      "proposedTarget": "hit_hp",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 60,
+      "id": "revive_hp",
+      "name": "Sinh mệnh hồi sinh",
+      "unit": "% tối đa",
+      "proposedTarget": "revive_hp",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 61,
+      "id": "cast_speed",
+      "name": "Tốc độ thi triển",
+      "unit": "%",
+      "proposedTarget": "cast_speed",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 62,
+      "id": "cooldown_reduction",
+      "name": "Giảm hồi chiêu",
+      "unit": "%",
+      "proposedTarget": "cooldown",
+      "consumerFiles": [
+        "dist/game/site-master/skill-state.js"
+      ],
+      "entrypoints": "trainedMasterSkill",
+      "semantics": "CDR cap 40%, resource saving cap 30%"
+    },
+    {
+      "ordinal": 63,
+      "id": "mana_cost",
+      "name": "Giảm tiêu hao linh lực",
+      "unit": "%",
+      "proposedTarget": "mana_cost",
+      "consumerFiles": [
+        "dist/game/site-master/skill-state.js"
+      ],
+      "entrypoints": "trainedMasterSkill",
+      "semantics": "CDR cap 40%, resource saving cap 30%"
+    },
+    {
+      "ordinal": 64,
+      "id": "active_power",
+      "name": "Cường hóa kỹ năng chủ động",
+      "unit": "%",
+      "proposedTarget": "active_effect",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 65,
+      "id": "passive_power",
+      "name": "Cường hóa kỹ năng bị động",
+      "unit": "%",
+      "proposedTarget": "passive_effect",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 66,
+      "id": "ultimate_power",
+      "name": "Cường hóa tuyệt kỹ",
+      "unit": "%",
+      "proposedTarget": "ultimate_effect",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 67,
+      "id": "buff_power",
+      "name": "Hiệu quả buff",
+      "unit": "%",
+      "proposedTarget": "buff_effect",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 68,
+      "id": "buff_duration",
+      "name": "Thời gian buff",
+      "unit": "%",
+      "proposedTarget": "buff_duration",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 69,
+      "id": "debuff_power",
+      "name": "Hiệu quả debuff",
+      "unit": "%",
+      "proposedTarget": "debuff_effect",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 70,
+      "id": "debuff_duration",
+      "name": "Thời gian debuff",
+      "unit": "%",
+      "proposedTarget": "debuff_duration",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 71,
+      "id": "link_power",
+      "name": "Cường hóa liên kích",
+      "unit": "%",
+      "proposedTarget": "link_effect",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 72,
+      "id": "ultimate_charge",
+      "name": "Tốc độ tích tụ năng lượng tuyệt kỹ",
+      "unit": "%",
+      "proposedTarget": "ultimate_charge",
+      "consumerFiles": [
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/site-master/combat-stats.js"
+      ],
+      "entrypoints": "masterOwnerActions / usable / cast / masterPulse",
+      "semantics": "real ultimate-charge pool and consumption"
+    },
+    {
+      "ordinal": 73,
+      "id": "rate",
+      "name": "Tốc độ tu luyện",
+      "unit": "qi nội bộ/giây",
+      "proposedTarget": "qi_gain",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 74,
+      "id": "absorb",
+      "name": "Hiệu suất hấp thụ linh khí",
+      "unit": "%",
+      "proposedTarget": "qi_gain",
+      "consumerFiles": [
+        "dist/game/engine.js"
+      ],
+      "entrypoints": "cultivation rate and advance scheduler",
+      "semantics": "fixed Qi seed, temporal modifier boundary"
+    },
+    {
+      "ordinal": 75,
+      "id": "qi_crit",
+      "name": "Bạo kích tu vi",
+      "unit": "%",
+      "proposedTarget": "qi_crit",
+      "consumerFiles": [
+        "dist/game/engine.js"
+      ],
+      "entrypoints": "cultivation rate and advance scheduler",
+      "semantics": "fixed Qi seed, temporal modifier boundary"
+    },
+    {
+      "ordinal": 76,
+      "id": "qi_crit_mult",
+      "name": "Hệ số bạo kích tu vi",
+      "unit": "lần",
+      "proposedTarget": "qi_crit_mult",
+      "consumerFiles": [
+        "dist/game/engine.js"
+      ],
+      "entrypoints": "cultivation rate and advance scheduler",
+      "semantics": "fixed Qi seed, temporal modifier boundary"
+    },
+    {
+      "ordinal": 77,
+      "id": "break_chance",
+      "name": "Tỷ lệ đột phá",
+      "unit": "điểm %",
+      "proposedTarget": "break_chance",
+      "consumerFiles": [
+        "dist/game/breakthrough-rules.js",
+        "dist/game/engine.js"
+      ],
+      "entrypoints": "breakthrough quote and resolution",
+      "semantics": "resource/chance progression consumer"
+    },
+    {
+      "ordinal": 78,
+      "id": "break_cost",
+      "name": "Giảm tiêu hao đột phá",
+      "unit": "%",
+      "proposedTarget": "break_cost",
+      "consumerFiles": [
+        "dist/game/breakthrough-rules.js",
+        "dist/game/engine.js"
+      ],
+      "entrypoints": "breakthrough quote and resolution",
+      "semantics": "resource/chance progression consumer"
+    },
+    {
+      "ordinal": 79,
+      "id": "heart_resist",
+      "name": "Kháng tâm ma",
+      "unit": "%",
+      "proposedTarget": "heart_penalty",
+      "consumerFiles": [
+        "dist/game/breakthrough-rules.js",
+        "dist/game/engine.js"
+      ],
+      "entrypoints": "breakthrough quote and resolution",
+      "semantics": "resource/chance progression consumer"
+    },
+    {
+      "ordinal": 80,
+      "id": "tribulation_resist",
+      "name": "Kháng thiên kiếp",
+      "unit": "%",
+      "proposedTarget": "tribulation_damage",
+      "consumerFiles": [
+        "dist/game/ascension-trials.js"
+      ],
+      "entrypoints": "tribulation resolution",
+      "semantics": "existing ascension penalty consumer"
+    },
+    {
+      "ordinal": 81,
+      "id": "comprehension",
+      "name": "Hiệu suất lĩnh ngộ",
+      "unit": "%",
+      "proposedTarget": "mastery_xp",
+      "consumerFiles": [
+        "dist/game/dao-time.js",
+        "dist/game/dao-play.js",
+        "dist/game/site-master/skill-state.js"
+      ],
+      "entrypoints": "tickIdleDao / addXp / grantMasterSkillXp",
+      "semantics": "mastery or study XP, no direct LC"
+    },
+    {
+      "ordinal": 82,
+      "id": "offline_eff",
+      "name": "Hiệu suất tu luyện offline",
+      "unit": "%",
+      "proposedTarget": "offline_qi",
+      "consumerFiles": [
+        "dist/game/engine.js"
+      ],
+      "entrypoints": "cultivation rate and advance scheduler",
+      "semantics": "fixed Qi seed, temporal modifier boundary"
+    },
+    {
+      "ordinal": 83,
+      "id": "pill_power",
+      "name": "Hiệu quả đan dược tu luyện",
+      "unit": "%",
+      "proposedTarget": "pill_qi",
+      "consumerFiles": [
+        "dist/game/cultivation-pills.js"
+      ],
+      "entrypoints": "previewCultivationPill / pill application",
+      "semantics": "fixed Qi bonus bounded to +30%, no realm/level shortcut"
+    },
+    {
+      "ordinal": 84,
+      "id": "detox",
+      "name": "Tốc độ thanh trừ đan độc",
+      "unit": "%",
+      "proposedTarget": "detox_rate",
+      "consumerFiles": [
+        "dist/game/trades/time.js"
+      ],
+      "entrypoints": "tickTrades",
+      "semantics": "time/carry-based poison recovery"
+    },
+    {
+      "ordinal": 85,
+      "id": "beast_atk",
+      "name": "Thú lực",
+      "unit": "điểm",
+      "proposedTarget": "beast_atk",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 86,
+      "id": "beast_hp",
+      "name": "Thú thể",
+      "unit": "điểm",
+      "proposedTarget": "beast_hp",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 87,
+      "id": "beast_def",
+      "name": "Thú giáp",
+      "unit": "điểm",
+      "proposedTarget": "beast_def",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 88,
+      "id": "beast_speed",
+      "name": "Thú tốc",
+      "unit": "điểm",
+      "proposedTarget": "beast_speed",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 89,
+      "id": "beast_blood",
+      "name": "Huyết mạch",
+      "unit": "%",
+      "proposedTarget": "beast_damage",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 90,
+      "id": "purity",
+      "name": "Độ thuần huyết",
+      "unit": "%",
+      "proposedTarget": "blood_unlock",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 91,
+      "id": "beast_intellect",
+      "name": "Linh trí",
+      "unit": "%",
+      "proposedTarget": "beast_skill",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 92,
+      "id": "bond",
+      "name": "Độ thân mật",
+      "unit": "%",
+      "proposedTarget": "beast_link",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 93,
+      "id": "beast_skill",
+      "name": "Cường hóa thú kỹ",
+      "unit": "%",
+      "proposedTarget": "beast_skill",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 94,
+      "id": "beast_evolve",
+      "name": "Hiệu quả tiến hóa",
+      "unit": "%",
+      "proposedTarget": "beast_evolve_xp",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 95,
+      "id": "beast_feed",
+      "name": "Hiệu quả nuôi dưỡng",
+      "unit": "%",
+      "proposedTarget": "beast_xp",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 96,
+      "id": "beast_link",
+      "name": "Hiệu quả phối hợp chiến đấu",
+      "unit": "%",
+      "proposedTarget": "beast_link",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 97,
+      "id": "puppet_atk",
+      "name": "Cơ quan công kích",
+      "unit": "điểm",
+      "proposedTarget": "puppet_atk",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 98,
+      "id": "puppet_def",
+      "name": "Cơ quan phòng ngự",
+      "unit": "điểm",
+      "proposedTarget": "puppet_def",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 99,
+      "id": "durability",
+      "name": "Độ bền tối đa",
+      "unit": "điểm",
+      "proposedTarget": "puppet_hp",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 100,
+      "id": "puppet_energy",
+      "name": "Linh năng tối đa",
+      "unit": "điểm",
+      "proposedTarget": "puppet_energy",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 101,
+      "id": "puppet_regen",
+      "name": "Hồi phục linh năng",
+      "unit": "% tối đa",
+      "proposedTarget": "puppet_energy",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 102,
+      "id": "puppet_cost",
+      "name": "Hiệu suất tiêu hao linh năng",
+      "unit": "%",
+      "proposedTarget": "puppet_cost",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 103,
+      "id": "mechanism",
+      "name": "Hiệu quả cơ quan",
+      "unit": "%",
+      "proposedTarget": "puppet_skill",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 104,
+      "id": "puppet_speed",
+      "name": "Tốc độ vận hành",
+      "unit": "điểm",
+      "proposedTarget": "puppet_speed",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 105,
+      "id": "repair",
+      "name": "Hiệu quả sửa chữa",
+      "unit": "%",
+      "proposedTarget": "repair_amount",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 106,
+      "id": "stability",
+      "name": "Độ ổn định vận hành",
+      "unit": "%",
+      "proposedTarget": "malfunction",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 107,
+      "id": "spirit_atk",
+      "name": "Chiến hồn",
+      "unit": "điểm",
+      "proposedTarget": "spirit_atk",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 108,
+      "id": "spirit_def",
+      "name": "Linh phách",
+      "unit": "điểm",
+      "proposedTarget": "spirit_def",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 109,
+      "id": "spirit_hp",
+      "name": "Hồn thể",
+      "unit": "điểm",
+      "proposedTarget": "spirit_hp",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 110,
+      "id": "spirit_speed",
+      "name": "Hồn tốc",
+      "unit": "điểm",
+      "proposedTarget": "spirit_speed",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 111,
+      "id": "spirit_energy",
+      "name": "Hồn lực tối đa",
+      "unit": "điểm",
+      "proposedTarget": "spirit_energy",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 112,
+      "id": "spirit_regen",
+      "name": "Hồi phục hồn lực",
+      "unit": "% tối đa",
+      "proposedTarget": "spirit_energy",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 113,
+      "id": "spirit_skill",
+      "name": "Cường hóa hồn kỹ",
+      "unit": "%",
+      "proposedTarget": "spirit_skill",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 114,
+      "id": "spirit_link",
+      "name": "Hiệu quả cộng hưởng",
+      "unit": "%",
+      "proposedTarget": "spirit_link",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 115,
+      "id": "spirit_feed",
+      "name": "Hiệu quả dưỡng hồn",
+      "unit": "%",
+      "proposedTarget": "spirit_xp",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 116,
+      "id": "spirit_awaken",
+      "name": "Hiệu quả thức tỉnh",
+      "unit": "%",
+      "proposedTarget": "spirit_awaken_xp",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 117,
+      "id": "relic_power",
+      "name": "Bảo lực",
+      "unit": "%",
+      "proposedTarget": "relic_effect",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 118,
+      "id": "relic_intellect",
+      "name": "Linh tính",
+      "unit": "%",
+      "proposedTarget": "relic_skill",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 119,
+      "id": "relic_effect",
+      "name": "Hiệu quả kích hoạt",
+      "unit": "%",
+      "proposedTarget": "relic_effect",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 120,
+      "id": "relic_proc",
+      "name": "Tỷ lệ kích hoạt",
+      "unit": "điểm %",
+      "proposedTarget": "relic_proc",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "decide",
+      "semantics": "artifact echo: chance, eight-second cooldown, root guard"
+    },
+    {
+      "ordinal": 121,
+      "id": "relic_charge",
+      "name": "Tốc độ tích tụ bảo lực",
+      "unit": "%",
+      "proposedTarget": "relic_charge",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 122,
+      "id": "relic_cd",
+      "name": "Giảm hồi chiêu pháp bảo",
+      "unit": "%",
+      "proposedTarget": "relic_cd",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 123,
+      "id": "relic_spirit",
+      "name": "Hiệu quả khí linh",
+      "unit": "%",
+      "proposedTarget": "relic_spirit",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 124,
+      "id": "relic_bond",
+      "name": "Hiệu quả bản mệnh",
+      "unit": "%",
+      "proposedTarget": "relic_bond",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 125,
+      "id": "array_power",
+      "name": "Trận lực",
+      "unit": "%",
+      "proposedTarget": "array_damage",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 126,
+      "id": "array_def",
+      "name": "Trận phòng",
+      "unit": "%",
+      "proposedTarget": "array_shield",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 127,
+      "id": "array_stability",
+      "name": "Độ ổn định trận pháp",
+      "unit": "%",
+      "proposedTarget": "array_interrupt",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 128,
+      "id": "array_energy",
+      "name": "Năng lượng trận pháp",
+      "unit": "điểm",
+      "proposedTarget": "array_energy",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 129,
+      "id": "array_setup",
+      "name": "Tốc độ bố trận",
+      "unit": "%",
+      "proposedTarget": "array_setup_speed",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 130,
+      "id": "array_duration",
+      "name": "Thời gian duy trì",
+      "unit": "%",
+      "proposedTarget": "array_duration",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 131,
+      "id": "array_core",
+      "name": "Hiệu quả trận nhãn",
+      "unit": "%",
+      "proposedTarget": "array_effect",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 132,
+      "id": "array_link",
+      "name": "Hiệu quả cộng hưởng trận",
+      "unit": "%",
+      "proposedTarget": "array_link",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "ownerSupportProfile / ownerCombatTriggers / ownerTriggerQuote / applyOwnerStats",
+      "semantics": "owner stat, real resource, skill, growth or progression quote"
+    },
+    {
+      "ordinal": 133,
+      "id": "pill_success",
+      "name": "Thành công luyện đan",
+      "unit": "điểm %",
+      "proposedTarget": "pill_success",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 134,
+      "id": "pill_quality",
+      "name": "Chất lượng luyện đan",
+      "unit": "điểm %",
+      "proposedTarget": "pill_quality",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 135,
+      "id": "forge_success",
+      "name": "Thành công luyện khí",
+      "unit": "điểm %",
+      "proposedTarget": "forge_success",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 136,
+      "id": "forge_quality",
+      "name": "Chất lượng luyện khí",
+      "unit": "điểm %",
+      "proposedTarget": "forge_quality",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 137,
+      "id": "talisman_success",
+      "name": "Thành công chế phù",
+      "unit": "điểm %",
+      "proposedTarget": "talisman_success",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 138,
+      "id": "talisman_quality",
+      "name": "Chất lượng chế phù",
+      "unit": "điểm %",
+      "proposedTarget": "talisman_quality",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 139,
+      "id": "puppet_success",
+      "name": "Thành công chế tạo khôi lỗi",
+      "unit": "điểm %",
+      "proposedTarget": "puppet_success",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 140,
+      "id": "puppet_quality",
+      "name": "Chất lượng chế tạo khôi lỗi",
+      "unit": "điểm %",
+      "proposedTarget": "puppet_quality",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 141,
+      "id": "farm_yield",
+      "name": "Năng suất linh điền",
+      "unit": "%",
+      "proposedTarget": "farm_yield",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 142,
+      "id": "farm_speed",
+      "name": "Tốc độ sinh trưởng",
+      "unit": "%",
+      "proposedTarget": "farm_speed",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 143,
+      "id": "mine_yield",
+      "name": "Hiệu suất khai khoáng",
+      "unit": "%",
+      "proposedTarget": "mine_yield",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 144,
+      "id": "gather_yield",
+      "name": "Hiệu suất thu thập",
+      "unit": "%",
+      "proposedTarget": "gather_yield",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 145,
+      "id": "craft_speed",
+      "name": "Tốc độ sản xuất",
+      "unit": "%",
+      "proposedTarget": "craft_speed",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 146,
+      "id": "material_save",
+      "name": "Tiết kiệm nguyên liệu",
+      "unit": "%",
+      "proposedTarget": "material_cost",
+      "consumerFiles": [
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/production.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "professionBonus / production preview and settlement / gather",
+      "semantics": "positive-time production/gather batch consumer"
+    },
+    {
+      "ordinal": 147,
+      "id": "stone_gain",
+      "name": "Tăng linh thạch nhận được",
+      "unit": "%",
+      "proposedTarget": "stone_reward",
+      "consumerFiles": [
+        "dist/game/combat.js",
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "grant / chooseQuality / finish",
+      "semantics": "existing reward or discovery draw; no extra reward multiplier when zero"
+    },
+    {
+      "ordinal": 148,
+      "id": "xp_gain",
+      "name": "Tăng kinh nghiệm nhận được",
+      "unit": "%",
+      "proposedTarget": "xp_reward",
+      "consumerFiles": [
+        "dist/game/trades/state.js",
+        "dist/game/site-master/skill-state.js"
+      ],
+      "entrypoints": "awardXP / grantMasterSkillXp",
+      "semantics": "real profession or skill XP; no direct LC"
+    },
+    {
+      "ordinal": 149,
+      "id": "drop_rate",
+      "name": "Tăng tỷ lệ rơi vật phẩm",
+      "unit": "điểm %",
+      "proposedTarget": "drop_roll",
+      "consumerFiles": [
+        "dist/game/combat.js",
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "grant / chooseQuality / finish",
+      "semantics": "existing reward or discovery draw; no extra reward multiplier when zero"
+    },
+    {
+      "ordinal": 150,
+      "id": "rare_rate",
+      "name": "Tăng tỷ lệ vật phẩm hiếm",
+      "unit": "điểm %",
+      "proposedTarget": "rare_roll",
+      "consumerFiles": [
+        "dist/game/combat.js",
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "grant / chooseQuality / finish",
+      "semantics": "existing reward or discovery draw; no extra reward multiplier when zero"
+    },
+    {
+      "ordinal": 151,
+      "id": "explore",
+      "name": "Hiệu suất thám hiểm",
+      "unit": "%",
+      "proposedTarget": "explore_reward",
+      "consumerFiles": [
+        "dist/game/combat.js",
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/land.js"
+      ],
+      "entrypoints": "grant / chooseQuality / finish",
+      "semantics": "existing reward or discovery draw; no extra reward multiplier when zero"
+    },
+    {
+      "ordinal": 152,
+      "id": "mission",
+      "name": "Hiệu suất nhiệm vụ",
+      "unit": "%",
+      "proposedTarget": "mission_reward",
+      "consumerFiles": [
+        "dist/game/site-master/mission-rewards.js"
+      ],
+      "entrypoints": "missionReward",
+      "semantics": "daily/weekly/story/campaign/trial once-only reward"
+    },
+    {
+      "ordinal": 153,
+      "id": "salvage",
+      "name": "Hiệu suất phân giải",
+      "unit": "%",
+      "proposedTarget": "salvage_yield",
+      "consumerFiles": [
+        "dist/game/equipment.js",
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/market.js"
+      ],
+      "entrypoints": "salvageYield / upgradeDiscount / market quote",
+      "semantics": "canonical material yield, fee or buy/sell quote"
+    },
+    {
+      "ordinal": 154,
+      "id": "recycle",
+      "name": "Hiệu suất tái chế",
+      "unit": "%",
+      "proposedTarget": "recycle_yield",
+      "consumerFiles": [
+        "dist/game/equipment.js",
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/market.js"
+      ],
+      "entrypoints": "salvageYield / upgradeDiscount / market quote",
+      "semantics": "canonical material yield, fee or buy/sell quote"
+    },
+    {
+      "ordinal": 155,
+      "id": "upgrade_cost",
+      "name": "Giảm chi phí nâng cấp",
+      "unit": "%",
+      "proposedTarget": "upgrade_cost",
+      "consumerFiles": [
+        "dist/game/equipment.js",
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/market.js"
+      ],
+      "entrypoints": "salvageYield / upgradeDiscount / market quote",
+      "semantics": "canonical material yield, fee or buy/sell quote"
+    },
+    {
+      "ordinal": 156,
+      "id": "trade",
+      "name": "Hiệu suất giao dịch",
+      "unit": "%",
+      "proposedTarget": "trade_fee_discount",
+      "consumerFiles": [
+        "dist/game/equipment.js",
+        "dist/game/site-master/economy.js",
+        "dist/game/trades/market.js"
+      ],
+      "entrypoints": "salvageYield / upgradeDiscount / market quote",
+      "semantics": "canonical material yield, fee or buy/sell quote"
+    },
+    {
+      "ordinal": 157,
+      "id": "speed",
+      "name": "Tốc độ hành động",
+      "unit": "điểm",
+      "proposedTarget": "speed",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 158,
+      "id": "combo_chance",
+      "name": "Tỷ lệ liên kích",
+      "unit": "điểm %",
+      "proposedTarget": "combo_proc",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "strike",
+      "semantics": "bounded proc, opposing resistance or nonrecursive support transfer"
+    },
+    {
+      "ordinal": 159,
+      "id": "counter_chance",
+      "name": "Tỷ lệ phản kích",
+      "unit": "điểm %",
+      "proposedTarget": "counter_proc",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "strike",
+      "semantics": "bounded proc, opposing resistance or nonrecursive support transfer"
+    },
+    {
+      "ordinal": 160,
+      "id": "followup_chance",
+      "name": "Tỷ lệ truy kích",
+      "unit": "điểm %",
+      "proposedTarget": "followup_proc",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "strike",
+      "semantics": "bounded proc, opposing resistance or nonrecursive support transfer"
+    },
+    {
+      "ordinal": 161,
+      "id": "team_support",
+      "name": "Hiệu quả hỗ trợ đồng đội",
+      "unit": "%",
+      "proposedTarget": "ally_buff",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 162,
+      "id": "team_guard",
+      "name": "Hiệu quả bảo vệ đồng đội",
+      "unit": "%",
+      "proposedTarget": "ally_shield",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 163,
+      "id": "team_link",
+      "name": "Hiệu quả phối hợp đội hình",
+      "unit": "%",
+      "proposedTarget": "team_link",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 164,
+      "id": "interrupt_resist",
+      "name": "Kháng gián đoạn",
+      "unit": "%",
+      "proposedTarget": "interrupt",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 165,
+      "id": "sword_qi",
+      "name": "Kiếm khí",
+      "unit": "%",
+      "proposedTarget": "sword_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 166,
+      "id": "sword_intent",
+      "name": "Kiếm ý",
+      "unit": "%",
+      "proposedTarget": "sword_crit_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 167,
+      "id": "sword_momentum",
+      "name": "Kiếm thế",
+      "unit": "%",
+      "proposedTarget": "sword_combo",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 168,
+      "id": "sword_heart",
+      "name": "Kiếm tâm",
+      "unit": "%",
+      "proposedTarget": "sword_interrupt",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 169,
+      "id": "sword_domain",
+      "name": "Kiếm vực",
+      "unit": "%",
+      "proposedTarget": "sword_domain_effect",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 170,
+      "id": "sword_speed",
+      "name": "Kiếm tốc",
+      "unit": "%",
+      "proposedTarget": "sword_cast_speed",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 171,
+      "id": "sword_pressure",
+      "name": "Kiếm uy",
+      "unit": "%",
+      "proposedTarget": "sword_debuff",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 172,
+      "id": "sword_skill",
+      "name": "Kiếm kỹ",
+      "unit": "%",
+      "proposedTarget": "sword_skill",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 173,
+      "id": "sword_pierce",
+      "name": "Phá kiếm phòng",
+      "unit": "%",
+      "proposedTarget": "sword_def",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 174,
+      "id": "sword_resist",
+      "name": "Kháng kiếm khí",
+      "unit": "%",
+      "proposedTarget": "sword_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 175,
+      "id": "stamina",
+      "name": "Thể lực",
+      "unit": "điểm",
+      "proposedTarget": "stamina",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 176,
+      "id": "body_blood",
+      "name": "Khí huyết",
+      "unit": "%",
+      "proposedTarget": "hp",
+      "consumerFiles": [
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "STAT_DERIVATIONS / resolveCharacterStats",
+      "semantics": "derived base-stat DAG; same target summed before cap"
+    },
+    {
+      "ordinal": 177,
+      "id": "body_aura",
+      "name": "Cương khí",
+      "unit": "%",
+      "proposedTarget": "body_shield",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 178,
+      "id": "body_guard",
+      "name": "Hộ thể",
+      "unit": "%",
+      "proposedTarget": "body_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 179,
+      "id": "body_flesh",
+      "name": "Nhục thân",
+      "unit": "%",
+      "proposedTarget": "def",
+      "consumerFiles": [
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "STAT_DERIVATIONS / resolveCharacterStats",
+      "semantics": "derived base-stat DAG; same target summed before cap"
+    },
+    {
+      "ordinal": 180,
+      "id": "heavy_hit",
+      "name": "Trọng kích",
+      "unit": "%",
+      "proposedTarget": "heavy_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 181,
+      "id": "recoil",
+      "name": "Phản chấn",
+      "unit": "%",
+      "proposedTarget": "counter_damage",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "strike",
+      "semantics": "bounded proc, opposing resistance or nonrecursive support transfer"
+    },
+    {
+      "ordinal": 182,
+      "id": "stamina_regen",
+      "name": "Thể lực hồi phục",
+      "unit": "% tối đa",
+      "proposedTarget": "stamina",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 183,
+      "id": "heavy_resist",
+      "name": "Kháng trọng kích",
+      "unit": "%",
+      "proposedTarget": "heavy_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 184,
+      "id": "body_resist",
+      "name": "Kháng thương tổn thể chất",
+      "unit": "%",
+      "proposedTarget": "physical_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 185,
+      "id": "spell_power",
+      "name": "Pháp lực",
+      "unit": "%",
+      "proposedTarget": "spell_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 186,
+      "id": "spell_pressure",
+      "name": "Pháp uy",
+      "unit": "%",
+      "proposedTarget": "spell_debuff",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 187,
+      "id": "spell_domain",
+      "name": "Pháp vực",
+      "unit": "%",
+      "proposedTarget": "spell_domain_effect",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 188,
+      "id": "spell_seal",
+      "name": "Pháp ấn",
+      "unit": "%",
+      "proposedTarget": "seal_effect",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 189,
+      "id": "spell_speed",
+      "name": "Pháp tốc",
+      "unit": "%",
+      "proposedTarget": "spell_cast_speed",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 190,
+      "id": "spell_combo",
+      "name": "Pháp thuật liên kích",
+      "unit": "điểm %",
+      "proposedTarget": "spell_combo",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "strike",
+      "semantics": "bounded proc, opposing resistance or nonrecursive support transfer"
+    },
+    {
+      "ordinal": 191,
+      "id": "spell_amp",
+      "name": "Pháp thuật khuếch đại",
+      "unit": "%",
+      "proposedTarget": "spell_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 192,
+      "id": "spell_stability",
+      "name": "Ổn định thi pháp",
+      "unit": "%",
+      "proposedTarget": "spell_interrupt",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 193,
+      "id": "dispel",
+      "name": "Phá pháp",
+      "unit": "điểm %",
+      "proposedTarget": "dispel",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "strike",
+      "semantics": "bounded proc, opposing resistance or nonrecursive support transfer"
+    },
+    {
+      "ordinal": 194,
+      "id": "dispel_resist",
+      "name": "Kháng phá pháp",
+      "unit": "%",
+      "proposedTarget": "dispel",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "strike",
+      "semantics": "bounded proc, opposing resistance or nonrecursive support transfer"
+    },
+    {
+      "ordinal": 195,
+      "id": "blood_power",
+      "name": "Huyết mạch lực",
+      "unit": "%",
+      "proposedTarget": "blood_skill",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 196,
+      "id": "blood_link",
+      "name": "Huyết mạch cộng minh",
+      "unit": "%",
+      "proposedTarget": "blood_link",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 197,
+      "id": "blood_pressure",
+      "name": "Huyết mạch áp chế",
+      "unit": "%",
+      "proposedTarget": "blood_debuff",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 198,
+      "id": "blood_resist",
+      "name": "Kháng áp chế",
+      "unit": "%",
+      "proposedTarget": "blood_debuff",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 199,
+      "id": "blood_awaken",
+      "name": "Thức tỉnh",
+      "unit": "%",
+      "proposedTarget": "blood_awaken_xp",
+      "consumerFiles": [
+        "dist/game/dao-play.js",
+        "dist/game/site-master/trait-sources.js"
+      ],
+      "entrypoints": "perform(physique) / traitSourceRows",
+      "semantics": "real body XP, 200 XP per trait rank"
+    },
+    {
+      "ordinal": 200,
+      "id": "blood_burst",
+      "name": "Bộc phát",
+      "unit": "%",
+      "proposedTarget": "blood_burst",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 201,
+      "id": "blood_duration",
+      "name": "Duy trì",
+      "unit": "%",
+      "proposedTarget": "blood_duration",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 202,
+      "id": "blood_regen",
+      "name": "Hồi phục huyết mạch",
+      "unit": "% tối đa",
+      "proposedTarget": "blood_energy",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 203,
+      "id": "spirit",
+      "name": "Thần niệm",
+      "unit": "điểm",
+      "proposedTarget": "spirit",
+      "consumerFiles": [
+        "dist/game/stats.js",
+        "dist/game/site-master/stat-runtime.js"
+      ],
+      "entrypoints": "stats / resolveCharacterStats",
+      "semantics": "legacy numeric adapter, then new source aggregation"
+    },
+    {
+      "ordinal": 204,
+      "id": "soul_pressure",
+      "name": "Hồn áp",
+      "unit": "%",
+      "proposedTarget": "soul_debuff",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 205,
+      "id": "soul_domain",
+      "name": "Hồn vực",
+      "unit": "%",
+      "proposedTarget": "soul_domain_effect",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 206,
+      "id": "soul_shield",
+      "name": "Hồn thuẫn",
+      "unit": "%",
+      "proposedTarget": "soul_shield",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 207,
+      "id": "soul_wound",
+      "name": "Hồn thương",
+      "unit": "%",
+      "proposedTarget": "soul_dot",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 208,
+      "id": "soul_resist",
+      "name": "Hồn kháng",
+      "unit": "%",
+      "proposedTarget": "soul_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 209,
+      "id": "mind_regen",
+      "name": "Hồi phục thần niệm",
+      "unit": "% tối đa",
+      "proposedTarget": "mind_energy",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 210,
+      "id": "mind_stability",
+      "name": "Ổn định thần hồn",
+      "unit": "%",
+      "proposedTarget": "soul_interrupt",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 211,
+      "id": "space_power",
+      "name": "Không gian lực",
+      "unit": "%",
+      "proposedTarget": "space_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 212,
+      "id": "blink",
+      "name": "Dịch chuyển",
+      "unit": "%",
+      "proposedTarget": "blink_cd",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "strike",
+      "semantics": "bounded proc, opposing resistance or nonrecursive support transfer"
+    },
+    {
+      "ordinal": 213,
+      "id": "space_dodge",
+      "name": "Né tránh không gian",
+      "unit": "điểm %",
+      "proposedTarget": "space_dodge",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 214,
+      "id": "space_pierce",
+      "name": "Xuyên không",
+      "unit": "%",
+      "proposedTarget": "space_def",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 215,
+      "id": "space_lock",
+      "name": "Phong tỏa",
+      "unit": "điểm %",
+      "proposedTarget": "space_lock",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 216,
+      "id": "space_lock_resist",
+      "name": "Kháng phong tỏa",
+      "unit": "%",
+      "proposedTarget": "space_lock",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 217,
+      "id": "space_stability",
+      "name": "Ổn định không gian",
+      "unit": "%",
+      "proposedTarget": "space_interrupt",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 218,
+      "id": "space_amp",
+      "name": "Cường hóa không gian",
+      "unit": "%",
+      "proposedTarget": "space_skill",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 219,
+      "id": "world_qi",
+      "name": "Thiên địa linh khí",
+      "unit": "%",
+      "proposedTarget": "qi_gain",
+      "consumerFiles": [
+        "dist/game/engine.js"
+      ],
+      "entrypoints": "cultivation rate and advance scheduler",
+      "semantics": "fixed Qi seed, temporal modifier boundary"
+    },
+    {
+      "ordinal": 220,
+      "id": "earth_power",
+      "name": "Địa mạch lực",
+      "unit": "%",
+      "proposedTarget": "earth_skill",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 221,
+      "id": "world_link",
+      "name": "Thiên địa cộng minh",
+      "unit": "%",
+      "proposedTarget": "world_link",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 222,
+      "id": "world_absorb",
+      "name": "Hấp thụ thiên địa",
+      "unit": "%",
+      "proposedTarget": "qi_gain",
+      "consumerFiles": [
+        "dist/game/engine.js"
+      ],
+      "entrypoints": "cultivation rate and advance scheduler",
+      "semantics": "fixed Qi seed, temporal modifier boundary"
+    },
+    {
+      "ordinal": 223,
+      "id": "world_guard",
+      "name": "Thiên địa hộ thể",
+      "unit": "%",
+      "proposedTarget": "world_shield",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 224,
+      "id": "earth_regen",
+      "name": "Địa mạch hồi phục",
+      "unit": "% tối đa",
+      "proposedTarget": "earth_energy",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 225,
+      "id": "world_pressure",
+      "name": "Thiên địa áp chế",
+      "unit": "%",
+      "proposedTarget": "world_debuff",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 226,
+      "id": "world_resist",
+      "name": "Kháng áp chế thiên địa",
+      "unit": "%",
+      "proposedTarget": "world_debuff",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 227,
+      "id": "will_power",
+      "name": "Chiến ý",
+      "unit": "%",
+      "proposedTarget": "will_skill",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 228,
+      "id": "rage_max",
+      "name": "Nộ khí",
+      "unit": "điểm",
+      "proposedTarget": "rage",
+      "consumerFiles": [
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/site-master/combat-stats.js"
+      ],
+      "entrypoints": "masterOwnerActions / usable / cast / masterPulse",
+      "semantics": "real ultimate-charge pool and consumption"
+    },
+    {
+      "ordinal": 229,
+      "id": "resolve",
+      "name": "Đấu chí",
+      "unit": "%",
+      "proposedTarget": "fear",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 230,
+      "id": "killing_intent",
+      "name": "Sát ý",
+      "unit": "%",
+      "proposedTarget": "execute_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 231,
+      "id": "will_charge",
+      "name": "Chiến ý tích tụ",
+      "unit": "%",
+      "proposedTarget": "will_charge",
+      "consumerFiles": [
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/site-master/combat-stats.js"
+      ],
+      "entrypoints": "masterOwnerActions / usable / cast / masterPulse",
+      "semantics": "real ultimate-charge pool and consumption"
+    },
+    {
+      "ordinal": 232,
+      "id": "rage_regen",
+      "name": "Nộ khí hồi phục",
+      "unit": "% tối đa",
+      "proposedTarget": "rage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 233,
+      "id": "will_burst",
+      "name": "Bộc phát chiến ý",
+      "unit": "%",
+      "proposedTarget": "will_burst",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 234,
+      "id": "will_resist",
+      "name": "Kháng suy giảm chiến ý",
+      "unit": "%",
+      "proposedTarget": "will_drain",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "strike",
+      "semantics": "bounded proc, opposing resistance or nonrecursive support transfer"
+    },
+    {
+      "ordinal": 235,
+      "id": "will_duration",
+      "name": "Chiến ý duy trì",
+      "unit": "%",
+      "proposedTarget": "will_duration",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 236,
+      "id": "will_link",
+      "name": "Chiến ý cộng hưởng",
+      "unit": "%",
+      "proposedTarget": "will_link",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 237,
+      "id": "vanguard",
+      "name": "Tiên phong",
+      "unit": "%",
+      "proposedTarget": "vanguard_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 238,
+      "id": "rear_support",
+      "name": "Hậu viện",
+      "unit": "%",
+      "proposedTarget": "rear_heal",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 239,
+      "id": "guardian",
+      "name": "Hộ vệ",
+      "unit": "%",
+      "proposedTarget": "guardian_shield",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 240,
+      "id": "assist",
+      "name": "Trợ chiến",
+      "unit": "%",
+      "proposedTarget": "assist_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 241,
+      "id": "formation_link",
+      "name": "Phối hợp",
+      "unit": "%",
+      "proposedTarget": "formation_link",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 242,
+      "id": "rescue",
+      "name": "Cứu viện",
+      "unit": "điểm %",
+      "proposedTarget": "rescue_proc",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "strike",
+      "semantics": "bounded proc, opposing resistance or nonrecursive support transfer"
+    },
+    {
+      "ordinal": 243,
+      "id": "damage_share",
+      "name": "Chia sẻ sát thương",
+      "unit": "%",
+      "proposedTarget": "damage_share",
+      "consumerFiles": [
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "strike",
+      "semantics": "bounded proc, opposing resistance or nonrecursive support transfer"
+    },
+    {
+      "ordinal": 244,
+      "id": "heal_share",
+      "name": "Chia sẻ hồi phục",
+      "unit": "%",
+      "proposedTarget": "heal_share",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 245,
+      "id": "formation_stability",
+      "name": "Ổn định đội hình",
+      "unit": "%",
+      "proposedTarget": "formation_interrupt",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 246,
+      "id": "reinforce",
+      "name": "Hiệu quả tiếp viện",
+      "unit": "%",
+      "proposedTarget": "reinforce_effect",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 247,
+      "id": "bond_power",
+      "name": "Bản mệnh lực",
+      "unit": "%",
+      "proposedTarget": "bond_skill",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 248,
+      "id": "bond_link",
+      "name": "Bản mệnh cộng minh",
+      "unit": "%",
+      "proposedTarget": "bond_link",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 249,
+      "id": "bond_guard",
+      "name": "Bản mệnh hộ thể",
+      "unit": "%",
+      "proposedTarget": "bond_shield",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 250,
+      "id": "bond_regen",
+      "name": "Bản mệnh hồi phục",
+      "unit": "% tối đa",
+      "proposedTarget": "bond_energy",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 251,
+      "id": "bond_awaken",
+      "name": "Bản mệnh thức tỉnh",
+      "unit": "%",
+      "proposedTarget": "bond_awaken_xp",
+      "consumerFiles": [
+        "dist/game/site-master/companion-development.js",
+        "dist/game/companions.js"
+      ],
+      "entrypoints": "artifactAwakenCost / artAwaken",
+      "semantics": "bounded actual artifact awakening progression cost"
+    },
+    {
+      "ordinal": 252,
+      "id": "bond_duration",
+      "name": "Bản mệnh duy trì",
+      "unit": "%",
+      "proposedTarget": "bond_duration",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 253,
+      "id": "bond_burst",
+      "name": "Bản mệnh bộc phát",
+      "unit": "%",
+      "proposedTarget": "bond_burst",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 254,
+      "id": "bond_resist",
+      "name": "Bản mệnh kháng tính",
+      "unit": "%",
+      "proposedTarget": "bond_debuff",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 255,
+      "id": "element_metal_amp",
+      "name": "Công Kim",
+      "unit": "%",
+      "proposedTarget": "metal_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 256,
+      "id": "element_metal_resist",
+      "name": "Kháng Kim",
+      "unit": "%",
+      "proposedTarget": "metal_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 257,
+      "id": "element_wood_amp",
+      "name": "Công Mộc",
+      "unit": "%",
+      "proposedTarget": "wood_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 258,
+      "id": "element_wood_resist",
+      "name": "Kháng Mộc",
+      "unit": "%",
+      "proposedTarget": "wood_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 259,
+      "id": "element_water_amp",
+      "name": "Công Thủy",
+      "unit": "%",
+      "proposedTarget": "water_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 260,
+      "id": "element_water_resist",
+      "name": "Kháng Thủy",
+      "unit": "%",
+      "proposedTarget": "water_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 261,
+      "id": "element_fire_amp",
+      "name": "Công Hỏa",
+      "unit": "%",
+      "proposedTarget": "fire_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 262,
+      "id": "element_fire_resist",
+      "name": "Kháng Hỏa",
+      "unit": "%",
+      "proposedTarget": "fire_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 263,
+      "id": "element_earth_amp",
+      "name": "Công Thổ",
+      "unit": "%",
+      "proposedTarget": "earth_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 264,
+      "id": "element_earth_resist",
+      "name": "Kháng Thổ",
+      "unit": "%",
+      "proposedTarget": "earth_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 265,
+      "id": "element_thunder_amp",
+      "name": "Công Lôi",
+      "unit": "%",
+      "proposedTarget": "thunder_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 266,
+      "id": "element_thunder_resist",
+      "name": "Kháng Lôi",
+      "unit": "%",
+      "proposedTarget": "thunder_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 267,
+      "id": "element_wind_amp",
+      "name": "Công Phong",
+      "unit": "%",
+      "proposedTarget": "wind_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 268,
+      "id": "element_wind_resist",
+      "name": "Kháng Phong",
+      "unit": "%",
+      "proposedTarget": "wind_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 269,
+      "id": "element_ice_amp",
+      "name": "Công Băng",
+      "unit": "%",
+      "proposedTarget": "ice_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 270,
+      "id": "element_ice_resist",
+      "name": "Kháng Băng",
+      "unit": "%",
+      "proposedTarget": "ice_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 271,
+      "id": "element_light_amp",
+      "name": "Công Quang",
+      "unit": "%",
+      "proposedTarget": "light_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 272,
+      "id": "element_light_resist",
+      "name": "Kháng Quang",
+      "unit": "%",
+      "proposedTarget": "light_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 273,
+      "id": "element_dark_amp",
+      "name": "Công Ám",
+      "unit": "%",
+      "proposedTarget": "dark_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 274,
+      "id": "element_dark_resist",
+      "name": "Kháng Ám",
+      "unit": "%",
+      "proposedTarget": "dark_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 275,
+      "id": "element_soul_amp",
+      "name": "Công Hồn",
+      "unit": "%",
+      "proposedTarget": "soul_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 276,
+      "id": "element_soul_resist",
+      "name": "Kháng Hồn",
+      "unit": "%",
+      "proposedTarget": "soul_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 277,
+      "id": "element_blood_amp",
+      "name": "Công Huyết",
+      "unit": "%",
+      "proposedTarget": "blood_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 278,
+      "id": "element_blood_resist",
+      "name": "Kháng Huyết",
+      "unit": "%",
+      "proposedTarget": "blood_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 279,
+      "id": "element_poison_amp",
+      "name": "Công Độc",
+      "unit": "%",
+      "proposedTarget": "poison_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 280,
+      "id": "element_poison_resist",
+      "name": "Kháng Độc",
+      "unit": "%",
+      "proposedTarget": "poison_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 281,
+      "id": "element_space_amp",
+      "name": "Công Không gian",
+      "unit": "%",
+      "proposedTarget": "space_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 282,
+      "id": "element_space_resist",
+      "name": "Kháng Không gian",
+      "unit": "%",
+      "proposedTarget": "space_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 283,
+      "id": "element_chaos_amp",
+      "name": "Công Hỗn độn",
+      "unit": "%",
+      "proposedTarget": "chaos_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 284,
+      "id": "element_chaos_resist",
+      "name": "Kháng Hỗn độn",
+      "unit": "%",
+      "proposedTarget": "chaos_element_damage",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 285,
+      "id": "status_stun_chance",
+      "name": "Tỷ lệ Choáng",
+      "unit": "điểm %",
+      "proposedTarget": "stun_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 286,
+      "id": "status_stun_resist",
+      "name": "Kháng Choáng",
+      "unit": "%",
+      "proposedTarget": "stun_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 287,
+      "id": "status_freeze_chance",
+      "name": "Tỷ lệ Đóng băng",
+      "unit": "điểm %",
+      "proposedTarget": "freeze_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 288,
+      "id": "status_freeze_resist",
+      "name": "Kháng Đóng băng",
+      "unit": "%",
+      "proposedTarget": "freeze_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 289,
+      "id": "status_burn_chance",
+      "name": "Tỷ lệ Thiêu đốt",
+      "unit": "điểm %",
+      "proposedTarget": "burn_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 290,
+      "id": "status_burn_resist",
+      "name": "Kháng Thiêu đốt",
+      "unit": "%",
+      "proposedTarget": "burn_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 291,
+      "id": "status_poison_chance",
+      "name": "Tỷ lệ Trúng độc",
+      "unit": "điểm %",
+      "proposedTarget": "poison_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 292,
+      "id": "status_poison_resist",
+      "name": "Kháng Trúng độc",
+      "unit": "%",
+      "proposedTarget": "poison_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 293,
+      "id": "status_weak_chance",
+      "name": "Tỷ lệ Suy yếu",
+      "unit": "điểm %",
+      "proposedTarget": "weak_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 294,
+      "id": "status_weak_resist",
+      "name": "Kháng Suy yếu",
+      "unit": "%",
+      "proposedTarget": "weak_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 295,
+      "id": "status_break_chance",
+      "name": "Tỷ lệ Phá giáp",
+      "unit": "điểm %",
+      "proposedTarget": "break_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 296,
+      "id": "status_break_resist",
+      "name": "Kháng Phá giáp",
+      "unit": "%",
+      "proposedTarget": "break_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 297,
+      "id": "status_silence_chance",
+      "name": "Tỷ lệ Trầm mặc",
+      "unit": "điểm %",
+      "proposedTarget": "silence_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 298,
+      "id": "status_silence_resist",
+      "name": "Kháng Trầm mặc",
+      "unit": "%",
+      "proposedTarget": "silence_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 299,
+      "id": "status_root_chance",
+      "name": "Tỷ lệ Trói buộc",
+      "unit": "điểm %",
+      "proposedTarget": "root_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    },
+    {
+      "ordinal": 300,
+      "id": "status_root_resist",
+      "name": "Kháng Trói buộc",
+      "unit": "%",
+      "proposedTarget": "root_proc",
+      "consumerFiles": [
+        "dist/game/site-master/combat-stats.js",
+        "dist/game/site-master/skill-combat.js",
+        "dist/game/combat.js"
+      ],
+      "entrypoints": "masterDamageProfile / masterEffectProfile / masterHeal / masterPulse / masterActionSpeed / masterDeath",
+      "semantics": "conditional combat output consumed by actual strike/cast/pulse"
+    }
+  ]
+}

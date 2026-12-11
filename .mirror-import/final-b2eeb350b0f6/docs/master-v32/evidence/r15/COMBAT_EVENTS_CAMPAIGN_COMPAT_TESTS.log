@@ -1,0 +1,38 @@
+✔ pre-change full gameplay oracle remains exact: managed-owner-duel (59.961376ms)
+✔ pre-change full gameplay oracle remains exact: domain-pulses (15.360589ms)
+✔ pre-change full gameplay oracle remains exact: summon-pulses (16.144823ms)
+✔ pre-change full gameplay oracle remains exact: manual-item-legacy-duel (16.723832ms)
+✔ pre-change full gameplay oracle remains exact: support-reserve-boss-phase (18.698808ms)
+✔ pre-change full gameplay oracle remains exact: twenty-native-actors (127.346676ms)
+✔ pre-change full gameplay oracle remains exact: real-victory-reward (59.989056ms)
+✔ real character and pet casts share one completed action root even after the budget resets (34.59347ms)
+✔ domain and summon effects execute under their real pulse, with no invented cast delta (26.666885ms)
+✔ real multi-target and after-hit effects retain their originating action identity (17.50392ms)
+✔ enemy support healing remains in its action root while phase and reserve activation have distinct owners (45.32491ms)
+✔ successful manual pills own separate roots; automatic pills share the action and rejected pills write nothing (14.524729ms)
+✔ legacy completed pill receipts and unobserved pill advances preserve valid saves (14.539816ms)
+✔ one logical history survives arbitrary frame partitions, JSON reload and repeated timestamps (86.477913ms)
+✔ history stays bounded and root ordinals keep increasing after eviction and an older reader resumes it (35.892091ms)
+✔ a root that ends the battle is finalized in lastFight; replay of a paid fight cannot rewrite it (12.266228ms)
+✔ import/export preserves historical owner IDs and unknown fields; new roots use the new character ID (9.751661ms)
+✔ future active or completed journal versions reject primary/import without falling back to an older backup (4.658011ms)
+✔ strict reader rejects duplicate, forged, future-timed, out-of-order or unbounded root metadata (47.406203ms)
+✔ preview simulations and pre-contract battles keep their original gameplay without an event journal (2.947805ms)
+✔ failed slot commit exposes no event and retry commits gameplay plus roots once through settlement (19.937198ms)
+✔ starting another battle cannot replay a completed campaign event or unlock its reward early (70.731158ms)
+✔ the same completed receipt remains a no-op after reload and a genuinely new receipt counts once (14.961042ms)
+✔ historical receipt-less fights retain their prior fallback marker across the next active battle (16.197915ms)
+✔ a new legacy completion without a receipt is accepted once using its completed fight identity (10.751429ms)
+✔ a current combat journal cannot lose or replace its parent receipt; historical absence changes no gameplay fields (11.683327ms)
+✔ a fresh completed receipt survives an old counter advanced prematurely by the preceding active battle (8.204289ms)
+✔ uneven offline advancement cannot turn the preceding wolf into a second quest kill (22.475391ms)
+✔ R15 browser fixtures enter valid real owners and finish the intended current or legacy branch (89.374519ms)
+✔ R15 fixture normalization changes only declared ownership identities and preserves complete gameplay comparison (25.25584ms)
+ℹ tests 30
+ℹ suites 0
+ℹ pass 30
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1934.390906

@@ -1,0 +1,33 @@
+{
+  "syntheticOnly": true,
+  "baseSource": "faf58c1d9cd53a254967e78d47589ebe01b54954",
+  "method": "Actual startBattle/retreat, original and patched UI controllers; valid reads before successful writes.",
+  "cases": [
+    {
+      "label": "before",
+      "shownReceipt": "qa-enemy-art/1/1796961600000",
+      "currentReceipt": "qa-enemy-art/2/1796961600101",
+      "selectedEnemy": "ascensionkeeper",
+      "slot": 0,
+      "writes": 1,
+      "closed": 0,
+      "rejected": false,
+      "message": null,
+      "stateUnchanged": false,
+      "newBattleManualFocus": 0
+    },
+    {
+      "label": "after",
+      "shownReceipt": "qa-enemy-art/1/1796961600000",
+      "currentReceipt": "qa-enemy-art/2/1796961600101",
+      "selectedEnemy": "ascensionkeeper",
+      "slot": 0,
+      "writes": 0,
+      "closed": 1,
+      "rejected": true,
+      "message": "Đối thủ này không thể chọn.",
+      "stateUnchanged": true,
+      "newBattleManualFocus": null
+    }
+  ]
+}

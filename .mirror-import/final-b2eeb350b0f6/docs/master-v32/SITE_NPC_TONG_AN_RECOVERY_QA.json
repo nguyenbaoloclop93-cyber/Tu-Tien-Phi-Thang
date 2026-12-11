@@ -1,0 +1,73 @@
+{
+  "task": "ASSET-SITE-NPC-TONG-AN-RECOVERY",
+  "base_sha": "c9015d03bc3fc14dd35ce61784fc988395070a06",
+  "status": "COMPONENT_VERIFIED_NOT_RELEASED",
+  "tests": {
+    "command": "node --test tests/site-npc-tong-an.test.js tests/site-npc-storyteller.test.js tests/site-npc-portrait.test.js tests/site-boss-portrait.test.js tests/site-item-assets.test.js",
+    "passed": 30,
+    "failed": 0,
+    "skipped": 0
+  },
+  "lint": {
+    "status": "PASS",
+    "modules": 290,
+    "relativeImports": 1172
+  },
+  "build": {
+    "status": "PASS",
+    "localReferences": 1270,
+    "packagedFiles": 620
+  },
+  "logs": [
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/tong-an-recovery-focused.log",
+      "bytes": 3380,
+      "sha256": "c6f8889f0c14a09739680772b67853ef97fa7eef26bd2cd22c7acf0a8c077f70"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/tong-an-recovery-lint.log",
+      "bytes": 495,
+      "sha256": "2055945cfe5e46d86094781a909adf118473281f882d8424cba71d40cf872959"
+    },
+    {
+      "path": "/workspace/scratch/1f6a0ee39d00/release-audit/tong-an-recovery-build.log",
+      "bytes": 302,
+      "sha256": "629758dc3a55f13c9853f4324d5e7b73492292ad8f9fec80f960888d02cbda6f"
+    }
+  ],
+  "runtime_files": [
+    {
+      "path": "dist/ui/npc-portrait-map.js",
+      "bytes": 800,
+      "sha256": "15eeaad14001d0687ebbf0b6e709a8cea1755df922b3e30b68b57df4346cf515"
+    },
+    {
+      "path": "dist/assets/npc/tong-an-v1.webp",
+      "bytes": 13510,
+      "sha256": "ab38c50b51fea224e4214b5d2e253ae6c9641f160744cc1408ebc5f8baf146b0"
+    }
+  ],
+  "baseline_fixture": {
+    "path": "tests/fixtures/npc-tong-an-art-baseline.json",
+    "bytes": 15520,
+    "sha256": "6273e90b565add44c965694919b6d26e691ca7edd6befc2439b9374a10f5ef01"
+  },
+  "visual_review": {
+    "status": "PASS",
+    "sizes": [
+      64,
+      80,
+      128,
+      256
+    ],
+    "method": "Direct inspection of recovered WebP contact sheet; source/master hash matches pre-reset checkpoint"
+  },
+  "limits": [
+    "Original prompt raw text and old contact sheet are unavailable; their historical hashes are retained without fabricated replacements.",
+    "No browser verification is claimed for the recovered source until parent QA reruns.",
+    "Generated release manifest and service worker remain parent-owned and require regeneration."
+  ],
+  "created_new_original_images": 0,
+  "restored_exact_original_images": 1,
+  "publicationPerformed": false
+}

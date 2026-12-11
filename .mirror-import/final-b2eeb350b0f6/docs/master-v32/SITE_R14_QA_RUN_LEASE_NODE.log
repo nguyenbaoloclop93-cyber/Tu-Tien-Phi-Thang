@@ -1,0 +1,15 @@
+✔ one dashboard claims a fresh scope; same-page replay and another dashboard both get 409 (2.599979ms)
+✔ result and peer access before claim are rejected without reserving the scope (0.467955ms)
+✔ a different dashboard cannot access the peer or submit for the owner (0.283133ms)
+✔ final submission is accepted once; duplicate or replacement cannot overwrite the accepted report (0.582132ms)
+✔ completion never releases the scope or permits later peer mutations (0.291548ms)
+✔ wrong run, malformed owner and cross-scope report do not consume the valid owner submission (0.697309ms)
+✔ real QA HTTP endpoints reject overlap and preserve the first owned result file (322.882676ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 7
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 518.182383

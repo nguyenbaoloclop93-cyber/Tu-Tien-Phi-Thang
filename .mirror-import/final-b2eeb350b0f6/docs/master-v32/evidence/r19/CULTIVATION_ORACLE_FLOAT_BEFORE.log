@@ -1,0 +1,45 @@
+✖ Beta a69dd2d exact cultivation: minor-level-17 (16.783751ms)
+ℹ tests 1
+ℹ suites 0
+ℹ pass 0
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 398.446743
+
+✖ failing tests:
+
+test at tests/.r19-parity-before.mjs:44:31
+✖ Beta a69dd2d exact cultivation: minor-level-17 (16.783751ms)
+  AssertionError [ERR_ASSERTION]: breakthrough exact state
+  + actual - expected
+  ... Skipped lines
+  
+    {
+      ascension: null,
+      autoBreak: false,
+      autoRetryAt: null,
+      carry: 87654,
+  ...
+      quality: 'trung',
+  +   rate: 14.885212305594756,
+  -   rate: 14.885212305594763,
+      realmLevel: 18,
+      resolve: 0,
+      rng: 899018070,
+      stage: 6,
+      stones: '99999997',
+  
+      at TestContext.<anonymous> (file:///workspace/scratch/a24aabd76e75/parity-fix/tests/.r19-parity-before.mjs:54:10)
+      at Test.runInAsyncScope (node:internal/test_runner/test:882:14)
+      at Test.run (node:internal/test_runner/test:1432:25)
+      at Test.start (node:internal/test_runner/test:1292:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: { qi: '1234567', carry: 87654, rng: 899018070, worldMs: 0, lastAt: 1796886000233, stage: 6, realmLevel: 18, hp: 248, mp: 75, healCarry: 0, mpCarry: 0, stones: '99999997', training: true, autoBreak: false, failures: 0, autoRetryAt: null, inventory: { herb: 1, essence: 0 }, quality: 'trung', rate: 14.885212305594756, critical: { chance: 6, bonus: 55, realm: 2 }, foundation: 1, resolve: 0, mind: 0, demons: 0, perfectStage: null, ascension: null, study: null },
+    expected: { qi: '1234567', carry: 87654, rng: 899018070, worldMs: 0, lastAt: 1796886000233, stage: 6, realmLevel: 18, hp: 248, mp: 75, healCarry: 0, mpCarry: 0, stones: '99999997', training: true, autoBreak: false, failures: 0, autoRetryAt: null, inventory: { herb: 1, essence: 0 }, quality: 'trung', rate: 14.885212305594763, critical: { chance: 6, bonus: 55, realm: 2 }, foundation: 1, resolve: 0, mind: 0, demons: 0, perfectStage: null, ascension: null, study: null },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

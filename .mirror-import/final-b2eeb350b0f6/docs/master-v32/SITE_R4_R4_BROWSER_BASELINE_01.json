@@ -1,0 +1,1741 @@
+{
+  "kind": "SITE_R4_R4_REAL_BROWSER_QA",
+  "syntheticOnly": true,
+  "startedAt": "2026-12-11T02:56:02.995Z",
+  "sourceStart": {
+    "source": {
+      "sha256": "73393161c2cce054fa3371653b937872accf3a1428eddaece85220c8b9f6919e",
+      "files": 612
+    },
+    "gitHead": "82b8fcff64d3471c345629e52e1b2ed14b33722a",
+    "harnessSHA256": "7c15085d3727ca1d858ea30a3d54d6e0a5f21d74d9cbffadb6146fe195a65250",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T02:56:02.991Z"
+  },
+  "sourceSHA": "82b8fcff64d3471c345629e52e1b2ed14b33722a",
+  "userAgent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/156.0.0.0 Safari/537.36",
+  "origin": "http://127.0.0.1:4173",
+  "runtimePrefix": "/site-r4-qa-afdaeb3c3ecb3e51/",
+  "checks": [
+    {
+      "name": "Fresh nonlegacy synthetic identity and current Save V8 / DB3",
+      "status": "PASS",
+      "detail": {
+        "saveVersion": 8,
+        "databaseVersion": 3,
+        "stores": [
+          "characters",
+          "leases",
+          "preserved",
+          "receipts"
+        ]
+      }
+    },
+    {
+      "name": "Twenty concurrent IndexedDB writes retain all credits and backups",
+      "status": "PASS",
+      "detail": {
+        "writes": 20,
+        "revision": 21
+      }
+    },
+    {
+      "name": "Operation receipt rejects duplicate credit and stale revision",
+      "status": "PASS",
+      "detail": {
+        "duplicate": true,
+        "staleRevisionBlocked": true
+      }
+    },
+    {
+      "name": "Quota failure aborts current, backup and operation receipt together",
+      "status": "PASS",
+      "detail": {
+        "simulatedQuota": true,
+        "realTransactionAbort": true,
+        "retryAppliedOnce": true
+      }
+    },
+    {
+      "name": "JSON export/import keeps original slot and unknown fields",
+      "status": "PASS",
+      "detail": {
+        "newIdentity": true,
+        "originalPreserved": true,
+        "sourceTextArchived": true
+      }
+    },
+    {
+      "name": "Supported legacy migration keeps raw input, backup and identity",
+      "status": "PASS",
+      "detail": {
+        "from": 4,
+        "to": 8,
+        "originalArchived": true
+      }
+    },
+    {
+      "name": "Corrupt current recovers backup and future current refuses all writes",
+      "status": "PASS",
+      "detail": {
+        "backupRecovered": true,
+        "futureVersionKept": 999
+      }
+    },
+    {
+      "name": "Two browser documents: live writer, takeover and stale writer fencing",
+      "status": "PASS",
+      "detail": {
+        "separateTopLevelTab": true,
+        "firstEpoch": 1,
+        "takeoverEpoch": 2,
+        "staleWriteBlocked": true
+      }
+    },
+    {
+      "name": "Offline settlement in real IndexedDB does not reward the same interval twice",
+      "status": "PASS",
+      "detail": {
+        "settledMs": 360000,
+        "duplicateReward": false
+      }
+    },
+    {
+      "name": "Master critical observation commits and reloads equally across online and offline partitions",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "statId": "qi_crit",
+            "offline": false,
+            "effectKey": "master:25:50",
+            "elapsedMs": 2123,
+            "splitEndpointsMs": [
+              1,
+              137,
+              377,
+              500,
+              623,
+              999,
+              1000,
+              1457,
+              2123
+            ],
+            "rolls": 3,
+            "readsAfterEachCommit": true,
+            "backupMatchesPriorPrimary": true,
+            "duplicateReceiptNoWrite": true
+          },
+          {
+            "statId": "qi_crit",
+            "offline": true,
+            "effectKey": "master:25:50",
+            "elapsedMs": 2123,
+            "splitEndpointsMs": [
+              1,
+              137,
+              377,
+              500,
+              623,
+              999,
+              1000,
+              1457,
+              2123
+            ],
+            "rolls": 3,
+            "readsAfterEachCommit": true,
+            "backupMatchesPriorPrimary": true,
+            "duplicateReceiptNoWrite": true
+          },
+          {
+            "statId": "qi_crit_mult",
+            "offline": false,
+            "effectKey": "master:5:70",
+            "elapsedMs": 2123,
+            "splitEndpointsMs": [
+              1,
+              137,
+              377,
+              500,
+              623,
+              999,
+              1000,
+              1457,
+              2123
+            ],
+            "rolls": 3,
+            "readsAfterEachCommit": true,
+            "backupMatchesPriorPrimary": true,
+            "duplicateReceiptNoWrite": true
+          },
+          {
+            "statId": "qi_crit_mult",
+            "offline": true,
+            "effectKey": "master:5:70",
+            "elapsedMs": 2123,
+            "splitEndpointsMs": [
+              1,
+              137,
+              377,
+              500,
+              623,
+              999,
+              1000,
+              1457,
+              2123
+            ],
+            "rolls": 3,
+            "readsAfterEachCommit": true,
+            "backupMatchesPriorPrimary": true,
+            "duplicateReceiptNoWrite": true
+          }
+        ],
+        "realIndexedDB": true,
+        "saveVersion": 8,
+        "databaseVersion": 3,
+        "optimizationVersion": 6
+      }
+    },
+    {
+      "name": "Master observation imports mid-second, survives expiry and rejects malformed writes atomically",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "importedAtMs": 137,
+        "importedSignature": "master:25:70",
+        "expiryEndpointsMs": [
+          377,
+          623
+        ],
+        "finalSignatureAbsent": true,
+        "exactImportSourceArchived": true,
+        "originalPreservedDuringImport": true,
+        "unknownFieldsPreserved": true,
+        "invalidWriteAborted": true,
+        "failedReceiptRetryAppliedOnce": true,
+        "duplicateReceiptNoWrite": true
+      }
+    },
+    {
+      "name": "Puppet recharge in real IndexedDB matches whole, split and offline elapsed time",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "mode": "online",
+            "wholeMs": 1000,
+            "splitEndpointsMs": [
+              100,
+              200,
+              300,
+              400,
+              500,
+              600,
+              700,
+              800,
+              900,
+              1000
+            ],
+            "energy": 102,
+            "carry": 0,
+            "readsAfterEachCommit": true,
+            "replayNoCredit": true
+          },
+          {
+            "mode": "offline",
+            "wholeMs": 1000,
+            "splitEndpointsMs": [
+              1,
+              17,
+              143,
+              333,
+              499,
+              777,
+              1000
+            ],
+            "energy": 102,
+            "carry": 0,
+            "readsAfterEachCommit": true,
+            "replayNoCredit": true
+          }
+        ],
+        "storage": "real IndexedDB read/write transactions; pure save selection between elapsed slices",
+        "fixture": "existing pp_01 unlock and high-realm prerequisites provisioned"
+      }
+    },
+    {
+      "name": "Puppet fractional energy survives IndexedDB save, reload and receipt replay",
+      "status": "PASS",
+      "detail": {
+        "after125ms": {
+          "energy": 100,
+          "carry": 250000
+        },
+        "after500ms": {
+          "energy": 101,
+          "carry": 0
+        },
+        "saveVersion": 8,
+        "databaseVersion": 3,
+        "optimizationVersion": 6,
+        "unknownFieldsPreserved": true,
+        "duplicateReceiptNoWrite": true
+      }
+    },
+    {
+      "name": "Pet Qi in real IndexedDB matches whole, split and offline elapsed time",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "stage": 1,
+            "offline": false,
+            "wholeMs": 1000,
+            "splitFrames": 10,
+            "petQi": 5,
+            "petQiCarry": 500000,
+            "playerQiUnchangedByPartition": true
+          },
+          {
+            "stage": 37,
+            "offline": false,
+            "wholeMs": 1000,
+            "splitFrames": 10,
+            "petQi": 59,
+            "petQiCarry": 500000,
+            "playerQiUnchangedByPartition": true
+          },
+          {
+            "stage": 1,
+            "offline": true,
+            "wholeMs": 1000,
+            "splitFrames": 10,
+            "petQi": 5,
+            "petQiCarry": 500000,
+            "playerQiUnchangedByPartition": true
+          },
+          {
+            "stage": 37,
+            "offline": true,
+            "wholeMs": 1000,
+            "splitFrames": 10,
+            "petQi": 59,
+            "petQiCarry": 500000,
+            "playerQiUnchangedByPartition": true
+          }
+        ],
+        "realIndexedDB": true,
+        "readAfterEachCommit": true
+      }
+    },
+    {
+      "name": "Pet fractional Qi survives real save, import preview, copy and receipt replay",
+      "status": "PASS",
+      "detail": {
+        "after100ms": {
+          "qi": 0,
+          "carry": 550000
+        },
+        "afterCopied200ms": {
+          "qi": 1,
+          "carry": 100000
+        },
+        "newImportedSlot": true,
+        "exactImportSourceArchived": true,
+        "originalSlotUnchanged": true,
+        "unknownFieldsPreserved": true,
+        "receiptReplayNoWrite": true
+      }
+    },
+    {
+      "name": "All four legacy companion UI deployment routes abort real IndexedDB writes during battle",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "command": "comp:petDeploy:bt_01",
+            "rejected": true,
+            "entireEnvelopeUnchanged": true,
+            "message": "Kết thúc giao chiến trước khi đổi đồng hành."
+          },
+          {
+            "command": "comp:petDeploy:bt_02",
+            "rejected": true,
+            "entireEnvelopeUnchanged": true,
+            "message": "Kết thúc giao chiến trước khi đổi đồng hành."
+          },
+          {
+            "command": "comp:puppetDeploy:pp_01",
+            "rejected": true,
+            "entireEnvelopeUnchanged": true,
+            "message": "Kết thúc giao chiến trước khi đổi đồng hành."
+          },
+          {
+            "command": "comp:puppetDeploy:pp_02",
+            "rejected": true,
+            "entireEnvelopeUnchanged": true,
+            "message": "Kết thúc giao chiến trước khi đổi đồng hành."
+          },
+          {
+            "command": "comp:formDeploy:f_batQuai",
+            "rejected": true,
+            "entireEnvelopeUnchanged": true,
+            "message": "Kết thúc giao chiến trước khi đổi đồng hành."
+          },
+          {
+            "command": "comp:formDeploy:f_tuLinh",
+            "rejected": true,
+            "entireEnvelopeUnchanged": true,
+            "message": "Kết thúc giao chiến trước khi đổi đồng hành."
+          },
+          {
+            "command": "comp:artDeploy:na_coKinh",
+            "rejected": true,
+            "entireEnvelopeUnchanged": true,
+            "message": "Kết thúc giao chiến trước khi đổi đồng hành."
+          },
+          {
+            "command": "comp:artDeploy:na_vanKiem",
+            "rejected": true,
+            "entireEnvelopeUnchanged": true,
+            "message": "Kết thúc giao chiến trước khi đổi đồng hành."
+          }
+        ],
+        "outsideBattle": [
+          {
+            "op": "petDeploy",
+            "switch": true,
+            "recall": true,
+            "noResourceRefill": true
+          },
+          {
+            "op": "puppetDeploy",
+            "switch": true,
+            "recall": true,
+            "noResourceRefill": true
+          },
+          {
+            "op": "formDeploy",
+            "switch": true,
+            "recall": true,
+            "noResourceRefill": true
+          },
+          {
+            "op": "artDeploy",
+            "switch": true,
+            "recall": true,
+            "noResourceRefill": true
+          }
+        ],
+        "battleActorsKept": [
+          "bt_01",
+          "pp_01",
+          "f_batQuai",
+          "na_coKinh"
+        ],
+        "realIndexedDB": true,
+        "path": "Canonical legacy UI command handler plus settleSlot; actual rendered controls verified; all8 rejected transactions preserve their full envelope."
+      }
+    },
+    {
+      "name": "Legacy bag confirmation rechecks inactive preset gear before actual IndexedDB disposal",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "mode": "sell",
+            "reservedSingleRefused": true,
+            "staleConfirmationRefused": true,
+            "rejectedEnvelopeUnchanged": true,
+            "freeGearDisposed": true,
+            "presetGearKept": true,
+            "reward": 4,
+            "backupMatchesPriorPrimary": true,
+            "replayNoDuplicateReward": true
+          },
+          {
+            "mode": "salvage",
+            "reservedSingleRefused": true,
+            "staleConfirmationRefused": true,
+            "rejectedEnvelopeUnchanged": true,
+            "freeGearDisposed": true,
+            "presetGearKept": true,
+            "reward": 1,
+            "backupMatchesPriorPrimary": true,
+            "replayNoDuplicateReward": true
+          }
+        ],
+        "realIndexedDB": true,
+        "path": "Actual legacy bag handler and generated HTML form with native FormData, executed via settleSlot; no main-app click journey claimed."
+      }
+    },
+    {
+      "name": "Legacy forge and owner inheritance preserve inactive preset donors in real IndexedDB",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "legacyForgeRefused": true,
+        "staleOwnerQuoteRefused": true,
+        "rejectedEnvelopesUnchanged": true,
+        "selectorOmitsSavedDonor": true,
+        "ordinaryFusionWorks": true,
+        "removingFinalPresetReferenceAllowsInheritance": true,
+        "ownerReceiptNoDuplicateCost": true,
+        "path": "Canonical forge UI handler and owner command through settleSlot; saved data reloaded after each commit."
+      }
+    },
+    {
+      "name": "Dao confirmation saves and applies all38slots while stale or missing refs leave DB state intact",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "existingCatalogSlots": 38,
+        "controllerSaveAndApply": true,
+        "backupMatchesPriorPrimary": true,
+        "oneReceiptPerConfirmation": true,
+        "replayNoExtraReceipt": true,
+        "missingUIDRefusedWithoutWrite": true,
+        "stalePresetRecordRefusedWithoutWrite": true,
+        "buttonsReenabledAfterRefusal": true,
+        "unknownPresetMetadataPreserved": true,
+        "resourcesAndRNGUnchanged": true,
+        "path": "Actual Dao confirmation HTML/native FormData and queued controller callback through settleSlot. Missing gear and later restoration are explicit synthetic historical-state fixtures."
+      }
+    },
+    {
+      "name": "Canonical graded companion food debit saves valid quality ledgers and replays once",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "mode": "ordinary-mixed",
+            "gradeConsumed": 3,
+            "consumed": 2,
+            "qi": 50,
+            "stonesPaid": 2,
+            "remainingRare": 1,
+            "readSaveValid": true,
+            "replayNoWrite": true
+          },
+          {
+            "mode": "explicit-manual-rare",
+            "gradeConsumed": 4,
+            "consumed": 2,
+            "qi": 50,
+            "stonesPaid": 2,
+            "remainingRare": 0,
+            "readSaveValid": true,
+            "replayNoWrite": true
+          }
+        ],
+        "manualExplicitRareStillAllowed": true,
+        "realIndexedDB": true
+      }
+    },
+    {
+      "name": "AUTO-19 blocks rare food while ordinary mixed lots remain usable in real IndexedDB",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "grade": 4,
+            "executed": 0,
+            "rareLotsPreserved": true,
+            "reason": "Giữ vật phẩm phẩm chất cao; hãy thao tác thủ công hoặc chọn phẩm đan đột phá",
+            "receiptReplayNoWrite": true
+          },
+          {
+            "grade": 5,
+            "executed": 0,
+            "rareLotsPreserved": true,
+            "reason": "Giữ vật phẩm phẩm chất cao; hãy thao tác thủ công hoặc chọn phẩm đan đột phá",
+            "receiptReplayNoWrite": true
+          },
+          {
+            "grade": 3,
+            "executed": 1,
+            "rareLotsPreserved": true,
+            "reason": "Đã thực hiện",
+            "receiptReplayNoWrite": true
+          }
+        ],
+        "realIndexedDB": true,
+        "note": "A denied scheduler attempt may store its reason and next run time; resources, companion progress and successful-action counters remain unchanged."
+      }
+    },
+    {
+      "name": "AUTO-02 requires explicit rare gate grade while manual breakthrough retains its contract",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "mode": "auto",
+            "minGrade": 1,
+            "selectedGrade": 4,
+            "allowed": false,
+            "exactPill": "foundationGatePill",
+            "consumed": 0,
+            "replayNoWrite": true
+          },
+          {
+            "mode": "auto",
+            "minGrade": 4,
+            "selectedGrade": 4,
+            "allowed": true,
+            "exactPill": "foundationGatePill",
+            "consumed": 1,
+            "replayNoWrite": true
+          },
+          {
+            "mode": "auto",
+            "minGrade": 4,
+            "selectedGrade": 5,
+            "allowed": true,
+            "exactPill": "foundationGatePill",
+            "consumed": 1,
+            "replayNoWrite": true
+          },
+          {
+            "mode": "manual",
+            "minGrade": 1,
+            "selectedGrade": 4,
+            "allowed": true,
+            "exactPill": "foundationGatePill",
+            "consumed": 1,
+            "replayNoWrite": true
+          }
+        ],
+        "realIndexedDB": true,
+        "fixture": "Mandatory realm trial completed and pity guarantee provisioned; canonical breakthrough and save transaction executed."
+      }
+    },
+    {
+      "name": "Site new .04 needs canonical campaign .20, persisted ending pays once",
+      "status": "PASS",
+      "detail": {
+        "legacyIds": 44,
+        "campaignMain": 176,
+        "totalMain": 220,
+        "side": 330,
+        "npcs": 200,
+        "trials": 110,
+        "canonicalEnding": "master.quest.00.main.20",
+        "duplicatePayout": false,
+        "fixture": "prerequisites provisioned; ending claim and IndexedDB transaction real"
+      }
+    },
+    {
+      "name": "Site real IndexedDB migration suite includes v1 exact archive, failed commit and replay",
+      "status": "PASS",
+      "detail": {
+        "scenarios": 17,
+        "passed": 17,
+        "failed": 0,
+        "checks": [
+          {
+            "name": "PASS: schema 2 upgrades to 3 without changing any save field or envelope",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: operation receipt commits once and keeps all v049 subsystems and unknown envelope fields",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: validation and asynchronous callback failures abort save, backup, revision and receipts atomically",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: takeover fences stale sessions without BroadcastChannel and release fences queued callbacks",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: first new-policy write preserves its exact pre-upgrade envelope once",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: existing OPT1 upgrades atomically to the explicit Beta ruleset and archives the exact original only once",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: OPT2 first R3 write archives the exact Site 0.4.11 envelope once and preserves unknown fields",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: OPT3 five-package first write preserves the exact V0.4.12 envelope once and fences old clients",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: OPT4 pill write upgrades once, keeps its exact envelope and rejects duplicate debit",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: OPT5 Master upgrade archives the exact V0.4.25 envelope and all new namespace receipts survive reload",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: story v1 endpoint upgrade preserves its exact envelope once; failed commit and replay are atomic",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: future Pham Gioi primary blocks old-backup fallback and remains exportable unchanged",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: raw text import creates a new slot and exports the exact original plus 500-digit values",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: exact Beta basic import is preserved and incompatible Beta loadout cannot create or overwrite a slot",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: future optimization primary cannot be downgraded but remains exportable unchanged",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: unsupported cultivation ruleset refuses write and recovery instead of selecting an older backup",
+            "status": "PASS"
+          },
+          {
+            "name": "PASS: corrupt offline report is detected and explicit revision-checked recovery preserves the replaced original",
+            "status": "PASS"
+          }
+        ],
+        "namespace": "independent fresh random nonlegacy scope; database cleanup limited to its own scope"
+      }
+    },
+    {
+      "name": "Actual DB mission settlement partitions cultivation across UTC+7 day and Monday boundaries",
+      "status": "PASS",
+      "detail": {
+        "cases": [
+          {
+            "boundary": "day",
+            "startUTC": "2026-12-10T16:59:30.000Z",
+            "endUTC": "2026-12-10T17:00:30.000Z",
+            "day": "2026-12-11",
+            "week": "2026-W50",
+            "dailyCultivationSeconds": 30,
+            "weeklyCultivationSeconds": 60,
+            "savedPartitions": 60,
+            "readsAfterEachCommit": true,
+            "repeatedIntervalNoReward": true
+          },
+          {
+            "boundary": "week",
+            "startUTC": "2026-12-13T16:59:30.000Z",
+            "endUTC": "2026-12-13T17:00:30.000Z",
+            "day": "2026-12-14",
+            "week": "2026-W51",
+            "dailyCultivationSeconds": 30,
+            "weeklyCultivationSeconds": 30,
+            "savedPartitions": 60,
+            "readsAfterEachCommit": true,
+            "repeatedIntervalNoReward": true
+          }
+        ],
+        "realIndexedDB": true,
+        "calendar": "UTC+7 with ISO Monday week",
+        "sameQiAndRNGAcrossPartitions": true
+      }
+    },
+    {
+      "name": "Legacy mission adoption preserves DB claims and raw imports while future policy fences recovery",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "legacyUTC": {
+          "day": "2026-12-13",
+          "week": "2026-W50"
+        },
+        "adoptedUTC7": {
+          "day": "2026-12-14",
+          "week": "2026-W51"
+        },
+        "dailyWeeklyChestPermanentClaimsPreserved": true,
+        "lowerTimeDuplicateClaimsRefused": 4,
+        "adoptionReceiptReplayNoWrite": true,
+        "legacyBackupKept": true,
+        "readPreviewAndThreeCodexTabsPure": true,
+        "exactRawImportArchived": true,
+        "importedLegacyCopyUnadopted": true,
+        "futurePolicy": "utc+7/future",
+        "futureReadPreviewWriteImportRefused": true,
+        "olderBackupNotUsed": true
+      }
+    },
+    {
+      "name": "Full summon slots survive DB reload and use real scheduler fallback without summon payment",
+      "status": "PASS",
+      "detail": {
+        "realIndexedDB": true,
+        "summonSkill": "master.skill.character.019",
+        "globalSlots": 8,
+        "templateFromActualScheduler": true,
+        "summonCountUnchanged": true,
+        "noSummonCooldown": true,
+        "noSecondaryDebit": true,
+        "noSummonXP": true,
+        "noFreeShield": true,
+        "ordinaryFallbackMatchesControlMPDamageRNG": true,
+        "backupMatchesPriorPrimary": true,
+        "receiptReplayNoWrite": true,
+        "fixture": "Catalog skill learned/equipped normally; eight-entry queue provisioned from one real scheduler-produced summon. Comparison and settlement use the actual combat scheduler, without no-op combat hooks."
+      }
+    },
+    {
+      "name": "Twenty-opponent battle runs in browser and round-trips Save V8",
+      "status": "PASS",
+      "detail": {
+        "opponents": 20,
+        "victory": true,
+        "saveVersion": 8,
+        "duplicateReward": false,
+        "fixture": "provisioned; not natural progression"
+      }
+    },
+    {
+      "name": "Boot and character creation operate through the game DOM",
+      "status": "PASS",
+      "detail": {
+        "name": "QA UI afda",
+        "saveVersion": 8
+      }
+    },
+    {
+      "name": "Site story init and first reward operate through the game UI once",
+      "status": "FAIL",
+      "error": "Assertion failed",
+      "diagnostic": {
+        "gameURL": "http://127.0.0.1:4173/site-r4-qa-afdaeb3c3ecb3e51/#world",
+        "gameTitle": "Bản đồ · Tu Tiên Phi Thăng",
+        "mainHeading": "Bản đồ",
+        "modalOpen": true,
+        "modalText": "Hành trình và chiến trận×Hành trình Phàm Giới1 / 220 nhiệm vụ chính11 chương nối tiếp những vùng đất trên đường tu tiên. Hoàn tất chính tuyến Sơn Hà của chương để mở chương kế tiếp.0 / 11 chương đã hoàn tất chính tuyến.Tiên Duyên Khởi NguyênDẹp đàn Thanh Lang bảo vệ đường thuốcHạ Thanh Lang tại Thanh Vân Thôn0 / 1 · Thưởng 10 linh thạchNhận thưởngCác mốc đã hoàn thành✓ Nhặt ngọc giản bên miếu cổQuy mô chiến trậnCó thể chọn tối đa 2 đối thủ, kể cả đơn vị đang chờ triệu hồi.Mốc tiếp theo: 4 đối thủ · Luyện Khí.○ Đạt Luyện Khí○ Thắng trận có 2 đối thủ○ Hoàn thành chương truyện trước○ Lực chiến 150 / 284Mở mốc 4 đối thủXem hành trình",
+        "modalActions": [
+          "close",
+          "siteStoryClaim:v31.quest.00.02",
+          "siteBattleUnlock:2",
+          "siteStory"
+        ],
+        "storageFrames": [
+          {
+            "ready": "true",
+            "status": "PASS — 17 real IndexedDB scenarios; 0 failed",
+            "result": "pass",
+            "failures": []
+          }
+        ]
+      }
+    },
+    {
+      "name": "UI JSON import previews a new slot and preserves the original",
+      "status": "PASS",
+      "detail": {
+        "previewShown": true,
+        "newSlot": true,
+        "originalKept": true,
+        "sourceArchived": true
+      }
+    },
+    {
+      "name": "Reload retains the active synthetic character and claim",
+      "status": "PASS",
+      "detail": {
+        "sameSlot": true
+      }
+    },
+    {
+      "name": "CSS viewport 320 / overview",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / cultivate",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / combat",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / world",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / professions",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / companions",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / systems",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / bag",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / equipment",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / forge",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / codex",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / shop",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / dao",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / automation",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / phamgioi",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 320 / settings",
+      "status": "PASS",
+      "detail": {
+        "viewport": 320,
+        "clientWidth": 305,
+        "document": 305,
+        "body": 305
+      }
+    },
+    {
+      "name": "CSS viewport 375 / overview",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / cultivate",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / combat",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / world",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / professions",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / companions",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / systems",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / bag",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / equipment",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / forge",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / codex",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / shop",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / dao",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / automation",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / phamgioi",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 375 / settings",
+      "status": "PASS",
+      "detail": {
+        "viewport": 375,
+        "clientWidth": 360,
+        "document": 360,
+        "body": 360
+      }
+    },
+    {
+      "name": "CSS viewport 768 / overview",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / cultivate",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / combat",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / world",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / professions",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / companions",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / systems",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / bag",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 768,
+        "document": 768,
+        "body": 768
+      }
+    },
+    {
+      "name": "CSS viewport 768 / equipment",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / forge",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 768,
+        "document": 768,
+        "body": 768
+      }
+    },
+    {
+      "name": "CSS viewport 768 / codex",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / shop",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / dao",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / automation",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / phamgioi",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 768 / settings",
+      "status": "PASS",
+      "detail": {
+        "viewport": 768,
+        "clientWidth": 753,
+        "document": 753,
+        "body": 753
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / overview",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / cultivate",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / combat",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / world",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / professions",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / companions",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / systems",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / bag",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1366,
+        "document": 1366,
+        "body": 1366
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / equipment",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / forge",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1366,
+        "document": 1366,
+        "body": 1366
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / codex",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / shop",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / dao",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / automation",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / phamgioi",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "CSS viewport 1366 / settings",
+      "status": "PASS",
+      "detail": {
+        "viewport": 1366,
+        "clientWidth": 1351,
+        "document": 1351,
+        "body": 1351
+      }
+    },
+    {
+      "name": "Existing Site NPC WebP becomes visible with generic lifecycle and retains fallback",
+      "status": "PASS",
+      "detail": {
+        "id": "master.npc.village.guide",
+        "path": "./assets/master/npc-guide-r2.webp",
+        "intrinsic": [
+          256,
+          256
+        ],
+        "card": 64,
+        "existingArtPreserved": true,
+        "fallback": true,
+        "expectedHTTPFailure": "/_qa/intentional-missing-site-npc.webp"
+      }
+    },
+    {
+      "name": "Dedicated altar NPC portrait decodes, recovers and renders without save writes",
+      "status": "PASS",
+      "detail": {
+        "id": "master.npc.altar.witness",
+        "path": "./assets/npc/te-chung-dao-v1.webp",
+        "intrinsic": [
+          256,
+          256
+        ],
+        "card": 80,
+        "checks": [
+          {
+            "name": "Actual NPC card and talk action remain available",
+            "status": "PASS"
+          },
+          {
+            "name": "NPC marker is separate from item markers",
+            "status": "PASS"
+          },
+          {
+            "name": "Dedicated WebP naturally decodes to256by256",
+            "status": "PASS"
+          },
+          {
+            "name": "Loaded portrait is visible",
+            "status": "PASS"
+          },
+          {
+            "name": "Loaded portrait hides its fallback glyph",
+            "status": "PASS"
+          },
+          {
+            "name": "Existing keeper role portrait still loads",
+            "status": "PASS"
+          },
+          {
+            "name": "Failed portrait clears ready state and is hidden",
+            "status": "PASS"
+          },
+          {
+            "name": "Failed portrait restores its glyph",
+            "status": "PASS"
+          },
+          {
+            "name": "Failure keeps the requested source instead of choosing another portrait",
+            "status": "PASS"
+          },
+          {
+            "name": "Cached redraw restores image visibility",
+            "status": "PASS"
+          },
+          {
+            "name": "Rendering and image lifecycle preserve character and stored envelope",
+            "status": "PASS"
+          }
+        ],
+        "passed": 11,
+        "failed": 0,
+        "existingRoleArtPreserved": true,
+        "stateUnchanged": true,
+        "expectedHTTPFailure": "/_qa/intentional-missing-dedicated-npc.webp"
+      }
+    },
+    {
+      "name": "Dedicated village storyteller portrait decodes, recovers and renders without save writes",
+      "status": "PASS",
+      "detail": {
+        "id": "master.npc.village.storyteller",
+        "path": "./assets/npc/ky-vong-v1.webp",
+        "intrinsic": [
+          256,
+          256
+        ],
+        "card": 80,
+        "checks": [
+          {
+            "name": "Actual NPC card and talk action remain available",
+            "status": "PASS"
+          },
+          {
+            "name": "NPC marker is separate from item markers",
+            "status": "PASS"
+          },
+          {
+            "name": "Dedicated WebP naturally decodes to256by256",
+            "status": "PASS"
+          },
+          {
+            "name": "Loaded portrait is visible",
+            "status": "PASS"
+          },
+          {
+            "name": "Loaded portrait hides its fallback glyph",
+            "status": "PASS"
+          },
+          {
+            "name": "Existing historian role portrait still loads",
+            "status": "PASS"
+          },
+          {
+            "name": "Failed portrait clears ready state and is hidden",
+            "status": "PASS"
+          },
+          {
+            "name": "Failed portrait restores its glyph",
+            "status": "PASS"
+          },
+          {
+            "name": "Failure keeps the requested source instead of choosing another portrait",
+            "status": "PASS"
+          },
+          {
+            "name": "Cached redraw restores image visibility",
+            "status": "PASS"
+          },
+          {
+            "name": "Rendering and image lifecycle preserve character and stored envelope",
+            "status": "PASS"
+          }
+        ],
+        "passed": 11,
+        "failed": 0,
+        "existingRoleArtPreserved": true,
+        "stateUnchanged": true,
+        "expectedHTTPFailure": "/_qa/intentional-missing-storyteller-npc.webp"
+      }
+    },
+    {
+      "name": "Bag detail modal and cached generic image patch stay visible on mobile",
+      "status": "PASS",
+      "detail": {
+        "widths": [
+          320,
+          375
+        ],
+        "modalImages": 1,
+        "cachedReopen": true
+      }
+    },
+    {
+      "name": "Loaded UI images resolve and have nonzero intrinsic dimensions",
+      "status": "PASS",
+      "detail": {
+        "images": 2
+      }
+    },
+    {
+      "name": "Site PWA precaches shell and caches item SVG only after demand",
+      "status": "PASS",
+      "detail": {
+        "release": "0.4.27-site-r4-r4",
+        "cache": "tu-tien-shell-0.4.27-site-r4-r4",
+        "precacheCount": 187,
+        "lazySVG": 377,
+        "lazyWebP": 46,
+        "firstDemand": "./assets/items/anThanHuongNang.svg",
+        "identityExcluded": true
+      }
+    },
+    {
+      "name": "Simulated origin outage serves cached modules and locks a fresh navigation",
+      "status": "PASS",
+      "detail": {
+        "cachedModuleStatus": 200,
+        "freshNavigationLocked": true,
+        "saveKept": true,
+        "simulation": "server closes only this QA prefix connections; browser navigator.onLine is unchanged"
+      }
+    },
+    {
+      "name": "Browser combat presentation renders all twenty enemy controls at four widths",
+      "status": "PASS",
+      "detail": [
+        {
+          "width": 320,
+          "enemyControls": 20,
+          "document": 305
+        },
+        {
+          "width": 375,
+          "enemyControls": 20,
+          "document": 360
+        },
+        {
+          "width": 768,
+          "enemyControls": 20,
+          "document": 753
+        },
+        {
+          "width": 1366,
+          "enemyControls": 20,
+          "document": 1351
+        }
+      ]
+    },
+    {
+      "name": "All377 Site item SVGs decode with overlay badges and broken-source fallback",
+      "status": "PASS",
+      "detail": {
+        "mappedIds": 377,
+        "decoded": 377,
+        "badgePreserved": true,
+        "missingImageFallback": true,
+        "expectedHTTPFailure": "/_qa/intentional-missing-site-item.svg"
+      }
+    },
+    {
+      "name": "Final Site runtime manifest and all declared bytes match browser HTTP hashes",
+      "status": "PASS",
+      "detail": {
+        "release": "0.4.27-site-r4-r4",
+        "checked": 611,
+        "runtimeSha256": "8d86b08c294c0fc2d9282dff367410a639d901dda6789223a214712953059e25"
+      }
+    }
+  ],
+  "errors": [],
+  "limitations": [
+    "Chromium cloud browser; responsive widths use same-origin iframe CSS viewport, not Android/iOS devices.",
+    "Writer peer is a separate top-level browser tab when opened as instructed; the report records the actual route.",
+    "Provisioned fixtures validate contracts, not natural progression or long-term economy balance.",
+    "PWA outage is server-side connection failure limited to the QA prefix; physical airplane-mode, service-worker upgrade across releases and Safari/Firefox are not verified.",
+    "Quota exception is deliberately injected into this dashboard realm; the IndexedDB transaction and rollback are real."
+  ],
+  "finishedAt": "2026-12-11T02:58:07.757Z",
+  "sourceEnd": {
+    "source": {
+      "sha256": "73393161c2cce054fa3371653b937872accf3a1428eddaece85220c8b9f6919e",
+      "files": 612
+    },
+    "gitHead": "82b8fcff64d3471c345629e52e1b2ed14b33722a",
+    "harnessSHA256": "7c15085d3727ca1d858ea30a3d54d6e0a5f21d74d9cbffadb6146fe195a65250",
+    "storageHarnessSHA256": "381cd9607ce3e3398d1a0da3aa4391f1bde529746b2751b8ffa4e2eea9c6d986",
+    "time": "2026-12-11T02:58:07.910Z"
+  },
+  "status": "FAIL"
+}

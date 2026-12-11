@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-ENEMY-ART-IDENTITY-01",
+  "status": "COMMITTED_SOURCE_VERIFIED_BROWSER_PENDING",
+  "sourceSHA": "bf7ebebef162456b01b0acc187747522d9043bea",
+  "baseSHA": "8d8a4bb6a5f874facdd50518735f49f93656770a",
+  "checkout": "/workspace/scratch/1f6a0ee39d00/site-enemy-art-r12",
+  "branch": "development/site-enemy-art-r12",
+  "clean": true,
+  "files": [
+    {
+      "path": "dist/ui/adventure-views.js",
+      "bytes": 39039,
+      "sha256": "84454cca9bf10f9567df6e6072dc326d5b1f6c488201dcf14b3f96a4f5ea1735"
+    },
+    {
+      "path": "dist/ui/master-skill-views.js",
+      "bytes": 12296,
+      "sha256": "d607edc8a85ce8faf923b956ce66516c1a2dbd6e09dac5600012f087fc73b3cf"
+    },
+    {
+      "path": "docs/master-v32/SITE_ENEMY_ART_R12.md",
+      "bytes": 5451,
+      "sha256": "a8261dc188d5d98872f6288b7d616ac0fa2aae063c4e3b943cfa8a1ea51e2282"
+    },
+    {
+      "path": "docs/master-v32/SITE_ENEMY_ART_R12_QA.json",
+      "bytes": 8484,
+      "sha256": "48ab7d66ee1d0e75170f608127a8b6d180dd16082f5273a7014ba6d5026d65e9"
+    },
+    {
+      "path": "tests/fixtures/enemy-art-baseline.json",
+      "bytes": 109534,
+      "sha256": "d71f8135bec59b5cbc9ce14d64958b502e709eb67f3d6e157ddab75531a0a6b0"
+    },
+    {
+      "path": "tests/helpers/enemy-art-fixture.js",
+      "bytes": 1689,
+      "sha256": "1e4c8c16a7ec195e0d0a38bf7a55dbbd1f51faca3e302ce6de6b21db4003f82c"
+    },
+    {
+      "path": "tests/site-enemy-art-identity.test.js",
+      "bytes": 9040,
+      "sha256": "2ef2f9b9ac0ef3582f0d16f56771ec4a4c06f1103dfbeba30163a45a65f8c0a5"
+    }
+  ],
+  "verification": {
+    "initialBaseline": {
+      "passed": 1,
+      "failed": 5
+    },
+    "newTests": {
+      "passed": 6,
+      "failed": 0
+    },
+    "finalAffected": {
+      "passed": 58,
+      "failed": 0
+    },
+    "additionalCombat": {
+      "passed": 9,
+      "failed": 0
+    },
+    "uniqueAffectedPassed": 67,
+    "lint": {
+      "status": "PASS",
+      "modules": 306,
+      "relativeImports": 1183,
+      "note": "Final test-only strengthening introduced no imports; final Node run parsed and executed the strengthened test. Runtime unchanged after lint."
+    },
+    "build": {
+      "status": "PASS",
+      "localReferences": 1281,
+      "packagedFiles": 622
+    }
+  },
+  "browserHandoff": {
+    "status": "PENDING",
+    "gridSelector": ".master-enemy-cell[data-enemy-id=\"<id>\"]",
+    "artSelector": "[data-master-enemy-art=\"<id>\"] .master-art-thumb",
+    "grid": {
+      "framePx": 32,
+      "svgPx": 18,
+      "crownPx": 12,
+      "imageInnerPxUnderCurrentBorderBox": 30
+    },
+    "detail": {
+      "framePx": 64,
+      "svgPx": 35,
+      "imageInnerPxUnderCurrentBorderBox": 62
+    },
+    "bossNaturalDimensions": {
+      "rootboar": [
+        512,
+        512
+      ],
+      "woodking": [
+        512,
+        512
+      ],
+      "firedragon": [
+        512,
+        512
+      ],
+      "ascensionkeeper": [
+        256,
+        256
+      ]
+    },
+    "widths": [
+      320,
+      375
+    ],
+    "checks": [
+      "20 opponents stay accessible without horizontal overflow",
+      "Actual masterFocus keeps name/stage/portrait tied to same actor",
+      "Detail and focus native buttons work",
+      "Boss badge and accessible labels remain",
+      "Image error reveals existing glyph, cached redraw works",
+      "Browsing leaves actual save envelope unchanged"
+    ]
+  },
+  "scope": {
+    "runtime": [
+      "dist/ui/adventure-views.js",
+      "dist/ui/master-skill-views.js"
+    ],
+    "sharedArtOrCodexChanged": false,
+    "gameplayChanged": false,
+    "assetsChanged": false,
+    "releaseChanged": false
+  },
+  "integration": "Cherry-pick with root codex component. Existing masterArtThumb interface retained; regenerate final release manifest in integration only. Run final combined browser on exact source.",
+  "pushed": false,
+  "published": false
+}

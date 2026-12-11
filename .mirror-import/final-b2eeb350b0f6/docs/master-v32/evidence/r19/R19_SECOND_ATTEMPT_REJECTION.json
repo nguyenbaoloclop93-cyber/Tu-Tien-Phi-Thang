@@ -1,0 +1,19 @@
+{
+  "status": "FAIL",
+  "source_sha": "826032d501ce52cdf54d47b6ecbd732d14f2c757",
+  "runtime_sha256": "242a4a1fe4fc04aacd8ecf9e3558f6fca773d916556091eb7529829a607e4749",
+  "scope": "633866069f85c5cb",
+  "total": 177,
+  "passed": 148,
+  "failed": 29,
+  "first_failure": {
+    "index": 147,
+    "name": "R14 three-step rendered controls persist exact payments and reject stale or replayed attempts",
+    "error": "QuotaExceededError"
+  },
+  "cause_status": "UNDER_INVESTIGATION_NO_RUNTIME_DEFECT_OR_ENVIRONMENTAL_CAUSE_ASSUMED",
+  "source_unchanged": true,
+  "raw_sha256": "01f34089d54994d86aed90bdade967b77dfaa9d3addc5f13f8bff96ccf11a99f",
+  "prior_scope_deleted": false,
+  "browser_coverage_390": "16 routes and existing20-opponent group PASS; full177 gate FAIL"
+}

@@ -1,0 +1,30 @@
+{
+  "status": "CONFIGURED_LOCAL_BUILD_PASS_REMOTE_PENDING",
+  "reason": "Observed Vercel development deployment4494ec1 ran npm test followed by npm run build; that selects the Sites Worker artifact. The authored isolated Preview adapter existed but was not selected by the automatic deployment build.",
+  "observed_deployment": "dpl_2R3mDynqC7Qvhiob6iDZfBDg2r3f",
+  "observed_sha": "4494ec170cf0699e70411c54436bac478e1f9e1d",
+  "change": {
+    "$schema": "https://openapi.vercel.sh/vercel.json",
+    "framework": null,
+    "installCommand": "npm ci --ignore-scripts",
+    "buildCommand": "npm test && npm run build:preview",
+    "outputDirectory": "preview-dist"
+  },
+  "scope": "Repository file for development candidate deployments; project settings, protection, aliases and current production deployment were not changed.",
+  "adapter_existing_contract": "docs/master-v32/SITE_PREVIEW_ADAPTER_R13.md",
+  "local_build": "VERCEL_ENV=preview npm run build:preview PASS",
+  "guard": "Existing adapter rejects non-preview VERCEL_ENV before touching output.",
+  "documentation": [
+    "https://vercel.com/docs/project-configuration/vercel-json",
+    "https://vercel.com/docs/builds/configure-a-build"
+  ],
+  "protected_live_access_review": {
+    "action": "vercel_web_fetch_vercel_url",
+    "result": "AUTOMATIC_APPROVAL_REVIEW_REJECTED",
+    "reason": "The tool creates or reuses a share URL which can grant bearer access for23hours; general Preview authorization did not expressly approve that sharing expansion.",
+    "alternative_used": "Read-only account deployment metadata and build logs, with no share link or protection change.",
+    "retry_performed": false
+  },
+  "private_preview_owner_only_confirmed": true,
+  "runtime_changes": false
+}

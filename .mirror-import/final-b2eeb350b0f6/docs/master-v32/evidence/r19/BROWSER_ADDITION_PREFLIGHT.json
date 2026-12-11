@@ -1,0 +1,82 @@
+{
+  "kind": "R19_BROWSER_ADDITION_PREFLIGHT",
+  "status": "PASS",
+  "fixtureSaveReader": true,
+  "canonicalSettlementActions": [
+    "pause",
+    "resume",
+    "cancel"
+  ],
+  "statuses": [
+    "PAUSED",
+    "QUEUED",
+    "CANCELLED"
+  ],
+  "writes": 3,
+  "refundExact": true,
+  "registeredGroups": 7,
+  "expectedFullGroups": 160,
+  "browserExecution": "PENDING",
+  "node": "v24.24.0",
+  "checkedAt": "2026-12-11T07:24:13.950Z",
+  "groupBreakdown": {
+    "retainedR18": 153,
+    "tradeArt": 3,
+    "notices": 1,
+    "enemyDetail": 3
+  },
+  "runtimeBaseline": "ca2173de139373ba7a026e5b7def2340cffde7ce",
+  "runtimeDependencies": {
+    "noticeSource": "1f0e8eb4a7de57cd2843ce38e91f56e85637c23f",
+    "enemyDetailSource": "500c09f879fb4616e97a23a8a669e8aaff602c95",
+    "recordedMaterialGradeSource": "2c2a62f7ce740ee978f7b50d71113decd6645072"
+  },
+  "enemyFixture": {
+    "saveReader": true,
+    "canonicalDamage": true,
+    "hpBefore": 9650,
+    "hpAfter": 9319,
+    "sameSlotEnemyAndInstanceNewReceipt": true
+  },
+  "applicationDialogAdapter": {
+    "syntax": "PASS",
+    "functions": [
+      "patch",
+      "show",
+      "updateEnemyDialog",
+      "close"
+    ],
+    "appSHA256": "aa8d021e2550afe0d1932913064b368362ae4260be64f6fa41dc997b175e0ba6",
+    "generatedSHA256": "a3cf1598a900ff576b6aea33926c6f5c025c8cb26a8cf372de9ad52a4894c683"
+  },
+  "browserLimits": [
+    "DOM, native dialog events, image decode and real IndexedDB execute only in the pending browser run.",
+    "requestClose exercises native cancel/close; trusted keyboard Escape and Tab are not claimed."
+  ],
+  "serverRoutePreflight": {
+    "status": "PASS",
+    "routes": [
+      {
+        "path": "/_qa/metadata",
+        "status": 200,
+        "bytes": 1659
+      },
+      {
+        "path": "/_qa/r19-trade-art-runner.js",
+        "status": 200,
+        "bytes": 23123
+      },
+      {
+        "path": "/_qa/r19-enemy-detail-runner.js",
+        "status": 200,
+        "bytes": 12873
+      },
+      {
+        "path": "/_qa/r19-enemy-dialog-adapter.js",
+        "status": 200,
+        "bytes": 2526
+      }
+    ],
+    "note": "Route smoke preceded the additive recorded-material statistic assertion; paths and server routing unchanged."
+  }
+}

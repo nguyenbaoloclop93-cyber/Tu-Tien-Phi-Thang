@@ -1,0 +1,16 @@
+.master-art-thumb{display:inline-grid;position:relative;place-items:center;flex:none;vertical-align:middle;isolation:isolate;overflow:hidden;border:1px solid var(--line);border-radius:12px;background:var(--surface2,#102124);color:var(--jade,#70d8bf)}
+.master-art-image{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:1}
+.master-art-thumb>.master-art-image,.master-art-frame>.master-art-image{visibility:hidden;pointer-events:none}
+.master-art-thumb[data-image-ready="true"]>.master-art-image,.master-art-frame[data-image-ready="true"]>.master-art-image{visibility:visible}
+.master-art-thumb[data-image-ready="true"]>.icon,.master-art-frame[data-image-ready="true"]>.art-emblem>.art-glyph,.master-art-frame[data-image-ready="true"]>.master-art-fallback{visibility:hidden}
+.master-art-frame{position:relative;display:inline-grid;place-items:center;flex:none;vertical-align:middle;line-height:0}
+.master-art-frame>.master-art-image{inset:10%;width:80%;height:80%;object-fit:contain}
+.master-art-frame.master-art-inline>.master-art-image{inset:0;width:100%;height:100%}
+.master-art-frame>.art-emblem>.art-corner{z-index:2}
+.master-art-item .master-art-image{object-fit:contain}
+.master-art-npc{border-radius:14px}
+.master-npc-card{display:flex;align-items:flex-start;gap:14px}
+.master-npc-card>div{min-width:0;flex:1}
+.master-region-art .art-banner-img{opacity:1;object-position:64% 50%}
+.master-region-art .art-banner-shade{background:linear-gradient(90deg,rgba(4,16,19,.78),rgba(4,16,19,.35) 62%,rgba(4,16,19,.12))}
+@media(max-width:540px){.master-region-art .art-banner-img{object-position:72% center}.master-npc-card{gap:10px}.master-region-art .art-banner-shade{background:linear-gradient(90deg,rgba(4,16,19,.84),rgba(4,16,19,.44))}}

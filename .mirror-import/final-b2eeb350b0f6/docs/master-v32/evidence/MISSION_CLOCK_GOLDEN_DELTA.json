@@ -1,0 +1,207 @@
+{
+  "taskId": "SITE-R4-MISSION-CLOCK",
+  "baseSHA": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+  "candidateSourceHashes": {
+    "dist/game/missions.js": "206937abe82beeb5294cc46846446adf0c7f8a03de87e840952bbd504b20e325",
+    "dist/game/engine.js": "197d6aaa66109e4ff646058a3a8059f1c9b2a98cb8f841dab8247a9baff2511e",
+    "dist/game/settle.js": "d9cf224cca65f65c53498a95287d88cfdf735a514925b2d19451aa5e8b0cfa6c",
+    "dist/game/storage.js": "d82625dc17551c9fa5a8ac0b6db3125950650b3530c86f5f968fc6d5448b571a",
+    "dist/ui/codex-views.js": "ee0cc097e89885038f9942c4e270fc27e7c0a4b42b2fa5b973c31160b7f87e79"
+  },
+  "cases": [
+    {
+      "name": "within-day",
+      "start": 1796896800000,
+      "duration": 1750,
+      "mode": "train",
+      "changes": [
+        {
+          "path": "missions.clock",
+          "before": null,
+          "after": {
+            "policy": "utc+7",
+            "at": 1796896801750,
+            "cultivatedAt": 1796896801750,
+            "dailyCarryMs": 750,
+            "weeklyCarryMs": 750
+          }
+        }
+      ],
+      "unrelatedStateIdentical": true
+    },
+    {
+      "name": "local-midnight",
+      "start": 1796921970000,
+      "duration": 60000,
+      "mode": "train",
+      "changes": [
+        {
+          "path": "missions.day",
+          "before": "2026-12-10",
+          "after": "2026-12-11"
+        },
+        {
+          "path": "missions.daily.progress.cultSec",
+          "before": 60,
+          "after": 30
+        },
+        {
+          "path": "missions.clock",
+          "before": null,
+          "after": {
+            "policy": "utc+7",
+            "at": 1796922030000,
+            "cultivatedAt": 1796922030000,
+            "dailyCarryMs": 0,
+            "weeklyCarryMs": 0
+          }
+        }
+      ],
+      "unrelatedStateIdentical": true
+    },
+    {
+      "name": "local-Monday",
+      "start": 1797181170000,
+      "duration": 60000,
+      "mode": "train",
+      "changes": [
+        {
+          "path": "missions.day",
+          "before": "2026-12-13",
+          "after": "2026-12-14"
+        },
+        {
+          "path": "missions.week",
+          "before": "2026-W50",
+          "after": "2026-W51"
+        },
+        {
+          "path": "missions.daily.progress.cultSec",
+          "before": 60,
+          "after": 30
+        },
+        {
+          "path": "missions.weekly.progress.cultSec",
+          "before": 60,
+          "after": 30
+        },
+        {
+          "path": "missions.clock",
+          "before": null,
+          "after": {
+            "policy": "utc+7",
+            "at": 1797181230000,
+            "cultivatedAt": 1797181230000,
+            "dailyCarryMs": 0,
+            "weeklyCarryMs": 0
+          }
+        }
+      ],
+      "unrelatedStateIdentical": true
+    },
+    {
+      "name": "old-UTC-midnight",
+      "start": 1796947170000,
+      "duration": 60000,
+      "mode": "train",
+      "changes": [
+        {
+          "path": "missions.clock",
+          "before": null,
+          "after": {
+            "policy": "utc+7",
+            "at": 1796947230000,
+            "cultivatedAt": 1796947230000,
+            "dailyCarryMs": 0,
+            "weeklyCarryMs": 0
+          }
+        }
+      ],
+      "unrelatedStateIdentical": true
+    },
+    {
+      "name": "paused",
+      "start": 1796896800000,
+      "duration": 1800,
+      "mode": "pause",
+      "changes": [
+        {
+          "path": "missions.clock",
+          "before": null,
+          "after": {
+            "policy": "utc+7",
+            "at": 1796896801800,
+            "cultivatedAt": 1796896800000,
+            "dailyCarryMs": 0,
+            "weeklyCarryMs": 0
+          }
+        }
+      ],
+      "unrelatedStateIdentical": true
+    },
+    {
+      "name": "mining",
+      "start": 1796896800000,
+      "duration": 2000,
+      "mode": "mine",
+      "changes": [
+        {
+          "path": "missions.daily.progress.cultSec",
+          "before": 2,
+          "after": null
+        },
+        {
+          "path": "missions.weekly.progress.cultSec",
+          "before": 2,
+          "after": null
+        },
+        {
+          "path": "missions.clock",
+          "before": null,
+          "after": {
+            "policy": "utc+7",
+            "at": 1796896802000,
+            "cultivatedAt": 1796896800000,
+            "dailyCarryMs": 0,
+            "weeklyCarryMs": 0
+          }
+        }
+      ],
+      "unrelatedStateIdentical": true
+    }
+  ],
+  "catalogs": {
+    "DAILY_MISSIONS": {
+      "count": 5,
+      "sha256": "5c43969f81b0ef2f77658e120df0226ebe5d960c8a594b7db683b219090d5ace",
+      "byteIdenticalSerializedDataAndFormulas": true
+    },
+    "WEEKLY_MISSIONS": {
+      "count": 4,
+      "sha256": "9d9102f04975b07015bb2ea5d1099677abaa84ae2db7263bb705647337eca7b3",
+      "byteIdenticalSerializedDataAndFormulas": true
+    },
+    "DAILY_CHESTS": {
+      "count": 3,
+      "sha256": "84c9c864f0f58208f676c0d1146a046d2dd77c87024d69b0700682ab80bfa8ec",
+      "byteIdenticalSerializedDataAndFormulas": true
+    },
+    "WEEKLY_CHESTS": {
+      "count": 2,
+      "sha256": "c546a1e3e3f816ff3cb1d66ce7fd0668437aac661a3185bddd59be06bb896a03",
+      "byteIdenticalSerializedDataAndFormulas": true
+    },
+    "MAIN_QUESTS": {
+      "count": 9,
+      "sha256": "e8f5a94e7aac6d193647d5586f9786f3a83e4f8c6f85c79d44057ece086df1f4",
+      "byteIdenticalSerializedDataAndFormulas": true
+    },
+    "EXTRA_ACHIEVEMENTS": {
+      "count": 10,
+      "sha256": "332881bc19322589be2865c9d741563c43b4c4661d139212ed60c90c54d5f5f6",
+      "byteIdenticalSerializedDataAndFormulas": true
+    }
+  },
+  "status": "PASS",
+  "restriction": "Only optional mission clock and daily/weekly period state differ; no golden fixture was changed."
+}

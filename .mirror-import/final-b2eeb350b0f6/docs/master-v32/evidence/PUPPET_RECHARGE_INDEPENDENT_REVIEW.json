@@ -1,0 +1,247 @@
+{
+  "project": "Tu Tiên Phi Thăng",
+  "task_id": "REVIEW-R4-09-12-PUPPET-RECHARGE",
+  "status": "INDEPENDENT_REVIEW_PASS_INTEGRATION_GATES_PENDING",
+  "base_sha": "c51fe5c211334f3ef6fe8a102e3bbd89ad88ff7b",
+  "source_sha": "3b7cbd9d938dc3944c07fb5541334f5bc68a5fa5",
+  "reviewer": "assets (independent from implementation)",
+  "runtime_modified_by_reviewer": false,
+  "full_test_suite_repeated": false,
+  "handoff_file_hashes_verified": 5,
+  "evidence_hashes_verified": 5,
+  "findings": [],
+  "blockers": [],
+  "checks": [
+    {
+      "name": "Rate and cap formulas",
+      "result": "PASS",
+      "details": "Legacy uses exactly 2 energy/second and cap1000. Master uses the unchanged floor((2+cap*regen)*1000) rate and existing puppetEnergyCap. Fractional accumulator replaces per-frame max(1) grants."
+    },
+    {
+      "name": "Canonical carry and mode switches",
+      "result": "PASS",
+      "details": "energyCarry in millionths is authoritative including zero. Historical chargeCarry in thousandths is read only when canonical carry is absent; subsequent chargeCarry is a mirror. Switching modes cannot replay the old fraction."
+    },
+    {
+      "name": "Cap and observation behavior",
+      "result": "PASS",
+      "details": "At or above cap, no energy is debited and both existing fractional stores are cleared. A nonlegacy profile records only newly credited whole energy. No operations ledger is initialized and no historical observation is backfilled."
+    },
+    {
+      "name": "Golden adaptation scope",
+      "result": "PASS",
+      "details": "Exactly four fixtures assert explicit corrected energy/energyCarry, then only those two fields are projected for the historical digest. All other raw-state fields in the archived delta are equal. Original RNG, currency, HP/MP, progression, battle, loot and combat-stat assertions are unchanged."
+    },
+    {
+      "name": "Historical and Beta oracles",
+      "result": "PASS",
+      "details": "Historical goldens literal byte-identical; immutable Beta cultivation fixture and test byte-identical. Existing cultivation-only exclusions in unchangedSystems were not widened."
+    },
+    {
+      "name": "Read/import/recovery compatibility",
+      "result": "PASS",
+      "details": "Storage and companion operations/schema validators are unchanged; optional energyCarry 0..999999 was already accepted. previewImport/importCopy and selectCopy probes preserve the fractions, unknown fields and original inputs. Actual IndexedDB recovery transaction was not rerun by this reviewer."
+    },
+    {
+      "name": "Offline partition invariance",
+      "result": "PASS",
+      "details": "Existing focused suite covers offline reload partitioning. Independent probe starts with 0.5 carry and divides 973ms into six advances interleaved with import preview: both routes finish at energy102/carry446000 and observed gain2."
+    }
+  ],
+  "verified_source_evidence": {
+    "base_sha": "c51fe5c211334f3ef6fe8a102e3bbd89ad88ff7b",
+    "head_sha": "3b7cbd9d938dc3944c07fb5541334f5bc68a5fa5",
+    "goldens_literal_unchanged": true,
+    "goldens_literal_sha256": "e9f7251a407d278679997f186b3c314f80ec8ec866257c42722391a3f2d0a5ce",
+    "base_golden_source_sha256": "e6339681b6e666e85720db69171cd568e1f8d571b92997953b13674a692f5d64",
+    "candidate_golden_source_sha256": "996715adcc2747b4611a2c90b508fdd3f9ad3f716babde7cc6fdf013cee84a5e",
+    "preserved_files": [
+      {
+        "path": "tests/fixtures/sites-beta-cultivation-a69dd2d.json",
+        "sha256": "ef7cab76868e6abbb962255be6bf1253b89e0f078196af41e85bc1196751179f",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "tests/sites-beta-cultivation-parity.test.js",
+        "sha256": "76d46f624c8a4549bb033b4fc75acf45b2cd9d5ed811d3586c8b0cbbe650774c",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "dist/game/storage.js",
+        "sha256": "89baaa84360731b507bf55f106fb374bc3402e929f2ea3c92515adfbfde1e32e",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "dist/game/site-master/companion-development.js",
+        "sha256": "35f31998b57441a9c2645c874798ce5acc6d0ded4d5013627ffedc3fe4b07f03",
+        "unchanged_from_base": true
+      },
+      {
+        "path": "dist/game/pham-gioi/companion-operations.js",
+        "sha256": "2db4cf72960d8bae67209ad85fc629345f221deb2c909738e2c711c8b7fecd89",
+        "unchanged_from_base": true
+      }
+    ]
+  },
+  "focused_independent_probes": {
+    "status": "PASS",
+    "source_sha": "3b7cbd9d938dc3944c07fb5541334f5bc68a5fa5",
+    "scope": "Five focused independent read-only probes, not a duplicated full test run.",
+    "rows": [
+      {
+        "case": "previewImport/importCopy preserves historical profile remainder and resumes once",
+        "status": "PASS",
+        "energy": 101,
+        "energyCarry": 0,
+        "unknown_fields_preserved": true,
+        "input_unchanged": true
+      },
+      {
+        "case": "backup reader retains old chargeCarry and consumes it once",
+        "status": "PASS",
+        "energy": 101,
+        "energyCarry": 0,
+        "raw_envelope_unchanged": true,
+        "scope": "selectCopy reader only; no IndexedDB recovery transaction repeated"
+      },
+      {
+        "case": "canonical zero wins over a stale legacy remainder",
+        "status": "PASS",
+        "energy": 100,
+        "energyCarry": 2000,
+        "chargeCarry": 2
+      },
+      {
+        "case": "legacy/eco/Master transitions share one remainder and lowered cap never debits energy",
+        "status": "PASS",
+        "energy": 1500,
+        "energyCarry": 0,
+        "chargeCarry": 0,
+        "energyReceived": 0
+      },
+      {
+        "case": "uneven offline partition remains exact through repeated import preview reads",
+        "status": "PASS",
+        "parts_at_ms": [
+          1,
+          7,
+          89,
+          277,
+          501,
+          973
+        ],
+        "energy": 102,
+        "energyCarry": 446000,
+        "energyReceived": 2
+      }
+    ]
+  },
+  "golden_delta": {
+    "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/PUPPET_GOLDEN_DELTA.json",
+    "sha256": "033bb8f6e6ebd86f16346c9d17bdde071ad32c6d3a3ef52e0026059d84977e25",
+    "rows": [
+      {
+        "name": "twelve-hour-offline-boundary",
+        "differences": [
+          {
+            "path": "companions.puppets.pp_01.energyCarry",
+            "old": {
+              "absent": true
+            },
+            "new": 0
+          }
+        ]
+      },
+      {
+        "name": "high-realm-large-existing-qi",
+        "differences": [
+          {
+            "path": "companions.puppets.pp_01.energyCarry",
+            "old": {
+              "absent": true
+            },
+            "new": 578000
+          }
+        ]
+      },
+      {
+        "name": "simultaneous-v049-combat",
+        "differences": [
+          {
+            "path": "companions.puppets.pp_01.energy",
+            "old": 340,
+            "new": 333
+          },
+          {
+            "path": "companions.puppets.pp_01.energyCarry",
+            "old": {
+              "absent": true
+            },
+            "new": 0
+          }
+        ]
+      },
+      {
+        "name": "vietnam-midnight",
+        "differences": [
+          {
+            "path": "companions.puppets.pp_01.energyCarry",
+            "old": {
+              "absent": true
+            },
+            "new": 666000
+          }
+        ]
+      }
+    ],
+    "timing_note": "This archived delta was captured before the narrow test adapter. Its candidate golden-file hash deliberately equals the original historical source hash e6339681...; runtime hashes still match the final commit. The final adapted test source hash is recorded separately in verified_source_evidence."
+  },
+  "implementation_test_evidence": {
+    "origin": "Scope agent logs, hash-verified and inspected; not rerun as a full suite by reviewer.",
+    "targeted": {
+      "tests": 136,
+      "pass": 136,
+      "fail": 0,
+      "skip": 0
+    },
+    "full": {
+      "tests": 754,
+      "pass": 754,
+      "fail": 0,
+      "skip": 0
+    },
+    "build": {
+      "status": "PASS",
+      "references": 1253,
+      "packagedAssets": 609
+    },
+    "evidence": {
+      "baseline": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/puppet-recharge-before.log",
+        "sha256": "bdc3042364bc49c4546f74196067ad46699d83ee4a86474e874d342cd97af8a0"
+      },
+      "targeted": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/puppet-recharge-targeted.log",
+        "sha256": "c3ef5a78090bd9df60134c750d2e5716771212448a8e633201b461ae86f1a1db"
+      },
+      "full": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/puppet-recharge-full-tests-final.log",
+        "sha256": "eaa9c38654434de35d78cc11f07e744c8215267f5ab7a35b901723096483e577"
+      },
+      "build": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/puppet-recharge-build.log",
+        "sha256": "b4ae74e07fd65e612b776c0e6b37068f92677fce932ec0229a66929195765bfc"
+      },
+      "goldenDelta": {
+        "path": "/workspace/scratch/1f6a0ee39d00/scope-audit/backlog-readonly/PUPPET_GOLDEN_DELTA.json",
+        "sha256": "033bb8f6e6ebd86f16346c9d17bdde071ad32c6d3a3ef52e0026059d84977e25"
+      }
+    }
+  },
+  "scope_limits": [
+    "Review approves this passive recharge correction, not the entire R4-09-12 proposal or changes to active costs.",
+    "Root still owns combined-source regression, regenerated release/cache metadata, browser gates and authorized development push.",
+    "No main update, Site version save or deployment was performed."
+  ],
+  "recommended_next_step": "Root may cherry-pick 3b7cbd9d938dc3944c07fb5541334f5bc68a5fa5, combine with the independently committed portrait, regenerate release metadata and run the final integrated gates."
+}

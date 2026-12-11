@@ -1,0 +1,67 @@
+{
+  "schema_version": 1,
+  "task_id": "ASSET-SITE-BLACKWOLFKING-001",
+  "project": "Tu Tiên Phi Thăng",
+  "BASE_SHA": "b6100cf2c5bf95fffecf2caa92ecc6b344f27126",
+  "created_at_utc": "2026-12-11T05:42:17.763057+00:00",
+  "new_master_images": 1,
+  "new_runtime_images": 1,
+  "total_runtime_webp": 52,
+  "physical_runtime_images": 431,
+  "target": {
+    "enemy_id": "blackwolfking",
+    "canonical_name": "Hắc Hùng Bá Chủ",
+    "area_id": "forest",
+    "quest_id": "v31.quest.01.03",
+    "legacy_naming_note": "Legacy ID and world description mention wolf/Lang Vương. Current enemy name and authored quest identify a bear; no names, IDs or gameplay records are changed by this image."
+  },
+  "source": {
+    "path": "art-source/master-r4/blackwolfking-v1.png",
+    "bytes": 3028822,
+    "sha256": "8e3147cff41cf7a9c08cab7afde62040c0024d9a1498d3dec49f4875eea38a0c",
+    "width": 1254,
+    "height": 1254,
+    "format": "PNG"
+  },
+  "asset": {
+    "path": "dist/assets/enemies/blackwolfking-v1.webp",
+    "bytes": 16764,
+    "sha256": "788d92708450be5ca78a79a7b513eda051c0b2aed9aeb4d15da9ba5862b547a3",
+    "width": 256,
+    "height": 256,
+    "format": "WEBP"
+  },
+  "prompt": {
+    "path": "art-source/prompts/blackwolfking-v1.txt",
+    "bytes": 1741,
+    "sha256": "1190d0e5ad2e1d1b886beb55415f4e3c055f5a68090cd3d3b4b2ac1e1b5a60c1"
+  },
+  "baseline": {
+    "path": "tests/fixtures/blackwolfking-art-baseline.json",
+    "bytes": 9125,
+    "sha256": "4d991d7c7d452a9086410b0f81d01fc17726ca850b564880963f7788de3b26b5"
+  },
+  "preserved": {
+    "old_images": 430,
+    "old_svg": 377,
+    "old_webp": 51,
+    "old_png": 2,
+    "old_asset_records": "tests/fixtures/hydra-art-baseline.json:oldAssets + docs/master-v32/SITE_HYDRA_PORTRAIT_MANIFEST.json:asset",
+    "other_enemy_bindings": 299,
+    "quest_mechanics": 550,
+    "npc_records": 200,
+    "save_version": 8,
+    "database_version": 3,
+    "gameplay_changed": false
+  },
+  "visual_review": {
+    "local_master_and_256": "ROOT_VIEWED_PASS",
+    "evidence": "docs/master-v32/evidence/r15/BLACKWOLFKING_R15_ROOT_VISUAL_REVIEW.json",
+    "browser_32_64": "PENDING"
+  },
+  "claims": {
+    "all_enemies_have_dedicated_portraits": false,
+    "shared_images_counted_as_new": false,
+    "svg_regenerated": 0
+  }
+}

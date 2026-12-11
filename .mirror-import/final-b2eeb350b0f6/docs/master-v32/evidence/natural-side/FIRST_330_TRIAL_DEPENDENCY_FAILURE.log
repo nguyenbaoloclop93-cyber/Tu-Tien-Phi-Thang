@@ -1,0 +1,532 @@
+{
+  "status": "ERROR",
+  "requested": 330,
+  "claims": 16,
+  "actions": 63,
+  "rollbackCases": 4,
+  "failures": [],
+  "error": {
+    "message": "Trial locked: master.trial.village.ore",
+    "stack": "AssertionError [ERR_ASSERTION]: Trial locked: master.trial.village.ore\n    at runNaturalSideContinuation (file:///workspace/scratch/0ada2ece7c89/site-resume/.sites-checkout/qa/natural-side-continuation.mjs:112:62)\n    at async file:///workspace/scratch/0ada2ece7c89/site-resume/.sites-checkout/qa/natural-side-continuation.mjs:132:70",
+    "lastTrace": {
+      "n": 63,
+      "action": "campaignCommand",
+      "args": [
+        "campaignClaim:master.quest.00.side.16"
+      ],
+      "at": 1803265012000,
+      "stage": 37,
+      "level": 1,
+      "stones": "6165",
+      "stoneDelta": "0",
+      "wins": 123,
+      "writerRevision": 63,
+      "settlement": {
+        "requestedAt": 1803265012000,
+        "forceOffline": false,
+        "reportedOffline": false,
+        "creditedMs": null
+      },
+      "stateSha256": "ce44b865f554453d1ff3d9ddde27fc49f65a17465e76437bd6046755fc611ed8"
+    }
+  },
+  "initial": {
+    "id": "31e63b2b-fae0-439e-bc85-b7eb0e529494",
+    "stage": 37,
+    "level": 1,
+    "stones": "5904",
+    "wins": 113,
+    "stateSha256": "0b5692f4200f64e8de54861c1683ca509e66ae7ff1df7afdd89c48b7ce61a9e2",
+    "preexistingSideProgress": [
+      {
+        "id": "master.quest.00.side.01",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.00.side.04",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.00.side.07",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.00.side.10",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.00.side.16",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.00.side.22",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.00.side.28",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.01.side.01",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.01.side.04",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.01.side.07",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.01.side.10",
+        "progress": 2,
+        "ready": false
+      },
+      {
+        "id": "master.quest.01.side.16",
+        "progress": 3,
+        "ready": false
+      },
+      {
+        "id": "master.quest.01.side.19",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.01.side.22",
+        "progress": 4,
+        "ready": false
+      },
+      {
+        "id": "master.quest.01.side.25",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.01.side.28",
+        "progress": 5,
+        "ready": false
+      },
+      {
+        "id": "master.quest.02.side.01",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.02.side.04",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.02.side.07",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.02.side.10",
+        "progress": 2,
+        "ready": false
+      },
+      {
+        "id": "master.quest.02.side.16",
+        "progress": 3,
+        "ready": false
+      },
+      {
+        "id": "master.quest.02.side.19",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.02.side.22",
+        "progress": 4,
+        "ready": false
+      },
+      {
+        "id": "master.quest.02.side.25",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.02.side.28",
+        "progress": 5,
+        "ready": false
+      },
+      {
+        "id": "master.quest.03.side.01",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.03.side.04",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.03.side.07",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.03.side.10",
+        "progress": 2,
+        "ready": false
+      },
+      {
+        "id": "master.quest.03.side.16",
+        "progress": 3,
+        "ready": false
+      },
+      {
+        "id": "master.quest.03.side.19",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.03.side.22",
+        "progress": 4,
+        "ready": false
+      },
+      {
+        "id": "master.quest.03.side.25",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.03.side.28",
+        "progress": 5,
+        "ready": false
+      },
+      {
+        "id": "master.quest.04.side.01",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.04.side.04",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.04.side.07",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.04.side.10",
+        "progress": 2,
+        "ready": false
+      },
+      {
+        "id": "master.quest.04.side.16",
+        "progress": 3,
+        "ready": false
+      },
+      {
+        "id": "master.quest.04.side.19",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.04.side.22",
+        "progress": 4,
+        "ready": false
+      },
+      {
+        "id": "master.quest.04.side.25",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.04.side.28",
+        "progress": 5,
+        "ready": false
+      },
+      {
+        "id": "master.quest.05.side.01",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.05.side.04",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.05.side.07",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.05.side.10",
+        "progress": 2,
+        "ready": false
+      },
+      {
+        "id": "master.quest.05.side.16",
+        "progress": 3,
+        "ready": false
+      },
+      {
+        "id": "master.quest.05.side.19",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.05.side.22",
+        "progress": 4,
+        "ready": false
+      },
+      {
+        "id": "master.quest.05.side.25",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.05.side.28",
+        "progress": 5,
+        "ready": false
+      },
+      {
+        "id": "master.quest.06.side.01",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.06.side.04",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.06.side.07",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.06.side.10",
+        "progress": 2,
+        "ready": false
+      },
+      {
+        "id": "master.quest.06.side.16",
+        "progress": 3,
+        "ready": false
+      },
+      {
+        "id": "master.quest.06.side.19",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.06.side.22",
+        "progress": 4,
+        "ready": false
+      },
+      {
+        "id": "master.quest.06.side.25",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.06.side.28",
+        "progress": 5,
+        "ready": false
+      },
+      {
+        "id": "master.quest.07.side.01",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.07.side.04",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.07.side.07",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.07.side.10",
+        "progress": 2,
+        "ready": false
+      },
+      {
+        "id": "master.quest.07.side.16",
+        "progress": 3,
+        "ready": false
+      },
+      {
+        "id": "master.quest.07.side.19",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.07.side.22",
+        "progress": 4,
+        "ready": false
+      },
+      {
+        "id": "master.quest.07.side.25",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.07.side.28",
+        "progress": 5,
+        "ready": false
+      },
+      {
+        "id": "master.quest.08.side.01",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.08.side.04",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.08.side.07",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.08.side.10",
+        "progress": 2,
+        "ready": false
+      },
+      {
+        "id": "master.quest.08.side.16",
+        "progress": 3,
+        "ready": false
+      },
+      {
+        "id": "master.quest.08.side.19",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.08.side.22",
+        "progress": 4,
+        "ready": false
+      },
+      {
+        "id": "master.quest.08.side.25",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.08.side.28",
+        "progress": 5,
+        "ready": false
+      },
+      {
+        "id": "master.quest.09.side.01",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.09.side.04",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.09.side.07",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.09.side.10",
+        "progress": 2,
+        "ready": false
+      },
+      {
+        "id": "master.quest.09.side.16",
+        "progress": 3,
+        "ready": false
+      },
+      {
+        "id": "master.quest.09.side.19",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.09.side.22",
+        "progress": 4,
+        "ready": false
+      },
+      {
+        "id": "master.quest.09.side.25",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.09.side.28",
+        "progress": 5,
+        "ready": false
+      },
+      {
+        "id": "master.quest.10.side.01",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.10.side.04",
+        "progress": 1,
+        "ready": false
+      },
+      {
+        "id": "master.quest.10.side.07",
+        "progress": 1,
+        "ready": true
+      },
+      {
+        "id": "master.quest.10.side.10",
+        "progress": 2,
+        "ready": false
+      },
+      {
+        "id": "master.quest.10.side.16",
+        "progress": 3,
+        "ready": false
+      },
+      {
+        "id": "master.quest.10.side.22",
+        "progress": 4,
+        "ready": false
+      },
+      {
+        "id": "master.quest.10.side.28",
+        "progress": 5,
+        "ready": false
+      }
+    ]
+  },
+  "final": {
+    "stage": 37,
+    "level": 1,
+    "stones": "6165",
+    "wins": 123,
+    "elapsedMs": 900000,
+    "stateSha256": "ce44b865f554453d1ff3d9ddde27fc49f65a17465e76437bd6046755fc611ed8"
+  },
+  "totals": {
+    "campaignCommand": 44,
+    "startBattle": 9,
+    "settle": 10
+  },
+  "sourceStable": true
+}

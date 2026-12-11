@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "source_sha": "3b7cbd9d938dc3944c07fb5541334f5bc68a5fa5",
+  "scope": "Five focused independent read-only probes, not a duplicated full test run.",
+  "rows": [
+    {
+      "case": "previewImport/importCopy preserves historical profile remainder and resumes once",
+      "status": "PASS",
+      "energy": 101,
+      "energyCarry": 0,
+      "unknown_fields_preserved": true,
+      "input_unchanged": true
+    },
+    {
+      "case": "backup reader retains old chargeCarry and consumes it once",
+      "status": "PASS",
+      "energy": 101,
+      "energyCarry": 0,
+      "raw_envelope_unchanged": true,
+      "scope": "selectCopy reader only; no IndexedDB recovery transaction repeated"
+    },
+    {
+      "case": "canonical zero wins over a stale legacy remainder",
+      "status": "PASS",
+      "energy": 100,
+      "energyCarry": 2000,
+      "chargeCarry": 2
+    },
+    {
+      "case": "legacy/eco/Master transitions share one remainder and lowered cap never debits energy",
+      "status": "PASS",
+      "energy": 1500,
+      "energyCarry": 0,
+      "chargeCarry": 0,
+      "energyReceived": 0
+    },
+    {
+      "case": "uneven offline partition remains exact through repeated import preview reads",
+      "status": "PASS",
+      "parts_at_ms": [
+        1,
+        7,
+        89,
+        277,
+        501,
+        973
+      ],
+      "energy": 102,
+      "energyCarry": 446000,
+      "energyReceived": 2
+    }
+  ]
+}

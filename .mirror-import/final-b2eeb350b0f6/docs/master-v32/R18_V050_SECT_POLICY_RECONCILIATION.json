@@ -1,0 +1,76 @@
+{
+  "kind": "RECOVERED_V050_SECT_POLICY_RECONCILIATION",
+  "status": "SOURCE_POLICY_RECOVERED_OWNER_MAPPING_UNRESOLVED",
+  "scope": "Read-only source reconciliation made possible by the exact V0.5.0 fixture recovered after the original semantic audit. No integration or gameplay QA claim.",
+  "source_commit": "752fbf90a3311b277dba637ae391ad3c1696ada7",
+  "native_game_tree": "cd338606a5cf6850285ffe618e7f352b1182565e",
+  "files": [
+    {
+      "path": "qa/fixtures/v050/source-752/dist/game/sect/catalog.js",
+      "bytes": 5715,
+      "sha256": "7ead71eef605f8832884beb4305105758b9a18615e3d8389767ca845ae1a20df"
+    },
+    {
+      "path": "qa/fixtures/v050/source-752/dist/game/sect/state.js",
+      "bytes": 4717,
+      "sha256": "9c4b9c3cb9321aabf95823ca238046d3d0b41931a9b48b9bcab7ad0a6e9fa5a4"
+    },
+    {
+      "path": "qa/fixtures/v050/source-752/dist/game/sect/index.js",
+      "bytes": 21665,
+      "sha256": "cb6efa8f0e2a3e81cd4a4049d8d99150f1159620a117660657be83158714bb1c"
+    },
+    {
+      "path": "dist/game/systems.js",
+      "bytes": 28227,
+      "sha256": "2ed6d8f61ac1cb824a76646701c445ff80327704f422a70d6dc664e8342dccf1"
+    },
+    {
+      "path": "docs/master-v32/evidence/R4_SEMANTIC_11_20_R3.json",
+      "bytes": 1480185,
+      "sha256": "59d26f129d484973cb77476916a425995008b50dba3a2aed67d2c2f412e0d7c5"
+    }
+  ],
+  "records": [
+    {
+      "spec_id": "R4-14-06",
+      "recovered_policy": {
+        "cycle": "floor((max(now,lastAt,sect.clock)+7h)/24h)",
+        "npc_member_stones": "5 + 2 * member.rank",
+        "founded_member_stones": "5 + 2 * founded.buildings.hall",
+        "requires": "Existing active member, unclaimed current day, reward capacity, expected revision and request ID",
+        "replay": "A prior request ID returns duplicate before quote; a distinct second claim that day is unavailable",
+        "offline": "No arrears; daily snapshot advances to the current cycle without awarding past days"
+      }
+    },
+    {
+      "spec_id": "R4-14-17",
+      "recovered_policy": {
+        "requires": "Existing member; quiet character; confirm === true",
+        "effects": "Clear activeId and activeTask; set switchReadyAt = sect.clock + 6h",
+        "retained": "Membership map, rank/contribution/merit, founded sect, disciples, daily claims and receipts"
+      }
+    },
+    {
+      "spec_id": "R4-14-18",
+      "recovered_policy": {
+        "requires": "No active membership, quiet character, monotonic clock >= switchReadyAt, known destination and minimum stage",
+        "effects": "Re-select retained membership if present; otherwise initialize canonical rank0 NPC or rank8 founded membership",
+        "npc_stage": 5,
+        "founded_stage": 13
+      }
+    }
+  ],
+  "native_conflicts": {
+    "owner": "Site uses c.systems.sect; recovered V050 uses c.sect. They are separate existing source contracts.",
+    "sect_catalog": "Site has 10 IDs; V050 has three NPC IDs plus founded. Even Thanh Van differs in ID spelling.",
+    "rank_catalog": "Site has six rank labels and joins at rank1; V050 has eight NPC ranks and joins at rank0, plus two founded ranks. Reusing the numeric index changes the meaning.",
+    "transfer": "Site changes sect immediately for 20 + 15*rank stones; V050 explicitly leaves and waits six hours.",
+    "progress": "Site contribution is spent for promotion; V050 separates contribution from lifetime merit. No authoritative conversion table has been recovered.",
+    "preservation": "Do not delete, rename, demote or grant by silently converting existing Site membership. No owner code or save schema was changed."
+  },
+  "original_missing_source_policy_resolved": true,
+  "feature_implemented": false,
+  "new_runtime_tests": false,
+  "player_data_accessed": false
+}

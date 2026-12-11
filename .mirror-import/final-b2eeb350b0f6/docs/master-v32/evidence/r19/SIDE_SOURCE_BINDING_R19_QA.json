@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "taskId": "R19-SIDE-CONTINUATION-SOURCE-BINDING",
+  "status": "SOURCE_COMPATIBILITY_PROVED_TARGETED_QA_PASS",
+  "recordedAt": "2026-12-11T07:35:48.595626+00:00",
+  "frozenRuntimeSourceSHA": "7cf3d74bb19fd64a1eb3c40a288c41c9f9d89a7c",
+  "compatiblePriorSourceSHA": "ca2173de139373ba7a026e5b7def2340cffde7ce",
+  "priorGameTreeSHA": "20508b4485fea0f1f51a075802c99476240c9ac3",
+  "currentGameTreeSHA": "e98a60bde0ec4892f59af7270d550bb7a2833f2c",
+  "before": {
+    "tests": 3,
+    "passed": 0,
+    "failed": 3,
+    "reason": "Unknown gameplay tree for the saved main220 path",
+    "logSHA256": "9f61e56feebec6ac0ed9c827f0827e4cbedd52cc2d125aef8f7f911f11a2f91d"
+  },
+  "sourceCompatibility": {
+    "changedGameplayPaths": [
+      "dist/game/bag.js"
+    ],
+    "priorBagSHA256": "cfae93f43f5f3ffa852706177dc49f0a221431443383d19340494ee96e8fdcce",
+    "currentBagSHA256": "c20c82089d537ebc198079a6faf572949423117bc1c0279093f1138895904358",
+    "addedProjectionSHA256": "5921c9ddf3affe65f4216bd6d6dabe02c160abc3ffe23404b14677cbe2381f39",
+    "subtractionMethod": "Remove the inventorySaleEstimate declaration and its adjacent explanatory comment; remove only the new cleanGear import specifier. Compare every remaining byte to the ca2173 bag.js source.",
+    "restoredBagSHA256": "cfae93f43f5f3ffa852706177dc49f0a221431443383d19340494ee96e8fdcce",
+    "restoredByteForByteEqualToPrior": true,
+    "newTopLevelCallAdded": false,
+    "otherGameplayFilesChanged": false,
+    "existingFunctionBodiesChanged": false,
+    "newImportSpecifier": "cleanGear from the already imported equipment.js"
+  },
+  "fixturePreservation": {
+    "path": "docs/master-v32/evidence/natural-main/COMMAND_PATH_220_REPORT.json",
+    "sha256": "61f4f5ce775a2c60f852967333d26fa97c9927b951fe42b669a63b0ec9786d6b",
+    "sourceMetadataRewritten": false,
+    "originalInputGameTreeSHA": "cd338606a5cf6850285ffe618e7f352b1182565e"
+  },
+  "guardPolicy": "Only the three exact reviewed Git tree objects are admitted. A different valid40-character tree SHA, including a one-nibble near-match, remains rejected. No HEAD-derived allow-all or fallback is used.",
+  "preserved": {
+    "runtimeFilesEdited": false,
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "playerDataAccessed": false,
+    "priorReportsRelabeled": false
+  },
+  "limitations": [
+    "Compatibility is established for this exact tree and its added pure projection, not future edits.",
+    "Targeted continuation uses the original earned input and in-memory transaction writer, not native IndexedDB or human pacing.",
+    "This does not relabel prior220/330 full reports as freshR19 execution."
+  ],
+  "projectionProbe": {
+    "input": "exact retained earned main220 character",
+    "deepFrozenCharacter": true,
+    "projectionReturned": true,
+    "beforeCharacterSHA256": "0b5692f4200f64e8de54861c1683ca509e66ae7ff1df7afdd89c48b7ce61a9e2",
+    "afterCharacterSHA256": "0b5692f4200f64e8de54861c1683ca509e66ae7ff1df7afdd89c48b7ce61a9e2",
+    "entireCharacterUnchanged": true,
+    "totalEqualsStackPlusGear": true
+  },
+  "targetedQA": {
+    "command": "node --test tests/natural-side-continuation.test.js tests/inventory-sale-value.test.js",
+    "node": "v24.24.0",
+    "passed": 11,
+    "failed": 0,
+    "skipped": 0,
+    "negativeUnknownTreeControl": "PASS: zero tree, one-nibble changed tree, empty/null/undefined rejected by actual harness guard",
+    "actualContinuations": "PASS:6 objectives,2-action budget stop,18 objectives including intermediate trial prerequisites",
+    "syntax": "PASS",
+    "whitespace": "PASS"
+  },
+  "logs": {
+    "before": {
+      "path": "docs/master-v32/evidence/r19/SIDE_SOURCE_BINDING_R19_BEFORE.log",
+      "sha256": "9f61e56feebec6ac0ed9c827f0827e4cbedd52cc2d125aef8f7f911f11a2f91d"
+    },
+    "after": {
+      "path": "docs/master-v32/evidence/r19/SIDE_SOURCE_BINDING_R19_AFTER.log",
+      "sha256": "bf62ee87be3ca6b46261c25ca22b77332c2e9e853f89751dec93933efc4114bb"
+    }
+  },
+  "sourceFiles": [
+    {
+      "path": "qa/natural-side-continuation.mjs",
+      "sha256": "31e92db57b7cd902f90be81e726dd48ceeb889d4cca01e064a77759db7020e33"
+    },
+    {
+      "path": "tests/natural-side-continuation.test.js",
+      "sha256": "6a3559098fb3a3649ee7edb2c3fcda6d601804b1e2c4b31a8ec79cb37e183cd3"
+    }
+  ]
+}

@@ -1,0 +1,3890 @@
+{
+  "schemaVersion": 1,
+  "taskId": "SITE-ENEMY-ART-IDENTITY-01",
+  "sourceSHA": "8d8a4bb6a5f874facdd50518735f49f93656770a",
+  "capturedBeforeRuntimeEdit": true,
+  "sourceFiles": [
+    {
+      "path": "dist/ui/master-skill-views.js",
+      "sha256": "7b9e3824d092abb592090aefee7c052065c19d3e5ad0c627bcaa3acc3af648ff"
+    },
+    {
+      "path": "dist/ui/adventure-views.js",
+      "sha256": "d9ca9551efeb7f7cc57a1a26271d308fcc1bd9377b478b3673b22050661e6ace"
+    },
+    {
+      "path": "dist/ui/master-art.js",
+      "sha256": "42c115c0aba31e34203d2918636e6cc7bf02daa1e001967bc844a6141bb5aafa"
+    },
+    {
+      "path": "dist/game/combat.js",
+      "sha256": "a23e08f250bf6f92b18f5db81a27f93d497c188a915312bb0f3748b02577b57e"
+    },
+    {
+      "path": "dist/game/encounters.js",
+      "sha256": "0917083eaa426f06563d8c8993b4e2a15421edf285d6b20d613fba2348b89988"
+    },
+    {
+      "path": "dist/game/world.js",
+      "sha256": "197fff4f0881eaf82a4d8a4513a9e80f9cadc1fabc43e8a5b24f896b4f361039"
+    },
+    {
+      "path": "dist/master-assets.css",
+      "sha256": "3d10ca60d8446b72b0f67c56557df0c21da063652cf98a93d2b271d88a62c22a"
+    }
+  ],
+  "details": [
+    {
+      "id": "wolf",
+      "name": "Thanh Lang",
+      "htmlSHA256": "6018fd32ecdb1d73ec9f84cd9e8407fb063639ebde871cab8bc102abecabc210",
+      "imagePath": null,
+      "glyph": "wolf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "fieldrat",
+      "name": "Điền Thử Răng Sắt",
+      "htmlSHA256": "9b994db4076d7c34577cc7325b0221d53a0160e8ed2d0f1aa10180a5ccd70117",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "fox",
+      "name": "Xích Hồ",
+      "htmlSHA256": "76a7cead60fa22e68668f8ba0c4f6c4945ce16cf4f3614c6d0e27ae419a0353f",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "golem",
+      "name": "Thạch Linh",
+      "htmlSHA256": "9ee833a919549ea9d647eb849fe3a2200c9a26c6dff5362b21908ef25e440351",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "reedrook",
+      "name": "Ô Nha Đầu Đàn",
+      "htmlSHA256": "62484c94f3f759b533141c0ee704a74107ec5dad533994c743f2a10d97164ca3",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "rootboar",
+      "name": "Sơn Trư Vương",
+      "htmlSHA256": "2de957aa6ed8acba51af61102c97b19092aefecbab07d63348f006f8eeccd9b8",
+      "imagePath": "./assets/master/boss-rootboar-r2.webp",
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "wellspirit",
+      "name": "Linh Ngư Giếng Cạn",
+      "htmlSHA256": "86c775fd018c04dcfcdba91901aeb5ee35f8e6a4577bcc4a83a56636bf11c2b7",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "barklynx",
+      "name": "Miêu Rừng Vân Mộc",
+      "htmlSHA256": "b5ff3d0c0c92e68a0ef5b43702f27c1f3d386f8642d9dea171aec9dfe0c1ec1f",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "thornspider",
+      "name": "Chu Nhện Gai",
+      "htmlSHA256": "12293a04dccc871a9eadbd49b0d266b5c0c5d3e9a0efa2ccfd03e41183189a42",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ironwoodbear",
+      "name": "Hùng Thiết Bì",
+      "htmlSHA256": "a6a2be70c2b1779e3dd03dbc27b168b38e5012fff9a906ff3a4d00cc332ed031",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forestpoacher",
+      "name": "Kẻ Săn Sương Đen",
+      "htmlSHA256": "5eca0840a88106da23f86f4c57caebaaa679eaaea596ad7ccbc2c4d33fe09e03",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "windwolf",
+      "name": "Lang Tiên Phong",
+      "htmlSHA256": "790fd9bb86d3352d7beabc0919f95529b4ba4204ae872b7b2ed8bf553c07b189",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "blackwolfking",
+      "name": "Hắc Hùng Bá Chủ",
+      "htmlSHA256": "7b345f8fc7a84d992ad2c11221e17d00642d06b2359dc75d0355de930e0958d0",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "nightmoth",
+      "name": "Dạ Điệp Thực Mộng",
+      "htmlSHA256": "19a19b6a162c55ebcb54336fbd420d0e39d9bc13a10245d1c40a0933d0d67f73",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "cloudcrane",
+      "name": "Vân Hạc",
+      "htmlSHA256": "fd609690a743462485c7a3d54ed0383cb9fd64a87b4df6180a1ccfc7cc0cda79",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "pineape",
+      "name": "Tùng Viên",
+      "htmlSHA256": "279f2a9b1926aaa89ebec04818d1d1d1f825c12ea1ec72a475a78acb3f8708a4",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "cloudram",
+      "name": "Giác Dương Vân Lĩnh",
+      "htmlSHA256": "490293bee0cfcea8e199a13ab9343de86322715fc6bf410b84f1015f08609276",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "jadeacolyte",
+      "name": "Kiếm Khách Áo Lục",
+      "htmlSHA256": "99e5886693e2950bafbb057954056d02558c7329a96c16abd2358d07f489cb54",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "coppercrow",
+      "name": "Đồng Vũ Ưng",
+      "htmlSHA256": "1528b7be5497e133d16222286ce0492f743b08a8de9d5a3009db895ef69ea078",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "woodking",
+      "name": "Thanh Vân Yêu Hoàng",
+      "htmlSHA256": "27cda3a0ca05fddf005f2429ba9a578bd164db2d3628d4cd59f7bd02e9bc2107",
+      "imagePath": "./assets/master/boss-woodking-r2.webp",
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "moonbamboo",
+      "name": "Trúc Ảnh Chân Linh",
+      "htmlSHA256": "3ddb86053aee6d70ab456ce4dbe6e35b1b2fa4aef21a7c4c0caeeaa2cb6fa201",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mossadder",
+      "name": "Xà Rêu Lục",
+      "htmlSHA256": "27599d45602f7b94d4484c82637e18071332dd56fa4c90d8b01b7b08b94d837a",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "talonboar",
+      "name": "Trư Răng Móc",
+      "htmlSHA256": "fe7e371c623a67cf3d57559e4537798724a86e231f5dd7a47f634164fcd30541",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "marshfrog",
+      "name": "Thiềm Thạch Thanh",
+      "htmlSHA256": "1514cc3c13cd6a1b85c0593a15692537ba534fc219d8236283e818cffb3c1481",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "redmantis",
+      "name": "Huyết Liêm Đường Lang",
+      "htmlSHA256": "ea3bb5177c2bdbc69e4f976f8ce37e3f528b69b064e31b96b4e34c2f73734e06",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valleytamer",
+      "name": "Ngự Thú Khách",
+      "htmlSHA256": "7058504381e7e51f2c898155314f14e68d513b364b6f066c57aafa70880e438d",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "hydra",
+      "name": "Vạn Thú Chi Vương",
+      "htmlSHA256": "cf3f41233ba0b5c6e3c157d36d9b4dd8a5166a0740391dce7884685f350e3748",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ambercentipede",
+      "name": "Hổ Phách Ngô Công",
+      "htmlSHA256": "0c2915d449aff567225aad55ee440bd8fe9e711d2b2a616d4f536bbf1d9f2605",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "cinderskink",
+      "name": "Thằn Lằn Tàn Lửa",
+      "htmlSHA256": "a63ff0cd7c1efda1e4686ea00aa24b45e58120adb137a83ca8a70768e22ebbf1",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "basaltguard",
+      "name": "Khôi Lỗi Huyền Nham",
+      "htmlSHA256": "c99ddbd14b0f412ec5129300af3ed5ebf54ba37911c53b184087934e94699eee",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sulfurwasp",
+      "name": "Phong Châm Lưu Hoàng",
+      "htmlSHA256": "73c6f2f4598c202f68753f9041b5c7e67876f0a0c121b5311e148f0d789effcb",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "coalsmith",
+      "name": "Hắc Hỏa Tượng Sư",
+      "htmlSHA256": "493475072ab548298bd060562cfc102c3340bae56d50adb1acd4fcfcc8366c87",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "magmastag",
+      "name": "Nham Lộc Liệt Giác",
+      "htmlSHA256": "b05c3122ff1d50365b114279d90fd0f5ca1ba59246818823ac7a27a09f5fe16e",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "firedragon",
+      "name": "Xích Viêm Ma Hoàng",
+      "htmlSHA256": "34987f8fd6e13cde2410a5c912061260ac75668082e969765e122fb7630ac652",
+      "imagePath": "./assets/master/boss-firedragon-r2.webp",
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "furnacebird",
+      "name": "Tàn Dương Xích Tước",
+      "htmlSHA256": "b546e0d4866c0d002ed35d5b2113628664564dcad3b4090f120839c92abc6c90",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "snowstoat",
+      "name": "Bạch Tuyết Điêu",
+      "htmlSHA256": "953dbc918dba50ed07de45f4648940f391560005631043e3de10a2e224094eba",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "iceshell",
+      "name": "Băng Giáp Quy",
+      "htmlSHA256": "2fb3cae2f77a155003eba372bc8b9609daa01d56d6ad1f54cdf65e541188b951",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "snowvulture",
+      "name": "Tuyết Thứu",
+      "htmlSHA256": "f93c50b41cc943040ce8bf79e4033d72d5dbb6dee00fa44e5e002a87f1845d84",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "icehermit",
+      "name": "Ẩn Sĩ Lam Băng",
+      "htmlSHA256": "a2ab50a2277c222def62d9c02067802339f0285d88c4a32aaf1da88c02f66395",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "iceknight",
+      "name": "Kỵ Sĩ Hàn Tinh",
+      "htmlSHA256": "38a4685acbcabf70c52ed485bac35c346d3daa65d1843b8d8eb352220b4cd3fb",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "frostwyrm",
+      "name": "Cửu U Băng Long",
+      "htmlSHA256": "1fb4412097ec9321af7194a6aac9c0708fb716949296307a5f8b3b943e76edcd",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mirrorseal",
+      "name": "Linh Báo Kính Vực",
+      "htmlSHA256": "3a7ee79a8f26e059a80160b8d86f7ac2fcb594cfa60e182f55ceb25500aaacdc",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ghostbat",
+      "name": "Phệ Âm Bức",
+      "htmlSHA256": "c1278be26ea73267c2ae25341259f6318375f222dd1b8f2334287c0893cf5ac4",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "tombwight",
+      "name": "Thi Nô Mộ Đá",
+      "htmlSHA256": "6625cb7a6eddacef736361b8e15c3c6a030bf0ed33b79071105d77199848cf63",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ashjackal",
+      "name": "Minh Khuyển Tro Tàn",
+      "htmlSHA256": "27e41a7f4ccc7edbdd0ec6020c5b3209e9a339b9480a07479a4b48416f9fec5f",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "soulreaver",
+      "name": "Dẫn Hồn Sứ",
+      "htmlSHA256": "5b2dcf977c64e26be63ffa848bc928355954579bedf8c66301d43c88ad6a0c6b",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "gravegeneral",
+      "name": "Quỷ Tướng Trấn Bia",
+      "htmlSHA256": "ec62757520004a76c819da689a39faf377d9108bd7c32f4ca0fc48ea9e04591f",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "wraithking",
+      "name": "U Minh Quỷ Đế",
+      "htmlSHA256": "df62b1e916c6f565c54d1d3fee23f0dc2906b8813f629917786862470fc476ec",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "lanternmatron",
+      "name": "Bà Lão Đèn Xương",
+      "htmlSHA256": "4ec8fde3d365c1e47df97bfb18c67ea420835e2a2a51edc5a97e7a2123292b52",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "reefshark",
+      "name": "Sa Ngư San Hô",
+      "htmlSHA256": "f7183acff603ba0281d50a467ff5a997a0c0e498ba371e3cb582e77bb787779d",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "coppercrab",
+      "name": "Đồng Giáp Giải",
+      "htmlSHA256": "ea6ff7526afbf86b70fb76b875125a8dd5dca4e18bd9244660b47733c5439d2f",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "brinejelly",
+      "name": "Thủy Mẫu Độc Lam",
+      "htmlSHA256": "7c99e43cd8d70ec2f1b4952f46c216a8ebffd22fbc4d5854decf2f5f37ddee1f",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "tidecorsair",
+      "name": "Hải Tặc Truy Phong",
+      "htmlSHA256": "96e7ce03f7db73dac07a85d6753cf44e77d11be47f67eaccaf0281d26f84746f",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "stormray",
+      "name": "Lôi Vĩ Kình Đao",
+      "htmlSHA256": "188ad09f52bbd2f4cc29ea8c0137ddf02876dc75a519d81808e32a3c72fe4aae",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "deepwhale",
+      "name": "Thôn Thiên Hải Thú",
+      "htmlSHA256": "a9f6957aa0c0fae6f2bd04c9421d89316bc9b5ead7c349ad91e28deb9ce7533b",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "pearlsiren",
+      "name": "Giao Nữ Ngọc Triều",
+      "htmlSHA256": "ec1567596c7a58c5106b9ab07eef80c78f7f3ccbb2a61acdc340ef29e15ff2ca",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "rustlancer",
+      "name": "Mâu Binh Gỉ Đỏ",
+      "htmlSHA256": "c92b9aced64dfc2733e4a356e22f5d48b26d0ab3a5fed95c1630be6ddb33bdff",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "carrionmare",
+      "name": "Huyết Sa Chiến Mã",
+      "htmlSHA256": "00e0464f1536e461286a8c668ff36919c311b2719b18d16e8543bbfc0d04c516",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "bladelocust",
+      "name": "Đao Dực Trùng",
+      "htmlSHA256": "8d4da7c0139cceefa3051ceb5da17e37fa651fde7ff30557e93a92eba2efd63a",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "wardrummer",
+      "name": "Trống Sư Tàn Trận",
+      "htmlSHA256": "2b4c36a42a568499d0be9f621f271bc080bdc4cb9c149d6692e50ae3def53e75",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "siegeox",
+      "name": "Ngưu Phá Thành",
+      "htmlSHA256": "6ebd332dd4e3aa7011fc4871cfeedf240a1017dd60bd677932e1346c940e63b7",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ancientmarshal",
+      "name": "Bất Diệt Chiến Đế",
+      "htmlSHA256": "926e1edd02a084915cd8c7fd16e3076e6bcc09848c14d33e88030448991d6c38",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "oathbanner",
+      "name": "Huyết Kỳ Bất Diệt",
+      "htmlSHA256": "d47ca63f3f25ab851dd161ecc52f6fb72655f9641025a9aebb12804775484f47",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "riftmarten",
+      "name": "Liệt Không Điêu",
+      "htmlSHA256": "35353f927db6735f01efc2898bdfb6033e988f578cf14eca93136a293dd4412c",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "inkeel",
+      "name": "Mặc Vân Man",
+      "htmlSHA256": "b918005d7376e5e27f2f97dbc7d4be5418364dd649ebda52d1826eca34c57f60",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "fallenidol",
+      "name": "Tượng Thần Sứt Mặt",
+      "htmlSHA256": "703e70b2bf60f2ef4673d9e9973aebebdd082655070e6d041564dfaeae50a09f",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "voiddisciple",
+      "name": "Đệ Tử Đoạn Không",
+      "htmlSHA256": "287efc63e99a43cfe9532663f7111544c65f79cc1729639f15a6f12ccfe49b33",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadeyak",
+      "name": "Hắc Giác Thôn Vân",
+      "htmlSHA256": "e6bbdc85e8cdd339960ddefca30f8aee1ffc8f10976a51ba25696fcb9c95ad33",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abysslord",
+      "name": "Thiên Uyên Chi Chủ",
+      "htmlSHA256": "bcb0a07c6f9c166d6d686ac2bde971c0f6dcb08c39bad985a176fa27636e7195",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "starlesshermit",
+      "name": "Vô Tinh Ẩn Ma",
+      "htmlSHA256": "55c8165ec286dec0959b796d18f539823ac0cbe693fdfb2574c564f118b82740",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "cloudwarden",
+      "name": "Vệ Binh Vân Ngọc",
+      "htmlSHA256": "6d142689ded48b93a7df001a939184ef0d316fac1718f9643a6cc24f2703002f",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "dawnfalcon",
+      "name": "Nhật Dực Chuẩn",
+      "htmlSHA256": "c4bcf5f94ad88b77cc971dedf1716be87b333c5b08c5b0fef7ca2125533091b4",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "pearlserpent",
+      "name": "Bạch Lân Thiên Xà",
+      "htmlSHA256": "f519f33f849634973697e39978180a13214c6ca39ae6b925499007cbb6ebdd4f",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "gatechallenger",
+      "name": "Kiếm Tu Vấn Đỉnh",
+      "htmlSHA256": "6ebd6eb90be97772dfff52d3038c4cab841f851de700b38238c25dd27edd1a5c",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sealkeeper",
+      "name": "Chấp Ấn Kim Đồng",
+      "htmlSHA256": "b15bfc38fcce7df909d49ef768376033ac8e862b7fe3229e39c20d598447db91",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ascensionkeeper",
+      "name": "Thiên Kiếp Hóa Thân",
+      "htmlSHA256": "04d34dc97c01c5aa9ddac02f70a11b878beb2bababa95d53aa241c1cdd911d4c",
+      "imagePath": "./assets/enemies/ascensionkeeper-v1.webp",
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "starloom",
+      "name": "Cổ Thú Dệt Tinh Hà",
+      "htmlSHA256": "d59b3dd4c35b1ab34aef2c4a7b37eadc61c564bd96d593d818e264fe6475052d",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_normal_3",
+      "name": "Linh Miêu Thanh Diệp",
+      "htmlSHA256": "0f0a81d8249e340c530873b55bf59456967b8ae4d84b0466fe1e3b284a61d6a6",
+      "imagePath": null,
+      "glyph": "wolf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_normal_4",
+      "name": "Thiết Giáp Trùng Thanh Diệp",
+      "htmlSHA256": "d24708d3311e99a8c14d68ce3dec7fefc55379a323051cb02ac7ea7860e92b34",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_normal_5",
+      "name": "Hồ Thanh Diệp",
+      "htmlSHA256": "971f61eab1e8eaadf4f24a2cbdb53801ecbaee560699481d6335207d300c15f3",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_normal_6",
+      "name": "Cự Mãng Thanh Diệp",
+      "htmlSHA256": "072f88a7253c83f0651448012fead77f086cc7180fe420198805637188b53043",
+      "imagePath": null,
+      "glyph": "wolf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_normal_7",
+      "name": "Huyết Bức Thanh Diệp",
+      "htmlSHA256": "337c43e782b9859b78fb2082f0b2721719de642c032bd472a3a51f6fdf7f99c3",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_normal_8",
+      "name": "Sơn Viên Thanh Diệp",
+      "htmlSHA256": "4df5da66c949edf82288cae80652dcd6038de9e3f4665f614058f866ebc3a003",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_normal_9",
+      "name": "Linh Báo Thanh Diệp",
+      "htmlSHA256": "ab6c85c7162de5f2198e9a3838f8044fee95d8aa301f2a1318c3579bb3b7d255",
+      "imagePath": null,
+      "glyph": "wolf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_normal_10",
+      "name": "Yêu Thiềm Thanh Diệp",
+      "htmlSHA256": "09756e0502707ab2be10ce636415aeeba11d35d628243612e3cb362ee9a025b5",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_normal_11",
+      "name": "Hạt Thanh Diệp",
+      "htmlSHA256": "73cb50cb692d1eb05dfee836ade8fdbc9fb528c4a570ba824d5fac416d2f3030",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_normal_12",
+      "name": "Thạch Khôi Thanh Diệp",
+      "htmlSHA256": "b7e34738f5802475e071383c0fc7421399271553a8a9874000c5d34bbdb2f602",
+      "imagePath": null,
+      "glyph": "wolf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_normal_13",
+      "name": "Ma Điệp Thanh Diệp",
+      "htmlSHA256": "461be4231fb4f846cc869b1e989751f71851735a6c1a07d886045fae59d4bd87",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_elite_1",
+      "name": "Tinh Anh Sơn Trư Thanh Diệp",
+      "htmlSHA256": "abb6ff27faa1c9997b4673cdaff57ec36d1ae6e400753bc8ccb6771acc56bef0",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_elite_2",
+      "name": "Tinh Anh Ưng Thanh Diệp",
+      "htmlSHA256": "e090334a837d4da308f97dec07ee1ddac6ac7fa121ba16d2153ac6b5a063febc",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_elite_3",
+      "name": "Tinh Anh Linh Miêu Thanh Diệp",
+      "htmlSHA256": "cbd8c28dc04f69033fd3d7d74cf6531b7e3762e2243bfaa9a9be8ac99ae93623",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_elite_4",
+      "name": "Tinh Anh Thiết Giáp Trùng Thanh Diệp",
+      "htmlSHA256": "3a06e8a1fdb6384c9ec6bcd7fb0de28c086a4fc5124c28a536d1a3e00f1c84c5",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "village_leader_1",
+      "name": "Thủ Lĩnh Sơn Trư Thanh Diệp",
+      "htmlSHA256": "771c588427018be55205d3aa9179a0f46b9df956f9c1c7a96be57332c4fb2bbd",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_normal_3",
+      "name": "Cự Mãng Hắc Phong",
+      "htmlSHA256": "8aeb472d29c73015611c257c1e7c466dd09c24e8a5b59e551f9900427ed7f562",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_normal_4",
+      "name": "Huyết Bức Hắc Phong",
+      "htmlSHA256": "e22c0e6335ac586be66f12572f7f56f13c3d69820b91f37b1c99f1a05d752feb",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_normal_5",
+      "name": "Sơn Viên Hắc Phong",
+      "htmlSHA256": "8e7988fb96c8fc348ad092766b4694765048636f487ae1012ae8e5b3517220a9",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_normal_6",
+      "name": "Linh Báo Hắc Phong",
+      "htmlSHA256": "28f59b12f697b3cffe7ba97e7db8ce25f74aba0effadba2243bfd5212740c1df",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_normal_7",
+      "name": "Yêu Thiềm Hắc Phong",
+      "htmlSHA256": "414339ee0cc1de0f1d3aee0ab9a45e2e2829f6bde430f3ffcf09f37f63722acb",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_normal_8",
+      "name": "Hạt Hắc Phong",
+      "htmlSHA256": "3ce9ef1cb2a22d8a4bbf4adbf3803b2efe00386b1e6bcb0da2f4d9e628ed7a7b",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_normal_9",
+      "name": "Thạch Khôi Hắc Phong",
+      "htmlSHA256": "938722b429f0dc3ffe457ef76b50ab439274a4a283baf257c66d9cfa82a703a5",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_normal_10",
+      "name": "Ma Điệp Hắc Phong",
+      "htmlSHA256": "11da7eabfcf6aaa85f73a1e8db457366fd9eb000ce001ff6f389abb0f656361c",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_normal_11",
+      "name": "Linh Lộc Hắc Phong",
+      "htmlSHA256": "c484f6847f25b92e9a76c1ab4f7a0216b9cfb3c6490b17423ad4451d81ddcc86",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_normal_12",
+      "name": "Giao Hắc Phong",
+      "htmlSHA256": "43cfd5d4839365fd9c88c46928b5d11da405317e30ab956fd8f83c9c7eeeaa9c",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_normal_13",
+      "name": "Lôi Điểu Hắc Phong",
+      "htmlSHA256": "f11909dc38e5a246d87c7e1cc2fa5c0f3654e383e7f85f851bd53fd44345d7a2",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_elite_1",
+      "name": "Tinh Anh Thiết Giáp Trùng Hắc Phong",
+      "htmlSHA256": "f27e6f314b5bcd0e91d61ceb049392d92005f5e9e60d27ca99fe15aa0fca1fc6",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_elite_2",
+      "name": "Tinh Anh Hồ Hắc Phong",
+      "htmlSHA256": "b887998767d4a8cc8c06af25dd52cacefedd750023dcd54618e1a8de1a177c96",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_elite_3",
+      "name": "Tinh Anh Cự Mãng Hắc Phong",
+      "htmlSHA256": "ee8c9e2d0b37178f2e52e3b0f0ecc8d146646901545a5c2f08a29bec2879a755",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_elite_4",
+      "name": "Tinh Anh Huyết Bức Hắc Phong",
+      "htmlSHA256": "1bd5dd07af13934980ca9ea7056eda833ae566b73e6aad009dc949436e06f0e0",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "forest_leader_1",
+      "name": "Thủ Lĩnh Thiết Giáp Trùng Hắc Phong",
+      "htmlSHA256": "a05433cf7d3152fa8c2ed73f87f7ffcc4ff93f25bcdadb0f25bfa7021a89e4f5",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_normal_3",
+      "name": "Linh Báo Vân Hải",
+      "htmlSHA256": "2840eb041cec43feca7ba5dd1b6eb71d6d7325df34cfdf99e795064728581915",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_normal_4",
+      "name": "Yêu Thiềm Vân Hải",
+      "htmlSHA256": "1638148e5a9390e219b9724c88a9e5d953ebe3e279b772583e3d58ef72934f46",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_normal_5",
+      "name": "Hạt Vân Hải",
+      "htmlSHA256": "90c0bc277654a41caae9a9e4114d8df69a34c1ec4b8e1a5e2efcced5e927353d",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_normal_6",
+      "name": "Thạch Khôi Vân Hải",
+      "htmlSHA256": "9b53f5c6f70585818868b33c91dd85311e3870ae90b814061fdecf411acb6e3f",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_normal_7",
+      "name": "Ma Điệp Vân Hải",
+      "htmlSHA256": "b428d46dfdfa2f177134289a4659f6eeee6ce7b1ea1445ce44f5125bc7157159",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_normal_8",
+      "name": "Linh Lộc Vân Hải",
+      "htmlSHA256": "91c70426974ca28e34fdd0c7e207198ce47f0b15d3f212ec8d78b9b0c568e2fa",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_normal_9",
+      "name": "Giao Vân Hải",
+      "htmlSHA256": "52ee02911182422cfd550649446e83887ff55cbec1b67eef2f189ea52242095e",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_normal_10",
+      "name": "Lôi Điểu Vân Hải",
+      "htmlSHA256": "caa178a72e8ad7636358189f06c30efa93be460794d547077b9c38edf2fbe7e6",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_normal_11",
+      "name": "Thiết Ngạc Vân Hải",
+      "htmlSHA256": "17643cf6e244b49716dc0f08d8da23d6446498096eadc3746a4de9fc9bdaefc7",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_normal_12",
+      "name": "Lang Vân Hải",
+      "htmlSHA256": "453e294629a9f2db8aa80541039ad887fe1bd3310cfe9b1c50e21b0610e70dbf",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_normal_13",
+      "name": "Sơn Trư Vân Hải",
+      "htmlSHA256": "19caefa4394f16561eec0dda9ff8af7090bf797f8bb31353871bce2f29cb9d42",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_elite_1",
+      "name": "Tinh Anh Huyết Bức Vân Hải",
+      "htmlSHA256": "952610d77dbdfa376c1e9c7b5d07b2d5b7ff80c0637e573d10d24c88c1ddb8d2",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_elite_2",
+      "name": "Tinh Anh Sơn Viên Vân Hải",
+      "htmlSHA256": "406fcbaa8f4f612dffc70ca11be6da413e28783cf61174fcdf5287aadc2eee72",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_elite_3",
+      "name": "Tinh Anh Linh Báo Vân Hải",
+      "htmlSHA256": "5e9c4cd2ecf2402f13b55d3cc865a88c65cb437f9570d1dcaaddcbb26f8095b6",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_elite_4",
+      "name": "Tinh Anh Yêu Thiềm Vân Hải",
+      "htmlSHA256": "db41405ca114d2a15a51495068c83a30e5b4395ab8c4b5deeb19413af33d26ef",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "mountain_leader_1",
+      "name": "Thủ Lĩnh Huyết Bức Vân Hải",
+      "htmlSHA256": "bb84387b70f93b36023a939c59ae1d0322f0dfdb33276716b443ed4bc84a7088",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_normal_3",
+      "name": "Thạch Khôi Vạn Thú",
+      "htmlSHA256": "72c47c9d91f8b3e9e53f385e85ed524c99f8168accbce819899e156dc3078982",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_normal_4",
+      "name": "Ma Điệp Vạn Thú",
+      "htmlSHA256": "d430011d15d53f2a937409aa202dfe459c5dd876392102650dfdef9563bdc7d5",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_normal_5",
+      "name": "Linh Lộc Vạn Thú",
+      "htmlSHA256": "576ed90fc34aaa462b53f7cd11269464f68a9cce4b4ea8294fef545d73f339ac",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_normal_6",
+      "name": "Giao Vạn Thú",
+      "htmlSHA256": "f5ee87f3801aa15cfc5afe57ee7579d049955517a4b022b0b4fdf01d03f99abb",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_normal_7",
+      "name": "Lôi Điểu Vạn Thú",
+      "htmlSHA256": "eb470b41142c69ac6a2e965f09ec875c11190ecb91fabcff6cb87a3e5aac332f",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_normal_8",
+      "name": "Thiết Ngạc Vạn Thú",
+      "htmlSHA256": "f8c846c300c4bc8d192d7665f4fe39299b22fe91a409bbd642e046eafe6382e0",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_normal_9",
+      "name": "Lang Vạn Thú",
+      "htmlSHA256": "0d07ec386edb24e26bbab332dfa7877f5208854e6663cba46afa8e6b82c250a7",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_normal_10",
+      "name": "Sơn Trư Vạn Thú",
+      "htmlSHA256": "8e03af81a3789c0bce4be54ff9a6fe598c9f648cc9adbc8e5c9df340c7fad956",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_normal_11",
+      "name": "Ưng Vạn Thú",
+      "htmlSHA256": "b7c8d5627274fae625f9979e54ec81f1dd2a9b88507a749f0855e9aae1b2f11e",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_normal_12",
+      "name": "Linh Miêu Vạn Thú",
+      "htmlSHA256": "53fea15c10c97304ab4ae059dc53e62849df4eb6c859f5485abd93073e0574de",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_normal_13",
+      "name": "Thiết Giáp Trùng Vạn Thú",
+      "htmlSHA256": "0fe64d753bde41156130e1efdabdcc0cfdcbd02b297f5f088c609713c5844afc",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_elite_1",
+      "name": "Tinh Anh Yêu Thiềm Vạn Thú",
+      "htmlSHA256": "08513f30a506753d28e01cf908a8449618331240b03a69df4ca6c48cb249f08c",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_elite_2",
+      "name": "Tinh Anh Hạt Vạn Thú",
+      "htmlSHA256": "274515e5776a802cbab9825a68b95391a8a8db679604c6274840c7dd235bff72",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_elite_3",
+      "name": "Tinh Anh Thạch Khôi Vạn Thú",
+      "htmlSHA256": "8f8dbcae950fb9081483bf12e12429fcdc9ae08f41122def1d5fd1844e1b6c49",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_elite_4",
+      "name": "Tinh Anh Ma Điệp Vạn Thú",
+      "htmlSHA256": "7749ae9fdc1d3749307a5becf6d9da3223e44d4debd698bafdeaf2cd07aff250",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "valley_leader_1",
+      "name": "Thủ Lĩnh Yêu Thiềm Vạn Thú",
+      "htmlSHA256": "6c74342a87d89080849c4bd7fa258fe27eb553a73b001b3a6dfcf6a185ac09c3",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_normal_3",
+      "name": "Giao Xích Viêm",
+      "htmlSHA256": "7278961cb6dad02dc8f9ae499ecedb6e93b98fecdd43831f76df20610dd85823",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_normal_4",
+      "name": "Lôi Điểu Xích Viêm",
+      "htmlSHA256": "da058681080821ef80595aa824b2ac54cffb8287dc0f2dd82d63a9aecd3139f0",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_normal_5",
+      "name": "Thiết Ngạc Xích Viêm",
+      "htmlSHA256": "a4bd941dba1fa7af419ea7d3221191ce81224842baed32453480e49343766158",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_normal_6",
+      "name": "Lang Xích Viêm",
+      "htmlSHA256": "28cbac2f418f0c46ec3cfbe6dcac42b5f1f1802a0b32146765b981a601ca956a",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_normal_7",
+      "name": "Sơn Trư Xích Viêm",
+      "htmlSHA256": "67dcae403b5de563bc0d8976d218c74b901808d3cea8c08bb8a3a8c8f6b04962",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_normal_8",
+      "name": "Ưng Xích Viêm",
+      "htmlSHA256": "f77b97eda6abff8926eba27ac94dbc7d69be949c2a59daf89202cd7425487646",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_normal_9",
+      "name": "Linh Miêu Xích Viêm",
+      "htmlSHA256": "cf2926cad76861b750ae8627f664ca231ca7777ee24fd140806b5a98e13f5c20",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_normal_10",
+      "name": "Thiết Giáp Trùng Xích Viêm",
+      "htmlSHA256": "fc2f1ba8a25dbbf3030020dc0f59a3f4375f51822943606e606b646508d6e4fd",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_normal_11",
+      "name": "Hồ Xích Viêm",
+      "htmlSHA256": "ef4fc3930f10028a4c6860a422b75e10cfa1501419a7fcacee114dc8460a6f89",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_normal_12",
+      "name": "Cự Mãng Xích Viêm",
+      "htmlSHA256": "845536c8db565f7f89a1425d5f03939789daab726e9838c036f0f9e2342b6d4b",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_normal_13",
+      "name": "Huyết Bức Xích Viêm",
+      "htmlSHA256": "8ab8674bea8cfcc080c71ce43cd475b490d5b1fcfa2d781c7c614667ebe67c06",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_elite_1",
+      "name": "Tinh Anh Ma Điệp Xích Viêm",
+      "htmlSHA256": "7a3c4a540d6d74e93b16850f8631d10be54b8fd51d7a0e5dee80b814ebf3711b",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_elite_2",
+      "name": "Tinh Anh Linh Lộc Xích Viêm",
+      "htmlSHA256": "c68f7ea892ab479dec29afd1ffc8e8cd719115f85dfe7cf427fd79f9d3e62e58",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_elite_3",
+      "name": "Tinh Anh Giao Xích Viêm",
+      "htmlSHA256": "83de8cdbc6ff31162af37463176889cdda4f2c5e2f37edc3cb7c3a9c934e028f",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_elite_4",
+      "name": "Tinh Anh Lôi Điểu Xích Viêm",
+      "htmlSHA256": "65e0690ea039ec7e5f7579387059dfc412f8320d7ca21319e0a713fc2a02e4d9",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "ember_leader_1",
+      "name": "Thủ Lĩnh Ma Điệp Xích Viêm",
+      "htmlSHA256": "afc05595783923648de5342fe6161f54d1ec31091c601e843361cc801f431387",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_normal_3",
+      "name": "Lang Hàn Sương",
+      "htmlSHA256": "7cced0d4e623ee250c6744cc418a511c86890d3462c08f9a8c8736606a871b31",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_normal_4",
+      "name": "Sơn Trư Hàn Sương",
+      "htmlSHA256": "233a53e3b4003b6e64337f1c5b38909fc1720aff2325e66c11d05e0d5b2e2a80",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_normal_5",
+      "name": "Ưng Hàn Sương",
+      "htmlSHA256": "4237742f56845b8cacb2ea26209685d889ed70eb9bf74441f8a9f0cd6d46f502",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_normal_6",
+      "name": "Linh Miêu Hàn Sương",
+      "htmlSHA256": "8329668fa78239137b4df77559d05c3544822b552e7f6b9404f0c4328b76745a",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_normal_7",
+      "name": "Thiết Giáp Trùng Hàn Sương",
+      "htmlSHA256": "dca7c44452da9622431feba5d5d29b1f962abf7c8e7f6d969ee9af82291b9d49",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_normal_8",
+      "name": "Hồ Hàn Sương",
+      "htmlSHA256": "d3c1f812affff1a4d83dd9f469739fbb505233462a0247ff9a63b2e9a9c22cf0",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_normal_9",
+      "name": "Cự Mãng Hàn Sương",
+      "htmlSHA256": "772bb499ae253d7970aa5b4ae24091c6a80d6398bef3041238e27e6db055e1f9",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_normal_10",
+      "name": "Huyết Bức Hàn Sương",
+      "htmlSHA256": "cb69783a2a6bdb4b3c16e3016b03aab96f095ec5f399cdcd20a6e68c9775717c",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_normal_11",
+      "name": "Sơn Viên Hàn Sương",
+      "htmlSHA256": "95b074c98251f6c965ae31ba32dfcb9554866bedab628c53ab6782afd0bba8b3",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_normal_12",
+      "name": "Linh Báo Hàn Sương",
+      "htmlSHA256": "3017739d18f908481f4b308cbc5184375c963b8dc32bde128e3d362164486854",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_normal_13",
+      "name": "Yêu Thiềm Hàn Sương",
+      "htmlSHA256": "83051f4fb6a7a7e12762a6e0f0e277ca67d6c6cc2be40ccc3dbf3b695c2c6e39",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_elite_1",
+      "name": "Tinh Anh Lôi Điểu Hàn Sương",
+      "htmlSHA256": "6af0ae2b658fba93523cca33fa3e0d0f8a6b74246654b55cafdc2994e9b6433e",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_elite_2",
+      "name": "Tinh Anh Thiết Ngạc Hàn Sương",
+      "htmlSHA256": "1f68b4759fe21d1a77c46cbb882d46805cfd49786c2361447e02cda30f85f926",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_elite_3",
+      "name": "Tinh Anh Lang Hàn Sương",
+      "htmlSHA256": "dc1394b21ce46ff96800cdf9e2eb2d5da36cdd84c009c9dc2927c4280328f07a",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_elite_4",
+      "name": "Tinh Anh Sơn Trư Hàn Sương",
+      "htmlSHA256": "ea30a357ad364a1201d4391bc8e754eb0f643c994236752c299dcbe9cdfa4e71",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "glacier_leader_1",
+      "name": "Thủ Lĩnh Lôi Điểu Hàn Sương",
+      "htmlSHA256": "c6c53f0bf7fb26a09d2bb3c28619d885436e7bd1ccc8d4a9d23d7abeeff3b334",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_normal_3",
+      "name": "Linh Miêu U Minh",
+      "htmlSHA256": "776a3ca004a538796efc2305f9d8984a159fc0bdaee6adfd60ecb93f2eef6c0d",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_normal_4",
+      "name": "Thiết Giáp Trùng U Minh",
+      "htmlSHA256": "aa1280541c84eb5c3dfe7be17584a3cac33f91ea643b6180e415cd8b06293ba0",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_normal_5",
+      "name": "Hồ U Minh",
+      "htmlSHA256": "41b4e6f30aceaecbe5e36609d12987c43fc8357990376efd3c62ec080d0b69a5",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_normal_6",
+      "name": "Cự Mãng U Minh",
+      "htmlSHA256": "89f3099a87799dd9fab55cbf4fa9168927cb9ccbee4319305265638f1340c76a",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_normal_7",
+      "name": "Huyết Bức U Minh",
+      "htmlSHA256": "3e0a6240b21dc9c80cf5b78ef72b4d9714cd24799d9fb873b026499f9eda94a3",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_normal_8",
+      "name": "Sơn Viên U Minh",
+      "htmlSHA256": "26ce2e075fee1dc62dc7f08ec0b23ac5370c5bb7c7b2b8572fc594ed800c902e",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_normal_9",
+      "name": "Linh Báo U Minh",
+      "htmlSHA256": "7223bbf354cf9a6fef8754600978c3c843d5115cc5b6fa7f25e58c995f854362",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_normal_10",
+      "name": "Yêu Thiềm U Minh",
+      "htmlSHA256": "6a33e371d09da278d2a3f816b483a5100bf2f09ea4d295e3949ed3db332925e0",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_normal_11",
+      "name": "Hạt U Minh",
+      "htmlSHA256": "6948a082d06ef836ae225da2d04e0a65a703a34e1087a271c14e9a9e1e89a963",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_normal_12",
+      "name": "Thạch Khôi U Minh",
+      "htmlSHA256": "1d6923847c5bd0b88227ce12655a1ac624f6dc5ce8926f9bf4e180be7061a5c9",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_normal_13",
+      "name": "Ma Điệp U Minh",
+      "htmlSHA256": "fc5d92e6550d14c66dec2d127215ed0e7ed601b3ac12ff3fb39735fb992e1089",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_elite_1",
+      "name": "Tinh Anh Sơn Trư U Minh",
+      "htmlSHA256": "cc51c25603953c46e547c28681d0317b3e92693c19f3fda51f31b71f42759b02",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_elite_2",
+      "name": "Tinh Anh Ưng U Minh",
+      "htmlSHA256": "56772f31faacf53150115c3b03ab2075b876991e707ce72d961e6053ec80f4b3",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_elite_3",
+      "name": "Tinh Anh Linh Miêu U Minh",
+      "htmlSHA256": "81e520340cbfd915b4bacc3a5b734e1f70d6d3ce6c91cb18213d984fec9ccce8",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "shadow_leader_1",
+      "name": "Thủ Lĩnh Sơn Trư U Minh",
+      "htmlSHA256": "caf83008fdab3a0186a6865b3815c6c73882c694e8d42a56df1aa1ca53f80480",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_normal_3",
+      "name": "Cự Mãng Triều Âm",
+      "htmlSHA256": "fc8e6f597350cae2c2db475c2e5e8f9dd3f9c7f7ce516949c2c8909a5c033976",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_normal_4",
+      "name": "Huyết Bức Triều Âm",
+      "htmlSHA256": "a573526ea793fcb142687574e9a490c1c1452f1dc5bae15470ae95cf1bf875bf",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_normal_5",
+      "name": "Sơn Viên Triều Âm",
+      "htmlSHA256": "18b2a225ab549a8a4afb049503e204d19dcf9605c3bf6e61c49ca8ae0445304d",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_normal_6",
+      "name": "Linh Báo Triều Âm",
+      "htmlSHA256": "26d47e1ad36a0cad9e5cc15af5b78c1923533c4ca3d2b4ee42f724855e754df7",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_normal_7",
+      "name": "Yêu Thiềm Triều Âm",
+      "htmlSHA256": "a41cf167e06463189bcb32f2c7688db078a09f3a76e06783547ab5ecdce0f5b3",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_normal_8",
+      "name": "Hạt Triều Âm",
+      "htmlSHA256": "ded1771fa04f366dfbdb49ae59df19ab88502c8db30bf9efb0932a4da0f92653",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_normal_9",
+      "name": "Thạch Khôi Triều Âm",
+      "htmlSHA256": "d49f1897116d63a28821b294734c1541c67d76967843fd78c0262b1664cd189a",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_normal_10",
+      "name": "Ma Điệp Triều Âm",
+      "htmlSHA256": "89353e6104c6e9a0ccd2e331a9b293923596fed1cb580fba0b384909f6ea0720",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_normal_11",
+      "name": "Linh Lộc Triều Âm",
+      "htmlSHA256": "a9339421ab48f70c01662347134fe9230f01fbd0fd67051c34aa95615a1583be",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_normal_12",
+      "name": "Giao Triều Âm",
+      "htmlSHA256": "219d13a4974e3ac4b73f996358166cc427b56135ab7a7da5eeda4b3e1b59b5f8",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_elite_1",
+      "name": "Tinh Anh Thiết Giáp Trùng Triều Âm",
+      "htmlSHA256": "1c18d0afb70fe5316e47f42f1eecd95418403d36cb413271356060f88a451c4c",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_elite_2",
+      "name": "Tinh Anh Hồ Triều Âm",
+      "htmlSHA256": "5b2c07b271ea172dc66f56345d95f12cc1308774d22552531508b36ab19e961d",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_elite_3",
+      "name": "Tinh Anh Cự Mãng Triều Âm",
+      "htmlSHA256": "f70043eb56d388e470040dbd51eb3f244849867a634af42519484ead5f4a27ae",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "sea_leader_1",
+      "name": "Thủ Lĩnh Thiết Giáp Trùng Triều Âm",
+      "htmlSHA256": "c26acfedcca717d7afd7983b0fda8678899632c9bbdd9d4cc95913de9c65d28c",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_normal_3",
+      "name": "Linh Báo Chiến Hồn",
+      "htmlSHA256": "d6f25c0fc9884d03b7fddc0704dd40d2ff88a23641f9a7ff14f96ad32705b0db",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_normal_4",
+      "name": "Yêu Thiềm Chiến Hồn",
+      "htmlSHA256": "c8b09f57bab2e14880d8aa2b57a4145e18197ef113bad59cb910cdb2abc8e2cd",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_normal_5",
+      "name": "Hạt Chiến Hồn",
+      "htmlSHA256": "82fa78795ba91db7720d1526de5d094758f6793b03ac86d1a60b2ff09796a36d",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_normal_6",
+      "name": "Thạch Khôi Chiến Hồn",
+      "htmlSHA256": "34946ebf81c9b3bd709c1fc45e83df6efb7dd4af4f0fb7e065ecf755ab2441ce",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_normal_7",
+      "name": "Ma Điệp Chiến Hồn",
+      "htmlSHA256": "3ccbad440945beff780dff5a8f966a26a282fdfbc6d0453d6abc3b268809ec71",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_normal_8",
+      "name": "Linh Lộc Chiến Hồn",
+      "htmlSHA256": "707684771b9621d5fab19ca28b7082188272ff3d46b637db79f2c5c26564f2a2",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_normal_9",
+      "name": "Giao Chiến Hồn",
+      "htmlSHA256": "6ee3ab05aeb1639fee97e26f3bfd92d20eacdde711afab83a024eb715dbf1e60",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_normal_10",
+      "name": "Lôi Điểu Chiến Hồn",
+      "htmlSHA256": "fdd348312d234f7ff97b0e6a535ec9f6751ce3e35fff14a780a9d51d0731962b",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_normal_11",
+      "name": "Thiết Ngạc Chiến Hồn",
+      "htmlSHA256": "9ffc426f886af541dadbfcf57840e96c8bb675b936fad7eb1665bb6697aec989",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_normal_12",
+      "name": "Lang Chiến Hồn",
+      "htmlSHA256": "09065ab3f38a9723840fff44d9ffe8707799b1665a538756d9533d6cf657dfa3",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_elite_1",
+      "name": "Tinh Anh Huyết Bức Chiến Hồn",
+      "htmlSHA256": "1309ad2f34bf411a6e543c7dc73fca810c7f1300fbcad7959e3fd062f87bf3b7",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_elite_2",
+      "name": "Tinh Anh Sơn Viên Chiến Hồn",
+      "htmlSHA256": "7f5d602f210139c5cba9e1c98184f872b85fc08dac3332c15556d7d4de52ba98",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "battlefield_elite_3",
+      "name": "Tinh Anh Linh Báo Chiến Hồn",
+      "htmlSHA256": "0a4b466dafa940fb6306dac1c8673ec35f2e963fd2997d94a7f7c8e1867e5754",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_normal_3",
+      "name": "Thạch Khôi Thiên Uyên",
+      "htmlSHA256": "5252418e5d7f7312bfb5dd31056dfeee7fa397f7b43800a78da623715c374822",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_normal_4",
+      "name": "Ma Điệp Thiên Uyên",
+      "htmlSHA256": "048cccbb1cdd5a93b5f48ff7755f383a13eee86b354e7bd0e79274eb525aa5b1",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_normal_5",
+      "name": "Linh Lộc Thiên Uyên",
+      "htmlSHA256": "4edbae4e4576f2b3ffe3834b4cc18039a31a57ead62c82dcb16d944793c87bf7",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_normal_6",
+      "name": "Giao Thiên Uyên",
+      "htmlSHA256": "9e4b46592273d3a7c2e7bf53aedd298a8548902ce406d1971c5130a23fda4c64",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_normal_7",
+      "name": "Lôi Điểu Thiên Uyên",
+      "htmlSHA256": "d410d9a3a630bebdfe7df9c86d1d95df14f2a80ac78eddf6661bed9240cbd150",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_normal_8",
+      "name": "Thiết Ngạc Thiên Uyên",
+      "htmlSHA256": "70b41220a5746bbd574593a6027b5e98a8c8aef615133b69156f475db697cd02",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_normal_9",
+      "name": "Lang Thiên Uyên",
+      "htmlSHA256": "f20d2e00b410af86aa42978eec658f4a189ba9c9fe15ca69a1417a0c813b54cf",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_normal_10",
+      "name": "Sơn Trư Thiên Uyên",
+      "htmlSHA256": "17a3a6458e3f3603bd1f8e4829b01c2df046914e1cd005d112eed2e1ecd21a36",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_normal_11",
+      "name": "Ưng Thiên Uyên",
+      "htmlSHA256": "c1cf61caa9d6754c47500eeeb0a76019f36f7a2281b0a0076cfbd90039a2318c",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_normal_12",
+      "name": "Linh Miêu Thiên Uyên",
+      "htmlSHA256": "0cab5404691ae495c2bad065e382890c94b471d57c6ed8d25deb028160af3772",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_elite_1",
+      "name": "Tinh Anh Yêu Thiềm Thiên Uyên",
+      "htmlSHA256": "ced20ec3540ca01145f563d5321fd2c757ed0143e7951a18b5d04e90c59ce69d",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_elite_2",
+      "name": "Tinh Anh Hạt Thiên Uyên",
+      "htmlSHA256": "745c8961ba046999cfc8248c83f6dc453bd6029bb58fa66108096aff88eeb590",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "abyss_elite_3",
+      "name": "Tinh Anh Thạch Khôi Thiên Uyên",
+      "htmlSHA256": "b85dc413350e18e1d249cbf0b56a392a0d474758604da6dba8570e62aeb3143e",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_normal_3",
+      "name": "Giao Kiếp Lôi",
+      "htmlSHA256": "3fa7c1201061a5e973cfdaac7d26ad314d929e360dc2a5739ad90fe2b99129ac",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_normal_4",
+      "name": "Lôi Điểu Kiếp Lôi",
+      "htmlSHA256": "350d625597ced963447deee8ae5d1ae5f4d45eb4ef295dce3acc1c5edc6fde2a",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_normal_5",
+      "name": "Thiết Ngạc Kiếp Lôi",
+      "htmlSHA256": "179774180bee9f3839835071ce5cb83a30261800ba29a97ff5d8992b14ecedbe",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_normal_6",
+      "name": "Lang Kiếp Lôi",
+      "htmlSHA256": "3a918ba939ecf948d16eeb1927161784e001b57b8d97b22516c61832885fd8f1",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_normal_7",
+      "name": "Sơn Trư Kiếp Lôi",
+      "htmlSHA256": "e5c2da79c9a2e458beb06461fcf9c4406eccce440a6e359d27b07864a158b2f2",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_normal_8",
+      "name": "Ưng Kiếp Lôi",
+      "htmlSHA256": "8588a626a34eab801018f50238fc625bcf15aef6e5493835017f52825458e739",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_normal_9",
+      "name": "Linh Miêu Kiếp Lôi",
+      "htmlSHA256": "c3038541cc5138c8ceeb7f92486229e84ade40a38ee2021c1685eb3f13d2ca72",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_normal_10",
+      "name": "Thiết Giáp Trùng Kiếp Lôi",
+      "htmlSHA256": "873adbb828aeac748733da522cade128f1199e0206c4a4ee3ba9aae0536d5f89",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_normal_11",
+      "name": "Hồ Kiếp Lôi",
+      "htmlSHA256": "9933358c8ecf7a24fe2add44d8fc7066fe06ddf7434d2b666f2532e1618bce78",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_normal_12",
+      "name": "Cự Mãng Kiếp Lôi",
+      "htmlSHA256": "9d0e3ad2d1822b6370c42a338fe948f6a7f99adcb5e075e406cc70183998fbd5",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_elite_1",
+      "name": "Tinh Anh Ma Điệp Kiếp Lôi",
+      "htmlSHA256": "213931ceee1ca64e0b45033cb04f163146bc5ba0bd54210472b9a074d0e65859",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_elite_2",
+      "name": "Tinh Anh Linh Lộc Kiếp Lôi",
+      "htmlSHA256": "9b43c84fc4afd60201d3cd6c343ddf9d126aaffa6ca7804b2a9cdec2599d7c87",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "altar_elite_3",
+      "name": "Tinh Anh Giao Kiếp Lôi",
+      "htmlSHA256": "e52e69362737c5410cb7d0ed7b19388443c53f8b96e91914eb156a0f68ef875c",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.forest.iron",
+      "name": "Thiết Vệ Hắc Phong Lâm",
+      "htmlSHA256": "2c5680e369dbca1fc21f3a28f436440e5d3842c11849c606d9e873b46af97adf",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.forest.ember",
+      "name": "Viêm Sư Hắc Phong Lâm",
+      "htmlSHA256": "7c6b278f7cb3434721a3ecd5953006eceb3788315b8cf9b15a8d459341f2ac8e",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.forest.shade",
+      "name": "Ảnh Thích Hắc Phong Lâm",
+      "htmlSHA256": "1604c4f91f354922ea9ef66b3c14c3c562137fe162fe3b8950741a950a71c96a",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.forest.bloom",
+      "name": "Dược Linh Hắc Phong Lâm",
+      "htmlSHA256": "8d37abc8cd068eca314becc0a5ce67094615658ceadc8d6c47986e514e7867bc",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.forest.seal",
+      "name": "Phong Ấn Sứ Hắc Phong Lâm",
+      "htmlSHA256": "4e25ab1a096ab5f273d9feefaaf859ea6241fb793a4bbe921845c82759745ee9",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.forest.war",
+      "name": "Chiến Hồn Hắc Phong Lâm",
+      "htmlSHA256": "546734d3047e8f2283d93a3a62f6327a7cf3d741cf71a68b760f7229ae895770",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.mountain.iron",
+      "name": "Thiết Vệ Thanh Vân Sơn",
+      "htmlSHA256": "9b6ec981f80d6de129fda3be4d349fe12dd3d0a620deda4aaa102e574cfbbbdb",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.mountain.ember",
+      "name": "Viêm Sư Thanh Vân Sơn",
+      "htmlSHA256": "2b089e7289080d87ff2272467ce0bc4db7cb619851c8bc831044fac3a292a47b",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.mountain.shade",
+      "name": "Ảnh Thích Thanh Vân Sơn",
+      "htmlSHA256": "7fdb6e88f67fc2efa493183bdc34442f08de340eecf69717eba8bb4f8cad3ce1",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.mountain.bloom",
+      "name": "Dược Linh Thanh Vân Sơn",
+      "htmlSHA256": "a6e10bf0999a300241e3363b0828da9f80d1c7f5ed022d27cd648c6ecb0c3e36",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.mountain.seal",
+      "name": "Phong Ấn Sứ Thanh Vân Sơn",
+      "htmlSHA256": "007f2369dfa24c9e43b6cf739ba93f880e2b44a844ad723a602832ab52d6f4d3",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.mountain.war",
+      "name": "Chiến Hồn Thanh Vân Sơn",
+      "htmlSHA256": "f7d05b172d0edd65072ca0c29f6c85bc72e2969d27ffeac4d0d7bc69de2c7fb2",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.valley.iron",
+      "name": "Thiết Vệ Vạn Thú Cốc",
+      "htmlSHA256": "89b5f1f702c064d3b6322a3f8026bde06d37cfdc9efe0d547b8f2af467ae5e65",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.valley.ember",
+      "name": "Viêm Sư Vạn Thú Cốc",
+      "htmlSHA256": "8c29d729dfb67855e952024217ea1b09ec6ea85ebb04796f0b391c0a394c9d67",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.valley.shade",
+      "name": "Ảnh Thích Vạn Thú Cốc",
+      "htmlSHA256": "82d2140b259344e056303b87ff7c2a8c0dd9e462973b204e8ec806094419393f",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.valley.bloom",
+      "name": "Dược Linh Vạn Thú Cốc",
+      "htmlSHA256": "72f8dc70d811c7a61fc75435aaccdac32f0de4242aadab1c7f06b4b90b45a216",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.valley.seal",
+      "name": "Phong Ấn Sứ Vạn Thú Cốc",
+      "htmlSHA256": "bbbc25586625977ee64d23279b6f1234af1cfaeb9195af4c30045d1bb26c53ca",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.valley.war",
+      "name": "Chiến Hồn Vạn Thú Cốc",
+      "htmlSHA256": "4b33001cfc774a6efdde662c8578e946718de54c2d626dc63874718ef7d1bf66",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.ember.iron",
+      "name": "Thiết Vệ Xích Viêm Sơn Mạch",
+      "htmlSHA256": "1f5ad21a2c8e005536b1be3a5a17519754c5b7d2b814a77b2437675a448626cd",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.ember.ember",
+      "name": "Viêm Sư Xích Viêm Sơn Mạch",
+      "htmlSHA256": "5a8c222e8e1f939a1a35dec411cf3203e80a181bcf62c4c93498108e7272cf30",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.ember.shade",
+      "name": "Ảnh Thích Xích Viêm Sơn Mạch",
+      "htmlSHA256": "0994834f163af4be5775f3e1775af6191988b8c2d2d6517b1dc6c23db329767f",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.ember.bloom",
+      "name": "Dược Linh Xích Viêm Sơn Mạch",
+      "htmlSHA256": "6b88b4ee6bf101eeee2c9aa66ba1e2f1bcc443ada29ca649b52af016c038b98e",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.ember.seal",
+      "name": "Phong Ấn Sứ Xích Viêm Sơn Mạch",
+      "htmlSHA256": "b1ec09535b29c24eeaf535c559503f52d18177578399395a614a929d0db76bef",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.ember.war",
+      "name": "Chiến Hồn Xích Viêm Sơn Mạch",
+      "htmlSHA256": "7045282aefb608070acb93f959068d79646224d9308b5459e102193adbe20cac",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.glacier.iron",
+      "name": "Thiết Vệ Huyền Băng Cốc",
+      "htmlSHA256": "1e941d81954ff68a5f776d3b3dc2d451987be35da6cea79420a5c9ee119929f7",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.glacier.ember",
+      "name": "Viêm Sư Huyền Băng Cốc",
+      "htmlSHA256": "414b50a4b3492b6454700c0240ddfa48a90e1e6a00cffd4226d347b480dfbb6e",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.glacier.shade",
+      "name": "Ảnh Thích Huyền Băng Cốc",
+      "htmlSHA256": "b45fcd0c92b9373c535b9e622febf12e2206ed21e62ed574f28cc79d200d2ac2",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.glacier.bloom",
+      "name": "Dược Linh Huyền Băng Cốc",
+      "htmlSHA256": "0c685e192e9c9ed7ebba755f3cac992613bd6377fecb61b55b39da87cad0c9f0",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.glacier.seal",
+      "name": "Phong Ấn Sứ Huyền Băng Cốc",
+      "htmlSHA256": "bac348a51a3a217658c3940dd52e99057f414b3006347f7bf1c59d94a177b041",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.glacier.war",
+      "name": "Chiến Hồn Huyền Băng Cốc",
+      "htmlSHA256": "d2fc5b5fda48f45216360463b4f8bdeb85a820b3c61aa34ca11185cdbf08b49c",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.shadow.iron",
+      "name": "Thiết Vệ U Minh Cấm Địa",
+      "htmlSHA256": "1642766cc4d238806e15cd7754f53cc37aec9115df1caad2123c2faa8320cb48",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.shadow.ember",
+      "name": "Viêm Sư U Minh Cấm Địa",
+      "htmlSHA256": "fd2c66f0816a290194ca8ec8dd79a16de214dded7d8e1b442c9785e260a3d96e",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.shadow.shade",
+      "name": "Ảnh Thích U Minh Cấm Địa",
+      "htmlSHA256": "e24d1e8256eb868a281c1a7e75fb5db46e3f80a4900736426e5416069b0fe5e4",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.shadow.bloom",
+      "name": "Dược Linh U Minh Cấm Địa",
+      "htmlSHA256": "3a3346434ee94e754c2df3ab703e12b0ded34c7faf0b932da9b1e5030733e68c",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.shadow.seal",
+      "name": "Phong Ấn Sứ U Minh Cấm Địa",
+      "htmlSHA256": "25ebde37c266fae0c82046a4da9db55f832ab4f3e2576068c7f51ffbd76041f9",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.shadow.war",
+      "name": "Chiến Hồn U Minh Cấm Địa",
+      "htmlSHA256": "d58ac0fc3cdb7f2fa3be83065deaefc5008a06a7e77761028cf74caa20bc8282",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.sea.iron",
+      "name": "Thiết Vệ Vô Tận Hải",
+      "htmlSHA256": "d52d63b76a00fee246ed3bb5393a3d9b1d8d10ef07cc0ab585157b5612fcb7b9",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.sea.ember",
+      "name": "Viêm Sư Vô Tận Hải",
+      "htmlSHA256": "9df527980aa7192ab5697d453e6966ef9a2d0783db5535602fb7ccef8a21361c",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.sea.shade",
+      "name": "Ảnh Thích Vô Tận Hải",
+      "htmlSHA256": "7e9d1bbc0b6ffcaf315d849e9b076ca0217ef256e71c3df7ba0897e6d4d2add6",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.sea.bloom",
+      "name": "Dược Linh Vô Tận Hải",
+      "htmlSHA256": "08443c251b1d25793eddf26b686255f6fe6092c4d2db4f1f81f41d7674b88551",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.sea.seal",
+      "name": "Phong Ấn Sứ Vô Tận Hải",
+      "htmlSHA256": "8b9d84e5fc34b5752d67e1d66b18f0aeed6084a2f837b0208b5cc6d0e5f1711a",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.sea.war",
+      "name": "Chiến Hồn Vô Tận Hải",
+      "htmlSHA256": "48795fbea6dc2d07cb3ff26091fc9d99feb52daa665bf4d5b8293d8de85dbe70",
+      "imagePath": null,
+      "glyph": "leaf",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.battlefield.iron",
+      "name": "Thiết Vệ Thượng Cổ Chiến Trường",
+      "htmlSHA256": "8335a51bb136934d06097e27012e6cff79a5edb9c76d89070eec29f5ff101b95",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.battlefield.ember",
+      "name": "Viêm Sư Thượng Cổ Chiến Trường",
+      "htmlSHA256": "2c229519e392aa4194001420d2c6df365426b0eb4577589d6aeeff2af76fb74e",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.battlefield.shade",
+      "name": "Ảnh Thích Thượng Cổ Chiến Trường",
+      "htmlSHA256": "e451f0b1fcc47a39dbe2b00b60c070c1d7ade5cbc9a472db4c4e9e6a7edbe821",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.battlefield.bloom",
+      "name": "Dược Linh Thượng Cổ Chiến Trường",
+      "htmlSHA256": "07659b779155d503173f7a1c09453edf68b8fcdd763674f044447d1d2db5bc04",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.battlefield.seal",
+      "name": "Phong Ấn Sứ Thượng Cổ Chiến Trường",
+      "htmlSHA256": "d812a61b4451e1526a952a350e363beec312a5ff32774a61ea090e9b3ad2a741",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.battlefield.war",
+      "name": "Chiến Hồn Thượng Cổ Chiến Trường",
+      "htmlSHA256": "0821465c71b02001b3f43ae2e76f353b35eefdfa19fcecf80fb8520d1b3de760",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.abyss.iron",
+      "name": "Thiết Vệ Thiên Uyên",
+      "htmlSHA256": "15a541c24f2bf486013499b9c877f0f8250a92d339505789cad9620a7584f5b1",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.abyss.ember",
+      "name": "Viêm Sư Thiên Uyên",
+      "htmlSHA256": "6e379846463990678dc933f99ba23b10b560245eb4c1c66b60deef2684304dad",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.abyss.shade",
+      "name": "Ảnh Thích Thiên Uyên",
+      "htmlSHA256": "37f4197d7cc247f23216c8e5938f8c49356365e868aaa96ffc623a04c3ebd4b0",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.abyss.bloom",
+      "name": "Dược Linh Thiên Uyên",
+      "htmlSHA256": "1a9b82e1fe4b2fb2f2b0fd56210cdab177085bc7ffc53be47ee7afd7fe06b6cb",
+      "imagePath": null,
+      "glyph": "swords",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.abyss.seal",
+      "name": "Phong Ấn Sứ Thiên Uyên",
+      "htmlSHA256": "5998b07034c17019a8974e6b2d16ac1b1423968674375979e074429d9eb4f432",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.abyss.war",
+      "name": "Chiến Hồn Thiên Uyên",
+      "htmlSHA256": "f16dc200421ff7303c95fb846f6a0d60aed4dc5a0e213e088f167ba216a4aae3",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.altar.iron",
+      "name": "Thiết Vệ Phi Thăng Đài",
+      "htmlSHA256": "0ffeeb316d11e46e74c73688c6435d327399dfaebfee65eefb229f00973594a5",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.altar.ember",
+      "name": "Viêm Sư Phi Thăng Đài",
+      "htmlSHA256": "d88c5ca0df8539680f50cc8373cf74badf9ff83afb6f8977f57b6cc6009915ad",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.altar.shade",
+      "name": "Ảnh Thích Phi Thăng Đài",
+      "htmlSHA256": "04bb7f5b13ce19ba9c9c9a5fb6227f06b69c87abb44f2225d3f67fc6add97b20",
+      "imagePath": null,
+      "glyph": "drop",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.altar.bloom",
+      "name": "Dược Linh Phi Thăng Đài",
+      "htmlSHA256": "08ac49cee135dc83de3c87225e498d0a213500c15a4ca5aa16c6469694ad1bc0",
+      "imagePath": null,
+      "glyph": "mountain",
+      "images": 0,
+      "svg": 0
+    },
+    {
+      "id": "master.enemy.altar.seal",
+      "name": "Phong Ấn Sứ Phi Thăng Đài",
+      "htmlSHA256": "55be9cc010b077edddcc451b6dc8b5f403acac20eca3d8c71e1daf490261c1eb",
+      "imagePath": null,
+      "glyph": "flame",
+      "images": 0,
+      "svg": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "rootboar",
+      "count": 1,
+      "idleHtmlSHA256": "547077d5b1c27e811f44259eccb33657f9e1f079da76153065179819e6608788",
+      "beforeRenderStateSHA256": "29232f0165954861d084f7f0d251259f92ba2e85df845c4ee83752fd24f458af",
+      "gridHtmlSHA256": "c8bb575f00a1547031ad5667a064b119b51de5d9301157550348948610f8dd69",
+      "squad": null,
+      "detailActions": [
+        "masterEnemyDetail:0"
+      ],
+      "focus": null
+    },
+    {
+      "id": "rootboar",
+      "count": 2,
+      "idleHtmlSHA256": "e0a62173e173148d093d229ac7536b3cda283341e8b0130682597a78764e625e",
+      "beforeRenderStateSHA256": "f813c2fc9904229f410e50ebb643200b8721e8acfa150319f5dee5fbf9169d92",
+      "gridHtmlSHA256": "d99b4cb629d2acfef1fe840947b404e994b7634dfad7b5cbac58498c4f40c586",
+      "squad": [
+        {
+          "slot": 0,
+          "id": "rootboar",
+          "boss": true,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 1,
+          "id": "fox",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        }
+      ],
+      "detailActions": [
+        "masterEnemyDetail:0",
+        "masterEnemyDetail:1"
+      ],
+      "focus": {
+        "slot": 1,
+        "enemyId": "fox",
+        "controllerWrites": 1,
+        "stateSHA256": "c385015ae6ee5b14c8e68932cfed6bf7342c4765eeeb043fc48d159b907d2a11",
+        "duelHtmlSHA256": "2109d2e4d18f61e26a47969c6801f2c13dfe132569312e2025fae0bac77e8755",
+        "fighterTitles": [
+          "Chân dung đối thủ",
+          "Xích Hồ"
+        ],
+        "imagePaths": [
+          "./assets/master/boss-rootboar-r2.webp"
+        ]
+      }
+    },
+    {
+      "id": "rootboar",
+      "count": 20,
+      "idleHtmlSHA256": "2de1662743783504fb4c1db0ed6f8cdb6c925f0506545424a620d15ea5f731bb",
+      "beforeRenderStateSHA256": "ed9bdb4c9da0ba9ab76f3ba616330e1c3c419b154a6ee038fe1bdff0453a726b",
+      "gridHtmlSHA256": "b653513b224bb9d75dee0c85e04ef7d0aa817eb1f22acb25f48b75f8b47e2119",
+      "squad": [
+        {
+          "slot": 0,
+          "id": "rootboar",
+          "boss": true,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 1,
+          "id": "village_normal_6",
+          "boss": false,
+          "role": "poison",
+          "dormant": false
+        },
+        {
+          "slot": 2,
+          "id": "village_normal_11",
+          "boss": false,
+          "role": "assassin",
+          "dormant": false
+        },
+        {
+          "slot": 3,
+          "id": "village_normal_5",
+          "boss": false,
+          "role": "control",
+          "dormant": false
+        },
+        {
+          "slot": 4,
+          "id": "village_normal_9",
+          "boss": false,
+          "role": "summon",
+          "dormant": false
+        },
+        {
+          "slot": 5,
+          "id": "village_normal_11",
+          "boss": false,
+          "role": "assassin",
+          "dormant": false
+        },
+        {
+          "slot": 6,
+          "id": "village_normal_4",
+          "boss": false,
+          "role": "mage",
+          "dormant": false
+        },
+        {
+          "slot": 7,
+          "id": "village_normal_7",
+          "boss": false,
+          "role": "tank",
+          "dormant": false
+        },
+        {
+          "slot": 8,
+          "id": "fox",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 9,
+          "id": "village_normal_13",
+          "boss": false,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 10,
+          "id": "fieldrat",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 11,
+          "id": "wolf",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 12,
+          "id": "village_normal_4",
+          "boss": false,
+          "role": "mage",
+          "dormant": false
+        },
+        {
+          "slot": 13,
+          "id": "village_normal_13",
+          "boss": false,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 14,
+          "id": "fox",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 15,
+          "id": "village_normal_10",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 16,
+          "id": "village_normal_7",
+          "boss": false,
+          "role": "tank",
+          "dormant": false
+        },
+        {
+          "slot": 17,
+          "id": "village_normal_11",
+          "boss": false,
+          "role": "assassin",
+          "dormant": false
+        },
+        {
+          "slot": 18,
+          "id": "village_normal_7",
+          "boss": false,
+          "role": "tank",
+          "dormant": false
+        },
+        {
+          "slot": 19,
+          "id": "village_normal_10",
+          "boss": false,
+          "role": "attack",
+          "dormant": true
+        }
+      ],
+      "detailActions": [
+        "masterEnemyDetail:0",
+        "masterEnemyDetail:1",
+        "masterEnemyDetail:2",
+        "masterEnemyDetail:3",
+        "masterEnemyDetail:4",
+        "masterEnemyDetail:5",
+        "masterEnemyDetail:6",
+        "masterEnemyDetail:7",
+        "masterEnemyDetail:8",
+        "masterEnemyDetail:9",
+        "masterEnemyDetail:10",
+        "masterEnemyDetail:11",
+        "masterEnemyDetail:12",
+        "masterEnemyDetail:13",
+        "masterEnemyDetail:14",
+        "masterEnemyDetail:15",
+        "masterEnemyDetail:16",
+        "masterEnemyDetail:17",
+        "masterEnemyDetail:18",
+        "masterEnemyDetail:19"
+      ],
+      "focus": {
+        "slot": 1,
+        "enemyId": "village_normal_6",
+        "controllerWrites": 1,
+        "stateSHA256": "533873f56c717b54b50112077429685621f3c79e44f35014380580f12505ede2",
+        "duelHtmlSHA256": "db7044afbb9f22707ea09ce6554a67b13dcc07f2c5c3e6c6daa50ce5a9efc995",
+        "fighterTitles": [
+          "Chân dung đối thủ",
+          "Cự Mãng Thanh Diệp"
+        ],
+        "imagePaths": [
+          "./assets/master/boss-rootboar-r2.webp"
+        ]
+      }
+    },
+    {
+      "id": "woodking",
+      "count": 1,
+      "idleHtmlSHA256": "38c86d1ae3b2517e82d16070c1226e8bf238bddd21bacf8c48c06bd2f2444db3",
+      "beforeRenderStateSHA256": "ce7d40addf120302500143c7597c1ed3e197eb572af6f49a26b84f4b7bf2ea8d",
+      "gridHtmlSHA256": "a9fecb75a3061656c9ff8552e3a4f0d2356ea3bc491eac04196307edb68fca72",
+      "squad": null,
+      "detailActions": [
+        "masterEnemyDetail:0"
+      ],
+      "focus": null
+    },
+    {
+      "id": "woodking",
+      "count": 2,
+      "idleHtmlSHA256": "38c86d1ae3b2517e82d16070c1226e8bf238bddd21bacf8c48c06bd2f2444db3",
+      "beforeRenderStateSHA256": "37a1366b75353a69e61782d94f546fe7018987c04cbe049f07efa40981ca7e13",
+      "gridHtmlSHA256": "e0473fdad0b7038a4438b5a5ff4c5b2118c0893b68248ab8bdfcc3f67902947e",
+      "squad": [
+        {
+          "slot": 0,
+          "id": "woodking",
+          "boss": true,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 1,
+          "id": "mountain_normal_12",
+          "boss": false,
+          "role": "poison",
+          "dormant": false
+        }
+      ],
+      "detailActions": [
+        "masterEnemyDetail:0",
+        "masterEnemyDetail:1"
+      ],
+      "focus": {
+        "slot": 1,
+        "enemyId": "mountain_normal_12",
+        "controllerWrites": 1,
+        "stateSHA256": "8b73725d3d5709d41634565e84c9ef2e97b7b4be14e5fd3e790c0dc001e9edbf",
+        "duelHtmlSHA256": "65bdf6cafe31d2969aac7e169717ec92a286f8cabad5bf951f41cdd0c249932a",
+        "fighterTitles": [
+          "Chân dung đối thủ",
+          "Lang Vân Hải"
+        ],
+        "imagePaths": [
+          "./assets/master/boss-woodking-r2.webp"
+        ]
+      }
+    },
+    {
+      "id": "woodking",
+      "count": 20,
+      "idleHtmlSHA256": "3fbc3a9ba7799b5b2a7cb36db9a5464466664106204d72c5f23747204b87fae1",
+      "beforeRenderStateSHA256": "901684de67d2c1dedd4aaedb5b02910815cf62b75750acdd144e98af3d884857",
+      "gridHtmlSHA256": "dd0249b13a3fc80c1d44f92147859594e2dee9a1032a2f2e53b3179d11a6a4b2",
+      "squad": [
+        {
+          "slot": 0,
+          "id": "woodking",
+          "boss": true,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 1,
+          "id": "cloudcrane",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 2,
+          "id": "mountain_normal_4",
+          "boss": false,
+          "role": "healer",
+          "dormant": false
+        },
+        {
+          "slot": 3,
+          "id": "mountain_normal_9",
+          "boss": false,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 4,
+          "id": "mountain_normal_5",
+          "boss": false,
+          "role": "summon",
+          "dormant": false
+        },
+        {
+          "slot": 5,
+          "id": "cloudram",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 6,
+          "id": "pineape",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 7,
+          "id": "mountain_normal_7",
+          "boss": false,
+          "role": "assassin",
+          "dormant": false
+        },
+        {
+          "slot": 8,
+          "id": "mountain_normal_6",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 9,
+          "id": "mountain_normal_9",
+          "boss": false,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 10,
+          "id": "mountain_normal_13",
+          "boss": false,
+          "role": "tank",
+          "dormant": false
+        },
+        {
+          "slot": 11,
+          "id": "pineape",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 12,
+          "id": "mountain_normal_9",
+          "boss": false,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 13,
+          "id": "mountain_normal_6",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 14,
+          "id": "mountain_normal_12",
+          "boss": false,
+          "role": "poison",
+          "dormant": false
+        },
+        {
+          "slot": 15,
+          "id": "pineape",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 16,
+          "id": "cloudram",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 17,
+          "id": "mountain_normal_12",
+          "boss": false,
+          "role": "poison",
+          "dormant": false
+        },
+        {
+          "slot": 18,
+          "id": "mountain_normal_6",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 19,
+          "id": "mountain_normal_9",
+          "boss": false,
+          "role": "rage",
+          "dormant": true
+        }
+      ],
+      "detailActions": [
+        "masterEnemyDetail:0",
+        "masterEnemyDetail:1",
+        "masterEnemyDetail:2",
+        "masterEnemyDetail:3",
+        "masterEnemyDetail:4",
+        "masterEnemyDetail:5",
+        "masterEnemyDetail:6",
+        "masterEnemyDetail:7",
+        "masterEnemyDetail:8",
+        "masterEnemyDetail:9",
+        "masterEnemyDetail:10",
+        "masterEnemyDetail:11",
+        "masterEnemyDetail:12",
+        "masterEnemyDetail:13",
+        "masterEnemyDetail:14",
+        "masterEnemyDetail:15",
+        "masterEnemyDetail:16",
+        "masterEnemyDetail:17",
+        "masterEnemyDetail:18",
+        "masterEnemyDetail:19"
+      ],
+      "focus": {
+        "slot": 1,
+        "enemyId": "cloudcrane",
+        "controllerWrites": 1,
+        "stateSHA256": "34ba9208ed0a6d96ba2f20e17c1e70a8ab0f18f3310922aa74ad7ac0bbb5bfad",
+        "duelHtmlSHA256": "284a097b01f8b147faa791fad2a09c8ced8c666806539e838d1441e3ab1884df",
+        "fighterTitles": [
+          "Chân dung đối thủ",
+          "Vân Hạc"
+        ],
+        "imagePaths": [
+          "./assets/master/boss-woodking-r2.webp"
+        ]
+      }
+    },
+    {
+      "id": "firedragon",
+      "count": 1,
+      "idleHtmlSHA256": "738345ec3ac59f10c29e1062a038b8228bfd7b980d377b6116c43265a78d6f23",
+      "beforeRenderStateSHA256": "ab3b4b26a9ec2c5407bb96c7d3d140eb0639fffd795f03ffbb1b64fee5465b3e",
+      "gridHtmlSHA256": "0e53f39de6ac98780df4047aeb6a0b250962684e436b647259b25307da244977",
+      "squad": null,
+      "detailActions": [
+        "masterEnemyDetail:0"
+      ],
+      "focus": null
+    },
+    {
+      "id": "firedragon",
+      "count": 2,
+      "idleHtmlSHA256": "3b5612b8e67989a62d681e6fae29cc4cbfd441460736008ed348624e000b7d7d",
+      "beforeRenderStateSHA256": "08145f065a4336f5a4b4803d7aec32f5584f67ae9cd8d352526f35dd5318fc6d",
+      "gridHtmlSHA256": "9263dd003ff04a01dc4d963a72c9dd3017d10c00f09e8d5d28efa6f6f8a741a1",
+      "squad": [
+        {
+          "slot": 0,
+          "id": "firedragon",
+          "boss": true,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 1,
+          "id": "basaltguard",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        }
+      ],
+      "detailActions": [
+        "masterEnemyDetail:0",
+        "masterEnemyDetail:1"
+      ],
+      "focus": {
+        "slot": 1,
+        "enemyId": "basaltguard",
+        "controllerWrites": 1,
+        "stateSHA256": "d2759accbd1c26b16705d789d020a70897f450facaa482b27e07eb7bee62e742",
+        "duelHtmlSHA256": "fd182fd0cb7f8810fda0ac621d95580b7b4f47bbdf96b3a354749f12e24d8445",
+        "fighterTitles": [
+          "Chân dung đối thủ",
+          "Khôi Lỗi Huyền Nham"
+        ],
+        "imagePaths": [
+          "./assets/master/boss-firedragon-r2.webp"
+        ]
+      }
+    },
+    {
+      "id": "firedragon",
+      "count": 20,
+      "idleHtmlSHA256": "33469d9c4968e7f0c993ce7a8d3283cc42c596a17f74c2988c05512717e37239",
+      "beforeRenderStateSHA256": "864108a5ebefa8e7c0b4a2b0cfc469d6d50afaa1a50fb748bb1ba6785f784273",
+      "gridHtmlSHA256": "dc05faf96d0821a5a69c00891b35e3942ae2e6d7a431a1a24c2ba771539122b6",
+      "squad": [
+        {
+          "slot": 0,
+          "id": "firedragon",
+          "boss": true,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 1,
+          "id": "ember_normal_6",
+          "boss": false,
+          "role": "mage",
+          "dormant": false
+        },
+        {
+          "slot": 2,
+          "id": "ember_normal_13",
+          "boss": false,
+          "role": "assassin",
+          "dormant": false
+        },
+        {
+          "slot": 3,
+          "id": "ember_normal_9",
+          "boss": false,
+          "role": "tank",
+          "dormant": false
+        },
+        {
+          "slot": 4,
+          "id": "ember_normal_6",
+          "boss": false,
+          "role": "mage",
+          "dormant": false
+        },
+        {
+          "slot": 5,
+          "id": "ember_normal_10",
+          "boss": false,
+          "role": "healer",
+          "dormant": false
+        },
+        {
+          "slot": 6,
+          "id": "basaltguard",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 7,
+          "id": "ember_normal_11",
+          "boss": false,
+          "role": "summon",
+          "dormant": false
+        },
+        {
+          "slot": 8,
+          "id": "ember_normal_3",
+          "boss": false,
+          "role": "assassin",
+          "dormant": false
+        },
+        {
+          "slot": 9,
+          "id": "basaltguard",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 10,
+          "id": "cinderskink",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 11,
+          "id": "cinderskink",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 12,
+          "id": "ember_normal_12",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 13,
+          "id": "basaltguard",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 14,
+          "id": "ember_normal_6",
+          "boss": false,
+          "role": "mage",
+          "dormant": false
+        },
+        {
+          "slot": 15,
+          "id": "ember_normal_13",
+          "boss": false,
+          "role": "assassin",
+          "dormant": false
+        },
+        {
+          "slot": 16,
+          "id": "sulfurwasp",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 17,
+          "id": "ember_normal_5",
+          "boss": false,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 18,
+          "id": "cinderskink",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 19,
+          "id": "ember_normal_5",
+          "boss": false,
+          "role": "rage",
+          "dormant": true
+        }
+      ],
+      "detailActions": [
+        "masterEnemyDetail:0",
+        "masterEnemyDetail:1",
+        "masterEnemyDetail:2",
+        "masterEnemyDetail:3",
+        "masterEnemyDetail:4",
+        "masterEnemyDetail:5",
+        "masterEnemyDetail:6",
+        "masterEnemyDetail:7",
+        "masterEnemyDetail:8",
+        "masterEnemyDetail:9",
+        "masterEnemyDetail:10",
+        "masterEnemyDetail:11",
+        "masterEnemyDetail:12",
+        "masterEnemyDetail:13",
+        "masterEnemyDetail:14",
+        "masterEnemyDetail:15",
+        "masterEnemyDetail:16",
+        "masterEnemyDetail:17",
+        "masterEnemyDetail:18",
+        "masterEnemyDetail:19"
+      ],
+      "focus": {
+        "slot": 1,
+        "enemyId": "ember_normal_6",
+        "controllerWrites": 1,
+        "stateSHA256": "40358ce1b60f803155b13b2d2993933781593a8458d3995db2089ef3241e13df",
+        "duelHtmlSHA256": "0f66fde2d5cf230fecac7ce30ef7b218b52a7bccb24d8bee47fd6ba4f2942a4c",
+        "fighterTitles": [
+          "Chân dung đối thủ",
+          "Lang Xích Viêm"
+        ],
+        "imagePaths": [
+          "./assets/master/boss-firedragon-r2.webp"
+        ]
+      }
+    },
+    {
+      "id": "ascensionkeeper",
+      "count": 1,
+      "idleHtmlSHA256": "444112222a5fa2b266ca2a89973de77a7804e4b21f3d629f4917e57fa8025cdc",
+      "beforeRenderStateSHA256": "b9e79a435455a9d01ee32650ec6d80de8a5d25ced834afc0d5fd1fa7c30e6cf4",
+      "gridHtmlSHA256": "6b6a220a92d90b25ef4fa4d1fb16f79d82aee256df7753e5a27c87cead13f38e",
+      "squad": null,
+      "detailActions": [
+        "masterEnemyDetail:0"
+      ],
+      "focus": null
+    },
+    {
+      "id": "ascensionkeeper",
+      "count": 2,
+      "idleHtmlSHA256": "08910143a935b571ce6a599f9ccf56e0de3a1faaaabc5fae7d28250a535919b7",
+      "beforeRenderStateSHA256": "453270971e788b24bd13058c42ed7cf2d0c515fcc85e1b9bb825d0575d2706da",
+      "gridHtmlSHA256": "904876f91827ba9f9b6f7d8b423ac59fb9dd188b7769902e82e48bc834990fd0",
+      "squad": [
+        {
+          "slot": 0,
+          "id": "ascensionkeeper",
+          "boss": true,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 1,
+          "id": "cloudwarden",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        }
+      ],
+      "detailActions": [
+        "masterEnemyDetail:0",
+        "masterEnemyDetail:1"
+      ],
+      "focus": {
+        "slot": 1,
+        "enemyId": "cloudwarden",
+        "controllerWrites": 1,
+        "stateSHA256": "f1ed273e92651fdbcf14c17e2f5d0fc8d8dfcf9447b5adb53775c225e73e12f0",
+        "duelHtmlSHA256": "396ed8ca47cddf38c83aa8b5a297574a8e0f521633c86b204143f8b90e01e8a5",
+        "fighterTitles": [
+          "Chân dung đối thủ",
+          "Vệ Binh Vân Ngọc"
+        ],
+        "imagePaths": [
+          "./assets/enemies/ascensionkeeper-v1.webp"
+        ]
+      }
+    },
+    {
+      "id": "ascensionkeeper",
+      "count": 20,
+      "idleHtmlSHA256": "d6b3a4e4684b3711267941fe712290c93c975b349282885f4e583122d9e330fa",
+      "beforeRenderStateSHA256": "7565d9e1622ba26c37d64e67c6be493f7c9e70c476ab8e01d8d5921104616754",
+      "gridHtmlSHA256": "de5465d8c9c0bfad8d9b6622aec1bb51117b4dc146b0c853958fa7f7eb66820f",
+      "squad": [
+        {
+          "slot": 0,
+          "id": "ascensionkeeper",
+          "boss": true,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 1,
+          "id": "cloudwarden",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 2,
+          "id": "altar_normal_12",
+          "boss": false,
+          "role": "support",
+          "dormant": false
+        },
+        {
+          "slot": 3,
+          "id": "altar_normal_6",
+          "boss": false,
+          "role": "poison",
+          "dormant": false
+        },
+        {
+          "slot": 4,
+          "id": "altar_normal_10",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 5,
+          "id": "altar_normal_5",
+          "boss": false,
+          "role": "control",
+          "dormant": false
+        },
+        {
+          "slot": 6,
+          "id": "pearlserpent",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 7,
+          "id": "altar_normal_6",
+          "boss": false,
+          "role": "poison",
+          "dormant": false
+        },
+        {
+          "slot": 8,
+          "id": "altar_normal_11",
+          "boss": false,
+          "role": "assassin",
+          "dormant": false
+        },
+        {
+          "slot": 9,
+          "id": "altar_normal_3",
+          "boss": false,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 10,
+          "id": "altar_normal_7",
+          "boss": false,
+          "role": "tank",
+          "dormant": false
+        },
+        {
+          "slot": 11,
+          "id": "dawnfalcon",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 12,
+          "id": "altar_normal_10",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 13,
+          "id": "cloudwarden",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 14,
+          "id": "cloudwarden",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 15,
+          "id": "dawnfalcon",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 16,
+          "id": "pearlserpent",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 17,
+          "id": "altar_normal_7",
+          "boss": false,
+          "role": "tank",
+          "dormant": false
+        },
+        {
+          "slot": 18,
+          "id": "pearlserpent",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 19,
+          "id": "altar_normal_10",
+          "boss": false,
+          "role": "attack",
+          "dormant": true
+        }
+      ],
+      "detailActions": [
+        "masterEnemyDetail:0",
+        "masterEnemyDetail:1",
+        "masterEnemyDetail:2",
+        "masterEnemyDetail:3",
+        "masterEnemyDetail:4",
+        "masterEnemyDetail:5",
+        "masterEnemyDetail:6",
+        "masterEnemyDetail:7",
+        "masterEnemyDetail:8",
+        "masterEnemyDetail:9",
+        "masterEnemyDetail:10",
+        "masterEnemyDetail:11",
+        "masterEnemyDetail:12",
+        "masterEnemyDetail:13",
+        "masterEnemyDetail:14",
+        "masterEnemyDetail:15",
+        "masterEnemyDetail:16",
+        "masterEnemyDetail:17",
+        "masterEnemyDetail:18",
+        "masterEnemyDetail:19"
+      ],
+      "focus": {
+        "slot": 1,
+        "enemyId": "cloudwarden",
+        "controllerWrites": 1,
+        "stateSHA256": "6580f575f7f431b982a0462047acb25dc9c63b47cc2236e268c4777d9acea27a",
+        "duelHtmlSHA256": "c6d05e9c0e6fc6ff0b7034569237738395e823faec8a566df43c8ac32cda983f",
+        "fighterTitles": [
+          "Chân dung đối thủ",
+          "Vệ Binh Vân Ngọc"
+        ],
+        "imagePaths": [
+          "./assets/enemies/ascensionkeeper-v1.webp"
+        ]
+      }
+    },
+    {
+      "id": "wolf",
+      "count": 1,
+      "idleHtmlSHA256": "72a91c9a5e5dab098295ed1e2bc348868d89172b2711c14628dba105d0d6464c",
+      "beforeRenderStateSHA256": "5e6570778542a7a7ba6691a81d56be23b9925266f8f6a2625447b8bf98f21240",
+      "gridHtmlSHA256": "9190ae42933a5bec7656b33658d37af3db8058d099b90b5b61f03fd8395841c9",
+      "squad": null,
+      "detailActions": [
+        "masterEnemyDetail:0"
+      ],
+      "focus": null
+    },
+    {
+      "id": "wolf",
+      "count": 20,
+      "idleHtmlSHA256": "505ea0006e59027ac23fba8bfea8e44359f1fcb498f62cc426747049e103ef3a",
+      "beforeRenderStateSHA256": "f87cf30019be75d5615e4f99e409fa5feabcebb41c6a7c0227d82a81f065bc18",
+      "gridHtmlSHA256": "b0ea2a6d3e332212864311a41f4c2953d865b5c7d52eeeab0fbd8c7473a3dc6d",
+      "squad": [
+        {
+          "slot": 0,
+          "id": "wolf",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 1,
+          "id": "fox",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 2,
+          "id": "village_normal_12",
+          "boss": false,
+          "role": "support",
+          "dormant": false
+        },
+        {
+          "slot": 3,
+          "id": "village_normal_6",
+          "boss": false,
+          "role": "poison",
+          "dormant": false
+        },
+        {
+          "slot": 4,
+          "id": "village_normal_5",
+          "boss": false,
+          "role": "control",
+          "dormant": false
+        },
+        {
+          "slot": 5,
+          "id": "village_normal_6",
+          "boss": false,
+          "role": "poison",
+          "dormant": false
+        },
+        {
+          "slot": 6,
+          "id": "village_normal_4",
+          "boss": false,
+          "role": "mage",
+          "dormant": false
+        },
+        {
+          "slot": 7,
+          "id": "fox",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 8,
+          "id": "wolf",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 9,
+          "id": "village_normal_10",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 10,
+          "id": "village_normal_4",
+          "boss": false,
+          "role": "mage",
+          "dormant": false
+        },
+        {
+          "slot": 11,
+          "id": "village_normal_11",
+          "boss": false,
+          "role": "assassin",
+          "dormant": false
+        },
+        {
+          "slot": 12,
+          "id": "wolf",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 13,
+          "id": "fieldrat",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 14,
+          "id": "village_normal_13",
+          "boss": false,
+          "role": "rage",
+          "dormant": false
+        },
+        {
+          "slot": 15,
+          "id": "village_normal_10",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 16,
+          "id": "village_normal_10",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        },
+        {
+          "slot": 17,
+          "id": "village_normal_11",
+          "boss": false,
+          "role": "assassin",
+          "dormant": false
+        },
+        {
+          "slot": 18,
+          "id": "village_normal_4",
+          "boss": false,
+          "role": "mage",
+          "dormant": false
+        },
+        {
+          "slot": 19,
+          "id": "fox",
+          "boss": false,
+          "role": "attack",
+          "dormant": false
+        }
+      ],
+      "detailActions": [
+        "masterEnemyDetail:0",
+        "masterEnemyDetail:1",
+        "masterEnemyDetail:2",
+        "masterEnemyDetail:3",
+        "masterEnemyDetail:4",
+        "masterEnemyDetail:5",
+        "masterEnemyDetail:6",
+        "masterEnemyDetail:7",
+        "masterEnemyDetail:8",
+        "masterEnemyDetail:9",
+        "masterEnemyDetail:10",
+        "masterEnemyDetail:11",
+        "masterEnemyDetail:12",
+        "masterEnemyDetail:13",
+        "masterEnemyDetail:14",
+        "masterEnemyDetail:15",
+        "masterEnemyDetail:16",
+        "masterEnemyDetail:17",
+        "masterEnemyDetail:18",
+        "masterEnemyDetail:19"
+      ],
+      "focus": {
+        "slot": 1,
+        "enemyId": "fox",
+        "controllerWrites": 1,
+        "stateSHA256": "640caddf82adaf001925fa20a7e041d976b888057655e713742988a78cffdd9e",
+        "duelHtmlSHA256": "0cde7197619d264e1482f1824443e03efcb01bc4a456fda330c5d02dcfa55ef4",
+        "fighterTitles": [
+          "Chân dung đối thủ",
+          "Xích Hồ"
+        ],
+        "imagePaths": []
+      }
+    }
+  ],
+  "renderMutations": 0,
+  "allStrictReadersPassed": true,
+  "limits": "Synthetic endgame fixtures; 20-opponent fixture uses an existing valid unlock flag, not an earned-story assertion. Full-state hashes include RNG/unknown fields. No new renderer expected output generated here."
+}

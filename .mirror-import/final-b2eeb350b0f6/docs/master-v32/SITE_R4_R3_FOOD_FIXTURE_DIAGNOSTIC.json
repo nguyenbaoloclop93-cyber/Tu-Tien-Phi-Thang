@@ -1,0 +1,42 @@
+{
+  "kind": "R3_BROWSER_FOOD_FIXTURE_DIAGNOSTIC",
+  "sourceSHA": "050db89d6a1aa706c4e8124d13b5f7376e2ef5b0",
+  "observedAt": "2026-12-11T02:28:05.485Z",
+  "finding": "Only the synthetic fixture name violates the existing26character reader contract before addSlot can start its transaction. Changing only name makes both pre-feed and post-feed saves valid.",
+  "cases": [
+    {
+      "originalName": "QA graded food ordinary-mixed",
+      "originalLength": 29,
+      "readerMaximum": 26,
+      "originalError": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+      "changedFields": [
+        "name"
+      ],
+      "shortName": "QA food 3",
+      "shortBeforeValid": true,
+      "shortAfterValid": true,
+      "foodRemaining": 1,
+      "qualities": {
+        "5": 1
+      },
+      "petQi": 50
+    },
+    {
+      "originalName": "QA graded food explicit-manual-rare",
+      "originalLength": 35,
+      "readerMaximum": 26,
+      "originalError": "Dữ liệu nhân vật không hợp lệ hoặc vượt giới hạn.",
+      "changedFields": [
+        "name"
+      ],
+      "shortName": "QA food 4",
+      "shortBeforeValid": true,
+      "shortAfterValid": true,
+      "foodRemaining": 0,
+      "qualities": {},
+      "petQi": 50
+    }
+  ],
+  "runtimeModified": false,
+  "browserBaselinePreserved": "SITE_R4_R3_BROWSER_BASELINE_01.json"
+}

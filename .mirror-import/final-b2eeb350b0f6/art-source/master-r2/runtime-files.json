@@ -1,0 +1,612 @@
+{
+  "packId": "ttpt-master-r2",
+  "masters": 17,
+  "outputs": [
+    {
+      "id": "area-valley-r2",
+      "kind": "area",
+      "path": "dist/assets/master/area-valley-r2.webp",
+      "source": "art-source/master-r2/area-valley-r2.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 170834,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 80,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#area-valley-r2"
+    },
+    {
+      "id": "area-ember-r2",
+      "kind": "area",
+      "path": "dist/assets/master/area-ember-r2.webp",
+      "source": "art-source/master-r2/area-ember-r2.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 114822,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 80,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#area-ember-r2"
+    },
+    {
+      "id": "area-glacier-r2",
+      "kind": "area",
+      "path": "dist/assets/master/area-glacier-r2.webp",
+      "source": "art-source/master-r2/area-glacier-r2.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 115292,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 80,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#area-glacier-r2"
+    },
+    {
+      "id": "area-shadow-r2",
+      "kind": "area",
+      "path": "dist/assets/master/area-shadow-r2.webp",
+      "source": "art-source/master-r2/area-shadow-r2.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 106530,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 80,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#area-shadow-r2"
+    },
+    {
+      "id": "area-sea-r2",
+      "kind": "area",
+      "path": "dist/assets/master/area-sea-r2.webp",
+      "source": "art-source/master-r2/area-sea-r2.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 145912,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 80,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#area-sea-r2"
+    },
+    {
+      "id": "area-battlefield-r2",
+      "kind": "area",
+      "path": "dist/assets/master/area-battlefield-r2.webp",
+      "source": "art-source/master-r2/area-battlefield-r2.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 115974,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 80,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#area-battlefield-r2"
+    },
+    {
+      "id": "area-abyss-r2",
+      "kind": "area",
+      "path": "dist/assets/master/area-abyss-r2.webp",
+      "source": "art-source/master-r2/area-abyss-r2.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 89428,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 80,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#area-abyss-r2"
+    },
+    {
+      "id": "area-altar-r2",
+      "kind": "area",
+      "path": "dist/assets/master/area-altar-r2.webp",
+      "source": "art-source/master-r2/area-altar-r2.png",
+      "width": 1280,
+      "height": 720,
+      "bytes": 119592,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 80,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#area-altar-r2"
+    },
+    {
+      "id": "pill-fixed-exp-r2",
+      "kind": "item",
+      "path": "dist/assets/master/pill-fixed-exp-r2.webp",
+      "source": "art-source/master-r2/pill-fixed-exp-r2.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 5500,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 88,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#pill-fixed-exp-r2"
+    },
+    {
+      "id": "pill-time-rate-r2",
+      "kind": "item",
+      "path": "dist/assets/master/pill-time-rate-r2.webp",
+      "source": "art-source/master-r2/pill-time-rate-r2.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 8108,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 88,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#pill-time-rate-r2"
+    },
+    {
+      "id": "pill-crit-rate-r2",
+      "kind": "item",
+      "path": "dist/assets/master/pill-crit-rate-r2.webp",
+      "source": "art-source/master-r2/pill-crit-rate-r2.png",
+      "width": 128,
+      "height": 128,
+      "bytes": 7102,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 88,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#pill-crit-rate-r2"
+    },
+    {
+      "id": "boss-rootboar-r2",
+      "kind": "enemy",
+      "path": "dist/assets/master/boss-rootboar-r2.webp",
+      "source": "art-source/master-r2/boss-rootboar-r2.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 55300,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#boss-rootboar-r2"
+    },
+    {
+      "id": "boss-woodking-r2",
+      "kind": "enemy",
+      "path": "dist/assets/master/boss-woodking-r2.webp",
+      "source": "art-source/master-r2/boss-woodking-r2.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 83074,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#boss-woodking-r2"
+    },
+    {
+      "id": "boss-firedragon-r2",
+      "kind": "enemy",
+      "path": "dist/assets/master/boss-firedragon-r2.webp",
+      "source": "art-source/master-r2/boss-firedragon-r2.png",
+      "width": 512,
+      "height": 512,
+      "bytes": 68824,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6
+      },
+      "promptRef": "art-source/master-r2/jobs.json#boss-firedragon-r2"
+    },
+    {
+      "id": "npc-guide-r2",
+      "kind": "npc",
+      "role": "guide",
+      "path": "dist/assets/master/npc-guide-r2.webp",
+      "source": "art-source/master-r2/npc-roles-travel-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 10520,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-travel-r2"
+    },
+    {
+      "id": "npc-scout-r2",
+      "kind": "npc",
+      "role": "scout",
+      "path": "dist/assets/master/npc-scout-r2.webp",
+      "source": "art-source/master-r2/npc-roles-travel-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 9638,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 512,
+          "top": 0,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-travel-r2"
+    },
+    {
+      "id": "npc-courier-r2",
+      "kind": "npc",
+      "role": "courier",
+      "path": "dist/assets/master/npc-courier-r2.webp",
+      "source": "art-source/master-r2/npc-roles-travel-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 8234,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 1024,
+          "top": 0,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-travel-r2"
+    },
+    {
+      "id": "npc-guard-r2",
+      "kind": "npc",
+      "role": "guard",
+      "path": "dist/assets/master/npc-guard-r2.webp",
+      "source": "art-source/master-r2/npc-roles-travel-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 11378,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 0,
+          "top": 512,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-travel-r2"
+    },
+    {
+      "id": "npc-wanderer-r2",
+      "kind": "npc",
+      "role": "wanderer",
+      "path": "dist/assets/master/npc-wanderer-r2.webp",
+      "source": "art-source/master-r2/npc-roles-travel-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 12518,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 512,
+          "top": 512,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-travel-r2"
+    },
+    {
+      "id": "npc-elder-r2",
+      "kind": "npc",
+      "role": "elder",
+      "path": "dist/assets/master/npc-elder-r2.webp",
+      "source": "art-source/master-r2/npc-roles-travel-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 10782,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 1024,
+          "top": 512,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-travel-r2"
+    },
+    {
+      "id": "npc-herbalist-r2",
+      "kind": "npc",
+      "role": "herbalist",
+      "path": "dist/assets/master/npc-herbalist-r2.webp",
+      "source": "art-source/master-r2/npc-roles-craft-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 14398,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-craft-r2"
+    },
+    {
+      "id": "npc-gardener-r2",
+      "kind": "npc",
+      "role": "gardener",
+      "path": "dist/assets/master/npc-gardener-r2.webp",
+      "source": "art-source/master-r2/npc-roles-craft-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 10642,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 512,
+          "top": 0,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-craft-r2"
+    },
+    {
+      "id": "npc-physician-r2",
+      "kind": "npc",
+      "role": "physician",
+      "path": "dist/assets/master/npc-physician-r2.webp",
+      "source": "art-source/master-r2/npc-roles-craft-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 9950,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 1024,
+          "top": 0,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-craft-r2"
+    },
+    {
+      "id": "npc-alchemist-r2",
+      "kind": "npc",
+      "role": "alchemist",
+      "path": "dist/assets/master/npc-alchemist-r2.webp",
+      "source": "art-source/master-r2/npc-roles-craft-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 11832,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 0,
+          "top": 512,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-craft-r2"
+    },
+    {
+      "id": "npc-miner-r2",
+      "kind": "npc",
+      "role": "miner",
+      "path": "dist/assets/master/npc-miner-r2.webp",
+      "source": "art-source/master-r2/npc-roles-craft-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 12454,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 512,
+          "top": 512,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-craft-r2"
+    },
+    {
+      "id": "npc-smith-r2",
+      "kind": "npc",
+      "role": "smith",
+      "path": "dist/assets/master/npc-smith-r2.webp",
+      "source": "art-source/master-r2/npc-roles-craft-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 10638,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 1024,
+          "top": 512,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-craft-r2"
+    },
+    {
+      "id": "npc-artisan-r2",
+      "kind": "npc",
+      "role": "artisan",
+      "path": "dist/assets/master/npc-artisan-r2.webp",
+      "source": "art-source/master-r2/npc-roles-lore-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 11262,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 0,
+          "top": 0,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-lore-r2"
+    },
+    {
+      "id": "npc-merchant-r2",
+      "kind": "npc",
+      "role": "merchant",
+      "path": "dist/assets/master/npc-merchant-r2.webp",
+      "source": "art-source/master-r2/npc-roles-lore-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 13756,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 512,
+          "top": 0,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-lore-r2"
+    },
+    {
+      "id": "npc-scribe-r2",
+      "kind": "npc",
+      "role": "scribe",
+      "path": "dist/assets/master/npc-scribe-r2.webp",
+      "source": "art-source/master-r2/npc-roles-lore-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 10658,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 1024,
+          "top": 0,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-lore-r2"
+    },
+    {
+      "id": "npc-keeper-r2",
+      "kind": "npc",
+      "role": "keeper",
+      "path": "dist/assets/master/npc-keeper-r2.webp",
+      "source": "art-source/master-r2/npc-roles-lore-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 11468,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 0,
+          "top": 512,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-lore-r2"
+    },
+    {
+      "id": "npc-historian-r2",
+      "kind": "npc",
+      "role": "historian",
+      "path": "dist/assets/master/npc-historian-r2.webp",
+      "source": "art-source/master-r2/npc-roles-lore-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 12920,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 512,
+          "top": 512,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-lore-r2"
+    },
+    {
+      "id": "npc-ritualist-r2",
+      "kind": "npc",
+      "role": "ritualist",
+      "path": "dist/assets/master/npc-ritualist-r2.webp",
+      "source": "art-source/master-r2/npc-roles-lore-r2.png",
+      "width": 256,
+      "height": 256,
+      "bytes": 13128,
+      "optimization": {
+        "encoder": "sharp/WebP",
+        "quality": 82,
+        "effort": 6,
+        "crop": {
+          "left": 1024,
+          "top": 512,
+          "width": 512,
+          "height": 512
+        }
+      },
+      "promptRef": "art-source/master-r2/jobs.json#npc-roles-lore-r2"
+    }
+  ]
+}

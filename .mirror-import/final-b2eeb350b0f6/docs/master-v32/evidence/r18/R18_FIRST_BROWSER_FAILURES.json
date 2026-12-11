@@ -1,0 +1,48 @@
+{
+  "status": "FAIL_PRESERVED",
+  "source_sha": "b37e1c3e3dfbd8ebc0cb626a4db70b2620f194ae",
+  "scope": "3dbd6824e2bd3797",
+  "passed": 146,
+  "failed": 7,
+  "expected_groups": 153,
+  "source_unchanged": true,
+  "report_sha256": "ce4ef54fda07472a36085a231f4b133848eabf0ec4d3d39557e182b852de442f",
+  "report": "docs/master-v32/evidence/r18/R18_FIRST_BROWSER_QA.json",
+  "failures": [
+    {
+      "name": "R18 actual map controls pin current visible areas outside IndexedDB at320 and375 pixels",
+      "error": "Map frame is not the requested viewport"
+    },
+    {
+      "name": "R18 notebook uses actual talk, remains empty before interaction and survives IndexedDB reload",
+      "error": "Notebook frame is not the requested viewport"
+    },
+    {
+      "name": "R18 all 17 notebook pages remain read-only with sampled 320px and 375px layout",
+      "error": "Notebook frame is not the requested viewport"
+    },
+    {
+      "name": "R18 actual first quest claim removes its lock hint while read-only mobile hints preserve IndexedDB",
+      "error": "Incorrect actual gate viewport width"
+    },
+    {
+      "name": "R18 canonical twentieth claim clears the exact next-chapter deficit without an extra replay reward",
+      "error": "Incorrect actual gate viewport width"
+    },
+    {
+      "name": "R18 legacy chapter rights keep their existing unlock policy during strict read-only mobile rendering",
+      "error": "Incorrect actual gate viewport width"
+    },
+    {
+      "name": "R18 earned main220 character completes the first six side quests through rendered controls and IndexedDB",
+      "error": "Side continuation viewport mismatch"
+    }
+  ],
+  "observed_layout": {
+    "retained_game_document_client_width": 375,
+    "note": "Client width excludes the vertical scrollbar; requested iframe viewport must be checked using contentWindow.innerWidth, while overflow remains bounded to the available clientWidth.",
+    "harness_finally_sets_game_css_width": 390
+  },
+  "correction_scope": "QA geometry only. Do not hide scrollbars or weaken horizontal-content bounds. Final browser rerun pending.",
+  "source_bindings_unchanged": true
+}

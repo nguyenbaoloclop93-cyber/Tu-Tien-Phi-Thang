@@ -1,0 +1,217 @@
+{
+  "task_id": "SITE-R12-INTEGRATION",
+  "status": "IN_PROGRESS",
+  "implementation_status": "COMPLETED",
+  "base_sha": "5bf9227307b002dfb304dea7c5e719ce2b47de72",
+  "runtime_implementation_sha": "0f146fd28c549493a5b3a6b142d186f956a7ce1d",
+  "source_sha": null,
+  "release_id": "0.4.27-site-r4-r12",
+  "runtime_sha256": "dc371d7bfd8d3ad3a370aac1f87bcb3588acdf3ddbd1ce4d150488e37f3a49c9",
+  "qa": {
+    "node": {
+      "tests": 1115,
+      "pass": 1115,
+      "fail": 0,
+      "skipped": 0,
+      "command": "npm test",
+      "sha256": "8c4cc706b9c2af12a345709d4127fe7f9b36d627fd3166f4f9487d73c887ba08",
+      "bytes": 115505
+    },
+    "lint": {
+      "status": "VERIFIED",
+      "javascript_modules": 315,
+      "relative_imports": 1201,
+      "sha256": "e00279f163dae4ecc6b8a3733521eb1f254a7bc28edb6f14d5d583d31668c0d9",
+      "bytes": 286
+    },
+    "build": {
+      "status": "VERIFIED",
+      "references": 1286,
+      "runtime_files": 623,
+      "sha256": "3b9fc5add2fd5739911002baa530e98fa161c3fb49b33e5c9592a4ce457c5e27",
+      "bytes": 302
+    },
+    "worker": {
+      "status": "PASS",
+      "checkedAt": "2026-12-11T04:48:22.414Z",
+      "releaseId": "0.4.27-site-r4-r12",
+      "applicationVersion": "0.4.27",
+      "runtimeSha256": "dc371d7bfd8d3ad3a370aac1f87bcb3588acdf3ddbd1ce4d150488e37f3a49c9",
+      "generatedWorkerSha256": "f0888c73635aca5336fd07b8fd5ab2420103d6476876104030cbd89fe20a7013",
+      "generatedWorkerBytes": 8759390,
+      "runtimeAssetsCompared": 623,
+      "staticHeadRequests": 624,
+      "precacheAssets": 194,
+      "lazyAssets": 427,
+      "lazyMasterRasters": 32,
+      "excludedRoutesChecked": 21,
+      "syntheticUsers": 2,
+      "distinctAccountScopes": true,
+      "networkRequests": 0,
+      "checkCount": 8237,
+      "checks": {
+        "manifest": 1253,
+        "assetBytesAndMime": 4984,
+        "staticHead": 1871,
+        "serviceWorker": 12,
+        "release": 8,
+        "identity": 32,
+        "routing": 34,
+        "excludedRoutes": 43
+      },
+      "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+    },
+    "browser": {
+      "status": "PENDING",
+      "expected_groups": 130,
+      "harness": "qa/site-r4-browser.mjs",
+      "harness_status": "FROZEN",
+      "harness_sha256": "906f01371e24e850b9748fcd23b0e33a90aad740a729191d0eba8a4d54ceff48",
+      "fixture_preflight": {
+        "passed": 5,
+        "failed": 0,
+        "path": "docs/master-v32/evidence/r12/browser-preflight/R12_HARNESS_FIXTURE_PREFLIGHT.json",
+        "sha256": "eb4f20ba1367f99976cf91ee2d47f9369ef7e0c2b524d2ad7504ceaaedcc6204",
+        "scope": "Node surrogate writer/hooks; actual browser and IndexedDB pending"
+      }
+    },
+    "stress": {
+      "status": "PENDING",
+      "cases": 6,
+      "wall_seconds_total": 270,
+      "counts": [
+        1,
+        10,
+        20
+      ],
+      "durations": [
+        30,
+        60
+      ],
+      "limits": [
+        "Synthetic seeded fixture with supported1MHP survivability modifier",
+        "Normal300actioncap; actual natural termination followed by explicit same-fixture reset cycles",
+        "rAF intervals and synchronous walltime are not processCPU/GPUFPS",
+        "No comparative V050 performance baseline"
+      ],
+      "qa_followup": {
+        "component_sha": "3e84928f3006811c84812b77d9be8482aa0c927c",
+        "integration_sha": "ef31eb9",
+        "scope": "Bind existing image lifecycle to QA iframe; boundeddecode before timing",
+        "runner_sha256": "31a3f3f7d0f26a070d7f0cb6496edac7458a9c8280cc67945093b9d7458cea2d",
+        "verification": "Existing lifecycle1/1PASS, syntaxPASS, syntheticexactwarm VM regression; browserstillpending"
+      }
+    }
+  },
+  "components": [
+    {
+      "task_id": "SITE-ENEMY-ART-IDENTITY-01",
+      "ids": [],
+      "component_sha": "bf7ebebef162456b01b0acc187747522d9043bea",
+      "integration_sha": "ed0e4ed0a6d65a317d91a76e8f19bd75f243340e",
+      "scope": "Focused enemy identity and existing portraits in combat grid/detail",
+      "status": "IN_PROGRESS",
+      "integration_status": "COMPLETED",
+      "node_integration": "1115/1115 PASS",
+      "browser_integration": "PENDING_SOURCE_FREEZE",
+      "full_feature_complete": false,
+      "evidence": "SITE_R12_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-CODEX-ENTITY-ART-01",
+      "ids": [],
+      "component_sha": "2100d10a2ab6251ed08340a45cfd437d0ac3d010",
+      "integration_sha": "b4de2963278454fb648e2832aa92426f67fb1ec6",
+      "scope": "Reuse six exact existing entity portraits with original codex quality frames and claims",
+      "status": "IN_PROGRESS",
+      "integration_status": "COMPLETED",
+      "node_integration": "1115/1115 PASS",
+      "browser_integration": "PENDING_SOURCE_FREEZE",
+      "full_feature_complete": false,
+      "evidence": "SITE_R12_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-MOUNTAIN-STORY-20",
+      "ids": [
+        "R4-12-01"
+      ],
+      "component_sha": "3efc9242adedb76872bbf55b9b17323d978b99dc",
+      "integration_sha": "32a2f0cae9ecaaac9d66635b8d533e2234768019",
+      "scope": "Author twenty existing main quest texts; all550 mechanical records and200NPCs unchanged",
+      "status": "IN_PROGRESS",
+      "integration_status": "COMPLETED",
+      "node_integration": "1115/1115 PASS",
+      "browser_integration": "PENDING_SOURCE_FREEZE",
+      "full_feature_complete": false,
+      "evidence": "SITE_R12_SOURCE_QA.json"
+    },
+    {
+      "task_id": "SITE-COMBAT-STRESS-R12",
+      "ids": [
+        "R4-05-20"
+      ],
+      "component_sha": "8d7e02b4b5a55f68659237da3f8249146c4aa290",
+      "integration_sha": "80a6670c47130c546c4d6f9bb1dfc84b4d98ece8",
+      "scope": "Synthetic1/10/20 hostile30/60wallseconds measurement; no processCPU/GPUFPS/V050baseline claim",
+      "status": "IN_PROGRESS",
+      "integration_status": "COMPLETED",
+      "node_integration": "1115/1115 PASS",
+      "browser_integration": "PENDING_SOURCE_FREEZE",
+      "full_feature_complete": false,
+      "evidence": "SITE_R12_SOURCE_QA.json"
+    }
+  ],
+  "protected": {
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "legacy_ids_changed": 0,
+    "player_data_reset": false,
+    "asset_bytes_changed": false,
+    "catalog_main": 220,
+    "catalog_side": 330,
+    "catalog_npc": 200,
+    "catalog_skills": 600,
+    "all550_quest_mechanical_sha256": "f6d8d9aef676da126262bcf46d8396e9626cfa1b24eaa95e8ed812906d8a397d"
+  },
+  "assets": {
+    "svg": 377,
+    "webp": 50,
+    "pwa_png": 2,
+    "created": 0,
+    "codex_exact_images_connected": 6,
+    "enemy_existing_portraits": 4,
+    "new_runtime_files": 1,
+    "new_runtime_file": "game/site-master/mountain-story-copy.js"
+  },
+  "story": {
+    "new_authored_main": 20,
+    "cumulative_authored_main": 60,
+    "remaining_quest_text_editorial_acceptance": 490,
+    "all550_mechanics_unchanged": true,
+    "all200_npc_dialogues_unchanged": true,
+    "natural_chapter_progression": "NOT_CERTIFIED"
+  },
+  "ci": {
+    "native_site_development": "NOT_CONFIGURED",
+    "separate_github_ci_not_assigned": true
+  },
+  "release_status": "NOT_RELEASED",
+  "fallback": {
+    "source_sha": "e399e88cdeec2cfe4f318c959138558f678a0632",
+    "evidence_head": "5bf9227307b002dfb304dea7c5e719ce2b47de72",
+    "browser_groups": 127,
+    "production_rollback_performed": false
+  },
+  "gates": {
+    "A": "VERIFIED_SCOPED; global historical crosswalk incomplete",
+    "B": "VERIFIED_SCOPED_NODE",
+    "C": "IN_PROGRESS_BROWSER_PENDING",
+    "D": "VERIFIED_SCOPED_NODE_SAVE8_DB3; actualbrowser pending",
+    "E": "IN_PROGRESS_NATURAL_BALANCE_NOT_CERTIFIED",
+    "F": "PENDING_BROWSER_AND_STRESS",
+    "G": "VERIFIED_SCOPED_LOCAL_NODE_WORKER; browserpending; nativeCIabsent",
+    "H": "BLOCKED_EXACT_SITE_MAIN_STABLE_TARGET_CLARIFICATION",
+    "I": "PENDING_NO_PRODUCTION_RELEASE"
+  }
+}

@@ -1,0 +1,178 @@
+{
+  "kind": "SITE_MAP_MARKERS_R18_SOURCE_AND_TARGETED_QA",
+  "specId": "R4-11-18",
+  "batchId": "SITE-MAP-MARKERS-01",
+  "base": "1711b9eccd8ca3d61c11ad002b70fef5f729cf64",
+  "runtimeCommit": "209733236506bbe5b0b796a8f934271be7b88751",
+  "node": {
+    "status": "PASS",
+    "tests": 38,
+    "newMarkerTests": 12,
+    "command": "node --test tests/site-map-markers.test.js tests/site-quest-pins.test.js tests/site-mieu-co-art.test.js tests/asset-studio.test.js"
+  },
+  "fixturePreflight": {
+    "status": "PASS",
+    "freshStrictSave": true,
+    "realFirstQuestClaimOpensAreas": 5,
+    "importPreservesAllOtherFields": true,
+    "browserEvidence": false
+  },
+  "browser": {
+    "status": "NOT_RUN",
+    "groups": 3,
+    "entry": "runR18MapMarkersBrowserGroups",
+    "helper": "qa/r18-map-markers-browser.js",
+    "nativeAppRecipe": "SITE_MAP_MARKERS_R18_QA.md",
+    "viewportContract": "border0 iframe; innerWidth equals requested320/375; clientWidth is available content bound; document and node clipping checked against clientWidth+1"
+  },
+  "cap": {
+    "limit": 100,
+    "catalogAreas": 55,
+    "overflow": "reject, no eviction",
+    "boundaryEvidence": "Abstract bounded-list unit, not 101 real visible areas"
+  },
+  "preserved": {
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "optimizationVersion": 6,
+    "gameplayOwnerFilesUnchanged": true
+  },
+  "releaseEligibleFromThisArtifact": false,
+  "sources": [
+    {
+      "path": "dist/ui/map-markers.js",
+      "bytes": 4604,
+      "sha256": "0bc63e8e9dbf3376fe7d88b87853bb14058a1e5ba5059d1e859c717a95e60a60",
+      "role": "runtime-ui"
+    },
+    {
+      "path": "dist/ui/adventure-views.js",
+      "bytes": 39271,
+      "sha256": "740e4e6b20359f94de18701b050f3a984b76ad46d76dffa0ef023f481e39a39c",
+      "role": "runtime-ui"
+    },
+    {
+      "path": "dist/ui/adventure-actions.js",
+      "bytes": 15085,
+      "sha256": "0d2657e329902457ec90d5d6296879972f47b6e465f80f7e0b394daaba8df5c7",
+      "role": "runtime-ui"
+    },
+    {
+      "path": "dist/adventure.css",
+      "bytes": 16382,
+      "sha256": "4aa26099fd9077a2e9575f90b381bd32368f41819a8d80a76744c0e81e722c73",
+      "role": "runtime-ui"
+    },
+    {
+      "path": "dist/game/combat.js",
+      "bytes": 45320,
+      "sha256": "aa4acecb6f9112bb8d694bc0bee81745c34a67d7da44cd976b02c903edadb4cf",
+      "role": "protected-owner",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/world.js",
+      "bytes": 22529,
+      "sha256": "197fff4f0881eaf82a4d8a4513a9e80f9cadc1fabc43e8a5b24f896b4f361039",
+      "role": "protected-owner",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/storage.js",
+      "bytes": 42437,
+      "sha256": "c2f48df493bd7a2a89bad377295117ea1abde65d47a63d3de7790c3ce3bd1efa",
+      "role": "protected-owner",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/engine.js",
+      "bytes": 39704,
+      "sha256": "f117d9c5c3d6aa235ed510a9e03269f18561dea43ac40c9d1ed975cd4109fb61",
+      "role": "protected-owner",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/game/site-master/story.js",
+      "bytes": 20938,
+      "sha256": "777caeb060e145dd0f99b52d97876cc16fddb0ac6094d5f4641aeeceb45405ef",
+      "role": "protected-owner",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/scope.js",
+      "bytes": 740,
+      "sha256": "928e0e1bdc677b33292f9e2e891157f345a62be015fd26301671b65f6053da86",
+      "role": "protected-owner",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "dist/app.js",
+      "bytes": 38991,
+      "sha256": "ae8de54237aab9d87d9d1288c5750ade0182dc35a16c310f91b7414298b882cd",
+      "role": "protected-owner",
+      "unchangedFromBase": true
+    },
+    {
+      "path": "tests/site-map-markers.test.js",
+      "bytes": 12091,
+      "sha256": "d4c5d81e63a1013e4dbfe5ed1607ea12573e89be1b3641cb645f55c00b6e1065",
+      "role": "qa-source"
+    },
+    {
+      "path": "tests/site-quest-pins.test.js",
+      "bytes": 10618,
+      "sha256": "f7b8822c9e635e9ed2d2f371d40ac906be9dfaf053b262913638c1b66ac73858",
+      "role": "qa-source"
+    },
+    {
+      "path": "tests/site-mieu-co-art.test.js",
+      "bytes": 9042,
+      "sha256": "1ed492194259809a8b8fac93464328cfda9f5835c28f7bd7b22355f99a102927",
+      "role": "qa-source"
+    },
+    {
+      "path": "tests/asset-studio.test.js",
+      "bytes": 7028,
+      "sha256": "c590a45d257a0b7ccbd05377d62b2f1fde07715586453ae1c6bd0f6f2d00b59b",
+      "role": "qa-source"
+    },
+    {
+      "path": "qa/r18-map-markers-browser.js",
+      "bytes": 15319,
+      "sha256": "e122e594d42db7facdcd52f45d2d1847eede7589d6729ae409758045da1c8af9",
+      "role": "qa-source"
+    }
+  ],
+  "viewportFollowup": {
+    "base": "b37e1c3e3dfbd8ebc0cb626a4db70b2620f194ae",
+    "status": "RERUN_PENDING",
+    "firstRun": {
+      "source": "b37e1c3e3dfbd8ebc0cb626a4db70b2620f194ae",
+      "runId": "3dbd6824e2bd3797",
+      "report": "docs/master-v32/evidence/r18/R18_FIRST_BROWSER_QA.json",
+      "reportSha256": "ce4ef54fda07472a36085a231f4b133848eabf0ec4d3d39557e182b852de442f",
+      "status": "FAIL",
+      "passed": 146,
+      "total": 153,
+      "preserved": true
+    },
+    "metrics": [
+      "width",
+      "innerWidth",
+      "documentClientWidth",
+      "documentWidth",
+      "scrollbarWidth"
+    ],
+    "diagnostics": "Assertion failures include requested and actual viewport geometry; clipping failures include node bounds.",
+    "runtimeChanges": false,
+    "cssChanges": false,
+    "scrollbarHidden": false,
+    "groupCount": 3,
+    "verification": [
+      "node --check helper",
+      "git diff --check"
+    ],
+    "browserRerun": false,
+    "causalConfirmation": "Root observed a15px inner/client difference in a retained frame. The corrected helper records its own actual geometry; confirm the cause on the next source-bound browser run."
+  }
+}

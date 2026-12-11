@@ -1,0 +1,244 @@
+{
+  "schema_version": 1,
+  "recorded_at": "2026-12-11T13:58:42.916151+07:00",
+  "status": "R18_LOCAL_GATES_VERIFIED_FINAL_GITHUB_CI_AND_PREVIEW_PENDING",
+  "release_id": "0.4.27-site-r4-r18",
+  "application_version": "0.4.27",
+  "source_sha": "82803d413aa5dc5a17a9818e722ff5042285fee7",
+  "proof_parent_sha": "8cd1b6d9aeadc3f2d926f79556eee41d01e1ff16",
+  "runtime_sha256": "fceeff7eb267bc9ad311847cd5ce12803d652c58e423ec91d9fbaee917a94de3",
+  "trees": {
+    "dist": "14a1d3b47a48d8580158003d9840fb18d41b0f5f",
+    "dist/game": "cd338606a5cf6850285ffe618e7f352b1182565e",
+    "dist/assets": "d4d4cafe4d0277c024872ecaa63362a600833375"
+  },
+  "binding": "This checkpoint is committed after execution. source_sha identifies the frozen actual-browser source; Node source is recorded separately. The containing proof commit adds documentation, not runtime changes.",
+  "verification": {
+    "node": {
+      "passed": 1297,
+      "failed": 0,
+      "skipped": 0,
+      "source_sha": "8240de04d9b2ebd3cab9485caaa864da55331eda",
+      "node_version": "v24.24.0",
+      "log_sha256": "cc7c86f02315b12cbb712350633953c5b16d3a7096513114af8b5c21bc052005",
+      "scope": "Actual full Node regression before release-label/cache preparation. Final exact mirrored candidate is also subject to GitHub CI on Node22."
+    },
+    "lint": {
+      "status": "PASS",
+      "source_sha": "8240de04d9b2ebd3cab9485caaa864da55331eda",
+      "command": "npm run lint",
+      "modules": 616,
+      "relative_imports": 2336,
+      "log_sha256": "15ce879adb751e1bafc71d14036c5c261bd54d338eea15e8bd16e834e46d6f6d",
+      "scope": "Complete code tree before release-label/cache preparation; final CI reruns lint on the mirrored candidate."
+    },
+    "worker": {
+      "checks": 8497,
+      "status": "PASS",
+      "sha256": "6800dd4206512d369949ce1116bee97b6e864cd881b8459adb98747c6e23759d",
+      "bytes": 8903994,
+      "assets": 643,
+      "precache": 214,
+      "lazy": 427,
+      "network_requests": 0
+    },
+    "browser": {
+      "status": "PASS",
+      "passed": 153,
+      "failed": 0,
+      "source_sha": "82803d413aa5dc5a17a9818e722ff5042285fee7",
+      "scope": "/site-r4-qa-532cdba5319d2fe2/",
+      "started_at": "2026-12-11T06:49:06.273Z",
+      "finished_at": "2026-12-11T06:50:12.170Z",
+      "source_start_end_equal_except_timestamp": true,
+      "binding_fields": 16,
+      "native_device": false,
+      "widths": [
+        {
+          "requested": 320,
+          "client": 305,
+          "scroll": 305,
+          "vertical_scrollbar": 15
+        },
+        {
+          "requested": 375,
+          "client": 360,
+          "scroll": 360,
+          "vertical_scrollbar": 15
+        }
+      ]
+    },
+    "native_app": {
+      "status": "PASS_WITH_EXPLICIT_LIMITATIONS",
+      "evidence": "SITE_R18_NATIVE_APP_QA.json",
+      "trusted_event_instrumentation": false
+    },
+    "audio": "Prior R16 actual audio evidence reused only for byte-identical modules; see SITE_R18_PRIOR_AUDIO_BINDING.json. No new R18 audio execution claim.",
+    "shallow_ci": "Actual depth1 clone first failed3/3 due unavailable historical object; immutable verified game-tree binding fixed this and passed3/3. Old failures retained."
+  },
+  "runtime_batches": [
+    "Character-scoped map markers stored outside Save8 with cap100 and stale-owner/quota handling",
+    "Read-only seen-NPC notebook, 12 cards per page, canonical content, character-bound ephemeral realm/page filters",
+    "Existing authoritative quest prerequisite/chapter/stage hints with preserved legacy rights and no new unlock policy"
+  ],
+  "earned_progression": {
+    "main220": {
+      "status": "PASS_HEADLESS_COMMAND_AND_SETTLEMENT",
+      "source_sha": "27b5b0797bf4a8f4ad89b815f0eb8202857691e8",
+      "claims": 220,
+      "virtual_time": true
+    },
+    "side330": {
+      "status": "PASS_HEADLESS_COMMAND_AND_SETTLEMENT",
+      "source_sha": "dba633fb81f7639c763c3d5b3ee8bf7e12e805d1",
+      "claims": 330,
+      "main_claims_retained": 220,
+      "virtual_time": true
+    },
+    "world": {
+      "status": "PASS_HEADLESS_CANONICAL_CONTINUATION",
+      "source_sha": "b86def448e76137cab65ed0f75815a68e06be111",
+      "claims": 550,
+      "trials_completed_and_rewarded": 110,
+      "known_npcs": 200,
+      "positively_visited_areas": 55,
+      "virtual_time": true
+    },
+    "actual_browser": "Exact earned main220 import followed by first6 side quests through rendered commands and real IDB; exact fully-earned world character import/export/copy and raw/history preservation. Not a browser replay of all550 quests.",
+    "provisioning_in_earned_chain": false,
+    "human_pacing_certified": false,
+    "all_builds_certified": false
+  },
+  "failures_preserved": {
+    "first_node": {
+      "passed": 1274,
+      "failed": 22,
+      "reason": "New hint repeated rendered authored prerequisite titles; exact old assertions retained and real UI corrected."
+    },
+    "first_browser": {
+      "passed": 146,
+      "failed": 7,
+      "reason": "QA assumed no desktop scrollbar; corrected viewport measurement, no application CSS/runtime change."
+    }
+  },
+  "github": {
+    "repository": "nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang",
+    "source_base_import": "VERIFIED_427_CHUNKS_76749100_BYTES_1284_FILES",
+    "source_base_import_ci_run": 48731909926,
+    "final_candidate_ci": "PENDING_FINAL_SOURCE_DELTA",
+    "branch": "development/site-compatible-resume"
+  },
+  "private_preview": "R16_DEPLOYED_R18_UPGRADE_PENDING_FINAL_PROOF_SOURCE",
+  "protected": {
+    "saveVersion": 8,
+    "dbVersion": 3,
+    "optimizationVersion": 6,
+    "native_main": "89f45f209d249941141a7fed73ecb0fa2028c831",
+    "github_main": "dbf2566641b57ca17d4f0afd82e0be8283675577",
+    "beta_source": "a69dd2daa50a2fb6d41175583e40cd285f788cd6",
+    "beta_deployment": "dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR",
+    "official_site_version": 13,
+    "player_data_access": false
+  },
+  "full400AcceptanceCertified": false,
+  "global_completion": false,
+  "remaining": [
+    "Final exact-candidate GitHub CI and R18 private Preview; evaluate exact-SHA Vercel Preview without production-setting changes.",
+    "Official Site currently uses protected native main/STABLE; reconcile that narrow target conflict only after concrete reviewable Preview and CI.",
+    "Exact original Ultimate A-F full records unavailable after prior recovery; do not invent mappings.",
+    "Missing-policy/version-owner conflicts remain. All35 missing-policy entries have bounded review coverage (prior5 plus new30); zero new fully-safe runtime batches from the latter30.",
+    "Matched R4-20-19 CPU/retained-heap/network/device controls and human pacing/all-build balance remain unverified."
+  ],
+  "evidence": [
+    {
+      "path": "docs/master-v32/SITE_R18_NODE_QA.json",
+      "bytes": 973,
+      "sha256": "3d921bfc314d0365e872b76638ce8c72b7f692424443ac27fa37346a371e56d2"
+    },
+    {
+      "path": "docs/master-v32/SITE_R18_NODE_QA.log",
+      "bytes": 136457,
+      "sha256": "cc7c86f02315b12cbb712350633953c5b16d3a7096513114af8b5c21bc052005"
+    },
+    {
+      "path": "docs/master-v32/SITE_R18_WORKER_QA.json",
+      "bytes": 952,
+      "sha256": "72dc09e04ab7edc2790cd855194d782541d0bac5a3e491de2464e2ac5bf5f505"
+    },
+    {
+      "path": "docs/master-v32/SITE_R4_R18_BROWSER_QA.json",
+      "bytes": 211957,
+      "sha256": "bc21ac68f588d988b292b18d27707e665e858f3472efff14e6e119c7e59c54fc"
+    },
+    {
+      "path": "docs/master-v32/SITE_R18_NATIVE_APP_QA.json",
+      "bytes": 3430,
+      "sha256": "b4fa1a34a3436d4a80593396974c024f443b944ed4c74d9a5d501247d157d4c9"
+    },
+    {
+      "path": "docs/master-v32/SITE_R18_PRIOR_AUDIO_BINDING.json",
+      "bytes": 2724,
+      "sha256": "c25710c3683128007ac2575ae05e41aa96b58fa9a4d2036a07d31c87bd1a792d"
+    },
+    {
+      "path": "docs/master-v32/evidence/r18/LINT_QA.json",
+      "bytes": 363,
+      "sha256": "3884c4bd1945992110b1e7cb275ee4daa5d91b25fe827423eca527556a6ed8d7"
+    },
+    {
+      "path": "docs/master-v32/evidence/r18/HARNESS_INDEPENDENT_REVIEW.json",
+      "bytes": 588,
+      "sha256": "89ae9428a67435ed0d696ea481effebee90227f8c5b9c56cd6085d9190b1094a"
+    },
+    {
+      "path": "docs/master-v32/evidence/r18/R18_FIRST_NODE_QA.json",
+      "bytes": 734,
+      "sha256": "29ac83025e5a405329e050d82c7fa1471db372afa5746cc0eeb066d1cf81d4cd"
+    },
+    {
+      "path": "docs/master-v32/evidence/r18/R18_FIRST_BROWSER_QA.json",
+      "bytes": 199562,
+      "sha256": "ce4ef54fda07472a36085a231f4b133848eabf0ec4d3d39557e182b852de442f"
+    },
+    {
+      "path": "docs/master-v32/evidence/r18/QA_VIEWPORT_CORRECTION.json",
+      "bytes": 1448,
+      "sha256": "8357d7d5c9305cff61fc020f621197925ae577c5f1f2561b716f280507c01a1e"
+    },
+    {
+      "path": "docs/master-v32/evidence/r18/SHALLOW_SIDE_REGRESSION.json",
+      "bytes": 812,
+      "sha256": "bc7cd6b0d61b3fa26f79acc5204e2419d517ae9396faf3c5363d8f857aa5be38"
+    },
+    {
+      "path": "docs/master-v32/evidence/natural-main/COMMAND_PATH_220_REPORT.json",
+      "bytes": 3352419,
+      "sha256": "61f4f5ce775a2c60f852967333d26fa97c9927b951fe42b669a63b0ec9786d6b"
+    },
+    {
+      "path": "docs/master-v32/evidence/natural-side/SIDE_330_REPORT.json",
+      "bytes": 1316429,
+      "sha256": "56d174437ce149a7343255cba89cbcb8bfcfd5e956f1719f83cce9ee724690d9"
+    },
+    {
+      "path": "docs/master-v32/evidence/world-content/WORLD_CONTENT_REPORT.json",
+      "bytes": 468325,
+      "sha256": "1a071220d17fdbe7dc9d507f0d5189a4346c4a4537865bc08fd2c5131353271e"
+    },
+    {
+      "path": "docs/master-v32/R18_V050_MISSING_POLICY_DELTA_30.json",
+      "bytes": 82885,
+      "sha256": "948e30a2394cbcaaf25b0928b7b7eb2d0582738fb730d37068a4afb7c94f7375"
+    },
+    {
+      "path": "docs/master-v32/R18_V050_SECT_POLICY_RECONCILIATION.json",
+      "bytes": 3741,
+      "sha256": "837176ac71499b6a8b1244260f13bc875b62812d92300b1fdd6ffc6d671b5d45"
+    },
+    {
+      "path": "docs/master-v32/R13_GITHUB_SOURCE_IMPORTED_CHECKPOINT.json",
+      "bytes": 1775,
+      "sha256": "c996e8da685b4a628b2ce1e7e3e4f0d6822aeca36672266f1bc26bbd85aeb9b4"
+    }
+  ]
+}
