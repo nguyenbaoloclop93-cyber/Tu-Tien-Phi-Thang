@@ -10,6 +10,7 @@ import {hasBattleLootRoom,startBattle} from '../dist/game/combat.js';
 import {give} from '../dist/game/trades/state.js';
 import {availableGear,makeGear} from '../dist/game/equipment.js';
 import {bagCapacity,bagOccupancy,bagQuote,enrollBag,expandBag,claimPendingLoot,pendingLoot,parkLoot,BAG_TIERS,BATTLE_LOOT_RESERVE,PENDING_LOOT_LIMIT,stackLimit} from '../dist/game/bag-space.js';
+import {MAX_EXTRA_DRAWS} from '../dist/game/encounter-rewards.js';
 import {bindAccount} from '../dist/scope.js';
 import {bagView} from '../dist/ui/bag-view.js';
 
@@ -105,6 +106,6 @@ test('existing loot tables can reserve room for their maximum combat grant',()=>
    const items=row.id===area.resource?Math.round(row.max*group):row.max;
    return n+(GOODS[row.id]?Math.ceil(items/stackLimit(row.id)):items);
   },0);
-  assert.ok(upper<=BATTLE_LOOT_RESERVE,enemy.id);
+  assert.ok(upper+MAX_EXTRA_DRAWS<=BATTLE_LOOT_RESERVE,enemy.id);
  }
 });

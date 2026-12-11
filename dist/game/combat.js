@@ -36,6 +36,8 @@ import {addStack,makeGear,availableGear,dispose,relicEffect,relicEffects,sellSta
 import {expandedStorage} from '../scope.js';
 import {encounterReward,MAX_PROFILE_STAT,MONSTER_QUALITIES,rollEncounter,tuneEncounterStats} from './monster-profiles.js';
 import {bagEnabled,BATTLE_LOOT_RESERVE,parkLoot,plainStackRoom,reserveLootSpace,stackLimit} from './bag-space.js';
+import {battleDropChance,chooseRewardRow,newRewardPolicy,PITY_LIMIT,rewardDrawPlan,rollItemRarity} from './encounter-rewards.js';
+export {battleDropChance};
 export const hasBattleLootRoom=c=>bagEnabled(c)?reserveLootSpace(c,BATTLE_LOOT_RESERVE):availableGear(c)>0;
 const battleCharacters=new WeakMap();
 const masterHooks={strike,applyFx,record};
@@ -59,6 +61,7 @@ export function startBattle(c,id,t=Date.now(),auto=false,count=c.journey.packSiz
  const profile=rollEncounter(c,AREAS[j.area],e,()=>rng(b));
  if(profile){
   b.encounterProfile=profile;
+  b.rewardPolicy=newRewardPolicy(c,b,e);
   const adjusted=foeStats(c,id,profile);
   b.e=actor(adjusted,adjusted.hp,adjusted.mana,e.element);
  }
@@ -331,32 +334,72 @@ function battleSliceInternal(c,ms,t){const b=c.battle;battleCharacters.set(b,c);
  if(!b.p.hp||!b.e.hp||(b.elapsed>=BALANCE.timeout||b.turnRules&&b.actionCount>=300))finish(c,!b.p.hp?'loss':!b.e.hp?'win':'retreat',t+part);return part
 }
 function chooseQuality(b,e){const n=rng(b),boost=(boss(e)?1:e.rank==='elite'?0.3:0)+(actorMasterStats(b,b.p).rare_rate||0);return n<.003*(1+boost)?5:n<.02*(1+boost)?4:n<.07*(1+boost)?3:n<.21*(1+boost)?2:n<.5?1:0}
-export function battleDropChance(c,b,row){
- if(row.chance>=1)return 1;
- return clip(row.chance*Math.sqrt(encounterReward(b))*(b.talent==='duyen'?1.12:1)*(1+masterBonus(c,'drop_rate'))+masterBonus(c,'luck'),0,.95);
-}
-function grant(c,b,t){const j=c.journey,e=ENEMIES[b.id],area=AREAS[b.areaId||e.area],reward=encounterReward(b),out={stones:0,qi:'0',items:[],count:0,...(b.turnRules&&c.phamGioi?{quantities:{}}:{})};for(const row of e.loot){
- if(row.condition&&row.condition!=='win'&&row.condition!==e.rank)continue;
- if(row.chance<1&&rng(b)>battleDropChance(c,b,row))continue;
- let n=row.min+Math.floor(rng(b)*(row.max-row.min+1));if(b.squad&&['stones','qi',area.resource].includes(row.id)){const groupFactor=boss(e)?1+.07*Math.min(5,b.squad.length-1):b.squad.length**.65;n=Math.round(n*groupFactor)}
- if(n<=0)continue;
- if(row.id==='stones'){out.stones+=Math.max(1,Math.round(n*reward*(b.talent==='duyen'?1.25:1)*(1+masterBonus(c,'stone_gain'))));continue}
- if(row.id==='qi'){out.qi=String(BigInt(out.qi)+addQi(c,BigInt(n)*1000n));continue}
- if(row.id==='gear'||row.id==='relic'){const pool=Object.values(GEAR).filter(g=>!g.ownerType&&g.stage<=Math.min(40,e.stage+2)&&(g.slot==='relic')===(row.id==='relic')&&(b.turnRules||LEGACY_SLOTS.has(g.slot)));
-  if(pool.length)for(let i=0;i<n;i++){const park=bagEnabled(c)&&availableGear(c)<=0;const g=makeGear(c,pick(pool,b).id,Math.max(row.rarity||0,chooseQuality(b,e)),e.name,t,b,{park});if(park)out.parked=(out.parked||0)+1;out.items.push(GEAR[g.base].name);out.count++;if(c.phamGioi&&out.quantities)out.quantities[row.id]=(out.quantities[row.id]||0)+1;
-   if(!park&&b.farming&&g.rarity<=j.farm.salvage)dispose(c,[g.uid],'salvage',t);else if(!park&&b.farming&&g.rarity<=j.farm.sell)dispose(c,[g.uid],'sell',t)}
- }else if(GOODS[row.id]){
-  const inBag=bagEnabled(c)?Math.min(n,plainStackRoom(c,row.id)):n;
-  if(inBag>0)addStack(c,row.id,inBag,e.name,t);
-  for(let waiting=n-inBag;waiting>0;){
-   const count=Math.min(waiting,stackLimit(row.id));
-   parkLoot(c,{kind:'stack',id:row.id,count,at:t,source:e.name});
-   out.parked=(out.parked||0)+count;
-   waiting-=count;
+function grant(c,b,t){
+ const j=c.journey,e=ENEMIES[b.id],area=AREAS[b.areaId||e.area],reward=encounterReward(b);
+ const out={stones:0,qi:'0',items:[],count:0,...(b.turnRules&&c.phamGioi?{quantities:{}}:{})};
+ const plan=rewardDrawPlan(c,b,e,area),addedRarity={};
+ let rare=false;
+ function award(row,n,minimum=0){
+  if(row.id==='gear'||row.id==='relic'){
+   const pool=Object.values(GEAR).filter(g=>!g.ownerType&&g.stage<=Math.min(40,e.stage+2)&&(g.slot==='relic')===(row.id==='relic')&&(b.turnRules||LEGACY_SLOTS.has(g.slot)));
+   if(!pool.length){if(plan)award({...row,id:area.resource},n);return;}
+   for(let i=0;i<n;i++){
+    const park=bagEnabled(c)&&availableGear(c)<=0,base=pick(pool,b).id;
+    const quality=plan?rollItemRarity(b,area,plan,()=>rng(b)):chooseQuality(b,e);
+    const g=makeGear(c,base,Math.max(row.rarity||0,quality,minimum),e.name,t,b,{park});
+    if(park)out.parked=(out.parked||0)+1;
+    if(plan)addedRarity[g.rarity]=(addedRarity[g.rarity]||0)+1;
+    if(g.rarity>=4)rare=true;
+    out.items.push(GEAR[g.base].name);out.count++;
+    if(plan||c.phamGioi&&out.quantities){out.quantities??={};out.quantities[row.id]=(out.quantities[row.id]||0)+1;}
+    if(!park&&b.farming&&g.rarity<=j.farm.salvage)dispose(c,[g.uid],'salvage',t);
+    else if(!park&&b.farming&&g.rarity<=j.farm.sell)dispose(c,[g.uid],'sell',t);
+   }
+  }else if(GOODS[row.id]){
+   const inBag=bagEnabled(c)?Math.min(n,plainStackRoom(c,row.id)):n;
+   if(inBag>0)addStack(c,row.id,inBag,e.name,t);
+   for(let waiting=n-inBag;waiting>0;){
+    const count=Math.min(waiting,stackLimit(row.id));
+    parkLoot(c,{kind:'stack',id:row.id,count,at:t,source:e.name});
+    out.parked=(out.parked||0)+count;
+    waiting-=count;
+   }
+   if(b.turnRules){out.quantities??={};out.quantities[row.id]=(out.quantities[row.id]||0)+n;}
+   if(plan){const rarity=GOODS[row.id].rarity;addedRarity[rarity]=(addedRarity[rarity]||0)+n;}
+   out.items.push(n+' '+GOODS[row.id].name);out.count+=n;
   }
-  if(b.turnRules){out.quantities??={};out.quantities[row.id]=(out.quantities[row.id]||0)+n}out.items.push(n+' '+GOODS[row.id].name);out.count+=n}
  }
- c.stones=String(BigInt(c.stones)+BigInt(out.stones));j.earned=String(BigInt(j.earned)+BigInt(out.stones));j.rewardQi=String(BigInt(j.rewardQi)+BigInt(out.qi));return out
+ for(const row of e.loot){
+  if(row.condition&&row.condition!=='win'&&row.condition!==e.rank)continue;
+  if(row.chance<1&&rng(b)>battleDropChance(c,b,row))continue;
+  let n=row.min+Math.floor(rng(b)*(row.max-row.min+1));
+  if(b.squad&&['stones','qi',area.resource].includes(row.id)){
+   const factor=boss(e)?1+.07*Math.min(5,b.squad.length-1):b.squad.length**.65;
+   n=Math.round(n*factor);
+  }
+  if(n<=0)continue;
+  if(row.id==='stones')out.stones+=Math.max(1,Math.round(n*reward*(b.talent==='duyen'?1.25:1)*(1+masterBonus(c,'stone_gain'))));
+  else if(row.id==='qi')out.qi=String(BigInt(out.qi)+addQi(c,BigInt(n)*1000n));
+  else award(row,n);
+ }
+ if(plan){
+  out.extraDraws=plan.min+Math.floor(rng(b)*(plan.max-plan.min+1));
+  for(let i=0;i<out.extraDraws;i++){
+   const row=plan.firstBoss&&i===0?{id:'gear',rarity:3}:chooseRewardRow(plan,()=>rng(b));
+   if(row)award(row,1);
+  }
+  if(plan.pityEligible){
+   if(!rare&&plan.misses+1>=PITY_LIMIT){
+    award({id:'gear'},1,4);out.extraDraws++;out.pity='guaranteed';
+   }else out.pity=rare?'rare':'progress';
+   j.rareLootMisses=rare?0:plan.misses+1;
+  }
+  out.rarityCounts=addedRarity;
+ }
+ c.stones=String(BigInt(c.stones)+BigInt(out.stones));
+ j.earned=String(BigInt(j.earned)+BigInt(out.stones));
+ j.rewardQi=String(BigInt(j.rewardQi)+BigInt(out.qi));
+ return out;
 }
 export function stopFarm(c,reason,t){const f=c.journey.farm;if(!f.active)return;f.active=false;f.session.reason=reason;log(c,'combat','Dừng săn · '+reason+'.',t)}
 function finish(c,result,t){const b=c.battle;if(!b?.model)return;if(b.simulation){b.simulationResult=result;c.hp=b.p.hp;c.journey.mp=b.p.mp;c.battle=null;return;}const j=c.journey,e=ENEMIES[b.id],area=AREAS[b.areaId||e.area],f=j.farm;let out={stones:0,qi:'0',count:0,items:[]};let lost=0n;

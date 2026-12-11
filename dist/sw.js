@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-dev-combat-expansion-001-bag-space';
+const RELEASE = '0.4.27-dev-combat-expansion-001-loot';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",
@@ -34,6 +34,7 @@ const ASSETS = [
   "./game/dao-time.js",
   "./game/data.js",
   "./game/encounter-catalog.js",
+  "./game/encounter-rewards.js",
   "./game/encounters.js",
   "./game/engine.js",
   "./game/equipment.js",

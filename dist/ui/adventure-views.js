@@ -27,6 +27,7 @@ import {gearValues,allBonuses,score,shopPrice,saleValue,salvageYield,upgradeInfo
 import {areaOpen,gate,foeStats,canPauseBattle,battleDropChance,hasBattleLootRoom} from '../game/combat.js';
 import {expandedStorage} from '../scope.js';
 import {COMBAT_DIFFICULTIES,MONSTER_QUALITIES,difficultyOpen,qualityWeights} from '../game/monster-profiles.js';
+import {encounterPercent,itemRarityWeights,PITY_LIMIT,rewardDrawPlan} from '../game/encounter-rewards.js';
 const rankName={normal:'Thông thường',elite:'Tinh anh',leader:'Thủ lĩnh',boss:'Boss khu vực',hidden:'Boss ẩn'};
 const qualityColor=['blue','jade','purple','purple','gold','gold'];
 const aBtn=(code,label,icon='')=>action(code,label,icon);
@@ -52,7 +53,21 @@ function encounterSettings(c,area,enemy,hero,locked){
   options.map(([id,name])=>'<option value="'+id+'" '+(id===(enabled?selected:'legacy')?'selected':'')+' '+disabled(!difficultyOpen(c,area,id))+'>'+name+'</option>').join('')+'</select></label>'+
   '<p>Gợi ý theo HP hiện có và chỉ số đối thủ Phàm cấp: '+COMBAT_DIFFICULTIES[safe].name+'.</p>'+
   (selected&&!enabled?'<p>Độ khó đã chọn chưa mở ở khu vực này. Trận tại đây dùng luật hiện tại.</p>':'')+
-  (weights.length?'<details class="fold"><summary>Tỷ lệ gặp phẩm chất</summary>'+details(weights.map((weight,i)=>[qualityBadge({quality:i}),pct(weight/total)]))+'</details>':'')+'</div>';
+  (weights.length?'<details class="fold"><summary>Tỷ lệ gặp phẩm chất</summary>'+details(weights.map((weight,i)=>[qualityBadge({quality:i}),encounterPercent(weight/total)]))+'</details>':'')+'</div>';
+}
+function rewardRules(c,b,enemy,area){
+ if(!b?.rewardPolicy)return '';
+ const plan=rewardDrawPlan(c,b,enemy,area),ranks=itemRarityWeights(b,area,plan);
+ const total=ranks.reduce((sum,n)=>sum+n,0);
+ const items=plan.table.map(row=>[esc(GOODS[row.id]?.name||{gear:'Trang bị',relic:'Pháp bảo'}[row.id]),encounterPercent(row.weight/plan.total)]);
+ return '<details class="fold"><summary>Thưởng thêm và Thiên Đạo Chiếu Cố</summary>'+
+  '<p>Khi thắng, nhận thêm '+plan.min+'–'+plan.max+' lượt. Mỗi lượt cho một vật phẩm theo bảng.</p>'+details(items)+
+  '<p>Phẩm chất trang bị trước khi áp dụng phẩm tối thiểu của dòng rơi.</p>'+
+  details(ranks.map((weight,i)=>[RARITIES[i],encounterPercent(weight/total)]))+
+  (plan.firstBoss?'<p>Lượt đầu của lần thắng Boss đầu tiên bảo đảm trang bị từ '+RARITIES[3]+'.</p>':'')+
+  (enemy.rank==='hidden'?'<p>Riêng Boss ẩn có Ngọc Tâm Bí Cảnh. Tỷ lệ và điều kiện nằm trong bảng rơi cơ bản.</p>':'')+
+  '<p>Thiên Đạo Chiếu Cố '+plan.misses+' / '+PITY_LIMIT+' trận. '+
+  (plan.pityEligible?'Trận này đủ điều kiện. Tới ngưỡng sẽ bảo đảm trang bị từ '+RARITIES[4]+'.':'Trận này giữ nguyên bộ đếm.')+'</p></details>';
 }
 function liveBattlePanel(c,locked){
  if(!expandedStorage()||!hasLiveBattle(c))return '';
@@ -109,7 +124,7 @@ function latestBattleResult(record){
  const loot=record.loot,enemy=ENEMIES[record.id];
  const items=Object.entries(loot.quantities??{}).filter(([id])=>Object.hasOwn(GOODS,id));
  const extra=loot.items.filter(name=>!items.some(([id,count])=>name===count+' '+GOODS[id].name));
- const rows=[['Thời gian',time(record.elapsed)],['Sát thương gây ra',record.damageDealt],['Sát thương nhận vào',record.damageTaken],['Lượt',record.actions],['Bạo kích của nhân vật',record.metrics?.playerCrits],['Linh thạch','+'+formatN(loot.stones)],['Tu vi','+'+qiN(loot.qi)],['Vật phẩm trong kho chờ',loot.parked]].filter(([,value])=>value!=null);
+ const rows=[['Thời gian',time(record.elapsed)],['Sát thương gây ra',record.damageDealt],['Sát thương nhận vào',record.damageTaken],['Lượt',record.actions],['Bạo kích của nhân vật',record.metrics?.playerCrits],['Linh thạch','+'+formatN(loot.stones)],['Tu vi','+'+qiN(loot.qi)],['Vật phẩm trong kho chờ',loot.parked],['Lượt rơi thêm',loot.extraDraws],['Thiên Đạo Chiếu Cố',loot.pity==='guaranteed'?'Đã nhận trang bị bảo đảm':undefined]].filter(([,value])=>value!=null);
  const cards=items.map(([id,count])=>{
    const item=GOODS[id];
    return '<button type="button" class="battle-loot-item quality-item" data-rank="'+item.rarity+'" data-act="item:'+id+'">'+
@@ -138,7 +153,7 @@ export function combatView(c,ctx){const j=c.journey,b=c.battle,a=AREAS[j.area],s
  liveBattlePanel(c,locked)+
  (b?'<div class="battle-line" '+(b.model===2?'data-battle-line':'')+'>'+esc(b.model===2?(b.lines[0]?.text||b.last):b.last)+'</div>'+row((b.model===2?aBtn('pauseFeed',ctx.paused?'Tiếp tục hiển thị':'Dừng hiển thị',ctx.paused?'play':'pause'):'')+pauseControl(c,locked)+aBtn('retreat','Rút lui','shield')+(f.active?aBtn('farmStop','Dừng săn sau trận','pause'):'')):'<div class="targetline"><label>Chọn đối thủ '+select('opponent',options,e.id)+'</label>'+action('fight:'+e.id,'Xuất chiến','swords','btn primary',disabled(locked||msg||f.active||c.hp<s.hp*.25||!hasBattleLootRoom(c)))+'</div>')+
  '<p class="muted">'+esc(old?'Trận Khởi Nguyên đang tiếp tục theo luật cũ.':msg||e.desc)+'</p>'+(power(ss)>power(s)*1.16?'<p class="risk">Đối thủ có lực chiến dự kiến cao hơn đạo hữu.</p>':'')+
- '<details class="fold"><summary>Kỹ năng và bảng rơi</summary>'+details([['Kỹ năng của đạo hữu',skillList(c).map(k=>SKILLS[k].name+' ('+SKILLS[k].mp+' linh lực)').join(', ')],['Kỹ năng đối thủ',e.skills.map(k=>SKILLS[k].name).join(', ')],['Loại và ngũ hành',e.kind+' · '+ROOTS[e.element].name],['Chiến lợi phẩm',e.loot.map(x=>{const lbl=(GOODS[x.id]?ranked(GOODS[x.id].name,GOODS[x.id].rarity):{gear:'Trang bị',relic:'Pháp bảo',qi:'Tu vi',stones:'Linh thạch'}[x.id])+' '+x.min+(x.max!==x.min?'–'+x.max:'')+' ('+(b?.encounterProfile?pct(battleDropChance(c,b,x)):pct(x.chance))+')';return GOODS[x.id]?'<button class="textlink" data-act="item:'+x.id+'">'+lbl+'</button>':lbl}).join(', ')],['Tỷ lệ rơi',b?.encounterProfile?'Xác suất mỗi dòng của trận hiện tại. Chỉ nhận chiến lợi phẩm khi thắng.':'Mức cơ sở. Khí vận và độ khó điều chỉnh các phần thưởng ngẫu nhiên.']])+'</details></section>'+
+ '<details class="fold"><summary>Kỹ năng và bảng rơi</summary>'+details([['Kỹ năng của đạo hữu',skillList(c).map(k=>SKILLS[k].name+' ('+SKILLS[k].mp+' linh lực)').join(', ')],['Kỹ năng đối thủ',e.skills.map(k=>SKILLS[k].name).join(', ')],['Loại và ngũ hành',e.kind+' · '+ROOTS[e.element].name],['Chiến lợi phẩm',e.loot.map(x=>{const lbl=(GOODS[x.id]?ranked(GOODS[x.id].name,GOODS[x.id].rarity):{gear:'Trang bị',relic:'Pháp bảo',qi:'Tu vi',stones:'Linh thạch'}[x.id])+' '+x.min+(x.max!==x.min?'–'+x.max:'')+' ('+(b?.encounterProfile?encounterPercent(battleDropChance(c,b,x)):pct(x.chance))+')';return GOODS[x.id]?'<button class="textlink" data-act="item:'+x.id+'">'+lbl+'</button>':lbl}).join(', ')],['Tỷ lệ rơi',b?.encounterProfile?'Xác suất mỗi dòng của trận hiện tại. Chỉ nhận chiến lợi phẩm khi thắng.':'Mức cơ sở. Khí vận và độ khó điều chỉnh các phần thưởng ngẫu nhiên.']])+'</details>'+rewardRules(c,b,e,a)+'</section>'+
  (!b&&!f.active&&last?latestBattleResult(last):'')+
  '<div class="twogrid spaced"><section class="panel">'+head('Săn liên tục',pill(f.active?'Đang săn':'Đã dừng','compass',f.active?'jade':'blue'))+'<p>Nếu đã bật tu luyện, bạn tiếp tục nhận tu vi trong trận. Có thể chọn mục tiêu và ngưỡng an toàn trong thiết lập.</p>'+details([['Số trận đã kết thúc',f.session.battles+' / '+f.max],['Thời gian săn',duration(f.session.elapsed)],['Thắng / thua / rút lui',f.session.wins+' / '+f.session.losses+' / '+f.session.retreats],['Thu hoạch',qiN(f.session.qi)+' tu vi · '+formatN(f.session.stones)+' linh thạch'],['Vật phẩm / đan đã dùng',f.session.drops+' / '+f.session.pills],['Quái / Boss đã hạ',(f.session.kills||0)+' / '+(f.session.bosses||0)],['Chuỗi thắng cao nhất',f.session.bestStreak||0],['Lượt / sát thương',(f.session.actions||0)+' / '+(f.session.damage||0)],['Giá trị đan đã dùng',f.session.pillValue||0],['Linh thạch ròng',String(BigInt(f.session.stones)-BigInt(f.session.spent))],['Linh thạch tiêu hao',formatN(f.session.spent)],['Trạng thái',esc(f.session.reason||(f.active?'Đang săn':'Chưa có phiên kết thúc'))]])+row(action(f.active?'farmStop':'farmStart',f.active?'Dừng săn':'Bật săn liên tục',f.active?'pause':'play','btn primary',disabled(locked||!f.active&&(!!b||preparing)))+aBtn('farmConfig','Thiết lập','settings'))+'</section>'+
  '<section class="panel">'+head('Diễn biến trận đấu')+(b?.model===2||last?'<div class="battlefeed">'+(b?.lines||last.lines).slice(-5).reverse().map(l=>'<p><small>'+time(l.ms)+'</small> '+esc(l.text)+'</p>').join('')+'</div>':'<p>Diễn biến từng lượt sẽ xuất hiện khi xuất chiến.</p>')+(last?'<div class="below">'+aBtn('replay','Xem lại trận vừa qua','play')+'</div>':'')+'</section></div>'

@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {createCharacter,stats} from '../dist/game/engine.js';
+import {advance,createCharacter,stats} from '../dist/game/engine.js';
 import {migratedLevel} from '../dist/game/realm-level.js';
 import {readSave} from '../dist/game/storage.js';
 import {battleDropChance,retreat,startBattle} from '../dist/game/combat.js';
@@ -8,6 +8,7 @@ import {AREAS,ENEMIES} from '../dist/game/world.js';
 import {bindAccount} from '../dist/scope.js';
 import {COMBAT_DIFFICULTIES,MONSTER_QUALITIES,difficultyOpen,encounterFactors,rollEncounter,setCombatDifficulty} from '../dist/game/monster-profiles.js';
 import {combatView} from '../dist/ui/adventure-views.js';
+import {encounterPercent,rewardDrawPlan,PITY_LIMIT} from '../dist/game/encounter-rewards.js';
 
 const T=Date.UTC(2026,11,11);
 function character(area='village'){
@@ -67,4 +68,42 @@ test('actual encounter persists in the saved actor and result, with capped rewar
  assert.deepEqual(readSave(JSON.parse(JSON.stringify(c))).journey.lastFight.encounterProfile,profile);
  setCombatDifficulty(c,'legacy');
  assert.equal(c.journey.combatDifficulty,undefined);
+});
+
+test('a qualifying twentieth win grants pity once and reloading preserves the original draw',()=>{
+ const c=character('mountain');
+ c.seed='pity-fixture';c.stage=9;c.realmLevel=migratedLevel(9);c.journey.rareLootMisses=PITY_LIMIT-1;
+ c.hp=stats(c).hp;c.journey.mp=stats(c).mana;
+ setCombatDifficulty(c,'hard');
+ startBattle(c,'cloudcrane',T);
+ const plan=rewardDrawPlan(c,c.battle,ENEMIES.cloudcrane,AREAS.mountain);
+ assert.equal(plan.pityEligible,true);
+ assert.equal(plan.misses,PITY_LIMIT-1);
+ assert.equal(encounterPercent(.0002),'0,02%');
+ const loaded=readSave(JSON.parse(JSON.stringify(c)));
+ for(const slot of [c,loaded])advance(slot,T+100000);
+ assert.deepEqual(loaded,c);
+ assert.equal(c.journey.lastFight.result,'win');
+ const loot=c.journey.lastFight.loot;
+ assert.ok(loot.extraDraws>=plan.min&&loot.extraDraws<=plan.max+1);
+ assert.ok(['guaranteed','rare'].includes(loot.pity));
+ assert.ok(c.journey.gear.some(g=>g.rarity>=4));
+ assert.equal(c.journey.rareLootMisses,0);
+ const earned=c.journey.earned,receipt=c.journey.lastFight.receipt;
+ advance(c,T+110000);
+ assert.equal(c.journey.earned,earned);
+ assert.equal(c.journey.lastFight.receipt,receipt);
+});
+
+test('a weak encounter uses extra draws but leaves pity progress untouched',()=>{
+ const c=character();c.stage=17;c.realmLevel=migratedLevel(17);c.journey.rareLootMisses=9;
+ c.hp=stats(c).hp;c.journey.mp=stats(c).mana;
+ setCombatDifficulty(c,'normal');
+ startBattle(c,'wolf',T);
+ assert.equal(c.battle.rewardPolicy.pityEligible,false);
+ advance(c,T+100000);
+ assert.equal(c.journey.lastFight.result,'win');
+ assert.ok(c.journey.lastFight.loot.extraDraws>=2);
+ assert.equal(c.journey.rareLootMisses,9);
+ assert.equal(c.journey.lastFight.loot.pity,undefined);
 });

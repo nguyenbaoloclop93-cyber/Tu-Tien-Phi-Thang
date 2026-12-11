@@ -102,3 +102,16 @@ Giai đoạn 1 hoàn thành việc đối chiếu. Cột tại cdedc63 là mốc
 | Quota, nhiều tab và hiệu năng dài hạn | NOT_VERIFIED | Đã qua bộ kiểm thử đích. Cần chạy tích hợp trên kho 2.000 ô sử dụng dài hạn và khi đang có phiên săn. |
 
 - 14 bài kiểm thử túi đồ, độ khó và chiến đấu đạt. Kiểm tra giới hạn kho chờ đối chiếu bảng rơi của toàn bộ danh mục quái hiện hành và nhóm tối đa.
+- Chromium 390 px mở túi, mua +10 ô qua xác nhận, tải lại và đối chiếu vật phẩm. Build và 9.004 kiểm tra Worker đạt. Runtime SHA-256 `d70f3ebd5dea709a06774150b3b5d572ffa244960d3e9fed0cd7b3f8da70d5a6`. [CI checkpoint giai đoạn 5](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48878365062).
+
+## Giai đoạn 6 — Lượt rơi và Thiên Đạo Chiếu Cố
+
+| Yêu cầu cập nhật | Trạng thái | Bằng chứng |
+| --- | --- | --- |
+| Nhiều lượt rơi, theo vai trò và độ khó | PARTIAL | Trận mới có hồ sơ mở rộng dùng các dải theo 6 vai trò, giữ thêm phần thưởng cơ bản. Cơ chế Boss thế giới và nguồn độc quyền theo từng Boss chưa hoàn thiện. |
+| Phẩm cấp vật phẩm và tỷ lệ hiển thị | COMPLETED | Bảng trọng số chín phẩm cho trang bị, điều chỉnh theo quái, khu vực và độ khó. Hiển thị xác suất mỗi lượt từ cùng cấu hình; 0,02% còn phân biệt với 0%. |
+| Phần thưởng đầu tiên và độc quyền | PARTIAL | Đánh bại Boss lần đầu bảo đảm một trang bị từ Địa phẩm trong số lượt thêm. Giữ Ngọc Tâm Bí Cảnh độc quyền Boss ẩn. Cần mở rộng phần thưởng theo danh mục Boss. |
+| Thiên Đạo Chiếu Cố | PARTIAL | Điều kiện ít nhất Khó và chênh lệch tối đa bốn bậc. Bộ đếm bền vững, bảo đảm trang bị từ phẩm thứ năm sau tối đa 20 trận đủ chuẩn, không tự đếm quái yếu. Ngưỡng 20 là thông số phát triển cần cân bằng. |
+| 610+ vật phẩm có công dụng | NOT_VERIFIED | Danh mục hiện hành có 265 ID vật phẩm cộng dồn và 992 mẫu trang bị gồm biến thể theo chủ thể. Chưa đánh giá toàn bộ công dụng và chỉ tiêu nhóm; chưa cộng biến thể thành số vật phẩm mới. |
+
+- 16 kiểm thử đích đạt. Mô phỏng trận đủ điều kiện từ bản lưu đang đánh xác minh cùng RNG, một lượt bảo đảm, số dư và biên nhận không tăng lại sau khi tiếp tục thời gian.
