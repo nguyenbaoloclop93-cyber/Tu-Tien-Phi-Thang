@@ -1,6 +1,6 @@
 # TTPT-COMBAT-EXPANSION-001-FINAL
 
-**Bản phát triển.** Production phục vụ `0.4.27-site-action-dots`. Phiên bản dự kiến tiếp theo là `0.4.28` dựa trên application version đang chạy. Các kiểm thử trong đợt này dùng `0.4.27-dev-combat-expansion-final` với SHA-256 runtime `a304692d7cb019e73f76e23593772b0dcb83f25ead8d6928e95976192cfc6085`. [Checkpoint](../SITES_CHECKPOINT.json)
+**Bản phát triển.** Production phục vụ `0.4.27-site-action-dots`. Phiên bản dự kiến tiếp theo là `0.4.28` dựa trên application version đang chạy. Bản phát triển `0.4.27-dev-combat-expansion-final-r2` có SHA-256 runtime `42a97e9d46c05852acf43927d9b66e049042529b8fe9d8b7bbcc4717771430c5`. [Checkpoint](../SITES_CHECKPOINT.json)
 
 ## Production và phục hồi
 
@@ -25,7 +25,7 @@
 | D · Dữ liệu | Đạt trong QA cục bộ | Nâng từ đúng runtime đang phục vụ. Chromium kiểm Save 8, DB3, OPT6, đua ghi hai tab, giữ biên nhận, quota lỗi, nhập/xuất 181 UID và khôi phục R22 vào ô độc lập. Cập nhật rồi rollback PWA trên cùng origin giữ nguyên ô, bản dự phòng và extension tổng hợp. |
 | E · Cân bằng | Một phần | Chạy tám hồ sơ đến ngày 1.095 và săn liên tục tám giờ ảo. Phép so sánh còn thiếu chuỗi Boss thế giới dài hạn và các giao dịch ghép vào cùng kỳ. |
 | F · Browser, mobile, PWA và hiệu năng | Một phần | Chromium cục bộ kiểm desktop, viewport di động, PWA qua cập nhật và túi 2.000 ô. Chưa có số đo trên điện thoại vật lý. |
-| G · CI và review | Một phần | 1.889 hồi quy Node và 9.056 kiểm tra Worker cục bộ đạt. Kiểm tra đích xác nhận Production và từ chối Site lưu trữ lẫn hostname Beta. Các tiêu chí còn mở ngăn kết luận P0/P1 cho toàn bộ đợt phát hành. [GitHub CI của commit runtime](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48918334199). |
+| G · CI và review | CI đạt, review còn mở | 1.890 hồi quy Node và 9.056 kiểm tra Worker cục bộ đạt. GitHub CI trên Node 22 thành công. Kiểm tra đích xác nhận Production và từ chối Site lưu trữ lẫn hostname Beta. Các tiêu chí còn mở ngăn kết luận P0/P1 cho toàn bộ đợt phát hành. [GitHub CI của commit runtime](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48918668139). |
 | H · Native Sites | Chặn | Relay hết thời gian khi mở cổng 4173 dù endpoint cục bộ tại cổng đó đã trả đúng mã phiên bản. Chưa có đường kiểm native được xác nhận trong phiên này. Gate A–G chưa đủ điều kiện tạo RC. |
 | I · Hậu kiểm | Chưa đến bước | Hậu kiểm phiên bản mới chỉ phát sinh sau khi native Sites phục vụ runtime mới. |
 
@@ -36,16 +36,16 @@
 | CT-01–03, CT-06–07 | Node chạy trận đã lưu, đột phá có biên nhận, trang bị, tinh luyện, dùng đan và giữ HP/MP. |
 | CT-04–05, CT-12, CT-23 | Chromium 390 và 1.440 px thực hiện bấm điều khiển thủ công, chuyển túi và tu luyện, mua +10 ô trong trận tạm dừng, tải lại, ra lệnh qua cùng biên nhận và đọc Trảm Yêu Nhật Ký. |
 | CT-08–10 | Luật chín phẩm, tám độ khó, hành vi mười hai họ quái và nhận từng loại ấn Boss đúng một lần. |
-| CT-11 | Trận thắng, rơi có phẩm và đan văn, thu hoạch, mua khi kho hết chỗ, giao dịch kho chờ và biên nhận. Ma trận còn mở cho tất cả nguồn thưởng. |
+| CT-11 | Trận thắng, phần rơi có phẩm và đan văn, thu hoạch, mua khi kho hết chỗ và giao dịch kho chờ. Chromium dùng IndexedDB chạy nhiệm vụ ngày, tuần, rương hoạt động, đổi Tông môn và rương Bí Cảnh ở túi đầy. Thử lại cùng mã giao dịch giữ nguyên phần thưởng một lần. Rương Bí Cảnh giữ nguyên UID trang bị khi cả túi và kho chờ đều đầy. Ma trận tổng thể các nguồn còn mở. |
 | CT-13–15, CT-21, CT-25 | Chromium IndexedDB và Node kiểm nhập/xuất, tài sản gốc, phục hồi, giao dịch nhiều tab, quyền ghi, quota và tính duy nhất của biên nhận. |
 | CT-16 | 7.490 trận thắng, 35.440 vật phẩm, 1.978 trang bị và 137 lô chờ. Phiên thử tự dừng khi kho chờ thiếu chỗ dự phòng cho trận kế. |
 | CT-17–18 | Kiểm thử hướng dẫn, cẩm nang và hiệu ứng hiện hành. Các ảnh trong hồ sơ V2 gắn với checkpoint của lần chụp. |
-| CT-19–20 | Chromium ở 390 và 1.440 px, tìm kiếm và phân trang ở 2.000 ô. Lần đo lặp cho p95 dựng DOM và layout là 25,6 ms và 31,4 ms với túi đầy. Lần đo song song với hồi quy tương ứng 95,2 ms và 50,8 ms. Bằng chứng thiết bị vật lý còn mở. |
+| CT-19–20 | Chromium ở 390 và 1.440 px, tìm kiếm và phân trang ở 2.000 ô. Khi máy đồng thời chạy mô phỏng và hồi quy, p95 dựng DOM và layout ở bản r2 với túi đầy là 131,6 ms và 62,7 ms. Bằng chứng thiết bị vật lý còn mở. |
 | CT-22 | Hồi quy giữ trang bị đang dùng, vật phẩm khóa hoặc yêu thích và trang bị của bộ đã lưu. |
 | CT-24 | 20.000 lượt seed kiểm trọng số các dòng rơi và phẩm chất. |
 
-Worker phát triển có SHA-256 `64b3bdf5d42817d85bdeaeca1a54190152d287e0718900a42e5e58ab9ffb79ea`. Gói build thử có SHA-256 `863e3eb0b161350c1be47c93ea40c9b9130cd3e3488e7a2fa3499506e8f0d1d0`. Gói gồm manifest đúng Site và Worker đã đối chiếu byte, MIME, định danh, cache và route. Đây là build nội bộ, chưa được lưu thành native Site version.
+Worker phát triển có SHA-256 `f15ae80532ec0fa971383b9bbc235347f3c4813f47dcf62f2f56cf22bdb7c876`. Gói build thử có SHA-256 `b1a941e16e6162d8f31ee211aed25075f09984b6882deef16f1327822de2fa6d`. Gói gồm manifest đúng Site và Worker đã đối chiếu byte, MIME, định danh, cache và route. Đây là build nội bộ, chưa được lưu thành native Site version.
 
 ## Cân bằng
 
-Mỗi báo cáo có 64 quan sát từ tám hồ sơ tại ngày 1, 7, 30, 90, 180, 365, 730 và 1.095. Mô hình giữ cùng seed và thói quen theo hồ sơ, với phiên chơi 15 phút mỗi ngày. Với hồ sơ Lực chiến cao tại ngày 1.095, cấu hình mở rộng thu 102.862 linh thạch trong 2.362 trận thắng, khoảng 43,55 mỗi trận. Cấu hình túi cũ thu 23.936 trong 748 trận, tức 32 mỗi trận. Mức chi mở ô của hồ sơ mở rộng là 107.644 linh thạch. Thời lượng mô phỏng, độ khó và sức chứa ảnh hưởng tổng thu. [Kho mở rộng](economy-expanded-1095.md) · [Cấu hình cũ](economy-legacy-1095.md)
+Mỗi báo cáo có 64 quan sát từ tám hồ sơ tại ngày 1, 7, 30, 90, 180, 365, 730 và 1.095. Hai phép chạy lặp trên mã r2 tạo lại đúng từng byte của báo cáo. Mô hình giữ cùng seed và thói quen theo hồ sơ, với phiên chơi 15 phút mỗi ngày. Với hồ sơ Lực chiến cao tại ngày 1.095, cấu hình mở rộng thu 102.862 linh thạch trong 2.362 trận thắng, khoảng 43,55 mỗi trận. Cấu hình túi cũ thu 23.936 trong 748 trận, tức 32 mỗi trận. Mức chi mở ô của hồ sơ mở rộng là 107.644 linh thạch. Thời lượng mô phỏng, độ khó và sức chứa ảnh hưởng tổng thu. [Kho mở rộng](economy-expanded-1095.md) · [Cấu hình cũ](economy-legacy-1095.md)
