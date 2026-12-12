@@ -574,9 +574,29 @@ function performCompanionRaw(c,op,arg='',now=Date.now(),committingDeployment=fal
 
 export function performCompanion(c,op,arg='',now=Date.now()){
  const id=String(arg).split(':')[0],kind=String(op).startsWith('pet')?'pet':String(op).startsWith('puppet')?'puppet':String(op).startsWith('art')?'artifact':null;
- if(c.battle&&['petDeploy','puppetDeploy'].includes(op)&&canQueueBattleCompanion(c,kind,id)){
-  c.battle.pendingCompanion={op,id};
-  return 'Đồng hành đổi ở mốc xử lý trận kế tiếp.';
+ const deployment=own(deploymentFields,op)?deploymentFields[op]:null;
+ if(deployment&&expandedStorage()&&hasLiveBattle(c)&&c.battle.receipt){
+  const [owned,active]=deployment;
+  if(!own(c.companions[owned],id))throw Error('Chưa sở hữu đồng hành này.');
+  if(op==='petDeploy'&&c.optimization?.companionExpedition?.id===id)throw Error('Linh thú đang thám hiểm; hãy nhận kết quả trước khi xuất chiến.');
+  const b=c.battle;
+  if(canQueueBattleCompanion(c,kind,id)){
+   if(b.companionAfterBattle){
+    delete b.companionAfterBattle[op];
+    if(!Object.keys(b.companionAfterBattle).length)delete b.companionAfterBattle;
+   }
+   b.pendingCompanion={op,id};
+   return 'Đồng hành đổi ở mốc xử lý trận kế tiếp.';
+  }
+  if(b.pendingCompanion?.op===op)delete b.pendingCompanion;
+  const selections=b.companionAfterBattle??={};
+  const current=c.companions[active];
+  const cancels=selections[op]===id||selections[op]===null&&current===id;
+  const next=cancels?current:current===id?null:id;
+  if(next===current)delete selections[op];
+  else selections[op]=next;
+  if(!Object.keys(selections).length)delete b.companionAfterBattle;
+  return next===current?'Đã hủy đổi đồng hành sau trận.':'Đội hình đã lưu và sẽ đổi sau khi trận kết thúc.';
  }
  const before=companionLedger(c)&&kind?{stones:c.stones,inventory:{...c.inventory},energy:c.companions?.puppets?.[id]?.energy}:null;
  const livePet=hasLiveBattle(c)&&id===c.battle.pet?.id&&id===c.companions?.activePet&&
@@ -602,7 +622,12 @@ export function performCompanion(c,op,arg='',now=Date.now()){
 }
 
 const companionFields={pet:'pets',puppet:'puppets'};
+const deploymentFields={
+ petDeploy:['pets','activePet'],puppetDeploy:['puppets','activePuppet'],
+ formDeploy:['formations','activeFormation'],artDeploy:['artifacts','activeArtifact']
+};
 function canQueueBattleCompanion(c,kind,id){
+ if(kind!=='pet'&&kind!=='puppet')return false;
  const b=c.battle,field=companionFields[kind],owned=c.companions?.[field]?.[id],owner=kind+'/'+id;
  return expandedStorage()&&hasLiveBattle(c)&&!!b.receipt&&!!owned&&!b.companionRuntime&&!b.progressEvidence&&
   !b.masterRuntime?.owners?.[kind]&&!c.dao?.masterSkills?.owners?.[owner]&&!c.ownerEquipment?.loadouts?.[owner]&&
@@ -637,8 +662,26 @@ export function applyBattleCompanion(c,now){
  refreshBattlePlayer(c,now);
 }
 
-export function validBattleCompanionSwitch(b){
+export function settleCompanionSelection(c,b,now){
+ if(!b.companionAfterBattle)return;
+ for(const [op,id] of Object.entries(b.companionAfterBattle)){
+  const [,active]=deploymentFields[op];
+  const current=c.companions[active];
+  if(id===current||op==='petDeploy'&&c.optimization?.companionExpedition?.id===(id??current))continue;
+  performCompanionRaw(c,op,id??current,now,true);
+ }
+}
+
+export function validBattleCompanionSwitch(b,c){
  const queued=b.pendingCompanion,retained=b.withdrawnCompanions;
+ if(b.companionAfterBattle!==undefined){
+  if(!expandedStorage()||b.model!==2||b.simulation||!b.receipt||!obj(b.companionAfterBattle))return false;
+  if(!Object.entries(b.companionAfterBattle).every(([op,id])=>{
+   if(!own(deploymentFields,op))return false;
+   const [owned]=deploymentFields[op];
+   return id===null||own(c.companions?.[owned]??{},id);
+  }))return false;
+ }
  const keys={pet:BEAST_SPECIES,puppet:PUPPET_SPECIES};
  if(queued===undefined&&retained===undefined)return true;
  if(!expandedStorage()||!b.receipt||b.companionRuntime||b.progressEvidence)return false;

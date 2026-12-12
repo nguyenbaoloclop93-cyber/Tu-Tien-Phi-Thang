@@ -31,8 +31,11 @@ try{
   const filter=page.getByRole('searchbox');await filter.waitFor();
   const dismiss=page.locator('dialog[open] [data-act=close]').first();if(await dismiss.isVisible())await dismiss.click();
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth),width);
-  await filter.fill('truc');assert.ok(await page.locator('[data-pick]').count()>0);
-  await filter.fill('không-có-vật-phẩm-này');assert.equal(await page.locator('[data-pick]').count(),0);
+  await filter.fill('không-có-vật-phẩm-này');
+  await page.locator('[data-pick]').first().waitFor({state:'detached'});
+  assert.equal(await page.locator('[data-pick]').count(),0);
+  await filter.fill('truc');
+  await page.locator('[data-pick]').first().waitFor();
   const measures=await page.evaluate(async id=>{
    const {rawSlot}=await import('/game/storage.js'),{bagView}=await import('/ui/bag-view.js');
    const c=(await rawSlot(id)).current,root=document.createElement('div');root.style.cssText='position:fixed;opacity:0;inset:0;pointer-events:none';document.body.append(root);

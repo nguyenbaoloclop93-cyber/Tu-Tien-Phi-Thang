@@ -28,5 +28,9 @@ jobs:
         run: npm run build
       - name: Check build output
         run: test -s dist/server/index.js
+      - name: Assert the single official target in the repository and build
+        run: |
+          node scripts/verify-official-site-target.mjs appgprj_6b1b872c93f8819185837b626d06c0b8 https://tutienphithang.coralwatermelon256.chatgpt.site/
+          cmp .openai/hosting.json dist/.openai/hosting.json
       - name: Verify generated Worker contracts
         run: node scripts/verify-site-worker.mjs --output /tmp/ttpt-worker-ci.json

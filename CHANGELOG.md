@@ -1,5 +1,12 @@
 # Nhật ký thay đổi
 
+## Chiến Đấu Vô Hạn – Vạn Vật Khai Linh · Bản phát triển
+
+- Điều khiển thủ công dùng lịch lượt, linh lực và hồi chiêu của cùng engine chiến đấu. Có thể đổi đồng hành thường tại mốc lượt và lưu đội hình cho trận kế tiếp khi trận đang dùng hồ sơ Master hoặc biên nhận đặc biệt.
+- Cường hóa, tinh luyện, học công pháp, luyện đan bằng hàng đợi và nâng công trình theo các luồng hỗ trợ trong trận. Nâng công trình cập nhật giới hạn HP/MP mà vẫn giữ lượng hiện có.
+- 12 chủng loại quái, chín phẩm chất, tám độ khó, Boss thế giới và bốn ấn Boss. Trảm Yêu Nhật Ký tổng kết theo ngày, tuần, tháng và toàn thời gian.
+- Kho mở rộng có 11 cấp túi, tối đa 2.000 ô, kho chờ và biên nhận khi đầy. Có thể giữ nguyên ô R22 và tạo bản sao phục hồi độc lập. [Nghiệm thu](docs/ttpt-combat-expansion-001/official-release-verification.md)
+
 ## V0.4.1-rc.1 · READY_FOR_QA
 
 Tích hợp M01–M03 trên nền V0.4.0. Đạt 106/106 Node, 53 kiểm tra Chrome, 80.000 trận áp lực, 66 phiên farm theo vùng, 35 ca vắng mặt và 5 chuỗi 90 phiên. Giữ bản chính và dự phòng khi migration. Báo cáo chi tiết trong docs/QA_V0.4.1_RC1.md.

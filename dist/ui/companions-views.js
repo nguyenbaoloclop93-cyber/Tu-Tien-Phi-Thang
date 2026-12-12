@@ -19,6 +19,13 @@ const action = (a, t, ic = '', cl = 'btn secondary', attr = '') => '<button clas
 const pill = (text, icon, color = 'jade') => '<span class="pill ' + color + '">' + (icon ? ico(icon, 14) : '') + text + '</span>';
 const meter = (value, max, color = 'jade') => '<div class="meter ' + color + '"><i style="width:' + Math.max(0, Math.min(100, max ? 100 * value / max : 0)) + '%"></i></div>';
 
+function pendingDeployment(c, op, id, active, label) {
+  const planned = c.battle?.companionAfterBattle?.[op];
+  if (planned === id) return 'Hủy đổi sau trận';
+  if (planned === null && active) return 'Hủy thu hồi sau trận';
+  return label;
+}
+
 export const COMP_TABS = [
   ['pets', 'Linh Thú (44)', 'beast'],
   ['puppets', 'Khôi Lỗi (16)', 'puppet'],
@@ -33,6 +40,12 @@ export function companionsView(c, ctx = {}) {
   const b = companionsBonuses(c);
   const syns = evaluateSynergies(c);
   const activeSyns = syns.filter(s => s.active).length;
+  const nextBattle = c.battle?.companionAfterBattle;
+  const queuedNames = [
+    ['petDeploy', 'Linh thú', BEAST_SPECIES], ['puppetDeploy', 'Khôi lỗi', PUPPET_SPECIES],
+    ['formDeploy', 'Trận pháp', BATTLE_FORMATIONS], ['artDeploy', 'Pháp bảo', NATAL_ARTIFACTS]
+  ].filter(([op]) => Object.hasOwn(nextBattle ?? {}, op))
+    .map(([op, name, catalog]) => name + ' · ' + (nextBattle[op] === null ? 'Thu hồi' : esc(catalog[nextBattle[op]].name)));
 
   const tabs = '<div class="sys-tabs" role="tablist" aria-label="Phân mục Đồng hành">' +
     COMP_TABS.map(([id, label, ic]) =>
@@ -58,7 +71,9 @@ export function companionsView(c, ctx = {}) {
 
   const head = '<section class="panel"><div class="panelhead"><span class="leading">' + ico('beast', 20) + '<h2>Hộ Pháp & Đồng Hành Chiến Đấu</h2></span>' +
     '<div class="rowbuttons">' + pill(formatN(c.stones) + ' LT', 'gem', 'gold') + pill('Yêu đan: ' + (c.inventory.beastCore || 0), 'flame', 'purple') + '</div></div>' +
-    '<div class="rowbuttons">' + activeChips + '</div><div class="spaced">' + bonusSummary + '</div>' + tabs + '</section>';
+    '<div class="rowbuttons">' + activeChips + '</div>' +
+    (queuedNames.length ? '<p role="status">Thay đổi sau trận: ' + queuedNames.join(' · ') + '</p>' : '') +
+    '<div class="spaced">' + bonusSummary + '</div>' + tabs + '</section>';
 
   return head + '<div class="spaced">' + renderCompTab(c, comp, syns, tab) + '</div>';
 }
@@ -97,7 +112,7 @@ function renderCompTab(c, comp, syns, tab) {
           '<div class="comp-stats"><span>HP ' + formatN(ps.hp) + '</span><span>ATK ' + formatN(ps.atk) + '</span><span>DEF ' + formatN(ps.def) + '</span><span>SPD ' + ps.speed + '</span></div>' +
           '<div class="metricrow"><small>Tu vi linh thú</small><small>' + formatN(p.qi) + ' / ' + formatN(targetQi) + '</small></div>' + meter(p.qi, targetQi, 'jade') +
           '<div class="rowbuttons spaced">' +
-          action('comp:petDeploy:' + sp.id, isActive ? 'Đang xuất chiến' : 'Xuất chiến', 'swords', isActive ? 'btn amber' : 'btn primary') +
+          action('comp:petDeploy:' + sp.id, pendingDeployment(c, 'petDeploy', sp.id, isActive, isActive ? 'Đang xuất chiến' : 'Xuất chiến'), 'swords', isActive ? 'btn amber' : 'btn primary') +
           action('comp:petTrain:' + sp.id, 'Bồi dưỡng (' + trainCost + ' LT)', 'lotus', 'btn secondary', dis(p.level >= 60 || BigInt(c.stones) < BigInt(trainCost))) +
           action('comp:petBreak:' + sp.id, 'Đột phá (' + breakStones + ' LT, ' + breakCores + ' YĐ)', 'sparkle', 'btn secondary', dis(p.realm >= 10 || p.level < needLv || BigInt(c.stones) < BigInt(breakStones) || (c.inventory.beastCore || 0) < breakCores)) +
           action('comp:petRarity:' + sp.id, 'Nâng phẩm (' + rarStones + ' LT, ' + rarCores + ' YĐ)', 'crown', 'btn secondary', dis(p.rarity >= 9 || BigInt(c.stones) < BigInt(rarStones) || (c.inventory.beastCore || 0) < rarCores)) +
@@ -150,7 +165,7 @@ function renderCompTab(c, comp, syns, tab) {
           '<small>' + RARITIES[pp.rarity] + ' · Tiến giai Bậc ' + pp.tier + '/10 · Cấp ' + pp.level + '/60</small></div></div>' +
           '<div class="comp-stats"><span>HP ' + formatN(ps.hp) + '</span><span>ATK ' + formatN(ps.atk) + '</span><span>DEF ' + formatN(ps.def) + '</span><span>SPD ' + ps.speed + '</span></div>' +
           '<div class="rowbuttons spaced">' +
-          action('comp:puppetDeploy:' + sp.id, isActive ? 'Đang xuất chiến' : 'Xuất chiến', 'swords', isActive ? 'btn amber' : 'btn primary') +
+          action('comp:puppetDeploy:' + sp.id, pendingDeployment(c, 'puppetDeploy', sp.id, isActive, isActive ? 'Đang xuất chiến' : 'Xuất chiến'), 'swords', isActive ? 'btn amber' : 'btn primary') +
           action('comp:puppetTrain:' + sp.id, 'Nâng cấp (' + trStones + ' LT, ' + trMats + ' Đá)', 'hammer', 'btn secondary', dis(pp.level >= 60 || BigInt(c.stones) < BigInt(trStones) || (c.inventory.mat01 || 0) < trMats)) +
           action('comp:puppetTier:' + sp.id, 'Tiến giai (' + tierStones + ' LT, ' + tierMats + ' Đá)', 'sparkle', 'btn secondary', dis(pp.tier >= 10 || BigInt(c.stones) < BigInt(tierStones) || (c.inventory.mat01 || 0) < tierMats)) +
           action('comp:puppetRarity:' + sp.id, 'Nâng phẩm (' + rarStones + ' LT, ' + rarMat20 + ' HT)', 'crown', 'btn secondary', dis(pp.rarity >= 9 || BigInt(c.stones) < BigInt(rarStones) || (c.inventory.mat20 || 0) < rarMat20)) +
@@ -184,7 +199,7 @@ function renderCompTab(c, comp, syns, tab) {
           '<p class="muted">' + esc(fm.desc) + '</p>' +
           '<div class="rowbuttons spaced">' +
           (!lv ? action('comp:formUnlock:' + fm.id, c.stage >= fm.minStage ? 'Lĩnh ngộ (' + fm.cost + ' LT)' : 'Cần ' + STAGES[fm.minStage].title, 'formation', 'btn primary', dis(c.stage < fm.minStage || BigInt(c.stones) < BigInt(fm.cost))) :
-            action('comp:formDeploy:' + fm.id, isActive ? 'Đang bày trận' : 'Bày trận', 'formation', isActive ? 'btn amber' : 'btn primary') +
+            action('comp:formDeploy:' + fm.id, pendingDeployment(c, 'formDeploy', fm.id, isActive, isActive ? 'Đang bày trận' : 'Bày trận'), 'formation', isActive ? 'btn amber' : 'btn primary') +
             action('comp:formUpgrade:' + fm.id, 'Nâng cấp (' + upStones + ' LT, ' + upMats + ' Đá)', 'sparkle', 'btn secondary', dis(lv >= 10 || BigInt(c.stones) < BigInt(upStones) || (c.inventory.mat01 || 0) < upMats))) +
           '</div></article>';
       }).join('') + '</div>';
@@ -214,7 +229,7 @@ function renderCompTab(c, comp, syns, tab) {
           '<small>Tầng ' + st.level + '/30 · Thức tỉnh Bậc ' + st.awaken + '/5 · Khế ước ' + st.bond + '%</small></div></div>' +
           '<p class="muted">' + esc(art.desc) + ' · Kỹ năng: <b>' + art.skillName + '</b></p>' +
           '<div class="rowbuttons spaced">' +
-          action('comp:artDeploy:' + art.id, isActive ? 'Đang kích hoạt' : 'Kích hoạt', 'natal', isActive ? 'btn amber' : 'btn primary') +
+          action('comp:artDeploy:' + art.id, pendingDeployment(c, 'artDeploy', art.id, isActive, isActive ? 'Đang kích hoạt' : 'Kích hoạt'), 'natal', isActive ? 'btn amber' : 'btn primary') +
           action('comp:artRefine:' + art.id, 'Ôn dưỡng (' + refStones + ' LT, ' + refMats + ' Đá)', 'flame', 'btn secondary', dis(st.level >= 30 || BigInt(c.stones) < BigInt(refStones) || (c.inventory.mat01 || 0) < refMats)) +
           action('comp:artAwaken:' + art.id, 'Thức tỉnh (' + awkStones + ' LT, ' + awkEss + ' TKĐ)', 'crown', 'btn secondary', dis(st.awaken >= 5 || BigInt(c.stones) < BigInt(awkStones) || (c.inventory.essence || 0) < awkEss)) +
           '</div></article>';

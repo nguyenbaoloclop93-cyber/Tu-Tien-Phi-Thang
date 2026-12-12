@@ -1,4 +1,4 @@
-> **Production** chạy tại [tutienphithang.coralwatermelon256.chatgpt.site](https://tutienphithang.coralwatermelon256.chatgpt.site/). Công việc của chương Chiến Đấu Vô Hạn – Vạn Vật Khai Linh nằm trên `development/ttpt-combat-expansion-001`. Xem [registry phát hành](docs/PROJECT_REGISTRY.json) và [quy trình V2](docs/ttpt-combat-expansion-001/final-remediation.md). Các phiên bản bên dưới là lịch sử.
+> **Production** chỉ phục vụ tại [tutienphithang.coralwatermelon256.chatgpt.site](https://tutienphithang.coralwatermelon256.chatgpt.site/). Chương Chiến Đấu Vô Hạn – Vạn Vật Khai Linh được phát triển trên `development/ttpt-combat-expansion-001`. [Registry](docs/PROJECT_REGISTRY.json) · [Hướng dẫn phát hành](docs/SINGLE_SITE_RELEASE.md) · [Checkpoint](docs/SITES_CHECKPOINT.json). Các phiên bản bên dưới thuộc lịch sử.
 
 # Tu Tiên Phi Thăng
 

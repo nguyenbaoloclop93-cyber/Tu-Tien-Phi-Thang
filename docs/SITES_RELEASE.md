@@ -1,5 +1,7 @@
 # Tu Tiên Phi Thăng V0.4.10 — Thiên Cơ Đồng Hành
 
+> Hồ sơ lịch sử của V0.4.10. Quy trình hiện hành nằm trong [Hướng dẫn phát hành một Site](SINGLE_SITE_RELEASE.md).
+
 ## Đích phát hành và nguồn
 
 Phát triển tiếp từ Site hiện tại theo yêu cầu ngày 10/12/2026. Giữ URL https://tu-tien-phi-thang.coralwatermelon256.chatgpt.site/ và project `appgprj_6b16d2f442848191a03bbc824679735d`. Mốc Site version 7 là `cfdb7b8867e99b08e02e61bdef3aeb686edddf4d`, checkpoint `d3e9eb483a569e58e06f41eea6ae179d12cf404b`.

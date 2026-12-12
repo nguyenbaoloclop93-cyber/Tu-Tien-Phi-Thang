@@ -1,4 +1,4 @@
-> **Mốc phát triển hiện tại — 10/12/2026:** phát triển từ ChatGPT Site, tích hợp tính năng Beta trên nền v0.4.9 theo yêu cầu chủ dự án. Đọc [hướng dẫn làm việc](AGENTS.md), [đối chiếu Beta](docs/SITES_BETA_COMPARISON.md) và checkpoint Sites mới nhất. Nội dung các phiên bản bên dưới là lịch sử.
+> **Phát triển hiện tại.** Chương Chiến Đấu Vô Hạn – Vạn Vật Khai Linh dùng nhánh `development/ttpt-combat-expansion-001`. [Checkpoint](docs/SITES_CHECKPOINT.json) · [Hướng dẫn phát hành](docs/SINGLE_SITE_RELEASE.md). Các kết quả bên dưới thuộc lịch sử.
 
 # Tu Tiên Phi Thăng · Điểm tiếp tục
 

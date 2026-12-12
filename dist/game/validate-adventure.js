@@ -89,7 +89,7 @@ function validSquad(b,c){
 }
 export function validBattle(b,c){
  if(b?.monsterIdentity!==undefined&&(!expandedStorage()||!b.encounterProfile||!validMonsterIdentity(b.monsterIdentity,ENEMIES[b.id])))return false;
- if(b&&!validBattleCompanionSwitch(b))return false;
+ if(b&&!validBattleCompanionSwitch(b,c))return false;
  if(b?.manualControl!==undefined&&(!expandedStorage()||b.manualControl!==true||!b.receipt||b.farming))return false;
  if(b?.manualCommand!==undefined){
   if(b.manualControl!==true||typeof b.manualCommand!=='string')return false;

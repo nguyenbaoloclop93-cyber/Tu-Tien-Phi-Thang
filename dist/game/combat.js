@@ -25,7 +25,7 @@ import {battleDiscovery,useRitualPill} from './dao-time.js';
 import {STAGES,ROOTS,difficulty} from './data.js';
 import {AREAS,ENEMIES} from './world.js';
 import {SPIRITS} from './systems.js';
-import {BEAST_SPECIES,PUPPET_SPECIES,BATTLE_FORMATIONS,NATAL_ARTIFACTS,battleCompanion,applyBattleCompanion} from './companions.js';
+import {BEAST_SPECIES,PUPPET_SPECIES,BATTLE_FORMATIONS,NATAL_ARTIFACTS,battleCompanion,applyBattleCompanion,settleCompanionSelection} from './companions.js';
 import {synergyBonuses} from './synergy.js';
 import {syncCodex} from './codex.js';
 import {trackMission} from './missions.js';
@@ -524,6 +524,7 @@ function finish(c,result,t){const b=c.battle;if(!b?.model)return;if(b.simulation
  recordHuntJournal(c,b,j.lastFight);
  recordBattleResult(c);
  settleChallenges(c,t);
+ if(b.companionAfterBattle){settleCompanionSelection(c,b,t);normalizeVitals(c);}
 }
 export function retreat(c,t){if(!c.battle)return;stopFarm(c,'Chủ động rút lui',t);if(!c.battle.model){log(c,'combat','Rút lui khỏi trận Khởi Nguyên.',t);c.battle=null}else finish(c,'retreat',t)}
 export function startFarm(c,t){const j=c.journey,f=j.farm;if(c.trades?.mine||c.trades?.queue.some(z=>z.mode==='active'&&['QUEUED','RUNNING'].includes(z.status))||c.dao?.study||f.active||c.battle||!hasBattleLootRoom(c))throw Error('Chưa thể bắt đầu phiên săn.');f.active=true;f.wait=0;f.session=session();log(c,'combat','Bắt đầu săn liên tục tại '+AREAS[j.area].name+'.',t)}

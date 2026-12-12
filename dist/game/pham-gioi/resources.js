@@ -9,7 +9,7 @@ import {RECIPES,preview,enqueueJob,queueAction} from '../trades/production.js';
 import {offerList,quote as marketQuote,trade,saleTotal,openOrders,orderQuote,deliver,claimAuction} from '../trades/market.js';
 import {deposits,stockNode,startGather,fieldAction,finishGather,plantAge} from '../trades/land.js';
 import {unit} from '../trades/state.js';
-import {domicileView,domicileUpgradeInfo,upgradeDomicile,domicileHarvestInfo,harvestDomicile} from '../optimization/domicile.js';
+import {canManageDomicile,domicileView,domicileUpgradeInfo,upgradeDomicile,domicileHarvestInfo,harvestDomicile} from '../optimization/domicile.js';
 import {claimCompanionExpedition} from '../optimization/adapter.js';
 import {requirePeace} from '../optimization/resources.js';
 import {reconcileState,decimal,integer,validTime,dayAt} from '../optimization/state.js';
@@ -20,6 +20,7 @@ import {advanceInfo} from '../engine.js';
 import {syncAutomationLedger} from '../optimization/budget.js';
 import {validTrades} from '../trades/validate.js';
 import {economicFrame,recordEconomicTransition,validEconomicObservation,economyAuditView,enableEconomyObservation} from './economy-observations.js';
+import {expandedStorage} from '../../scope.js';
 
 const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o||{},k);
 const object=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
@@ -282,7 +283,11 @@ export function buildingPlan(c,requests){
    if(req.kind==='domicile'){const q=domicileUpgradeInfo(w,req.id);if(!q.available){blocked.push({id:req.id,reason:q.reason});break;}price=q.cost.stones;mats=q.cost.materials;}
    else{price=CAVE_CHAMBERS[req.id].baseCost*(old+1);mats=old>=3?{mat01:old-2}:{};}
    const reason=resourceCostReason(w,String(price),mats);if(reason){blocked.push({id:req.id,reason});break;}
-   try{requirePeace(d);if(req.kind==='domicile')upgradeDomicile(d,req.id,old,c.lastAt);else performSystem(d,'caveUpgrade',req.id,c.lastAt);}catch(e){blocked.push({id:req.id,reason:e.message});break;}
+   try{
+    if(!expandedStorage()||!canManageDomicile(d))requirePeace(d);
+    if(req.kind==='domicile')upgradeDomicile(d,req.id,old,c.lastAt);
+    else performSystem(d,'caveUpgrade',req.id,c.lastAt);
+   }catch(e){blocked.push({id:req.id,reason:e.message});break;}
    reconcileState(w,d);steps.push({kind:req.kind,id:req.id,from:old,to:old+1,stones:String(price),items:mats});stones+=BigInt(price);for(const [id,n] of Object.entries(mats))items[id]=(items[id]||0)+n;
   }
  }

@@ -2,6 +2,8 @@
 import http from 'node:http';
 import fs from 'node:fs/promises';import path from 'node:path';
 const args=process.argv.slice(2),portIdx=args.indexOf('--port'),port=Number(process.env.PORT||(portIdx!==-1?args[portIdx+1]:undefined))||3000;
+const hostIdx=args.indexOf('--host'),host=hostIdx===-1?'0.0.0.0':args[hostIdx+1];
+if(!host)throw Error('Missing --host address.');
 const mime={'.js':'text/javascript','.json':'application/json','.css':'text/css','.html':'text/html','.webmanifest':'application/manifest+json','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.svg':'image/svg+xml','.woff':'font/woff','.txt':'text/plain'};
 http.createServer(async(req,res)=>{
  const u=new URL(req.url,'http://localhost'),key=u.pathname==='/'?'index.html':decodeURIComponent(u.pathname.slice(1));
@@ -13,4 +15,4 @@ http.createServer(async(req,res)=>{
  const file=path.resolve('dist',key);
  if(!file.startsWith(path.resolve('dist')+'/')||key.startsWith('server/')||key.includes('..')){res.writeHead(404);res.end();return}
  try{const data=await fs.readFile(file);res.writeHead(200,{'Content-Type':mime[path.extname(file)]||'application/octet-stream','Cache-Control':'no-store'});res.end(data)}catch{res.writeHead(404);res.end()}
-}).listen(port,'0.0.0.0',()=>console.log('Listening on http://0.0.0.0:'+port));
+}).listen(port,host,()=>console.log('Listening on port '+port+' at '+host));

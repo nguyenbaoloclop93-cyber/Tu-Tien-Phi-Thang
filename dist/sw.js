@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-dev-ttpt-final-long-balance';
+const RELEASE = '0.4.27-dev-combat-expansion-final';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",

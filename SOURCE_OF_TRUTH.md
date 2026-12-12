@@ -7,11 +7,11 @@
 - Bản đang chạy: `0.4.27-site-action-dots`, native Site version 8
 - Save version: 8 · IndexedDB: 3 · Optimization: 6
 - Commit nguồn Site: `9c51d32a83624b9be7de03e402e410d377c9bde8`
-- Site có dấu gạch nối là kho lưu trữ đóng băng. [Registry](docs/PROJECT_REGISTRY.json)
+- Đích phát hành hoạt động duy nhất nằm trong [Registry](docs/PROJECT_REGISTRY.json). [Hướng dẫn phát hành](docs/SINGLE_SITE_RELEASE.md) ghi điều kiện nghiệm thu và rollback.
 
 ## Quy ước phát triển
 
-- Nhánh `development/ttpt-combat-expansion-001` là nguồn đang thực hiện chỉ thị phát hành V2. `main` giữ nguồn R22 đối chứng và bản cho Google AI Studio.
+- Nhánh `development/ttpt-combat-expansion-001` là nguồn chương Chiến Đấu Vô Hạn – Vạn Vật Khai Linh. `main` giữ nguồn R22 đối chứng và bản cho Google AI Studio.
 - Giữ nguyên URL Site, tên IndexedDB, tên kho và mã ô nhân vật để không tách dữ liệu đã lưu.
 - Mọi thay đổi schema phải có migration, fixture hồi quy và kiểm tra dữ liệu R19/R22 trước khi phát hành.
 - Không đưa dữ liệu nhân vật thật, token truy cập hoặc thông tin đăng nhập vào kho.

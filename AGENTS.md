@@ -2,7 +2,7 @@
 
 ## Nguồn làm việc hiện tại
 
-Theo chỉ thị V2, đích Production duy nhất là Site `appgprj_6b1b872c93f8819185837b626d06c0b8` có hostname `tutienphithang.coralwatermelon256.chatgpt.site`. Cây nguồn phát triển là `development/ttpt-combat-expansion-001`. Đối chiếu cả manifest native và danh tính Sites trước khi ghi. Đích có dấu gạch nối đã đóng băng. [Registry và hướng dẫn](docs/ttpt-combat-expansion-001/final-remediation.md).
+Theo chỉ thị phát hành cuối cùng, đích Production duy nhất là Site `appgprj_6b1b872c93f8819185837b626d06c0b8` có hostname `tutienphithang.coralwatermelon256.chatgpt.site`. Cây nguồn phát triển là `development/ttpt-combat-expansion-001`. Đối chiếu manifest native, danh tính Sites và checkpoint đang chạy trước khi ghi. [Registry](docs/PROJECT_REGISTRY.json) · [Hướng dẫn](docs/SINGLE_SITE_RELEASE.md).
 
 Mốc trước tích hợp Beta là Site version 7, mã phát hành `cfdb7b8867e99b08e02e61bdef3aeb686edddf4d`, checkpoint `d3e9eb483a569e58e06f41eea6ae179d12cf404b`. Beta đối chiếu là deployment `dpl_2TxbW8q15xcKbtjhcf5Msb4rE8vR`, commit `a69dd2daa50a2fb6d41175583e40cd285f788cd6`. Luôn xác minh nguồn đang chạy trước khi dùng một nhánh hoặc tên phiên bản làm bằng chứng.
 
@@ -26,8 +26,8 @@ Mốc trước tích hợp Beta là Site version 7, mã phát hành `cfdb7b8867e
 
 Trên nhánh `development/ttpt-combat-expansion-001`, chủ dự án duyệt đột phá thủ công có biên nhận trong trận model 2, kể cả trận đã lưu từ R22. Giữ nguyên oracle Beta cho đột phá tự động và cổng khảo nghiệm. Bản sửa chỉ áp dụng trên nhánh phát triển theo Master Prompt hiện tại. Xem `docs/TTPT_COMBAT_EXPANSION_001.md`.
 
-Chạy kiểm thử trọng điểm trước, `npm test` và `npm run build` cho bản tích hợp. Kiểm chứng giao diện bằng preview Sites và nhân vật QA. Bộ thử IndexedDB nằm ngoài `dist` và chỉ được phục vụ ở preview. Không đóng gói dữ liệu QA.
+Chạy kiểm thử trọng điểm trước, `npm test` và `npm run build` cho bản tích hợp. Kiểm chứng giao diện và PWA bằng nhân vật QA trong môi trường cục bộ hoặc Preview riêng tư của đúng dự án hiện hành. Bộ thử IndexedDB nằm ngoài `dist`. Không đóng gói dữ liệu QA.
 
 Giữ adapter đăng nhập Sites trong `server/access.js`, cấu hình Worker và project ID. Đổi release ID đồng bộ trong boot, service worker, HTML và release metadata; cập nhật danh sách cache khi có tài nguyên mới. Đóng gói từ commit thực sự được đẩy lên kho Site rồi save/deploy bằng Sites. Ghi SHA, version, deployment và kết quả thật vào checkpoint.
 
-Không gán chứng cứ QA của Beta cho bản tích hợp. Không tuyên bố phần trăm tăng tốc nếu chưa có phép đo so sánh tương ứng. Các báo cáo cũ nói CURRENT hoặc Sites chỉ ở v0.4.0 là lịch sử; chỉ dẫn hiện tại trong tài liệu này và checkpoint mới hơn được ưu tiên.
+Gắn bằng chứng QA với commit và runtime thực tế. Chỉ phát hành khi Gate A–G đạt và dùng đúng Site trong registry. Các báo cáo theo phiên bản cũ thuộc hồ sơ lịch sử.

@@ -1,6 +1,6 @@
 import {GEAR,GOODS,EQUIP_SLOTS,LEGACY_EQUIP_SLOTS} from './items.js';
 import {STAGES,ITEMS,qiN} from './data.js';
-import {stats,power} from './stats.js';
+import {stats,power,refreshBattlePlayer} from './stats.js';
 import {rng,log,addQi,BALANCE} from './adventure.js';
 import {makeGear,availableGear,addStack,findGear} from './equipment.js';
 import {masterBonus} from './site-master/stat-runtime.js';
@@ -382,6 +382,7 @@ export function performSystem(c,op,arg='',now=Date.now()){
    if(mats>0)take(c,'mat01',mats);
    c.stones=String(BigInt(c.stones)-BigInt(stones));
    s.cave.chambers[arg]=lv+1;
+   refreshBattlePlayer(c,now);
    const msg='Nâng cấp '+ch.name+' lên Cấp '+(lv+1)+'.';
    log(c,'system',msg,now);
    return msg;

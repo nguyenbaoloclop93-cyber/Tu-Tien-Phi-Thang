@@ -63,3 +63,30 @@ test('a world boss uses one saved daily entitlement and one mechanical boss mark
  advance(read,T+3600000);
  assert.equal(read.journey.gear.filter(g=>g.bossMark?.role==='world').length,1);
 });
+
+for(const [area,role] of [['village','minor'],['battlefield','major'],['village','hidden']]){
+ test('an exclusive '+role+' mark stays single across two victories and reload',()=>{
+  const c=fixture(area,'normal'),id=AREAS[area][role==='hidden'?'hidden':'boss'],mark=BOSS_MARKS[role];
+  let firstReceipt;
+  for(let attempt=0;attempt<2;attempt++){
+   const now=c.journey.bosses[id]?.next??T;
+   if(role==='hidden')c.journey.hidden[area]=true;
+   c.hp=stats(c).hp;c.journey.mp=stats(c).mana;
+   startBattle(c,id,now);
+   assert.equal(c.battle.monsterIdentity.role,role);
+   c.battle.e.hp=1;
+   for(let i=0;c.battle&&i<20;i++){
+    const b=c.battle;
+    battleSlice(c,Math.min(b.nextP,b.nextE,b.nextPulse)-b.elapsed,now+b.elapsed);
+   }
+   assert.equal(c.journey.lastFight?.result,'win');
+   firstReceipt??=c.journey.lastFight.receipt;
+   const marked=c.journey.gear.filter(g=>g.bossMark?.role===role);
+   assert.equal(marked.length,1);
+   const ordinary={...marked[0]};delete ordinary.bossMark;
+   assert.ok(Math.abs(gearValues(marked[0])[mark.stat]-(gearValues(ordinary)[mark.stat]||0)-mark.value)<.000001);
+   assert.equal(c.journey.bossMarkClaims[role],firstReceipt);
+   assert.deepEqual(readSave(JSON.parse(JSON.stringify(c))),c);
+  }
+ });
+}
