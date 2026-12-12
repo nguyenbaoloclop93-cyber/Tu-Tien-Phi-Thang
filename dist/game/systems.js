@@ -5,6 +5,7 @@ import {rng,log,addQi,BALANCE} from './adventure.js';
 import {makeGear,availableGear,addStack,findGear} from './equipment.js';
 import {masterBonus} from './site-master/stat-runtime.js';
 import {take} from './trades/state.js';
+import {bagEnabled,PENDING_LOOT_LIMIT} from './bag-space.js';
 
 const own=(o,k)=>typeof k==='string'&&Object.hasOwn(o,k);
 const obj=v=>!!v&&typeof v==='object'&&!Array.isArray(v);
@@ -233,6 +234,11 @@ export function tickSystems(c,ms,now=c.lastAt){
  }
 }
 
+export function expeditionClaimCount(c){
+ const ready=c.systems?.expedition?.readyChests??0;
+ return bagEnabled(c)?Math.min(ready,PENDING_LOOT_LIMIT):ready;
+}
+
 export function performSystem(c,op,arg='',now=Date.now()){
  const s=ensureSystems(c);
  switch(op){
@@ -329,8 +335,8 @@ export function performSystem(c,op,arg='',now=Date.now()){
   }
   case 'expClaim':{
    if(s.expedition.readyChests<=0)throw Error('Chưa có rương Bí Cảnh để mở.');
-   const n=s.expedition.readyChests;
-   s.expedition.readyChests=0;
+   const n=expeditionClaimCount(c),expanded=bagEnabled(c);
+   s.expedition.readyChests-=n;
    const mult=1+Math.floor(c.stage/5);
    const stones=n*28*mult;
    const mats=n*3;
@@ -341,7 +347,7 @@ export function performSystem(c,op,arg='',now=Date.now()){
    addStack(c,'herb',n,'Rương Bí Cảnh',now);
    let gearCount=0;
    const eligible=Object.values(GEAR).filter(g=>g.stage<=c.stage);
-   for(let i=0;i<n&&availableGear(c)>0&&eligible.length;i++){
+   for(let i=0;i<n&&eligible.length&&(expanded||availableGear(c)>0);i++){
     const pick=eligible[Math.floor(rng(c)*eligible.length)];
     const rarity=rng(c)<.25?2:1;
     makeGear(c,pick.id,rarity,'Bí Cảnh',now);

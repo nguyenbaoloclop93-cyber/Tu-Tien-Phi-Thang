@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
 import {bindAccount} from '../dist/scope.js';
-import {createCharacter} from '../dist/game/engine.js';
+import {advance,createCharacter} from '../dist/game/engine.js';
 import {readSave} from '../dist/game/storage.js';
 import {settleSlot} from '../dist/game/settle.js';
 import {BALANCE} from '../dist/game/adventure.js';
@@ -9,6 +9,7 @@ import {availableGear,buy,makeGear} from '../dist/game/equipment.js';
 import {give} from '../dist/game/trades/state.js';
 import {deposits,startGather} from '../dist/game/trades/land.js';
 import {rewardFrame,settleRewardOverflow} from '../dist/game/reward-settlement.js';
+import {expeditionClaimCount,performSystem} from '../dist/game/systems.js';
 import {bagCapacity,bagOccupancy,bagQuote,claimPendingLoot,deferredLoot,enrollBag,expandBag,initializeNewExpandedBag,parkLoot,pendingLoot,PENDING_LOOT_LIMIT,stackLimit,stackLotCount} from '../dist/game/bag-space.js';
 
 Object.defineProperty(globalThis,'location',{configurable:true,value:{search:'?save=expansion'}});
@@ -120,4 +121,32 @@ test('the same offline settlement finishes an earned harvest once and pauses new
  assert.equal(c.trades.mine.left,left);
  assert.deepEqual(deferredLoot(c),journal);
  assert.equal(c.lastAt,T+30000);
+});
+
+test('a completed expedition keeps its exact chest equipment even when both inventory and waiting storage are full',()=>{
+ const c=fixture('expedition-full');
+ performSystem(c,'expStart','thanhSon',T);
+ advance(c,T+45000);
+ assert.equal(c.systems.expedition.readyChests,1);
+ fillBag(c);fillWaiting(c);
+ const openBag=structuredClone(c),oldGear=structuredClone(c.journey.gear);
+ openBag.journey.gear.length=0;
+ performSystem(openBag,'expClaim','',c.lastAt);
+ const before=rewardFrame(c);
+ performSystem(c,'expClaim','',c.lastAt);
+ settleRewardOverflow(c,before);
+ assert.equal(c.systems.expedition.readyChests,0);
+ assert.deepEqual(c.journey.gear,oldGear);
+ const [held]=deferredLoot(c).filter(row=>row.kind==='gear');
+ assert.deepEqual(held.gear,openBag.journey.gear[0]);
+ assert.equal(c.rng,openBag.rng);
+ assert.equal(c.stones,openBag.stones);
+ const loaded=readSave(JSON.parse(JSON.stringify(c)));
+ assert.throws(()=>performSystem(loaded,'expClaim','',loaded.lastAt),/Chưa có rương/);
+ loaded.journey.gear.pop();
+ claimPendingLoot(loaded,held.serial,true);
+ assert.deepEqual(loaded.journey.gear.at(-1),held.gear);
+ assert.throws(()=>claimPendingLoot(loaded,held.serial,true),/đã được nhận/);
+ loaded.systems.expedition.readyChests=PENDING_LOOT_LIMIT+1;
+ assert.equal(expeditionClaimCount(loaded),PENDING_LOOT_LIMIT);
 });

@@ -1,6 +1,6 @@
 import {
  SECTS,SECT_RANKS,EXPEDITIONS,CAVE_CHAMBERS,SPIRITS,TITLES,SEALS,
- getSystems,resonanceInfo,systemsBonuses,towerFoePower
+ getSystems,resonanceInfo,systemsBonuses,towerFoePower,expeditionClaimCount
 } from '../game/systems.js';
 import {STAGES,ITEMS,formatN,fmt,pct} from '../game/data.js';
 import {GOODS} from '../game/items.js';
@@ -101,7 +101,7 @@ function renderTab(c,s,tab){
    const act=s.expedition.active;
    return '<section class="panel"><h2>Bí Cảnh Thám Hiểm Độc Lập</h2><p>Phân thân tự động thám hiểm Bí Cảnh ngay cả khi đang chiến đấu, săn quái, bế quan hoặc ngoại tuyến.</p>'+
     '<div class="rowbuttons spaced">'+pill('Đã xong: '+s.expedition.completed+' lượt','compass','jade')+pill('Rương chờ mở: '+s.expedition.readyChests,'bag','gold')+
-    (s.expedition.readyChests>0?action('sys:expClaim','Mở '+s.expedition.readyChests+' Rương Bí Cảnh','sparkle','btn primary'):'')+'</div>'+
+    (s.expedition.readyChests>0?action('sys:expClaim','Mở '+expeditionClaimCount(c)+' Rương Bí Cảnh','sparkle','btn primary'):'')+'</div>'+
     (act?'<div class="spaced"><b>Đang thám hiểm: '+EXPEDITIONS[act.tier].name+'</b><small class="muted"> · Còn '+Math.ceil(act.left/1000)+' giây</small>'+meter(act.ms-act.left,act.ms,'jade')+'</div>':'')+
     '</section><div class="twogrid spaced">'+
     Object.values(EXPEDITIONS).map(r=>{

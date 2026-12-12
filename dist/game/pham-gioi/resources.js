@@ -14,7 +14,7 @@ import {claimCompanionExpedition} from '../optimization/adapter.js';
 import {requirePeace} from '../optimization/resources.js';
 import {reconcileState,decimal,integer,validTime,dayAt} from '../optimization/state.js';
 import {stats,power,normalizeVitals} from '../stats.js';
-import {performSystem,CAVE_CHAMBERS,SECTS,SPIRITS,SEALS,TITLES,EXPEDITIONS,resonanceInfo} from '../systems.js';
+import {performSystem,CAVE_CHAMBERS,SECTS,SPIRITS,SEALS,TITLES,EXPEDITIONS,resonanceInfo,expeditionClaimCount} from '../systems.js';
 import {trackMission} from '../missions.js';
 import {advanceInfo} from '../engine.js';
 import {syncAutomationLedger} from '../optimization/budget.js';
@@ -366,7 +366,7 @@ function daoPrice(c,request,now){
  if(request.op==='towerChallenge'){const floor=s.tower.floor+1;received.mat01=1+Math.floor(floor/3);if(floor%5===0){received.essence=1;received.hpPill=2;}}
  if(request.op==='towerSweep')received.mat01=Math.max(1,Math.floor(s.tower.best/2));
  if(request.op==='sectBuy')received[request.arg]=({hpPill:2,mpPill:2,mat01:3,essence:1,insightStone:1})[request.arg]||0;
- if(request.op==='expClaim'){const n=s.expedition.readyChests;received.mat01=n*3;received.herb=n;gearCount=n;}
+ if(request.op==='expClaim'){const n=expeditionClaimCount(c);received.mat01=n*3;received.herb=n;gearCount=n;}
  for(const [id,n] of Object.entries(received))need((c.inventory[id]||0)+n<=999999999,'Ngăn '+(GOODS[id]?.name||id)+' thiếu chỗ; phần thưởng chưa được nhận.');
  if(gearCount)need(availableGear(c)>=gearCount,'Túi trang bị thiếu chỗ cho rương bí cảnh; rương vẫn giữ nguyên.');
  const result=performSystem(w,request.op,request.arg,now);normalizeVitals(w);
