@@ -1,4 +1,5 @@
-> **Phát triển hiện tại.** Chương Chiến Đấu Vô Hạn – Vạn Vật Khai Linh dùng nhánh `development/ttpt-combat-expansion-001`. [Checkpoint](docs/SITES_CHECKPOINT.json) · [Hướng dẫn phát hành](docs/SINGLE_SITE_RELEASE.md). Các kết quả bên dưới thuộc lịch sử.
+> **Đã phát hành 0.4.28** trên [Site chính thức](https://tutienphithang.coralwatermelon256.chatgpt.site/). [Báo cáo](docs/ttpt-combat-expansion-001/official-release-verification.md) · [Checkpoint](docs/SITES_CHECKPOINT.json) · [Hướng dẫn phát hành](docs/SINGLE_SITE_RELEASE.md). Các kết quả bên dưới thuộc lịch sử.
+
 
 # Tu Tiên Phi Thăng · Điểm tiếp tục
 

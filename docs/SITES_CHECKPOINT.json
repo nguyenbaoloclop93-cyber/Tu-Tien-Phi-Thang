@@ -11,6 +11,38 @@
   "production": {
     "url": "https://tutienphithang.coralwatermelon256.chatgpt.site/",
     "project_id": "appgprj_6b1b872c93f8819185837b626d06c0b8",
+    "site_version": 9,
+    "application_version": "0.4.28",
+    "release_id": "0.4.28-site-combat-expansion",
+    "source_sha": "8fa058c3c2a710f5df329b9c93a4091ab7c27afd",
+    "runtime_sha256": "fe1b822689bc601a8fa784a54e13ae23da726e5e9e8d1b4b3bcfc0e0b06f69a9",
+    "saved_version_id": "appgprj_6b1b872c93f8819185837b626d06c0b8~appgver_838c1b26441c8191a4bea025885b81a5",
+    "deployment_id": "appgdep_6b1cb82086b081918a43a16abddfc936",
+    "archive_sha256": "06dfcc1906d61a5ad8e5d692bdbc2bccdfaf276aa384bc028277ca12cac07f00",
+    "worker_sha256": "4c3c8f37ae41dda8e6d4aef09e17321e8bb8cead3fe3f261fb083854451718d1",
+    "github_source_sha": "8853082e44d48c669dac0fa9f3c9c8edf6bcd2c4",
+    "git_tree": "f136e84de15bfcf2b8d006715cb091a5a7a5b37d",
+    "deployment_updated_at": "2026-12-12T02:57:52.801479+00:00",
+    "status": "published_and_live_verified",
+    "files_verified": 685,
+    "release_json_verified": true,
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6
+  },
+  "development": {
+    "release_id": "0.4.28-site-combat-expansion",
+    "status": "released",
+    "runtime_source_sha": "8853082e44d48c669dac0fa9f3c9c8edf6bcd2c4",
+    "runtime_sha256": "fe1b822689bc601a8fa784a54e13ae23da726e5e9e8d1b4b3bcfc0e0b06f69a9",
+    "github_ci_run": 48921869289,
+    "github_ci_result": "success",
+    "verification": "ttpt-combat-expansion-001/official-release-verification.md"
+  },
+  "history": "ttpt-combat-expansion-001/release-history.json",
+  "rollback": {
+    "url": "https://tutienphithang.coralwatermelon256.chatgpt.site/",
+    "project_id": "appgprj_6b1b872c93f8819185837b626d06c0b8",
     "site_version": 8,
     "release_id": "0.4.27-site-action-dots",
     "source_sha": "9c51d32a83624b9be7de03e402e410d377c9bde8",
@@ -21,17 +53,15 @@
     "files_verified": 677,
     "save_version": 8,
     "database_version": 3,
-    "optimization_version": 6
+    "optimization_version": 6,
+    "archive_sha256": "b37d7e965d70972570f8e9382b37568ae3568dc3cbafbbd245e174b504168ad6"
   },
-  "development": {
-    "release_id": "0.4.27-dev-combat-expansion-final-r3",
-    "planned_production_version": "0.4.28",
-    "status": "development_candidate",
-    "runtime_source_sha": "d0e70b19f94bef3a4f0397b302870fe37e8fd72b",
-    "runtime_sha256": "fa669d949dcdda11717f2e22c38040a152fee54f291c364f67e0b5bfb6511cbc",
-    "github_ci_run": 48920096026,
-    "github_ci_result": "success",
-    "verification": "ttpt-combat-expansion-001/official-release-verification.md"
-  },
-  "history": "ttpt-combat-expansion-001/release-history.json"
+  "qa": {
+    "method": "verified_native_worker_local_chromium_and_live_public_runtime",
+    "native_preview_relay": "unavailable",
+    "physical_phone": "deferred_by_owner",
+    "live_signed_in_game_session": "not_tested",
+    "post_release_node": 65,
+    "evidence": "ttpt-combat-expansion-001/production-0.4.28.json"
+  }
 }

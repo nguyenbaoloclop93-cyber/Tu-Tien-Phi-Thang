@@ -1,0 +1,878 @@
+{
+  "production": {
+    "url": "https://tutienphithang.coralwatermelon256.chatgpt.site/",
+    "project_id": "appgprj_6b1b872c93f8819185837b626d06c0b8",
+    "site_version": 9,
+    "application_version": "0.4.28",
+    "release_id": "0.4.28-site-combat-expansion",
+    "source_sha": "8fa058c3c2a710f5df329b9c93a4091ab7c27afd",
+    "runtime_sha256": "fe1b822689bc601a8fa784a54e13ae23da726e5e9e8d1b4b3bcfc0e0b06f69a9",
+    "saved_version_id": "appgprj_6b1b872c93f8819185837b626d06c0b8~appgver_838c1b26441c8191a4bea025885b81a5",
+    "deployment_id": "appgdep_6b1cb82086b081918a43a16abddfc936",
+    "archive_sha256": "06dfcc1906d61a5ad8e5d692bdbc2bccdfaf276aa384bc028277ca12cac07f00",
+    "worker_sha256": "4c3c8f37ae41dda8e6d4aef09e17321e8bb8cead3fe3f261fb083854451718d1",
+    "github_source_sha": "8853082e44d48c669dac0fa9f3c9c8edf6bcd2c4",
+    "git_tree": "f136e84de15bfcf2b8d006715cb091a5a7a5b37d",
+    "deployment_updated_at": "2026-12-12T02:57:52.801479+00:00"
+  },
+  "rollback": {
+    "url": "https://tutienphithang.coralwatermelon256.chatgpt.site/",
+    "project_id": "appgprj_6b1b872c93f8819185837b626d06c0b8",
+    "site_version": 8,
+    "release_id": "0.4.27-site-action-dots",
+    "source_sha": "9c51d32a83624b9be7de03e402e410d377c9bde8",
+    "runtime_sha256": "0932435fbcbe069afdf3952ab209bacee95c317d482ec53f07a83a3144e5b18f",
+    "saved_version_id": "appgprj_6b1b872c93f8819185837b626d06c0b8~appgver_9774c5852ffc819183235752f0f7c375",
+    "deployment_id": "appgdep_6b1c242cdf2c8191bc3ca7570b826c6e",
+    "status": "published_and_live_verified",
+    "files_verified": 677,
+    "save_version": 8,
+    "database_version": 3,
+    "optimization_version": 6,
+    "archive_sha256": "b37d7e965d70972570f8e9382b37568ae3568dc3cbafbbd245e174b504168ad6"
+  },
+  "ci": {
+    "conclusion": "success",
+    "headSha": "8853082e44d48c669dac0fa9f3c9c8edf6bcd2c4",
+    "status": "completed",
+    "steps": [
+      [
+        "Set up job",
+        "success"
+      ],
+      [
+        "Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Run actions/setup-node@v4",
+        "success"
+      ],
+      [
+        "Install locked dependencies",
+        "success"
+      ],
+      [
+        "Source syntax and import checks",
+        "success"
+      ],
+      [
+        "Node regression",
+        "success"
+      ],
+      [
+        "Build production bundle",
+        "success"
+      ],
+      [
+        "Check build output",
+        "success"
+      ],
+      [
+        "Assert the single official target in the repository and build",
+        "success"
+      ],
+      [
+        "Verify generated Worker contracts",
+        "success"
+      ],
+      [
+        "Post Run actions/setup-node@v4",
+        "success"
+      ],
+      [
+        "Post Run actions/checkout@v4",
+        "success"
+      ],
+      [
+        "Complete job",
+        "success"
+      ]
+    ],
+    "url": "https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48921869289"
+  },
+  "worker": {
+    "status": "PASS",
+    "checkedAt": "2026-12-12T02:52:45.545Z",
+    "releaseId": "0.4.28-site-combat-expansion",
+    "applicationVersion": "0.4.28",
+    "runtimeSha256": "fe1b822689bc601a8fa784a54e13ae23da726e5e9e8d1b4b3bcfc0e0b06f69a9",
+    "generatedWorkerSha256": "4c3c8f37ae41dda8e6d4aef09e17321e8bb8cead3fe3f261fb083854451718d1",
+    "generatedWorkerBytes": 9517861,
+    "runtimeAssetsCompared": 686,
+    "staticHeadRequests": 687,
+    "precacheAssets": 251,
+    "lazyAssets": 433,
+    "lazyMasterRasters": 32,
+    "excludedRoutesChecked": 21,
+    "syntheticUsers": 2,
+    "distinctAccountScopes": true,
+    "networkRequests": 0,
+    "checkCount": 9056,
+    "checks": {
+      "manifest": 1379,
+      "assetBytesAndMime": 5488,
+      "staticHead": 2060,
+      "serviceWorker": 12,
+      "release": 8,
+      "identity": 32,
+      "routing": 34,
+      "excludedRoutes": 43
+    },
+    "scope": "Generated Worker responses invoked locally; excludes browser, deployment and live identity-provider verification."
+  },
+  "node": {
+    "total": 1893,
+    "pass": 1893,
+    "fail": 0,
+    "skipped": 0,
+    "log_sha256": "63433ced00bb58fa9e3d9718b9d1822cc237e70fea4e98f10a0b3eeb74ed47a6"
+  },
+  "catalog": {
+    "gear": 992,
+    "goods": 265,
+    "bossMarks": 4,
+    "verifiedDistinctGear": 710,
+    "byGroup": {
+      "character": 444,
+      "pet": 6,
+      "puppet": 6,
+      "spirit": 6,
+      "artifact": 4,
+      "formation": 4,
+      "profession": 240
+    },
+    "goodsNeedingUseReview": [
+      "egg_pet04_truc_thu",
+      "egg_pet04_thach_giap",
+      "egg_pet04_viem_ho",
+      "egg_pet04_tuyet_ha",
+      "egg_pet04_u_diep",
+      "egg_pet04_hai_quy",
+      "egg_pet04_kiem_ton",
+      "egg_pet04_loi_dieu",
+      "seed04",
+      "feed04",
+      "lens04",
+      "ink04",
+      "ore04_dai_ngoc",
+      "ref04_thanh_dai",
+      "tre04_thach_nhu",
+      "tre04_tuyen_tam",
+      "tre04_ngoc_tuy",
+      "tre04_long_huyet",
+      "tre04_thu_am",
+      "tre04_viem_tam",
+      "tre04_kim_mach",
+      "tre04_bang_phach",
+      "tre04_van_nhu",
+      "tre04_co_diep",
+      "tre04_u_anh",
+      "tre04_trieu_chau",
+      "tre04_san_ho",
+      "tre04_chien_can",
+      "tre04_dao_phien",
+      "tre04_loi_tuy",
+      "tre04_tinh_hach",
+      "tre04_tao_hoa",
+      "tre04_tang_van",
+      "tre04_co_dai",
+      "form04_tu_linh",
+      "form04_dinh_tam",
+      "form04_dia_lo",
+      "form04_thiet_vi",
+      "form04_moc_mach",
+      "form04_ngu_dang",
+      "form04_thien_tru",
+      "form04_xich_nha",
+      "form04_van_bo",
+      "form04_phan_anh",
+      "form04_quy_nguyen",
+      "form04_tham_ngoc",
+      "form04_bach_luyen",
+      "form04_hai_trieu",
+      "form04_tang_phong",
+      "form04_bat_dong",
+      "charm04_phi_nhan",
+      "charm04_thach_bi",
+      "charm04_hoi_xuan",
+      "charm04_tu_khi",
+      "charm04_thanh_than",
+      "charm04_tat_tuc",
+      "charm04_ngoc_thuan",
+      "charm04_thong_mach",
+      "charm04_on_lo",
+      "charm04_sinh_co",
+      "charm04_dinh_hon",
+      "charm04_tam_linh",
+      "charm04_kim_cuong",
+      "charm04_tu_duong",
+      "charm04_truong_tuc",
+      "charm04_huyen_tuong",
+      "beastCore",
+      "mat01",
+      "mat02",
+      "mat03",
+      "mat04",
+      "mat05",
+      "mat06",
+      "mat07",
+      "mat08",
+      "mat09",
+      "mat10",
+      "mat11",
+      "mat12",
+      "mat13",
+      "mat14",
+      "mat15",
+      "mat16",
+      "mat17",
+      "mat18",
+      "mat19",
+      "mat20",
+      "scrollPage",
+      "artPage",
+      "insightStone",
+      "rootEssence",
+      "bodyEssence",
+      "giftEssence",
+      "channelEssence",
+      "swordEssence",
+      "soulCrystal",
+      "bloodCrystal",
+      "elementCrystal",
+      "mindStone",
+      "legacySeal",
+      "ink",
+      "lotusSeed"
+    ]
+  },
+  "itemUses": {
+    "verified": 102,
+    "ids": [
+      "egg_pet04_truc_thu",
+      "egg_pet04_thach_giap",
+      "egg_pet04_viem_ho",
+      "egg_pet04_tuyet_ha",
+      "egg_pet04_u_diep",
+      "egg_pet04_hai_quy",
+      "egg_pet04_kiem_ton",
+      "egg_pet04_loi_dieu",
+      "form04_tu_linh",
+      "form04_dinh_tam",
+      "form04_dia_lo",
+      "form04_thiet_vi",
+      "form04_moc_mach",
+      "form04_ngu_dang",
+      "form04_thien_tru",
+      "form04_xich_nha",
+      "form04_van_bo",
+      "form04_phan_anh",
+      "form04_quy_nguyen",
+      "form04_tham_ngoc",
+      "form04_bach_luyen",
+      "form04_hai_trieu",
+      "form04_tang_phong",
+      "form04_bat_dong",
+      "charm04_phi_nhan",
+      "charm04_thach_bi",
+      "charm04_hoi_xuan",
+      "charm04_tu_khi",
+      "charm04_thanh_than",
+      "charm04_tat_tuc",
+      "charm04_ngoc_thuan",
+      "charm04_thong_mach",
+      "charm04_on_lo",
+      "charm04_sinh_co",
+      "charm04_dinh_hon",
+      "charm04_tam_linh",
+      "charm04_kim_cuong",
+      "charm04_tu_duong",
+      "charm04_truong_tuc",
+      "charm04_huyen_tuong",
+      "tre04_thach_nhu",
+      "tre04_tuyen_tam",
+      "tre04_ngoc_tuy",
+      "tre04_long_huyet",
+      "tre04_thu_am",
+      "tre04_viem_tam",
+      "tre04_kim_mach",
+      "tre04_bang_phach",
+      "tre04_van_nhu",
+      "tre04_co_diep",
+      "tre04_u_anh",
+      "tre04_trieu_chau",
+      "tre04_san_ho",
+      "tre04_chien_can",
+      "tre04_dao_phien",
+      "tre04_loi_tuy",
+      "tre04_tinh_hach",
+      "tre04_tao_hoa",
+      "tre04_tang_van",
+      "tre04_co_dai",
+      "seed04",
+      "feed04",
+      "lens04",
+      "ink04",
+      "beastCore",
+      "mat01",
+      "mat02",
+      "mat03",
+      "mat04",
+      "mat05",
+      "mat06",
+      "mat07",
+      "mat08",
+      "mat09",
+      "mat10",
+      "mat11",
+      "mat12",
+      "mat13",
+      "mat14",
+      "mat15",
+      "mat16",
+      "mat17",
+      "mat18",
+      "mat19",
+      "mat20",
+      "scrollPage",
+      "artPage",
+      "insightStone",
+      "rootEssence",
+      "elementCrystal",
+      "bodyEssence",
+      "lotusSeed",
+      "giftEssence",
+      "channelEssence",
+      "mindStone",
+      "ink",
+      "swordEssence",
+      "bloodCrystal",
+      "soulCrystal",
+      "legacySeal",
+      "ore04_dai_ngoc",
+      "ref04_thanh_dai"
+    ]
+  },
+  "sources": {
+    "covered": 1257,
+    "counts": {
+      "recipe-stack": 149,
+      "recipe-gear": 992,
+      "merchant": 1026,
+      "gather": 61,
+      "appraise-egg": 8,
+      "appraise-stack": 50,
+      "guild": 211,
+      "hidden-boss": 11,
+      "mission-main": 2,
+      "codex": 2,
+      "tower": 2,
+      "tower-sweep": 2,
+      "domicile": 2,
+      "companion": 2,
+      "dao-quest": 2,
+      "dao-award": 2,
+      "dao-convert": 2,
+      "garden": 2,
+      "formation": 2,
+      "cancel-craft": 2,
+      "auction-return": 2,
+      "unsocket": 2,
+      "opt-credit": 2,
+      "encounter": 2,
+      "opt-tower": 1,
+      "salvage": 1,
+      "legacyPreserved": 1
+    }
+  },
+  "hunt": {
+    "virtualHours": 8,
+    "realMs": 13917,
+    "battles": 7490,
+    "wins": 7490,
+    "losses": 0,
+    "retreats": 0,
+    "drops": 35440,
+    "pending": 137,
+    "gear": 1978,
+    "reason": "Kho chờ thiếu chỗ cho toàn bộ thưởng trận tiếp theo",
+    "stillHunting": false
+  },
+  "before": {
+    "url": "https://tutienphithang.coralwatermelon256.chatgpt.site/",
+    "releaseId": "0.4.27-site-action-dots",
+    "files": 677,
+    "runtimeSha256": "0932435fbcbe069afdf3952ab209bacee95c317d482ec53f07a83a3144e5b18f",
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "optimizationVersion": 6
+  },
+  "beforePublicBrowser": {
+    "rows": [
+      {
+        "target": "https://tutienphithang.coralwatermelon256.chatgpt.site/",
+        "version": "0.4.27",
+        "release": "0.4.27-site-action-dots",
+        "sha": "0932435fbcbe069afdf3952ab209bacee95c317d482ec53f07a83a3144e5b18f",
+        "gate": "signin",
+        "message": "Đăng nhập bằng tài khoản ChatGPT có quyền truy cập game.",
+        "signIn": "/signin-with-chatgpt?return_to=%2F",
+        "state": "activated",
+        "cache": [
+          "tu-tien-shell-0.4.27-site-action-dots"
+        ],
+        "width": 390,
+        "issuedDatabases": 0
+      }
+    ],
+    "errors": [],
+    "failures": []
+  },
+  "nativeBuild": {
+    "worker": {
+      "release": "0.4.28-site-combat-expansion",
+      "runtime": "fe1b822689bc601a8fa784a54e13ae23da726e5e9e8d1b4b3bcfc0e0b06f69a9"
+    },
+    "qa/combat-expansion-ui.mjs": [
+      {
+        "width": 390,
+        "manualTurn": true,
+        "pausedAcrossReload": true,
+        "bagSlotsBought": 10,
+        "huntJournal": true,
+        "errors": []
+      },
+      {
+        "width": 1440,
+        "manualTurn": true,
+        "pausedAcrossReload": true,
+        "bagSlotsBought": 10,
+        "huntJournal": true,
+        "errors": []
+      }
+    ],
+    "qa/combat-expansion-rewards.mjs": [
+      {
+        "source": "daily-mission",
+        "expected": [
+          "mat01"
+        ],
+        "held": [
+          "mat01"
+        ],
+        "replay": true,
+        "revision": 2,
+        "replayRevision": 2,
+        "occupancy": 100,
+        "capacity": 100
+      },
+      {
+        "source": "weekly-mission",
+        "expected": [
+          "essence",
+          "mat01"
+        ],
+        "held": [
+          "essence",
+          "mat01"
+        ],
+        "replay": true,
+        "revision": 2,
+        "replayRevision": 2,
+        "occupancy": 100,
+        "capacity": 100
+      },
+      {
+        "source": "activity-chest",
+        "expected": [
+          "essence"
+        ],
+        "held": [
+          "essence"
+        ],
+        "replay": true,
+        "revision": 2,
+        "replayRevision": 2,
+        "occupancy": 100,
+        "capacity": 100
+      },
+      {
+        "source": "sect-shop",
+        "expected": [
+          "hpPill"
+        ],
+        "held": [
+          "hpPill"
+        ],
+        "replay": true,
+        "revision": 2,
+        "replayRevision": 2,
+        "occupancy": 100,
+        "capacity": 100
+      },
+      {
+        "source": "expedition-chest",
+        "expected": [
+          "mat01",
+          "gear"
+        ],
+        "held": [
+          "mat01",
+          "gear"
+        ],
+        "replay": true,
+        "revision": 2,
+        "replayRevision": 2,
+        "occupancy": 100,
+        "capacity": 100
+      },
+      {
+        "source": "gathering",
+        "expected": [
+          "herb04_hoi_xuan"
+        ],
+        "held": [
+          "herb04_hoi_xuan"
+        ],
+        "replay": true,
+        "revision": 2,
+        "replayRevision": 2,
+        "occupancy": 100,
+        "capacity": 100
+      },
+      {
+        "source": "merchant",
+        "expected": [
+          "mpPill"
+        ],
+        "held": [
+          "mpPill"
+        ],
+        "replay": true,
+        "revision": 2,
+        "replayRevision": 2,
+        "occupancy": 100,
+        "capacity": 100
+      },
+      {
+        "source": "guild",
+        "expected": [
+          "herb04_hoi_xuan"
+        ],
+        "held": [
+          "herb04_hoi_xuan"
+        ],
+        "replay": true,
+        "revision": 2,
+        "replayRevision": 2,
+        "occupancy": 100,
+        "capacity": 100
+      },
+      {
+        "source": "graded-auction",
+        "expected": [
+          "pill_time_rate_luyen_the"
+        ],
+        "held": [
+          "pill_time_rate_luyen_the"
+        ],
+        "auctionGrade": 2,
+        "replay": true,
+        "revision": 2,
+        "replayRevision": 2,
+        "occupancy": 100,
+        "capacity": 100
+      }
+    ],
+    "scripts/verify-expansion-storage.mjs": "PASS unchanged R22 runtime: distinct DB3, atomic copy race, separate old/new writers, duplicate and tampered import, R22 restore to a new slot, failure rollback, round-trip export/import for 181 gear IDs, and atomic purchase versus enhancement",
+    "scripts/verify-expansion-ui-performance.mjs": [
+      {
+        "width": 390,
+        "p150": 24.90000000037253,
+        "p2000": 41,
+        "gear": 1999,
+        "workerState": "activated"
+      },
+      {
+        "width": 1440,
+        "p150": 16.200000000186265,
+        "p2000": 32.59999999962747,
+        "gear": 1999,
+        "workerState": "activated"
+      }
+    ]
+  },
+  "pwa": {
+    "baseline": "0.4.27-site-action-dots",
+    "candidate": "0.4.28-site-combat-expansion",
+    "runtimeSha256": "fe1b822689bc601a8fa784a54e13ae23da726e5e9e8d1b4b3bcfc0e0b06f69a9",
+    "worker": "activated",
+    "savedEnvelopeEqual": true,
+    "offlineSignInGate": true,
+    "sameOriginRollback": true,
+    "errors": []
+  },
+  "live": {
+    "url": "https://tutienphithang.coralwatermelon256.chatgpt.site/",
+    "releaseId": "0.4.28-site-combat-expansion",
+    "files": 685,
+    "runtimeSha256": "fe1b822689bc601a8fa784a54e13ae23da726e5e9e8d1b4b3bcfc0e0b06f69a9",
+    "saveVersion": 8,
+    "databaseVersion": 3,
+    "optimizationVersion": 6
+  },
+  "livePublicBrowser": {
+    "rows": [
+      {
+        "target": "https://tutienphithang.coralwatermelon256.chatgpt.site/",
+        "version": "0.4.28",
+        "release": "0.4.28-site-combat-expansion",
+        "sha": "fe1b822689bc601a8fa784a54e13ae23da726e5e9e8d1b4b3bcfc0e0b06f69a9",
+        "gate": "signin",
+        "message": "Đăng nhập bằng tài khoản ChatGPT có quyền truy cập game.",
+        "signIn": "/signin-with-chatgpt?return_to=%2F",
+        "state": "activated",
+        "cache": [
+          "tu-tien-shell-0.4.28-site-combat-expansion"
+        ],
+        "width": 390,
+        "issuedDatabases": 0
+      },
+      {
+        "target": "https://tutienphithang.coralwatermelon256.chatgpt.site/?save=expansion#settings",
+        "version": "0.4.28",
+        "release": "0.4.28-site-combat-expansion",
+        "sha": "fe1b822689bc601a8fa784a54e13ae23da726e5e9e8d1b4b3bcfc0e0b06f69a9",
+        "gate": "signin",
+        "message": "Đăng nhập bằng tài khoản ChatGPT có quyền truy cập game.",
+        "signIn": "/signin-with-chatgpt?return_to=%2F%3Fsave%3Dexpansion",
+        "state": "activated",
+        "cache": [
+          "tu-tien-shell-0.4.28-site-combat-expansion"
+        ],
+        "width": 390,
+        "issuedDatabases": 0
+      }
+    ],
+    "errors": [],
+    "failures": []
+  },
+  "livePublicModules": {
+    "gameVersion": "0.4.28",
+    "training": true,
+    "breakthrough": true,
+    "retry": true,
+    "gear": true,
+    "identity": true,
+    "families": 12,
+    "qualities": 9,
+    "difficulties": 8,
+    "worldRole": "world",
+    "changelog": true,
+    "maxSlots": 2000,
+    "signIn": "signin",
+    "databases": 0
+  },
+  "downloadedRuntime": {
+    "focusedNodePass": 65,
+    "log_sha256": "d80d8f85957b12d34e503d686081a8676c88e270ceacc7e1475b11cd95178367",
+    "chromium": {
+      "worker": {
+        "release": "0.4.28-site-combat-expansion",
+        "runtime": "fe1b822689bc601a8fa784a54e13ae23da726e5e9e8d1b4b3bcfc0e0b06f69a9"
+      },
+      "qa/combat-expansion-ui.mjs": [
+        {
+          "width": 390,
+          "manualTurn": true,
+          "pausedAcrossReload": true,
+          "bagSlotsBought": 10,
+          "huntJournal": true,
+          "errors": []
+        },
+        {
+          "width": 1440,
+          "manualTurn": true,
+          "pausedAcrossReload": true,
+          "bagSlotsBought": 10,
+          "huntJournal": true,
+          "errors": []
+        }
+      ],
+      "qa/combat-expansion-rewards.mjs": [
+        {
+          "source": "daily-mission",
+          "expected": [
+            "mat01"
+          ],
+          "held": [
+            "mat01"
+          ],
+          "replay": true,
+          "revision": 2,
+          "replayRevision": 2,
+          "occupancy": 100,
+          "capacity": 100
+        },
+        {
+          "source": "weekly-mission",
+          "expected": [
+            "essence",
+            "mat01"
+          ],
+          "held": [
+            "essence",
+            "mat01"
+          ],
+          "replay": true,
+          "revision": 2,
+          "replayRevision": 2,
+          "occupancy": 100,
+          "capacity": 100
+        },
+        {
+          "source": "activity-chest",
+          "expected": [
+            "essence"
+          ],
+          "held": [
+            "essence"
+          ],
+          "replay": true,
+          "revision": 2,
+          "replayRevision": 2,
+          "occupancy": 100,
+          "capacity": 100
+        },
+        {
+          "source": "sect-shop",
+          "expected": [
+            "hpPill"
+          ],
+          "held": [
+            "hpPill"
+          ],
+          "replay": true,
+          "revision": 2,
+          "replayRevision": 2,
+          "occupancy": 100,
+          "capacity": 100
+        },
+        {
+          "source": "expedition-chest",
+          "expected": [
+            "mat01",
+            "gear"
+          ],
+          "held": [
+            "mat01",
+            "gear"
+          ],
+          "replay": true,
+          "revision": 2,
+          "replayRevision": 2,
+          "occupancy": 100,
+          "capacity": 100
+        },
+        {
+          "source": "gathering",
+          "expected": [
+            "herb04_hoi_xuan"
+          ],
+          "held": [
+            "herb04_hoi_xuan"
+          ],
+          "replay": true,
+          "revision": 2,
+          "replayRevision": 2,
+          "occupancy": 100,
+          "capacity": 100
+        },
+        {
+          "source": "merchant",
+          "expected": [
+            "mpPill"
+          ],
+          "held": [
+            "mpPill"
+          ],
+          "replay": true,
+          "revision": 2,
+          "replayRevision": 2,
+          "occupancy": 100,
+          "capacity": 100
+        },
+        {
+          "source": "guild",
+          "expected": [
+            "herb04_hoi_xuan"
+          ],
+          "held": [
+            "herb04_hoi_xuan"
+          ],
+          "replay": true,
+          "revision": 2,
+          "replayRevision": 2,
+          "occupancy": 100,
+          "capacity": 100
+        },
+        {
+          "source": "graded-auction",
+          "expected": [
+            "pill_time_rate_luyen_the"
+          ],
+          "held": [
+            "pill_time_rate_luyen_the"
+          ],
+          "auctionGrade": 2,
+          "replay": true,
+          "revision": 2,
+          "replayRevision": 2,
+          "occupancy": 100,
+          "capacity": 100
+        }
+      ],
+      "scripts/verify-expansion-storage.mjs": "PASS unchanged R22 runtime: distinct DB3, atomic copy race, separate old/new writers, duplicate and tampered import, R22 restore to a new slot, failure rollback, round-trip export/import for 181 gear IDs, and atomic purchase versus enhancement",
+      "scripts/verify-expansion-ui-performance.mjs": [
+        {
+          "width": 390,
+          "p150": 14,
+          "p2000": 19.899999999906868,
+          "gear": 1999,
+          "workerState": "activated"
+        },
+        {
+          "width": 1440,
+          "p150": 21.800000000279397,
+          "p2000": 19.799999999813735,
+          "gear": 1999,
+          "workerState": "activated"
+        }
+      ]
+    },
+    "pwa": {
+      "baseline": "0.4.27-site-action-dots",
+      "candidate": "0.4.28-site-combat-expansion",
+      "runtimeSha256": "fe1b822689bc601a8fa784a54e13ae23da726e5e9e8d1b4b3bcfc0e0b06f69a9",
+      "worker": "activated",
+      "savedEnvelopeEqual": true,
+      "offlineSignInGate": true,
+      "sameOriginRollback": true,
+      "errors": []
+    }
+  },
+  "economy": {
+    "economy-world-boss-market-1095.md": "84913dc7c1109623248c23123bfd88a9eac06c822b403361dcc4e8a376cce7da",
+    "economy-expanded-1095.md": "9aef0ee5dddc999ac2c60749d14efb1bf5d4a87789edd481f3aad80411295b6a",
+    "economy-legacy-1095.md": "8952b4cdd3f97c34e7a3df9b0b0f91ae8aafd7976a278fbe03a925995111e416"
+  },
+  "limits": {
+    "method": "verified_native_worker_local_chromium_and_live_public_runtime",
+    "native_preview_relay": "unavailable",
+    "physical_phone": "deferred_by_owner",
+    "live_signed_in_game_session": "not_tested",
+    "post_release_node": 65,
+    "evidence": "ttpt-combat-expansion-001/production-0.4.28.json"
+  }
+}
