@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -44,7 +45,7 @@ test('world renders pure current and legacy saves, preserves existing content an
  assert.equal(hash(AREAS),baseline.catalogSHA256);assert.equal(hash(worldView(null)),baseline.guestHTMLSHA256);
  for(const name of MAP_PIN_CASES){
   const m=memory(),c=mapPinFixture(name),before=structuredClone(c),gold=baseline.cases.find(x=>x.case===name);m.data.set(key(c),'{broken');freeze(c);
-  const html=worldView(c,{mapPinStore:m.store});assert.equal(hash(stripMap(html)),gold.worldHTMLSHA256,name);assert.equal(hash(c),gold.stateSHA256,name);
+  const html=worldView(c,{mapPinStore:m.store});assert.equal(hash(stripMap(html)),gold.worldHTMLSHA256,name);assert.equal(hash(asR22(c)),gold.stateSHA256,name);
   const pinTags=tags(html).filter(t=>t.includes('data-map-pin="'));assert.equal(pinTags.length,gold.visibleAreaIds.length);
   for(const id of gold.visibleAreaIds){assert.match(tag(html,'siteMapPin:'+id),/aria-pressed="false"/);assert(tag(html,'siteMapPin:'+id).includes('aria-label="Ghim '+AREAS[id].name+'"'));}
   assert.deepEqual(c,before);assert.deepEqual(readSave(c),before);assert.equal(m.data.get(key(c)),'{broken');assert.equal(m.writes.length,0);assert(!/undefined|NaN/.test(html));

@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -43,7 +44,7 @@ for(const entry of cases){
  let completed;entry.current=()=>completed??=entry.run();
 
  test('R18 '+region+' actual canonical full-state delta is exactly30 reviewed claim titles and the pinned completed journal',()=>{
-  const current=entry.current(),before=structuredClone(current),delta=differences(entry.before,current);
+  const raw=entry.current(),current={...raw,c:asR22(raw.c)},before=structuredClone(current),delta=differences(entry.before,current);
   assert.equal(delta.length,31);const titles=delta.filter(d=>/^c\.logs\.\d+\.text$/.test(d.path)),journals=delta.filter(d=>d.path==='c.journey.lastFight.combatEvents');
   assert.equal(titles.length,30);assert.equal(journals.length,1);assert.equal(journals[0].before,undefined);assert.deepEqual(journals[0].after,entry.journal.expectedJournal);
   const seen=new Set();for(const d of titles){const q=entry.rows.find(q=>d.after===q.nameVi+' · +'+q.rewardStones+' linh thạch.');assert(q);assert(!seen.has(q.id));seen.add(q.id);const old=entry.oldRows.find(row=>row.id===q.id);assert.equal(d.before,old.nameVi+' · +'+old.rewardStones+' linh thạch.');}

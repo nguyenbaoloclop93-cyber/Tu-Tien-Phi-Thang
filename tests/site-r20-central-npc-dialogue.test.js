@@ -1,3 +1,4 @@
+import {asR22Trace} from './helpers/r22-version.js';
 import {r20NpcViewForComponent} from './helpers/r20-npc-union-contract.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -71,7 +72,7 @@ test('Tong An retains all metadata and his exact portrait, while all199other NPC
 });
 
 for(const id of CENTRAL_IDS)test('canonical central dialogue trace preserves complete gameplay/reader/renderer contract for '+id,async()=>{
- const out=await trace(id),baseline=before.traces.find(t=>t.npcId===id);assert.deepEqual(projectCentralDialogueHtml(out),baseline);
+ const out=await trace(id),baseline=before.traces.find(t=>t.npcId===id);assert.deepEqual(asR22Trace(projectCentralDialogueHtml(out)),baseline);
  assert.equal(out.writes,3);assert.equal(out.states.length,6);assert.equal(out.dialogs.length,2);
  for(const state of out.states){assert.deepEqual(readSave(state.row.current),state.row.current);assert.deepEqual(readSave(state.row.backup),state.row.backup);assert.deepEqual(previewImport(JSON.stringify(state.row)).character,state.row.current);}
  assert.deepEqual(out.states[0].row,out.states[1].row);assert.deepEqual(out.states[4].row,out.states[5].row);

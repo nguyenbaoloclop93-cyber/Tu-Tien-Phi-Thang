@@ -1,4 +1,4 @@
-const RELEASE = '0.4.27-dev-combat-expansion-final-r3';
+const RELEASE = '0.4.28-site-combat-expansion';
 const CACHE = 'tu-tien-shell-' + RELEASE;
 const ASSETS = [
   "./adventure.css",

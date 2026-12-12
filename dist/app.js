@@ -137,7 +137,8 @@ const assistanceUI=createUiAssistance({ctx,get:()=>character,pref,setPref,toast:
 ctx.uiAssistance=assistanceUI;packageUIs.push(assistanceUI);
 ctx.saveWorkspace=()=>{
   const expanded=expandedStorage();
-  return '<section class="panel spaced"><h2>'+ (expanded?'Kho mở rộng':'Kho nhân vật R22') + '</h2><div class="rowbuttons">'+
+  return '<section class="panel spaced"><h2>'+ (expanded?'Kho mở rộng':'Kho nhân vật R22') + '</h2><p>'+
+    (expanded?'Tiến độ ở đây được lưu riêng. Khi khôi phục R22, bạn sẽ nhận một ô mới từ bản sao ban đầu.':'Để chơi Chiến đấu vô hạn với nhân vật cũ, hãy tạo bản sao rồi mở kho mở rộng. Tiến độ ở hai kho được lưu riêng.')+'</p><div class="rowbuttons">'+
     '<a class="btn secondary" href="'+(expanded?'./#settings':'?save=expansion#settings')+'">'+(expanded?'Mở kho R22':'Mở kho mở rộng')+'</a>'+
     (character?action(expanded?'restoreR22Copy':'createExpansionCopy',expanded?'Khôi phục thành ô R22 riêng':'Tạo bản sao vào kho mở rộng','layers','btn primary'):'')+
     '</div></section>';

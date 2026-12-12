@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {gunzipSync} from 'node:zlib';
 import {advance} from '../dist/game/engine.js';import {readSave,previewImport} from '../dist/game/storage.js';
 import {finishGather} from '../dist/game/trades/land.js';import {give,take} from '../dist/game/trades/state.js';
@@ -44,8 +45,8 @@ for(const untilKind of ['actions','inventory'])test('a blocked harvest cannot fi
  }
 });
 for(const kind of AUTO11_NORMAL_CASES)test('whole existing canonical scheduler control remains byte-equivalent: '+kind,()=>{
- assert.equal(normalBefore.sourceSha,'935d38f8d66cffc48350d21699ec318f304dde7d');const prior=normalBefore.cases.find(x=>x.kind===kind),{c,item,rareItem}=auto11NormalFixture(kind);assert.equal(item,prior.item);assert.equal(rareItem,prior.rareItem);assert.deepEqual(c,prior.before);
- assert.deepEqual(previewAutomationAction(c,'AUTO-11',{},c.lastAt),prior.preview);assert.deepEqual(runAutomation(c,c.lastAt,false),prior.result);assert.deepEqual(c,prior.after);assert.deepEqual(readSave(c),c);
+ assert.equal(normalBefore.sourceSha,'935d38f8d66cffc48350d21699ec318f304dde7d');const prior=normalBefore.cases.find(x=>x.kind===kind),{c,item,rareItem}=auto11NormalFixture(kind);assert.equal(item,prior.item);assert.equal(rareItem,prior.rareItem);assert.deepEqual(asR22(c),prior.before);
+ assert.deepEqual(previewAutomationAction(c,'AUTO-11',{},c.lastAt),prior.preview);assert.deepEqual(runAutomation(c,c.lastAt,false),prior.result);assert.deepEqual(asR22(c),prior.after);assert.deepEqual(readSave(c),c);
 });
 test('actual elapsed online/offline engine holds the completed rare output without phantom scheduler activity',()=>{
  for(const offline of [false,true]){

@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -23,7 +24,7 @@ function assertEvents(c){
 
 for(const scenario of combatEventCases())test('pre-change full gameplay oracle remains exact: '+scenario.id,()=>{
  const c=scenario.run(),expected=baseline.rows.find(row=>row.id===scenario.id);assertEvents(c);
- assert.equal(hash(oldFields(c)),expected.sha256);assert.equal(JSON.stringify(oldFields(c)).length,expected.bytes);
+ assert.equal(hash(asR22(oldFields(c))),expected.sha256);assert.equal(JSON.stringify(oldFields(c)).length,expected.bytes);
  assert.equal(c.saveVersion,8);assert.equal(DATABASE_VERSION,3);assert.equal(OPT_VERSION,6);
 });
 

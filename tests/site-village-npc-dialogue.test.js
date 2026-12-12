@@ -1,3 +1,4 @@
+import {asR22Trace} from './helpers/r22-version.js';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {gunzipSync} from 'node:zlib';
 import {readSave,previewImport} from '../dist/game/storage.js';import {visit,startBattle} from '../dist/game/combat.js';
 import {settleSlot} from '../dist/game/settle.js';import {AREAS} from '../dist/game/world.js';
@@ -35,7 +36,7 @@ test('historical NPC projection rejects scope/mechanical/text tampering before n
  const q=structuredClone(CAMPAIGN_QUESTS);q[0].rewardStones++;assert.throws(()=>assertVillageNpcDialoguePreservation(NPCS,q));
 });
 for(const id of VILLAGE_NPC_IDS)test('actual visit/talk/UI/claim trace preserves whole-state baseline for '+id,async()=>{
- const out=await trace(id),baseline=before.traces.find(x=>x.npcId===id);assert.deepEqual(oldDialogueProjection(out),baseline);
+ const out=await trace(id),baseline=before.traces.find(x=>x.npcId===id);assert.deepEqual(asR22Trace(oldDialogueProjection(out)),baseline);
  assert.equal(out.writes,5);assert.equal(out.states.length,6);assert.equal(out.dialogs.length,2);assert.equal(out.notices.at(-1),'Nhiệm vụ đã nhận thưởng.');
  for(const state of out.states){assert.deepEqual(readSave(state.row.current),state.row.current);assert.deepEqual(readSave(state.row.backup),state.row.backup);assert.deepEqual(previewImport(JSON.stringify(state.row)).character,state.row.current);}
  const afterVisit=out.states.find(x=>x.label==='after-visit').row.current,afterTalk=out.states.find(x=>x.label==='after-talk').row.current;

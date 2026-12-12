@@ -1,3 +1,4 @@
+import {asR22Trace} from './helpers/r22-version.js';
 import {r20NpcViewForComponent} from './helpers/r20-npc-union-contract.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
@@ -64,7 +65,8 @@ test('R20 historical projection refuses unreviewed text, metadata, foreign NPC o
 
 test('R20 54 actual controller traces retain every current/backup state, RNG, reward and receipt',async()=>{
  const got=await traces();assert.equal(got.length,54);assert.equal(canonical.sourceSHA,NORTH_SEA_BASE_SHA);
- for(let i=0;i<got.length;i++){const current=got[i],old=canonical.traces[i];assert.equal(current.npcId,old.npcId);assert.deepEqual(current.states,old.states,'complete raw envelopes '+current.npcId);
+ for(let i=0;i<got.length;i++){const current=got[i],old=canonical.traces[i];assert.equal(current.npcId,old.npcId);const {states}=asR22Trace(current);
+  assert.deepEqual(states,old.states,'complete raw envelopes '+current.npcId);
   assert.deepEqual(current.panels,old.panels,'pure full panel HTML '+current.npcId);assert.deepEqual(current.notices,old.notices);assert.deepEqual(current.routes,old.routes);assert.equal(current.writes,old.writes);assert.equal(current.questId,old.questId);assert.equal(current.questReward,old.questReward);
  }
  assert.equal(got.reduce((n,t)=>n+t.states.length,0),270);assert.equal(got.filter(t=>t.questId).length,27);

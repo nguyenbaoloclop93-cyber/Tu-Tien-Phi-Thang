@@ -2,6 +2,10 @@
 
 # Tu Tiên Phi Thăng
 
+## V0.4.28 · Chiến Đấu Vô Hạn – Vạn Vật Khai Linh
+
+Để chơi tiếp bằng nhân vật R22, chọn nhân vật rồi mở **Cài đặt → Tạo bản sao vào kho mở rộng → Mở kho mở rộng**. Tiến độ ở hai kho được lưu riêng. Hãy xuất bản lưu từ đúng kho bạn đang chơi. [Nhật ký thay đổi](CHANGELOG.md)
+
 ## V0.4.0-rc.1 – Thiên Tài Địa Bảo
 
 Trong **Bách Nghệ**, chọn nghề, học công thức rồi đặt mẻ. **Thương hội** hiển thị giá, nhận đơn NPC và giữ hàng hoặc tiền khi đấu giá. Kết quả nghiệm thu và giới hạn của bản RC nằm trong [báo cáo V0.4.0](docs/BAO_CAO_V0.4.0.md).

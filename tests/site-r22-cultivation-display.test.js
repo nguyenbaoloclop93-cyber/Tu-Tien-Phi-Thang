@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -27,7 +28,7 @@ const pure=(c,fn)=>{const before=structuredClone(c),result=fn();assert.deepEqual
 
 test('R22 before fixture is exact source-bound and captures fifteen reader-valid synthetic setups',()=>{
  assert.equal(captured.source,R22_BASE_SHA);assert.equal(captured.cases.length,15);assert.deepEqual(Object.keys(r22CultivationCases()),captured.cases.map(r=>r.id));
- for(const [id,c]of Object.entries(r22CultivationCases())){assert.deepEqual(c,byId[id].input);assert.deepEqual(readSave(c),c);}
+ for(const [id,c]of Object.entries(r22CultivationCases())){assert.deepEqual(asR22(c),byId[id].input);assert.deepEqual(readSave(c),c);}
 });
 for(const id of ['channels','rate','crit','both'])test('R22 PG current-rate expectation uses actual owner base and active pill frame: '+id,()=>{
  const row=byId[id],c=readSave(row.input),q=expected(row),v=pure(c,()=>cultivationOverview(c));

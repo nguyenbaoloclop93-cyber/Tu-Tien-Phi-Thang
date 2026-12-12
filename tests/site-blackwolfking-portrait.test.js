@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -39,14 +40,14 @@ test('all430 prior image files remain exact and the new master/runtime/prompt ma
 test('selected and active 1/2/20-hostile blackwolfking views preserve the full existing HTML and save after removing only its new image layer',()=>{
  assert.equal(blackwolfkingBaseline.renderRows.length,12);
  for(const row of blackwolfkingBaseline.renderRows){const c=row.view==='selected'?enemyArtCharacter('blackwolfking',row.count):enemyArtBattle('blackwolfking',row.count),before=structuredClone(c);const html=row.view==='grid'?masterCombatGrid(c):row.view==='detail'?masterEnemyDetail(c,0):combatView(c,{enemy:'blackwolfking',speed:1});
-  assert(html.includes('src="'+ENEMY_PORTRAITS.blackwolfking.path+'"'));assert.equal(hash(oldMarkup(beforeCombatExpansion(html,c))),row.sha256,row.view+row.count);assert.equal(hash(c),row.stateSHA256);assert.deepEqual(c,before);assert.deepEqual(readSave(c),before);assert.equal(c.saveVersion,8);}
+  assert(html.includes('src="'+ENEMY_PORTRAITS.blackwolfking.path+'"'));assert.equal(hash(oldMarkup(beforeCombatExpansion(html,c))),row.sha256,row.view+row.count);assert.equal(hash(asR22(c)),row.stateSHA256);assert.deepEqual(c,before);assert.deepEqual(readSave(c),before);assert.equal(c.saveVersion,8);}
  assert.equal(DATABASE_VERSION,3);
 });
 
 test('six blackwolfking codex list/detail states preserve quality badges, exact controls and gameplay state',()=>{
  assert.equal(blackwolfkingBaseline.codexRows.length,6);
  for(const row of blackwolfkingBaseline.codexRows){const c=codexCharacter(row.mode),before=structuredClone(c),html=row.view==='list'?codexView(c,{codexTab:'codex',codexCat:'enemies',codexQuery:'Hắc Hùng Bá Chủ'}):codexItemDialog(c,'enemies','blackwolfking');
-  assert(html.includes('data-entity-art="enemy:blackwolfking"'));assert.equal(hash(oldMarkup(html)),row.sha256);assert.equal(hash(c),row.stateSHA256);assert.deepEqual(c,before);assert.deepEqual(readSave(c),before);}
+  assert(html.includes('data-entity-art="enemy:blackwolfking"'));assert.equal(hash(oldMarkup(html)),row.sha256);assert.equal(hash(asR22(c)),row.stateSHA256);assert.deepEqual(c,before);assert.deepEqual(readSave(c),before);}
 });
 
 test('actual blackwolfking codex detail is read-only and canonical claim settles once with unchanged RNG',async()=>{

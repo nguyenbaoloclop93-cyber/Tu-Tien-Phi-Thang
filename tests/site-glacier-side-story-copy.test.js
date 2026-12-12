@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -118,7 +119,7 @@ test('five six-step chains keep their original prerequisites and cannot receive 
 test('all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert',()=>{
  const {c,receipts,events}=fullRun();assert.equal(receipts.length,30);assert.equal(receipts.reduce((n,r)=>n+r.rewardStones,0),675);
  assert.equal(events.filter(e=>e.event==='enemyDefeated').length,20);assert.equal(events.filter(e=>e.event==='trialCompleted').length,9);
- assert.deepEqual({c:projectClaimLogText(c),receipts,events},canonicalBefore);
+ assert.deepEqual({c:asR22(projectClaimLogText(c)),receipts,events},canonicalBefore);
  assert.deepEqual(c.extensionForFuture,{glacierSide:['keep',8,3]});assert.deepEqual(readSave(c),c);
  for(const realm of [0,1,2,3,4])assert.equal(c.missions.story.completedChapters[realm],'master.quest.0'+realm+'.main.20');assert.equal(c.missions.story.completedChapters[5],undefined);
  for(const raw of [JSON.stringify(c),JSON.stringify({current:c,backup:null})]){const before=clone(c),preview=previewImport(raw);assert.deepEqual(preview.character,c);assert.equal(preview.toVersion,8);assert.deepEqual(c,before);}

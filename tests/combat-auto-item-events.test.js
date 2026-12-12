@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -15,7 +16,7 @@ import {validCombatEvents} from '../dist/game/combat-events.js';
 const baseline=JSON.parse(fs.readFileSync(new URL('./fixtures/combat-auto-item-r16-baseline.json',import.meta.url)));
 const hash=c=>createHash('sha256').update(JSON.stringify(c)).digest('hex');
 function oldFields(c){const copy=structuredClone(c);delete copy.battle?.combatEvents;delete copy.journey.lastFight?.combatEvents;return copy;}
-function input(row){const c=row.create(),golden=baseline.rows.find(x=>x.id===row.id);assert(golden);assert.equal(hash(c),golden.beforeSha256,'Immutable baseline input changed');assert.deepEqual(readSave(c),c);return {c,golden};}
+function input(row){const c=row.create(),golden=baseline.rows.find(x=>x.id===row.id);assert(golden);assert.equal(hash(asR22(c)),golden.beforeSha256,'Immutable baseline input changed');assert.deepEqual(readSave(c),c);return {c,golden};}
 function goldenState(c,golden,includeJournal=false){
  if(!includeJournal){
   const record=c.battle||c.journey.lastFight,journal=record.combatEvents,first=journal.roots[0],previous=golden.afterJournal;
@@ -23,7 +24,7 @@ function goldenState(c,golden,includeJournal=false){
   // whole-state oracle. The new standalone item precedes scheduled roots.
   assert.deepEqual(journal,previous?{...previous,serial:previous.serial+1,roots:[first,...previous.roots.map(row=>({...row,serial:row.serial+1}))]}:{version:1,battleId:record.receipt,serial:1,sourcePills:1,roots:[first]});
  }
- assert.equal(hash(includeJournal?c:oldFields(c)),includeJournal?golden.afterSha256:golden.legacyAfterSha256,'Every pre-existing state field remains in the baseline comparison');
+ assert.equal(hash(asR22(includeJournal?c:oldFields(c))),includeJournal?golden.afterSha256:golden.legacyAfterSha256,'Every pre-existing state field remains in the baseline comparison');
  assert.equal(JSON.stringify(includeJournal?c:oldFields(c)).length,includeJournal?golden.afterBytes:golden.legacyAfterBytes);
  assert.deepEqual(readSave(c),c);assert.deepEqual(readSave(JSON.parse(JSON.stringify(c))),c);
 }

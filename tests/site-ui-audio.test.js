@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -159,7 +160,7 @@ test('actual settings rendering is pure and preserves every pre-existing setting
   const html=content('settings',c,ctx),expected=baseline.cases.find(row=>row.case===kind);
   const effectSelector='<label for="breakthrough-effect">Hiệu ứng đột phá<select id="breakthrough-effect" data-breakthrough-effect><option value="system" selected>Theo chất lượng hiển thị</option><option value="quality">Đầy đủ</option><option value="balanced">Rút gọn</option><option value="off">Tắt</option></select></label>';
   assert.equal(html.split(effectSelector).length,2);
-  assert.equal(hash(c),expected.stateSHA256,kind);assert.equal(hash(stripReadySwitch(stripAudio(html.replace(effectSelector,'')))),expected.htmlSHA256,kind);assert.equal((html.match(/data-ui-audio-panel/g)||[]).length,1);
+  assert.equal(hash(c?asR22(c):c),expected.stateSHA256,kind);assert.equal(hash(stripReadySwitch(stripAudio(html.replace(effectSelector,'')))),expected.htmlSHA256,kind);assert.equal((html.match(/data-ui-audio-panel/g)||[]).length,1);
   assert.equal((html.match(/data-ready-action-pref/g)||[]).length,1);
   assert.match(html,/data-ui-audio="toggle" aria-pressed="false"/);assert.match(html,/data-ui-audio="preview" disabled/);assert.deepEqual(c,before);if(c)assert.deepEqual(readSave(c),before);
   assert.equal(r.writes.length,0);assert.equal(r.mock.contexts.length,0);

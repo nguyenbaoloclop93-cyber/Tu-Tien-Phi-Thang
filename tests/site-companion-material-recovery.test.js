@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
@@ -11,8 +12,8 @@ import {MATERIAL_CASES,materialFixture,craftedEssenceFixture,T} from './helpers/
 const golden=JSON.parse(readFileSync(new URL('./fixtures/companion-material-recovery-golden.json',import.meta.url)));
 for(const [op,arg,item] of MATERIAL_CASES){
  test(`recovered ${op}: plain input preserves every baseline gameplay field`,()=>{
-  const c=materialFixture();assert.deepEqual(c,golden.cases[op].before);performCompanion(c,op,arg,T);
-  assert.deepEqual(c,golden.cases[op].after);assert.deepEqual(readSave(c),c);
+  const c=materialFixture();assert.deepEqual(asR22(c),golden.cases[op].before);performCompanion(c,op,arg,T);
+  assert.deepEqual(asR22(c),golden.cases[op].after);assert.deepEqual(readSave(c),c);
  });
  if(item==='essence')test(`recovered ${op}: grade lots and inventory debit together with the original cost`,()=>{
   const c=materialFixture(),qty=c.inventory[item];c.trades.qualities[item]={2:qty};if(item==='essence')c.trades.marks[item]={2:{5:qty}};

@@ -1,3 +1,4 @@
+import {asR22Trace} from './helpers/r22-version.js';
 import test from 'node:test';import assert from 'node:assert/strict';import fs from 'node:fs';import {gunzipSync} from 'node:zlib';
 import {createCharacter} from '../dist/game/engine.js';import {readSave,previewImport} from '../dist/game/storage.js';import {visit,startBattle} from '../dist/game/combat.js';import {settleSlot} from '../dist/game/settle.js';
 import {AREAS,ENEMIES} from '../dist/game/world.js';import {NPCS,NPC_BY_ID,CAMPAIGN_QUESTS,WORLD_TRIALS} from '../dist/game/site-master/campaign-catalog.js';import {talkToNpc,claimCampaignQuest,campaignProgress} from '../dist/game/site-master/campaign.js';
@@ -31,7 +32,7 @@ test('strict54 projection rejects new text, out-of-scope dialogue and mechanics 
 for(const realm of [8,9,10])test('all18 real controller visit/talk/repeat and eligible claim traces preserve full baseline in realm'+realm,async()=>{
  assert.equal(before.sourceSha,b.sourceSha);const ids=LATE_NPC_IDS.filter(id=>NPC_BY_ID[id].realm===realm);assert.equal(ids.length,18);
  for(const id of ids){
-  const out=compactLateNpcTrace(await lateNpcTrace(id)),baseline=before.traces.find(x=>x.npcId===id);assert.deepEqual(oldDialogueProjection(out),baseline,'Only exact authored dialogue paragraphs are projected; entire current/backup/revision, clocks, journals, RNG, economy, notices and panel hashes remain compared.');
+  const out=compactLateNpcTrace(await lateNpcTrace(id)),baseline=before.traces.find(x=>x.npcId===id);assert.deepEqual(asR22Trace(oldDialogueProjection(out)),baseline,'Only exact authored dialogue paragraphs are projected; entire current/backup/revision, clocks, journals, RNG, economy, notices and panel hashes remain compared.');
   assert.equal(out.writes,out.questId?5:3);assert.equal(out.states.length,out.questId?6:4);assert.equal(out.dialogs.length,2);if(out.questId)assert.equal(out.notices.at(-1),'Nhiệm vụ đã nhận thưởng.');
   for(const state of out.states){assert.deepEqual(readSave(state.row.current),state.row.current);assert.deepEqual(readSave(state.row.backup),state.row.backup);assert.deepEqual(previewImport(JSON.stringify(state.row)).character,state.row.current);}
   const afterVisit=out.states.find(x=>x.label==='after-visit').row.current,afterTalk=out.states.find(x=>x.label==='after-talk').row.current;

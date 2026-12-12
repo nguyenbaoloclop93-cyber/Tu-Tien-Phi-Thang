@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';
 import {ENEMY_PORTRAITS} from '../dist/ui/enemy-portrait-map.js';
 import assert from 'node:assert/strict';
@@ -40,7 +41,7 @@ function controller(c,options={}){
 test('actual squad focus shows the focused actor name, stage and art instead of the opening boss portrait',async()=>{
  for(const id of ENEMY_ART_BOSSES){
   const c=enemyArtBattle(id,2),ui=controller(c),row=baseline.cases.find(x=>x.id===id&&x.count===2);await ui.handle('masterFocus:1');
-  assert.equal(hash(c),row.focus.stateSHA256);const before=structuredClone(c),target=ENEMIES[c.battle.squad[1].id],html=duel(combatView(c,{enemy:id,speed:1})),art=artForMaster('enemy',target.id),display=art.preferredImage||art;
+  assert.equal(hash(asR22(c)),row.focus.stateSHA256);const before=structuredClone(c),target=ENEMIES[c.battle.squad[1].id],html=duel(combatView(c,{enemy:id,speed:1})),art=artForMaster('enemy',target.id),display=art.preferredImage||art;
   assert(html.includes('<h3>'+escape(target.name)+'</h3><small>'+STAGES[target.stage].title+'</small>'));
   assert(html.includes(ico(art.icon,35)),target.id+' retains its own fallback glyph');
   const bossPath=baseline.details.find(x=>x.id===id).imagePath;assert(!html.includes(bossPath),'Focused ordinary actor must not be labelled with the opening boss image');
@@ -67,7 +68,7 @@ test('single, paired and 20-opponent grids retain controls and state while addin
  assert.equal(ENEMY_ART_CASES.length,14);
  for(const row of baseline.cases){
   const c=enemyArtBattle(row.id,row.count),before=structuredClone(c),html=masterCombatGrid(c),group=groupOf(c);
-  assert.equal(hash(c),row.beforeRenderStateSHA256);assert.equal(count(html,/data-master-enemy-art=/g),group.length);
+  assert.equal(hash(asR22(c)),row.beforeRenderStateSHA256);assert.equal(count(html,/data-master-enemy-art=/g),group.length);
   assert.equal(count(html,/width:32px;height:32px/g),group.length);assert.equal(count(html,/class="master-enemy-boss-marker"/g),group.filter(x=>x.boss).length);
   for(const u of group){
    assert(html.includes('data-enemy-id="'+u.id+'" aria-label="Xem chi tiết '+escape(ENEMIES[u.id].name)));
@@ -83,7 +84,7 @@ test('actual detail and focus controller actions preserve the complete pre-chang
   const c=enemyArtBattle(row.id,row.count),before=structuredClone(c);let shown='',writes=0,refreshes=0;
   const ui=controller(c,{show:html=>shown=html,committed:()=>writes++,refresh:()=>refreshes++});
   assert(await ui.handle('masterEnemyDetail:0'));assert(shown.includes('data-master-enemy-art="'+row.id+'"'));assert.equal(writes,0);assert.deepEqual(c,before);
-  assert(await ui.handle('masterFocus:1'));assert.equal(hash(c),row.focus.stateSHA256,row.id+' count '+row.count);assert.equal(c.rng,before.rng);assert.equal(c.battle.rng,before.battle.rng);
+  assert(await ui.handle('masterFocus:1'));assert.equal(hash(asR22(c)),row.focus.stateSHA256,row.id+' count '+row.count);assert.equal(c.rng,before.rng);assert.equal(c.battle.rng,before.battle.rng);
   assert.equal(c.battle.focus,1);assert.equal(c.battle.manualFocus,1);assert.equal(c.battle.e,c.battle.squad[1].actor);assert.equal(writes,1);assert.equal(refreshes,1);
   const stable=structuredClone(c);masterEnemyDetail(c,1);masterCombatGrid(c);combatView(c,{enemy:row.id,speed:1});assert.deepEqual(c,stable);assert.deepEqual(readSave(c),c);
  }

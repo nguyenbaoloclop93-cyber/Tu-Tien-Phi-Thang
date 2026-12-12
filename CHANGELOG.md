@@ -1,6 +1,6 @@
 # Nhật ký thay đổi
 
-## Chiến Đấu Vô Hạn – Vạn Vật Khai Linh · Bản phát triển
+## V0.4.28 · Chiến Đấu Vô Hạn – Vạn Vật Khai Linh
 
 - Điều khiển thủ công dùng lịch lượt, linh lực và hồi chiêu của cùng engine chiến đấu. Có thể đổi đồng hành thường tại mốc lượt và lưu đội hình cho trận kế tiếp khi trận đang dùng hồ sơ Master hoặc biên nhận đặc biệt.
 - Cường hóa, tinh luyện, học công pháp, luyện đan bằng hàng đợi và nâng công trình theo các luồng hỗ trợ trong trận. Nâng công trình cập nhật giới hạn HP/MP mà vẫn giữ lượng hiện có.

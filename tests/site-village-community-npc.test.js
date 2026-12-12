@@ -1,3 +1,4 @@
+import {asR22Trace} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {NPCS,CAMPAIGN_QUESTS,NPC_BY_ID} from '../dist/game/site-master/campaign-catalog.js';
@@ -21,7 +22,7 @@ test('village community changes only exact14 dialogue arrays and preserves entir
 });
 test('village community14 real controller traces retain exact84 envelopes,panels,RNG,progress and repeat/wrong-area behavior',async()=>{
  const rows=await traces();assert.equal(rows.length,14);
- for(let i=0;i<rows.length;i++){const actual=beforeVillagePortraitTrace(rows[i]),golden=before.traces[i];for(const key of ['npcId','states','panels','notices','routes','writes'])assert.deepEqual(actual[key],golden[key],actual.npcId+' '+key);for(const state of actual.states)assert.equal(state.row.current.saveVersion,8);}
+ for(let i=0;i<rows.length;i++){const actual=asR22Trace(beforeVillagePortraitTrace(rows[i])),golden=before.traces[i];for(const key of ['npcId','states','panels','notices','routes','writes'])assert.deepEqual(actual[key],golden[key],actual.npcId+' '+key);for(const state of actual.states)assert.equal(state.row.current.saveVersion,8);}
 });
 test('village community actual talk dialogs expose both reviewed lines and only those28strings change',async()=>{
  const rows=await traces();for(let i=0;i<rows.length;i++){

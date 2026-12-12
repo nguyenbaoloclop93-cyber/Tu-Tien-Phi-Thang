@@ -1,3 +1,4 @@
+import {asR22} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -113,7 +114,7 @@ test('five six-step chains keep their original prerequisites and cannot receive 
 test('all 30 actual objectives and canonical claims preserve exact gameplay, battle receipts and RNG; all 30 claim replays are inert',()=>{
  const {c,receipts,events}=fullRun();assert.equal(receipts.length,30);assert.equal(receipts.reduce((n,r)=>n+r.rewardStones,0),275);
  assert.equal(events.filter(e=>e.event==='enemyDefeated').length,20);assert.equal(events.filter(e=>e.event==='trialCompleted').length,9);
- assert.deepEqual({c:projectClaimLogText(c),receipts,events},canonicalBefore);
+ assert.deepEqual({c:asR22(projectClaimLogText(c)),receipts,events},canonicalBefore);
  assert.deepEqual(c.extensionForFuture,{villageSide:['keep',8,3]});assert.deepEqual(readSave(c),c);
  const replay=clone(c),before=clone(replay);
  for(const q of VILLAGE_SIDE_ROWS)assert.deepEqual(claimCampaignQuest(replay,q.id,replay.lastAt),{claimed:false,id:q.id,rewardStones:0});

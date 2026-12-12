@@ -1,3 +1,4 @@
+import {asR22Trace} from './helpers/r22-version.js';
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -88,8 +89,8 @@ test('contract guards reject lossy JSON inputs before any digest or historical p
 });
 
 for(const id of VILLAGE_PORTRAIT_IDS)test('actual village card/talk/repeat/claim keeps its complete six-envelope baseline for '+id,async()=>{
- const actual=await trace(id),old=villagePortraitBeforeTraces().traces.find(x=>x.npcId===id);assert.deepEqual(beforeVillagePortraitTrace(actual),old);
- assert.deepEqual(actual.states,old.states);assert.deepEqual(actual.dialogs,old.dialogs);assert.deepEqual(actual.notices,old.notices);assert.deepEqual(actual.routes,old.routes);assert.equal(actual.writes,old.writes);
+ const actual=await trace(id),old=villagePortraitBeforeTraces().traces.find(x=>x.npcId===id);assert.deepEqual(asR22Trace(beforeVillagePortraitTrace(actual)),old);
+ assert.deepEqual(asR22Trace(actual).states,old.states);assert.deepEqual(actual.dialogs,old.dialogs);assert.deepEqual(actual.notices,old.notices);assert.deepEqual(actual.routes,old.routes);assert.equal(actual.writes,old.writes);
  for(const state of actual.states){assert.deepEqual(readSave(state.row.current),state.row.current);assert.deepEqual(readSave(state.row.backup),state.row.backup);assert.deepEqual(previewImport(JSON.stringify(state.row)).character,state.row.current);}
  const c=structuredClone(actual.states.find(s=>s.label==='after-visit').row.current),before=structuredClone(c),html=campaignPanel(c,{masterRealm:0,questPinStore:{ids:()=>[]}});assert(html.includes(NPC_BY_ID[id].nameVi));assert(html.includes('campaignTalk:'+id));assert(html.includes(NPC_PORTRAITS[id].path));assert.deepEqual(c,before);assert.equal(campaignPanel(c,{masterRealm:0,questPinStore:{ids:()=>[]}}),html);
 });
