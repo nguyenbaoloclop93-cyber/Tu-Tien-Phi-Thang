@@ -63,6 +63,7 @@ try {
   root = candidate;
   await page.reload();
   await page.locator('main .hero').waitFor({timeout:60000});
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
   const result = await page.evaluate(async id => {
     const store = await import('/game/storage.js');
     const registration = await navigator.serviceWorker.ready;
@@ -84,9 +85,22 @@ try {
   await page.locator('main .hero').waitFor({timeout:60000});
   const recovered = await page.evaluate(async id => (await import('/game/storage.js')).rawSlot(id), source.id);
   assert.deepEqual(recovered, source);
+
+  root = oldRoot;
+  await page.reload();
+  await page.locator('main .hero').waitFor({timeout:60000});
+  await page.waitForFunction(() => navigator.serviceWorker.controller?.state === 'activated');
+  const rolledBack = await page.evaluate(async id => ({
+    slot: await (await import('/game/storage.js')).rawSlot(id),
+    release: await (await fetch('/release.json')).json()
+  }), source.id);
+  assert.equal(rolledBack.release.release_id, releases[0].release_id);
+  assert.equal(rolledBack.release.runtime_sha256, releases[0].runtime_sha256);
+  assert.deepEqual(rolledBack.slot, source);
   assert.deepEqual(errors, []);
   console.log(JSON.stringify({baseline:releases[0].release_id, candidate:result.release,
-    runtimeSha256:result.sha, worker:result.worker, savedEnvelopeEqual:true, offlineSignInGate:true, errors}));
+    runtimeSha256:result.sha, worker:result.worker, savedEnvelopeEqual:true, offlineSignInGate:true,
+    sameOriginRollback:true, errors}));
 } finally {
   await browser?.close();
   server.close();

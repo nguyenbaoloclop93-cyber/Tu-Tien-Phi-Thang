@@ -22,10 +22,10 @@
 | A · Nguồn và phạm vi | Đạt | HEAD GitHub trước sửa `0abc1253a0f06155f395c2e744eeae37b79970b6` khớp tree `07dd8496c8847c5dc2dd68f7d96b9c82c541ac0e`. Registry và manifest khóa đúng một đích. [CI của checkpoint vào](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48901250716). |
 | B · Logic | Một phần | Điều khiển thủ công, nâng công trình và cập nhật chỉ số trong trận có hồi quy. Trận có bằng chứng tiến trình hoặc chủ thể Master nhận yêu cầu đổi đội hình cho trận kế tiếp. Trận thường tiếp tục hỗ trợ đổi ở mốc xử lý. Luyện đan bằng hàng đợi hoạt động, mẻ chủ động vẫn yêu cầu hoạt động chính riêng. |
 | C · Tích hợp | Một phần | 12 loại quái, chín phẩm, tám độ khó và bốn ấn Boss có kiểm thử. Audit tìm 710 mẫu trang bị chế tạo khác biệt về cơ chế. Còn thiếu nghiệm thu từng nguồn nhận và công dụng của một số vật phẩm cộng dồn. |
-| D · Dữ liệu | Đạt trong QA cục bộ | Nâng từ đúng runtime đang phục vụ. Chromium kiểm Save 8, DB3, OPT6, đua ghi hai tab, giữ biên nhận, quota lỗi, nhập/xuất 181 UID và khôi phục R22 vào ô độc lập. PWA thay worker giữ nguyên ô, bản dự phòng và extension tổng hợp. |
+| D · Dữ liệu | Đạt trong QA cục bộ | Nâng từ đúng runtime đang phục vụ. Chromium kiểm Save 8, DB3, OPT6, đua ghi hai tab, giữ biên nhận, quota lỗi, nhập/xuất 181 UID và khôi phục R22 vào ô độc lập. Cập nhật rồi rollback PWA trên cùng origin giữ nguyên ô, bản dự phòng và extension tổng hợp. |
 | E · Cân bằng | Một phần | Chạy tám hồ sơ đến ngày 1.095 và săn liên tục tám giờ ảo. Phép so sánh còn thiếu chuỗi Boss thế giới dài hạn và các giao dịch ghép vào cùng kỳ. |
 | F · Browser, mobile, PWA và hiệu năng | Một phần | Chromium cục bộ kiểm desktop, viewport di động, PWA qua cập nhật và túi 2.000 ô. Chưa có số đo trên điện thoại vật lý. |
-| G · CI và review | Một phần | 1.889 hồi quy Node và 9.056 kiểm tra Worker cục bộ đạt. Kiểm tra đích xác nhận Production và từ chối Site lưu trữ lẫn hostname Beta. Các tiêu chí còn mở ngăn kết luận P0/P1 cho toàn bộ đợt phát hành. |
+| G · CI và review | Một phần | 1.889 hồi quy Node và 9.056 kiểm tra Worker cục bộ đạt. Kiểm tra đích xác nhận Production và từ chối Site lưu trữ lẫn hostname Beta. Các tiêu chí còn mở ngăn kết luận P0/P1 cho toàn bộ đợt phát hành. [GitHub CI của commit runtime](https://github.com/nguyenbaoloclop93-cyber/Tu-Tien-Phi-Thang/actions/runs/48918334199). |
 | H · Native Sites | Chặn | Relay hết thời gian khi mở cổng 4173 dù endpoint cục bộ tại cổng đó đã trả đúng mã phiên bản. Chưa có đường kiểm native được xác nhận trong phiên này. Gate A–G chưa đủ điều kiện tạo RC. |
 | I · Hậu kiểm | Chưa đến bước | Hậu kiểm phiên bản mới chỉ phát sinh sau khi native Sites phục vụ runtime mới. |
 
@@ -34,13 +34,13 @@
 | Kịch bản | Bằng chứng hiện có |
 | --- | --- |
 | CT-01–03, CT-06–07 | Node chạy trận đã lưu, đột phá có biên nhận, trang bị, tinh luyện, dùng đan và giữ HP/MP. |
-| CT-04–05, CT-12, CT-23 | Kiểm ở giao diện Chromium và trong bộ thử dung lượng, tạm dừng, tải lại và tiếp tục trên cùng biên nhận. |
+| CT-04–05, CT-12, CT-23 | Chromium 390 và 1.440 px thực hiện bấm điều khiển thủ công, chuyển túi và tu luyện, mua +10 ô trong trận tạm dừng, tải lại, ra lệnh qua cùng biên nhận và đọc Trảm Yêu Nhật Ký. |
 | CT-08–10 | Luật chín phẩm, tám độ khó, hành vi mười hai họ quái và nhận từng loại ấn Boss đúng một lần. |
 | CT-11 | Trận thắng, rơi có phẩm và đan văn, thu hoạch, mua khi kho hết chỗ, giao dịch kho chờ và biên nhận. Ma trận còn mở cho tất cả nguồn thưởng. |
 | CT-13–15, CT-21, CT-25 | Chromium IndexedDB và Node kiểm nhập/xuất, tài sản gốc, phục hồi, giao dịch nhiều tab, quyền ghi, quota và tính duy nhất của biên nhận. |
 | CT-16 | 7.490 trận thắng, 35.440 vật phẩm, 1.978 trang bị và 137 lô chờ. Phiên thử tự dừng khi kho chờ thiếu chỗ dự phòng cho trận kế. |
 | CT-17–18 | Kiểm thử hướng dẫn, cẩm nang và hiệu ứng hiện hành. Các ảnh trong hồ sơ V2 gắn với checkpoint của lần chụp. |
-| CT-19–20 | Chromium ở 390 và 1.440 px, tìm kiếm và phân trang ở 2.000 ô. Bằng chứng thiết bị vật lý còn mở. |
+| CT-19–20 | Chromium ở 390 và 1.440 px, tìm kiếm và phân trang ở 2.000 ô. Lần đo lặp cho p95 dựng DOM và layout là 25,6 ms và 31,4 ms với túi đầy. Lần đo song song với hồi quy tương ứng 95,2 ms và 50,8 ms. Bằng chứng thiết bị vật lý còn mở. |
 | CT-22 | Hồi quy giữ trang bị đang dùng, vật phẩm khóa hoặc yêu thích và trang bị của bộ đã lưu. |
 | CT-24 | 20.000 lượt seed kiểm trọng số các dòng rơi và phẩm chất. |
 

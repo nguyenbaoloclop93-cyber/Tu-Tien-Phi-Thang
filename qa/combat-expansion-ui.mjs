@@ -11,6 +11,7 @@ const browser = await chromium.launch({executablePath:process.env.TTPT_CHROMIUM,
 const evidence = [];
 try {
   for (const width of [390, 1440]) {
+    url.hash = '';
     const context = await browser.newContext({viewport:{width,height:844}, isMobile:width===390, hasTouch:width===390});
     const page = await context.newPage();
     const errors = [];
