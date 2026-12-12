@@ -5,7 +5,7 @@ import {advance,createCharacter,stats} from '../dist/game/engine.js';
 import {setBattleControl,queueBattleAction,manualBattleOptions,startBattle,retreat} from '../dist/game/combat.js';
 import {readSave} from '../dist/game/storage.js';
 import {combatView} from '../dist/ui/adventure-views.js';
-import {BEAST_SPECIES,BATTLE_FORMATIONS,performCompanion} from '../dist/game/companions.js';
+import {BEAST_SPECIES,BATTLE_FORMATIONS,PUPPET_SPECIES,performCompanion} from '../dist/game/companions.js';
 import {ensureCompanionOperations} from '../dist/game/pham-gioi/companion-operations.js';
 import {buildingPlan,executeBuildingPlan} from '../dist/game/pham-gioi/resources.js';
 import {performSystem} from '../dist/game/systems.js';
@@ -98,6 +98,32 @@ test('a queued ordinary pet switches only at the next battle event and cannot re
  assert.equal(c.battle.receipt,receipt);
  assert.ok(c.battle.elapsed>first.elapsed);
  assert.deepEqual(readSave(c),c);
+});
+
+test('a saved legacy pet request and a new puppet request both apply at the next event',()=>{
+ const c=battle();c.battle=null;c.stage=9;c.realmLevel=migratedLevel(9);c.stones='100000';
+ give(c,'mat01',30);give(c,'mat20',30);
+ const [oldPet,newPet]=Object.values(BEAST_SPECIES).filter(spec=>spec.minStage<=c.stage);
+ const puppet=Object.values(PUPPET_SPECIES).find(spec=>spec.minStage<=c.stage);
+ performCompanion(c,'petUnlock',oldPet.id,T);
+ performCompanion(c,'petUnlock',newPet.id,T);
+ performCompanion(c,'puppetUnlock',puppet.id,T);
+ c.hp=stats(c).hp;c.journey.mp=stats(c).mana;startBattle(c,'wolf',T);
+ const receipt=c.battle.receipt;
+ c.battle.pendingCompanion={op:'petDeploy',id:newPet.id};
+ const restored=readSave(JSON.parse(JSON.stringify(c)));
+ performCompanion(restored,'puppetDeploy',puppet.id,T);
+ assert.deepEqual(restored.battle.pendingCompanions,{petDeploy:newPet.id,puppetDeploy:puppet.id});
+ assert.equal(restored.companions.activePet,oldPet.id);
+ assert.equal(restored.companions.activePuppet,puppet.id);
+ const reload=readSave(JSON.parse(JSON.stringify(restored)));
+ const nextEvent=Math.min(reload.battle.nextP,reload.battle.nextE,reload.battle.nextPulse);
+ advance(reload,T+nextEvent);
+ assert.equal(reload.companions.activePet,newPet.id);
+ assert.equal(reload.companions.activePuppet,null);
+ assert.equal(reload.battle.receipt,receipt);
+ assert.equal(reload.battle.pendingCompanions,undefined);
+ assert.deepEqual(readSave(reload),reload);
 });
 
 test('passive alchemy is paid from both representations of battle MP and keeps one claim',()=>{

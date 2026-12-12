@@ -580,15 +580,23 @@ export function performCompanion(c,op,arg='',now=Date.now()){
   if(!own(c.companions[owned],id))throw Error('Chưa sở hữu đồng hành này.');
   if(op==='petDeploy'&&c.optimization?.companionExpedition?.id===id)throw Error('Linh thú đang thám hiểm; hãy nhận kết quả trước khi xuất chiến.');
   const b=c.battle;
+  if(b.pendingCompanion){
+   const prior=b.pendingCompanion;
+   b.pendingCompanions={[prior.op]:prior.id};
+   delete b.pendingCompanion;
+  }
   if(canQueueBattleCompanion(c,kind,id)){
    if(b.companionAfterBattle){
     delete b.companionAfterBattle[op];
     if(!Object.keys(b.companionAfterBattle).length)delete b.companionAfterBattle;
    }
-   b.pendingCompanion={op,id};
+   (b.pendingCompanions??={})[op]=id;
    return 'Đồng hành đổi ở mốc xử lý trận kế tiếp.';
   }
-  if(b.pendingCompanion?.op===op)delete b.pendingCompanion;
+  if(b.pendingCompanions){
+   delete b.pendingCompanions[op];
+   if(!Object.keys(b.pendingCompanions).length)delete b.pendingCompanions;
+  }
   const selections=b.companionAfterBattle??={};
   const current=c.companions[active];
   const cancels=selections[op]===id||selections[op]===null&&current===id;
@@ -646,17 +654,27 @@ export function battleCompanion(c,kind,synergy=synergyBonuses(c)){
 }
 
 export function applyBattleCompanion(c,now){
- const b=c.battle,command=b.pendingCompanion;
- if(!command)return;
+ const b=c.battle,legacy=b.pendingCompanion;
+ const queued=b.pendingCompanions??(legacy?{[legacy.op]:legacy.id}:null);
+ if(!queued)return;
  delete b.pendingCompanion;
- const kind=command.op==='petDeploy'?'pet':'puppet';
- if(!canQueueBattleCompanion(c,kind,command.id))return;
- const old=b[kind],retained=b.withdrawnCompanions??={};
- if(old)retained[kind+'/'+old.id]=old.hp;
- performCompanionRaw(c,command.op,command.id,now,true);
- const synergy=synergyBonuses(c),next=battleCompanion(c,kind,synergy);
- if(next){next.hp=Math.min(next.hp,retained[kind+'/'+next.id]??next.hp);b[kind]=next;}
- else delete b[kind];
+ delete b.pendingCompanions;
+ const changed=[];
+ for(const [op,kind] of [['petDeploy','pet'],['puppetDeploy','puppet']]){
+  const id=queued[op];
+  if(!id||!canQueueBattleCompanion(c,kind,id))continue;
+  const old=b[kind];
+  if(old)(b.withdrawnCompanions??={})[kind+'/'+old.id]=old.hp;
+  performCompanionRaw(c,op,id,now,true);
+  changed.push(kind);
+ }
+ if(!changed.length)return;
+ const synergy=synergyBonuses(c);
+ for(const kind of changed){
+  const next=battleCompanion(c,kind,synergy);
+  if(next){next.hp=Math.min(next.hp,b.withdrawnCompanions?.[kind+'/'+next.id]??next.hp);b[kind]=next;}
+  else delete b[kind];
+ }
  if(synergy.combatSkills.length)b.synergySkills=synergy.combatSkills;
  else delete b.synergySkills;
  refreshBattlePlayer(c,now);
@@ -673,7 +691,7 @@ export function settleCompanionSelection(c,b,now){
 }
 
 export function validBattleCompanionSwitch(b,c){
- const queued=b.pendingCompanion,retained=b.withdrawnCompanions;
+ const queued=b.pendingCompanion,pending=b.pendingCompanions,retained=b.withdrawnCompanions;
  if(b.companionAfterBattle!==undefined){
   if(!expandedStorage()||b.model!==2||b.simulation||!b.receipt||!obj(b.companionAfterBattle))return false;
   if(!Object.entries(b.companionAfterBattle).every(([op,id])=>{
@@ -683,10 +701,12 @@ export function validBattleCompanionSwitch(b,c){
   }))return false;
  }
  const keys={pet:BEAST_SPECIES,puppet:PUPPET_SPECIES};
- if(queued===undefined&&retained===undefined)return true;
+ if(queued===undefined&&pending===undefined&&retained===undefined)return true;
  if(!expandedStorage()||!b.receipt||b.companionRuntime||b.progressEvidence)return false;
  if(queued!==undefined&&(!obj(queued)||
   !own(queued.op==='petDeploy'?BEAST_SPECIES:queued.op==='puppetDeploy'?PUPPET_SPECIES:{},queued.id)))return false;
+ if(pending!==undefined&&(queued!==undefined||!obj(pending)||!Object.entries(pending).every(([op,id])=>
+  op==='petDeploy'&&own(c.companions?.pets??{},id)||op==='puppetDeploy'&&own(c.companions?.puppets??{},id))))return false;
  return retained===undefined||obj(retained)&&Object.keys(retained).length<=Object.keys(BEAST_SPECIES).length+Object.keys(PUPPET_SPECIES).length&&
   Object.entries(retained).every(([key,hp])=>{
    const [kind,id]=key.split('/');

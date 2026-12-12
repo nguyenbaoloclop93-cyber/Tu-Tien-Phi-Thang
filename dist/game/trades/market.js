@@ -72,7 +72,7 @@ export function bid(c,n,expected){const m=c.trades.market,q=auctionQuote(c);
  need(expected===q.id&&integer(n,q.minimum,10000000),'Giá đặt hoặc phiên đấu không hợp lệ.');
  const a=m.auctions.find(x=>x.id===q.id);
  need(!a||a.status==='OPEN'&&n>a.escrow,'Đã đặt mức giá này hoặc phiên đã kết thúc.');
- ensurePurchaseRoom(c,'stack',q.item,1);
+ ensurePurchaseRoom(c,'stack',q.item,1,catalog[q.item].marketGrade??null);
  const diff=n-(a?.escrow||0);spend(c,diff);
  if(a)a.escrow=n;else{trim(c);m.auctions.push({...q,type:'buy',status:'OPEN',escrow:n,quantity:1})}
  record(c,'escrow',catalog[q.item].name,-diff);

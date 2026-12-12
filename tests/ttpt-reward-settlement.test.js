@@ -10,6 +10,11 @@ import {give} from '../dist/game/trades/state.js';
 import {deposits,startGather} from '../dist/game/trades/land.js';
 import {rewardFrame,settleRewardOverflow} from '../dist/game/reward-settlement.js';
 import {expeditionClaimCount,performSystem} from '../dist/game/systems.js';
+import {auctionQuote,bid,claimAuction,PERIOD,settleAuctions} from '../dist/game/trades/market.js';
+import {catalog} from '../dist/game/trades/catalog.js';
+import {migratedLevel} from '../dist/game/realm-level.js';
+import {GEAR} from '../dist/game/items.js';
+import {resolveItemSources} from '../dist/game/sources.js';
 import {bagCapacity,bagOccupancy,bagQuote,claimPendingLoot,deferredLoot,enrollBag,expandBag,initializeNewExpandedBag,parkLoot,pendingLoot,PENDING_LOOT_LIMIT,stackLimit,stackLotCount} from '../dist/game/bag-space.js';
 
 Object.defineProperty(globalThis,'location',{configurable:true,value:{search:'?save=expansion'}});
@@ -28,6 +33,42 @@ function fillBag(c){
 function fillWaiting(c){
  while(pendingLoot(c).length<PENDING_LOOT_LIMIT)parkLoot(c,{kind:'stack',id:'hpPill',at:T,source:'Mẫu QA',count:1});
 }
+
+test('chest and tower source links reflect the actual drops and gear stage requirement',()=>{
+ const c=fixture('chest-source-links');
+ const item=Object.values(GEAR).find(g=>g.ownerType==='puppet'&&g.stage>c.stage);
+ const links=()=>resolveItemSources(c,item.id);
+ assert.equal(links().find(row=>row.jump==='sysGo:expedition').unlocked,false);
+ assert.ok(!links().some(row=>row.jump==='sysGo:tower'));
+ c.stage=item.stage;c.realmLevel=migratedLevel(c.stage);
+ assert.equal(links().find(row=>row.jump==='sysGo:expedition').unlocked,true);
+ const essence=resolveItemSources(c,'essence');
+ assert.match(essence.find(row=>row.jump==='sysGo:tower').detail,/chia hết cho 5/);
+ assert.ok(!essence.some(row=>row.jump==='sysGo:expedition'));
+});
+
+test('graded auction bids check the awarded lot and preserve escrow on a full bag',()=>{
+ const c=fixture('graded-auction');c.stage=2;c.realmLevel=migratedLevel(c.stage);
+ c.trades.clock=6*PERIOD;
+ const auction=auctionQuote(c);
+ assert.equal(catalog[auction.item].marketGrade,2);
+ const plain=structuredClone(c),graded=structuredClone(c);
+ give(plain,auction.item,1);
+ give(graded,auction.item,1,2);
+ for(const bag of [plain,graded]){fillWaiting(bag);fillBag(bag);}
+ const before=structuredClone(plain);
+ assert.throws(()=>bid(plain,auction.ceiling,auction.id),/chưa bị trừ/);
+ assert.deepEqual(plain,before);
+ bid(graded,auction.ceiling,auction.id);
+ graded.trades.clock=auction.until;
+ settleAuctions(graded);
+ claimAuction(graded,auction.id);
+ assert.equal(stackLotCount(graded,auction.item,2),2);
+ assert.equal(bagOccupancy(graded),bagCapacity(graded));
+ assert.equal(BigInt(graded.stones),BigInt(before.stones)-BigInt(auction.ceiling));
+ assert.throws(()=>claimAuction(graded,auction.id),/đã nhận/);
+ assert.deepEqual(readSave(graded),graded);
+});
 
 test('new expanded characters can reach all eleven tiers and the existing expanded entitlement is untouched',()=>{
  const c=initializeNewExpandedBag(createCharacter({name:'Túi Phàm Nhân',avatar:'son',gender:'Nam',root:'kim',body:'pham',origin:'pham',talent:'kiem',difficulty:'normal',seed:'starter-bag'},T));

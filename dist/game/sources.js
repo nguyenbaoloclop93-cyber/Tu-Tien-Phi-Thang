@@ -164,14 +164,24 @@ export function resolveItemSources(c,rawKey){
   });
  }
 
- // 6. Expeditions / Tower / Salvage special shortcuts
- if(id==='mat01'||isGear&&(!expandedStorage()||!GEAR[id].ownerType)){
+ // 6. Each reward entry links to the feature that actually grants it.
+ if(['mat01','essence','hpPill'].includes(id)){
   sources.push({
-   label:'Tháp Thí Luyện & Bí Cảnh',
-   detail:'Thưởng vượt tầng, quét Tháp và rương Bí Cảnh',
+   label:'Tháp Thí Luyện',
+   detail:id==='mat01'?'Thưởng vượt tầng và quét tầng đã vượt':'Thưởng khi vượt một tầng chia hết cho 5',
    unlocked:true,
    jump:'sysGo:tower',
    btn:'Tới Tháp Thí Luyện'
+  });
+ }
+ if(id==='mat01'||id==='herb'||isGear){
+  const unlocked=!isGear||!c||c.stage>=GEAR[id].stage;
+  sources.push({
+   label:'Rương Bí Cảnh',
+   detail:!isGear?'Mở rương đã nhận từ chuyến thám hiểm':unlocked?'Có thể rơi trong lượt trang bị của rương':'Cần '+STAGES[GEAR[id].stage].title+' để có thể rơi',
+   unlocked,
+   jump:'sysGo:expedition',
+   btn:'Tới Bí Cảnh'
   });
  }
 
